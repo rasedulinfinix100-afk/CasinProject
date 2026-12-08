@@ -91,7 +91,7 @@ export default function DepositPage() {
                 onClick={() => chooseAmount(value)}
               >
                 <span className="preset-bonus">+180%</span>
-                BDT {value.toLocaleString('en-BD')}
+                <span className="preset-amount">BDT {value.toLocaleString('en-BD')}</span>
               </button>
             ))}
           </div>
