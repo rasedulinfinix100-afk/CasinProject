@@ -21,7 +21,7 @@ Primary branch: `main`
 - Signup fields: mobile number, password, confirm password. Backend generates unique Game ID in the format `GiD` + nine digits.
 - Login identifier: mobile number or Game ID, with password.
 - Bangladesh mobile normalization: login and signup accept local `01...`, national `1...`, country-code `8801...`, or international `+8801...` input and normalize to canonical `+8801...`; the UI displays `+88` as the default prefix for mobile entry.
-- Login and Signup screens use a compact, form-focused layout with no marketing copy or decorative header/footer text. Current account-form palette: deep forest `#07130F`, card `#102019`, input `#091810`, emerald `#27C58B` / `#149B70`, muted gold `#D8B66A`, light text `#EEF5F0`.
+- Login and Signup screens use a compact, form-focused layout with no marketing copy or decorative header/footer text. Current account-form palette: cool midnight navy `#080F1D`, card `#111C2E`, input `#0B1525`, cyan `#38BDF8` / `#168FC4`, cool light text `#F1F5F9`; avoid warm yellow/gold or green color casts.
 - Forgot Password is deferred.
 - Security/audit logs must not contain passwords, OTPs, access tokens or secrets. Keep essential financial/security audit records; avoid unnecessary log queries.
 
@@ -56,8 +56,8 @@ Primary branch: `main`
 - [x] Deploy `auth-mobile-signup` and `auth-account-login`; both keep service-role credentials server-side.
 - [x] Route both account forms through the new Edge Functions and establish Supabase sessions from returned tokens.\n- [x] Make mobile signup retry-safe: if an earlier request created the Auth user but failed before returning a session, a retry with the same phone and correct password signs into the existing user and returns the existing Game ID instead of failing with duplicate-email 409.
 - [ ] Test duplicate mobile, Game ID uniqueness, invalid credentials, session refresh and account isolation using a test account (no phone verification/SMS).
-- [x] Simplify Login/Signup UI and apply the compact responsive form sizing and refreshed forest-green/emerald/gold casino palette.
-- [x] Add shared Bangladesh phone normalization and default +88 prefix to both account forms.\n- [x] Reduce Login/Signup visual scale: narrower cards, shorter input/button heights, tighter labels/gaps/padding, mobile and short-screen responsive sizing.\n- [x] Refresh account-form colors to a deep forest/emerald/gold casino palette with higher-contrast compact fields.
+- [x] Simplify Login/Signup UI and apply the compact responsive form sizing and refreshed cool navy/cyan palette.
+- [x] Add shared Bangladesh phone normalization and default +88 prefix to both account forms.\n- [x] Reduce Login/Signup visual scale: narrower cards, shorter input/button heights, tighter labels/gaps/padding, mobile and short-screen responsive sizing.\n- [x] Refresh account-form colors to a cool midnight-navy/cyan palette with neutral cool-white text and blue-tinted surfaces; remove warm gold and green casts.
 - [x] Correct canonical Bangladesh international number from `+881...` to `+8801...` in frontend and both Auth Edge Functions after reviewing failed Signup request logs.
 
 ## Phase 03 — Universal Gaming Bridge
@@ -102,7 +102,7 @@ Primary branch: `main`
 
 ## Current verified status
 
-- Account UI changes (compact form-only presentation, forest/emerald/gold palette, shared Bangladesh phone normalization and default +88 prefix) are committed to `main`; CI/deployment verification for the latest visual update is pending.
+- Account UI changes (compact form-only presentation, cool midnight-navy/cyan palette, shared Bangladesh phone normalization and default +88 prefix) are committed to `main`; CI/deployment verification for the latest visual update is pending.
 - Next.js App Router routes: `/User/Account/login/` and `/User/Account/signup/`.
 - Authentication policy: no SMS/OTP for signup or login; Supabase Phone Provider is no longer required by the new flow. Email identities are generated internally and are not shown to users.
 - Supabase Project 1 is ACTIVE_HEALTHY. The internal-email mobile-password migration and `auth-mobile-signup` / `auth-account-login` Edge Functions are deployed; real signup/login verification is still pending.
