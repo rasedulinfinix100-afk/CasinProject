@@ -21,7 +21,7 @@ Primary branch: `main`
 - Signup fields: mobile number, password, confirm password. Backend generates unique Game ID in the format `GiD` + nine digits.
 - Login identifier: mobile number or Game ID, with password.
 - Bangladesh mobile normalization: login and signup accept local `01...`, national `1...`, country-code `8801...`, or international `+8801...` input and normalize to canonical `+8801...`; the UI displays `+88` as the default prefix for mobile entry.
-- Login and Signup screens use a compact, form-focused layout with no marketing copy or decorative header/footer text. Current account-form palette: cool midnight navy `#080F1D`, card `#111C2E`, input `#0B1525`, cyan `#38BDF8` / `#168FC4`, cool light text `#F1F5F9`; avoid warm yellow/gold or green color casts.
+- Login and Signup screens use a compact, form-focused layout with no marketing copy or decorative header/footer text. Current account-form palette: cool midnight navy `#080F1D`, card `#111C2E`, input `#0B1525`, cyan `#38BDF8` / `#168FC4`, cool light text `#F1F5F9`; avoid warm yellow/gold or green color casts. A branded custom 404 page uses the same navy/cyan system.
 - Forgot Password is deferred.
 - Security/audit logs must not contain passwords, OTPs, access tokens or secrets. Keep essential financial/security audit records; avoid unnecessary log queries.
 
@@ -33,7 +33,7 @@ Primary branch: `main`
 - [x] Add environment example and project documentation.
 - [x] Add Landing route and User Account Signup/Login routes under `app/User/Account/` with reusable UI in root `components/`.
 - [x] Initial GitHub Pages deployment succeeded with the temporary Vite scaffold (Run #4).
-- [ ] Verify Next.js static export build and GitHub Pages deployment after framework migration.
+- [x] Add a branded App Router not-found page intended for static export as `404.html`; verify generated artifact and live behavior after deployment.\n- [x] Change Pages workflow concurrency to queue deployments (`cancel-in-progress: false`) so new commits do not cancel an active publish.\n- [ ] Verify queued deployment behavior and public 404 response after deployment.
 - [x] Confirm Supabase Project 1: `fvoufgrczbtjryguyekk`.
 - [ ] Identify/connect the separate Supabase Gaming Project 2.
 - [ ] Add final deployment smoke test against the public Pages URL.
@@ -102,7 +102,7 @@ Primary branch: `main`
 
 ## Current verified status
 
-- Account UI changes (compact form-only presentation, cool midnight-navy/cyan palette, shared Bangladesh phone normalization and default +88 prefix) are committed to `main`; CI/deployment verification for the latest visual update is pending.
+- Account UI changes (compact form-only presentation, cool midnight-navy/cyan palette, shared Bangladesh phone normalization and default +88 prefix) are committed to `main`. The branded custom 404 route and non-cancelling queued Pages deployment workflow are also committed; CI/deployment and live 404 verification are pending.
 - Next.js App Router routes: `/User/Account/login/` and `/User/Account/signup/`.
 - Authentication policy: no SMS/OTP for signup or login; Supabase Phone Provider is no longer required by the new flow. Email identities are generated internally and are not shown to users.
 - Supabase Project 1 is ACTIVE_HEALTHY. The internal-email mobile-password migration and `auth-mobile-signup` / `auth-account-login` Edge Functions are deployed; real signup/login verification is still pending.
