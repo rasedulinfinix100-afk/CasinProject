@@ -152,6 +152,66 @@ Primary branch: `main`
 - [ ] Verify logout and subsequent login end-to-end in a real browser, including session removal, refreshed header/footer state and protected Profile access.
 - [ ] Add authorization/redirect behavior for signed-out visitors to the Profile route.
 
+## Main Admin Panel — `/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/`
+
+### Ownership and access rules
+- [ ] Designate the owner's already-existing Supabase Auth user as the **Main Admin**; during implementation, identify and verify the exact Auth user UUID from the owner's intended account before granting privileges. Do not identify an admin by a hard-coded phone number, Game ID, email string, or a client-side flag alone.
+- [ ] Keep the Main Admin panel under the dedicated route `/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/`; this is a separate admin experience and navigation structure, not part of the player Profile UI.
+- [ ] Reuse the site's approved navy/cyan palette (`#080F1D`, `#111C2E`, `#18263B`, `#38BDF8`, `#168FC4`, `#F1F5F9`, `#94A3B8`) while giving the Admin Panel its own information-dense dashboard layout, sidebar/menu, tables and admin-specific controls.
+- [ ] Enforce admin authorization on trusted server-side Supabase Edge Functions and database policies; hiding a route or button in the frontend is not authorization.
+- [ ] Keep Main Admin privileges distinct from ordinary users and future staff roles; apply the previously selected Role Management approach (Option C) when implementing role assignment and permission checks.
+- [ ] Never place Supabase service-role/secret keys in the browser, static frontend bundle, or client-side environment variables.
+- [ ] Add a dedicated admin audit trail for sensitive actions, recording actor, target user, action, before/after values, reason, timestamp and related transaction/reference IDs; never log passwords, access tokens or secrets.
+
+### Main Admin dashboard — `/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/`
+- [ ] Show total registered users.
+- [ ] Show new users for a clearly defined reporting period (default period and timezone to be specified during implementation).
+- [ ] Show old/existing users as a clearly defined count, avoiding overlap/ambiguous labels with new users.
+- [ ] Show pending deposit request count and amount.
+- [ ] Show pending withdrawal request count and amount.
+- [ ] Show Lifetime Deposit total based only on successfully completed/credited deposits; exclude pending, rejected, cancelled and duplicate requests.
+- [ ] Show Lifetime Withdrawal total based only on successfully completed withdrawals; exclude pending, rejected and cancelled requests.
+- [ ] Add dashboard loading, empty, error and permission-denied states; metrics must come from trusted database queries/functions, not hard-coded or client-calculated mock values.
+- [ ] Define dashboard date range, currency (BDT), timezone and aggregation semantics before implementing metric queries.
+
+### User Dashboard — `/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/User-dashboard/`
+- [ ] Create a dedicated, ordered user list/table with pagination and clear columns (Game ID, mobile number, account creation date/status and other approved summary fields).
+- [ ] Add a search box supporting exact/partial Game ID and mobile-number lookup, with normalized Bangladesh mobile-number matching.
+- [ ] Selecting a user opens a complete, organized user detail view using the authoritative records already stored in the Central User System.
+- [ ] Display the user's profile/personal details (Game ID, mobile, full name, email, address, birth date, submitted date and account status where available).
+- [ ] Display lifetime successful deposit total and lifetime successful withdrawal total separately.
+- [ ] Display new/pending deposit requests and their amounts/statuses.
+- [ ] Display new/pending withdrawal requests and their amounts/statuses.
+- [ ] Display the authoritative current wallet balance from the Central Wallet ledger/account source once its schema/API is established; never invent or derive a displayed balance from browser state.
+- [ ] Display transaction history and adjustment history with timestamps, status, reference IDs and operator/reason where applicable.
+- [ ] Support loading, no-result, invalid-search, pagination, network-error and unauthorized states without leaking other users' records.
+
+### Main Admin user-management permissions
+- [ ] Allow the Main Admin to edit approved user profile fields through a trusted, validated admin operation.
+- [ ] Protect immutable/core identity fields (Auth UID, Game ID, canonical mobile identity and account ownership) from casual editing; any exceptional correction must use a separate privileged, audited correction flow with uniqueness checks and impact review.
+- [ ] Allow authorized manual deposit adjustments and withdrawal adjustments as explicit financial operations, with amount, reason, operator, timestamp, reference and status.
+- [ ] Allow balance increase/decrease requests only through an immutable Central Wallet ledger adjustment (credit/debit) operation; do not directly overwrite a balance column or mutate client-side state.
+- [ ] Require explicit positive amount + direction (credit/debit), reason and confirmation for every manual financial adjustment; prevent zero/invalid amounts, duplicate submissions and overdrafts unless a separately approved policy permits them.
+- [ ] Record before/after balance snapshots and immutable ledger references for each adjustment; ensure atomicity and idempotency.
+- [ ] Keep deposit and withdrawal request state transitions separate from manual balance adjustments. Approving/rejecting a request must follow a defined state machine and must not double-credit/double-debit.
+- [ ] Apply least-privilege permissions and server-side authorization to every user read/edit, deposit/withdrawal action and financial adjustment.
+- [ ] Add search/query rate limits, pagination limits and input validation; avoid bulk exposure of sensitive personal data.
+- [ ] Test cross-user isolation, unauthorized calls, duplicate adjustments, concurrent adjustments, failed transactions, audit completeness and ledger reconciliation before enabling live controls.
+
+### Admin implementation order and dependencies
+- [ ] First inspect and document the live Central User System schema, current Auth users, profiles RLS, existing admin/role objects, and any wallet/deposit/withdrawal tables or Edge Functions. Read-only inspection first.
+- [ ] Confirm the exact existing Auth account that the owner intends to promote to Main Admin; do not grant a role until identity is verified and the reviewed plan is approved.
+- [ ] Design and review the role/permission model and audit schema; prepare SQL migration and a verified backup before any database change.
+- [ ] Design the Central Wallet ledger and deposit/withdrawal data model or reuse verified existing structures; no schema assumption or direct balance mutation.
+- [ ] Implement trusted admin Edge Functions with `index.ts` entrypoints for dashboard aggregates, user search/details, profile correction, deposit/withdrawal review and ledger adjustments.
+- [ ] Build the Admin Panel UI and User Dashboard as separate route components and separate CSS files; connect only to authorized Edge Functions.
+- [ ] Test with the Main Admin account and a normal user account; verify normal users cannot access admin data/actions by URL or direct API calls.
+- [ ] Enable financial controls only after backup, reviewed SQL, permission tests, audit verification and reconciliation checks pass.
+
+### Explicit scope boundary
+- [ ] This roadmap update records requirements only. No Admin route/component, Supabase SQL, migration, role assignment, RLS policy, Edge Function, wallet operation or database change has been implemented or authorized by this planning request.
+- [ ] Do not begin Supabase integration or financial/admin mutations until the owner explicitly authorizes the specific implementation step after the read-only schema/identity review.
+
 ## Deposit Page UI — `/User/Wallets/Deposit/`
 
 ### BDT-only deposit interface
