@@ -59,6 +59,15 @@ Primary branch: `main`
 - [x] Keep the temporary method/bonus content clearly marked as UI preview only.
 - [ ] Browser-check the revised Deposit page at 320px, 360px, 390px and desktop widths.
 
+### Follow-up visual defect correction — Android browser
+- [x] Inspect the owner-provided Android Chrome screenshot after the first compact pass.
+- [x] Identify omitted CSS resets as the cause of a native white number input and default white button borders/backgrounds.
+- [x] Explicitly style number input appearance, width, background, foreground, border, focus state and numeric spinner.
+- [x] Explicitly reset and style preset amount buttons, bonus badge positioning, Bonus Details link and submit button.
+- [x] Increase selector specificity for deposit method cards to override the component's earlier standalone stylesheet.
+- [x] Correct guideline alert alignment and list spacing.
+- [ ] Verify the corrected output on an Android browser after deployment.
+
 ## Deployment Reliability — Critical
 
 ### Verified cause
