@@ -1,18 +1,84 @@
+'use client';
+
+import { useEffect, useState } from 'react';
 import AdminShell from './AdminShell';
+import { supabase } from '../../lib/supabase';
 import './AdminDepositControl.css';
 
-const controls = [
-  ['Payment methods', 'Create, edit, enable, disable, reorder and archive methods'],
-  ['Deposit limits', 'Minimum and maximum amount per active method'],
-  ['Bonus configuration', 'Bonus rate, eligibility and campaign rules'],
-  ['Turnover multipliers', 'Separate multiplier for bonus and no-bonus deposits'],
-  ['Loss threshold', 'Clear Active turnover when authoritative balance falls below this value'],
-];
-export default function AdminDepositControl() {
-  return <AdminShell title="Deposit Control" subtitle="Configure payment methods, bonuses and per-deposit turnover policy." requireDepositAdmin>
-    <div className="adc-warning"><b>CONFIGURATION PREVIEW</b><span>Values are not saved or enforced until the new backend and approved schema are connected.</span></div>
-    <section className="adc-rule"><div><small>CONFIRMED TURNOVER FORMULA</small><strong>(Deposit + Bonus) × Multiplier</strong><p>Example: ৳100 deposit + ৳50 bonus = ৳150 × multiplier.</p></div><div><small>QUALIFYING PROGRESS</small><strong>Net Loss Only</strong><p>Bet stake − returned amount, minimum zero.</p></div><div><small>THRESHOLD CLEAR</small><strong>Balance below threshold</strong><p>Active turnover remaining becomes zero and status becomes Cleared.</p></div></section>
-    <section className="adc-grid">{controls.map(([title,description],i)=><article className="adc-card" key={title}><div className="adc-number">0{i+1}</div><div><h2>{title}</h2><p>{description}</p></div><span className="adc-pending">Backend pending</span></article>)}</section>
-    <section className="adc-card adc-sequence"><div><h2>Turnover sequence & withdrawal lock</h2><p>New deposit turnover waits in Queued while an earlier record is Active. Server-side withdrawal lock must be enforced before any withdrawal request is accepted.</p></div><span className="adc-pending">Policy confirmation pending</span></section>
-  </AdminShell>;
+type Method = {
+ id:string; code:string; name:string; instructions:string; min_amount:number; max_amount:number;
+ bonus_enabled:boolean; bonus_percent:number; bonus_max_amount:number; is_active:boolean;
+ sort_order:number; archived_at:string|null;
+};
+type Settings={turnover_multiplier_with_bonus:number;turnover_multiplier_without_bonus:number;loss_balance_threshold:number};
+const blank={id:'',code:'',name:'',instructions:'',min_amount:'100',max_amount:'50000',bonus_enabled:false,bonus_percent:'0',bonus_max_amount:'0',is_active:false,sort_order:'0'};
+
+export default function AdminDepositControl(){
+ const [settings,setSettings]=useState<Settings>({turnover_multiplier_with_bonus:1,turnover_multiplier_without_bonus:1,loss_balance_threshold:30});
+ const [methods,setMethods]=useState<Method[]>([]);
+ const [form,setForm]=useState(blank);
+ const [loading,setLoading]=useState(true);
+ const [saving,setSaving]=useState(false);
+ const [message,setMessage]=useState('');
+ const [error,setError]=useState('');
+ const load=async()=>{
+  setLoading(true);setError('');
+  const {data,error}=await supabase.functions.invoke('deposit-admin-control',{body:{action:'get'}});
+  if(error||!data){setError(error?.message??'Could not load settings');setLoading(false);return;}
+  setSettings(data.settings);setMethods(data.methods??[]);setLoading(false);
+ };
+ useEffect(()=>{void load();},[]);
+ const saveSettings=async()=>{
+  setSaving(true);setMessage('');setError('');
+  const {data,error}=await supabase.functions.invoke('deposit-admin-control',{body:{action:'save_settings',...settings}});
+  if(error||data?.error){setError(data?.error??error?.message??'Save failed');}
+  else {setSettings(data.settings);setMessage('Deposit rules saved successfully.');}
+  setSaving(false);
+ };
+ const saveMethod=async(e:React.FormEvent)=>{
+  e.preventDefault();setSaving(true);setMessage('');setError('');
+  const payload={...form,min_amount:Number(form.min_amount),max_amount:Number(form.max_amount),bonus_percent:Number(form.bonus_percent),bonus_max_amount:Number(form.bonus_max_amount),sort_order:Number(form.sort_order),required_fields:['payment_reference','sender_account']};
+  const {data,error}=await supabase.functions.invoke('deposit-admin-control',{body:{action:'save_method',...payload}});
+  if(error||data?.error){setError(data?.error??error?.message??'Method save failed');}
+  else {setMessage('Payment method saved.');setForm(blank);await load();}
+  setSaving(false);
+ };
+ const edit=(m:Method)=>setForm({id:m.id,code:m.code,name:m.name,instructions:m.instructions,min_amount:String(m.min_amount),max_amount:String(m.max_amount),bonus_enabled:m.bonus_enabled,bonus_percent:String(m.bonus_percent),bonus_max_amount:String(m.bonus_max_amount),is_active:m.is_active,sort_order:String(m.sort_order)});
+ const archive=async(id:string)=>{
+  if(!confirm('Archive this payment method?'))return;
+  const {data,error}=await supabase.functions.invoke('deposit-admin-control',{body:{action:'archive_method',id}});
+  if(error||data?.error)setError(data?.error??error?.message??'Archive failed');
+  else {setMessage('Payment method archived.');await load();}
+ };
+ return <AdminShell title="Deposit Control" subtitle="Manage payment methods, deposit limits, bonuses and turnover policy." requireDepositAdmin>
+  <div className="adc-warning"><b>LIVE DEPOSIT CONFIGURATION</b><span>Only active methods are shown to players. Every submitted amount is checked again by the backend.</span></div>
+  {error&&<p className="adc-feedback error" role="alert">{error}</p>}{message&&<p className="adc-feedback" role="status">{message}</p>}
+  <section className="adc-rule"><div><small>TURNOVER FORMULA</small><strong>(Deposit + Bonus) × Multiplier</strong><p>Each approved deposit receives its own turnover record.</p></div><div><small>QUALIFYING PROGRESS</small><strong>Net Loss Only</strong><p>Settled stake minus returned amount, minimum zero.</p></div><div><small>WITHDRAWAL LOCK</small><strong>Active / Queued</strong><p>Withdrawal is blocked while either status exists.</p></div></section>
+  <section className="adc-card adc-settings">
+   <div><h2>Turnover Rules</h2><p>Changes apply to new deposits only. Existing turnover snapshots remain unchanged.</p></div>
+   <label>Multiplier with bonus<input type="number" min="0" step="0.01" value={settings.turnover_multiplier_with_bonus} onChange={e=>setSettings({...settings,turnover_multiplier_with_bonus:Number(e.target.value)})}/></label>
+   <label>Multiplier without bonus<input type="number" min="0" step="0.01" value={settings.turnover_multiplier_without_bonus} onChange={e=>setSettings({...settings,turnover_multiplier_without_bonus:Number(e.target.value)})}/></label>
+   <label>Loss balance threshold (BDT)<input type="number" min="0" step="0.01" value={settings.loss_balance_threshold} onChange={e=>setSettings({...settings,loss_balance_threshold:Number(e.target.value)})}/></label>
+   <button type="button" disabled={saving||loading} onClick={()=>void saveSettings()}>{saving?'Saving…':'Save Turnover Rules'}</button>
+  </section>
+  <section className="adc-methods">
+   <div className="adc-section-heading"><div><h2>Payment Methods</h2><p>Create, edit, activate, reorder or archive methods</p></div><span>{methods.filter(m=>m.is_active&&!m.archived_at).length} active</span></div>
+   {loading?<p>Loading payment configuration…</p>:methods.map(m=><article className="adc-method-row" key={m.id}><div><b>{m.name}</b><small>{m.code} · BDT {m.min_amount}–{m.max_amount} · {m.bonus_enabled?m.bonus_percent+'% bonus':'No bonus'} · {m.is_active&&!m.archived_at?'Active':m.archived_at?'Archived':'Disabled'}</small></div><button type="button" onClick={()=>edit(m)}>Edit</button><button type="button" onClick={()=>void archive(m.id)} disabled={!!m.archived_at}>Archive</button></article>)}
+  </section>
+  <form className="adc-card adc-method-form" onSubmit={saveMethod}>
+   <h2>{form.id?'Edit Payment Method':'Add Payment Method'}</h2>
+   <div className="adc-form-grid">
+    <label>Method code<input required pattern="[a-z0-9][a-z0-9_-]{1,39}" value={form.code} onChange={e=>setForm({...form,code:e.target.value})} placeholder="bkash"/></label>
+    <label>Player-visible name<input required minLength={2} value={form.name} onChange={e=>setForm({...form,name:e.target.value})} placeholder="bKash"/></label>
+    <label>Minimum amount<input required type="number" min="1" step="0.01" value={form.min_amount} onChange={e=>setForm({...form,min_amount:e.target.value})}/></label>
+    <label>Maximum amount<input required type="number" min="1" step="0.01" value={form.max_amount} onChange={e=>setForm({...form,max_amount:e.target.value})}/></label>
+    <label>Bonus percentage<input type="number" min="0" max="500" step="0.01" value={form.bonus_percent} onChange={e=>setForm({...form,bonus_percent:e.target.value})}/></label>
+    <label>Bonus maximum (BDT)<input type="number" min="0" step="0.01" value={form.bonus_max_amount} onChange={e=>setForm({...form,bonus_max_amount:e.target.value})}/></label>
+    <label>Display order<input type="number" step="1" value={form.sort_order} onChange={e=>setForm({...form,sort_order:e.target.value})}/></label>
+   </div>
+   <label className="adc-wide">Player payment instructions<textarea maxLength={2000} rows={3} value={form.instructions} onChange={e=>setForm({...form,instructions:e.target.value})} placeholder="Payment account and transfer instructions"/></label>
+   <div className="adc-toggle-row"><label><input type="checkbox" checked={form.bonus_enabled} onChange={e=>setForm({...form,bonus_enabled:e.target.checked})}/> Enable bonus</label><label><input type="checkbox" checked={form.is_active} onChange={e=>setForm({...form,is_active:e.target.checked})}/> Active for players</label></div>
+   <div className="adc-form-actions"><button type="submit" disabled={saving}>{saving?'Saving…':'Save Method'}</button><button type="button" onClick={()=>setForm(blank)}>Clear</button></div>
+  </form>
+ </AdminShell>;
 }
