@@ -63,7 +63,7 @@ Primary branch: `main`
 - [x] Fixed bottom navigation with Home, Games, Jackpot and a conditional fourth item.
 - [x] Signed in: fourth item is Profile.
 - [x] Signed out: fourth item is Login.
-- [ ] Implement the Profile destination route; current `/profile/` destination is not yet built.
+- [x] Implement the Profile destination route at `/User/Account/Profiles/` with UI components and separate stylesheets.
 - [ ] Implement Games and Jackpot destinations/sections; current links point to `/#games` and `/#jackpot`, but those sections are not yet present.
 - [ ] Verify all navigation destinations and mobile safe-area behavior on the deployed site.
 
@@ -71,6 +71,37 @@ Primary branch: `main`
 - [x] Commit landing shell, header, footer, auth-state hook and responsive styling directly to `main`.
 - [x] Update this roadmap with implementation status and dependencies for each function.
 - [ ] Verify latest GitHub Actions build and Pages deployment before declaring the landing page live.
+
+## Profile Page UI — `/User/Account/Profiles/`
+
+### Route and layout
+- [x] Create the App Router route at `app/User/Account/Profiles/page.tsx`.
+- [x] Create the Profile page composition in `components/profile/ProfilePage.tsx`.
+- [x] Keep Profile page stylesheet separate from the global stylesheet.
+- [x] Reuse the shared bottom navigation; update its Profile link to this exact route and highlight Profile when active.
+
+### Separate components and styles
+- [x] `ProfileTopBar.tsx` + `ProfileTopBar.css`: back navigation and page title.
+- [x] `PlayerCard.tsx` + `PlayerCard.css`: account identity and Game ID from the current session/profile.
+- [x] `LevelCard.tsx` + `LevelCard.css`: reserved player-level visual; no fabricated XP or level progress.
+- [x] `WalletOverview.tsx` + `WalletOverview.css`: Total Balance presentation; neutral placeholder until authoritative wallet read API exists.
+- [x] `WalletActions.tsx` + `WalletActions.css`: Deposit and Withdraw UI controls; intentionally disabled until secure wallet flows are implemented.
+- [x] `AccountShortcuts.tsx` + `AccountShortcuts.css`: Transactions, Bet History, Game History and Referral shortcuts; intentionally disabled until destination modules exist.
+- [x] `SettingsSection.tsx` + `SettingsSection.css`: grouped account, notification, security and preference rows.
+- [x] `SettingsRow.tsx` + `SettingsRow.css`: reusable separate setting-row component.
+- [x] `ProfilePage.css`: page-level responsive layout styles.
+- [x] Keep each component and its CSS in a separate file.
+
+### UI scope and safety
+- [x] Match the existing cool navy/cyan site theme and compact mobile-first sizing.
+- [x] Use real Game ID from the existing Supabase profile hook; do not invent user identity.
+- [x] Do not fabricate wallet balance, XP, notifications or transaction data.
+- [x] Keep not-yet-implemented actions visibly present but disabled; no fake backend actions.
+- [ ] Browser-test signed-in and signed-out access, route refresh and responsive layout.
+- [ ] Connect wallet balance, Deposit and Withdraw through Central Wallet APIs and secure backend flows.
+- [ ] Implement transactions, bet/game history and referral destinations.
+- [ ] Implement notification preferences, DND, security/password/session controls, language, sound and logout actions.
+- [ ] Add authorization/redirect behavior for signed-out visitors to the Profile route.
 
 ## Phase 02 — Central User System (Project 1)
 
