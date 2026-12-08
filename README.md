@@ -30,3 +30,7 @@ The central-user and gaming Supabase project roles must be confirmed before data
 - Forgot Password is deferred
 
 The current auth screens are UI-only and do not submit credentials to a backend.
+
+
+## Project roadmap
+See [ROADMAP.md](./ROADMAP.md) for the master roadmap, verified progress, and pending milestones.
