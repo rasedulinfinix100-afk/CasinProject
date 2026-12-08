@@ -1,18 +1,28 @@
+'use client';
+import { useEffect, useState } from 'react';
 import AdminShell from './AdminShell';
+import { supabase } from '../../lib/supabase';
 import './AdminDepositManagement.css';
-
-const rows = [
-  { id: '—', player: 'Awaiting backend connection', method: '—', amount: '—', reference: '—', submitted: '—', status: 'Pending' },
-];
-
-export default function AdminDepositManagement() {
-  return <AdminShell title="Deposit Management" subtitle="Review incoming deposit requests and their approval state." requireDepositAdmin>
-    <div className="adm-info"><b>BACKEND NOT CONNECTED</b><span>Safe UI scaffold only. No request is approved, rejected or credited from this screen yet.</span></div>
-    <section className="adm-stats"><article><small>Pending Requests</small><strong>—</strong></article><article><small>Approved Today</small><strong>—</strong></article><article><small>Rejected Today</small><strong>—</strong></article><article><small>Pending Amount</small><strong>৳ —</strong></article></section>
-    <section className="adm-card"><div className="adm-head"><div><h2>Deposit Requests</h2><p>Approval must be idempotent and ledger-backed.</p></div><span>BDT</span></div>
-      <div className="adm-filters"><input aria-label="Search deposits" placeholder="Search Game ID / reference"/><select aria-label="Deposit status" defaultValue="all"><option value="all">All statuses</option><option>Pending</option><option>Approved</option><option>Rejected</option></select></div>
-      <div className="adm-table-wrap"><table><thead><tr><th>Player</th><th>Method</th><th>Amount</th><th>Reference</th><th>Submitted</th><th>Status</th><th>Action</th></tr></thead><tbody>{rows.map(row=><tr key={row.id}><td>{row.player}</td><td>{row.method}</td><td>{row.amount}</td><td>{row.reference}</td><td>{row.submitted}</td><td><span className="adm-status">{row.status}</span></td><td><button disabled>Review</button></td></tr>)}</tbody></table></div>
-      <p className="adm-footnote">No live deposit records are displayed. Connect the verified deposit API after the target backend schema is approved.</p>
-    </section>
-  </AdminShell>;
+type Deposit={id:string;user_id:string;method_name_snapshot:string;amount:number;payment_reference:string;sender_account:string;status:string;rejection_reason:string|null;created_at:string;bonus_amount_snapshot:number;profiles?:{game_id:string}|{game_id:string}[]|null};
+type Stats={pending:number;approved_today:number;rejected_today:number;pending_amount:number};
+export default function AdminDepositManagement(){
+ const [rows,setRows]=useState<Deposit[]>([]);const [stats,setStats]=useState<Stats>({pending:0,approved_today:0,rejected_today:0,pending_amount:0});
+ const [filter,setFilter]=useState('pending');const [search,setSearch]=useState('');const [loading,setLoading]=useState(true);const [busy,setBusy]=useState('');const [error,setError]=useState('');const [message,setMessage]=useState('');const [rejecting,setRejecting]=useState<Deposit|null>(null);const [reason,setReason]=useState('');
+ const load=async()=>{setLoading(true);setError('');const {data,error}=await supabase.functions.invoke('deposit-admin-review',{body:{action:'list',status:filter}});if(error||data?.error){setError(data?.error??error?.message??'Could not load deposit requests');setLoading(false);return;}setRows(data.requests??[]);setStats(data.stats??stats);setLoading(false);};
+ useEffect(()=>{void load();},[filter]);
+ const review=async(row:Deposit,decision:'approve'|'reject',why?:string)=>{setBusy(row.id);setError('');setMessage('');const {data,error}=await supabase.functions.invoke('deposit-admin-review',{body:{action:'review',deposit_id:row.id,decision,reason:why}});if(error||data?.error){setError(data?.error??error?.message??'Review failed');}else{setMessage(decision==='approve'?'Deposit approved and wallet credited atomically.':'Deposit rejected.');setRejecting(null);setReason('');await load();}setBusy('');};
+ const filtered=rows.filter(r=>{const profile=Array.isArray(r.profiles)?r.profiles[0]:r.profiles;const hay=(profile?.game_id??'')+' '+r.payment_reference+' '+r.sender_account+' '+r.method_name_snapshot;return hay.toLowerCase().includes(search.toLowerCase());});
+ const money=(n:number)=>'৳ '+Number(n||0).toLocaleString('en-BD',{minimumFractionDigits:2,maximumFractionDigits:2});
+ return <AdminShell title="Deposit Management" subtitle="Review deposit requests, verify payment references and process credits." requireDepositAdmin>
+  <div className="adm-info"><b>LIVE DEPOSIT QUEUE</b><span>Approval credits the Central Wallet ledger and creates a separate turnover record in one database transaction.</span></div>
+  {error&&<p className="adm-feedback error" role="alert">{error}</p>}{message&&<p className="adm-feedback" role="status">{message}</p>}
+  <section className="adm-stats"><article><small>Pending Requests</small><strong>{stats.pending}</strong></article><article><small>Approved Today</small><strong>{stats.approved_today}</strong></article><article><small>Rejected Today</small><strong>{stats.rejected_today}</strong></article><article><small>Pending Amount</small><strong>{money(stats.pending_amount)}</strong></article></section>
+  <section className="adm-card"><div className="adm-head"><div><h2>Deposit Requests</h2><p>Only pending requests can be approved or rejected.</p></div><span>BDT</span></div>
+   <div className="adm-filters"><input aria-label="Search deposits" placeholder="Search Game ID / reference / sender" value={search} onChange={e=>setSearch(e.target.value)}/><select aria-label="Deposit status" value={filter} onChange={e=>setFilter(e.target.value)}><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="all">All statuses</option></select></div>
+   <div className="adm-table-wrap"><table><thead><tr><th>Player</th><th>Method</th><th>Amount</th><th>Reference / Sender</th><th>Submitted</th><th>Status</th><th>Action</th></tr></thead><tbody>
+    {loading?<tr><td colSpan={7}>Loading deposit requests…</td></tr>:filtered.length===0?<tr><td colSpan={7}>No matching deposit requests.</td></tr>:filtered.map(row=>{const profile=Array.isArray(row.profiles)?row.profiles[0]:row.profiles;return <tr key={row.id}><td>{profile?.game_id??row.user_id.slice(0,8)}</td><td>{row.method_name_snapshot}</td><td>{money(row.amount)}{Number(row.bonus_amount_snapshot)>0&&<small className="adm-subline">Bonus {money(Number(row.bonus_amount_snapshot))}</small>}</td><td>{row.payment_reference}<small className="adm-subline">{row.sender_account}</small></td><td>{new Date(row.created_at).toLocaleString()}</td><td><span className="adm-status">{row.status}</span>{row.rejection_reason&&<small className="adm-subline">{row.rejection_reason}</small>}</td><td>{row.status==='pending'?<div className="adm-actions"><button disabled={!!busy} onClick={()=>void review(row,'approve')}>{busy===row.id?'…':'Approve'}</button><button disabled={!!busy} onClick={()=>{setRejecting(row);setReason('');}}>Reject</button></div>:'—'}</td></tr>})}
+   </tbody></table></div><p className="adm-footnote">All review actions are server-authorized, row-locked and idempotent. A repeated approval cannot credit twice.</p>
+  </section>
+  {rejecting&&<div className="adm-modal-backdrop"><section className="adm-reject-modal" role="dialog" aria-modal="true" aria-labelledby="adm-reject-title"><h2 id="adm-reject-title">Reject Deposit</h2><p>Request: {rejecting.payment_reference} · {money(rejecting.amount)}</p><label>Reason (required)<textarea rows={3} minLength={3} maxLength={500} value={reason} onChange={e=>setReason(e.target.value)} placeholder="Explain why this deposit is rejected"/></label><div><button disabled={busy===rejecting.id||reason.trim().length<3} onClick={()=>void review(rejecting,'reject',reason.trim())}>{busy===rejecting.id?'Processing…':'Confirm Reject'}</button><button onClick={()=>setRejecting(null)}>Cancel</button></div></section></div>}
+ </AdminShell>;
 }
