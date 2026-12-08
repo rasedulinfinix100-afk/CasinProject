@@ -20,6 +20,8 @@ Primary branch: `main`
 - Each frontend component is maintained in a separate file.
 - Signup fields: mobile number, password, confirm password. Backend generates unique Game ID in the format `GiD` + nine digits.
 - Login identifier: mobile number or Game ID, with password.
+- Bangladesh mobile normalization: login and signup accept local `01...`, national `1...`, country-code `8801...`, or international `+8801...` input and normalize to canonical `+8801...`; the UI displays `+88` as the default prefix for mobile entry.
+- Login and Signup screens use a form-only layout with no marketing copy or decorative header/footer text.
 - Forgot Password is deferred.
 - Security/audit logs must not contain passwords, OTPs, access tokens or secrets. Keep essential financial/security audit records; avoid unnecessary log queries.
 
@@ -49,6 +51,8 @@ Primary branch: `main`
 - [x] Add mobile-number/password login UI integration; live authentication test remains pending.
 - [x] Implement and deploy Game ID + password Edge Function; service-role key remains server-side.
 - [ ] Test duplicate mobile, Game ID uniqueness, invalid credentials, session refresh and account isolation using a test account (no phone verification/SMS).
+- [x] Simplify Login/Signup UI and apply the refreshed navy-blue/cyan color system.
+- [x] Add shared Bangladesh phone normalization and default +88 prefix to both account forms.
 
 ## Phase 03 — Universal Gaming Bridge
 
@@ -92,8 +96,7 @@ Primary branch: `main`
 
 ## Current verified status
 
-- Next.js App Router routes, including `/User/Account/login/` and `/User/Account/signup/`, and root `components/`, `lib/`, and `styles/` structure are committed to `main`; static export build/deployment verification for the latest route change remains pending.
-- GitHub Actions Run #4: the earlier Vite build/deploy succeeded; no Next.js deployment has yet been verified.
+- Account UI changes (minimal form-only presentation, refreshed navy/cyan colors, shared Bangladesh phone normalization and default +88 prefix) are committed to `main`; CI/deployment and live auth testing remain to be verified.
+- Next.js App Router routes: `/User/Account/login/` and `/User/Account/signup/`.
 - Authentication policy: no SMS/OTP for signup or login. Supabase Phone Confirmation still needs dashboard verification.
-- Supabase Project 1 is ACTIVE_HEALTHY. Phase 02 created `public.profiles` with RLS and deployed `auth-gid-login` Edge Function (verify_jwt=false; handler validates input and delegates password verification to Supabase Auth).\n- Supabase security advisor reports a pre-existing exposed `public.rls_auto_enable()` SECURITY DEFINER function warning; not modified.
-- Central profile migration and `auth-gid-login` Edge Function are deployed; real signup/login verification is still pending.
+- Supabase Project 1 is ACTIVE_HEALTHY. Central profile migration and `auth-gid-login` Edge Function are deployed; real signup/login verification is still pending.
