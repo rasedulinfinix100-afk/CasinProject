@@ -39,6 +39,7 @@ as $$
 declare
   candidate_game_id text;
   attempt integer := 0;
+  inserted_game_id text;
 begin
   if new.phone is null or length(trim(new.phone)) = 0 then
     raise exception 'A phone number is required to create a CasinProject profile';
@@ -46,19 +47,17 @@ begin
 
   loop
     candidate_game_id := 'GiD' || lpad(floor(random() * 1000000000)::bigint::text, 9, '0');
-    exit when not exists (
-      select 1
-      from public.profiles p
-      where p.game_id = candidate_game_id
-    );
+    insert into public.profiles (id, phone, game_id)
+    values (new.id, new.phone, candidate_game_id)
+    on conflict (game_id) do nothing
+    returning game_id into inserted_game_id;
+
+    exit when inserted_game_id is not null;
     attempt := attempt + 1;
     if attempt >= 25 then
       raise exception 'Unable to allocate a unique Game ID';
     end if;
   end loop;
-
-  insert into public.profiles (id, phone, game_id)
-  values (new.id, new.phone, candidate_game_id);
 
   return new;
 end;
