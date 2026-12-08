@@ -17,8 +17,8 @@ export default function LandingPage() {
           <h1>Play bold.<br /><span>Play your way.</span></h1>
           <p className="hero-description">A fresh gaming experience built around you. Explore the games, enjoy the moment, and make every play count.</p>
           <div className="hero-actions">
-            <Link className="button button-primary button-large" href="/signup">Create account <span aria-hidden="true">↗</span></Link>
-            <Link className="button button-ghost button-large" href="/login">I already have an account</Link>
+            <Link className="button button-primary button-large" href="/User/Account/signup">Create account <span aria-hidden="true">↗</span></Link>
+            <Link className="button button-ghost button-large" href="/User/Account/login">I already have an account</Link>
           </div>
           <div className="trust-line"><span>●</span> Secure account experience <i /> Simple, clear gameplay</div>
         </div>
