@@ -8,6 +8,8 @@ const root = '/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/';
 const items = [
   { label: 'Overview', href: root, icon: 'grid' },
   { label: 'User Dashboard', href: root + 'User-dashboard/', icon: 'users' },
+  { label: 'Deposit Management', href: root + 'Deposit-management/', icon: 'down' },
+  { label: 'Deposit Control', href: root + 'Deposit-Control-Dashboard/', icon: 'shield' },
 ];
 
 function Icon({ name }: { name: string }) {
