@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import type { FormEvent } from 'react';
 import AuthLayout from './AuthLayout';
 import { supabase, supabaseConfigReady } from '../lib/supabase';
 
@@ -10,7 +11,7 @@ export default function LoginPage() {
   const [notice, setNotice] = useState('');
   const [loading, setLoading] = useState(false);
 
-  async function submit(event: React.FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setNotice('');
     if (!supabaseConfigReady) {
