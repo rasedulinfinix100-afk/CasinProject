@@ -10,9 +10,11 @@ permissions:
   pages: write
   id-token: write
 
+# Never cancel a live Pages deployment when another commit is pushed.
+# New builds wait in the same queue, preventing overlapping/cancelled publishes.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
