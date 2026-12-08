@@ -440,7 +440,7 @@ Function boundaries must remain separate; do not combine unrelated responsibilit
 
 ## Deposit Backend Implementation — 2026-12-09
 
-- [x] Apply reviewed and backed-up migrations for Deposit configuration, payment methods, wallet accounts, append-only ledger, deposit requests, per-deposit turnovers, turnover events and admin audit.
+- [x] Apply reviewed and backed-up migrations for Deposit configuration, payment methods, wallet accounts, append-only ledger, deposit requests, per-deposit turnovers, turnover events and admin audit; payment references are globally unique across all methods.
 - [x] Apply reviewed and backed-up privilege hardening: browser roles have no direct access; service-role direct writes to financial/config/audit tables are revoked, leaving audited SECURITY DEFINER RPCs as the write path.
 - [x] Add server-side RPCs for deposit creation, atomic review, admin authorization, withdrawal lock status and trusted turnover event processing.
 - [x] Deploy new Edge Functions: `deposit-admin-check`, `deposit-player-api`, `deposit-admin-control`, `deposit-admin-review`; all require JWT verification and verify the actual caller.
@@ -453,6 +453,6 @@ Function boundaries must remain separate; do not combine unrelated responsibilit
 - [ ] Integrate the trusted turnover event RPC with the separate Gaming Project 2 through the Universal Gaming Bridge; Project 2 remains unidentified/unconnected.
 - [ ] Implement actual withdrawal request processing and enforce the turnover lock atomically in that flow.
 - [ ] Configure real payment receiver instructions and enable approved methods; no external payment gateway/automatic payment verification is connected.
-- [ ] Verify the latest GitHub Pages build, Deposit route artifact checks and public live Deposit/Admin routes; latest workflow is still building/queued.
+- [x] GitHub Pages workflow Run #237 completed successfully for the current Deposit UI/route changes; Next.js static build, Deposit route artifact checks and Pages deployment all passed. Run #234 also independently passed the same Deposit route artifact checks and deploy.
 
-**Financial status:** The database and backend workflow are ready for configured manual deposit requests, but no method is active, no live deposit has been submitted, and no wallet has been credited. The existing Auth functions and non-Deposit Central User System remain unchanged.
+**Financial status:** The database and backend workflow are ready for configured manual deposit requests, but no method is active, no live deposit has been submitted, and no wallet has been credited. Four payment methods are disabled drafts; the owner must enter verified receiver instructions and activate them before players can submit a live request. The existing Auth functions and non-Deposit Central User System remain unchanged.
