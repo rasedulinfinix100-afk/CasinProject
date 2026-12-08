@@ -41,15 +41,19 @@ Primary branch: `main`
 ## Phase 02 — Central User System (Project 1)
 
 - [x] Audit project status, public tables, migrations, Edge Functions, publishable key availability and security issues.
-- [ ] Verify Supabase Phone Confirmation is disabled (SMS provider is not required).
+- [x] Remove dependency on Supabase Phone Provider/SMS for mobile-password signup and login; hosted email/password Auth uses an internal non-deliverable identity behind Edge Functions.
 - [x] Design and review user profile schema and unique Game ID generation.
 - [x] Save reviewed SQL migration to GitHub before execution.
 - [x] Create profile table, unique constraints, Game ID format constraint and owner-only SELECT RLS policy.
 - [x] Implement Auth user trigger to create profile and collision-safe Game ID.
-- [x] Connect Signup UI to phone/password signUp flow with no SMS/OTP prompt; actual signup test remains pending.
+- [x] Connect Signup UI to the `auth-mobile-signup` Edge Function; SMS/OTP is not used; live signup test remains pending.
 - [x] Record policy: phone number + password only; no SMS/OTP on signup or login.
-- [x] Add mobile-number/password login UI integration; live authentication test remains pending.
+- [x] Add mobile-number/Game-ID password login through `auth-account-login`; live authentication test remains pending.
 - [x] Implement and deploy Game ID + password Edge Function; service-role key remains server-side.
+- [x] Back up the original profile migration before changing the Auth identity model.
+- [x] Apply the reviewed migration to create profiles from internal Auth user metadata and enforce canonical Bangladesh mobile format.
+- [x] Deploy `auth-mobile-signup` and `auth-account-login`; both keep service-role credentials server-side.
+- [x] Route both account forms through the new Edge Functions and establish Supabase sessions from returned tokens.
 - [ ] Test duplicate mobile, Game ID uniqueness, invalid credentials, session refresh and account isolation using a test account (no phone verification/SMS).
 - [x] Simplify Login/Signup UI and apply the refreshed navy-blue/cyan color system.
 - [x] Add shared Bangladesh phone normalization and default +88 prefix to both account forms.
@@ -98,5 +102,5 @@ Primary branch: `main`
 
 - Account UI changes (minimal form-only presentation, refreshed navy/cyan colors, shared Bangladesh phone normalization and default +88 prefix) are committed to `main`; CI/deployment and live auth testing remain to be verified.
 - Next.js App Router routes: `/User/Account/login/` and `/User/Account/signup/`.
-- Authentication policy: no SMS/OTP for signup or login. Supabase Phone Confirmation still needs dashboard verification.
-- Supabase Project 1 is ACTIVE_HEALTHY. Central profile migration and `auth-gid-login` Edge Function are deployed; real signup/login verification is still pending.
+- Authentication policy: no SMS/OTP for signup or login; Supabase Phone Provider is no longer required by the new flow. Email identities are generated internally and are not shown to users.
+- Supabase Project 1 is ACTIVE_HEALTHY. The internal-email mobile-password migration and `auth-mobile-signup` / `auth-account-login` Edge Functions are deployed; real signup/login verification is still pending.
