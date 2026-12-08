@@ -4,6 +4,7 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import AuthLayout from './AuthLayout';
 import { supabase, supabaseConfigReady } from '../lib/supabase';
+import { normalizeBangladeshPhone } from '../lib/phone';
 
 export default function SignupPage() {
   const [mobile, setMobile] = useState('');
@@ -18,10 +19,10 @@ export default function SignupPage() {
     setNotice('');
     setGameId('');
     if (password !== confirm) { setNotice('Passwords do not match.'); return; }
-    if (!supabaseConfigReady) { setNotice('Signup is not configured yet. Please try again later.'); return; }
-    const phone = mobile.trim().replace(/[\s()-]/g, '');
-    if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
-      setNotice('Enter your mobile number in international format, for example +8801XXXXXXXXX.');
+    if (!supabaseConfigReady) { setNotice('Signup is temporarily unavailable.'); return; }
+    const phone = normalizeBangladeshPhone(mobile);
+    if (!phone) {
+      setNotice('Enter a valid Bangladesh mobile number.');
       return;
     }
     setLoading(true);
@@ -33,29 +34,32 @@ export default function SignupPage() {
           .from('profiles').select('game_id').eq('id', data.user.id).single();
         if (profileError) throw profileError;
         setGameId(profile.game_id);
-        setNotice('Account created successfully. Save your Game ID.');
+        setNotice('Account created successfully.');
       } else {
-        setNotice('Account created, but automatic sign-in is unavailable. Please check the account settings.');
+        setNotice('Account created. Automatic sign-in is unavailable.');
       }
     } catch (error) {
-      setNotice(error instanceof Error ? error.message : 'Unable to create account. Please try again.');
+      setNotice(error instanceof Error ? error.message : 'Unable to create account.');
     } finally {
       setLoading(false);
     }
   }
 
-  return <AuthLayout title="Create your account" subtitle="Register with your mobile number. No SMS or OTP is required.">
+  return <AuthLayout>
     <form className="auth-form" onSubmit={submit}>
       <label htmlFor="signup-mobile">Mobile number</label>
-      <input id="signup-mobile" type="tel" autoComplete="tel" value={mobile} onChange={(e) => setMobile(e.target.value)} placeholder="+8801XXXXXXXXX" required />
+      <div className="phone-field">
+        <span className="phone-prefix">+88</span>
+        <input id="signup-mobile" type="tel" inputMode="numeric" autoComplete="tel-national" value={mobile} onChange={(e) => setMobile(e.target.value)} placeholder="01XXXXXXXXX" required />
+      </div>
       <label htmlFor="signup-password">Password</label>
-      <input id="signup-password" type="password" autoComplete="new-password" minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="At least 8 characters" required />
+      <input id="signup-password" type="password" autoComplete="new-password" minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password" required />
       <label htmlFor="signup-confirm">Confirm password</label>
-      <input id="signup-confirm" type="password" autoComplete="new-password" minLength={8} value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder="Enter password again" required />
-      <button className="button button-primary button-submit" type="submit" disabled={loading}>{loading ? 'Please wait…' : 'Create account'} <span>↗</span></button>
+      <input id="signup-confirm" type="password" autoComplete="new-password" minLength={8} value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder="Confirm password" required />
+      <button className="button button-primary button-submit" type="submit" disabled={loading}>{loading ? 'Please wait…' : 'Create account'}</button>
       {notice && <p className="form-notice" role="status">{notice}</p>}
       {gameId && <div className="game-id-result"><span>Your Game ID</span><strong>{gameId}</strong></div>}
+      <p className="auth-switch">Already registered? <a href="/CasinProject/User/Account/login/">Log in</a></p>
     </form>
-    <p className="auth-switch">Already have an account? <a href="/CasinProject/User/Account/login/">Log in</a></p>
   </AuthLayout>;
 }
