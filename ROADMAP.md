@@ -418,3 +418,21 @@ Function boundaries must remain separate; do not combine unrelated responsibilit
 - Next.js App Router routes: `/User/Account/login/` and `/User/Account/signup/`.
 - Authentication policy: no SMS/OTP for signup or login; Supabase Phone Provider is no longer required by the new flow. Email identities are generated internally and are not shown to users.
 - Supabase Project 1 is ACTIVE_HEALTHY. The internal-email mobile-password migration and `auth-mobile-signup` / `auth-account-login` Edge Functions are deployed. One real account's profile/Game ID and successful password-login Auth event were verified; broader duplicate-user, invalid-password, session-refresh and isolation tests remain pending.
+
+
+## Deposit Admin Authorization — 2026-12-09
+
+- [x] Verify the owner-designated account by matching the supplied mobile number to the existing `public.profiles` row and its Auth-linked UUID.
+- [x] Assign only Game ID `GiD950145264` the active `main_admin` role, scoped exclusively to Deposit Management and Deposit Control.
+- [x] Create `public.deposit_admin_roles` with a single-active-Main-Admin constraint and RLS enabled.
+- [x] Revoke browser-role access (`PUBLIC`, `anon`, `authenticated`); allow trusted server-side service-role access only.
+- [x] Save reviewed migration at `supabase/migrations/20261209120000_create_deposit_admin_roles.sql` and preserve exact SQL backup at `supabase/backups/20261209120000_create_deposit_admin_roles.backup.sql`.
+- [x] Apply migration `create_deposit_admin_roles` to Central User System project `fvoufgrczbtjryguyekk`; verify the active role row and RLS state.
+- [x] Deploy `deposit-admin-check` Edge Function with JWT verification enabled; it validates the caller's Auth user and checks the Deposit-only role using server-side credentials.
+- [x] Add client route gating to Deposit Management and Deposit Control; unauthorized sessions do not render the protected UI.
+- [ ] Verify the role-check endpoint with the owner's authenticated browser session and confirm unauthorized account denial.
+- [ ] Build Deposit configuration, request submission, approval/rejection, immutable wallet ledger and per-deposit turnover backend; enforce role checks independently in every mutating Edge Function.
+- [ ] Complete end-to-end financial, concurrency, idempotency, RLS isolation and withdrawal-lock tests before enabling live deposits.
+- [ ] Verify the GitHub Pages build/deployment for the latest Admin UI commits before declaring the changes live.
+
+**Scope safeguard:** The three existing Auth Edge Functions (`auth-account-login`, `auth-mobile-signup`, `auth-gid-login`) and all non-Deposit Central User System logic remain untouched by this Deposit Admin authorization work.
