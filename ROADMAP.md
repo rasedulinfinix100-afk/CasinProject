@@ -1,6 +1,6 @@
 # CasinProject — Master Roadmap
 
-Last reviewed: 2026-12-09
+Last reviewed: 2026-12-09 (deposit turnover rules and Edge Function boundaries reconfirmed)
 Repository: https://github.com/rasedulinfinix100-afk/CasinProject
 Primary branch: `main`
 
@@ -261,6 +261,19 @@ Primary branch: `main`
 - [ ] Connect the player Deposit page to the active methods and published rules configured by Admin; never keep a second hard-coded method/rule list in the frontend.
 - [ ] Keep each route, component and stylesheet in separate files and match the existing navy/cyan admin and player design systems.
 
+### Dedicated Supabase Edge Function entrypoints — approved source layout
+
+The following are separate function directories and separate `index.ts` entrypoints. They are planned source paths only; this does not mean the functions have been created, deployed or connected to a Supabase project.
+
+- [ ] `supabase/functions/player-deposit-create/index.ts` — authenticated player submits a deposit request; validate active method, method-specific min/max and required fields; do not credit wallet.
+- [ ] `supabase/functions/admin-deposit-methods/index.ts` — Main Admin reads and manages payment-method, limits, bonus and turnover configuration; enforce server-side role/permission checks and audit changes.
+- [ ] `supabase/functions/admin-deposit-review/index.ts` — Main Admin approves/rejects a pending deposit; perform idempotent state transition, authoritative wallet-ledger credit, bonus snapshot and per-deposit turnover creation atomically.
+- [ ] `supabase/functions/player-turnover-status/index.ts` — authenticated player reads only their own per-deposit turnover cards/status; no client-side writes.
+- [ ] `supabase/functions/process-turnover-event/index.ts` — trusted server-to-server processing of finalized qualifying bet settlements and authoritative wallet-balance threshold events; verify caller/event authenticity, deduplicate events and append immutable progress/clear history.
+- [ ] `supabase/functions/player-withdrawal-request/index.ts` — authenticated withdrawal request; server-side check of applicable Active/Queued turnover locks and other withdrawal rules before accepting a request.
+
+Function boundaries must remain separate; do not combine unrelated responsibilities into one `index.ts`. Shared validation/business logic may live in separately reviewed shared modules, but every deployed Edge Function keeps its own directory and entrypoint. Do not edit the existing `auth-mobile-signup`, `auth-account-login` or `auth-gid-login` functions for this work.
+
 ### Admin-managed deposit configuration
 - [ ] Admin can create, edit, enable/disable, reorder and archive deposit methods; configure the player-visible method name, instructions and required payment/reference fields.
 - [ ] Configure a minimum and maximum accepted deposit amount per method; enforce the same limits on the server when creating and approving deposits.
@@ -298,7 +311,7 @@ Primary branch: `main`
 - [ ] Frontend route/components and Edge Function source files may be prepared in the repository after architecture review; no SQL/migration execution, deployment, schema/RLS/function mutation or wallet operation is implied by this roadmap entry.
 - [ ] Central User System project `fvoufgrczbtjryguyekk` remains protected from modification under the standing safeguard. Do not deploy or mutate it unless the owner explicitly grants a specific, project-scoped exception; do not alter existing Auth/Profile/Wallet/Financial functions.
 - [ ] Gaming Project 2 is not yet identified/connected and must not be assumed to own the central wallet or deposit lifecycle.
-- [x] Owner confirmations (2026-12-09): turnover base is deposit + granted bonus; qualifying contribution is settled net loss (`stake − returned amount`, minimum zero); the active turnover is cleared when authoritative wallet balance falls below the configured threshold (e.g. ৳30).
+- [x] Owner confirmations (2026-12-09): turnover base is deposit + granted bonus; qualifying contribution is settled net loss (`stake − returned amount`, minimum zero); the active turnover is cleared when authoritative wallet balance falls below the configured threshold (e.g. ৳30). Reconfirmed by owner in this session.
 - [ ] Confirm whether Queued turnover is also withdrawal-blocking before backend implementation; the current requirement says withdrawals are blocked while any required turnover is Active or Queued, but this detail has not yet been separately confirmed.
 
 ## Personal Details Submission — `/User/Account/Profiles/Submit-Details/`
