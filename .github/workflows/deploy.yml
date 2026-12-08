@@ -40,8 +40,10 @@ jobs:
           test -s out/User/Account/signup/index.html
           test -s out/User/Account/Profiles/index.html
           test -s out/User/Account/Profiles/Submit-Details/index.html
+          test -s out/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/index.html
+          test -s out/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/User-dashboard/index.html
           test -f out/.nojekyll
-          echo "Verified homepage, custom 404, account routes, profile routes and .nojekyll."
+          echo "Verified homepage, custom 404, account, profile, Main Admin routes and .nojekyll."
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
