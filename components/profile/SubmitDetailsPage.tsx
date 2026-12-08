@@ -34,18 +34,29 @@ export default function SubmitDetailsPage() {
         router.replace('/User/Account/login/');
         return;
       }
-      const [{ data: profile, error: profileError }, { data: saved, error: detailsError }] = await Promise.all([
-        supabase.from('profiles').select('phone').eq('id', user.id).maybeSingle(),
-        supabase.from('user_account_details').select('full_name, phone, email, full_address, birth_date, submitted_at').eq('user_id', user.id).maybeSingle(),
-      ]);
+      const { data: profile, error: profileError } = await supabase
+        .from('profiles')
+        .select('phone, full_name, email, full_address, birth_date, submitted_at')
+        .eq('id', user.id)
+        .maybeSingle();
+
       if (!active) return;
-      if (profileError) setError('Unable to load the registered mobile number.');
-      else setPhone(profile?.phone ?? '');
-      if (detailsError && detailsError.code !== 'PGRST116' && detailsError.code !== '42P01') {
-        setError('Unable to load submitted details. Please try again later.');
+      if (profileError || !profile) {
+        setError('Unable to load your account profile. Please try again later.');
+      } else {
+        setPhone(profile.phone ?? '');
+        if (profile.full_name && profile.email && profile.full_address && profile.birth_date && profile.submitted_at) {
+          setDetails({
+            full_name: profile.full_name,
+            phone: profile.phone,
+            email: profile.email,
+            full_address: profile.full_address,
+            birth_date: profile.birth_date,
+            submitted_at: profile.submitted_at,
+          });
+        }
       }
       setUserId(user.id);
-      setDetails(saved ?? null);
       setLoading(false);
     };
     void load();
@@ -66,24 +77,36 @@ export default function SubmitDetailsPage() {
     setSaving(true);
     const form = new FormData(event.currentTarget);
     const payload = {
-      user_id: userId,
       full_name: String(form.get('full_name') ?? '').trim(),
       email: String(form.get('email') ?? '').trim().toLowerCase(),
       full_address: String(form.get('full_address') ?? '').trim(),
       birth_date: String(form.get('birth_date') ?? ''),
     };
-    const { error: insertError } = await supabase.from('user_account_details').insert(payload);
-    if (insertError) {
-      setError(insertError.code === '23505'
+
+    const { data: saved, error: updateError } = await supabase
+      .from('profiles')
+      .update(payload)
+      .eq('id', userId)
+      .is('full_name', null)
+      .select('full_name, phone, email, full_address, birth_date, submitted_at')
+      .maybeSingle();
+
+    if (updateError || !saved) {
+      setError(updateError?.message.includes('already been submitted')
         ? 'Your details have already been submitted. They cannot be changed.'
-        : 'Submission failed. Please check your information and try again.');
+        : 'Submission failed. Your details may already be locked; please reload the page.');
       setSaving(false);
       return;
     }
-    const { data: saved } = await supabase.from('user_account_details')
-      .select('full_name, phone, email, full_address, birth_date, submitted_at')
-      .eq('user_id', userId).maybeSingle();
-    setDetails(saved ?? { ...payload, phone, submitted_at: new Date().toISOString() });
+
+    setDetails({
+      full_name: saved.full_name,
+      phone: saved.phone,
+      email: saved.email,
+      full_address: saved.full_address,
+      birth_date: saved.birth_date,
+      submitted_at: saved.submitted_at,
+    });
     setSuccess('Your details have been submitted and locked successfully.');
     setSaving(false);
   }
