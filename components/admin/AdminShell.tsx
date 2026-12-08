@@ -59,5 +59,5 @@ export default function AdminShell({ children, title, subtitle, requireDepositAd
     </div>;
   }
 
-  return <div className="admin-shell"><AdminSidebar/><main className="admin-main"><header className="admin-topbar"><div><div className="admin-breadcrumb">CASINO / ADMIN</div><h1>{title}</h1><p>{subtitle}</p></div><div className="admin-topbar-right"><span className="admin-status-dot"/><span>Deposit Main Admin</span><b>MA</b></div></header><div className="admin-page-content">{children}</div><footer className="admin-footer">CASINO CONTROL CENTER <span>•</span> DEPOSIT ADMIN</footer></main></div>;
+  return <div className="admin-shell"><AdminSidebar/><main className="admin-main"><header className="admin-topbar"><div><div className="admin-breadcrumb">CASINO / ADMIN</div><h1>{title}</h1><p>{subtitle}</p></div><div className="admin-topbar-right"><span className="admin-status-dot"/><span>{requireDepositAdmin ? "Deposit Main Admin" : "Admin Workspace"}</span><b>MA</b></div></header><div className="admin-page-content">{children}</div><footer className="admin-footer">CASINO CONTROL CENTER <span>•</span> {requireDepositAdmin ? "DEPOSIT ADMIN" : "MAIN ADMIN UI PREVIEW"}</footer></main></div>;
 }
