@@ -38,12 +38,41 @@ Primary branch: `main`
 - [ ] Identify/connect the separate Supabase Gaming Project 2.
 - [ ] Add final deployment smoke test against the public Pages URL.
 
-## Landing Page — Header & Navigation\n\n- [x] Replace the Landing Page hero, marketing copy and game cards with a clean shell containing only the account-aware header and fixed bottom navigation.
-- [x] Add shared client auth-state/profile hook for header and footer; react to Supabase session changes and read the signed-in user's Game ID under profile RLS.
-- [x] Header: show brand and notification control for signed-in users, plus balance slot; show brand and Signup action for signed-out users.
-- [x] Footer: Home, Games, Jackpot and conditional Profile/Login navigation.
-- [ ] Connect the header balance display to the authoritative Central Wallet balance once the wallet table/read API is implemented; currently displays a neutral placeholder because Project 1 has no wallet/balance table.
-- [ ] Implement real notification feed and Games/Jackpot/Profile destination pages when those modules are built.\n\n## Phase 02 — Central User System (Project 1)
+## Landing Page — Header & Navigation
+
+### Landing page shell
+- [x] Remove the previous hero, marketing copy, game cards and promotional sections from `components/LandingPage.tsx`.
+- [x] Render the shared `SiteHeader` and `SiteFooter` from the landing page.
+- [x] Keep the landing content area intentionally empty until game/home modules are specified.
+
+### Shared authentication state
+- [x] Add `lib/useAccountState.ts` to read the current Supabase session on initial load.
+- [x] Subscribe to Supabase `onAuthStateChange` so header/footer react to sign-in and sign-out.
+- [x] Read the signed-in user's `profiles.game_id` under the existing profile RLS policy.
+- [ ] Verify auth-state behavior on a real browser across refresh, login, logout and expired-session refresh.
+
+### Header functions
+- [x] Left: show CASINO brand/logo.
+- [x] Signed in: show a notification-bell control.
+- [x] Signed out: hide the notification control and show Signup action on the right.
+- [x] Signed in: show a balance display location on the right.
+- [ ] Replace the current `৳—` placeholder with the authoritative Central Wallet balance after a wallet table/read API exists. Project 1 currently has no wallet/balance table; do not invent or hardcode a balance.
+- [ ] Connect the bell to a real notification feed/unread count; current click only displays “No new notifications”.
+
+### Footer functions
+- [x] Fixed bottom navigation with Home, Games, Jackpot and a conditional fourth item.
+- [x] Signed in: fourth item is Profile.
+- [x] Signed out: fourth item is Login.
+- [ ] Implement the Profile destination route; current `/profile/` destination is not yet built.
+- [ ] Implement Games and Jackpot destinations/sections; current links point to `/#games` and `/#jackpot`, but those sections are not yet present.
+- [ ] Verify all navigation destinations and mobile safe-area behavior on the deployed site.
+
+### Landing page delivery
+- [x] Commit landing shell, header, footer, auth-state hook and responsive styling directly to `main`.
+- [x] Update this roadmap with implementation status and dependencies for each function.
+- [ ] Verify latest GitHub Actions build and Pages deployment before declaring the landing page live.
+
+## Phase 02 — Central User System (Project 1)
 
 - [x] Audit project status, public tables, migrations, Edge Functions, publishable key availability and security issues.
 - [x] Remove dependency on Supabase Phone Provider/SMS for mobile-password signup and login; hosted email/password Auth uses an internal non-deliverable identity behind Edge Functions.
@@ -51,9 +80,9 @@ Primary branch: `main`
 - [x] Save reviewed SQL migration to GitHub before execution.
 - [x] Create profile table, unique constraints, Game ID format constraint and owner-only SELECT RLS policy.
 - [x] Implement Auth user trigger to create profile and collision-safe Game ID.
-- [x] Connect Signup UI to the `auth-mobile-signup` Edge Function; SMS/OTP is not used; live signup test remains pending.
+- [x] Connect Signup UI to the `auth-mobile-signup` Edge Function; SMS/OTP is not used; a real account was created and its profile/Game ID was verified.
 - [x] Record policy: phone number + password only; no SMS/OTP on signup or login.
-- [x] Add mobile-number/Game-ID password login through `auth-account-login`; live authentication test remains pending.
+- [x] Add mobile-number/Game-ID password login through `auth-account-login`; a successful Auth login event and HTTP 200 were verified for the created account.
 - [x] Implement and deploy Game ID + password Edge Function; service-role key remains server-side.
 - [x] Back up the original profile migration before changing the Auth identity model.
 - [x] Apply the reviewed migration to create profiles from internal Auth user metadata and enforce canonical Bangladesh mobile format.
@@ -110,4 +139,4 @@ Primary branch: `main`
 - Account UI changes (compact form-only presentation, cool midnight-navy/cyan palette, shared Bangladesh phone normalization and default +88 prefix) are committed to `main`. The branded custom 404 route, non-cancelling queued Pages deployment workflow, and account-aware landing header/footer shell are committed; latest CI/deployment verification is pending.
 - Next.js App Router routes: `/User/Account/login/` and `/User/Account/signup/`.
 - Authentication policy: no SMS/OTP for signup or login; Supabase Phone Provider is no longer required by the new flow. Email identities are generated internally and are not shown to users.
-- Supabase Project 1 is ACTIVE_HEALTHY. The internal-email mobile-password migration and `auth-mobile-signup` / `auth-account-login` Edge Functions are deployed; real signup/login verification is still pending.
+- Supabase Project 1 is ACTIVE_HEALTHY. The internal-email mobile-password migration and `auth-mobile-signup` / `auth-account-login` Edge Functions are deployed. One real account's profile/Game ID and successful password-login Auth event were verified; broader duplicate-user, invalid-password, session-refresh and isolation tests remain pending.
