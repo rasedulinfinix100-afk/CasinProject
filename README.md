@@ -14,8 +14,8 @@ Casino website built with **Next.js App Router**, TypeScript and Supabase.
 ## Routes
 
 - `/` — Landing page
-- `/login/` — Login with mobile number or Game ID + password
-- `/signup/` — Signup with mobile number + password + confirmation
+- `/User/Account/login/` — Login with mobile number or Game ID + password
+- `/User/Account/signup/` — Signup with mobile number + password + confirmation
 
 Signup and login do not require SMS or OTP. Supabase Phone Confirmation must be disabled for this policy to work. Phone ownership is therefore not verified.
 
