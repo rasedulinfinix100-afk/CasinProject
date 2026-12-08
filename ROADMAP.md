@@ -52,6 +52,7 @@ Primary branch: `main`
 - [x] Implement and deploy Game ID + password Edge Function; service-role key remains server-side.
 - [x] Back up the original profile migration before changing the Auth identity model.
 - [x] Apply the reviewed migration to create profiles from internal Auth user metadata and enforce canonical Bangladesh mobile format.
+- [x] Fix a phone regex escaping defect found from the first live signup attempt; corrected the profile constraint and auth trigger to match +880 mobile values.
 - [x] Deploy `auth-mobile-signup` and `auth-account-login`; both keep service-role credentials server-side.
 - [x] Route both account forms through the new Edge Functions and establish Supabase sessions from returned tokens.
 - [ ] Test duplicate mobile, Game ID uniqueness, invalid credentials, session refresh and account isolation using a test account (no phone verification/SMS).
