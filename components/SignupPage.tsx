@@ -27,17 +27,20 @@ export default function SignupPage() {
     }
     setLoading(true);
     try {
-      const { data, error } = await supabase.auth.signUp({ phone, password });
+      const { data, error } = await supabase.functions.invoke('auth-mobile-signup', {
+        body: { phone, password },
+      });
       if (error) throw error;
-      if (data.session && data.user) {
-        const { data: profile, error: profileError } = await supabase
-          .from('profiles').select('game_id').eq('id', data.user.id).single();
-        if (profileError) throw profileError;
-        setGameId(profile.game_id);
-        setNotice('Account created successfully.');
-      } else {
-        setNotice('Account created. Automatic sign-in is unavailable.');
+      if (!data?.access_token || !data?.refresh_token || !data?.game_id) {
+        throw new Error('Account created, but session setup failed. Please log in.');
       }
+      const { error: sessionError } = await supabase.auth.setSession({
+        access_token: data.access_token,
+        refresh_token: data.refresh_token,
+      });
+      if (sessionError) throw sessionError;
+      setGameId(data.game_id);
+      setNotice('Account created successfully.');
     } catch (error) {
       setNotice(error instanceof Error ? error.message : 'Unable to create account.');
     } finally {
