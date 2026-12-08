@@ -120,6 +120,22 @@ Primary branch: `main`
 - [ ] Implement notification preferences, DND, security/password/session controls, language, sound and logout actions.
 - [ ] Add authorization/redirect behavior for signed-out visitors to the Profile route.
 
+## Deposit Page UI — `/User/Wallets/Deposit/`
+
+### BDT-only deposit interface
+- [x] Add the dedicated Deposit route under `app/User/Wallets/Deposit/`.
+- [x] Build a mobile-first Fiat/BDT-only layout based on the supplied reference; omit Crypto entirely.
+- [x] Add reusable deposit-method cards with temporary visual entries for Nagad, bKash, bKash- and upay.
+- [x] Add amount entry with 100–50,000 BDT visual bounds and preset amount buttons.
+- [x] Add illustrative +180% bonus preview and Bonus Details modal; clearly mark bonus values/rules as UI-only.
+- [x] Add transfer/order-ID guidance and protected-payment visual treatment.
+- [x] Link the Profile Deposit action to the new Deposit route.
+- [ ] Replace temporary method list with Admin Panel-managed active methods, labels, ordering and payment instructions.
+- [ ] Replace illustrative bonus rate with Admin Panel-managed bonus campaigns, eligibility, limits and calculation rules.
+- [ ] Implement secure deposit order creation, payment initiation, reference/Order ID validation and status reconciliation through backend functions.
+- [ ] Connect authoritative wallet ledger credit only after verified payment; no client-side balance mutation.
+- [ ] Test method availability, amount validation, duplicate Order ID handling, bonus eligibility and deposit lifecycle.
+
 ## Personal Details Submission — `/User/Account/Profiles/Submit-Details/`
 
 ### UI and navigation
