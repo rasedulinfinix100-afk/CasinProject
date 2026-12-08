@@ -7,7 +7,8 @@ Primary branch: `main`
 ## Project architecture decisions
 
 - Frontend hosting: GitHub Pages (static site).
-- Frontend framework: Next.js App Router + TypeScript (`app/` directory).\n- Hosting: GitHub Pages using Next.js static export (`output: 'export'`) with repository `basePath`; server-only Next.js features are not used on GitHub Pages. Backend operations use Supabase Edge Functions.
+- Frontend framework: Next.js App Router + TypeScript (`app/` directory).
+- Hosting: GitHub Pages using Next.js static export (`output: 'export'`) with repository `basePath`; server-only Next.js features are not used on GitHub Pages. Backend operations use Supabase Edge Functions.
 - Backend: Supabase Edge Functions; each function entrypoint is named `index.ts`.
 - Supabase Project 1 (Central User System): `fvoufgrczbtjryguyekk` — confirmed by the project owner on 2026-12-09.
 - Supabase Project 2 (Gaming System): separate project; not yet connected/identified.
@@ -29,14 +30,16 @@ Primary branch: `main`
 - [x] Add GitHub Pages workflow.
 - [x] Add environment example and project documentation.
 - [ ] Rebuild Landing, Signup and Login pages using Next.js App Router and separate reusable components.
-- [x] Initial GitHub Pages deployment succeeded with the temporary Vite scaffold (Run #4).\n- [ ] Verify Next.js static export build and GitHub Pages deployment after framework migration.
+- [x] Initial GitHub Pages deployment succeeded with the temporary Vite scaffold (Run #4).
+- [ ] Verify Next.js static export build and GitHub Pages deployment after framework migration.
 - [x] Confirm Supabase Project 1: `fvoufgrczbtjryguyekk`.
 - [ ] Identify/connect the separate Supabase Gaming Project 2.
 - [ ] Add final deployment smoke test against the public Pages URL.
 
 ## Phase 02 — Central User System (Project 1)
 
-- [x] Audit project status, public tables, migrations, Edge Functions, publishable key availability and security issues.\n- [ ] Verify/enable Phone Auth provider and SMS confirmation settings (dashboard/provider configuration still required).
+- [x] Audit project status, public tables, migrations, Edge Functions, publishable key availability and security issues.
+- [ ] Configure and verify password-based Phone Auth with Phone Confirmation disabled; SMS provider is not required.
 - [x] Design and review user profile schema and unique Game ID generation.
 - [x] Save reviewed SQL migration to GitHub before execution.
 - [x] Create profile table, unique constraints, Game ID format constraint and owner-only SELECT RLS policy.
@@ -45,7 +48,7 @@ Primary branch: `main`
 - [ ] Confirm phone verification/SMS requirements and configure provider only when credentials and user policy are available.
 - [ ] Implement and test mobile-number login.
 - [x] Implement and deploy Game ID + password Edge Function; service-role key remains server-side.
-- [ ] Test duplicate mobile, Game ID uniqueness, invalid credentials, session refresh and account isolation with a verified test phone account.
+- [ ] Test duplicate mobile, Game ID uniqueness, invalid credentials, session refresh and account isolation using a test account (no phone verification/SMS).
 
 ## Phase 03 — Universal Gaming Bridge
 
@@ -91,5 +94,6 @@ Primary branch: `main`
 
 - Initial Vite frontend and deployment workflow are committed to `main`; migration to Next.js App Router is now required and pending.
 - GitHub Actions Run #4: build job SUCCESS; deploy job SUCCESS.
+- Authentication requirement clarified: no SMS/OTP for signup or login; Supabase Phone Confirmation must be disabled and verified before live auth testing.
 - Supabase Project 1 is ACTIVE_HEALTHY. Phase 02 created `public.profiles` with RLS and deployed `auth-gid-login` Edge Function (verify_jwt=false; handler validates input and delegates password verification to Supabase Auth).\n- Supabase security advisor reports a pre-existing exposed `public.rls_auto_enable()` SECURITY DEFINER function warning; not modified.
 - Auth/database/backend implementation has not yet been deployed.
