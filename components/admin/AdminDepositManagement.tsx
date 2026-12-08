@@ -6,7 +6,7 @@ const rows = [
 ];
 
 export default function AdminDepositManagement() {
-  return <AdminShell title="Deposit Management" subtitle="Review incoming deposit requests and their approval state.">
+  return <AdminShell title="Deposit Management" subtitle="Review incoming deposit requests and their approval state." requireDepositAdmin>
     <div className="adm-info"><b>BACKEND NOT CONNECTED</b><span>Safe UI scaffold only. No request is approved, rejected or credited from this screen yet.</span></div>
     <section className="adm-stats"><article><small>Pending Requests</small><strong>—</strong></article><article><small>Approved Today</small><strong>—</strong></article><article><small>Rejected Today</small><strong>—</strong></article><article><small>Pending Amount</small><strong>৳ —</strong></article></section>
     <section className="adm-card"><div className="adm-head"><div><h2>Deposit Requests</h2><p>Approval must be idempotent and ledger-backed.</p></div><span>BDT</span></div>
