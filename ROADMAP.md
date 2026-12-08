@@ -72,6 +72,10 @@ Primary branch: `main`
 - [x] Update this roadmap with implementation status and dependencies for each function.
 - [ ] Verify latest GitHub Actions build and Pages deployment before declaring the landing page live.
 
+### Account row visual refinement
+- [x] Keep "Your Account", Game ID text and chevron in normal non-link styling (no purple/visited color and no underline).
+- [x] Preserve the full row as a clickable link to Submit-Details.
+
 ## Profile Page UI — `/User/Account/Profiles/`
 
 ### Route and layout
