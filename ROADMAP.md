@@ -39,6 +39,26 @@ Primary branch: `main`
 - [ ] Identify/connect the separate Supabase Gaming Project 2.
 - [ ] Add final deployment smoke test against the public Pages URL.
 
+## Design System Audit — Global Color, Typography & Sizing
+
+### Current verified design tokens
+- [x] Inspect `styles/global.css` and record the existing foundation palette: background `#080F1D`, primary surface `#111C2E`, secondary surface `#18263B`, primary accent `#38BDF8`, accent variant `#168FC4`, muted text `#94A3B8`, and border `rgba(186,205,229,.16)`.
+- [x] Record current global typefaces: DM Sans for interface/body text and Space Grotesk for brand/display emphasis.
+- [x] Identify the shared navigation sizing baseline: site header min-height 62px (70px desktop); bottom navigation min-height 66px plus safe-area padding.
+- [ ] Audit every page/component stylesheet for hard-coded colors that diverge from the global navy/cyan palette; document justified exceptions.
+- [ ] Establish shared semantic CSS variables for text hierarchy, success/warning/error states, card/input surfaces, borders, focus rings and interactive states.
+- [ ] Establish a typography scale with explicit roles and sizes for page title, section title, card title, body, label, helper text and microcopy.
+- [ ] Establish spacing, radius, control-height and icon-size scales for compact mobile-first layouts.
+- [ ] Refactor page styles to consume shared tokens rather than introducing independent color systems.
+- [ ] Verify contrast, focus-visible states, reduced motion, 320px–desktop responsiveness and fixed-bottom-navigation safe areas.
+- [ ] Add a visual regression checklist and validate all pages against the approved reference screenshots.
+
+### Deposit page visual refinement
+- [x] Reduce Deposit page top bar, panel padding, method cards, input, preset buttons, bonus labels, guidance text and modal sizing for compact mobile presentation.
+- [x] Align Deposit page colors to the site's existing navy/cyan palette; remove the temporary green/teal page-wide cast and green success styling.
+- [x] Keep the temporary method/bonus content clearly marked as UI preview only.
+- [ ] Browser-check the revised Deposit page at 320px, 360px, 390px and desktop widths.
+
 ## Deployment Reliability — Critical
 
 ### Verified cause
