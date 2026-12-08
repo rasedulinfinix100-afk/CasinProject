@@ -7,7 +7,7 @@ Primary branch: `main`
 ## Project architecture decisions
 
 - Frontend hosting: GitHub Pages (static site).
-- Frontend stack: React + TypeScript + Vite.
+- Frontend framework: Next.js App Router + TypeScript (`app/` directory).\n- Hosting: GitHub Pages using Next.js static export (`output: 'export'`) with repository `basePath`; server-only Next.js features are not used on GitHub Pages. Backend operations use Supabase Edge Functions.
 - Backend: Supabase Edge Functions; each function entrypoint is named `index.ts`.
 - Supabase Project 1 (Central User System): `fvoufgrczbtjryguyekk` — confirmed by the project owner on 2026-12-09.
 - Supabase Project 2 (Gaming System): separate project; not yet connected/identified.
@@ -25,11 +25,11 @@ Primary branch: `main`
 ## Phase 01 — Foundation & Architecture
 
 - [x] Confirm GitHub repository and main branch access.
-- [x] Add React, TypeScript and Vite project foundation.
+- [ ] Replace initial Vite scaffold with Next.js App Router foundation (`app/`, `next.config.ts`, Next scripts and static export).
 - [x] Add GitHub Pages workflow.
 - [x] Add environment example and project documentation.
-- [x] Create initial Landing, Signup and Login UI components.
-- [x] GitHub Actions build and Pages deployment succeeded (Run #4, 2026-12-09).
+- [ ] Rebuild Landing, Signup and Login pages using Next.js App Router and separate reusable components.
+- [x] Initial GitHub Pages deployment succeeded with the temporary Vite scaffold (Run #4).\n- [ ] Verify Next.js static export build and GitHub Pages deployment after framework migration.
 - [x] Confirm Supabase Project 1: `fvoufgrczbtjryguyekk`.
 - [ ] Identify/connect the separate Supabase Gaming Project 2.
 - [ ] Add final deployment smoke test against the public Pages URL.
@@ -89,7 +89,7 @@ Primary branch: `main`
 
 ## Current verified status
 
-- Frontend source and deployment workflow are committed to `main`.
+- Initial Vite frontend and deployment workflow are committed to `main`; migration to Next.js App Router is now required and pending.
 - GitHub Actions Run #4: build job SUCCESS; deploy job SUCCESS.
 - Supabase Project 1 is ACTIVE_HEALTHY. Phase 02 created `public.profiles` with RLS and deployed `auth-gid-login` Edge Function (verify_jwt=false; handler validates input and delegates password verification to Supabase Auth).\n- Supabase security advisor reports a pre-existing exposed `public.rls_auto_enable()` SECURITY DEFINER function warning; not modified.
 - Auth/database/backend implementation has not yet been deployed.
