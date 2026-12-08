@@ -58,6 +58,7 @@ Primary branch: `main`
 - [ ] Test duplicate mobile, Game ID uniqueness, invalid credentials, session refresh and account isolation using a test account (no phone verification/SMS).
 - [x] Simplify Login/Signup UI and apply the refreshed navy-blue/cyan color system.
 - [x] Add shared Bangladesh phone normalization and default +88 prefix to both account forms.
+- [x] Correct canonical Bangladesh international number from `+881...` to `+8801...` in frontend and both Auth Edge Functions after reviewing failed Signup request logs.
 
 ## Phase 03 — Universal Gaming Bridge
 
