@@ -1,6 +1,6 @@
 # CasinProject — Master Roadmap
 
-Last reviewed: 2026-12-09 (deposit turnover rules and Edge Function boundaries reconfirmed)
+Last reviewed: 2026-12-09 (deposit UI added; backend target/schema inspection completed)
 Repository: https://github.com/rasedulinfinix100-afk/CasinProject
 Primary branch: `main`
 
@@ -256,8 +256,8 @@ Primary branch: `main`
 **Owner-confirmed business rules (2026-12-09):** Required turnover = `(Deposit + granted Bonus) × applicable multiplier`; turnover progress receives only settled net-loss contribution (`Bet stake − returned amount`, minimum zero); while a turnover is Active, an authoritative wallet balance below the configured threshold (e.g. ৳30) clears that active turnover's remaining amount to zero. These are confirmed requirements, not implemented functionality.
 
 ### Required routes
-- [ ] Create Admin Deposit Management route at `/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Deposit-management/` with a request queue and explicit Pending, Approved and Rejected states.
-- [ ] Create Admin Deposit Control Dashboard route at `/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Deposit-Control-Dashboard/` with all deposit-method, amount-limit, bonus and turnover controls grouped in a clear ordered layout.
+- [x] Create Admin Deposit Management route at `/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Deposit-management/` with a request queue and explicit Pending, Approved and Rejected states (safe UI scaffold; live queue/actions pending backend).
+- [x] Create Admin Deposit Control Dashboard route at `/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Deposit-Control-Dashboard/` with deposit-method, amount-limit, bonus and turnover control sections (safe UI scaffold; persistence/enforcement pending backend).
 - [ ] Connect the player Deposit page to the active methods and published rules configured by Admin; never keep a second hard-coded method/rule list in the frontend.
 - [ ] Keep each route, component and stylesheet in separate files and match the existing navy/cyan admin and player design systems.
 
@@ -273,6 +273,17 @@ The following are separate function directories and separate `index.ts` entrypoi
 - [ ] `supabase/functions/player-withdrawal-request/index.ts` — authenticated withdrawal request; server-side check of applicable Active/Queued turnover locks and other withdrawal rules before accepting a request.
 
 Function boundaries must remain separate; do not combine unrelated responsibilities into one `index.ts`. Shared validation/business logic may live in separately reviewed shared modules, but every deployed Edge Function keeps its own directory and entrypoint. Do not edit the existing `auth-mobile-signup`, `auth-account-login` or `auth-gid-login` functions for this work.
+
+
+### Implementation safety review — 2026-12-09
+- [x] Confirm GitHub target is repository `rasedulinfinix100-afk/CasinProject`, branch `main`; no Git branch was created.
+- [x] Read-only inspect the connected Supabase organization/project list: only Central User Project `fvoufgrczbtjryguyekk` is currently available; the separately intended Gaming/Wallet backend project is not connected or identifiable from the current Supabase account.
+- [x] Read-only inspect Central User Project public schema: only `public.profiles` exists in the public schema; it contains identity/personal-detail columns and has RLS enabled. No wallet, ledger, deposit, withdrawal, bet-settlement or turnover tables were present in the inspected public schema.
+- [x] Read-only inspect deployed Central User Edge Functions: `auth-mobile-signup`, `auth-account-login`, and `auth-gid-login` are active. Their source/logic is out of scope and must remain unchanged.
+- [x] Add the Deposit Management and Deposit Control Dashboard frontend routes/components and sidebar links on `main`. These are clearly marked as preview scaffolds; no fabricated live records or financial actions are exposed.
+- [ ] Backend implementation and live integration remain blocked until the owner identifies/connects the dedicated Gaming/financial backend project and its verified schema/settlement source. Do not create speculative wallet tables or point new functions at Central User Project.
+- [ ] No SQL, migration, DDL/DML, Supabase Edge Function deployment, existing function modification, or wallet operation was performed in this implementation pass.
+- [ ] Before any live integration, confirm whether Queued turnover also blocks withdrawals; current proposed rule is to block while Active or Queued.
 
 ### Admin-managed deposit configuration
 - [ ] Admin can create, edit, enable/disable, reorder and archive deposit methods; configure the player-visible method name, instructions and required payment/reference fields.
