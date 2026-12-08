@@ -247,9 +247,9 @@ Primary branch: `main`
 - [x] Link the Profile Deposit action to the new Deposit route.
 - [ ] Replace temporary method list with Admin Panel-managed active methods, labels, ordering and payment instructions.
 - [ ] Replace illustrative bonus rate with Admin Panel-managed bonus campaigns, eligibility, limits and calculation rules.
-- [ ] Implement secure deposit order creation, payment initiation, reference/Order ID validation and status reconciliation through backend functions.
-- [ ] Connect authoritative wallet ledger credit only after verified payment; no client-side balance mutation.
-- [ ] Test method availability, amount validation, duplicate Order ID handling, bonus eligibility and deposit lifecycle.
+- [x] Implement authenticated deposit order creation, server-side method/amount/reference validation, per-user idempotency and pending status through `deposit-player-api`; external payment-gateway initiation is not connected (manual transfer instructions are admin-managed).
+- [x] Credit the Central Wallet only through the atomic Admin approval RPC; append immutable principal/bonus ledger rows and never mutate balance in the browser.
+- [x] Rollback-only SQL tests passed for approval, duplicate approval idempotency, rejection, bonus credit and per-deposit turnover creation; full authenticated browser/API tests remain pending.
 
 ## Deposit Management & Deposit Control — Admin + Player Turnover
 
@@ -258,19 +258,19 @@ Primary branch: `main`
 ### Required routes
 - [x] Create Admin Deposit Management route at `/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Deposit-management/` with a request queue and explicit Pending, Approved and Rejected states (safe UI scaffold; live queue/actions pending backend).
 - [x] Create Admin Deposit Control Dashboard route at `/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Deposit-Control-Dashboard/` with deposit-method, amount-limit, bonus and turnover control sections (safe UI scaffold; persistence/enforcement pending backend).
-- [ ] Connect the player Deposit page to the active methods and published rules configured by Admin; never keep a second hard-coded method/rule list in the frontend.
+- [x] Connect the player Deposit page to active Admin-managed methods, instructions, min/max and bonus configuration; no hard-coded payment method list or bonus rate remains.
 - [ ] Keep each route, component and stylesheet in separate files and match the existing navy/cyan admin and player design systems.
 
 ### Dedicated Supabase Edge Function entrypoints — approved source layout
 
 The following are separate function directories and separate `index.ts` entrypoints. They are planned source paths only; this does not mean the functions have been created, deployed or connected to a Supabase project.
 
-- [ ] `supabase/functions/player-deposit-create/index.ts` — authenticated player submits a deposit request; validate active method, method-specific min/max and required fields; do not credit wallet.
-- [ ] `supabase/functions/admin-deposit-methods/index.ts` — Main Admin reads and manages payment-method, limits, bonus and turnover configuration; enforce server-side role/permission checks and audit changes.
-- [ ] `supabase/functions/admin-deposit-review/index.ts` — Main Admin approves/rejects a pending deposit; perform idempotent state transition, authoritative wallet-ledger credit, bonus snapshot and per-deposit turnover creation atomically.
-- [ ] `supabase/functions/player-turnover-status/index.ts` — authenticated player reads only their own per-deposit turnover cards/status; no client-side writes.
-- [ ] `supabase/functions/process-turnover-event/index.ts` — trusted server-to-server processing of finalized qualifying bet settlements and authoritative wallet-balance threshold events; verify caller/event authenticity, deduplicate events and append immutable progress/clear history.
-- [ ] `supabase/functions/player-withdrawal-request/index.ts` — authenticated withdrawal request; server-side check of applicable Active/Queued turnover locks and other withdrawal rules before accepting a request.
+- [x] `deposit-player-api` — authenticated player config/create/history/withdrawal-lock API; server validates active method, amount limits, payment reference and sender account; no wallet credit on request.
+- [x] `deposit-admin-control` — Main Admin reads/creates/edits/activates/disables/archives methods, manages limits/bonus/turnover rules, and writes audit records; server-side role checks enforced.
+- [x] `deposit-admin-review` — Main Admin lists/reviews deposits; atomic row-locked approve/reject, immutable wallet-ledger credit, bonus snapshot and per-deposit turnover creation.
+- [x] `deposit-player-api` history action returns only the authenticated player's own deposits, wallet balance and separate turnover cards; no client-side writes.
+- [x] Add `deposit_process_turnover_event` SQL RPC restricted to `service_role`; deduplicates trusted settled-bet events, counts only positive net loss, clears active turnover below the configured threshold, and activates the next queued record. Gaming Project 2 / trusted bridge integration remains pending.
+- [ ] Implement a real withdrawal-request flow and enforce `deposit_withdrawal_lock_status` inside that request transaction; current player API can read the lock status, but no withdrawal request system exists yet.
 
 Function boundaries must remain separate; do not combine unrelated responsibilities into one `index.ts`. Shared validation/business logic may live in separately reviewed shared modules, but every deployed Edge Function keeps its own directory and entrypoint. Do not edit the existing `auth-mobile-signup`, `auth-account-login` or `auth-gid-login` functions for this work.
 
@@ -286,36 +286,36 @@ Function boundaries must remain separate; do not combine unrelated responsibilit
 - [ ] Before any live integration, confirm whether Queued turnover also blocks withdrawals; current proposed rule is to block while Active or Queued.
 
 ### Admin-managed deposit configuration
-- [ ] Admin can create, edit, enable/disable, reorder and archive deposit methods; configure the player-visible method name, instructions and required payment/reference fields.
-- [ ] Configure a minimum and maximum accepted deposit amount per method; enforce the same limits on the server when creating and approving deposits.
-- [ ] Configure bonus percentage and eligibility per method/campaign; calculate and snapshot the applicable bonus when a deposit is accepted.
-- [ ] Configure separate turnover multipliers for deposits with bonus and deposits without bonus.
-- [ ] Configure the loss-balance threshold (for example ৳30 or ৳50) at which the active turnover is cleared to zero; threshold is an Admin setting, not a hard-coded constant.
-- [ ] Publish only validated active configuration to the player Deposit page, including method availability, min/max amount and bonus percentage; show clear loading/error/unavailable states.
+- [x] Admin can create, edit, enable/disable, reorder and archive deposit methods; configure player-visible name, instructions and required payment/reference fields. Four draft methods (Nagad, bKash, bKash-, upay) are seeded disabled pending verified receiver instructions.
+- [x] Configure per-method minimum/maximum and enforce the same limits server-side during request creation; the request snapshots limits.
+- [x] Configure per-method bonus enablement, percentage and cap; calculate and snapshot bonus server-side at request creation.
+- [x] Configure separate bonus/no-bonus turnover multipliers; snapshot the selected multiplier per request.
+- [x] Configure the loss-balance threshold in Admin Control; the trusted event RPC reads the saved value and records observed balance/threshold when clearing.
+- [x] Publish validated active methods, instructions, limits and bonus values to the player Deposit page with loading/error/unavailable states.
 
 ### Deposit approval lifecycle
-- [ ] List deposit requests with user/Game ID, method, amount, payment reference, submission time and current status.
+- [x] List requests with Game ID, method, amount, reference, sender, submission time and status in Admin Management.
 - [ ] Support approve and reject actions with required reason on rejection, actor identity, timestamp and immutable audit history.
-- [ ] Enforce a server-side state machine and idempotency: only a Pending request can transition once to Approved or Rejected; retries must not double-credit the wallet or duplicate bonus/turnover records.
-- [ ] Credit the authoritative wallet and create the deposit's own turnover record atomically only after approval; never credit from the browser or trust client-submitted bonus/turnover values.
+- [x] Enforce row-locked Pending → Approved/Rejected transitions; duplicate review calls cannot double-credit or create duplicate turnover records.
+- [x] Atomic Admin approval credits principal/bonus through the Central Wallet ledger and creates one turnover record; all bonus/turnover values are server-calculated snapshots.
 
 ### Per-deposit turnover rules
-- [ ] Create a separate turnover record for every approved deposit; never merge the turnover requirement of a new deposit into an older deposit.
+- [x] Create one separate turnover record for every approved deposit.
 - [ ] Store the deposit amount, bonus amount, whether bonus was applied, the selected multiplier, required turnover, completed turnover, remaining turnover, status and configuration snapshot on that deposit's turnover record.
 - [x] Calculate required turnover using the full credited deposit value: `(approved deposit amount + granted bonus amount) × applicable multiplier`. The owner confirmed this rule on 2026-12-09; e.g. ৳100 deposit + ৳50 bonus = ৳150 × multiplier. Snapshot the values and multiplier per deposit.
-- [ ] Activate turnover records sequentially: a new deposit's turnover remains Queued while an earlier turnover is Active; activate the next eligible record only after the previous one is Completed or Cleared.
+- [x] Activate turnover sequentially; queued records activate after the prior record completes or is cleared.
 - [x] Count only the settled net loss of each qualifying bet toward turnover completion: `stake − returned amount`, floored at zero. Owner-confirmed examples (2026-12-09): ৳20 stake / ৳0 returned = ৳20 contribution; ৳20 stake / ৳10 returned = ৳10 contribution. Winning bets (zero/negative net loss), void/refunded bets, cancelled bets and non-game wallet transactions do not count. Backend must consume the authoritative settled-bet event and prevent duplicate contribution.
 - [x] During an Active turnover, if the authoritative wallet balance falls below the Admin-configured threshold (example: ৳30), set that active turnover's remaining amount to zero and mark it Cleared, recording the observed balance, threshold, reason and event. Owner confirmed the below-threshold rule on 2026-12-09. Evaluate server-side whenever an authoritative wallet balance update occurs; do not silently alter historical records.
-- [ ] Block withdrawals server-side while any required turnover is Active or Queued; allow withdrawal only when all applicable turnover records are Completed or Cleared, subject to other withdrawal checks.
+- [ ] The server-side lock-status RPC and player API check now report Active/Queued blockers; enforce it within the future withdrawal-request transaction before accepting any withdrawal.
 - [ ] Show the player each deposit's separate turnover card: deposit date/amount, bonus, required, completed, remaining and status (Queued/Active/Completed/Cleared).
-- [ ] Preserve immutable event history for turnover progress, loss-only contributions, activation, completion, threshold clearing and withdrawal-block decisions.
+- [x] Preserve immutable turnover event records for net-loss progress, activation, completion and threshold clearing. Withdrawal decision audit remains pending until a withdrawal flow exists.
 
 ### Security, integrity and acceptance tests
 - [ ] Read-only inspect the existing Central User System schema, wallet/ledger, deposit tables, game settlement/bet records, RLS and deployed Edge Functions before designing the data model.
 - [ ] Do not assume the current wallet/deposit schema or invent direct balance updates; all credits/debits must use the approved immutable wallet ledger.
 - [ ] Enforce Main Admin authorization and least privilege on every configuration, review and financial action; keep service-role credentials server-side only.
 - [ ] Use atomic transactions, idempotency keys, row-level locking/concurrency control and audit records for approval, wallet credit, bonus and turnover creation.
-- [ ] Test duplicate approval, concurrent approvals, rejected requests, bonus/no-bonus calculations, method min/max, queued turnover sequencing, loss-only turnover, wins/void/refunds exclusion, threshold clearing, withdrawal lock and cross-user isolation.
+- [x] Rollback-only SQL tests passed for duplicate approval, rejection, bonus credit, queued sequencing, positive net-loss contribution, duplicate event suppression, winning-bet exclusion, threshold clearing, next-queue activation and withdrawal-lock status. Concurrent and cross-user browser/API tests remain pending.
 - [ ] Test that player-visible method/rules exactly match the server-enforced active configuration and that changing configuration does not rewrite already-created deposit turnover snapshots.
 
 ### Scope and protected-system boundary
@@ -436,3 +436,23 @@ Function boundaries must remain separate; do not combine unrelated responsibilit
 - [ ] Verify the GitHub Pages build/deployment for the latest Admin UI commits before declaring the changes live.
 
 **Scope safeguard:** The three existing Auth Edge Functions (`auth-account-login`, `auth-mobile-signup`, `auth-gid-login`) and all non-Deposit Central User System logic remain untouched by this Deposit Admin authorization work.
+
+
+## Deposit Backend Implementation — 2026-12-09
+
+- [x] Apply reviewed and backed-up migrations for Deposit configuration, payment methods, wallet accounts, append-only ledger, deposit requests, per-deposit turnovers, turnover events and admin audit.
+- [x] Apply reviewed and backed-up privilege hardening: browser roles have no direct access; service-role direct writes to financial tables are revoked, leaving SECURITY DEFINER financial RPCs as the write path.
+- [x] Add server-side RPCs for deposit creation, atomic review, admin authorization, withdrawal lock status and trusted turnover event processing.
+- [x] Deploy new Edge Functions: `deposit-admin-check`, `deposit-player-api`, `deposit-admin-control`, `deposit-admin-review`; all require JWT verification and verify the actual caller.
+- [x] Connect player Deposit UI to live method config, instructions, limits, reference/sender fields, request submission, wallet balance, deposit history and turnover history.
+- [x] Connect Admin Deposit Control to live settings and payment method CRUD; record admin configuration audit.
+- [x] Connect Admin Deposit Management to live request queue, stats, approve and reject-with-reason actions.
+- [x] Seed Nagad, bKash, bKash- and upay as disabled drafts. They are not player-visible until Main Admin enters verified receiving instructions and activates them.
+- [x] Verify rollback-only financial test transactions: principal+bonus credit, immutable ledger rows, turnover formula, duplicate approval, rejection, queued sequencing, net-loss-only progress, duplicate settlement event, win exclusion, threshold clearing, next-turnover activation and withdrawal lock.
+- [ ] Complete authenticated browser/API testing with the owner's real Main Admin session and at least two separate player accounts; no real financial transaction was performed.
+- [ ] Integrate the trusted turnover event RPC with the separate Gaming Project 2 through the Universal Gaming Bridge; Project 2 remains unidentified/unconnected.
+- [ ] Implement actual withdrawal request processing and enforce the turnover lock atomically in that flow.
+- [ ] Configure real payment receiver instructions and enable approved methods; no external payment gateway/automatic payment verification is connected.
+- [ ] Verify the current GitHub Pages build and public live Deposit/Admin routes after the latest frontend commit.
+
+**Financial status:** The database and backend workflow are ready for configured manual deposit requests, but no method is active, no live deposit has been submitted, and no wallet has been credited. The existing Auth functions and non-Deposit Central User System remain unchanged.
