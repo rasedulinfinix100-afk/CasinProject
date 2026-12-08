@@ -15,7 +15,7 @@ Primary branch: `main`
 - Central User System owns Auth, user profile, Game ID, wallet, deposits, withdrawals and financial ledger.
 - Gaming System owns game registry/configuration, rounds, bets, results, histories and game sessions.
 - All wallet operations from games must pass through a secure Universal Gaming Bridge. Gaming services must never directly mutate the central wallet.
-- Never expose Supabase secret/service-role keys in browser code or Vite `VITE_*` variables.
+- Never expose Supabase secret/service-role keys in browser code or client-side environment variables.
 - All GitHub changes go directly to `main`; do not create branches.
 - Each frontend component is maintained in a separate file.
 - Signup fields: mobile number, password, confirm password. Backend generates unique Game ID in the format `GiD` + nine digits.
@@ -46,7 +46,7 @@ Primary branch: `main`
 - [x] Implement Auth user trigger to create profile and collision-safe Game ID.
 - [x] Connect Signup UI to phone/password signUp flow with no SMS/OTP prompt; actual signup test remains pending.
 - [x] Record policy: phone number + password only; no SMS/OTP on signup or login.
-- [ ] Implement and test mobile-number login.
+- [x] Add mobile-number/password login UI integration; live authentication test remains pending.
 - [x] Implement and deploy Game ID + password Edge Function; service-role key remains server-side.
 - [ ] Test duplicate mobile, Game ID uniqueness, invalid credentials, session refresh and account isolation using a test account (no phone verification/SMS).
 
@@ -96,4 +96,4 @@ Primary branch: `main`
 - GitHub Actions Run #4: the earlier Vite build/deploy succeeded; no Next.js deployment has yet been verified.
 - Authentication policy: no SMS/OTP for signup or login. Supabase Phone Confirmation still needs dashboard verification.
 - Supabase Project 1 is ACTIVE_HEALTHY. Phase 02 created `public.profiles` with RLS and deployed `auth-gid-login` Edge Function (verify_jwt=false; handler validates input and delegates password verification to Supabase Auth).\n- Supabase security advisor reports a pre-existing exposed `public.rls_auto_enable()` SECURITY DEFINER function warning; not modified.
-- Auth/database/backend implementation has not yet been deployed.
+- Central profile migration and `auth-gid-login` Edge Function are deployed; real signup/login verification is still pending.
