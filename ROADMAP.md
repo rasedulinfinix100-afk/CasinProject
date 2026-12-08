@@ -225,6 +225,7 @@ Primary branch: `main`
 - [x] Add visible UI placeholders for profile editing, manual deposit, manual withdrawal and balance plus/minus actions.
 - [x] Mark the Admin Panel as UI Preview and clearly state that data is not live; no fabricated user identities, counts or financial totals are displayed.
 - [x] Keep all admin financial controls disabled until server-side authorization, audit logging and secure Edge Functions exist.
+- [x] Diagnose failed Actions Run #188: both Admin route imports traversed one directory too far; correct each relative import path.
 - [ ] Run a successful Next.js static export/build and verify both Admin route artifacts.
 - [ ] Review Admin dashboard and User Dashboard on Android/mobile and desktop; adjust any visual defects.
 - [ ] Implement Main Admin authorization and bind dashboard/user search/details to trusted Edge Functions only after read-only schema and Auth UUID verification.
