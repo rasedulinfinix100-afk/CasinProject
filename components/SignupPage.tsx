@@ -56,6 +56,6 @@ export default function SignupPage() {
       {notice && <p className="form-notice" role="status">{notice}</p>}
       {gameId && <div className="game-id-result"><span>Your Game ID</span><strong>{gameId}</strong></div>}
     </form>
-    <p className="auth-switch">Already have an account? <a href="/CasinProject/login/">Log in</a></p>
+    <p className="auth-switch">Already have an account? <a href="/CasinProject/User/Account/login/">Log in</a></p>
   </AuthLayout>;
 }
