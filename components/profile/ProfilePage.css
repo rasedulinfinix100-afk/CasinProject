@@ -1,0 +1,1 @@
+.profile-page{min-height:100svh;background:#080F1D;color:#F1F5F9;padding-bottom:calc(82px + env(safe-area-inset-bottom))}.profile-content{width:min(100%,680px);margin:0 auto;padding:14px 14px 24px;display:flex;flex-direction:column;gap:12px}@media(min-width:700px){.profile-content{padding:22px 24px 32px;gap:16px}}
