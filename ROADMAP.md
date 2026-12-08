@@ -92,7 +92,7 @@ Primary branch: `main`
 
 ## Current verified status
 
-- Next.js App Router routes and root `components/`, `lib/`, and `styles/` structure are committed to `main`; static export build/deployment verification remains pending.
+- Next.js App Router routes, including `/User/Account/login/` and `/User/Account/signup/`, and root `components/`, `lib/`, and `styles/` structure are committed to `main`; static export build/deployment verification for the latest route change remains pending.
 - GitHub Actions Run #4: the earlier Vite build/deploy succeeded; no Next.js deployment has yet been verified.
 - Authentication policy: no SMS/OTP for signup or login. Supabase Phone Confirmation still needs dashboard verification.
 - Supabase Project 1 is ACTIVE_HEALTHY. Phase 02 created `public.profiles` with RLS and deployed `auth-gid-login` Edge Function (verify_jwt=false; handler validates input and delegates password verification to Supabase Auth).\n- Supabase security advisor reports a pre-existing exposed `public.rls_auto_enable()` SECURITY DEFINER function warning; not modified.
