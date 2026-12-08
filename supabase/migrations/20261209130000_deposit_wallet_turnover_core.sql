@@ -184,11 +184,14 @@ BEGIN
   v_bonus:=d.bonus_amount_snapshot; v_required:=round((d.amount+v_bonus)*d.turnover_multiplier_snapshot,2);
   INSERT INTO public.wallet_accounts(user_id,balance) VALUES(d.user_id,0) ON CONFLICT(user_id) DO NOTHING;
   SELECT balance INTO v_balance FROM public.wallet_accounts WHERE user_id=d.user_id FOR UPDATE;
-  UPDATE public.wallet_accounts SET balance=balance+d.amount+v_bonus,updated_at=now() WHERE user_id=d.user_id RETURNING balance INTO v_balance;
+  UPDATE public.wallet_accounts SET balance=balance+d.amount,updated_at=now() WHERE user_id=d.user_id RETURNING balance INTO v_balance;
   INSERT INTO public.wallet_ledger(user_id,entry_type,amount,balance_after,reference_type,reference_id,idempotency_key,description,created_by)
     VALUES(d.user_id,'deposit_credit',d.amount,v_balance,'deposit',d.id,'deposit:'||d.id::text||':principal','Approved deposit '||d.method_name_snapshot,p_admin_id);
-  IF v_bonus>0 THEN INSERT INTO public.wallet_ledger(user_id,entry_type,amount,balance_after,reference_type,reference_id,idempotency_key,description,created_by)
-    VALUES(d.user_id,'bonus_credit',v_bonus,v_balance,'deposit',d.id,'deposit:'||d.id::text||':bonus','Deposit bonus',p_admin_id); END IF;
+  IF v_bonus>0 THEN
+    UPDATE public.wallet_accounts SET balance=balance+v_bonus,updated_at=now() WHERE user_id=d.user_id RETURNING balance INTO v_balance;
+    INSERT INTO public.wallet_ledger(user_id,entry_type,amount,balance_after,reference_type,reference_id,idempotency_key,description,created_by)
+      VALUES(d.user_id,'bonus_credit',v_bonus,v_balance,'deposit',d.id,'deposit:'||d.id::text||':bonus','Deposit bonus',p_admin_id);
+  END IF;
   INSERT INTO public.deposit_turnovers(deposit_id,user_id,deposit_amount,bonus_amount,multiplier,required_amount,completed_amount,remaining_amount,status,config_snapshot)
   VALUES(d.id,d.user_id,d.amount,v_bonus,d.turnover_multiplier_snapshot,v_required,0,v_required,
     CASE WHEN EXISTS(SELECT 1 FROM public.deposit_turnovers WHERE user_id=d.user_id AND status='active') THEN 'queued' WHEN v_required=0 THEN 'completed' ELSE 'active' END,
