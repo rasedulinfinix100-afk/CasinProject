@@ -92,6 +92,7 @@ Primary branch: `main`
 - [x] Subscribe to Supabase `onAuthStateChange` so header/footer react to sign-in and sign-out.
 - [x] Read the signed-in user's `profiles.game_id` under the existing profile RLS policy.
 - [ ] Verify auth-state behavior on a real browser across refresh, login, logout and expired-session refresh.
+- [x] Add Profile logout action wired to the existing persistent Supabase client; no new Edge Function, SQL, schema, or service-role access required.
 
 ### Header functions
 - [x] Left: show CASINO brand/logo.
@@ -146,7 +147,9 @@ Primary branch: `main`
 - [ ] Browser-test signed-in and signed-out access, route refresh and responsive layout.
 - [ ] Connect wallet balance, Deposit and Withdraw through Central Wallet APIs and secure backend flows.
 - [ ] Implement transactions, bet/game history and referral destinations.
-- [ ] Implement notification preferences, DND, security/password/session controls, language, sound and logout actions.
+- [ ] Implement notification preferences, DND, security/password/session controls, language and sound actions.
+- [x] Implement Profile Log out action using Supabase Auth `signOut()`; show a confirmation dialog, prevent duplicate clicks while processing, display a recoverable error if sign-out fails, and redirect to `/User/Account/login/` after success.
+- [ ] Verify logout and subsequent login end-to-end in a real browser, including session removal, refreshed header/footer state and protected Profile access.
 - [ ] Add authorization/redirect behavior for signed-out visitors to the Profile route.
 
 ## Deposit Page UI — `/User/Wallets/Deposit/`
