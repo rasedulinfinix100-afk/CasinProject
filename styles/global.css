@@ -67,3 +67,20 @@ button{cursor:pointer}
  .auth-form label{margin-top:2px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+
+/* Branded static 404 page */
+.not-found-page{
+  min-height:100svh;display:flex;align-items:center;justify-content:center;
+  padding:20px;background:radial-gradient(ellipse at 50% 0%,rgba(37,145,202,.13),transparent 50%),#080F1D;
+}
+.not-found-card{
+  width:min(100%,420px);padding:34px 26px;text-align:center;
+  border:1px solid rgba(186,205,229,.16);border-radius:18px;
+  background:linear-gradient(145deg,#142134,#0E1828);
+  box-shadow:0 16px 48px rgba(0,0,0,.34);
+}
+.not-found-code{display:inline-block;font-family:'Space Grotesk',sans-serif;font-size:clamp(58px,16vw,82px);line-height:1;font-weight:700;letter-spacing:-3px;color:#55CCF7}
+.not-found-card h1{margin:15px 0 8px;font-family:'Space Grotesk',sans-serif;font-size:22px;color:#F1F5F9}
+.not-found-card p{margin:0 auto 22px;max-width:290px;color:#94A3B8;font-size:13px;line-height:1.6}
+.not-found-home{display:inline-flex;min-height:42px;align-items:center;justify-content:center;padding:0 20px;border-radius:9px;background:linear-gradient(135deg,#55CCF7,#168FC4);color:#061522;text-decoration:none;font-size:13px;font-weight:700}
+.not-found-home:hover{background:linear-gradient(135deg,#79D9FA,#20A5DC)}
