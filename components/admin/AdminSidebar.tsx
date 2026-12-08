@@ -38,7 +38,7 @@ export default function AdminSidebar() {
         })}
       </nav>
       <div className="admin-sidebar-bottom">
-        <div className="admin-access-card"><Icon name="shield"/><span><b>Main Admin</b><small>UI preview · access pending</small></span></div>
+        <div className="admin-access-card"><Icon name="shield"/><span><b>Main Admin</b><small>Deposit scope · verified</small></span></div>
         <Link className="admin-exit-link" href="/"><Icon name="logout"/>Back to Website</Link>
       </div>
     </aside>
