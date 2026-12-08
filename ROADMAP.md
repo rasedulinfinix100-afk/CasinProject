@@ -29,7 +29,7 @@ Primary branch: `main`
 - [x] Add Next.js App Router foundation (`app/`, `next.config.ts`, Next scripts and static export configuration).
 - [x] Add GitHub Pages workflow.
 - [x] Add environment example and project documentation.
-- [x] Add Landing, Signup and Login routes under `app/` with reusable UI in root `components/`.
+- [x] Add Landing route and User Account Signup/Login routes under `app/User/Account/` with reusable UI in root `components/`.
 - [x] Initial GitHub Pages deployment succeeded with the temporary Vite scaffold (Run #4).
 - [ ] Verify Next.js static export build and GitHub Pages deployment after framework migration.
 - [x] Confirm Supabase Project 1: `fvoufgrczbtjryguyekk`.
