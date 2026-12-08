@@ -441,18 +441,18 @@ Function boundaries must remain separate; do not combine unrelated responsibilit
 ## Deposit Backend Implementation — 2026-12-09
 
 - [x] Apply reviewed and backed-up migrations for Deposit configuration, payment methods, wallet accounts, append-only ledger, deposit requests, per-deposit turnovers, turnover events and admin audit.
-- [x] Apply reviewed and backed-up privilege hardening: browser roles have no direct access; service-role direct writes to financial tables are revoked, leaving SECURITY DEFINER financial RPCs as the write path.
+- [x] Apply reviewed and backed-up privilege hardening: browser roles have no direct access; service-role direct writes to financial/config/audit tables are revoked, leaving audited SECURITY DEFINER RPCs as the write path.
 - [x] Add server-side RPCs for deposit creation, atomic review, admin authorization, withdrawal lock status and trusted turnover event processing.
 - [x] Deploy new Edge Functions: `deposit-admin-check`, `deposit-player-api`, `deposit-admin-control`, `deposit-admin-review`; all require JWT verification and verify the actual caller.
 - [x] Connect player Deposit UI to live method config, instructions, limits, reference/sender fields, request submission, wallet balance, deposit history and turnover history.
-- [x] Connect Admin Deposit Control to live settings and payment method CRUD; record admin configuration audit.
+- [x] Connect Admin Deposit Control to live settings and payment method CRUD; config changes and audit writes are atomic in SECURITY DEFINER RPCs.
 - [x] Connect Admin Deposit Management to live request queue, stats, approve and reject-with-reason actions.
-- [x] Seed Nagad, bKash, bKash- and upay as disabled drafts. They are not player-visible until Main Admin enters verified receiving instructions and activates them.
+- [x] Seed Nagad, bKash, bKash- and upay as disabled drafts. They are not player-visible until Main Admin enters verified receiving instructions and activates them; database validation rejects activating a method without instructions.
 - [x] Verify rollback-only financial test transactions: principal+bonus credit, immutable ledger rows, turnover formula, duplicate approval, rejection, queued sequencing, net-loss-only progress, duplicate settlement event, win exclusion, threshold clearing, next-turnover activation and withdrawal lock.
 - [ ] Complete authenticated browser/API testing with the owner's real Main Admin session and at least two separate player accounts; no real financial transaction was performed.
 - [ ] Integrate the trusted turnover event RPC with the separate Gaming Project 2 through the Universal Gaming Bridge; Project 2 remains unidentified/unconnected.
 - [ ] Implement actual withdrawal request processing and enforce the turnover lock atomically in that flow.
 - [ ] Configure real payment receiver instructions and enable approved methods; no external payment gateway/automatic payment verification is connected.
-- [ ] Verify the current GitHub Pages build and public live Deposit/Admin routes after the latest frontend commit.
+- [ ] Verify the latest GitHub Pages build, Deposit route artifact checks and public live Deposit/Admin routes; latest workflow is still building/queued.
 
 **Financial status:** The database and backend workflow are ready for configured manual deposit requests, but no method is active, no live deposit has been submitted, and no wallet has been credited. The existing Auth functions and non-Deposit Central User System remain unchanged.
