@@ -63,7 +63,7 @@ export default function AdminDepositControl(){
   </section>
   <section className="adc-methods">
    <div className="adc-section-heading"><div><h2>Payment Methods</h2><p>Create, edit, activate, reorder or archive methods</p></div><span>{methods.filter(m=>m.is_active&&!m.archived_at).length} active</span></div>
-   {loading?<p>Loading payment configuration…</p>:methods.map(m=><article className="adc-method-row" key={m.id}><div><b>{m.name}</b><small>{m.code} · BDT {m.min_amount}–{m.max_amount} · {m.bonus_enabled?m.bonus_percent+'% bonus':'No bonus'} · {m.is_active&&!m.archived_at?'Active':m.archived_at?'Archived':'Disabled'}</small></div><button type="button" onClick={()=>edit(m)}>Edit</button><button type="button" onClick={()=>void archive(m.id)} disabled={!!m.archived_at}>Archive</button></article>)}
+   {loading?<p>Loading payment configuration…</p>:methods.map(m=><article className="adc-method-row" key={m.id}><div><b>{m.name}</b><small>{m.code} · BDT {m.min_amount}–{m.max_amount} · {m.bonus_enabled?m.bonus_percent+'% bonus':'No bonus'} · {m.is_active&&!m.archived_at?'Active':m.archived_at?'Archived':'Disabled'}</small></div><button type="button" onClick={()=>edit(m)} disabled={!!m.archived_at}>Edit</button><button type="button" onClick={()=>void archive(m.id)} disabled={!!m.archived_at}>Archive</button></article>)}
   </section>
   <form className="adc-card adc-method-form" onSubmit={saveMethod}>
    <h2>{form.id?'Edit Payment Method':'Add Payment Method'}</h2>
