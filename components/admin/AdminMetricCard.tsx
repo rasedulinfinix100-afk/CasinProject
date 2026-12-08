@@ -1,0 +1,4 @@
+import './AdminMetricCard.css';
+type Props={label:string;value:string;caption:string;icon:string;accent?:boolean};
+const paths:Record<string,string>={users:'M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',new:'M12 5v14m-7-7h14M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2Z',down:'M12 5v14m-7-7 7 7 7-7M4 3h16',up:'M12 19V5m-7 7 7-7 7 7M4 21h16',deposit:'M3 7h18M5 7V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2m-14 0v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7m-7 4v6m-3-3 3 3 3-3',withdraw:'M12 3v12m-5-5 5 5 5-5M4 21h16'};
+export default function AdminMetricCard({label,value,caption,icon,accent=false}:Props){return <article className={`admin-metric-card${accent?' accent':''}`}><div className="admin-metric-top"><span>{label}</span><i><svg viewBox="0 0 24 24"><path d={paths[icon]??paths.users}/></svg></i></div><strong>{value}</strong><small>{caption}</small></article>}
