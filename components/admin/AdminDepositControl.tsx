@@ -37,6 +37,8 @@ export default function AdminDepositControl(){
  };
  const saveMethod=async(e:React.FormEvent)=>{
   e.preventDefault();setSaving(true);setMessage('');setError('');
+  if(form.is_active&&form.instructions.trim().length<5){setError('To activate this payment method, enter at least 5 characters of verified player payment instructions.');setSaving(false);return;}
+  if(!form.code.trim()||!form.name.trim()||Number(form.min_amount)<=0||Number(form.max_amount)<Number(form.min_amount)){setError('Check the method code, name and deposit amount limits.');setSaving(false);return;}
   const payload={...form,min_amount:Number(form.min_amount),max_amount:Number(form.max_amount),bonus_percent:Number(form.bonus_percent),bonus_max_amount:Number(form.bonus_max_amount),sort_order:Number(form.sort_order),required_fields:['payment_reference','sender_account']};
   const {data,error}=await supabase.functions.invoke('deposit-admin-control',{body:{action:'save_method',...payload}});
   if(error||data?.error){setError(data?.error??error?.message??'Method save failed');}
