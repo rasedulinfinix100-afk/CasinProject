@@ -212,6 +212,28 @@ Primary branch: `main`
 - [ ] This roadmap update records requirements only. No Admin route/component, Supabase SQL, migration, role assignment, RLS policy, Edge Function, wallet operation or database change has been implemented or authorized by this planning request.
 - [ ] Do not begin Supabase integration or financial/admin mutations until the owner explicitly authorizes the specific implementation step after the read-only schema/identity review.
 
+## Main Admin Panel UI — `/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/`
+
+### UI implementation
+- [x] Add dedicated Main Admin dashboard route and separate Admin workspace shell.
+- [x] Add responsive Admin sidebar/navigation, workspace header and footer, using the existing navy/cyan design tokens.
+- [x] Add dashboard metric cards for Total Users, New Users, Existing Users, Pending Deposits, Pending Withdrawals, Lifetime Deposit and Lifetime Withdrawal.
+- [x] Add Pending Requests panel and Quick Access link to User Dashboard.
+- [x] Add dedicated User Dashboard route at `/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/User-dashboard/`.
+- [x] Add Game ID/mobile search input, All/New/Existing filter controls, ordered user table structure and empty/search states.
+- [x] Add user detail layout for profile, lifetime totals, pending deposit/withdrawal, wallet balance and account status.
+- [x] Add visible UI placeholders for profile editing, manual deposit, manual withdrawal and balance plus/minus actions.
+- [x] Mark the Admin Panel as UI Preview and clearly state that data is not live; no fabricated user identities, counts or financial totals are displayed.
+- [x] Keep all admin financial controls disabled until server-side authorization, audit logging and secure Edge Functions exist.
+- [ ] Run a successful Next.js static export/build and verify both Admin route artifacts.
+- [ ] Review Admin dashboard and User Dashboard on Android/mobile and desktop; adjust any visual defects.
+- [ ] Implement Main Admin authorization and bind dashboard/user search/details to trusted Edge Functions only after read-only schema and Auth UUID verification.
+- [ ] Implement the Main Admin role, permissions and audit trail; only then enable user edits and financial controls.
+
+### Security boundary
+- [x] UI-only implementation: no Supabase SQL, migrations, Auth role changes, RLS changes, Edge Functions, wallet operations or database writes.
+- [ ] Do not treat the route name or hidden UI as access control. Protect every Admin data read and mutation server-side before production use.
+
 ## Deposit Page UI — `/User/Wallets/Deposit/`
 
 ### BDT-only deposit interface
