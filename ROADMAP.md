@@ -253,6 +253,8 @@ Primary branch: `main`
 
 ## Deposit Management & Deposit Control — Admin + Player Turnover
 
+**Owner-confirmed business rules (2026-12-09):** Required turnover = `(Deposit + granted Bonus) × applicable multiplier`; turnover progress receives only settled net-loss contribution (`Bet stake − returned amount`, minimum zero); while a turnover is Active, an authoritative wallet balance below the configured threshold (e.g. ৳30) clears that active turnover's remaining amount to zero. These are confirmed requirements, not implemented functionality.
+
 ### Required routes
 - [ ] Create Admin Deposit Management route at `/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Deposit-management/` with a request queue and explicit Pending, Approved and Rejected states.
 - [ ] Create Admin Deposit Control Dashboard route at `/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Deposit-Control-Dashboard/` with all deposit-method, amount-limit, bonus and turnover controls grouped in a clear ordered layout.
@@ -276,10 +278,10 @@ Primary branch: `main`
 ### Per-deposit turnover rules
 - [ ] Create a separate turnover record for every approved deposit; never merge the turnover requirement of a new deposit into an older deposit.
 - [ ] Store the deposit amount, bonus amount, whether bonus was applied, the selected multiplier, required turnover, completed turnover, remaining turnover, status and configuration snapshot on that deposit's turnover record.
-- [ ] Calculate required turnover from the approved deposit's applicable rule: bonus-applied multiplier when bonus is granted, otherwise the no-bonus multiplier. Confirm the exact turnover base (deposit amount only vs deposit plus bonus) before implementation; do not guess.
+- [x] Calculate required turnover using the full credited deposit value: `(approved deposit amount + granted bonus amount) × applicable multiplier`. The owner confirmed this rule on 2026-12-09; e.g. ৳100 deposit + ৳50 bonus = ৳150 × multiplier. Snapshot the values and multiplier per deposit.
 - [ ] Activate turnover records sequentially: a new deposit's turnover remains Queued while an earlier turnover is Active; activate the next eligible record only after the previous one is Completed or Cleared.
-- [ ] Only qualifying net-loss bets count toward turnover completion. Winning bets, void/refunded bets, cancelled bets and non-game wallet transactions must not count; define the qualifying loss calculation and game settlement event before implementation.
-- [ ] When the configured eligible-balance loss threshold is reached, clear the currently active turnover's remaining amount to zero and record the clearing reason/event; do not silently alter historical records.
+- [x] Count only the settled net loss of each qualifying bet toward turnover completion: `stake − returned amount`, floored at zero. Owner-confirmed examples (2026-12-09): ৳20 stake / ৳0 returned = ৳20 contribution; ৳20 stake / ৳10 returned = ৳10 contribution. Winning bets (zero/negative net loss), void/refunded bets, cancelled bets and non-game wallet transactions do not count. Backend must consume the authoritative settled-bet event and prevent duplicate contribution.
+- [x] During an Active turnover, if the authoritative wallet balance falls below the Admin-configured threshold (example: ৳30), set that active turnover's remaining amount to zero and mark it Cleared, recording the observed balance, threshold, reason and event. Owner confirmed the below-threshold rule on 2026-12-09. Evaluate server-side whenever an authoritative wallet balance update occurs; do not silently alter historical records.
 - [ ] Block withdrawals server-side while any required turnover is Active or Queued; allow withdrawal only when all applicable turnover records are Completed or Cleared, subject to other withdrawal checks.
 - [ ] Show the player each deposit's separate turnover card: deposit date/amount, bonus, required, completed, remaining and status (Queued/Active/Completed/Cleared).
 - [ ] Preserve immutable event history for turnover progress, loss-only contributions, activation, completion, threshold clearing and withdrawal-block decisions.
@@ -296,7 +298,8 @@ Primary branch: `main`
 - [ ] Frontend route/components and Edge Function source files may be prepared in the repository after architecture review; no SQL/migration execution, deployment, schema/RLS/function mutation or wallet operation is implied by this roadmap entry.
 - [ ] Central User System project `fvoufgrczbtjryguyekk` remains protected from modification under the standing safeguard. Do not deploy or mutate it unless the owner explicitly grants a specific, project-scoped exception; do not alter existing Auth/Profile/Wallet/Financial functions.
 - [ ] Gaming Project 2 is not yet identified/connected and must not be assumed to own the central wallet or deposit lifecycle.
-- [ ] The exact turnover base (deposit only vs deposit plus bonus), loss-bet contribution formula, threshold evaluation point and whether Queued turnover is also withdrawal-blocking must be confirmed before backend implementation.
+- [x] Owner confirmations (2026-12-09): turnover base is deposit + granted bonus; qualifying contribution is settled net loss (`stake − returned amount`, minimum zero); the active turnover is cleared when authoritative wallet balance falls below the configured threshold (e.g. ৳30).
+- [ ] Confirm whether Queued turnover is also withdrawal-blocking before backend implementation; the current requirement says withdrawals are blocked while any required turnover is Active or Queued, but this detail has not yet been separately confirmed.
 
 ## Personal Details Submission — `/User/Account/Profiles/Submit-Details/`
 
