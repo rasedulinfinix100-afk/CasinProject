@@ -30,6 +30,18 @@ jobs:
         run: npm install
       - name: Build Next.js static export
         run: npm run build
+      - name: Verify static site artifact before deployment
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s out/index.html
+          test -s out/404.html
+          test -s out/User/Account/login/index.html
+          test -s out/User/Account/signup/index.html
+          test -s out/User/Account/Profiles/index.html
+          test -s out/User/Account/Profiles/Submit-Details/index.html
+          test -f out/.nojekyll
+          echo "Verified homepage, custom 404, account routes, profile routes and .nojekyll."
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
