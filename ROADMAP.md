@@ -108,23 +108,25 @@ Primary branch: `main`
 ### UI and navigation
 - [x] Make the Profile "Your Account" card open the Submit-Details route.
 - [x] Add a dedicated App Router page at `app/User/Account/Profiles/Submit-Details/page.tsx`.
-- [x] Keep the page component and stylesheet separate in `components/profile/SubmitDetailsPage.tsx` and `SubmitDetailsPage.css`.
+- [x] Keep page component and stylesheet separate in `components/profile/SubmitDetailsPage.tsx` and `SubmitDetailsPage.css`.
 - [x] Add Full Name, Email Address, Full Address and Birth Date inputs.
-- [x] Auto-detect and show the canonical mobile number from the signed-in user's `public.profiles.phone`; it is read-only and never accepted from the browser as the stored value.
-- [x] After successful submission, show the saved details in read-only mode with a submission/lock notice.
-- [x] Redirect signed-out visitors to the Login page.
+- [x] Auto-detect and show the canonical mobile number from `public.profiles.phone`; the number is read-only.
+- [x] Read and save all submitted fields directly on the user's existing `public.profiles` row.
+- [x] After successful submission, show saved details in read-only mode.
+- [x] Redirect signed-out visitors to Login.
 
-### Supabase storage and immutability
-- [x] Back up reviewed SQL migration at `supabase/backups/20261209140000_create_immutable_user_account_details.backup.sql`.
-- [x] Save migration at `supabase/migrations/20261209140000_create_immutable_user_account_details.sql`.
-- [x] Apply migration to Central User System project `fvoufgrczbtjryguyekk`.
-- [x] Create `public.user_account_details` with user_id, full_name, phone, email, full_address, birth_date and submitted_at.
-- [x] Enable RLS; authenticated users can only read their own row and insert a row for their own user_id.
-- [x] Do not grant authenticated UPDATE or DELETE; one row per user (user_id primary key) prevents a second submission.
-- [x] Populate phone from canonical `public.profiles.phone` using a database trigger, not client-supplied form data.
-- [x] Verify the table exists, RLS is enabled, and only own-row SELECT and INSERT policies are present.
-- [ ] Test submission with a real signed-in test account and verify stored values plus duplicate-submit rejection.
-- [ ] Implement a trusted admin-only correction workflow if administrators need to edit submitted details; no end-user edit path exists.
+### Database storage and immutability — corrected design
+- [x] Store personal details as columns on the existing `public.profiles` table; do not use a separate details table.
+- [x] Add `full_name`, `email`, `full_address`, `birth_date`, and `submitted_at` columns to `public.profiles`.
+- [x] Back up the reviewed correction migration at `supabase/backups/20261209150000_move_personal_details_into_profiles.backup.sql`.
+- [x] Save migration at `supabase/migrations/20261209150000_move_personal_details_into_profiles.sql`.
+- [x] Apply correction to Central User System project `fvoufgrczbtjryguyekk`.
+- [x] Remove the previously created `public.user_account_details` table after confirming it contained zero rows.
+- [x] RLS: authenticated users may read their own profile and submit their own details once.
+- [x] Grant users update access only to the four detail fields; keep core identity fields and phone protected.
+- [x] Database trigger locks submitted details against subsequent user edits; service-role/admin operations can perform authorized corrections.
+- [x] Verify `public.profiles` contains the new columns and the separate details table no longer exists.
+- [ ] Test submission with a real signed-in test account and verify duplicate-submit rejection and admin correction flow.
 
 ## Phase 02 — Central User System (Project 1)
 
