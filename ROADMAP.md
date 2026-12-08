@@ -251,6 +251,53 @@ Primary branch: `main`
 - [ ] Connect authoritative wallet ledger credit only after verified payment; no client-side balance mutation.
 - [ ] Test method availability, amount validation, duplicate Order ID handling, bonus eligibility and deposit lifecycle.
 
+## Deposit Management & Deposit Control — Admin + Player Turnover
+
+### Required routes
+- [ ] Create Admin Deposit Management route at `/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Deposit-management/` with a request queue and explicit Pending, Approved and Rejected states.
+- [ ] Create Admin Deposit Control Dashboard route at `/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Deposit-Control-Dashboard/` with all deposit-method, amount-limit, bonus and turnover controls grouped in a clear ordered layout.
+- [ ] Connect the player Deposit page to the active methods and published rules configured by Admin; never keep a second hard-coded method/rule list in the frontend.
+- [ ] Keep each route, component and stylesheet in separate files and match the existing navy/cyan admin and player design systems.
+
+### Admin-managed deposit configuration
+- [ ] Admin can create, edit, enable/disable, reorder and archive deposit methods; configure the player-visible method name, instructions and required payment/reference fields.
+- [ ] Configure a minimum and maximum accepted deposit amount per method; enforce the same limits on the server when creating and approving deposits.
+- [ ] Configure bonus percentage and eligibility per method/campaign; calculate and snapshot the applicable bonus when a deposit is accepted.
+- [ ] Configure separate turnover multipliers for deposits with bonus and deposits without bonus.
+- [ ] Configure the loss-balance threshold (for example ৳30 or ৳50) at which the active turnover is cleared to zero; threshold is an Admin setting, not a hard-coded constant.
+- [ ] Publish only validated active configuration to the player Deposit page, including method availability, min/max amount and bonus percentage; show clear loading/error/unavailable states.
+
+### Deposit approval lifecycle
+- [ ] List deposit requests with user/Game ID, method, amount, payment reference, submission time and current status.
+- [ ] Support approve and reject actions with required reason on rejection, actor identity, timestamp and immutable audit history.
+- [ ] Enforce a server-side state machine and idempotency: only a Pending request can transition once to Approved or Rejected; retries must not double-credit the wallet or duplicate bonus/turnover records.
+- [ ] Credit the authoritative wallet and create the deposit's own turnover record atomically only after approval; never credit from the browser or trust client-submitted bonus/turnover values.
+
+### Per-deposit turnover rules
+- [ ] Create a separate turnover record for every approved deposit; never merge the turnover requirement of a new deposit into an older deposit.
+- [ ] Store the deposit amount, bonus amount, whether bonus was applied, the selected multiplier, required turnover, completed turnover, remaining turnover, status and configuration snapshot on that deposit's turnover record.
+- [ ] Calculate required turnover from the approved deposit's applicable rule: bonus-applied multiplier when bonus is granted, otherwise the no-bonus multiplier. Confirm the exact turnover base (deposit amount only vs deposit plus bonus) before implementation; do not guess.
+- [ ] Activate turnover records sequentially: a new deposit's turnover remains Queued while an earlier turnover is Active; activate the next eligible record only after the previous one is Completed or Cleared.
+- [ ] Only qualifying net-loss bets count toward turnover completion. Winning bets, void/refunded bets, cancelled bets and non-game wallet transactions must not count; define the qualifying loss calculation and game settlement event before implementation.
+- [ ] When the configured eligible-balance loss threshold is reached, clear the currently active turnover's remaining amount to zero and record the clearing reason/event; do not silently alter historical records.
+- [ ] Block withdrawals server-side while any required turnover is Active or Queued; allow withdrawal only when all applicable turnover records are Completed or Cleared, subject to other withdrawal checks.
+- [ ] Show the player each deposit's separate turnover card: deposit date/amount, bonus, required, completed, remaining and status (Queued/Active/Completed/Cleared).
+- [ ] Preserve immutable event history for turnover progress, loss-only contributions, activation, completion, threshold clearing and withdrawal-block decisions.
+
+### Security, integrity and acceptance tests
+- [ ] Read-only inspect the existing Central User System schema, wallet/ledger, deposit tables, game settlement/bet records, RLS and deployed Edge Functions before designing the data model.
+- [ ] Do not assume the current wallet/deposit schema or invent direct balance updates; all credits/debits must use the approved immutable wallet ledger.
+- [ ] Enforce Main Admin authorization and least privilege on every configuration, review and financial action; keep service-role credentials server-side only.
+- [ ] Use atomic transactions, idempotency keys, row-level locking/concurrency control and audit records for approval, wallet credit, bonus and turnover creation.
+- [ ] Test duplicate approval, concurrent approvals, rejected requests, bonus/no-bonus calculations, method min/max, queued turnover sequencing, loss-only turnover, wins/void/refunds exclusion, threshold clearing, withdrawal lock and cross-user isolation.
+- [ ] Test that player-visible method/rules exactly match the server-enforced active configuration and that changing configuration does not rewrite already-created deposit turnover snapshots.
+
+### Scope and protected-system boundary
+- [ ] Frontend route/components and Edge Function source files may be prepared in the repository after architecture review; no SQL/migration execution, deployment, schema/RLS/function mutation or wallet operation is implied by this roadmap entry.
+- [ ] Central User System project `fvoufgrczbtjryguyekk` remains protected from modification under the standing safeguard. Do not deploy or mutate it unless the owner explicitly grants a specific, project-scoped exception; do not alter existing Auth/Profile/Wallet/Financial functions.
+- [ ] Gaming Project 2 is not yet identified/connected and must not be assumed to own the central wallet or deposit lifecycle.
+- [ ] The exact turnover base (deposit only vs deposit plus bonus), loss-bet contribution formula, threshold evaluation point and whether Queued turnover is also withdrawal-blocking must be confirmed before backend implementation.
+
 ## Personal Details Submission — `/User/Account/Profiles/Submit-Details/`
 
 ### UI and navigation
