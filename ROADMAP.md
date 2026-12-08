@@ -54,7 +54,7 @@ Primary branch: `main`
 - [x] Apply the reviewed migration to create profiles from internal Auth user metadata and enforce canonical Bangladesh mobile format.
 - [x] Fix a phone regex escaping defect found from the first live signup attempt; corrected the profile constraint and auth trigger to match +880 mobile values.
 - [x] Deploy `auth-mobile-signup` and `auth-account-login`; both keep service-role credentials server-side.
-- [x] Route both account forms through the new Edge Functions and establish Supabase sessions from returned tokens.
+- [x] Route both account forms through the new Edge Functions and establish Supabase sessions from returned tokens.\n- [x] Make mobile signup retry-safe: if an earlier request created the Auth user but failed before returning a session, a retry with the same phone and correct password signs into the existing user and returns the existing Game ID instead of failing with duplicate-email 409.
 - [ ] Test duplicate mobile, Game ID uniqueness, invalid credentials, session refresh and account isolation using a test account (no phone verification/SMS).
 - [x] Simplify Login/Signup UI and apply the refreshed navy-blue/cyan color system.
 - [x] Add shared Bangladesh phone normalization and default +88 prefix to both account forms.
