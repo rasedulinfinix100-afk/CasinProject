@@ -33,10 +33,23 @@ Primary branch: `main`
 - [x] Add environment example and project documentation.
 - [x] Add Landing route and User Account Signup/Login routes under `app/User/Account/` with reusable UI in root `components/`.
 - [x] Initial GitHub Pages deployment succeeded with the temporary Vite scaffold (Run #4).
-- [x] Add a branded App Router not-found page intended for static export as `404.html`; verify generated artifact and live behavior after deployment.\n- [x] Change Pages workflow concurrency to queue deployments (`cancel-in-progress: false`) so new commits do not cancel an active publish.\n- [ ] Verify queued deployment behavior and public 404 response after deployment.
+- [x] Add a branded App Router not-found page intended for static export as `404.html`.
+- [ ] Verify generated `out/404.html` and live custom 404 response (not yet proven).\n- [x] Change Pages workflow concurrency to queue deployments (`cancel-in-progress: false`) so new commits do not cancel an active publish.\n- [ ] Verify queued deployment behavior and public 404 response after deployment.
 - [x] Confirm Supabase Project 1: `fvoufgrczbtjryguyekk`.
 - [ ] Identify/connect the separate Supabase Gaming Project 2.
 - [ ] Add final deployment smoke test against the public Pages URL.
+
+## Deployment Reliability — Critical
+
+### Verified cause
+- [x] Confirm custom Next.js workflow `.github/workflows/deploy.yml` publishes the Next.js static export from `out/`.
+- [x] Confirm a second auto-generated `pages build and deployment` workflow also runs for the same repository/branch and uses the Jekyll/branch publishing path.
+- [x] Confirmed run #153 (custom Next.js deploy) and run #167 (auto-generated Pages/Jekyll deploy) both succeeded for the same latest commit; run #166 was cancelled. This means the site has two competing publishers, so the later Jekyll publish can replace the Next.js site output.
+- [x] Add pre-deployment artifact checks for `out/index.html`, `out/404.html`, login, signup, Profile, Submit-Details and `.nojekyll`.
+- [ ] Repository owner must set **Settings → Pages → Build and deployment → Source → GitHub Actions**. This repository setting cannot be changed through the available GitHub file-write integration.
+- [ ] Confirm the auto-generated branch/Jekyll publisher stops running after the Pages source setting is changed.
+- [ ] Verify a single successful Next.js Pages deployment, then test the live homepage, nested routes and custom 404.
+- [ ] Confirm that the public URL remains reachable while a later deployment is building and publishing; do not claim zero downtime until observed and verified.
 
 ## Landing Page — Header & Navigation
 
