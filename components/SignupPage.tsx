@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import type { FormEvent } from 'react';
 import AuthLayout from './AuthLayout';
 import { supabase, supabaseConfigReady } from '../lib/supabase';
 
@@ -12,7 +13,7 @@ export default function SignupPage() {
   const [gameId, setGameId] = useState('');
   const [loading, setLoading] = useState(false);
 
-  async function submit(event: React.FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setNotice('');
     setGameId('');
@@ -27,14 +28,14 @@ export default function SignupPage() {
     try {
       const { data, error } = await supabase.auth.signUp({ phone, password });
       if (error) throw error;
-      if (data.session) {
+      if (data.session && data.user) {
         const { data: profile, error: profileError } = await supabase
           .from('profiles').select('game_id').eq('id', data.user.id).single();
         if (profileError) throw profileError;
         setGameId(profile.game_id);
         setNotice('Account created successfully. Save your Game ID.');
       } else {
-        setNotice('Account created. Please log in to continue.');
+        setNotice('Account created, but automatic sign-in is unavailable. Please check the account settings.');
       }
     } catch (error) {
       setNotice(error instanceof Error ? error.message : 'Unable to create account. Please try again.');
