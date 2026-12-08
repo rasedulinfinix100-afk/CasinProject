@@ -7,20 +7,21 @@ export type AccountState = {
   loading: boolean;
   userId: string | null;
   gameId: string | null;
+  phone: string | null;
 };
 
 export function useAccountState(): AccountState {
-  const [state, setState] = useState<AccountState>({ loading: true, userId: null, gameId: null });
+  const [state, setState] = useState<AccountState>({ loading: true, userId: null, gameId: null, phone: null });
 
   useEffect(() => {
     let active = true;
     const load = async (userId: string | null) => {
       if (!userId) {
-        if (active) setState({ loading: false, userId: null, gameId: null });
+        if (active) setState({ loading: false, userId: null, gameId: null, phone: null });
         return;
       }
-      const { data } = await supabase.from('profiles').select('game_id').eq('id', userId).maybeSingle();
-      if (active) setState({ loading: false, userId, gameId: data?.game_id ?? null });
+      const { data } = await supabase.from('profiles').select('game_id, phone').eq('id', userId).maybeSingle();
+      if (active) setState({ loading: false, userId, gameId: data?.game_id ?? null, phone: data?.phone ?? null });
     };
 
     supabase.auth.getSession().then(({ data }) => load(data.session?.user.id ?? null));
