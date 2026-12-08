@@ -38,7 +38,12 @@ Primary branch: `main`
 - [ ] Identify/connect the separate Supabase Gaming Project 2.
 - [ ] Add final deployment smoke test against the public Pages URL.
 
-## Phase 02 — Central User System (Project 1)
+## Landing Page — Header & Navigation\n\n- [x] Replace the Landing Page hero, marketing copy and game cards with a clean shell containing only the account-aware header and fixed bottom navigation.
+- [x] Add shared client auth-state/profile hook for header and footer; react to Supabase session changes and read the signed-in user's Game ID under profile RLS.
+- [x] Header: show brand and notification control for signed-in users, plus balance slot; show brand and Signup action for signed-out users.
+- [x] Footer: Home, Games, Jackpot and conditional Profile/Login navigation.
+- [ ] Connect the header balance display to the authoritative Central Wallet balance once the wallet table/read API is implemented; currently displays a neutral placeholder because Project 1 has no wallet/balance table.
+- [ ] Implement real notification feed and Games/Jackpot/Profile destination pages when those modules are built.\n\n## Phase 02 — Central User System (Project 1)
 
 - [x] Audit project status, public tables, migrations, Edge Functions, publishable key availability and security issues.
 - [x] Remove dependency on Supabase Phone Provider/SMS for mobile-password signup and login; hosted email/password Auth uses an internal non-deliverable identity behind Edge Functions.
@@ -102,7 +107,7 @@ Primary branch: `main`
 
 ## Current verified status
 
-- Account UI changes (compact form-only presentation, cool midnight-navy/cyan palette, shared Bangladesh phone normalization and default +88 prefix) are committed to `main`. The branded custom 404 route and non-cancelling queued Pages deployment workflow are also committed; CI/deployment and live 404 verification are pending.
+- Account UI changes (compact form-only presentation, cool midnight-navy/cyan palette, shared Bangladesh phone normalization and default +88 prefix) are committed to `main`. The branded custom 404 route, non-cancelling queued Pages deployment workflow, and account-aware landing header/footer shell are committed; latest CI/deployment verification is pending.
 - Next.js App Router routes: `/User/Account/login/` and `/User/Account/signup/`.
 - Authentication policy: no SMS/OTP for signup or login; Supabase Phone Provider is no longer required by the new flow. Email identities are generated internally and are not shown to users.
 - Supabase Project 1 is ACTIVE_HEALTHY. The internal-email mobile-password migration and `auth-mobile-signup` / `auth-account-login` Edge Functions are deployed; real signup/login verification is still pending.
