@@ -20,26 +20,23 @@ export default function LoginPage() {
       setNotice('Login is temporarily unavailable.');
       return;
     }
+    const value = identifier.trim();
+    if (!isGameId && !normalizeBangladeshPhone(value)) {
+      setNotice('Enter a valid Bangladesh mobile number or Game ID.');
+      return;
+    }
     setLoading(true);
     try {
-      const value = identifier.trim();
-      if (/^GiD\\d{9}$/i.test(value)) {
-        const { data, error } = await supabase.functions.invoke('auth-gid-login', {
-          body: { gameId: value, password },
-        });
-        if (error) throw error;
-        if (!data?.access_token || !data?.refresh_token) throw new Error('Invalid login details.');
-        const { error: sessionError } = await supabase.auth.setSession({
-          access_token: data.access_token,
-          refresh_token: data.refresh_token,
-        });
-        if (sessionError) throw sessionError;
-      } else {
-        const phone = normalizeBangladeshPhone(value);
-        if (!phone) throw new Error('Enter a valid Bangladesh mobile number.');
-        const { error } = await supabase.auth.signInWithPassword({ phone, password });
-        if (error) throw error;
-      }
+      const { data, error } = await supabase.functions.invoke('auth-account-login', {
+        body: { identifier: value, password },
+      });
+      if (error) throw error;
+      if (!data?.access_token || !data?.refresh_token) throw new Error('Invalid login details.');
+      const { error: sessionError } = await supabase.auth.setSession({
+        access_token: data.access_token,
+        refresh_token: data.refresh_token,
+      });
+      if (sessionError) throw sessionError;
       setNotice('Logged in successfully.');
     } catch (error) {
       setNotice(error instanceof Error ? error.message : 'Unable to log in.');
