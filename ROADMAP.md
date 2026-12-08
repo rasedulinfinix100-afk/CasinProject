@@ -520,3 +520,13 @@ This section is the authoritative status correction for the earlier Deposit Admi
 - [ ] Verify both pages from the owner's live authenticated browser session after the latest frontend Pages deployment. Confirm Deposit Management loads queue/stats and Deposit Control loads settings/methods; test the invalid-instructions message without activating any unconfigured payment method.
 - [ ] Confirm the user can create/edit a disabled draft and only activate a method after entering the real verified receiver instructions. Do not activate any method using invented receiver details.
 - **Scope:** Only the Deposit System RPC, its migration/backup, Deposit Review Edge Function and Deposit Control UI validation were changed. Existing Auth functions, other Central User System functions, wallet data and Gaming Project 2 were not modified.
+
+
+## Deposit Page Reference Match — 2026-12-09
+- [x] Compare the supplied mobile reference screenshot against the actual DepositPage component and styles; confirmed the JSX did not render the preset amount cards, bonus ribbon labels, Bonus Details action or protected footer element even though some unused CSS selectors existed.
+- [x] Rebuild the player Deposit page hierarchy to match the reference: charcoal/green surfaces, compact payment-method cards, amount field with bonus estimate, preset amount cards, bonus details modal, bright green Deposit Via action, transfer guidance and 7 Day Protected label.
+- [x] Move payment reference and sender-account collection into a follow-on confirmation modal so the initial Deposit screen remains close to the reference while retaining the server-required fields and existing authenticated deposit request flow.
+- [x] Preserve dynamic payment methods, backend limits, bonus settings and server-side validation; no hardcoded receiver account or bonus configuration was introduced.
+- [x] Keep Deposit History and Turnover Status below the primary deposit panel.
+- [ ] Crypto tab is intentionally not rendered because no crypto deposit method/gateway is configured in the current backend; do not show a non-functional tab.
+- [ ] Verify the new UI on Android at 360px/390px and desktop after GitHub Pages build/deployment. Current code changes are committed, but this deployment has not yet been confirmed.
