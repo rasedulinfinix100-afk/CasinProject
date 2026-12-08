@@ -57,6 +57,6 @@ export default function LoginPage() {
       <button className="button button-primary button-submit" type="submit" disabled={loading}>{loading ? 'Please wait…' : 'Log in'} <span>↗</span></button>
       {notice && <p className="form-notice" role="status">{notice}</p>}
     </form>
-    <p className="auth-switch">New here? <a href="/CasinProject/signup/">Create an account</a></p>
+    <p className="auth-switch">New here? <a href="/CasinProject/User/Account/signup/">Create an account</a></p>
   </AuthLayout>;
 }
