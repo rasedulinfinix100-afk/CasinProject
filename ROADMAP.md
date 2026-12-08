@@ -1,6 +1,6 @@
 # CasinProject — Master Roadmap
 
-Last reviewed: 2026-12-09 (deposit UI added; backend target/schema inspection completed)
+Last reviewed: 2026-12-09 (full roadmap reconciliation; Deposit implementation and Run #241 deployment verified)
 Repository: https://github.com/rasedulinfinix100-afk/CasinProject
 Primary branch: `main`
 
@@ -147,8 +147,7 @@ Primary branch: `main`
 - [ ] Browser-test signed-in and signed-out access, route refresh and responsive layout.
 - [ ] Connect wallet balance, Deposit and Withdraw through Central Wallet APIs and secure backend flows.
 - [ ] Implement transactions, bet/game history and referral destinations.
-- [ ] Implement notification preferences, DND, security/password/session controls, language and sound actions.
-- [x] Implement Profile Log out action using Supabase Auth `signOut()`; show a confirmation dialog, prevent duplicate clicks while processing, display a recoverable error if sign-out fails, and redirect to `/User/Account/login/` after success.
+- [ ] Implement notification preferences, DND, security/password/session controls, language and sound actions.- [x] Implement Profile Log out action using Supabase Auth `signOut()`; show a confirmation dialog, prevent duplicate clicks while processing, display a recoverable error if sign-out fails, and redirect to `/User/Account/login/` after success.
 - [ ] Verify logout and subsequent login end-to-end in a real browser, including session removal, refreshed header/footer state and protected Profile access.
 - [ ] Add authorization/redirect behavior for signed-out visitors to the Profile route.
 
@@ -298,7 +297,6 @@ Function boundaries must remain separate; do not combine unrelated responsibilit
 - [ ] Support approve and reject actions with required reason on rejection, actor identity, timestamp and immutable audit history.
 - [x] Enforce row-locked Pending → Approved/Rejected transitions; duplicate review calls cannot double-credit or create duplicate turnover records.
 - [x] Atomic Admin approval credits principal/bonus through the Central Wallet ledger and creates one turnover record; all bonus/turnover values are server-calculated snapshots.
-
 ### Per-deposit turnover rules
 - [x] Create one separate turnover record for every approved deposit.
 - [ ] Store the deposit amount, bonus amount, whether bonus was applied, the selected multiplier, required turnover, completed turnover, remaining turnover, status and configuration snapshot on that deposit's turnover record.
@@ -447,8 +445,7 @@ Function boundaries must remain separate; do not combine unrelated responsibilit
 - [x] Connect player Deposit UI to live method config, instructions, limits, reference/sender fields, request submission, wallet balance, deposit history and turnover history.
 - [x] Connect Admin Deposit Control to live settings and payment method CRUD; config changes and audit writes are atomic in SECURITY DEFINER RPCs.
 - [x] Connect Admin Deposit Management to live request queue, stats, approve and reject-with-reason actions.
-- [x] Seed Nagad, bKash, bKash- and upay as disabled drafts. They are not player-visible until Main Admin enters verified receiving instructions and activates them; database validation rejects activating a method without instructions.
-- [x] Verify rollback-only financial test transactions: principal+bonus credit, immutable ledger rows, turnover formula, duplicate approval, rejection, queued sequencing, net-loss-only progress, duplicate settlement event, win exclusion, threshold clearing, next-turnover activation and withdrawal lock.
+- [x] Seed Nagad, bKash, bKash- and upay as disabled drafts. They are not player-visible until Main Admin enters verified receiving instructions and activates them; database validation rejects activating a method without instructions.- [x] Verify rollback-only financial test transactions: principal+bonus credit, immutable ledger rows, turnover formula, duplicate approval, rejection, queued sequencing, net-loss-only progress, duplicate settlement event, win exclusion, threshold clearing, next-turnover activation and withdrawal lock.
 - [ ] Complete authenticated browser/API testing with the owner's real Main Admin session and at least two separate player accounts; no real financial transaction was performed.
 - [ ] Integrate the trusted turnover event RPC with the separate Gaming Project 2 through the Universal Gaming Bridge; Project 2 remains unidentified/unconnected.
 - [ ] Implement actual withdrawal request processing and enforce the turnover lock atomically in that flow.
@@ -456,3 +453,55 @@ Function boundaries must remain separate; do not combine unrelated responsibilit
 - [x] GitHub Pages workflow Run #237 completed successfully for the current Deposit UI/route changes; Next.js static build, Deposit route artifact checks and Pages deployment all passed. Run #234 also independently passed the same Deposit route artifact checks and deploy.
 
 **Financial status:** The database and backend workflow are ready for configured manual deposit requests, but no method is active, no live deposit has been submitted, and no wallet has been credited. Four payment methods are disabled drafts; the owner must enter verified receiver instructions and activate them before players can submit a live request. The existing Auth functions and non-Deposit Central User System remain unchanged.
+
+## Roadmap Reconciliation & Deployment Verification — 2026-12-09
+
+This section is the authoritative status correction for the earlier Deposit Admin Authorization and Deposit Backend Implementation checklists above. Earlier unchecked items that are explicitly marked complete here were completed in the subsequent implementation pass; the historical entries are retained to preserve the project record.
+
+### Confirmed deployment
+- [x] GitHub Actions Run #241 for commit `3f2abd132f3d5b22b496bdb3690c83b63d76d5f0` completed successfully.
+- [x] Run #241 build job passed dependency installation, Next.js static export, static artifact verification, Pages configuration and artifact upload.
+- [x] Run #241 deploy job completed successfully.
+- [x] Earlier Run #237 and Run #239 also completed successfully for the Deposit UI/backend migration changes.
+- [ ] Public-site smoke test is still pending: verify homepage, nested routes, Deposit player/admin routes, refresh/deep links and custom 404 in a real browser. Successful Actions deployment is not a substitute for this browser check.
+- [ ] Confirm repository Pages source is set to GitHub Actions and the competing auto-generated branch/Jekyll publisher is no longer publishing. This owner-controlled repository setting remains outstanding.
+- [ ] Verify the queued deployment behavior and public 404 response after the Pages source setting is corrected.
+
+### Deposit System — completed implementation scope
+- [x] Deposit schema, configuration, payment-method drafts, deposit requests, wallet accounts, append-only ledger, per-deposit turnover, turnover events and admin audit are implemented through reviewed/backed-up migrations.
+- [x] Financial/configuration writes use audited server-side RPCs; browser roles have no direct access to protected financial records and service-role direct writes are restricted.
+- [x] Deposit player API, Admin authorization check, Admin control and Admin review Edge Functions are deployed with JWT verification and caller verification.
+- [x] Player Deposit UI is connected to server-provided method configuration, instructions, limits, request submission, wallet balance/history and turnover history.
+- [x] Admin Deposit Control and Deposit Management are connected to server-side configuration and review workflows.
+- [x] Atomic approval, bonus calculation, immutable ledger credit, one-turnover-per-deposit, idempotency, rejection reason, queue sequencing, settled-net-loss contribution, duplicate event suppression, threshold clearing and withdrawal-lock status passed rollback-only SQL tests.
+- [x] The latest AdminShell label and roadmap changes are included in Run #241, which completed successfully.
+- [ ] Complete authenticated browser/API tests with the actual Main Admin session and at least two distinct player accounts; verify authorized access and unauthorized account denial.
+- [ ] Complete cross-user isolation, concurrent approval/review, retry/recovery and live configuration-to-player display tests.
+- [ ] Configure verified real receiver instructions for Nagad, bKash, bKash- and upay, then explicitly activate only the approved methods. All four are currently disabled drafts; no receiver details have been invented.
+- [ ] Decide whether to connect an external payment gateway/automatic verification. Current Deposit flow is manual transfer plus reference submission and Admin review; no PSP/gateway is connected.
+- [ ] Identify/connect Gaming Supabase Project 2 and design the trusted Universal Gaming Bridge authentication/signing. Integrate authoritative finalized settlement events with the server-only `deposit_process_turnover_event` RPC. No browser access or Central service-role key sharing is permitted.
+- [ ] Implement the actual withdrawal request and processing lifecycle; enforce the existing Active/Queued turnover lock atomically inside withdrawal creation/review/debit. The current withdrawal check is only a status API/RPC, not a complete withdrawal system.
+- [ ] Add withdrawal audit and end-to-end tests after the withdrawal workflow exists.
+- [ ] Run real authenticated end-to-end tests only after configuration and test accounts are ready. No live deposit, real-money movement or wallet credit has occurred.
+
+### Remaining platform and account work
+- [ ] Confirm the Main Admin account/session in a real browser and verify the Deposit-only role gate.
+- [ ] Finish the public Pages deployment configuration and browser smoke tests listed above.
+- [ ] Verify Login/Signup duplicate mobile, invalid credentials, Game ID uniqueness, session refresh/expiry and account isolation.
+- [ ] Verify Profile and Submit-Details in a real signed-in browser, including one-time submission, duplicate rejection, admin correction and logout/session removal.
+- [ ] Implement authoritative Central Wallet balance display in Header/Profile after the wallet read path is approved and verified.
+- [ ] Implement actual notification feed/unread count; current notification control is a placeholder.
+- [ ] Implement Games and Jackpot destinations and validate all navigation/safe-area behavior.
+- [ ] Implement Profile transactions, bet/game history, referral, notification preferences, security/password/session controls, language and sound destinations.
+- [ ] Complete the global design-system audit, shared tokens, responsive/accessibility checks and visual regression review.
+- [ ] Complete Main Admin dashboard, user dashboard, role/permission management, audited profile edits and manual ledger adjustment workflows; these are separate from the completed Deposit-only Admin features.
+- [ ] Complete Universal Gaming Bridge, Gaming Project 2, game registry/round/bet/result backend, first game integration and end-to-end game tests.
+- [ ] Complete release security testing: RLS, cross-user isolation, authorization, concurrency, idempotency, rate limits, reconciliation, recovery and production smoke tests.
+- [ ] Complete later multi-game expansion and regression/load testing.
+
+### Current financial and safety status
+- Four payment methods exist only as disabled drafts; active methods: 0.
+- Deposit requests: 0; wallet accounts: 0; wallet ledger entries: 0; turnover records: 0; admin audit rows: 0 in the latest verification snapshot. Rollback-only tests left no production test rows.
+- No live deposit has been submitted, no real-money transaction has been processed and no wallet has been credited.
+- Existing Auth Edge Functions remain unchanged. Central User System changes are limited to the explicitly authorized Deposit System scope; no Gaming Project 2 integration has been performed.
+- **Release status:** Deposit implementation and GitHub Actions deployment are complete, but Deposit is not yet live-ready until real receiver instructions are configured/activated, browser/two-user tests pass, and the withdrawal and trusted Gaming Bridge dependencies are completed.
