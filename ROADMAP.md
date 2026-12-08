@@ -36,16 +36,16 @@ Primary branch: `main`
 
 ## Phase 02 — Central User System (Project 1)
 
-- [ ] Audit Auth settings, phone provider/confirmation settings and project configuration.
-- [ ] Design and review user profile schema and unique Game ID generation.
-- [ ] Save reviewed SQL migration to GitHub before execution.
-- [ ] Create profile table, constraints, indexes and secure RLS policies.
-- [ ] Implement profile creation/Game ID assignment on successful Auth signup.
-- [ ] Implement phone + password signup and session handling.
+- [x] Audit project status, public tables, migrations, Edge Functions, publishable key availability and security issues.\n- [ ] Verify/enable Phone Auth provider and SMS confirmation settings (dashboard/provider configuration still required).
+- [x] Design and review user profile schema and unique Game ID generation.
+- [x] Save reviewed SQL migration to GitHub before execution.
+- [x] Create profile table, unique constraints, Game ID format constraint and owner-only SELECT RLS policy.
+- [x] Implement Auth user trigger to create profile and collision-safe Game ID.
+- [x] Connect Signup UI to Supabase phone/password signUp API (SMS provider/confirmation remains to be configured and tested).
 - [ ] Confirm phone verification/SMS requirements and configure provider only when credentials and user policy are available.
 - [ ] Implement and test mobile-number login.
-- [ ] Implement secure Game ID + password login without exposing service-role credentials.
-- [ ] Test duplicate mobile, Game ID uniqueness, invalid credentials, session refresh and account isolation.
+- [x] Implement and deploy Game ID + password Edge Function; service-role key remains server-side.
+- [ ] Test duplicate mobile, Game ID uniqueness, invalid credentials, session refresh and account isolation with a verified test phone account.
 
 ## Phase 03 — Universal Gaming Bridge
 
@@ -91,5 +91,5 @@ Primary branch: `main`
 
 - Frontend source and deployment workflow are committed to `main`.
 - GitHub Actions Run #4: build job SUCCESS; deploy job SUCCESS.
-- Supabase Project 1 is ACTIVE_HEALTHY, with zero public tables and zero Edge Functions at the last audit.
+- Supabase Project 1 is ACTIVE_HEALTHY. Phase 02 created `public.profiles` with RLS and deployed `auth-gid-login` Edge Function (verify_jwt=false; handler validates input and delegates password verification to Supabase Auth).\n- Supabase security advisor reports a pre-existing exposed `public.rls_auto_enable()` SECURITY DEFINER function warning; not modified.
 - Auth/database/backend implementation has not yet been deployed.
