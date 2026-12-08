@@ -26,10 +26,10 @@ Primary branch: `main`
 ## Phase 01 — Foundation & Architecture
 
 - [x] Confirm GitHub repository and main branch access.
-- [ ] Replace initial Vite scaffold with Next.js App Router foundation (`app/`, `next.config.ts`, Next scripts and static export).
+- [x] Add Next.js App Router foundation (`app/`, `next.config.ts`, Next scripts and static export configuration).
 - [x] Add GitHub Pages workflow.
 - [x] Add environment example and project documentation.
-- [ ] Rebuild Landing, Signup and Login pages using Next.js App Router and separate reusable components.
+- [x] Add Landing, Signup and Login routes under `app/` with reusable UI in root `components/`.
 - [x] Initial GitHub Pages deployment succeeded with the temporary Vite scaffold (Run #4).
 - [ ] Verify Next.js static export build and GitHub Pages deployment after framework migration.
 - [x] Confirm Supabase Project 1: `fvoufgrczbtjryguyekk`.
@@ -39,13 +39,13 @@ Primary branch: `main`
 ## Phase 02 — Central User System (Project 1)
 
 - [x] Audit project status, public tables, migrations, Edge Functions, publishable key availability and security issues.
-- [ ] Configure and verify password-based Phone Auth with Phone Confirmation disabled; SMS provider is not required.
+- [ ] Verify Supabase Phone Confirmation is disabled (SMS provider is not required).
 - [x] Design and review user profile schema and unique Game ID generation.
 - [x] Save reviewed SQL migration to GitHub before execution.
 - [x] Create profile table, unique constraints, Game ID format constraint and owner-only SELECT RLS policy.
 - [x] Implement Auth user trigger to create profile and collision-safe Game ID.
-- [x] Connect Signup UI to Supabase phone/password signUp API (SMS provider/confirmation remains to be configured and tested).
-- [ ] Confirm phone verification/SMS requirements and configure provider only when credentials and user policy are available.
+- [x] Connect Signup UI to phone/password signUp flow with no SMS/OTP prompt; actual signup test remains pending.
+- [x] Record policy: phone number + password only; no SMS/OTP on signup or login.
 - [ ] Implement and test mobile-number login.
 - [x] Implement and deploy Game ID + password Edge Function; service-role key remains server-side.
 - [ ] Test duplicate mobile, Game ID uniqueness, invalid credentials, session refresh and account isolation using a test account (no phone verification/SMS).
@@ -92,8 +92,8 @@ Primary branch: `main`
 
 ## Current verified status
 
-- Initial Vite frontend and deployment workflow are committed to `main`; migration to Next.js App Router is now required and pending.
-- GitHub Actions Run #4: build job SUCCESS; deploy job SUCCESS.
-- Authentication requirement clarified: no SMS/OTP for signup or login; Supabase Phone Confirmation must be disabled and verified before live auth testing.
+- Next.js App Router routes and root `components/`, `lib/`, and `styles/` structure are committed to `main`; static export build/deployment verification remains pending.
+- GitHub Actions Run #4: the earlier Vite build/deploy succeeded; no Next.js deployment has yet been verified.
+- Authentication policy: no SMS/OTP for signup or login. Supabase Phone Confirmation still needs dashboard verification.
 - Supabase Project 1 is ACTIVE_HEALTHY. Phase 02 created `public.profiles` with RLS and deployed `auth-gid-login` Edge Function (verify_jwt=false; handler validates input and delegates password verification to Supabase Auth).\n- Supabase security advisor reports a pre-existing exposed `public.rls_auto_enable()` SECURITY DEFINER function warning; not modified.
 - Auth/database/backend implementation has not yet been deployed.
