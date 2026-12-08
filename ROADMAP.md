@@ -505,3 +505,18 @@ This section is the authoritative status correction for the earlier Deposit Admi
 - No live deposit has been submitted, no real-money transaction has been processed and no wallet has been credited.
 - Existing Auth Edge Functions remain unchanged. Central User System changes are limited to the explicitly authorized Deposit System scope; no Gaming Project 2 integration has been performed.
 - **Release status:** Deposit implementation and GitHub Actions deployment are complete, but Deposit is not yet live-ready until real receiver instructions are configured/activated, browser/two-user tests pass, and the withdrawal and trusted Gaming Bridge dependencies are completed.
+
+
+## Deposit Admin Error Fix — 2026-12-09
+- [x] Diagnose Deposit Management failure from Supabase logs: the Edge Function's direct PostgREST relation query joined `deposit_requests` to `profiles`, but `service_role` intentionally had no SELECT grant on `profiles`; the REST request returned 403 / PostgreSQL 42501.
+- [x] Add reviewed migration `supabase/migrations/20261209235000_deposit_admin_list_requests.sql` and exact backup `supabase/backups/20261209235000_deposit_admin_list_requests.backup.sql`.
+- [x] Add a narrowly scoped `SECURITY DEFINER` RPC `deposit_admin_list_requests` that first verifies the supplied actor is an active Deposit Main Admin, returns only the required deposit queue fields plus Game ID and stats, and uses Asia/Dhaka day boundaries.
+- [x] Revoke RPC execution from `PUBLIC`, `anon` and `authenticated`; grant execution only to `service_role`. No broad SELECT grant was added to `profiles`; player/profile RLS and grants remain unchanged.
+- [x] Apply the migration to Central User System and verify the RPC returns the expected empty queue/stats; verify `service_role` can execute and `authenticated` cannot.
+- [x] Deploy `deposit-admin-review` Edge Function version 3; its list action now uses the guarded RPC instead of the denied direct relation join. JWT verification remains enabled and caller identity is verified.
+- [x] Diagnose Deposit Control 400 from database logs: the UI attempted to activate a payment method without the required minimum five characters of verified payment instructions; the database correctly rejected it with SQLSTATE 22023.
+- [x] Update Admin Deposit Control UI to block activation locally and show a clear validation message before sending the request; database validation remains authoritative.
+- [x] Run rollback-only SQL checks: valid configured method accepted; active method with blank instructions rejected. No test method was retained.
+- [ ] Verify both pages from the owner's live authenticated browser session after the latest frontend Pages deployment. Confirm Deposit Management loads queue/stats and Deposit Control loads settings/methods; test the invalid-instructions message without activating any unconfigured payment method.
+- [ ] Confirm the user can create/edit a disabled draft and only activate a method after entering the real verified receiver instructions. Do not activate any method using invented receiver details.
+- **Scope:** Only the Deposit System RPC, its migration/backup, Deposit Review Edge Function and Deposit Control UI validation were changed. Existing Auth functions, other Central User System functions, wallet data and Gaming Project 2 were not modified.
