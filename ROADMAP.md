@@ -1150,3 +1150,13 @@ This owner-approved implementation supersedes the earlier Withdrawal preview-onl
 - [ ] Verify GitHub Actions build and Pages deployment for the latest commit.
 - [ ] Compare browser Network requests: first uncached entry should fetch once; route return/refresh in the same tab session should fetch zero config/history requests; successful submissions should perform only their required refresh.
 - [ ] Verify an Admin-side policy/status change is reflected after a fresh authenticated session or the next explicit refresh; cached display may otherwise remain until then.
+
+
+## Cache Revalidation Correction — 2026-12-09
+
+- [x] Correct the prior API-deduplication change: do not treat a cached Deposit or Withdrawal snapshot as permanently authoritative for the whole session.
+- [x] Restore background API revalidation on each page entry while keeping the cached snapshot visible immediately; fresh server methods, balance, history and policy replace the cached values when returned.
+- [x] Keep the existing first-visit animation and post-submit refresh behavior.
+- [x] Frontend-only correction; no Supabase SQL, Edge Functions, API handlers or financial processing logic changed.
+- [ ] Confirm fresh API responses and enabled methods on Android for both pages.
+- [ ] Investigate the Deposit Edge Function non-2xx response separately using its actual response details; the screenshot alone does not reveal the server-side cause.
