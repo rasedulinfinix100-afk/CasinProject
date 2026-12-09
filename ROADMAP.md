@@ -1659,3 +1659,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Inspected the active emit_withdrawal_notification() trigger function and confirmed it handles processing → rejected transitions with notification type withdrawal_auto_rejected, an explanatory rejection message and the Turnover Details action URL.
 - [x] Read-only database check found two earlier auto-rejected requests, each with its corresponding withdrawal_auto_rejected notification row.
 - [ ] No newer rejected request exists in the current database snapshot after the 3-minute hold flow was introduced; therefore the latest-flow notification delivery is not yet proven. Verify on the next naturally occurring auto-rejected request and check the matching notification in the user's inbox.
+
+
+## Withdrawal Auto-Reject Notification — Root Cause & Fix (2026-12-10)
+
+- [x] Matched the user's reported 2026-12-10 04:11:05 Bangladesh time request to withdrawal request `3aeb1e54-f9ba-494e-a8a2-8b5e44c086da` (DB created_at 2026-12-09 22:11:05 UTC); it was automatically rejected at 04:14:09 Bangladesh time.
+- [x] Confirmed a matching `withdrawal_auto_rejected` notification exists for the correct recipient, with rejection message and Turnover Details action URL. Notification creation is working at the database trigger level.
+- [x] Found the player Notification page's stale-cache defect: when sessionStorage contained a cached list, the page rendered it and skipped the `notification-api` list request entirely. New server notifications could therefore remain invisible until cache/session reset or a realtime event happened to refresh them.
+- [x] Fixed cached Notification page entry to display cached content immediately and always revalidate the latest notification list through `notification-api` in the background.
+- [ ] Verify on the live Android page after GitHub Pages deployment; confirm the existing auto-reject notification appears without clearing app/site cache.
