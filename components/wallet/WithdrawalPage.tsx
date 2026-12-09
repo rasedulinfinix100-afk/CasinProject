@@ -7,7 +7,7 @@ import DepositMethodCard,{type DepositMethod} from './DepositMethodCard';
 import { supabase } from '../../lib/supabase';
 import './WithdrawalPage.css';
 import {useLanguage} from '../LanguageProvider';
-import { clearWalletSessionCache, markWalletIntroShown, readWalletPageCache, walletIntroWasShown, writeWalletPageCache } from './WalletSessionCache';
+import { clearWalletSessionCache, markWalletIntroShown, readWalletPageCache, readWalletPageCacheEntry, walletIntroWasShown, writeWalletPageCache } from './WalletSessionCache';
 
 type Method='bkash'|'nagad'|'rocket'|'upay';
 type MethodConfig={code:Method;name:string;enabled:boolean};
@@ -34,10 +34,13 @@ export default function WithdrawalPage(){
  const amountRef=useRef(amount);amountRef.current=amount;
  const applySnapshot=(snapshot:WithdrawalSnapshot)=>{setConfig(snapshot.config);setMethod(snapshot.method);setAmount(snapshot.amount);setBalance(snapshot.balance);setAvailable(snapshot.available);setReserved(snapshot.reserved);setLocked(snapshot.locked);setRequests(snapshot.requests);};
  const load=useCallback(async(forceRefresh=false)=>{
+  const preAuthCache=!forceRefresh?readWalletPageCacheEntry<WithdrawalSnapshot>(WITHDRAWAL_CACHE_KEY):null;
+  if(preAuthCache){applySnapshot(preAuthCache.data);setLoading(false);}
   const {data:{session},error:se}=await supabase.auth.getSession();
   if(se||!session){clearWalletSessionCache();router.replace('/User/Account/login/');setLoading(false);return;}
   const userId=session.user.id;userIdRef.current=userId;
   if(!forceRefresh){
+   if(preAuthCache?.userId===userId){applySnapshot(preAuthCache.data);setLoading(false);return;}
    const cached=readWalletPageCache<WithdrawalSnapshot>(WITHDRAWAL_CACHE_KEY,userId);
    if(cached){applySnapshot(cached);setLoading(false);return;}
    setLoading(true);
