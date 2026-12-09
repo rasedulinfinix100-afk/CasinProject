@@ -57,7 +57,22 @@ export default function DepositPage(){
    if(sessionError||!session){clearWalletSessionCache();if(active){setError('Please sign in to create a deposit request.');setLoading(false);}return;}
    const userId=session.user.id;userIdRef.current=userId;
    const cached=readWalletPageCache<DepositSnapshot>(DEPOSIT_CACHE_KEY,userId);
-   if(cached){applySnapshot(cached);setLoading(false);return;}
+   if(cached){
+    applySnapshot(cached);
+    // Keep the page cache for methods/history, but always revalidate the live wallet balance on entry.
+    setBalance(null);
+    setLoading(false);
+    const {data:latestHistory,error:latestHistoryError}=await supabase.functions.invoke('deposit-player-api',{body:{action:'history'}});
+    if(!active)return;
+    if(!latestHistoryError&&latestHistory){
+     const latestBalance=Number(latestHistory.balance??0);
+     setBalance(latestBalance);
+     writeWalletPageCache(DEPOSIT_CACHE_KEY,userId,{...cached,balance:latestBalance});
+    }else if(latestHistoryError){
+     setError(latestHistoryError.message||'Wallet balance could not be refreshed.');
+    }
+    return;
+   }
    setLoading(true);
    const showIntro=!walletIntroWasShown('deposit',userId);
    let introDelay:Promise<void>=Promise.resolve();
@@ -92,7 +107,7 @@ export default function DepositPage(){
  return <main className="deposit-page page-enter">
   <header className="deposit-topbar"><Link href="/User/Account/Profiles/" className="deposit-back" aria-label="Back to profile">‹</Link><h1>{t('Deposit')}</h1><span className="deposit-topbar-space"/></header>
   <div className="deposit-content"><section className="deposit-panel">
-   <div className="deposit-currency-row"><span>{t('Wallet Balance')}</span><div className="deposit-currency"><span className="currency-symbol">৳</span><strong>{balance===null?'—':money(balance)}</strong></div></div>
+   <div className="deposit-currency-row"><span>{t('Wallet Balance')}</span><div className="deposit-currency"><span className="currency-symbol">৳</span><strong>{balance===null?<span className="deposit-balance-skeleton" role="status" aria-label="Loading balance"/>:money(balance)}</strong></div></div>
    {methods.length===0?<p className="deposit-state">{t('No deposit methods are currently available. Please check again later.')}</p>:<>
     <div className="deposit-section-label">{t('Select Payment Method')}</div>
     <div className="deposit-method-grid">{cards.map(method=><DepositMethodCard key={method.id} method={method} selected={selectedMethod===method.id} onSelect={chooseMethod}/>)}</div>
