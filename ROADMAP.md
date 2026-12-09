@@ -1318,3 +1318,15 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Remove temporary API Monitor troubleshooting notes; preserve unrelated roadmap history and all other project tasks.
 - [x] No Supabase SQL, Auth settings, Edge Functions, wallet, deposit/withdrawal or financial logic changed.
 - [ ] Verify GitHub Actions build and GitHub Pages deployment after removal.
+
+
+## Signup Edge Function Regex Correction — 2026-12-09
+
+- [x] Compare the GitHub source with the live `auth-mobile-signup` function and confirm the same over-escaped regex defects were deployed in version 3.
+- [x] Correct Bangladesh phone normalization to strip whitespace/separators with `/[\\s()-]/g` and validate the 10-digit national subscriber number with `/^1[3-9]\\d{8}$/`.
+- [x] Correct internal email digit extraction to use `/\\D/g`.
+- [x] Preserve the existing create-user, retry-existing-account, password sign-in, Game ID lookup, response fields, CORS allowlist and JWT verification setting.
+- [x] Update `supabase/functions/auth-mobile-signup/index.ts` on `main` and deploy only `auth-mobile-signup` to Central User System project `fvoufgrczbtjryguyekk`.
+- [x] Verify deployed function is ACTIVE at version 4 and the live source contains the corrected regexes.
+- [x] No SQL, schema, RLS, Auth provider configuration, other Edge Function, wallet, deposit/withdrawal or financial logic changed.
+- [ ] Owner to test a new signup using a mobile number not already registered and confirm Game ID + successful session setup.
