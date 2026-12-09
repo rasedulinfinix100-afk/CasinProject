@@ -41,6 +41,7 @@
 .transactions-error button{min-height:32px;padding:0 13px;border:1px solid rgba(56,189,248,.4);border-radius:7px;background:#122A40;color:#55CCF7;font-size:10px}
 .transactions-empty-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:#0B1525;color:#55CCF7;font-size:24px}
 .transactions-note{margin:10px 2px;color:#71849A;font-size:9px;text-align:center}
+ .transaction-reference-id{color:#55CCF7;font-size:9px;font-weight:700;letter-spacing:.25px;overflow-wrap:anywhere}
 @keyframes txspin{to{transform:rotate(360deg)}}
 @media(min-width:560px){.transactions-content{padding-top:24px}.transactions-item{padding:14px}}
 @media(prefers-reduced-motion:reduce){.transactions-spinner{animation:none}}
