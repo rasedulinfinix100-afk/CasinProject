@@ -1,6 +1,6 @@
 # CasinProject — Master Roadmap
 
-Last reviewed: 2026-12-09 (Owner confirmed: finish User Profile/Identity and existing user/account functions in the current Supabase project first; no Project 2 work or Lottery project)
+Last reviewed: 2026-12-09 (Owner confirmed: finish User Profile/Identity and existing user/account functions in the current Supabase project first; no Project 2 work or Lottery project; Withdrawal routes verified in Pages Run #303)
 Repository: https://github.com/rasedulinfinix100-afk/CasinProject
 Primary branch: `main`
 
@@ -718,6 +718,8 @@ This section supersedes any conflicting future-architecture statements in older 
 - [x] Add a dedicated Admin navigation entry.
 - [x] Add summary metric placeholders, status filters, search field, responsive request table and empty state without fabricated records.
 - [x] Clearly label the page as a frontend scaffold; no withdrawal records are queried and no approve/reject controls are exposed.
+- [x] Update `.github/workflows/deploy.yml` to require both Withdrawal Player and Admin static routes in the pre-deployment artifact check.
+- [x] Verify GitHub Actions Run #303 for commit `83d448c385a6734f9e89be4c65e64a3d83ea32c8`: Next.js build, static artifact checks (including both Withdrawal routes), and GitHub Pages deployment all succeeded.
 - [ ] Add a dedicated Gaming/Financial Admin authorization check; do not reuse Deposit-only authorization as proof of withdrawal permission.
 - [ ] Connect pending/approved/rejected request data and trusted server-side review actions only in the separate Gaming/Financial project.
 - [ ] Implement atomic approval/rejection, immutable wallet ledger entries, idempotency, concurrency protection, withdrawal-lock enforcement and complete audit records before enabling actions.
