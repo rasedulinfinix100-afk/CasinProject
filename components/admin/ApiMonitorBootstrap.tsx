@@ -52,7 +52,7 @@ if (typeof window !== 'undefined' && !window.__casinoApiMonitor) {
     request.__casinoEndpoint = endpointOf(url);
     return (originalOpen as (...args:any[])=>void).call(this, method, url, ...rest);
   } as typeof xhr.open;
-  xhr.send = function(...args: any[]) {
+  xhr.send = function(this: XMLHttpRequest, ...args: any[]) {
     const request = this as XMLHttpRequest & {__casinoMethod?:string;__casinoEndpoint?:string;__casinoStarted?:number;__casinoLogged?:boolean};
     if (request.__casinoEndpoint) {
       request.__casinoStarted = performance.now();
