@@ -1,7 +1,8 @@
 .profile-page{min-height:100svh;background:#080F1D;color:#F1F5F9;padding-bottom:calc(82px + env(safe-area-inset-bottom))}.profile-content{width:min(100%,680px);margin:0 auto;padding:14px 14px 24px;display:flex;flex-direction:column;gap:12px}@media(min-width:700px){.profile-content{padding:22px 24px 32px;gap:16px}}
 
 .profile-loading{min-height:calc(100svh - 62px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding:24px;text-align:center;color:#94A3B8}
-.profile-loading__spinner{width:34px;height:34px;border:3px solid rgba(56,189,248,.18);border-top-color:#38BDF8;border-right-color:#168FC4;border-radius:50%;animation:profile-loading-spin .85s linear infinite;filter:drop-shadow(0 0 7px rgba(56,189,248,.22))}
-.profile-loading__text{font-size:13px;font-weight:600;letter-spacing:.02em;color:#CBD5E1}
+.profile-loading__spinner{animation-delay:.16s;width:34px;height:34px;border:3px solid rgba(56,189,248,.18);border-top-color:#38BDF8;border-right-color:#168FC4;border-radius:50%;animation:profile-loading-spin .85s linear infinite;filter:drop-shadow(0 0 7px rgba(56,189,248,.22))}
+.profile-loading__text{animation:profile-loading-appear .18s ease .16s both;font-size:13px;font-weight:600;letter-spacing:.02em;color:#CBD5E1}
 @keyframes profile-loading-spin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.profile-loading__spinner{animation-duration:2.4s}}
+@keyframes profile-loading-appear{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.profile-loading__spinner{animation-duration:2.4s;animation-delay:0s}.profile-loading__text{animation:none;opacity:1}}
