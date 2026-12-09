@@ -24,7 +24,7 @@ const fmt=(n:number)=>'৳ '+Number(n||0).toLocaleString('en-BD',{minimumFractio
 const PRESETS=[100,500,1000];
 export default function WithdrawalPage(){
  const router=useRouter();const {t}=useLanguage();
- const [loading,setLoading]=useState(true),[busy,setBusy]=useState(false);
+ const [loading,setLoading]=useState(true),[balanceLoading,setBalanceLoading]=useState(true),[busy,setBusy]=useState(false);
  const [config,setConfig]=useState<Config|null>(null),[method,setMethod]=useState<Method>('bkash'),[amount,setAmount]=useState(''),[account,setAccount]=useState('');
  const [balance,setBalance]=useState(0),[available,setAvailable]=useState(0),[reserved,setReserved]=useState(0),[locked,setLocked]=useState(false);
  const [error,setError]=useState(''),[notice,setNotice]=useState('');
@@ -38,7 +38,7 @@ export default function WithdrawalPage(){
   const userId=session.user.id;userIdRef.current=userId;
   if(!forceRefresh){
    const cached=readWalletPageCache<WithdrawalSnapshot>(WITHDRAWAL_CACHE_KEY,userId);
-   if(cached){applySnapshot(cached);setLoading(false);return;}
+   if(cached){applySnapshot(cached);setLoading(false);setBalanceLoading(true);const {data:latest,error:latestError}=await supabase.functions.invoke('withdrawal-api',{body:{action:'history'}});if(!latestError&&latest){const refreshed:WithdrawalSnapshot={...cached,balance:Number(latest.balance||0),available:Number(latest.available_balance||0),reserved:Number(latest.reserved_amount||0),locked:Boolean(latest.turnover_blocked)};applySnapshot(refreshed);writeWalletPageCache(WITHDRAWAL_CACHE_KEY,userId,refreshed);}else if(latestError){setError(latestError.message||'Could not refresh wallet balance.');}setBalanceLoading(false);return;}
    setLoading(true);
   }
   setError('');
@@ -51,7 +51,7 @@ export default function WithdrawalPage(){
    supabase.functions.invoke('withdrawal-api',{body:{action:'config'}})
   ]);
   await introDelay;
-  if(he||pe){setError(he?.message||pe?.message||'Could not load Withdrawal settings.');setLoading(false);return;}
+  if(he||pe){setError(he?.message||pe?.message||'Could not load Withdrawal settings.');setLoading(false);setBalanceLoading(false);return;}
   const next=policy as Config;
   const first=next?.methods?.find(m=>m.enabled);
   const snapshot:WithdrawalSnapshot={
@@ -74,7 +74,7 @@ export default function WithdrawalPage(){
   const statusMessage=data?.status==='processing'?'Your withdrawal is under 3-minute verification. The amount has been temporarily deducted. The final status will update automatically within 3 minutes.':data?.status==='pending'?'Your withdrawal is awaiting Admin review.':data?.status==='rejected'?'This withdrawal request was rejected. Any held amount has been returned to your wallet.':data?.reused?'This request was already submitted.':'Withdrawal request submitted.';setNotice(statusMessage+(data?.transaction_id?' Transaction ID: '+data.transaction_id:''));if(userIdRef.current)markTransactionsCacheStale(userIdRef.current);setAmount('');amountRef.current='';setAccount('');
   // A successful withdrawal changes history/balance, not the admin policy.
   // Refresh only history and retain the already-loaded config to avoid a redundant config request.
-  const {data:history,error:historyError}=await supabase.functions.invoke('withdrawal-api',{body:{action:'history'}});
+  setBalanceLoading(true);\n  const {data:history,error:historyError}=await supabase.functions.invoke('withdrawal-api',{body:{action:'history'}});
   const currentUserId=userIdRef.current;
   if(!historyError&&history&&currentUserId&&config){
    const snapshot:WithdrawalSnapshot={
@@ -89,12 +89,12 @@ export default function WithdrawalPage(){
   }
  };
  const cards:DepositMethod[]=enabledMethods.map(m=>({id:m.code,name:m.name,mark:BRANDS[m.code].mark,logoPath:m.logo_path||BRANDS[m.code].logoPath,logoUrl:m.logo_url||undefined,officialUrl:BRANDS[m.code].officialUrl}));
- if(loading)return <main className="withdraw-page page-enter"><header className="deposit-topbar"><Link href="/User/Account/Profiles/" className="deposit-back" aria-label="Back to profile">‹</Link><h1>Withdraw</h1><span className="deposit-topbar-space"/></header><div className="wallet-page-loading" role="status" aria-live="polite">{t("Loading")}</div><SiteFooter/></main>;
+
  return <main className="withdraw-page page-enter">
   <header className="deposit-topbar"><Link href="/User/Account/Profiles/" className="deposit-back" aria-label="Back to profile">‹</Link><h1>Withdraw</h1><span className="deposit-topbar-space"/></header>
   <div className="deposit-content">
    <section className="deposit-panel">
-    <div className="deposit-currency-row"><span>{t('Wallet Balance')}</span><div className="deposit-currency"><span className="currency-symbol">৳</span><strong>{fmt(balance)}</strong></div></div>
+    <div className="deposit-currency-row"><span>{t('Wallet Balance')}</span><div className="deposit-currency"><span className="currency-symbol">৳</span>{balanceLoading?<span className="withdraw-balance-skeleton" aria-label="Loading wallet balance"/>:<strong>{fmt(balance)}</strong>}</div></div>
     {config&&!config.enabled&&<div className="withdraw-policy-alert"><strong>{t('Withdrawal Temporarily Unavailable')}</strong><p>{config.disabled_reason||'Withdrawal is currently disabled. Please check again later.'}</p></div>}
     {config?.user_blocked&&<div className="withdraw-policy-alert"><strong>{t('Withdrawal Restricted')}</strong><p>{config.user_block_reason||'Your account is currently blocked from withdrawals. Please contact support.'}</p></div>}
     {loading?<p className="deposit-state">{t('Loading…')}</p>:enabledMethods.length===0?<p className="deposit-state">{t('No withdrawal methods are currently available.')}</p>:<>
