@@ -39,9 +39,8 @@ export default function WithdrawalPage(){
   if(hasCache){setConfig(cached!.config);setMethod(cached!.method);setBalance(cached!.balance);setAvailable(cached!.available);setReserved(cached!.reserved);setLocked(cached!.locked);setRequests(cached!.requests);if(!showIntro)setLoading(false);}
   else setLoading(true);
   const introDelay=showIntro?new Promise<void>(resolve=>{setFirstIntro(true);sessionStorage.setItem(introKey,'1');window.setTimeout(()=>{setFirstIntro(false);resolve();},2900);}):Promise.resolve();
-  // Reuse a matching session snapshot on route returns. Only an explicit
-  // post-submit refresh bypasses this guard and revalidates server state.
-  if(hasCache&&!forceRefresh){await introDelay;setLoading(false);return;}
+  // Keep the cached snapshot visible, but revalidate in the background on
+  // each page entry so current methods, balances and policy are not stale.
   const [{data:history,error:he},{data:policy,error:pe}]=await Promise.all([
    supabase.functions.invoke('withdrawal-api',{body:{action:'history'}}),
    supabase.functions.invoke('withdrawal-api',{body:{action:'config'}})
