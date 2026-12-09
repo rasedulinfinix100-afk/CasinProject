@@ -7,7 +7,6 @@ import { useAccountState } from '../lib/useAccountState';
 
 export default function SiteHeader() {
   const account = useAccountState();
-  const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [unread, setUnread] = useState(0);
   useEffect(() => { if (!account.userId) return; let active=true; const load=async()=>{const {data,error}=await supabase.functions.invoke('notification-api',{body:{action:'unread_count'}});if(active&&!error)setUnread(Number(data?.unread_count||0));}; void load(); const timer=window.setInterval(load,45000); return()=>{active=false;window.clearInterval(timer);}; },[account.userId]);
 
@@ -20,11 +19,10 @@ export default function SiteHeader() {
         </Link>
         {!account.loading && account.userId && (
           <div className="header-notification-wrap">
-            <button className="notification-button" type="button" aria-label="Notifications" aria-expanded={notificationsOpen} onClick={() => setNotificationsOpen((open) => !open)}>
+            <Link className="notification-button" href="/Notification/" aria-label={`Notifications${unread > 0 ? `, ${unread} unread` : ""}`}>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
               {unread>0&&<span className="notification-dot">{unread>99?'99+':unread}</span>}
-            </button>
-            {notificationsOpen && <div className="notification-popover" role="status"><Link href="/Notification/">View notifications ({unread} unread)</Link></div>}
+            </Link>
           </div>
         )}
       </div>
