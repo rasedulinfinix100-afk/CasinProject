@@ -259,3 +259,5 @@
 
 .deposit-verified-screen .deposit-verified-check{width:62px;height:62px;display:grid;place-items:center;border:2px solid #38BDF8;border-radius:50%;background:rgba(56,189,248,.12);color:#55CCF7;font-size:36px;font-weight:800;box-shadow:0 0 28px rgba(56,189,248,.16)}
 .deposit-verified-screen h2{color:#55CCF7}
+
+.deposit-transaction-code{color:#55CCF7!important;font-weight:700;letter-spacing:.25px}
