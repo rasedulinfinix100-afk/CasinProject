@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, useLayoutEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import SiteFooter from '../SiteFooter';
@@ -46,7 +46,7 @@ export default function DepositPage(){
  const bonus=useMemo(()=>selected?.bonus_enabled&&validAmount?Math.min(Math.round((numericAmount*Number(selected.bonus_percent)/100)*100)/100,Number(selected.bonus_max_amount)):0,[selected,validAmount,numericAmount]);
  const money=(v:number)=>'৳ '+Number(v||0).toLocaleString('en-BD',{minimumFractionDigits:2,maximumFractionDigits:2});
  const refresh=async()=>{const {data,error}=await supabase.functions.invoke('deposit-player-api',{body:{action:'history'}});if(!error&&data){const nextDeposits=data.deposits??[];const nextTurnovers=data.turnovers??[];const nextBalance=Number(data.balance??0);setDeposits(nextDeposits);setBalance(nextBalance);setTurnovers(nextTurnovers);if(cacheUserId.current){const old=readDepositCache();if(old?.userId===cacheUserId.current)writeDepositCache({...old,deposits:nextDeposits,turnovers:nextTurnovers,balance:nextBalance});}}};
- useEffect(()=>{let active=true;const load=async()=>{
+ useLayoutEffect(()=>{let active=true;const cachedAtMount=readDepositCache();if(cachedAtMount){setMethods(cachedAtMount.methods??[]);setSelectedMethod(cachedAtMount.selectedMethod??'');setAmount(cachedAtMount.amount??'');setDeposits(cachedAtMount.deposits??[]);setTurnovers(cachedAtMount.turnovers??[]);setBalance(cachedAtMount.balance??null);setLoading(false);}const load=async()=>{
   const {data:sessionData}=await supabase.auth.getSession();const userId=sessionData.session?.user.id??null;
   if(!userId){cacheUserId.current=null;try{sessionStorage.removeItem(DEPOSIT_CACHE_KEY);}catch{}if(active){setError('Please sign in to create a deposit request.');setLoading(false);}return;}
   cacheUserId.current=userId;
