@@ -1723,3 +1723,11 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Dim the saved values slightly inside their read-only form rows so they look locked/non-editable while remaining legible.
 - [x] Presentation-only update; submission behavior, saved profile data and one-time lock are unchanged.
 - [ ] Verify the updated appearance in Android Chrome after Pages deployment.
+
+
+## Submit Details — Name Badge & Wave Loader (2026-12-10)
+- [x] Add the site-cyan Verified badge to the Full Name row as well, so all five submitted detail rows display the badge.
+- [x] Replace the textual Loading label with five centered cyan dots that animate in a left-to-right wave.
+- [x] Respect reduced-motion preferences by disabling the wave animation when requested.
+- [x] Keep loading duration, authentication, profile reads, submission and data-lock behavior unchanged.
+- [ ] Verify the loader and all five badges on Android Chrome after Pages deployment.
