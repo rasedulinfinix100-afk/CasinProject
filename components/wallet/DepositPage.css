@@ -256,3 +256,6 @@
 @keyframes deposit-spin{to{transform:rotate(360deg)}}
 @media(min-width:700px){.deposit-fullscreen-modal{width:min(100%,620px);min-height:100dvh;margin:0 auto;padding-left:28px;padding-right:28px;border-left:1px solid rgba(186,205,229,.12);border-right:1px solid rgba(186,205,229,.12)}}
 @media(prefers-reduced-motion:reduce){.deposit-verify-spinner{animation:none}}
+
+.deposit-verified-screen .deposit-verified-check{width:62px;height:62px;display:grid;place-items:center;border:2px solid #38BDF8;border-radius:50%;background:rgba(56,189,248,.12);color:#55CCF7;font-size:36px;font-weight:800;box-shadow:0 0 28px rgba(56,189,248,.16)}
+.deposit-verified-screen h2{color:#55CCF7}
