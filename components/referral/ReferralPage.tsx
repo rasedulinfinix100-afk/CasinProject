@@ -30,11 +30,16 @@ export default function ReferralPage(){
   const [amount,setAmount]=useState('');
   const [busy,setBusy]=useState(false);
   const [notice,setNotice]=useState('');
+  const [userId,setUserId]=useState('');
+  const [transferKey,setTransferKey]=useState('');
 
   const load=useCallback(async()=>{
     setLoading(true);setError('');
     const {data:sessionData,error:sessionError}=await supabase.auth.getSession();
     if(sessionError||!sessionData.session){router.replace('/User/Account/login/');return;}
+    const currentUserId=sessionData.session.user.id;setUserId(currentUserId);
+    const pendingKey='casino:referral-transfer-pending:'+currentUserId;
+    try{const pending=sessionStorage.getItem(pendingKey);if(pending){const parsed=JSON.parse(pending);if(typeof parsed?.key==='string'&&typeof parsed?.amount==='number'){setTransferKey(parsed.key);setAmount(String(parsed.amount));}}}catch{}
     const {data:result,error:requestError}=await supabase.functions.invoke('referral-system',{body:{action:'player_data'}});
     if(requestError){setError(requestError.message||'Unable to load Referral details.');setLoading(false);return;}
     setData(result as ReferralData);setLoading(false);
@@ -58,9 +63,11 @@ export default function ReferralPage(){
     if(!Number.isFinite(value)||value<=0||!Number.isInteger(value*100)){setNotice('Enter a valid amount up to 2 decimal places.');return;}
     if(!data||value>data.commission_balance){setNotice('Insufficient Referral Commission Balance.');return;}
     setBusy(true);setNotice('');
-    const key=crypto.randomUUID();
+    const key=transferKey||crypto.randomUUID();setTransferKey(key);
+    if(userId)sessionStorage.setItem('casino:referral-transfer-pending:'+userId,JSON.stringify({key,amount:value}));
     const {data:result,error:requestError}=await supabase.functions.invoke('referral-system',{body:{action:'transfer',amount:value,idempotency_key:key}});
-    if(requestError){setNotice(requestError.message||'Transfer failed.');setBusy(false);return;}
+    if(requestError){setNotice(requestError.message||'Transfer failed. Retry the same transfer to safely confirm its status.');setBusy(false);return;}
+    if(userId)sessionStorage.removeItem('casino:referral-transfer-pending:'+userId);setTransferKey('');
     setNotice(`Transfer successful: ${money(Number(result.amount))}. Main Balance: ${money(Number(result.main_balance))}. 1× turnover is now required.`);
     setAmount('');setBusy(false);await load();
   }
@@ -96,7 +103,7 @@ export default function ReferralPage(){
     </section>
     <section className="referral-panel">
       <h2>Transfer to Main Balance</h2>
-      <div className="referral-transfer-row"><input type="number" min="0.01" step="0.01" value={amount} onChange={e=>setAmount(e.target.value)} placeholder="Enter amount (BDT)" /><button className="referral-primary" type="button" disabled={busy||!amount||Number(amount)>data.commission_balance} onClick={()=>void transfer()}>{busy?'Processing…':'Transfer Now'}</button></div>
+      <div className="referral-transfer-row"><input type="number" min="0.01" step="0.01" value={amount} disabled={busy||!!transferKey} onChange={e=>setAmount(e.target.value)} placeholder="Enter amount (BDT)" /><button className="referral-primary" type="button" disabled={busy||!amount||(!transferKey&&Number(amount)>data.commission_balance)} onClick={()=>void transfer()}>{busy?'Processing…':transferKey?'Retry Transfer':'Transfer Now'}</button></div>
       <p className="referral-warning">Transferred funds require 1× turnover before withdrawal. Only net losing bets count. Until trusted game settlement integration is available, this turnover remains locked and cannot be marked complete.</p>
       {notice&&<p className="referral-notice" role="status">{notice}</p>}
     </section>
