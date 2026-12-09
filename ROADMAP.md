@@ -1334,3 +1334,14 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Frontend-only change to `components/LoginPage.tsx`; no Supabase SQL, Auth configuration, Edge Function, profile, wallet or financial logic changed.
 - [ ] Verify GitHub Actions TypeScript/static build and Pages deployment.
 - [ ] Browser-test mobile-number login and Game ID login; confirm both establish a session and redirect to the Main Page, then refresh and verify the session remains active.
+
+
+## API Monitor Fetch Hook Initialization Order Fix — 2026-12-09
+
+- [x] Investigate the owner's Android screenshot showing Total API Calls = 0 after navigating through app pages.
+- [x] Identify that Supabase client modules are imported before the API Monitor bootstrap in the root layout, allowing the client to retain the original fetch reference before monitoring is installed.
+- [x] Move the API Monitor bootstrap import ahead of modules that initialize the Supabase client so the monitor wrapper is installed first.
+- [x] Frontend-only import-order correction in `app/layout.tsx`; no API payloads, request frequency, Supabase SQL, Auth, Edge Functions, wallet, deposit, withdrawal or financial logic changed.
+- [ ] Verify GitHub Actions build and GitHub Pages deployment.
+- [ ] Android test: clear API Monitor, navigate to Profile and other player pages, return to Monitor and confirm Supabase API calls are captured with method, endpoint, status and duration.
+- [ ] Confirm logout/login and same-session cache behavior separately; zero requests on a valid fresh-cache return can be expected, but first uncached data loads must be recorded.
