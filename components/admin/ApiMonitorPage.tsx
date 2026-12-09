@@ -5,7 +5,7 @@ import AdminShell from './AdminShell';
 import './ApiMonitorPage.css';
 
 type Entry = { id:number; at:string; method:string; endpoint:string; status:number|string; durationMs:number };
-declare global { interface Window { __casinoApiMonitor?: { entries:Entry[]; clear:()=>void } } }
+declare global { interface Window { __casinoApiMonitor?: { entries:Entry[]; nextId:number; push:(entry:Omit<Entry,'id'>)=>void; clear:()=>void } } }
 
 export default function ApiMonitorPage() {
   const [entries,setEntries] = useState<Entry[]>([]);
