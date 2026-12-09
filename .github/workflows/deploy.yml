@@ -45,8 +45,10 @@ jobs:
           test -s out/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Deposit-management/index.html
           test -s out/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Deposit-Control-Dashboard/index.html
           test -s out/User/Wallets/Deposit/index.html
+          test -s out/User/Wallets/Withdrawal/index.html
+          test -s out/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Withdrawal-management/index.html
           test -f out/.nojekyll
-          echo "Verified homepage, custom 404, account, profile, Deposit player/admin routes, Main Admin routes and .nojekyll."
+          echo "Verified homepage, custom 404, account, profile, Deposit and Withdrawal player/admin routes, Main Admin routes and .nojekyll."
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
