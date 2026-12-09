@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { LanguageProvider } from '../components/LanguageProvider';
 import { AccountStateProvider } from '../components/AccountStateProvider';
 import { SessionExperienceProvider } from '../components/SessionExperienceProvider';
+import ApiMonitorBootstrap from '../components/admin/ApiMonitorBootstrap';
 
 export const metadata: Metadata = {
   title: 'Casino — Play Your Way',
@@ -11,5 +12,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><LanguageProvider><AccountStateProvider><SessionExperienceProvider>{children}</SessionExperienceProvider></AccountStateProvider></LanguageProvider></body></html>;
+  return <html lang="en"><body><ApiMonitorBootstrap/><LanguageProvider><AccountStateProvider><SessionExperienceProvider>{children}</SessionExperienceProvider></AccountStateProvider></LanguageProvider></body></html>;
 }
