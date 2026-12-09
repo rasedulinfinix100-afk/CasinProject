@@ -58,7 +58,9 @@ export default function SubmitDetailsPage() {
         setLoading(false);
       }
       let firstVisit = !memorySnapshot;
-      try { firstVisit = sessionStorage.getItem(INTRO_PREFIX + user.id) !== '1'; } catch {}
+      if (!memorySnapshot) {
+        try { firstVisit = sessionStorage.getItem(INTRO_PREFIX + user.id) !== '1'; } catch {}
+      }
       const minimumLoading = firstVisit ? delay(INTRO_MS) : Promise.resolve();
       const profileRequest = supabase
         .from('profiles')
@@ -103,6 +105,7 @@ export default function SubmitDetailsPage() {
         setUserId(null);
         router.replace('/User/Account/login/');
       } else if (activeUserId && activeUserId !== session.user.id) {
+        detailsMemorySnapshot = null;
         setLoading(true);
         setDetails(null);
         setPhone('');
