@@ -1679,3 +1679,5 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Show the corresponding payment-method logo in Withdrawal History using the same existing assets.
 - [x] Keep changes frontend-only; no Supabase SQL, Edge Function, wallet balance, deposit, withdrawal or turnover logic changed.
 - [ ] Verify the updated Notification and Transactions pages in Android Chrome after the GitHub Pages deployment completes.
+
+- [x] Refine the transaction SVGs to be wallet-based symbols: Deposit shows funds entering a wallet; Withdrawal shows funds leaving a wallet. Applied consistently to Notification and Transactions UI.
