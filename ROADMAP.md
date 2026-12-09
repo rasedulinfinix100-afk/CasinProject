@@ -1056,3 +1056,22 @@ This owner-approved implementation supersedes the earlier Withdrawal preview-onl
 - [ ] Verify the latest GitHub Actions build and Pages deployment.
 - [ ] Verify on mobile that Profile → Deposit opens the Deposit page and the Notifications row is absent while the standalone Notifications page remains accessible.
 - [ ] No Supabase SQL, Edge Function, wallet, deposit, withdrawal or financial logic was modified for these navigation/UI corrections.
+
+
+## Player Language Switching — English / Bangla — 2026-12-09
+
+### Owner-approved behavior
+- [x] Add a persistent site language preference with English (`en`) and Bangla (`bn`) choices.
+- [x] Store the selected language in browser localStorage under `casino-language`; the preference survives route navigation and browser refresh on the same browser/device.
+- [x] Update the document `lang` attribute when the selected language changes.
+- [x] Add a reusable application-level Language Provider and translation helper; no database, Supabase profile column, SQL migration, Edge Function or authentication change is required.
+- [x] Connect Profile → Language to an explicit English / বাংলা selection dialog and show the current selection in the Profile settings row.
+- [x] Add Bengali font support (Noto Sans Bengali) while retaining the existing navy/cyan visual system.
+- [x] Apply translations to Profile components, account settings, shared bottom navigation, shared header labels, Login/Signup controls, personal-details form, Notifications page and player Wallet/Deposit/Withdrawal/Transactions interface.
+- [ ] Complete translation glossary coverage for every visible player-facing message, validation, empty/loading/error state and modal; server-authored notification titles/messages and Admin-authored content remain as supplied by their source.
+- [ ] Review all player-facing components for untranslated text and verify Bangla line wrapping, button sizing and mobile responsiveness at 320px, 360px, 390px and desktop.
+- [ ] Verify selecting বাংলা updates the current page immediately, persists after refresh and route changes, and English selection restores English across the same pages.
+- [ ] Verify GitHub Actions build, static artifact checks and Pages deployment for the language feature.
+- [ ] Perform real-browser language-switch tests on Android and desktop.
+- [ ] Admin panel language/UI is intentionally unchanged; this feature targets the player-facing frontend only.
+- [ ] No Supabase SQL, database data, financial logic, Deposit/Withdrawal API, wallet functions or existing security policies were modified for language switching.
