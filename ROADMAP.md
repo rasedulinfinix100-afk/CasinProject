@@ -889,3 +889,10 @@ This owner-approved implementation supersedes the earlier Withdrawal preview-onl
 
 - [x] Deployment check: Run #342 failed at Next.js compile because a literal escaped newline was accidentally inserted in `WithdrawalManagementPage.tsx`; deployment was skipped. Fixed the source in commit `cfa71c8ad40cc65bd496b093094f93a3dcc2dc4f`.
 - [ ] Verify build and deployment for the newline-fix commit before considering the latest Paid Out confirmation UI live.
+
+
+### Withdrawal Admin Method Save — User-confirmed verification (2026-12-09)
+- [x] Owner confirmed that all functions are now working correctly after the audit-action constraint fix.
+- [x] Method Enable/Disable save path is user-confirmed working in the Admin Panel.
+- [x] Treat the Withdrawal audit action constraint fix as verified by owner in the live UI.
+- [ ] Keep full authenticated Admin/Player end-to-end lifecycle and responsive browser verification tracked separately; user confirmation of settings save does not itself establish real payout processing or every financial lifecycle path.
