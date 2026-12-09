@@ -179,7 +179,6 @@ export default function SubmitDetailsPage() {
       <section className="details-card">
         <div className="details-heading">
           <h2>{t('Personal Details')}</h2>
-          <p>{t('Submit your account information carefully. Once submitted, only an administrator can change it.')}</p>
         </div>
 
         {details ? (
@@ -187,8 +186,8 @@ export default function SubmitDetailsPage() {
             <Detail label={t('Full Name')} value={details.full_name}/>
             <Detail label={t('Mobile Number')} value={details.phone || phone} verified/>
             <Detail label={t('Email Address')} value={details.email} verified/>
-            <Detail label={t('Full Address')} value={details.full_address}/>
-            <Detail label={t('Birth Date')} value={details.birth_date}/>
+            <Detail label={t('Full Address')} value={details.full_address} verified/>
+            <Detail label={t('Birth Date')} value={details.birth_date} verified/>
           </div>
         ) : (
           <form className="details-form" onSubmit={handleSubmit}>
