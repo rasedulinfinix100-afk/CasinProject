@@ -1488,5 +1488,8 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Follow-up screenshot review found dark gutters on both sides of the Deposit logo because the image was constrained narrower than its dark mark container.
 - [x] Changed the Deposit logo mark and image canvas to white and made the PNG fill the mark width while preserving `object-fit: contain`; original logo image remains unchanged.
 - [x] User screenshot confirmed Deposit still differed visually; replaced the Deposit method grid/card/mark/image/check and responsive CSS with the same values and selectors as the verified Withdrawal grid (4 columns; same gaps, padding, card height, image max sizing and small-screen breakpoints).
-- [ ] Verify GitHub Actions build/deploy after matching Deposit grid to Withdrawal and re-check the live Deposit page in browser.
+- [x] Investigated Admin Deposit Control 400 response using read-only Edge logs and method metadata. The database confirms an active bKash entry (legacy code `01953823183`) and active Nagad; a separate inactive `bkash` entry has no valid instructions or receiver number, so attempting to activate that incomplete duplicate is rejected by the existing RPC validation. An additional Upay entry is also currently active; no method states were changed.
+- [x] Fixed Deposit player cache behavior: cached page now re-fetches active method configuration on each entry, updates the selected method safely, and refreshes balance/history without forcing logout. Cache key bumped to v3 so stale v2 method lists are discarded.
+- [x] Improved Admin Deposit Control method-save/archive errors to surface the Edge Function's actual validation message instead of only the generic non-2xx text.
+- [ ] Verify GitHub Actions build/deploy and confirm Nagad appears on the live Deposit page after config revalidation.
 - Scope safeguard: no wallet balance, deposit/withdrawal processing, bonus, turnover, or payout logic changed.
