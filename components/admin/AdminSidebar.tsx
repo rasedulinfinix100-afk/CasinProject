@@ -12,6 +12,7 @@ const items = [
   { label: 'Deposit Control', href: root + 'Deposit-Control-Dashboard/', icon: 'shield' },
   { label: 'Withdrawal Management', href: root + 'Withdrawal-management/', icon: 'down' },
   { label: 'Notifications', href: root + 'Notifications/', icon: 'grid' },
+  { label: 'API Monitor', href: root + 'API-Monitor/', icon: 'shield' },
 ];
 
 function Icon({ name }: { name: string }) {
