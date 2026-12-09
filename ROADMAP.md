@@ -1274,3 +1274,16 @@ This section is the required implementation contract whenever a future player pa
 
 ### Privacy and freshness exception
 Submit Details cannot use the same instant data snapshot as non-sensitive page lists without storing personal identifying information. This implementation intentionally caches only a per-user first-visit timing marker; it re-fetches the profile fields from Supabase whenever the page mounts. Notification snapshots contain only the user's own notification display records and are keyed to the authenticated user ID.
+
+
+## Submit Details Repeated Loading Correction — 2026-12-09
+
+- [x] Root cause identified: the prior first-visit marker was not read correctly after introducing the in-memory restoration path, so the 2.9-second minimum could replay on a later page entry.
+- [x] Correct the marker check: the 2.9-second plain Loading delay is applied only when neither a matching in-memory snapshot nor the per-user session intro marker exists.
+- [x] Keep a user-scoped in-memory snapshot of the fetched Submit Details display data for same-tab route returns; restore it immediately when the page component remounts, then silently revalidate the profile row from Supabase.
+- [x] Do not persist name, email, address, birth date or other personal details to sessionStorage/localStorage; the in-memory snapshot is cleared on logout and account switch.
+- [x] Preserve the existing profiles select/update query and one-time submission lock; no database, SQL, RLS, Auth or Edge Function changes.
+- [ ] Verify same-tab route return displays cached details without the Loading screen and performs only background profile revalidation.
+- [ ] Verify full browser refresh does not replay the 2.9-second minimum after the intro marker exists; profile fields load from Supabase before display.
+- [ ] Verify logout/account switch clears in-memory details and never exposes another user's profile.
+- [ ] Verify GitHub Actions build and Pages deployment for the latest commit; perform Android browser testing.
