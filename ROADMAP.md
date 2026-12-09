@@ -753,3 +753,53 @@ This section supersedes any conflicting future-architecture statements in older 
 - [ ] Verify the exact authoritative wallet/turnover data source and intended Supabase project for Withdrawal before making database or Edge Function changes.
 - [ ] Preserve all intentionally disabled Profile settings and shortcuts; they are not part of the Withdrawal scope.
 - **Current scope:** Continue Withdrawal work only. Do not broaden into disabled Profile features, Game Build, Project 2 creation/connection, or unrelated Admin modules without a separate owner direction. No database write or financial action is authorized by this roadmap note alone.
+
+
+## Withdrawal Scope Correction & Deployment Status — 2026-12-09
+
+This owner-confirmed requirement list supersedes any earlier narrower Withdrawal checklist above. The previous implementation is an initial backend/UI foundation, **not a completed Withdrawal system**.
+
+### Owner's required final scope
+
+**Player page:** `app/User/Wallets/Withdrawal/`
+- [ ] Support the four explicitly named payout providers: bKash, Nagad, Rocket and upay. The earlier message contains a duplicated/typo variant ("bbKash,nagad, bkash,rocket,upay"); treat the intended distinct methods as bKash, Nagad, Rocket and Upay.
+- [ ] Use the same local official-provider logo assets/presentation approach as Deposit. Existing assets are present at `public/images/payment-methods/{bkash,nagad,rocket,upay}.svg`; verify provider authorization/visual accuracy and render consistently with Deposit.
+- [ ] Display the configured minimum withdrawal amount.
+- [ ] Enforce the Admin-configured maximum withdrawal amount.
+- [ ] Show global Withdrawal disabled state and Admin's closure reason when disabled.
+- [ ] Show per-user Withdrawal blocked state/reason when the user is individually blocked.
+- [ ] Retain authenticated submission, authoritative wallet balance/available balance, pending reservations, turnover eligibility, request history/status, validation, loading/error states and idempotent submission.
+
+**Admin page:** `app/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Withdrawal-management/`
+- [ ] Configure minimum amount and maximum amount (BDT); validate min <= max and enforce both server-side at request creation.
+- [ ] Enable/disable Withdrawal globally; require and save a reason when disabled, and return that reason to the player UI.
+- [ ] Enable/disable each supported method (bKash, Nagad, Rocket, Upay) independently.
+- [ ] Review each request with separate lifecycle states: Pending -> Approved -> Paid Out, or Pending -> Rejected. Approval is an internal wallet debit/reservation transition; Paid Out must be a separately recorded admin confirmation that the external payout was actually sent. Never claim the app itself transferred funds unless a real provider integration exists.
+- [ ] Provide per-user Withdrawal Block/Unblock with mandatory reason, actor, timestamp and audit record; blocked users cannot submit new requests and their existing requests remain visible for review.
+- [ ] Beside each request show that user's lifetime successful Deposit total and lifetime successful Withdrawal total, with explicit aggregation rules and no mock values.
+- [ ] Keep request review, external payout confirmation, user block/unblock, policy changes and method toggles fully server-authorized, atomic where financial, idempotent and audited.
+
+### Actual implementation state after commit 5bcf696
+
+- [x] New Withdrawal-specific role, request and audit tables were added in Central Supabase `fvoufgrczbtjryguyekk`; existing Deposit/Auth/Profile functions were not intentionally modified.
+- [x] Server-only `withdrawal-api` Edge Function deployed; live function list reports ACTIVE, version 1, JWT verification enabled.
+- [x] Player request/history UI connected to the API.
+- [x] Admin pending/approved/rejected list and approve/reject UI connected to the API.
+- [x] Server checks wallet availability, pending reservations and active/queued turnover; review writes the wallet debit and ledger entry in one database transaction.
+- [x] GitHub Actions Run #326 for commit `5bcf69669d612cadba07aed37270bd3412bd0c69`: Next.js build, static artifact verification, Pages configuration/upload and deploy job all succeeded.
+- [x] Read-only schema inspection confirmed the expected wallet account, ledger, deposit request, turnover and withdrawal request columns exist; `deposit_turnovers.remaining_amount` exists.
+- [ ] Existing implementation does **not** yet implement configurable minimum/maximum limits, global enable/disable/reason, independent method controls, Upay support in the Withdrawal DB/API, official SVG rendering on Withdrawal, Paid Out state, per-user withdrawal block, or per-user lifetime Deposit/Withdrawal totals in the request list.
+- [ ] Current database status constraint only allows `pending`, `approved`, `rejected`; do not mark Paid Out as implemented.
+- [ ] Current payout method constraint only allows `bkash`, `nagad`, `rocket`, `bank`; Bank is not in the owner's required list and Upay is missing. Align only through a reviewed, backed-up additive migration.
+- [ ] No real Withdrawal request, approval, rejection, wallet debit or external payout has been performed in testing. Do not create fake financial data or test with real money without the owner's explicit test instructions.
+- [ ] External bKash/Nagad/Rocket/Upay payout gateway is not integrated. Admin Paid Out must be a truthful manual confirmation unless a provider integration is separately authorized and implemented.
+- [ ] Verify migration history vs repository migration filenames: Supabase applied versions currently report `20261209043433`, `20261209043551`, `20261209043653`, while repository files are named `20261210091000`, `20261210092000`, `20261210093000`. Reconcile documentation/versioning without reapplying already-applied DDL.
+- [ ] Inspect and validate the exact wallet ledger constraints/triggers and idempotency uniqueness before any safe financial test.
+- [ ] Browser-test player and Admin routes after deploy, including session/role authorization, method logos, validation, policy/lock messages, responsive layout and error states.
+- [ ] Perform a controlled non-financial smoke test first; real wallet lifecycle testing must use an owner-approved test account and explicit test plan, never fabricated ledger/balance rows.
+
+### Safety / scope
+- Continue using only the authorized Central Supabase project `fvoufgrczbtjryguyekk` for this current Withdrawal scope, per the owner's later explicit direction. Do not create Project 2 or a Bridge.
+- Preserve existing Deposit/Auth/Profile functions and unrelated database objects. New additive Withdrawal-specific tables/functions/configuration are the only permitted backend scope.
+- Before any additional SQL migration, review the exact SQL and save a verified backup first. Never alter existing financial records to simulate tests.
+- All GitHub edits go directly to `main`; no branch creation.
