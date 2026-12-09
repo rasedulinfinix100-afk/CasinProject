@@ -10,16 +10,6 @@ export default function SiteHeader() {
   const [unread, setUnread] = useState(0);
   const [balance, setBalance] = useState<number | null>(null);
 
-  const loadBalance = useCallback(async () => {
-    if (!account.userId) { setBalance(null); return; }
-    const { data, error } = await supabase.functions.invoke('withdrawal-api', {
-      body: { action: 'history' },
-    });
-    if (!error && data && typeof data.balance !== 'undefined') {
-      setBalance(Number(data.balance));
-    }
-  }, [account.userId]);
-
   useEffect(() => {
     if (!account.userId) { setUnread(0); setBalance(null); return; }
     let active = true;
