@@ -65,7 +65,7 @@ export function clearTransactionsCacheStale(userId: string): void {
 
 export function clearWalletSessionCache(): void {
   try {
-    for (const key of ['casino:deposit-page-cache:v1', 'casino:withdrawal-page-cache:v1', 'casino:transactions-page-cache:v1']) {
+    for (const key of ['casino:deposit-page-cache:v1', 'casino:withdrawal-page-cache:v1', 'casino:deposit-page-cache:v2', 'casino:withdrawal-page-cache:v2', 'casino:transactions-page-cache:v1']) {
       sessionStorage.removeItem(key);
     }
     for (const key of Object.keys(sessionStorage)) {
