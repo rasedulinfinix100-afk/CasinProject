@@ -1322,4 +1322,5 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Add an explicit `XMLHttpRequest` `this` annotation and use a typed request reference; request capture behavior remains unchanged.
 - [x] GitHub Actions Run #587 then identified that the monitor endpoint helper returns `string | null`; update the XHR metadata type to accept the nullable endpoint.
 - [x] GitHub Actions Run #590 identified a second implicit-`any` `this` in the XMLHttpRequest `send()` wrapper; add the explicit `XMLHttpRequest` `this` annotation.
+- [x] GitHub Actions Run #591 identified an incompatible variadic `apply()` argument type for `XMLHttpRequest.send`; use its declared optional body signature and call the original method with that body.
 - [ ] Verify the next GitHub Actions build and Pages deployment after this correction.
