@@ -48,6 +48,11 @@ export default function ReferralPage(){
     catch{setNotice('Unable to copy automatically. Select and copy the link.');}
   }
 
+  async function shareLink(){
+    if(!data?.referral_link)return;
+    try{if(navigator.share){await navigator.share({title:'Join me',url:data.referral_link});}else{await copyLink();}}catch{}
+  }
+
   async function transfer(){
     const value=Number(amount);
     if(!Number.isFinite(value)||value<=0||!Number.isInteger(value*100)){setNotice('Enter a valid amount up to 2 decimal places.');return;}
@@ -73,8 +78,14 @@ export default function ReferralPage(){
     </section>
     <section className="referral-panel">
       <div className="referral-section-title"><h2>Your Referral Link</h2><span>{data.referred_count} referred</span></div>
-      <div className="referral-link-field"><span>{data.referral_link}</span><button type="button" onClick={()=>void copyLink()}>Copy</button></div>
+      <div className="referral-link-field"><span>{data.referral_link}</span><button type="button" onClick={()=>void copyLink()}>Copy</button><button type="button" onClick={()=>void shareLink()}>Share</button></div>
       <p className="referral-muted">Share this link. Referral ownership is fixed when a new account is created.</p>
+    </section>
+    <section className="referral-panel">
+      <h2>Total Commission Earned</h2>
+      <div className="referral-rate-row"><span>Signup</span><b>{money(data.earned_by_type.signup||0)}</b></div>
+      <div className="referral-rate-row"><span>Deposit</span><b>{money(data.earned_by_type.deposit||0)}</b></div>
+      <div className="referral-rate-row"><span>Withdrawal</span><b>{money(data.earned_by_type.withdrawal||0)}</b></div>
     </section>
     <section className="referral-panel">
       <h2>Commission Rates</h2>
