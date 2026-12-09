@@ -24,9 +24,22 @@ function monitoredSupabaseFetch(input: RequestInfo | URL, init?: RequestInit): P
 
   const record = (status:number|string) => {
     if (typeof window === 'undefined' || !endpoint) return;
-    const monitor = window.__casinoApiMonitor;
-    if (!monitor) return;
-    monitor.push({ at:new Date().toISOString(), method, endpoint, status, durationMs:Math.round(performance.now()-started) });
+    if (!window.__casinoApiMonitor) {
+      const monitorState = {
+        entries: [] as Array<SupabaseMonitorEntry & {id:number}>,
+        nextId: 1,
+        push(entry:SupabaseMonitorEntry) {
+          this.entries = [...this.entries, { ...entry, id:this.nextId++ }].slice(-250);
+          window.dispatchEvent(new Event('casino-api-monitor-update'));
+        },
+        clear() {
+          this.entries = [];
+          window.dispatchEvent(new Event('casino-api-monitor-update'));
+        },
+      };
+      window.__casinoApiMonitor = monitorState;
+    }
+    window.__casinoApiMonitor.push({ at:new Date().toISOString(), method, endpoint, status, durationMs:Math.round(performance.now()-started) });
   };
 
   return fetch(input, init).then(response => {
