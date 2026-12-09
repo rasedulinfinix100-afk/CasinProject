@@ -400,3 +400,19 @@
 @keyframes deposit-dot-wave{0%,100%{opacity:.18;transform:translateY(0)}45%{opacity:1;transform:translateY(-4px)}}
 @media(max-width:380px){.deposit-secure-header h2{font-size:19px}.deposit-language-toggle button{padding-inline:7px}.deposit-secure-receiver strong{font-size:16px}.deposit-secure-receiver button{padding-inline:7px}}
 @media(prefers-reduced-motion:reduce){.deposit-preparing-dots i{animation:none;opacity:1}}
+
+
+/* Minimal interwoven white orbital strokes on the existing modal background. */
+.deposit-preparing-screen{min-height:calc(100dvh - 50px);display:grid;place-items:center;padding:24px}
+.deposit-orbit-loader{width:124px;height:124px;overflow:visible}
+.deposit-orbit-line{fill:none;stroke:#F8FAFC;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:245 34;filter:drop-shadow(0 0 2px rgba(255,255,255,.3))}
+.deposit-orbit-line-one{transform-origin:60px 60px;animation:deposit-orbit-spin-one 1.65s linear infinite,deposit-orbit-dash 1.65s ease-in-out infinite}
+.deposit-orbit-line-two{transform-origin:60px 60px;animation:deposit-orbit-spin-two 1.65s linear infinite reverse,deposit-orbit-dash 1.65s ease-in-out infinite reverse;opacity:.9}
+@keyframes deposit-orbit-spin-one{to{transform:rotate(360deg)}}
+@keyframes deposit-orbit-spin-two{to{transform:rotate(360deg)}}
+@keyframes deposit-orbit-dash{0%,100%{stroke-dashoffset:0}50%{stroke-dashoffset:145}}
+.deposit-success-check{width:76px;height:76px;overflow:visible}
+.deposit-success-check path{fill:none;stroke:#F8FAFC;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:90;stroke-dashoffset:90;animation:deposit-check-draw 1.05s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes deposit-check-draw{to{stroke-dashoffset:0}}
+.deposit-verified-screen .deposit-success-check{margin:0 auto 18px}
+@media(prefers-reduced-motion:reduce){.deposit-orbit-line-one,.deposit-orbit-line-two{animation:none;stroke-dashoffset:0}.deposit-success-check path{animation:none;stroke-dashoffset:0}}
