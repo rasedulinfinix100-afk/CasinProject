@@ -1321,4 +1321,5 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] GitHub Actions Run #586 exposed an implicit-`any` TypeScript error for `this` in the XMLHttpRequest `open()` wrapper.
 - [x] Add an explicit `XMLHttpRequest` `this` annotation and use a typed request reference; request capture behavior remains unchanged.
 - [x] GitHub Actions Run #587 then identified that the monitor endpoint helper returns `string | null`; update the XHR metadata type to accept the nullable endpoint.
+- [x] GitHub Actions Run #590 identified a second implicit-`any` `this` in the XMLHttpRequest `send()` wrapper; add the explicit `XMLHttpRequest` `this` annotation.
 - [ ] Verify the next GitHub Actions build and Pages deployment after this correction.
