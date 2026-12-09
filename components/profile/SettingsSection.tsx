@@ -58,26 +58,26 @@ return <div className="profile-settings">
 <section className="settings-group" aria-label="Account"><SettingsRow icon="help" title={t("Help & Support")} detail={t("Coming soon")}/><SettingsRow icon="logout" title={t("Log out")} detail={t("Sign out of your account")} danger disabled={busy} onClick={()=>{setError('');setConfirmOpen(true);}}/></section>
 {success&&<p className="password-success" role="status">{success}</p>}
 {error&&!confirmOpen&&!passwordOpen&&<p className="logout-error" role="alert">{error}</p>}
-{languageOpen&&<div className="logout-dialog-backdrop" role="presentation" onClick={()=>setLanguageOpen(false)}><section className="logout-dialog" role="dialog" aria-modal="true" aria-labelledby="language-dialog-title" onClick={event=>event.stopPropagation()}><h2 id="language-dialog-title">{t("Language")}</h2><p>Choose the language for the website.</p><div className="logout-dialog-actions"><button type="button" className="logout-cancel" onClick={()=>{setLanguage("en");setLanguageOpen(false);}}>English {language==="en"?"✓":""}</button><button type="button" className="logout-confirm" onClick={()=>{setLanguage("bn");setLanguageOpen(false);}}>বাংলা {language==="bn"?"✓":""}</button></div></section></div>}
+{languageOpen&&<div className="logout-dialog-backdrop" role="presentation" onClick={()=>setLanguageOpen(false)}><section className="logout-dialog" role="dialog" aria-modal="true" aria-labelledby="language-dialog-title" onClick={event=>event.stopPropagation()}><h2 id="language-dialog-title">{t("Language")}</h2><p>{t('Choose the language for the website.')}</p><div className="logout-dialog-actions"><button type="button" className="logout-cancel" onClick={()=>{setLanguage("en");setLanguageOpen(false);}}>English {language==="en"?"✓":""}</button><button type="button" className="logout-confirm" onClick={()=>{setLanguage("bn");setLanguageOpen(false);}}>বাংলা {language==="bn"?"✓":""}</button></div></section></div>}
 {passwordOpen&&<div className="logout-dialog-backdrop" role="presentation" onClick={closePasswordDialog}>
 <section className="logout-dialog password-dialog" role="dialog" aria-modal="true" aria-labelledby="password-dialog-title" onClick={event=>event.stopPropagation()}>
 <div className="logout-dialog-icon password-dialog-icon" aria-hidden="true">⌑</div>
-<h2 id="password-dialog-title">Change Password</h2>
-<p>Choose a new password for your account.</p>
+<h2 id="password-dialog-title">{t('Change Password')}</h2>
+<p>{t('Choose a new password for your account.')}</p>
 <form onSubmit={handlePasswordChange}>
-<label className="password-field-label" htmlFor="new-account-password">New Password</label>
+<label className="password-field-label" htmlFor="new-account-password">{t('New Password')}</label>
 <input id="new-account-password" className="password-dialog-input" type="password" value={newPassword} onChange={event=>setNewPassword(event.target.value)} autoComplete="new-password" minLength={8} required disabled={busy}/>
-<label className="password-field-label" htmlFor="confirm-account-password">Confirm New Password</label>
+<label className="password-field-label" htmlFor="confirm-account-password">{t('Confirm New Password')}</label>
 <input id="confirm-account-password" className="password-dialog-input" type="password" value={confirmPassword} onChange={event=>setConfirmPassword(event.target.value)} autoComplete="new-password" minLength={8} required disabled={busy}/>
 {error&&<p className="logout-dialog-error" role="alert">{error}</p>}
-<div className="logout-dialog-actions"><button type="button" className="logout-cancel" disabled={busy} onClick={closePasswordDialog}>Cancel</button><button type="submit" className="logout-confirm password-save" disabled={busy}>{busy?'Updating…':'Update Password'}</button></div>
+<div className="logout-dialog-actions"><button type="button" className="logout-cancel" disabled={busy} onClick={closePasswordDialog}>{t('Cancel')}</button><button type="submit" className="logout-confirm password-save" disabled={busy}>{busy?t('Updating…'):t('Update Password')}</button></div>
 </form>
 </section></div>}
 {confirmOpen&&<div className="logout-dialog-backdrop" role="presentation" onClick={()=>!busy&&setConfirmOpen(false)}>
 <section className="logout-dialog" role="dialog" aria-modal="true" aria-labelledby="logout-dialog-title" onClick={event=>event.stopPropagation()}>
-<div className="logout-dialog-icon" aria-hidden="true">↪</div><h2 id="logout-dialog-title">Log out?</h2><p>Are you sure you want to log out of your account?</p>
+<div className="logout-dialog-icon" aria-hidden="true">↪</div><h2 id="logout-dialog-title">{t('Log out?')}</h2><p>{t('Are you sure you want to log out of your account?')}</p>
 {error&&<p className="logout-dialog-error" role="alert">{error}</p>}
-<div className="logout-dialog-actions"><button type="button" className="logout-cancel" disabled={busy} onClick={()=>setConfirmOpen(false)}>Cancel</button><button type="button" className="logout-confirm" disabled={busy} onClick={handleLogout}>{busy?'Logging out…':'Yes, Log out'}</button></div>
+<div className="logout-dialog-actions"><button type="button" className="logout-cancel" disabled={busy} onClick={()=>setConfirmOpen(false)}>Cancel</button><button type="button" className="logout-confirm" disabled={busy} onClick={handleLogout}>{busy?t('Logging out…'):t('Yes, Log out')}</button></div>
 </section></div>}
 </div>;
 }
