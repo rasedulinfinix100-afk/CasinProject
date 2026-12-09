@@ -1528,3 +1528,10 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Rollback-only database test passed: ৳150 with No Bonus recorded ৳0 bonus and the configured 1× no-bonus multiplier; explicit opt-in recorded the server-calculated ৳187.50 bonus and configured 16× with-bonus multiplier. The transaction was rolled back and a follow-up read confirmed zero test requests remain.
 - [ ] Verify Admin approval in a browser credits only the recorded principal/bonus snapshot and does not change existing Deposit approval, wallet ledger, or turnover processing rules.
 - Scope: do not change Admin bonus settings, existing approved/pending deposits, balances, historical turnover rows, Withdrawal logic or payout processing.
+
+
+## Deposit Amount Grid Layout — 2026-12-10
+- [x] Removed the separate **Take 125% Bonus** opt-in button from the Deposit form.
+- [x] Replaced the separate bonus selector and amount presets with one four-column row: **No Bonus**, **100**, **500**, **1,000**.
+- [x] Deposit requests from this UI explicitly send `accept_bonus: false`; the server records zero bonus and applies the configured no-bonus turnover multiplier. Existing bonus configuration remains unchanged in Admin settings.
+- [ ] Verify the four tiles on the live mobile page and confirm all three amount presets respect the selected method's configured min/max limits.
