@@ -176,28 +176,28 @@ Primary branch: `main`
 - [ ] Define dashboard date range, currency (BDT), timezone and aggregation semantics before implementing metric queries.
 
 ### User Dashboard — `/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/User-dashboard/`
-- [ ] Create a dedicated, ordered user list/table with pagination and clear columns (Game ID, mobile number, account creation date/status and other approved summary fields).
-- [ ] Add a search box supporting exact/partial Game ID and mobile-number lookup, with normalized Bangladesh mobile-number matching.
-- [ ] Selecting a user opens a complete, organized user detail view using the authoritative records already stored in the Central User System.
-- [ ] Display the user's profile/personal details (Game ID, mobile, full name, email, address, birth date, submitted date and account status where available).
-- [ ] Display lifetime successful deposit total and lifetime successful withdrawal total separately.
-- [ ] Display new/pending deposit requests and their amounts/statuses.
-- [ ] Display new/pending withdrawal requests and their amounts/statuses.
-- [ ] Display the authoritative current wallet balance from the Central Wallet ledger/account source once its schema/API is established; never invent or derive a displayed balance from browser state.
-- [ ] Display transaction history and adjustment history with timestamps, status, reference IDs and operator/reason where applicable.
-- [ ] Support loading, no-result, invalid-search, pagination, network-error and unauthorized states without leaking other users' records.
+- [x] Create a dedicated, ordered live user list/table with server-side pagination and Game ID, mobile number, account creation date and Auth-derived account status.
+- [x] Add exact/partial Game ID, name and normalized Bangladesh mobile-number search.
+- [x] Selecting a user opens a complete user detail view from the authoritative Central User System.
+- [x] Display Game ID, mobile, full name, email, address, birth date, submitted date and Auth account status.
+- [x] Display lifetime approved Deposit and paid-out Withdrawal totals separately.
+- [x] Display Deposit request history and pending count/amount.
+- [x] Display Withdrawal request history and pending count/amount.
+- [x] Display authoritative Wallet Balance from Central Wallet account and ledger records.
+- [x] Display Deposit/Withdrawal history, immutable Wallet Ledger and Admin Adjustment Audit with timestamps, references and reasons.
+- [x] Add loading, no-result, search, pagination, network-error and server-side unauthorized states; Admin API returns only requested target records.
 
 ### Main Admin user-management permissions
-- [ ] Allow the Main Admin to edit approved user profile fields through a trusted, validated admin operation.
+- [x] Allow authorized Admins to correct Full Name, Email, Address and Birth Date through a validated audited server operation; Auth UID, Game ID and mobile identity remain locked.
 - [ ] Protect immutable/core identity fields (Auth UID, Game ID, canonical mobile identity and account ownership) from casual editing; any exceptional correction must use a separate privileged, audited correction flow with uniqueness checks and impact review.
 - [ ] Allow authorized manual deposit adjustments and withdrawal adjustments as explicit financial operations, with amount, reason, operator, timestamp, reference and status.
-- [ ] Allow balance increase/decrease requests only through an immutable Central Wallet ledger adjustment (credit/debit) operation; do not directly overwrite a balance column or mutate client-side state.
-- [ ] Require explicit positive amount + direction (credit/debit), reason and confirmation for every manual financial adjustment; prevent zero/invalid amounts, duplicate submissions and overdrafts unless a separately approved policy permits them.
-- [ ] Record before/after balance snapshots and immutable ledger references for each adjustment; ensure atomicity and idempotency.
+- [x] Implement atomic Wallet Credit/Debit through immutable Central Wallet Ledger entries; no direct browser balance overwrite.
+- [x] Require positive amount, direction, reason and confirmation; idempotency prevents duplicate adjustments and debit cannot exceed available balance.
+- [x] Record before/after balance snapshots, immutable ledger references, actor and reason atomically with idempotency protection.
 - [ ] Keep deposit and withdrawal request state transitions separate from manual balance adjustments. Approving/rejecting a request must follow a defined state machine and must not double-credit/double-debit.
-- [ ] Apply least-privilege permissions and server-side authorization to every user read/edit, deposit/withdrawal action and financial adjustment.
+- [x] Apply JWT validation and per-action server-side role checks to User Dashboard read, profile correction, role management and financial adjustment APIs.
 - [ ] Add search/query rate limits, pagination limits and input validation; avoid bulk exposure of sensitive personal data.
-- [ ] Test cross-user isolation, unauthorized calls, duplicate adjustments, concurrent adjustments, failed transactions, audit completeness and ledger reconciliation before enabling live controls.
+- [ ] Complete authenticated multi-user isolation, concurrent adjustment, duplicate retry and browser tests before enabling operational use; read-only RPC permission checks passed.
 
 ### Admin implementation order and dependencies
 - [ ] First inspect and document the live Central User System schema, current Auth users, profiles RLS, existing admin/role objects, and any wallet/deposit/withdrawal tables or Edge Functions. Read-only inspection first.
@@ -1018,3 +1018,24 @@ This owner-approved implementation supersedes the earlier Withdrawal preview-onl
 - [ ] Verify latest GitHub Pages build and deployment for the Admin UI.
 - [ ] Authenticated Admin browser test of a previously rejected request is pending; do not create fake deposits or financial test events.
 - [ ] Confirm the automatic notification trigger emits the normal Approved notification on the rejected-to-approved status change during a real authorized review.
+
+## Admin User Dashboard — Live Backend Implementation — 2026-12-09
+
+- [x] Complete the read-only audit of Central User System schema, Auth profile count, existing scoped Admin roles, profile RLS/one-time submission trigger, wallet ledger constraints and deployed Edge Functions.
+- [x] Preserve the selected Option C boundary: Main Admin authority is recognized only when the same Auth UID holds active Main Admin assignments in both existing Deposit and Withdrawal role tables; limited User Manager access is separate.
+- [x] Save pre-change source-level inventory at `supabase/backups/20261209200000_pre_admin_user_dashboard.backup.sql` (not a full database dump).
+- [x] Add additive migration `20261209201000_admin_user_dashboard.sql`: isolated User Manager role table, dedicated Admin User Audit, permission helper, live summary/list/detail RPCs, audited profile correction, atomic Wallet adjustment, and User Manager grant/revoke RPCs.
+- [x] Apply additive migration to Central Supabase `fvoufgrczbtjryguyekk`; existing Auth, Deposit, Withdrawal, profile RLS, profile one-time guard and existing wallet/financial RPC definitions were not replaced.
+- [x] Add `20261209202000_admin_user_role_list_scope.sql` so Main Admin remains separate from User Manager listing; no additional Main Admin was created.
+- [x] Verify Main Admin read/financial permissions return true and an unrelated UUID returns false; all seven new RPCs are executable by service_role and not executable by authenticated.
+- [x] Read-only test dashboard summary and user list/detail RPCs against existing records; results reconcile with existing profile, deposit and wallet data. No user profile or balance was changed for testing.
+- [x] Deploy `admin-user-dashboard` Edge Function Version 3 with JWT verification enabled; authenticate caller via Supabase Auth and invoke only server-side role-checked RPCs.
+- [x] Connect User Dashboard live search (Game ID/name/mobile), All/New/Existing filters, pagination, user detail, Deposit/Withdrawal history, wallet ledger and audit history.
+- [x] Connect audited profile corrections for Full Name, Email, Address and Birth Date; immutable Auth UID, Game ID and phone are not exposed as editable fields.
+- [x] Connect Wallet Credit/Debit modal to atomic immutable ledger adjustment; require amount, direction, reason, confirmation, idempotency key and prevent overdraft.
+- [x] Add Main Admin-only User Manager role grant/revoke controls; User Manager can read and edit profile only, not manage roles or financial adjustments.
+- [x] Connect Main Admin Overview cards and pending queue totals to live server-side dashboard metrics; new-user window is 30 days and timezone is Asia/Dhaka.
+- [x] Add server-verified User Management access gate to AdminShell.
+- [ ] Verify latest GitHub Actions build and GitHub Pages deployment.
+- [ ] Perform authenticated browser tests with a second ordinary user and a second authorized staff account; verify profile correction, role grant/revoke, and safe wallet adjustment using a dedicated non-production test user before operational use.
+- [ ] Do not test by editing the Main Admin's own profile or wallet; self-targeted edit/adjustment controls are hidden and backend rejects self-target financial/profile changes.
