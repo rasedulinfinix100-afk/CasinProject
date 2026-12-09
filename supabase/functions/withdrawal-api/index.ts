@@ -24,7 +24,11 @@ Deno.serve(async(req:Request)=>{
   }
   if(b.action==="config"){
    const {data,error}=await db.rpc("withdrawal_get_config",{p_user_id:user.id});
-   if(error)throw error;return reply(data);
+   if(error)throw error;
+   const {data:logos,error:logoError}=await db.from("withdrawal_method_settings").select("method_code,logo_url,logo_path");
+   if(logoError)throw logoError;
+   const logoMap=new Map((logos??[]).map((m:any)=>[m.method_code,m]));
+   return reply({...data,methods:(data.methods??[]).map((m:any)=>({...m,...(logoMap.get(m.method_code)||{})}))});
   }
   if(b.action==="admin_list"){
    const {data,error}=await db.rpc("withdrawal_admin_list",{
@@ -32,7 +36,15 @@ Deno.serve(async(req:Request)=>{
     p_status:b.search&&String(b.search).trim()?"all":(["pending","approved","paid_out","rejected","all"].includes(b.status)?b.status:"pending"),
     p_search:b.search==null?null:String(b.search).trim()
    });
-   if(error)throw error;return reply(data);
+   if(error)throw error;
+   const {data:logos,error:logoError}=await db.from("withdrawal_method_settings").select("method_code,logo_url,logo_path");
+   if(logoError)throw logoError;
+   const logoMap=new Map((logos??[]).map((m:any)=>[m.method_code,m]));
+   return reply({...data,methods:(data.methods??[]).map((m:any)=>({...m,...(logoMap.get(m.method_code)||{})}))});
+  }
+  if(b.action==="admin_save_logo"){
+   const {data,error}=await db.rpc("withdrawal_admin_save_method_logo",{p_admin_id:user.id,p_method_code:String(b.method_code??""),p_logo_url:typeof b.logo_url==="string"?b.logo_url:null,p_logo_path:typeof b.logo_path==="string"?b.logo_path:null});
+   if(error)throw error;return reply({method:data});
   }
   if(b.action==="admin_review"){
    const {data,error}=await db.rpc("withdrawal_review_request",{p_admin_id:user.id,p_withdrawal_id:String(b.withdrawal_id??""),p_decision:String(b.decision??""),p_reason:b.reason==null?null:String(b.reason),p_admin_note:b.admin_note==null?null:String(b.admin_note)});
