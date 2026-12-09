@@ -1,9 +1,9 @@
+import ApiMonitorBootstrap from '../components/admin/ApiMonitorBootstrap';
 import type { Metadata } from 'next';
 import '../styles/global.css';
 import { LanguageProvider } from '../components/LanguageProvider';
 import { AccountStateProvider } from '../components/AccountStateProvider';
 import { SessionExperienceProvider } from '../components/SessionExperienceProvider';
-import ApiMonitorBootstrap from '../components/admin/ApiMonitorBootstrap';
 
 export const metadata: Metadata = {
   title: 'Casino — Play Your Way',
