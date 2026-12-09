@@ -67,3 +67,5 @@
 @media(max-width:390px){.withdraw-page .deposit-content{padding:9px 8px 14px}.withdraw-page .deposit-panel{padding:11px 9px 12px}.withdraw-page .deposit-method-grid{gap:5px;padding:5px}.withdraw-page .deposit-method-card{min-height:64px}.withdraw-page .deposit-method-mark{height:24px}.withdraw-page .deposit-method-name{font-size:9px}}
 @media(max-width:320px){.withdraw-page .deposit-method-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.withdraw-page .deposit-method-card{min-height:68px}}
 @media(prefers-reduced-motion:reduce){.withdraw-page *{scroll-behavior:auto!important;transition:none!important}}
+
+.withdraw-history-id{color:#55CCF7!important;font-weight:700;letter-spacing:.25px}
