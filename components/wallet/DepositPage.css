@@ -261,3 +261,5 @@
 .deposit-verified-screen h2{color:#55CCF7}
 
 .deposit-transaction-code{color:#55CCF7!important;font-weight:700;letter-spacing:.25px}
+
+.deposit-success-transaction-id{display:block;margin-top:10px;padding:9px 11px;border:1px solid rgba(56,189,248,.25);border-radius:8px;background:#0B2032;color:#7DD3FC;font-size:12px;letter-spacing:.4px;overflow-wrap:anywhere}
