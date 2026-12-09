@@ -738,3 +738,18 @@ This section supersedes any conflicting future-architecture statements in older 
 - [ ] After that work is complete, wait for the owner's explicit direction to begin game build and reassess the architecture then. Only consider creating a separate Gaming/Financial project if the later approved game architecture requires it.
 - [x] Keep Withdrawal Player/Admin pages as frontend-only preview scaffolds; no live withdrawal/backend work is in scope now.
 - **Safety / scope:** This roadmap correction changes documentation only. No Supabase project, schema, SQL, migration, Edge Function, Auth/Profile function, financial data, or deployment configuration was modified by this roadmap update.
+
+## Owner Direction Update — 2026-12-09
+
+- [x] Owner confirmed that Profile settings and shortcuts intentionally left disabled are deferred by choice; preserve them as-is and do not implement or treat them as blockers.
+- [x] Owner tested mobile login successfully.
+- [x] Owner tested Game ID display on Profile successfully.
+- [x] Owner tested session persistence after browser refresh successfully.
+- [x] Owner tested logout and signed-out Profile redirect successfully.
+- [x] Owner tested Personal Details submission successfully.
+- [x] Owner tested Change Password successfully after deployment of commit `b156d862d7ee0578e1b2abea792c6b8a257f6232` (GitHub Actions Run #312 succeeded).
+- [x] Owner has now directed that Withdrawal implementation should begin; this supersedes the earlier “Withdrawal preview only / no live withdrawal work in scope” priority note.
+- [ ] Withdrawal implementation: inspect and define the secure request, balance/turnover validation, player history, Admin review, ledger, idempotency, concurrency and audit flow before enabling real financial actions.
+- [ ] Verify the exact authoritative wallet/turnover data source and intended Supabase project for Withdrawal before making database or Edge Function changes.
+- [ ] Preserve all intentionally disabled Profile settings and shortcuts; they are not part of the Withdrawal scope.
+- **Current scope:** Continue Withdrawal work only. Do not broaden into disabled Profile features, Game Build, Project 2 creation/connection, or unrelated Admin modules without a separate owner direction. No database write or financial action is authorized by this roadmap note alone.
