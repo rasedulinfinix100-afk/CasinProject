@@ -560,3 +560,21 @@ This section is the authoritative status correction for the earlier Deposit Admi
 - [x] Append a final scoped palette override to `components/wallet/DepositPage.css` to restore navy surfaces and cyan accents for method selection, bonus, CTA, guidance, receiver-copy, modals and status styling while retaining the compact sizing.
 - [ ] Verify the new navy/cyan Deposit rendering on Android Chrome after successful Pages deployment.
 - [ ] Run visual checks at 320px, 360px, 390px and desktop; confirm bottom navigation safe-area spacing and text contrast.
+
+
+## Full-screen Deposit Verification & Dedicated Receiver Number — 2026-12-09
+- [x] Add a separate `receiver_number` column to `deposit_payment_methods`; it is distinct from the free-text payment instructions.
+- [x] Save the migration and an exact backup in GitHub before applying it: `supabase/migrations/20261209110000_deposit_receiver_number.sql` and `supabase/backups/20261209110000_deposit_receiver_number.backup.sql`.
+- [x] Apply the migration to the authorized Central User System project only.
+- [x] Update `deposit_admin_save_method` so an active method must have a valid Bangladesh mobile receiver number in `01XXXXXXXXX` format. International `8801...` input is normalized to local format. Disabled drafts may remain without a number.
+- [x] Update Admin Deposit Control with a dedicated Receiver Mobile Number input, separate from the payment-instructions textarea.
+- [x] Update `deposit-admin-control` Edge Function to send the structured receiver number to the audited save RPC.
+- [x] Update `deposit-player-api` Edge Function to return the dedicated receiver number in active method configuration; JWT verification remains enabled.
+- [x] Replace the small confirmation dialog with a full-viewport modal. On Deposit Via click it first displays “Verify your amount..” for exactly 3.7 seconds, then reveals the payment details and form.
+- [x] Display the receiver number separately in the full-screen modal with a one-tap Copy Number control and Copied feedback. Deposit submission is disabled when no receiver number is configured.
+- [x] Run rollback-only SQL checks: international receiver normalization succeeds; invalid receiver number is rejected. No test payment method was retained.
+- [ ] Configure the actual verified receiver numbers for each payment method in Admin; do not invent or auto-populate receiver details.
+- [ ] Verify full-screen modal timing, receiver number display, Android Chrome clipboard behavior and deposit submission from a real authenticated player session.
+- [ ] Verify Admin Main Admin can save/edit a disabled method with a number and cannot activate a method without a valid receiver number.
+- [ ] Run and confirm the latest GitHub Pages build/deployment and test the published mobile page.
+- **Scope:** Changes are limited to Deposit System schema/RPC, Deposit Admin/Player Edge Functions, Deposit Admin UI, Player Deposit UI/CSS and this roadmap. Existing Auth functions and other Central systems were not changed. Gaming Project 2 was not touched.
