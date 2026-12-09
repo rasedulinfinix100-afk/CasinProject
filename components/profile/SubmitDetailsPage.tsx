@@ -19,6 +19,9 @@ type Details = {
 const INTRO_PREFIX = 'casino:submit-details-intro:v1:';
 const INTRO_MS = 2900;
 function delay(ms: number) { return new Promise(resolve => window.setTimeout(resolve, ms)); }
+function clearIntroMarkers() {
+  try { for (const key of Object.keys(sessionStorage)) if (key.startsWith(INTRO_PREFIX)) sessionStorage.removeItem(key); } catch {}
+}
 
 export default function SubmitDetailsPage() {
   const {t}=useLanguage();
@@ -37,12 +40,12 @@ export default function SubmitDetailsPage() {
       const { data: sessionData } = await supabase.auth.getSession();
       const user = sessionData.session?.user;
       if (!user) {
+        clearIntroMarkers();
         router.replace('/User/Account/login/');
         return;
       }
       let firstVisit = true;
       try { firstVisit = sessionStorage.getItem(INTRO_PREFIX + user.id) !== '1'; } catch {}
-      const startedAt = Date.now();
       const minimumLoading = firstVisit ? delay(INTRO_MS) : Promise.resolve();
       const profileRequest = supabase
         .from('profiles')
@@ -76,9 +79,7 @@ export default function SubmitDetailsPage() {
     void load();
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
       if (!session) {
-        try {
-          sessionStorage.removeItem('casino:submit-details-intro:v1:' + (userId ?? ''));
-        } catch {}
+        clearIntroMarkers();
         router.replace('/User/Account/login/');
       }
     });
