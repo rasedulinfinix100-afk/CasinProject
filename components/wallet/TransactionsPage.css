@@ -70,3 +70,5 @@
 .transactions-refresh:disabled{opacity:.65;cursor:wait}
 
 .transaction-status.processing{background:rgba(56,189,248,.14);color:#7DD3FC;border:1px solid rgba(56,189,248,.28)}
+
+.transaction-type-icon svg,.transactions-tab-icon svg,.transactions-empty-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.transactions-tab-icon svg{width:16px;height:16px}.transactions-empty-icon svg{width:24px;height:24px}.transaction-method{display:flex;align-items:center;gap:7px;min-height:23px}.transaction-method p{margin:0}.transaction-method-logo{width:34px;height:23px;object-fit:contain;border-radius:4px;background:#fff;padding:2px}.transaction-method-fallback{width:23px;height:23px;display:grid;place-items:center;border-radius:6px;background:#0D2637;color:#7DD3FC;font-size:11px;font-weight:800}
