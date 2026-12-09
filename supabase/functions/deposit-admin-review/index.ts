@@ -23,7 +23,15 @@ Deno.serve(async(req:Request)=>{
     p_search:b.search==null?null:String(b.search).trim()
    });
    if(error)throw error;
-   return reply(data??{requests:[],stats:{pending:0,approved_today:0,rejected_today:0,pending_amount:0}});
+   const result=data??{requests:[],stats:{pending:0,approved_today:0,rejected_today:0,pending_amount:0}};
+   const ids=(result.requests??[]).map((r:Record<string,unknown>)=>String(r.id));
+   if(ids.length){
+    const {data:turnovers,error:turnoverError}=await db.from("deposit_turnovers").select("deposit_id,required_amount,completed_amount,remaining_amount,status").in("deposit_id",ids);
+    if(turnoverError)throw turnoverError;
+    const byDeposit=new Map((turnovers??[]).map((t:Record<string,unknown>)=>[String(t.deposit_id),t]));
+    result.requests=result.requests.map((r:Record<string,unknown>)=>({...r,turnover:byDeposit.get(String(r.id))??null}));
+   }
+   return reply(result);
   }
   if(b.action==="review"){
    const {data,error}=await db.rpc("deposit_review_request",{p_admin_id:user.id,p_deposit_id:b.deposit_id,p_decision:b.decision,p_reason:b.reason??null});
