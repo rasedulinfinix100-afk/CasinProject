@@ -1132,7 +1132,7 @@ This owner-approved implementation supersedes the earlier Withdrawal preview-onl
 
 - [x] Add a centered navy/cyan animated Loading screen to Deposit on the first page visit in a login session; hold it for 2.9 seconds while initial config/history requests run.
 - [x] Add the same centered 2.9-second first-visit Loading screen to Withdrawal while initial policy/history requests run.
-- [x] Store separate per-tab session markers for Deposit and Withdrawal so Back/Forward and refresh do not replay the animation during the same signed-in session; logout clears the markers through sessionStorage cleanup on the next implementation pass if needed.
+- [x] Store separate per-tab session markers for Deposit and Withdrawal so Back/Forward and refresh do not replay the animation during the same signed-in session; clear each marker on logout so a fresh login replays the animation.
 - [x] Preserve each page's existing cached data restore and silent background revalidation; no Supabase SQL, Edge Function, API, wallet ledger, deposit/withdrawal processing or turnover logic changed.
 - [ ] Verify GitHub Actions build and Pages deployment for the latest commit.
 - [ ] Verify on Android: first entry shows the centered animation for 2.9 seconds, subsequent route returns/refreshes show cached data immediately, and a fresh login replays each page's animation once.
