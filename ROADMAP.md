@@ -1374,3 +1374,13 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Frontend-only change; no Supabase SQL, Auth configuration, Edge Functions or financial logic changed.
 - [ ] Verify TypeScript/static build and GitHub Pages deployment.
 - [ ] Android test repeated logout with both active and already-missing sessions.
+
+
+## API Monitor Direct Supabase Fetch Instrumentation — 2026-12-09
+
+- [x] Investigate persistent zero API calls after bootstrap initialization-order changes.
+- [x] Instrument Supabase JS client through its `global.fetch` option so database, Auth, Storage, Realtime and Edge Function fetch calls are recorded at the client boundary.
+- [x] Restrict the bootstrap's global fetch wrapper to same-origin `/api/` requests to avoid duplicate Supabase entries.
+- [x] Continue recording only endpoint pathname, method, status, timestamp and duration; no headers, token, query string, body or response data.
+- [ ] Verify TypeScript/static build and GitHub Pages deployment.
+- [ ] Android test: clear monitor, visit Profile/Deposit/Withdrawal/Notifications, return and verify Supabase requests are listed once each.
