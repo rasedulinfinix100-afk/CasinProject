@@ -19,7 +19,7 @@ function monitoredSupabaseFetch(input: RequestInfo | URL, init?: RequestInit): P
   try {
     const raw = input instanceof Request ? input.url : String(input);
     const url = new URL(raw);
-    if (/\\/(functions|rest|auth|storage|realtime)\\/v1\\//.test(url.pathname)) endpoint = url.pathname;
+    if (['/functions/v1/','/rest/v1/','/auth/v1/','/storage/v1/','/realtime/v1/'].some(segment => url.pathname.includes(segment))) endpoint = url.pathname;
   } catch {}
 
   const record = (status:number|string) => {
