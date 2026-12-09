@@ -14,7 +14,7 @@ type MethodConfig={code:Method;name:string;enabled:boolean;logo_url?:string|null
 type RequestRow={id:string;transaction_code:string;payout_method:Method;amount:number;status:'pending'|'approved'|'paid_out'|'rejected';rejection_reason:string|null;created_at:string;reviewed_at:string|null;paid_out_at?:string|null};
 type Config={enabled:boolean;disabled_reason:string|null;min_amount:number;max_amount:number;methods:MethodConfig[];user_blocked?:boolean;user_block_reason?:string|null};
 type WithdrawalSnapshot={config:Config;method:Method;amount:string;balance:number;available:number;reserved:number;locked:boolean;requests:RequestRow[]};
-const WITHDRAWAL_CACHE_KEY='casino:withdrawal-page-cache:v1';
+const WITHDRAWAL_CACHE_KEY='casino:withdrawal-page-cache:v2';
 const BRANDS:Record<Method,{logoPath:string;mark:string;officialUrl:string}>={
  bkash:{logoPath:'/images/payment-methods/bkash.svg',mark:'bKash',officialUrl:'https://www.bkash.com/'},
  nagad:{logoPath:'/images/payment-methods/nagad.svg',mark:'নগদ',officialUrl:'https://nagad.com.bd/'},
