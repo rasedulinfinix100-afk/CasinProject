@@ -39,7 +39,7 @@ Deno.serve(async (req: Request) => {
         call("admin_user_has_permission", { p_permission: "financial_adjust" }),
         call("admin_user_has_permission", { p_permission: "role_manage" }),
       ]);
-      return reply({ summary, permissions: { canEditProfile, canAdjustWallet, canManageRoles } });
+      return reply({ admin_user_id: user.id, summary, permissions: { canEditProfile, canAdjustWallet, canManageRoles } });
     }
     if (action === "list") {
       const data = await call("admin_user_list", {
