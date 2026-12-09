@@ -1364,3 +1364,13 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] GitHub Actions Runs #599 and #600 failed at TypeScript validation because `clearWalletSessionCache` was called without importing it in `components/profile/SettingsSection.tsx`.
 - [x] Add the named import from the existing `components/wallet/WalletSessionCache.ts` utility; no new cache behavior or backend request is introduced.
 - [ ] Re-run TypeScript/static build and verify GitHub Pages deployment.
+
+
+## Logout Handles Missing Auth Session — 2026-12-09
+
+- [x] Diagnose Android screenshot showing Supabase `Auth session missing!` during logout.
+- [x] Treat the expected `AuthSessionMissingError` from local sign-out as an already-ended local session; continue clearing wallet/account caches and redirecting to Login.
+- [x] Continue showing other unexpected sign-out errors instead of hiding them.
+- [x] Frontend-only change; no Supabase SQL, Auth configuration, Edge Functions or financial logic changed.
+- [ ] Verify TypeScript/static build and GitHub Pages deployment.
+- [ ] Android test repeated logout with both active and already-missing sessions.
