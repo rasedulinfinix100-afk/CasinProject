@@ -55,7 +55,7 @@ Deno.serve(async (req: Request) => {
       if (error) throw error;
       return reply(data, 200, origin);
     }
-    if (action === "admin_data" || action === "admin_save") {
+    if (action === "admin_check" || action === "admin_data" || action === "admin_save") {
       const [{ data: depositRole, error: depositError }, { data: withdrawalRole, error: withdrawalError }] = await Promise.all([
         db.from("deposit_admin_roles").select("user_id").eq("user_id", user.id).eq("role", "main_admin").eq("is_active", true).maybeSingle(),
         db.from("withdrawal_admin_roles").select("user_id").eq("user_id", user.id).eq("role", "main_admin").eq("is_active", true).maybeSingle(),
@@ -63,6 +63,8 @@ Deno.serve(async (req: Request) => {
       if (depositError || withdrawalError || !depositRole || !withdrawalRole) {
         return reply({ error: "Referral Main Admin access required" }, 403, origin);
       }
+      if (action === "admin_check") return reply({ authorized: true }, 200, origin);
+
       if (action === "admin_data") {
         const { data, error } = await db.rpc("referral_admin_get_data", { p_admin_id: user.id });
         if (error) throw error;
