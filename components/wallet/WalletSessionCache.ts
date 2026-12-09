@@ -41,7 +41,7 @@ export function walletIntroWasShown(page: 'deposit' | 'withdrawal' | 'transactio
   }
 }
 
-export function markWalletIntroShown(page: 'deposit' | 'withdrawal', userId: string): void {
+export function markWalletIntroShown(page: 'deposit' | 'withdrawal' | 'transactions', userId: string): void {
   try {
     sessionStorage.setItem(`casino:${page}-intro:v1:${userId}`, '1');
   } catch {
@@ -51,7 +51,7 @@ export function markWalletIntroShown(page: 'deposit' | 'withdrawal', userId: str
 
 export function clearWalletSessionCache(): void {
   try {
-    for (const key of ['casino:deposit-page-cache:v1', 'casino:withdrawal-page-cache:v1']) {
+    for (const key of ['casino:deposit-page-cache:v1', 'casino:withdrawal-page-cache:v1', 'casino:transactions-page-cache:v1']) {
       sessionStorage.removeItem(key);
     }
     for (const key of Object.keys(sessionStorage)) {
