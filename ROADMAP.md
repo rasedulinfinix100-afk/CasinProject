@@ -1384,3 +1384,10 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Continue recording only endpoint pathname, method, status, timestamp and duration; no headers, token, query string, body or response data.
 - [ ] Verify TypeScript/static build and GitHub Pages deployment.
 - [ ] Android test: clear monitor, visit Profile/Deposit/Withdrawal/Notifications, return and verify Supabase requests are listed once each.
+
+
+### API Monitor matcher build correction — 2026-12-09
+
+- [x] Runs #605 and #608 failed because the endpoint regular expression in `lib/supabase.ts` contained over-escaped slash delimiters and caused a TypeScript/webpack parse error.
+- [x] Replace the regex with a simple pathname segment inclusion check for Supabase API service paths.
+- [ ] Verify production build and Pages deployment.
