@@ -68,3 +68,5 @@
  text-align:center;
 }
 .transactions-refresh:disabled{opacity:.65;cursor:wait}
+
+.transaction-status.processing{background:rgba(56,189,248,.14);color:#7DD3FC;border:1px solid rgba(56,189,248,.28)}
