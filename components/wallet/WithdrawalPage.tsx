@@ -44,12 +44,12 @@ export default function WithdrawalPage() {
   }, [router]);
 
   const numericAmount = Number(amount);
-  const cleanAccount = account.trim().replace(/[\\s-]/g, '');
-  const mobileValid = /^01[3-9]\\d{8}$/.test(cleanAccount);
+  const cleanAccount = account.trim().replace(/[\s-]/g, '');
+  const mobileValid = /^01[3-9]\d{8}$/.test(cleanAccount);
   const accountValid = method === 'bank'
     ? accountName.trim().length >= 2 && cleanAccount.length >= 8 && cleanAccount.length <= 34
     : mobileValid;
-  const amountValid = /^\\d+$/.test(amount) && Number.isSafeInteger(numericAmount) && numericAmount > 0;
+  const amountValid = /^\d+$/.test(amount) && Number.isSafeInteger(numericAmount) && numericAmount > 0;
   const formValid = accountValid && amountValid && acknowledged;
   const amountError = amount && !amountValid ? 'Enter a whole amount greater than ৳0.' : '';
   const accountError = account && !accountValid
@@ -77,7 +77,7 @@ export default function WithdrawalPage() {
           <input id="withdraw-account-name" value={accountName} onChange={event => setAccountName(event.target.value)} autoComplete="name" maxLength={80} placeholder="Name as registered with the bank" />
         </>}
         <label htmlFor="withdraw-account">{method === 'bank' ? 'Bank account number' : 'Mobile wallet number'}</label>
-        <input id="withdraw-account" value={account} onChange={event => setAccount(event.target.value.replace(/[^0-9\\s-]/g, '').slice(0, 34))} inputMode="numeric" autoComplete="off" maxLength={40} placeholder={method === 'bank' ? 'Enter bank account number' : '01XXXXXXXXX'} aria-invalid={Boolean(accountError)} />
+        <input id="withdraw-account" value={account} onChange={event => setAccount(event.target.value.replace(/[^0-9\s-]/g, '').slice(0, 34))} inputMode="numeric" autoComplete="off" maxLength={40} placeholder={method === 'bank' ? 'Enter bank account number' : '01XXXXXXXXX'} aria-invalid={Boolean(accountError)} />
         {accountError && <small className="withdraw-field-error" role="alert">{accountError}</small>}
         <label htmlFor="withdraw-amount">Withdrawal amount (BDT)</label>
         <input id="withdraw-amount" type="number" min="1" step="1" inputMode="numeric" value={amount} onChange={event => setAmount(event.target.value)} placeholder="Enter amount" aria-invalid={Boolean(amountError)} />
@@ -93,7 +93,7 @@ export default function WithdrawalPage() {
           <button type="button" className="withdraw-review-close" onClick={() => setReviewOpen(false)} aria-label="Close review">×</button>
           <h2 id="withdraw-review-title">Review withdrawal</h2>
           <p className="withdraw-review-subtitle">Check the details before proceeding.</p>
-          <dl><div><dt>Payout method</dt><dd>{methodLabel}</dd></div>{method === 'bank' && <div><dt>Account holder</dt><dd>{accountName.trim()}</dd></div>}<div><dt>Destination</dt><dd>{method === 'bank' ? cleanAccount : cleanAccount.replace(/(\\d{3})\\d+(\\d{2})$/, '$1••••••$2')}</dd></div><div><dt>Requested amount</dt><dd>{money}</dd></div></dl>
+          <dl><div><dt>Payout method</dt><dd>{methodLabel}</dd></div>{method === 'bank' && <div><dt>Account holder</dt><dd>{accountName.trim()}</dd></div>}<div><dt>Destination</dt><dd>{method === 'bank' ? cleanAccount : cleanAccount.replace(/(\d{3})\d+(\d{2})$/, '$1••••••$2')}</dd></div><div><dt>Requested amount</dt><dd>{money}</dd></div></dl>
           <div className="withdraw-review-warning">The withdrawal service is not connected. This review is not a submission and no money will be transferred.</div>
           <button type="button" className="withdraw-submit" onClick={() => { setReviewOpen(false); setNotice('Your details were reviewed locally only. No withdrawal request was submitted or saved.'); }}>Close review</button>
         </section>
