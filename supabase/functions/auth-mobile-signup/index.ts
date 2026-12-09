@@ -15,15 +15,15 @@ function json(status: number, body: Record<string, unknown>, origin: string | nu
 }
 function normalizePhone(input: unknown): string | null {
   if (typeof input !== "string") return null;
-  let value = input.replace(/[\\s()-]/g, "");
+  let value = input.replace(/[\s()-]/g, "");
   if (value.startsWith("+")) value = value.slice(1);
   if (value.startsWith("880")) value = value.slice(3);
   if (value.startsWith("0")) value = value.slice(1);
-  if (!/^1[3-9]\\d{8}$/.test(value)) return null;
+  if (!/^1[3-9]\d{8}$/.test(value)) return null;
   return `+880${value}`;
 }
 function internalEmail(phone: string) {
-  return `${phone.replace(/\\D/g, "")}@auth.casinproject.invalid`;
+  return `${phone.replace(/\D/g, "")}@auth.casinproject.invalid`;
 }
 Deno.serve(async (req: Request) => {
   const origin = req.headers.get("origin");
