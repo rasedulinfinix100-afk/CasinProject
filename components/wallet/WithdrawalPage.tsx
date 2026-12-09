@@ -1,104 +1,54 @@
 'use client';
-
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import SiteFooter from '../SiteFooter';
 import { supabase } from '../../lib/supabase';
 import './WithdrawalPage.css';
 
-type PayoutMethod = 'bkash' | 'nagad' | 'rocket' | 'bank';
-const METHODS: { id: PayoutMethod; label: string }[] = [
-  { id: 'bkash', label: 'bKash' }, { id: 'nagad', label: 'Nagad' },
-  { id: 'rocket', label: 'Rocket' }, { id: 'bank', label: 'Bank' },
-];
-
-export default function WithdrawalPage() {
-  const router = useRouter();
-  const [checking, setChecking] = useState(true);
-  const [signedIn, setSignedIn] = useState(false);
-  const [method, setMethod] = useState<PayoutMethod>('bkash');
-  const [amount, setAmount] = useState('');
-  const [account, setAccount] = useState('');
-  const [accountName, setAccountName] = useState('');
-  const [reviewOpen, setReviewOpen] = useState(false);
-  const [notice, setNotice] = useState('');
-  const [acknowledged, setAcknowledged] = useState(false);
-
-  useEffect(() => {
-    let active = true;
-    const verify = async () => {
-      const { data, error } = await supabase.auth.getSession();
-      if (!active) return;
-      if (error || !data.session) {
-        router.replace('/User/Account/login/');
-        return;
-      }
-      setSignedIn(true);
-      setChecking(false);
-    };
-    void verify();
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (!session) router.replace('/User/Account/login/');
-    });
-    return () => { active = false; listener.subscription.unsubscribe(); };
-  }, [router]);
-
-  const numericAmount = Number(amount);
-  const cleanAccount = account.trim().replace(/[\s-]/g, '');
-  const mobileValid = /^01[3-9]\d{8}$/.test(cleanAccount);
-  const accountValid = method === 'bank'
-    ? accountName.trim().length >= 2 && cleanAccount.length >= 8 && cleanAccount.length <= 34
-    : mobileValid;
-  const amountValid = /^\d+$/.test(amount) && Number.isSafeInteger(numericAmount) && numericAmount > 0;
-  const formValid = accountValid && amountValid && acknowledged;
-  const amountError = amount && !amountValid ? 'Enter a whole amount greater than ৳0.' : '';
-  const accountError = account && !accountValid
-    ? method === 'bank' ? 'Enter the account holder name and a valid bank account number.' : 'Enter a valid Bangladesh mobile number (01XXXXXXXXX).'
-    : '';
-  const methodLabel = METHODS.find(item => item.id === method)?.label ?? 'bKash';
-  const money = useMemo(() => amountValid ? '৳ ' + numericAmount.toLocaleString('en-BD') : '৳ —', [amountValid, numericAmount]);
-
-  if (checking || !signedIn) return <main className="withdraw-page"><header className="withdraw-top"><button onClick={() => router.back()} aria-label="Go back">‹</button><h1>Withdraw</h1><span /></header><p className="withdraw-loading" role="status">Checking account…</p></main>;
-
-  return (
-    <main className="withdraw-page">
-      <header className="withdraw-top"><button onClick={() => router.back()} aria-label="Go back">‹</button><h1>Withdraw</h1><span /></header>
-      <section className="withdraw-balance">
-        <span>Available balance</span><strong>৳ —</strong>
-        <small>Live balance and withdrawal eligibility are unavailable until the Gaming/Financial service is connected.</small>
-      </section>
-      <form className="withdraw-form" onSubmit={event => { event.preventDefault(); setNotice(''); if (formValid) setReviewOpen(true); }}>
-        <div className="withdraw-section-title">Payout method</div>
-        <div className="withdraw-methods" role="group" aria-label="Choose payout method">
-          {METHODS.map(item => <button type="button" key={item.id} aria-pressed={method === item.id} className={method === item.id ? 'selected' : ''} onClick={() => { setMethod(item.id); setAccount(''); setAccountName(''); setNotice(''); }}>{item.label}</button>)}
-        </div>
-        {method === 'bank' && <>
-          <label htmlFor="withdraw-account-name">Account holder name</label>
-          <input id="withdraw-account-name" value={accountName} onChange={event => setAccountName(event.target.value)} autoComplete="name" maxLength={80} placeholder="Name as registered with the bank" />
-        </>}
-        <label htmlFor="withdraw-account">{method === 'bank' ? 'Bank account number' : 'Mobile wallet number'}</label>
-        <input id="withdraw-account" value={account} onChange={event => setAccount(event.target.value.replace(/[^0-9\s-]/g, '').slice(0, 34))} inputMode="numeric" autoComplete="off" maxLength={40} placeholder={method === 'bank' ? 'Enter bank account number' : '01XXXXXXXXX'} aria-invalid={Boolean(accountError)} />
-        {accountError && <small className="withdraw-field-error" role="alert">{accountError}</small>}
-        <label htmlFor="withdraw-amount">Withdrawal amount (BDT)</label>
-        <input id="withdraw-amount" type="number" min="1" step="1" inputMode="numeric" value={amount} onChange={event => setAmount(event.target.value)} placeholder="Enter amount" aria-invalid={Boolean(amountError)} />
-        {amountError && <small className="withdraw-field-error" role="alert">{amountError}</small>}
-        <div className="withdraw-note"><strong>Before you continue</strong><p>Minimum/maximum limits, fees, turnover lock, available balance and processing time must be confirmed by the secure server. They are not available in this preview.</p></div>
-        <label className="withdraw-ack"><input type="checkbox" checked={acknowledged} onChange={event => setAcknowledged(event.target.checked)} /><span>I confirm the payout details are correct.</span></label>
-        {notice && <p className="withdraw-notice" role="status">{notice}</p>}
-        <button className="withdraw-submit" type="submit" disabled={!formValid}>Review withdrawal</button>
-        <p className="withdraw-disclaimer">Preview only. No withdrawal request or financial record will be created.</p>
-      </form>
-      {reviewOpen && <div className="withdraw-review-backdrop" onClick={() => setReviewOpen(false)}>
-        <section className="withdraw-review-modal" role="dialog" aria-modal="true" aria-labelledby="withdraw-review-title" onClick={event => event.stopPropagation()}>
-          <button type="button" className="withdraw-review-close" onClick={() => setReviewOpen(false)} aria-label="Close review">×</button>
-          <h2 id="withdraw-review-title">Review withdrawal</h2>
-          <p className="withdraw-review-subtitle">Check the details before proceeding.</p>
-          <dl><div><dt>Payout method</dt><dd>{methodLabel}</dd></div>{method === 'bank' && <div><dt>Account holder</dt><dd>{accountName.trim()}</dd></div>}<div><dt>Destination</dt><dd>{method === 'bank' ? cleanAccount : cleanAccount.replace(/(\d{3})\d+(\d{2})$/, '$1••••••$2')}</dd></div><div><dt>Requested amount</dt><dd>{money}</dd></div></dl>
-          <div className="withdraw-review-warning">The withdrawal service is not connected. This review is not a submission and no money will be transferred.</div>
-          <button type="button" className="withdraw-submit" onClick={() => { setReviewOpen(false); setNotice('Your details were reviewed locally only. No withdrawal request was submitted or saved.'); }}>Close review</button>
-        </section>
-      </div>}
-      <SiteFooter />
-    </main>
-  );
+type Method='bkash'|'nagad'|'rocket'|'bank';
+type RequestRow={id:string;payout_method:Method;amount:number;status:'pending'|'approved'|'rejected';rejection_reason:string|null;created_at:string;reviewed_at:string|null};
+const methods:{id:Method;label:string}[]=[{id:'bkash',label:'bKash'},{id:'nagad',label:'Nagad'},{id:'rocket',label:'Rocket'},{id:'bank',label:'Bank'}];
+const fmt=(n:number)=>'৳ '+Number(n||0).toLocaleString('en-BD',{minimumFractionDigits:2,maximumFractionDigits:2});
+export default function WithdrawalPage(){
+ const router=useRouter();
+ const [loading,setLoading]=useState(true),[busy,setBusy]=useState(false);
+ const [method,setMethod]=useState<Method>('bkash'),[amount,setAmount]=useState(''),[account,setAccount]=useState(''),[accountName,setAccountName]=useState('');
+ const [balance,setBalance]=useState(0),[available,setAvailable]=useState(0),[locked,setLocked]=useState(false),[requests,setRequests]=useState<RequestRow[]>([]);
+ const [notice,setNotice]=useState(''),[error,setError]=useState('');
+ const load=useCallback(async()=>{
+  const {data:{session},error:se}=await supabase.auth.getSession();
+  if(se||!session){router.replace('/User/Account/login/');return;}
+  const {data,error:apiError}=await supabase.functions.invoke('withdrawal-api',{body:{action:'history'}});
+  if(apiError){setError(apiError.message||'Could not load wallet information.');setLoading(false);return;}
+  setBalance(Number(data?.balance||0));setAvailable(Number(data?.available_balance||0));setRequests(data?.requests||[]);setLoading(false);
+ },[router]);
+ useEffect(()=>{void load();const {data:sub}=supabase.auth.onAuthStateChange((_e,s)=>{if(!s)router.replace('/User/Account/login/');});return()=>sub.subscription.unsubscribe();},[load,router]);
+ const amountN=Number(amount);
+ const mobileOk=/^01[3-9]\d{8}$/.test(account.replace(/[\s-]/g,''));
+ const valid=Number.isFinite(amountN)&&amountN>0&&amountN<=available&&(method==='bank'?accountName.trim().length>=2&&account.trim().length>=8:mobileOk);
+ const submit=async(e:React.FormEvent)=>{e.preventDefault();if(!valid||busy)return;setBusy(true);setError('');setNotice('');
+  const {data,error:apiError}=await supabase.functions.invoke('withdrawal-api',{body:{action:'create',method,account:account.trim(),account_name:accountName.trim(),amount:amountN,idempotency_key:crypto.randomUUID()}});
+  setBusy(false);
+  if(apiError){setError(apiError.message||'Withdrawal request failed.');return;}
+  setNotice(data?.reused?'This request was already submitted.':'Withdrawal request submitted successfully.');setAmount('');setAccount('');setAccountName('');await load();
+ };
+ if(loading)return <main className="withdraw-page"><header className="withdraw-top"><button onClick={()=>router.back()} aria-label="Go back">‹</button><h1>Withdraw</h1><span/></header><p className="withdraw-loading">Loading wallet…</p></main>;
+ return <main className="withdraw-page">
+  <header className="withdraw-top"><button onClick={()=>router.back()} aria-label="Go back">‹</button><h1>Withdraw</h1><span/></header>
+  <section className="withdraw-balance"><span>Wallet balance</span><strong>{fmt(balance)}</strong><small>Available for new withdrawal: {fmt(available)}</small></section>
+  <form className="withdraw-form" onSubmit={submit}>
+   <div className="withdraw-section-title">Payout method</div>
+   <div className="withdraw-methods" role="group" aria-label="Choose payout method">{methods.map(m=><button type="button" key={m.id} aria-pressed={method===m.id} className={method===m.id?'selected':''} onClick={()=>setMethod(m.id)}>{m.label}</button>)}</div>
+   {method==='bank'&&<><label htmlFor="withdraw-account-name">Account holder name</label><input id="withdraw-account-name" value={accountName} onChange={e=>setAccountName(e.target.value)} maxLength={80} placeholder="Name as registered with the bank"/></>}
+   <label htmlFor="withdraw-account">{method==='bank'?'Bank account number':'Mobile wallet number'}</label>
+   <input id="withdraw-account" value={account} onChange={e=>setAccount(e.target.value.replace(/[^0-9\s-]/g,'').slice(0,34))} inputMode="numeric" maxLength={40} placeholder={method==='bank'?'Enter bank account number':'01XXXXXXXXX'}/>
+   <label htmlFor="withdraw-amount">Withdrawal amount (BDT)</label>
+   <input id="withdraw-amount" type="number" min="0.01" step="0.01" value={amount} onChange={e=>setAmount(e.target.value)} placeholder="Enter amount"/>
+   <div className="withdraw-note"><strong>Withdrawal eligibility</strong><p>Requests are blocked while an active or queued deposit turnover exists. Pending requests reserve wallet balance. No additional fee or minimum limit is applied by this form.</p></div>
+   {error&&<p className="withdraw-field-error" role="alert">{error}</p>}{notice&&<p className="withdraw-notice" role="status">{notice}</p>}
+   <button className="withdraw-submit" type="submit" disabled={!valid||busy}>{busy?'Submitting…':'Submit withdrawal request'}</button>
+  </form>
+  <section className="withdraw-history"><h2>Withdrawal history</h2>{requests.length===0?<p>No withdrawal requests yet.</p>:requests.map(r=><article key={r.id}><div><strong>{fmt(Number(r.amount))}</strong><small>{methods.find(m=>m.id===r.payout_method)?.label} · {new Date(r.created_at).toLocaleString()}</small>{r.rejection_reason&&<small className="withdraw-field-error">Reason: {r.rejection_reason}</small>}</div><span className={'withdraw-status '+r.status}>{r.status}</span></article>)}</section>
+  <SiteFooter/>
+ </main>;
 }
