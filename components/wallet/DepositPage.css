@@ -306,3 +306,16 @@
 /* Deposit logo artwork includes a white canvas: extend it across the full mark so no dark side gutters remain. */
 .deposit-page .deposit-method-mark{background:#fff!important}
 .deposit-page .deposit-method-mark img{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain;object-position:center;border-radius:6px;background:#fff;padding:0}
+
+/* Match Deposit payment-method grid and logo sizing to the verified Withdrawal grid. */
+.deposit-page .deposit-method-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:5px;margin:0 0 14px;border:1px solid rgba(186,205,229,.08);border-radius:10px;background:#0B1525}
+.deposit-page .deposit-method-card{position:relative;appearance:none;-webkit-appearance:none;min-width:0;min-height:68px;padding:5px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid rgba(186,205,229,.08);border-radius:10px;background:#18263B;color:#F1F5F9;font:600 10px 'DM Sans',sans-serif;text-align:center;box-shadow:none;cursor:pointer}
+.deposit-page .deposit-method-card.selected{border:1.5px solid #38BDF8;background:#142B40;box-shadow:0 0 0 1px rgba(56,189,248,.08)}
+.deposit-page .deposit-method-card:focus-visible{outline:2px solid #38BDF8;outline-offset:2px}
+.deposit-page .deposit-method-mark{width:100%;height:26px;display:grid;place-items:center;border-radius:6px;background:#0B1525;color:#F1F5F9;font-size:12px;font-weight:800;overflow:hidden}
+.deposit-page .deposit-method-mark img{display:block;max-width:90%;max-height:22px;object-fit:contain}
+.deposit-page .deposit-method-name{color:#F1F5F9;font-size:10px;font-weight:600;white-space:nowrap}
+.deposit-page .deposit-method-check{position:absolute;top:3px;right:3px;width:15px;height:15px;border-radius:50%;display:grid;place-items:center;background:#38BDF8;color:#061522;font-size:9px;font-weight:900}
+@media(min-width:560px){.deposit-page .deposit-method-card{min-height:82px}}
+@media(max-width:390px){.deposit-page .deposit-content{padding:9px 8px 14px}.deposit-page .deposit-panel{padding:11px 9px 12px}.deposit-page .deposit-method-grid{gap:5px;padding:5px}.deposit-page .deposit-method-card{min-height:64px}.deposit-page .deposit-method-mark{height:24px}.deposit-page .deposit-method-name{font-size:9px}}
+@media(max-width:320px){.deposit-page .deposit-method-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.deposit-page .deposit-method-card{min-height:68px}}
