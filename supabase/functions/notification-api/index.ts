@@ -41,8 +41,8 @@ Deno.serve(async(req:Request)=>{
    if(error)throw error;return reply({notifications:data??[]});
   }
   if(action==="admin_users"){
-   const {data,error}=await db.from("profiles").select("id,game_id,full_name,phone,email").order("created_at",{ascending:false}).limit(500);
-   if(error)throw error;return reply({users:data??[]});
+   const users:any[]=[];for(let from=0;from<100000;from+=1000){const {data,error}=await db.from("profiles").select("id,game_id,full_name,phone,email").order("created_at",{ascending:false}).range(from,from+999);if(error)throw error;users.push(...(data??[]));if(!data||data.length<1000)break;}
+   return reply({users});
   }
   if(action==="admin_create"||action==="admin_broadcast"){
    const title=String(b.title??"").trim(),message=String(b.message??"").trim(),type=String(b.notification_type??"announcement"),actionUrl=validUrl(b.action_url);
@@ -50,7 +50,7 @@ Deno.serve(async(req:Request)=>{
    if(!title||title.length>120||!message||message.length>2000||!allowed.includes(type)|| (b.action_url&&!actionUrl))return reply({error:"Invalid title, message, type or HTTPS URL"},400);
    let recipients:string[]=[];
    if(action==="admin_broadcast"||b.recipient==="all"){
-    const {data,error}=await db.from("profiles").select("id");if(error)throw error;recipients=(data??[]).map(x=>x.id);
+    for(let from=0;from<100000;from+=1000){const {data,error}=await db.from("profiles").select("id").order("created_at",{ascending:true}).range(from,from+999);if(error)throw error;recipients.push(...(data??[]).map(x=>x.id));if(!data||data.length<1000)break;}
    }else if(typeof b.recipient_user_id==="string"){
     const {data,error}=await db.from("profiles").select("id").eq("id",b.recipient_user_id).maybeSingle();if(error)throw error;if(!data)return reply({error:"User not found"},404);recipients=[data.id];
    }else return reply({error:"Choose a user or all users"},400);
