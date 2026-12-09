@@ -1485,5 +1485,7 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Updated Deposit and Withdrawal player fallback paths to use the supplied `.png` files; verified both components reference all four PNG paths.
 - [x] Reviewed owner screenshots: Withdrawal PNG sizing is correct; Deposit image lacked a constrained `img` rule, causing the source PNG to render too large inside its mark container.
 - [x] Added Deposit-only logo image constraints (`max-width`, `max-height`, `object-fit: contain`, centered) to match the compact Withdrawal logo treatment; original PNG artwork is unchanged.
-- [ ] Verify GitHub Actions build/deploy after the Deposit logo sizing fix and re-check the live Deposit page in browser.
+- [x] Follow-up screenshot review found dark gutters on both sides of the Deposit logo because the image was constrained narrower than its dark mark container.
+- [x] Changed the Deposit logo mark and image canvas to white and made the PNG fill the mark width while preserving `object-fit: contain`; original logo image remains unchanged.
+- [ ] Verify GitHub Actions build/deploy after the white full-width Deposit logo canvas fix and re-check the live Deposit page in browser.
 - Scope safeguard: no wallet balance, deposit/withdrawal processing, bonus, turnover, or payout logic changed.
