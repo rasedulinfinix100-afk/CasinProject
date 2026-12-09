@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import '../styles/global.css';
 import { LanguageProvider } from '../components/LanguageProvider';
-import { AccountStateProvider } from '../lib/useAccountState';
+import { AccountStateProvider } from '../components/AccountStateProvider';
 
 export const metadata: Metadata = {
   title: 'Casino — Play Your Way',
