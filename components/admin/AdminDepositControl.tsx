@@ -8,10 +8,10 @@ import './AdminDepositControl.css';
 type Method = {
  id:string; code:string; name:string; instructions:string; receiver_number:string; min_amount:number; max_amount:number;
  bonus_enabled:boolean; bonus_percent:number; bonus_max_amount:number; is_active:boolean;
- sort_order:number; archived_at:string|null;
+ sort_order:number; logo_url:string|null; logo_path:string|null; archived_at:string|null;
 };
 type Settings={turnover_multiplier_with_bonus:number;turnover_multiplier_without_bonus:number;loss_balance_threshold:number};
-const blank={id:'',code:'',name:'',instructions:'',receiver_number:'',min_amount:'100',max_amount:'50000',bonus_enabled:false,bonus_percent:'0',bonus_max_amount:'0',is_active:false,sort_order:'0'};
+const blank={id:'',code:'',name:'',instructions:'',receiver_number:'',min_amount:'100',max_amount:'50000',bonus_enabled:false,bonus_percent:'0',bonus_max_amount:'0',is_active:false,sort_order:'0',logo_url:'',logo_path:''};
 
 export default function AdminDepositControl(){
  const [settings,setSettings]=useState<Settings>({turnover_multiplier_with_bonus:1,turnover_multiplier_without_bonus:1,loss_balance_threshold:30});
@@ -46,7 +46,7 @@ export default function AdminDepositControl(){
   else {setMessage('Payment method saved.');setForm(blank);await load();}
   setSaving(false);
  };
- const edit=(m:Method)=>setForm({id:m.id,code:m.code,name:m.name,instructions:m.instructions,receiver_number:m.receiver_number??'',min_amount:String(m.min_amount),max_amount:String(m.max_amount),bonus_enabled:m.bonus_enabled,bonus_percent:String(m.bonus_percent),bonus_max_amount:String(m.bonus_max_amount),is_active:m.is_active,sort_order:String(m.sort_order)});
+ const edit=(m:Method)=>setForm({id:m.id,code:m.code,name:m.name,instructions:m.instructions,receiver_number:m.receiver_number??'',min_amount:String(m.min_amount),max_amount:String(m.max_amount),bonus_enabled:m.bonus_enabled,bonus_percent:String(m.bonus_percent),bonus_max_amount:String(m.bonus_max_amount),is_active:m.is_active,sort_order:String(m.sort_order),logo_url:m.logo_url??'',logo_path:m.logo_path??''});
  const archive=async(id:string)=>{
   if(!confirm('Archive this payment method?'))return;
   const {data,error}=await supabase.functions.invoke('deposit-admin-control',{body:{action:'archive_method',id}});
@@ -78,9 +78,12 @@ export default function AdminDepositControl(){
     <label>Bonus percentage<input type="number" min="0" max="500" step="0.01" value={form.bonus_percent} onChange={e=>setForm({...form,bonus_percent:e.target.value})}/></label>
     <label>Bonus maximum (BDT)<input type="number" min="0" step="0.01" value={form.bonus_max_amount} onChange={e=>setForm({...form,bonus_max_amount:e.target.value})}/></label>
     <label>Display order<input type="number" step="1" value={form.sort_order} onChange={e=>setForm({...form,sort_order:e.target.value})}/></label>
+    <label>Logo Image URL (optional)<input type="url" value={form.logo_url} onChange={e=>setForm({...form,logo_url:e.target.value,logo_path:''})} placeholder="https://example.com/logo.svg"/></label>
+    <label>Local Logo Path (optional)<input value={form.logo_path} onChange={e=>setForm({...form,logo_path:e.target.value,logo_url:''})} placeholder="/images/payment-methods/bkash.svg"/></label>
    </div>
    <label>Receiver mobile number<input type="tel" inputMode="numeric" maxLength={17} value={form.receiver_number} onChange={e=>setForm({...form,receiver_number:e.target.value})} placeholder="01XXXXXXXXX"/></label>
    <label className="adc-wide">Player payment instructions<textarea maxLength={2000} rows={3} value={form.instructions} onChange={e=>setForm({...form,instructions:e.target.value})} placeholder="Payment account and transfer instructions"/></label>
+   {(form.logo_url||form.logo_path)&&<div className="adc-logo-preview"><small>Logo Preview</small><img src={form.logo_url||`/CasinProject${form.logo_path}`} alt="Payment method logo preview" onError={e=>{e.currentTarget.style.display="none";}}/></div>}
    <div className="adc-toggle-row"><label><input type="checkbox" checked={form.bonus_enabled} onChange={e=>setForm({...form,bonus_enabled:e.target.checked})}/> Enable bonus</label><label><input type="checkbox" checked={form.is_active} onChange={e=>setForm({...form,is_active:e.target.checked})}/> Active for players</label></div>
    <div className="adc-form-actions"><button type="submit" disabled={saving}>{saving?'Saving…':'Save Method'}</button><button type="button" onClick={()=>setForm(blank)}>Clear</button></div>
   </form>
