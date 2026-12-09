@@ -16,7 +16,7 @@ Deno.serve(async(req:Request)=>{
   const b=await req.json();
   if(b.action==="config"){
    const [{data:methods,error:me},{data:settings,error:se}]=await Promise.all([
-    db.from("deposit_payment_methods").select("id,code,name,instructions,receiver_number,required_fields,min_amount,max_amount,bonus_enabled,bonus_percent,bonus_max_amount").eq("is_active",true).is("archived_at",null).order("sort_order"),
+    db.from("deposit_payment_methods").select("id,code,name,instructions,receiver_number,required_fields,min_amount,max_amount,bonus_enabled,bonus_percent,bonus_max_amount,logo_url,logo_path").eq("is_active",true).is("archived_at",null).order("sort_order"),
     db.from("deposit_control_settings").select("turnover_multiplier_with_bonus,turnover_multiplier_without_bonus,loss_balance_threshold").eq("id",true).single()
    ]);
    if(me||se)throw new Error("Deposit configuration unavailable");
