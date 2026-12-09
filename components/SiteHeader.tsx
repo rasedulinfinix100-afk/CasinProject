@@ -4,9 +4,11 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase';
 import { useAccountState } from '../lib/useAccountState';
+import { useLanguage } from './LanguageProvider';
 
 export default function SiteHeader() {
   const account = useAccountState();
+  const {t}=useLanguage();
   const [unread, setUnread] = useState(0);
   const [balance, setBalance] = useState<number | null>(null);
 
@@ -54,11 +56,11 @@ export default function SiteHeader() {
       <div className="header-right">
         {!account.loading && account.userId ? (
           <div className="header-balance" aria-label="Account balance">
-            <span className="balance-label">BALANCE</span>
+            <span className="balance-label">{t('BALANCE')}</span>
             <strong>{balance === null ? '৳—' : `৳${balance.toLocaleString('en-BD', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}</strong>
           </div>
         ) : !account.loading ? (
-          <Link className="button button-primary button-small" href="/User/Account/signup/">Sign up</Link>
+          <Link className="button button-primary button-small" href="/User/Account/signup/">{t('Sign up')}</Link>
         ) : <span className="header-loading" aria-hidden="true"/>}
       </div>
     </header>
