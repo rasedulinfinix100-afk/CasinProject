@@ -1299,3 +1299,16 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Browser Network verification required: same-tab Submit Details return should make zero `profiles SELECT` calls; successful Withdrawal should make one `create` plus one `history` request and zero additional `config` requests.
 - [ ] Verify fresh browser reload still fetches current Submit Details data, and logout/account switch never shows a previous user's snapshot.
 - [ ] Verify Withdrawal balance/history cache updates after submit; if history refresh fails, preserve the successful server submission notice and report refresh failure without replaying the create action.
+
+
+## Temporary Admin API Monitor — 2026-12-09
+
+- [x] Add a browser-side API request monitor bootstrap at the root so it observes API traffic during same-tab navigation.
+- [x] Capture Fetch and XMLHttpRequest API requests for Supabase REST/Auth/Functions/Realtime/Storage endpoints and same-origin `/api/` routes.
+- [x] Record only timestamp, HTTP method, endpoint pathname (without query string), status and duration; never record headers, tokens, passwords, request bodies or response payloads.
+- [x] Keep a maximum of 250 entries in current-tab memory only; reload clears the temporary log. No database, Supabase SQL, Edge Function, financial API or backend logging changes.
+- [x] Add a compact mobile-friendly Admin Panel page with All / 2xx / Other filters, summary counts, copy and clear actions.
+- [x] Protect the monitor route using the existing Admin user-management authorization check; add the route to Admin navigation.
+- [ ] Verify TypeScript/static build and GitHub Pages deployment.
+- [ ] Android test: open API Monitor, navigate to player pages and return; confirm requests appear and counts match the actual page navigation.
+- [ ] Verify monitor captures API calls from both fetch and XMLHttpRequest without exposing sensitive data; confirm reload clears the log.
