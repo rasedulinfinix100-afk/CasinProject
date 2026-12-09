@@ -276,3 +276,12 @@
 .deposit-turnover-values>span{display:flex;flex-direction:column;gap:3px;min-width:0}
 .deposit-turnover-values small{color:#94A3B8;font-size:8px}
 .deposit-turnover-values strong{color:#EAF3FC;font-size:10px;font-weight:700;overflow-wrap:anywhere}
+
+
+/* First visit of each wallet page in a login session */
+.wallet-first-load{position:fixed;inset:0;z-index:200;min-height:100dvh;width:100%;display:flex;align-items:center;justify-content:center;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);background:#080F1D;color:#F1F5F9}
+.wallet-loading-content{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;min-width:120px;text-align:center}
+.wallet-loading-content strong{color:#EAF3FC;font-size:13px;font-weight:700;letter-spacing:.35px}
+.wallet-loading-spinner{width:42px;height:42px;border:3px solid rgba(56,189,248,.18);border-top-color:#38BDF8;border-right-color:#55CCF7;border-radius:50%;animation:wallet-first-spin .78s linear infinite;box-shadow:0 0 22px rgba(56,189,248,.12)}
+@keyframes wallet-first-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.wallet-loading-spinner{animation:none}}
