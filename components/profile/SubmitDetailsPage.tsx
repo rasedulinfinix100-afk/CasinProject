@@ -52,12 +52,17 @@ export default function SubmitDetailsPage() {
       activeUserId = user.id;
       const memorySnapshot = detailsMemorySnapshot?.userId === user.id ? detailsMemorySnapshot : null;
       if (memorySnapshot) {
+        // The same authenticated tab already has this profile snapshot.
+        // Reuse it without another profiles SELECT; a full browser reload
+        // naturally clears this in-memory snapshot and performs a fresh read.
         setPhone(memorySnapshot.phone);
         setDetails(memorySnapshot.details);
         setUserId(user.id);
         setLoading(false);
+        setError('');
+        return;
       }
-      let firstVisit = !memorySnapshot;
+      let firstVisit = true;
       if (!memorySnapshot) {
         try { firstVisit = sessionStorage.getItem(INTRO_PREFIX + user.id) !== '1'; } catch {}
       }
