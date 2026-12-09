@@ -5,8 +5,10 @@ import type { FormEvent } from 'react';
 import AuthLayout from './AuthLayout';
 import { supabase, supabaseConfigReady } from '../lib/supabase';
 import { normalizeBangladeshPhone } from '../lib/phone';
+import {useLanguage} from './LanguageProvider';
 
 export default function LoginPage() {
+  const {t}=useLanguage();
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [notice, setNotice] = useState('');
@@ -47,16 +49,16 @@ export default function LoginPage() {
 
   return <AuthLayout>
     <form className="auth-form" onSubmit={submit}>
-      <label htmlFor="login-id">Mobile number or Game ID</label>
+      <label htmlFor="login-id">{t('Mobile number or Game ID')}</label>
       <div className={`phone-field ${isGameId ? 'game-id-field' : ''}`}>
         {!isGameId && <span className="phone-prefix">+88</span>}
         <input id="login-id" autoComplete="username" inputMode={isGameId ? 'text' : 'tel'} value={identifier} onChange={(e) => setIdentifier(e.target.value)} placeholder={isGameId ? 'GiD123456789' : '01XXXXXXXXX'} required />
       </div>
-      <label htmlFor="login-password">Password</label>
-      <input id="login-password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password" required />
-      <button className="button button-primary button-submit" type="submit" disabled={loading}>{loading ? 'Please wait…' : 'Log in'}</button>
+      <label htmlFor="login-password">{t('Password')}</label>
+      <input id="login-password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder={t('Password')} required />
+      <button className="button button-primary button-submit" type="submit" disabled={loading}>{loading ? t('Please wait…') : t('Log in')}</button>
       {notice && <p className="form-notice" role="status">{notice}</p>}
-      <p className="auth-switch">New account? <a href="/CasinProject/User/Account/signup/">Sign up</a></p>
+      <p className="auth-switch">{t('New account?')} <a href="/CasinProject/User/Account/signup/"{t('Sign up')}</a></p>
     </form>
   </AuthLayout>;
 }
