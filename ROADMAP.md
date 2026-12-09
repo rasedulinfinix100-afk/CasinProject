@@ -1543,3 +1543,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Bumped the Deposit page cache key from v4 to v5 so stale cached amount **150** is not restored on page entry.
 - [x] Default amount selection now starts at **100 BDT** when the selected method's configured minimum/maximum allows it; otherwise it chooses the first valid preset or the method minimum.
 - [ ] Verify the six tiles and default **100 BDT** amount on the live mobile page.
+
+
+## Deposit Bonus Grid Restoration — 2026-12-10
+- [x] Restored optional bonus selection inside the requested four-tile grid: **No Bonus | 100 | 500 | 1,000**.
+- [x] No Bonus is the default and explicitly disables the bonus. Selecting any valid amount preset sets that amount in the input and opts into the currently Admin-configured bonus percentage.
+- [x] Each eligible amount tile displays the current method's Admin-configured bonus percentage badge; the amount field and payment confirmation show the estimated bonus only when opted in.
+- [x] Deposit request again sends the user's explicit `accept_bonus` choice; the trusted server RPC calculates the actual bonus and selects the corresponding configured turnover multiplier.
+- [x] Changing payment method resets the choice to No Bonus; the user must explicitly choose a bonus-eligible amount again.
+- [ ] Verify live mobile UI and an authenticated browser request for both No Bonus and bonus opt-in. Confirm server snapshots match Admin settings.
