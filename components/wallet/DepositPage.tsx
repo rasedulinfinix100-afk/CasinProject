@@ -55,9 +55,8 @@ export default function DepositPage(){
   if(hasCache&&active){setMethods(cached.methods??[]);setSelectedMethod(cached.selectedMethod??'');setAmount(cached.amount??'');setDeposits(cached.deposits??[]);setTurnovers(cached.turnovers??[]);setBalance(cached.balance??null);if(!showIntro)setLoading(false);}
   else if(active){setLoading(true);}
   const introDelay=showIntro?new Promise<void>(resolve=>{setFirstIntro(true);sessionStorage.setItem(introKey,'1');window.setTimeout(()=>{if(active)setFirstIntro(false);resolve();},2900);}):Promise.resolve();
-  // A matching session cache is the source for route returns. Do not refetch
-  // config/history on every mount; refresh history only after a successful submit.
-  if(hasCache){await introDelay;if(active)setLoading(false);return;}
+  // Render a matching cache immediately, then revalidate in the background
+  // so newly enabled methods and current wallet data are not hidden by stale cache.
   const [{data:config,error:configError},{data:history,error:historyError}]=await Promise.all([
    supabase.functions.invoke('deposit-player-api',{body:{action:'config'}}),
    supabase.functions.invoke('deposit-player-api',{body:{action:'history'}})
