@@ -33,7 +33,7 @@ export function writeWalletPageCache<T>(key: string, userId: string, data: T): v
   }
 }
 
-export function walletIntroWasShown(page: 'deposit' | 'withdrawal', userId: string): boolean {
+export function walletIntroWasShown(page: 'deposit' | 'withdrawal' | 'transactions', userId: string): boolean {
   try {
     return sessionStorage.getItem(`casino:${page}-intro:v1:${userId}`) === '1';
   } catch {
@@ -55,7 +55,7 @@ export function clearWalletSessionCache(): void {
       sessionStorage.removeItem(key);
     }
     for (const key of Object.keys(sessionStorage)) {
-      if (key.startsWith('casino:deposit-intro:v1:') || key.startsWith('casino:withdrawal-intro:v1:')) {
+      if (key.startsWith('casino:deposit-intro:v1:') || key.startsWith('casino:withdrawal-intro:v1:') || key.startsWith('casino:transactions-intro:v1:')) {
         sessionStorage.removeItem(key);
       }
     }
