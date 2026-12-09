@@ -886,3 +886,6 @@ This owner-approved implementation supersedes the earlier Withdrawal preview-onl
 
 - [x] Add an explicit Admin confirmation modal and required checkbox before recording Paid Out; the Admin must confirm the external provider payment was actually sent. This records a manual confirmation only and does not transfer funds.
 - [ ] Verify the follow-up commit `75aea7022cfda3619286dd6d8878f3cdae374c03` build and deployment after this additional Paid Out confirmation safeguard.
+
+- [x] Deployment check: Run #342 failed at Next.js compile because a literal escaped newline was accidentally inserted in `WithdrawalManagementPage.tsx`; deployment was skipped. Fixed the source in commit `cfa71c8ad40cc65bd496b093094f93a3dcc2dc4f`.
+- [ ] Verify build and deployment for the newline-fix commit before considering the latest Paid Out confirmation UI live.
