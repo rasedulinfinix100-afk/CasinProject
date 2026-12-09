@@ -1552,3 +1552,8 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Deposit request again sends the user's explicit `accept_bonus` choice; the trusted server RPC calculates the actual bonus and selects the corresponding configured turnover multiplier.
 - [x] Changing payment method resets the choice to No Bonus; the user must explicitly choose a bonus-eligible amount again.
 - [ ] Verify live mobile UI and an authenticated browser request for both No Bonus and bonus opt-in. Confirm server snapshots match Admin settings.
+
+
+## Deposit Amount Grid — Slimmer Tiles (2026-12-10)
+- [x] Reduced the vertical height of the four amount tiles (No Bonus, 100, 500, 1,000) while preserving their four-column layout, bonus percentage badges, selection styling, and amount selection behavior.
+- [ ] Verify the slimmer tile height on the live mobile page after GitHub Pages deployment.
