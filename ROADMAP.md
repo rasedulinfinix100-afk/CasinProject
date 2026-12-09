@@ -530,3 +530,18 @@ This section is the authoritative status correction for the earlier Deposit Admi
 - [x] Keep Deposit History and Turnover Status below the primary deposit panel.
 - [ ] Crypto tab is intentionally not rendered because no crypto deposit method/gateway is configured in the current backend; do not show a non-functional tab.
 - [ ] Verify the new UI on Android at 360px/390px and desktop after GitHub Pages build/deployment. Current code changes are committed, but this deployment has not yet been confirmed.
+
+
+## Deposit Mobile Compactness & Receiver Number Handling — 2026-12-09
+- [x] Review the latest owner screenshot: Deposit content was oversized relative to the phone viewport; the selected payment method card, amount field, preset buttons, gaps and panel padding consumed excessive vertical space.
+- [x] Add a compact mobile sizing pass for panel padding, method cards, logo/mark height, amount input, preset cards, bonus ribbons, CTA, guidelines and history rows. Keep the existing desktop max-width and responsive layout.
+- [x] Increase bottom safe-area clearance so the final Deposit panel content is not hidden behind the fixed bottom navigation.
+- [x] Set an initial amount to the first supported preset within the selected method's configured min/max range (fall back to the configured minimum); this is only a UI default and the server remains authoritative.
+- [x] Verify current receiver-number policy before change: Admin has one free-text "Player payment instructions" field; the player previously saw that text only inside the confirmation modal. There was no dedicated receiver-number field, automatic number extraction/display or copy control.
+- [x] Add client-side extraction of Bangladesh mobile numbers from the configured payment-instructions text. Recognize local 01XXXXXXXXX, country-code 8801XXXXXXXXX and +8801XXXXXXXXX forms, including optional spaces/hyphens; normalize extracted values to local 01XXXXXXXXX for display/copy and deduplicate repeats.
+- [x] Display every detected receiver number in a dedicated "Send Money To" section with an individual one-tap Copy button and temporary "Copied" feedback using the browser Clipboard API. If no Bangladesh mobile number is found, no number is fabricated; the configured full instructions remain available in the payment confirmation modal.
+- [x] Preserve the existing Admin-controlled instruction source; no receiver number is hardcoded, seeded, guessed or stored separately.
+- [ ] Verify clipboard permission and copy feedback on Android Chrome over the deployed HTTPS site, including multiple numbers and a no-number instruction.
+- [ ] Confirm with the owner that receiver numbers are entered consistently in the Admin instructions field, and consider a dedicated structured receiver-number field if multiple payment account types/labels are needed.
+- [ ] Verify 320px, 360px, 390px and desktop rendering after the Pages deployment; adjust further from actual device screenshots if necessary.
+- [ ] Run the latest GitHub Actions build and confirm public Pages deployment before treating these UI changes as live.
