@@ -1101,3 +1101,13 @@ This owner-approved implementation supersedes the earlier Withdrawal preview-onl
 - [x] Keep this change frontend-only; no Supabase Auth settings, SQL, Edge Functions, Wallet, Deposit, Withdrawal, balance or financial logic changed.
 - [ ] Verify the GitHub Actions build and Pages deployment.
 - [ ] Verify first login, route navigation, browser refresh, logout and next login on a real authenticated browser session.
+
+## Session-Based Account Cache — 2026-12-09
+
+- [x] Cache the signed-in user's Profile identity fields (Game ID and phone) in per-tab sessionStorage after the first successful profile read.
+- [x] Reuse the cached identity after browser refresh and route navigation while the same authenticated user session remains valid; do not repeat the Profile query on each return.
+- [x] Clear the cache on sign-out, missing/expired session, or account switch; a new login performs one fresh profile read and repopulates the cache.
+- [x] Keep the change frontend-only; no Supabase SQL, Auth functions, Edge Functions, Wallet, Deposit, Withdrawal, balance or financial logic changed.
+- [ ] Verify first login shows the Profile loading state once, then verify route return and browser refresh do not show it again during the same session.
+- [ ] Verify logout and a subsequent login show the loading state once for the new session.
+- [ ] Verify latest GitHub Actions build and Pages deployment before declaring the change live.
