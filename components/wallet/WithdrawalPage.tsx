@@ -21,7 +21,7 @@ const BRANDS:Record<Method,{logoPath:string;mark:string;officialUrl:string}>={
  upay:{logoPath:'/images/payment-methods/upay.png',mark:'উপায়',officialUrl:'https://www.upaybd.com/'}
 };
 const fmt=(n:number)=>'৳ '+Number(n||0).toLocaleString('en-BD',{minimumFractionDigits:2,maximumFractionDigits:2});
-const PRESETS=[100,200,500,1000,2000,5000];
+const PRESETS=[100,500,1000];
 export default function WithdrawalPage(){
  const router=useRouter();const {t}=useLanguage();
  const [loading,setLoading]=useState(true),[busy,setBusy]=useState(false);
@@ -95,16 +95,13 @@ export default function WithdrawalPage(){
   <div className="deposit-content">
    <section className="deposit-panel">
     <div className="deposit-currency-row"><span>{t('Wallet Balance')}</span><div className="deposit-currency"><span className="currency-symbol">৳</span><strong>{fmt(balance)}</strong></div></div>
-    <div className="withdraw-available-row"><span>{t('Available Balance')}</span><strong>{fmt(available)}</strong></div>
-    {reserved>0&&<p className="withdraw-reserved">Pending requests reserved: {fmt(reserved)}</p>}
     {config&&!config.enabled&&<div className="withdraw-policy-alert"><strong>{t('Withdrawal Temporarily Unavailable')}</strong><p>{config.disabled_reason||'Withdrawal is currently disabled. Please check again later.'}</p></div>}
     {config?.user_blocked&&<div className="withdraw-policy-alert"><strong>{t('Withdrawal Restricted')}</strong><p>{config.user_block_reason||'Your account is currently blocked from withdrawals. Please contact support.'}</p></div>}
-    {locked&&<div className="withdraw-policy-alert turnover-submit-info"><strong>{t('Turnover Incomplete')}</strong><p>{t('You can submit this request. It will enter a 3-minute verification period; if turnover is still incomplete, it will be rejected and the held amount refunded automatically.')} <Link href="/User/Wallets/Turnover/">{t('See Turnover')}</Link></p></div>}
     {loading?<p className="deposit-state">{t('Loading…')}</p>:enabledMethods.length===0?<p className="deposit-state">{t('No withdrawal methods are currently available.')}</p>:<>
      <div className="deposit-section-label">{t('Select Withdrawal Method')}</div>
      <div className="deposit-method-grid withdraw-method-grid">{cards.map(m=><DepositMethodCard key={m.id} method={m} selected={method===m.id} onSelect={choose}/>)}</div>
      <form onSubmit={submit}>
-      <div className="deposit-amount-heading"><label htmlFor="withdraw-amount">{t('Withdrawal Amount')} <span>({fmt(Number(config?.min_amount||0))} – {fmt(Number(config?.max_amount||0))})</span></label></div>
+      <div className="deposit-amount-heading"><label htmlFor="withdraw-amount">{t('Min')} <span>({fmt(Number(config?.min_amount||0))} – {fmt(Number(config?.max_amount||0))})</span></label></div>
       <div className={'deposit-amount-field'+(amount&&(amountN<Number(config?.min_amount)||amountN>Number(config?.max_amount)||amountN>available)?' invalid':'')}><input id="withdraw-amount" type="number" inputMode="decimal" min={config?.min_amount} max={config?.max_amount} step="0.01" value={amount} onChange={e=>setAmount(e.target.value)} placeholder="Enter amount"/><strong>BDT</strong></div>
       <p className="deposit-amount-help">{amount&&amountN>available?t('Amount exceeds available balance.'):amount&&(amountN<Number(config?.min_amount)||amountN>Number(config?.max_amount))?t('Enter an amount within the configured limits.'):t('Admin-configured minimum and maximum withdrawal limits apply.')}</p>
       <div className="deposit-presets withdraw-presets">{PRESETS.filter(v=>config&&v>=config.min_amount&&v<=config.max_amount&&v<=available).map(v=><button type="button" key={v} className={amountN===v?'active':''} onClick={()=>setAmount(String(v))}><span className="preset-amount">৳ {v.toLocaleString('en-BD')}</span></button>)}</div>
@@ -113,7 +110,6 @@ export default function WithdrawalPage(){
       <button className="deposit-submit" type="submit" disabled={!valid||busy}>{busy?t('Processing…'):t('Submit Withdrawal Request')} <span aria-hidden="true">↗</span></button>
      </form>
     </>}
-    <div className="deposit-guidelines"><span className="guideline-alert" aria-hidden="true">!</span><ol><li>{t('Withdrawal requests are reviewed by Admin before approval.')}</li><li>{t('The amount is temporarily deducted during the 3-minute verification. Eligible requests move to Admin review; rejected requests are refunded automatically.')}</li><li>{t('If Admin rejects an eligible request, the held amount is returned to your wallet. Admin approval keeps the debit; Paid Out confirms the external payout.')}</li></ol></div>
    </section>
   </div><SiteFooter/>
  </main>;
