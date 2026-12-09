@@ -2,6 +2,18 @@
 
 type StoredPage<T> = { userId: string; data: T };
 
+export function readWalletPageCacheEntry<T>(key: string): StoredPage<T> | null {
+  try {
+    const raw = sessionStorage.getItem(key);
+    if (!raw) return null;
+    const cached = JSON.parse(raw) as StoredPage<T>;
+    if (typeof cached.userId !== 'string' || !cached.userId) return null;
+    return cached;
+  } catch {
+    return null;
+  }
+}
+
 export function readWalletPageCache<T>(key: string, userId: string): T | null {
   try {
     const raw = sessionStorage.getItem(key);
