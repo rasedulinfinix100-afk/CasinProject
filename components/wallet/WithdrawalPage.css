@@ -69,3 +69,17 @@
 @media(prefers-reduced-motion:reduce){.withdraw-page *{scroll-behavior:auto!important;transition:none!important}}
 
 .withdraw-history-id{color:#55CCF7!important;font-weight:700;letter-spacing:.25px}
+
+
+/* Profile-style first-entry loading: plain centered text, no spinner/animation. */
+.withdraw-page .wallet-page-loading{
+ min-height:calc(100svh - 112px);
+ display:grid;
+ place-items:center;
+ padding:24px;
+ color:#CBD5E1;
+ font-size:14px;
+ font-weight:600;
+ letter-spacing:.02em;
+ text-align:center;
+}
