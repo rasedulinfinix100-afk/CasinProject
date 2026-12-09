@@ -7,7 +7,7 @@ import DepositMethodCard, { type DepositMethod } from './DepositMethodCard';
 import { supabase } from '../../lib/supabase';
 import './DepositPage.css';
 import {useLanguage} from '../LanguageProvider';
-import { clearWalletSessionCache, markWalletIntroShown, readWalletPageCache, walletIntroWasShown, writeWalletPageCache } from './WalletSessionCache';
+import { clearWalletSessionCache, markWalletIntroShown, readWalletPageCache, readWalletPageCacheEntry, walletIntroWasShown, writeWalletPageCache } from './WalletSessionCache';
 
 type Method={id:string;code:string;name:string;instructions:string;receiver_number:string;required_fields:string[];min_amount:number;max_amount:number;bonus_enabled:boolean;bonus_percent:number;bonus_max_amount:number};
 type DepositRow={id:string;transaction_code:string;method_name_snapshot:string;amount:number;bonus_amount_snapshot:number;payment_reference:string;status:string;rejection_reason:string|null;created_at:string;turnover?:Turnover|null};
@@ -51,11 +51,14 @@ export default function DepositPage(){
   const applySnapshot=(snapshot:DepositSnapshot)=>{setMethods(snapshot.methods);setSelectedMethod(snapshot.selectedMethod);setAmount(snapshot.amount);setDeposits(snapshot.deposits);setTurnovers(snapshot.turnovers);setBalance(snapshot.balance);};
   const load=async()=>{
    setError('');
+   const preAuthCache=readWalletPageCacheEntry<DepositSnapshot>(DEPOSIT_CACHE_KEY);
+   if(preAuthCache){applySnapshot(preAuthCache.data);setLoading(false);}
    const {data:sessionData,error:sessionError}=await supabase.auth.getSession();
    if(!active)return;
    const session=sessionData.session;
    if(sessionError||!session){clearWalletSessionCache();if(active){setError('Please sign in to create a deposit request.');setLoading(false);}return;}
    const userId=session.user.id;userIdRef.current=userId;
+   if(preAuthCache?.userId===userId){applySnapshot(preAuthCache.data);setLoading(false);return;}
    const cached=readWalletPageCache<DepositSnapshot>(DEPOSIT_CACHE_KEY,userId);
    if(cached){applySnapshot(cached);setLoading(false);return;}
    setLoading(true);
