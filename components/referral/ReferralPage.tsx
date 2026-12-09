@@ -62,7 +62,7 @@ export default function ReferralPage(){
   async function transfer(){
     const value=Number(amount);
     if(!Number.isFinite(value)||value<=0||!Number.isInteger(value*100)){setNotice('Enter a valid amount up to 2 decimal places.');return;}
-    if(!data||value>data.commission_balance){setNotice('Insufficient Referral Commission Balance.');return;}
+    if(!data||(!transferKey&&value>data.commission_balance)){setNotice('Insufficient Referral Commission Balance.');return;}
     if(transferLock.current)return;transferLock.current=true;
     setBusy(true);setNotice('');
     const key=transferKey||crypto.randomUUID();setTransferKey(key);
