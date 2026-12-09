@@ -33,7 +33,7 @@ export default function WithdrawalPage(){
  const [error,setError]=useState(''),[notice,setNotice]=useState('');
  const load=useCallback(async()=>{
   const {data:{session},error:se}=await supabase.auth.getSession();const userId=session?.user.id??null;
-  if(se||!userId){try{sessionStorage.removeItem(WITHDRAWAL_CACHE_KEY);}catch{}router.replace('/User/Account/login/');return;}
+  if(se||!userId){try{sessionStorage.removeItem(WITHDRAWAL_CACHE_KEY);sessionStorage.removeItem('casino:withdrawal-intro-seen:v1');}catch{}router.replace('/User/Account/login/');return;}
   const introKey='casino:withdrawal-intro-seen:v1';const showIntro=sessionStorage.getItem(introKey)!=='1';if(showIntro)setLoading(true);
   const cached=readWithdrawalCache();const hasCache=cached?.userId===userId;
   if(hasCache){setConfig(cached!.config);setMethod(cached!.method);setBalance(cached!.balance);setAvailable(cached!.available);setReserved(cached!.reserved);setLocked(cached!.locked);setRequests(cached!.requests);if(!showIntro)setLoading(false);}
