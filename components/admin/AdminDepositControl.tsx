@@ -12,6 +12,16 @@ type Method = {
 };
 type Settings={turnover_multiplier_with_bonus:number;turnover_multiplier_without_bonus:number;loss_balance_threshold:number};
 const blank={id:'',code:'',name:'',instructions:'',receiver_number:'',min_amount:'100',max_amount:'50000',bonus_enabled:false,bonus_percent:'0',bonus_max_amount:'0',is_active:false,sort_order:'0',logo_url:'',logo_path:''};
+const readFunctionError=async(error:unknown,fallback:string)=>{
+ if(error&&typeof error==='object'&&'context' in error){
+  const context=(error as {context?:unknown}).context;
+  if(context instanceof Response){
+   try{const body=await context.clone().json() as {error?:string;message?:string};if(body?.error||body?.message)return body.error||body.message||fallback;}catch{}
+  }
+ }
+ if(error instanceof Error&&error.message)return error.message;
+ return fallback;
+};
 
 export default function AdminDepositControl(){
  const [settings,setSettings]=useState<Settings>({turnover_multiplier_with_bonus:1,turnover_multiplier_without_bonus:1,loss_balance_threshold:30});
@@ -42,7 +52,7 @@ export default function AdminDepositControl(){
   if(!form.code.trim()||!form.name.trim()||Number(form.min_amount)<=0||Number(form.max_amount)<Number(form.min_amount)){setError('Check the method code, name and deposit amount limits.');setSaving(false);return;}
   const payload={...form,receiver_number:form.receiver_number.replace(/[\s-]/g,''),min_amount:Number(form.min_amount),max_amount:Number(form.max_amount),bonus_percent:Number(form.bonus_percent),bonus_max_amount:Number(form.bonus_max_amount),sort_order:Number(form.sort_order),required_fields:['payment_reference','sender_account']};
   const {data,error}=await supabase.functions.invoke('deposit-admin-control',{body:{action:'save_method',...payload}});
-  if(error||data?.error){setError(data?.error??error?.message??'Method save failed');}
+  if(error||data?.error){setError(data?.error??await readFunctionError(error,'Method save failed'));}
   else {setMessage('Payment method saved.');setForm(blank);await load();}
   setSaving(false);
  };
@@ -50,7 +60,7 @@ export default function AdminDepositControl(){
  const archive=async(id:string)=>{
   if(!confirm('Archive this payment method?'))return;
   const {data,error}=await supabase.functions.invoke('deposit-admin-control',{body:{action:'archive_method',id}});
-  if(error||data?.error)setError(data?.error??error?.message??'Archive failed');
+  if(error||data?.error)setError(data?.error??await readFunctionError(error,'Archive failed'));
   else {setMessage('Payment method archived.');await load();}
  };
  return <AdminShell title="Deposit Control" subtitle="Manage payment methods, deposit limits, bonuses and turnover policy." requireDepositAdmin>
