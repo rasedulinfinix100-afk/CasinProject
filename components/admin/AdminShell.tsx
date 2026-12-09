@@ -10,8 +10,8 @@ export default function AdminShell({children,title,subtitle,requireDepositAdmin=
  const [access,setAccess]=useState<'checking'|'allowed'|'denied'>(required==='none'?'allowed':'checking');
  useEffect(()=>{if(required==='none')return;let active=true;
   const verify=async()=>{const {data:s,error:se}=await supabase.auth.getSession();if(se||!s.session){if(active){setAccess('denied');router.replace('/User/Account/login/');}return;}
-   const {data,error}=required==='withdrawal'?await supabase.functions.invoke('withdrawal-api',{body:{action:'admin_list',status:'pending'}}):required==='user-management'?await supabase.functions.invoke('admin-user-dashboard',{body:{action:'summary'}}):required==='referral'?await supabase.functions.invoke('referral-system',{body:{action:'admin_data'}}):await supabase.functions.invoke('deposit-admin-check',{method:'POST'});
-   if(!active)return;if(error||(required==='withdrawal'?!Array.isArray(data?.requests):required==='user-management'?!data?.summary:required==='referral'?!data?.settings:data?.authorized!==true)){setAccess('denied');return;}setAccess('allowed');
+   const {data,error}=required==='withdrawal'?await supabase.functions.invoke('withdrawal-api',{body:{action:'admin_list',status:'pending'}}):required==='user-management'?await supabase.functions.invoke('admin-user-dashboard',{body:{action:'summary'}}):required==='referral'?await supabase.functions.invoke('referral-system',{body:{action:'admin_check'}}):await supabase.functions.invoke('deposit-admin-check',{method:'POST'});
+   if(!active)return;if(error||(required==='withdrawal'?!Array.isArray(data?.requests):required==='user-management'?!data?.summary:required==='referral'?!data?.authorized:data?.authorized!==true)){setAccess('denied');return;}setAccess('allowed');
   };void verify();return()=>{active=false;};
  },[required,router]);
  if(access==='checking')return <div className="admin-access-state" role="status">Verifying Admin access…</div>;
