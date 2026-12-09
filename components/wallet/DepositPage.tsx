@@ -10,10 +10,8 @@ import {useLanguage} from '../LanguageProvider';
 import { clearWalletSessionCache, markWalletIntroShown, readWalletPageCache, walletIntroWasShown, writeWalletPageCache, markTransactionsCacheStale } from './WalletSessionCache';
 
 type Method={id:string;code:string;name:string;instructions:string;receiver_number:string;required_fields:string[];min_amount:number;max_amount:number;bonus_enabled:boolean;bonus_percent:number;bonus_max_amount:number;logo_url?:string|null;logo_path?:string|null};
-type DepositRow={id:string;transaction_code:string;method_name_snapshot:string;amount:number;bonus_amount_snapshot:number;payment_reference:string;status:string;rejection_reason:string|null;created_at:string;turnover?:Turnover|null};
-type Turnover={id:string;deposit_id:string;deposit_amount:number;bonus_amount:number;required_amount:number;completed_amount:number;remaining_amount:number;status:string;created_at:string};
-type DepositSnapshot={methods:Method[];selectedMethod:string;amount:string;deposits:DepositRow[];turnovers:Turnover[];balance:number|null};
-const DEPOSIT_CACHE_KEY='casino:deposit-page-cache:v3';
+type DepositSnapshot={methods:Method[];selectedMethod:string;amount:string;balance:number|null};
+const DEPOSIT_CACHE_KEY='casino:deposit-page-cache:v4';
 const PRESETS=[150,500,5000,50000];
 const METHOD_BRANDS:Record<string,{logoPath:string;officialUrl:string;mark:string}>={
  bkash:{logoPath:'/images/payment-methods/bkash.png',officialUrl:'https://www.bkash.com/',mark:'bKash'},
@@ -28,7 +26,7 @@ export default function DepositPage(){
  const router=useRouter();const {t}=useLanguage();
  const [methods,setMethods]=useState<Method[]>([]);const [selectedMethod,setSelectedMethod]=useState('');
  const [amount,setAmount]=useState('');const [reference,setReference]=useState('');const [referenceInputError,setReferenceInputError]=useState('');const [sender,setSender]=useState('');
- const [deposits,setDeposits]=useState<DepositRow[]>([]);const [turnovers,setTurnovers]=useState<Turnover[]>([]);const [balance,setBalance]=useState<number|null>(null);
+ const [balance,setBalance]=useState<number|null>(null);
  const [loading,setLoading]=useState(true);const [submitting,setSubmitting]=useState(false);const [notice,setNotice]=useState('');const [error,setError]=useState('');
  const [paymentOpen,setPaymentOpen]=useState(false);const [submittedTransactionId,setSubmittedTransactionId]=useState('');const [submitStage,setSubmitStage]=useState<'idle'|'processing'|'verifying'|'success'>('idle');const [bonusOpen,setBonusOpen]=useState(false);const [copiedNumber,setCopiedNumber]=useState('');
  const selected=methods.find(m=>m.code===selectedMethod);
@@ -45,10 +43,10 @@ export default function DepositPage(){
  const money=(v:number)=>'৳ '+Number(v||0).toLocaleString('en-BD',{minimumFractionDigits:2,maximumFractionDigits:2});
  const userIdRef=useRef<string|null>(null);
  const saveSnapshot=(snapshot:DepositSnapshot)=>{const userId=userIdRef.current;if(userId)writeWalletPageCache(DEPOSIT_CACHE_KEY,userId,snapshot);};
- const refresh=async()=>{const {data,error}=await supabase.functions.invoke('deposit-player-api',{body:{action:'history'}});if(!error&&data){const next={deposits:data.deposits??[],balance:Number(data.balance??0),turnovers:data.turnovers??[]};setDeposits(next.deposits);setBalance(next.balance);setTurnovers(next.turnovers);saveSnapshot({methods,selectedMethod,amount,...next});}};
+ const refresh=async()=>{const {data,error}=await supabase.functions.invoke('deposit-player-api',{body:{action:'history'}});if(!error&&data){const nextBalance=Number(data.balance??0);setBalance(nextBalance);saveSnapshot({methods,selectedMethod,amount,balance:nextBalance});}};
  useEffect(()=>{
   let active=true;let introTimer:number|undefined;
-  const applySnapshot=(snapshot:DepositSnapshot)=>{setMethods(snapshot.methods);setSelectedMethod(snapshot.selectedMethod);setAmount(snapshot.amount);setDeposits(snapshot.deposits);setTurnovers(snapshot.turnovers);setBalance(snapshot.balance);};
+  const applySnapshot=(snapshot:DepositSnapshot)=>{setMethods(snapshot.methods);setSelectedMethod(snapshot.selectedMethod);setAmount(snapshot.amount);setBalance(snapshot.balance);};
   const load=async()=>{
    setError('');
    const {data:sessionData,error:sessionError}=await supabase.auth.getSession();
@@ -59,7 +57,7 @@ export default function DepositPage(){
    const cached=readWalletPageCache<DepositSnapshot>(DEPOSIT_CACHE_KEY,userId);
    if(cached){
     applySnapshot(cached);
-    // Keep the page cache for methods/history, but always revalidate the live wallet balance on entry.
+    // Keep the page cache for method selection, but always revalidate the live wallet balance on entry.
     setBalance(null);
     setLoading(false);
     const [{data:latestConfig,error:latestConfigError},{data:latestHistory,error:latestHistoryError}]=await Promise.all([
@@ -75,8 +73,6 @@ export default function DepositPage(){
      const nextAmount=selectedChanged&&latestMethods[0]?defaultAmount(latestMethods.find((m:Method)=>m.code===nextSelected)!):cached.amount;
      const nextSnapshot:DepositSnapshot={
       ...cached,methods:latestMethods,selectedMethod:nextSelected,amount:nextAmount,
-      deposits:!latestHistoryError&&latestHistory?(latestHistory.deposits??[]):cached.deposits,
-      turnovers:!latestHistoryError&&latestHistory?(latestHistory.turnovers??[]):cached.turnovers,
       balance:!latestHistoryError&&latestHistory?Number(latestHistory.balance??0):cached.balance
      };
      applySnapshot(nextSnapshot);
@@ -107,13 +103,11 @@ export default function DepositPage(){
    const nextMethods=(config.methods??[]) as Method[];
    const nextSelected=nextMethods[0]?.code??'';
    const nextAmount=nextMethods[0]?defaultAmount(nextMethods[0]):'';
-   const nextDeposits=!historyError&&history?(history.deposits??[]):[];
    const nextBalance=!historyError&&history?Number(history.balance??0):null;
-   const nextTurnovers=!historyError&&history?(history.turnovers??[]):[];
-   const snapshot:DepositSnapshot={methods:nextMethods,selectedMethod:nextSelected,amount:nextAmount,deposits:nextDeposits,turnovers:nextTurnovers,balance:nextBalance};
+   const snapshot:DepositSnapshot={methods:nextMethods,selectedMethod:nextSelected,amount:nextAmount,balance:nextBalance};
    applySnapshot(snapshot);
    if(!historyError&&history)writeWalletPageCache(DEPOSIT_CACHE_KEY,userId,snapshot);
-   if(historyError)setError(historyError.message||'Deposit history could not be loaded.');
+   if(historyError)setError(historyError.message||'Wallet balance could not be loaded.');
    setLoading(false);
   };
   void load();
@@ -144,8 +138,6 @@ export default function DepositPage(){
    <div className="deposit-guidelines"><span className="guideline-alert" aria-hidden="true">!</span><ol><li>{t('Your transfer amount must MATCH the submitted amount.')}</li><li>{t('Each transaction reference can ONLY be used once to avoid duplicates.')}</li><li>{t('Please follow the deposit instructions carefully. Your deposit is credited after Admin verification.')}</li></ol></div>
    <div className="deposit-protection"><span aria-hidden="true">♧</span> {t('7 DAY PROTECTED')}</div>
   </section>
-  <section className="deposit-history"><h2>{t('Deposit History')}</h2>{deposits.length===0?<p>{t('No deposit requests yet.')}</p>:deposits.map(d=><article key={d.id}><div><b>{d.method_name_snapshot} · {money(d.amount)}</b><small className="deposit-transaction-code">Transaction ID: {d.transaction_code}</small><small>{d.payment_reference} · {new Date(d.created_at).toLocaleString()}</small>{d.turnover&&<div className="deposit-turnover-card"><div className="deposit-turnover-card-heading"><b>Deposit Turnover</b><span className={'deposit-turnover-state '+d.turnover.status}>{d.turnover.status}</span></div><div className="deposit-turnover-values"><span><small>Required</small><strong>{money(d.turnover.required_amount)}</strong></span><span><small>Completed</small><strong>{money(d.turnover.completed_amount)}</strong></span><span><small>Remaining</small><strong>{money(d.turnover.remaining_amount)}</strong></span></div></div>}</div><span className={'deposit-history-status '+d.status}>{d.status}</span>{d.rejection_reason&&<small>{d.rejection_reason}</small>}</article>)}</section>
-  <section className="deposit-history"><h2>{t('Turnover Status')}</h2>{turnovers.length===0?<p>No turnover records yet.</p>:turnovers.map(t=><article key={t.id}><div><b>{deposits.find(d=>d.id===t.deposit_id)?.transaction_code??money(t.deposit_amount)+' deposit'} · {t.status}</b><small>Required {money(t.required_amount)} · Completed {money(t.completed_amount)} · Remaining {money(t.remaining_amount)}</small></div><span className={'deposit-history-status '+t.status}>{t.status}</span></article>)}</section>
   </div>
   {paymentOpen&&selected&&<div className="deposit-modal-backdrop deposit-fullscreen-backdrop"><section className="deposit-payment-modal deposit-fullscreen-modal" role="dialog" aria-modal="true" aria-labelledby="deposit-payment-title">{submitStage==='verifying'?<div className="deposit-verify-screen"><span className="deposit-verify-spinner" aria-hidden="true"/><h2>Verify Your Transaction..</h2><p>Please wait while we verify your deposit request.</p></div>:submitStage==='success'?<div className="deposit-verify-screen deposit-verified-screen"><span className="deposit-verified-check" aria-hidden="true">✓</span><h2>Successfully Verified..</h2><p>Your deposit request has been submitted successfully.</p>{submittedTransactionId&&<strong className="deposit-success-transaction-id">Transaction ID: {submittedTransactionId}</strong>}</div>:<><header className="deposit-modal-header"><h2 id="deposit-payment-title">{t('Deposit')} Via {selected.name}</h2><button type="button" className="bonus-modal-close" onClick={()=>setPaymentOpen(false)} aria-label="Close">×</button></header><div className="deposit-payment-instructions"><b>{t('Payment Instructions')}</b><p>{selected.instructions||'Payment instructions are not configured yet. Please contact support.'}</p><strong>Amount: {money(numericAmount)}</strong>{bonus>0&&<strong>Estimated bonus: {money(bonus)}</strong>}</div><section className="deposit-receiver-list" aria-label="Receiver mobile number"><div className="deposit-receiver-heading">{t('Receiver Number')}</div>{receiverNumber?<div className="deposit-receiver-row"><strong>{receiverNumber}</strong><button type="button" onClick={()=>void copyReceiver(receiverNumber)}>{copiedNumber===receiverNumber?t('Copied'):t('Copy Number')}</button></div>:<p className="deposit-receiver-missing">Receiver number is not configured. Please contact support.</p>}</section><form onSubmit={submit}><label className="deposit-extra-field">{t('Payment Reference / Transaction ID')}<input required minLength={6} maxLength={120} pattern="[A-Za-z0-9]{6,120}" autoCapitalize="characters" spellCheck={false} value={reference} onChange={e=>{const raw=e.target.value;const cleaned=raw.replace(/[^A-Za-z0-9]/g,'').toUpperCase();setReferenceInputError(/[^A-Za-z0-9]/.test(raw)?'Only English letters (A-Z) and numbers (0-9) are allowed. Other characters are removed.':'');setReference(cleaned.slice(0,120));}} placeholder="A-Z and 0-9 only, minimum 6 characters"/><small>Use English letters (A–Z) and numbers (0–9) only. Minimum 6 characters; input is automatically converted to UPPERCASE.</small>{referenceError&&<small className="deposit-notice error" role="alert">{referenceError}</small>}</label><label className="deposit-extra-field">{t('Sender Account / Mobile Number')}<input required minLength={5} maxLength={40} value={sender} onChange={e=>setSender(e.target.value)} placeholder="Number used to send payment"/></label><button type="submit" className="deposit-submit" disabled={submitting||!receiverNumber||!validReference||sender.trim().length<5}>{submitStage==='processing'?t('Processing'):submitting?t('Processing'):t('Submit Deposit Request')}</button></form></>}</section></div>}
   {bonusOpen&&<div className="deposit-modal-backdrop" onClick={()=>setBonusOpen(false)}><section className="deposit-bonus-modal" role="dialog" aria-modal="true" aria-labelledby="deposit-bonus-title" onClick={e=>e.stopPropagation()}><button type="button" className="bonus-modal-close" onClick={()=>setBonusOpen(false)} aria-label="Close">×</button><h2 id="deposit-bonus-title">{t('Bonus Details')}</h2><p className="bonus-preview-tag">CURRENT PAYMENT METHOD</p><div className="bonus-preview-rate">{selected?.bonus_enabled?selected.bonus_percent+'%':'No Bonus'}</div><p>{selected?.bonus_enabled?'Bonus is calculated from the deposit amount, subject to the configured maximum bonus.':'No bonus is currently configured for this payment method.'}</p><button type="button" className="bonus-modal-done" onClick={()=>setBonusOpen(false)}>{t('Done')}</button></section></div>}
