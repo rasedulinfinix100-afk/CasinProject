@@ -23,7 +23,7 @@ Deno.serve(async(req:Request)=>{
    return reply({methods:methods??[],settings});
   }
   if(b.action==="create"){
-   const {data,error}=await db.rpc("deposit_create_request",{p_user_id:user.id,p_method_code:String(b.method_code??""),p_amount:Number(b.amount),p_payment_reference:String(b.payment_reference??""),p_sender_account:String(b.sender_account??""),p_accept_bonus:b.accept_bonus===true,p_idempotency_key:String(b.idempotency_key??"")});
+   const {data,error}=await db.rpc("deposit_create_request",{p_user_id:user.id,p_method_code:String(b.method_code??""),p_amount:Number(b.amount),p_payment_reference:String(b.payment_reference??""),p_sender_account:typeof b.sender_account==="string"?b.sender_account:null,p_accept_bonus:b.accept_bonus===true,p_idempotency_key:String(b.idempotency_key??"")});
    if(error)throw error;return reply(data,201);
   }
   if(b.action==="history"){
