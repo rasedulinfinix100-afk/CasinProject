@@ -1,5 +1,5 @@
 'use client';
-import { useCallback,useEffect,useMemo,useState } from 'react';
+import { useCallback,useEffect,useMemo,useRef,useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import SiteFooter from '../SiteFooter';
@@ -7,11 +7,14 @@ import DepositMethodCard,{type DepositMethod} from './DepositMethodCard';
 import { supabase } from '../../lib/supabase';
 import './WithdrawalPage.css';
 import {useLanguage} from '../LanguageProvider';
+import { clearWalletSessionCache, markWalletIntroShown, readWalletPageCache, walletIntroWasShown, writeWalletPageCache } from './WalletSessionCache';
 
 type Method='bkash'|'nagad'|'rocket'|'upay';
 type MethodConfig={code:Method;name:string;enabled:boolean};
 type RequestRow={id:string;transaction_code:string;payout_method:Method;amount:number;status:'pending'|'approved'|'paid_out'|'rejected';rejection_reason:string|null;created_at:string;reviewed_at:string|null;paid_out_at?:string|null};
 type Config={enabled:boolean;disabled_reason:string|null;min_amount:number;max_amount:number;methods:MethodConfig[];user_blocked?:boolean;user_block_reason?:string|null};
+type WithdrawalSnapshot={config:Config;method:Method;amount:string;balance:number;available:number;reserved:number;locked:boolean;requests:RequestRow[]};
+const WITHDRAWAL_CACHE_KEY='casino:withdrawal-page-cache:v1';
 const BRANDS:Record<Method,{logoPath:string;mark:string;officialUrl:string}>={
  bkash:{logoPath:'/images/payment-methods/bkash.svg',mark:'bKash',officialUrl:'https://www.bkash.com/'},
  nagad:{logoPath:'/images/payment-methods/nagad.svg',mark:'নগদ',officialUrl:'https://nagad.com.bd/'},
@@ -26,17 +29,40 @@ export default function WithdrawalPage(){
  const [config,setConfig]=useState<Config|null>(null),[method,setMethod]=useState<Method>('bkash'),[amount,setAmount]=useState(''),[account,setAccount]=useState('');
  const [balance,setBalance]=useState(0),[available,setAvailable]=useState(0),[reserved,setReserved]=useState(0),[locked,setLocked]=useState(false),[requests,setRequests]=useState<RequestRow[]>([]);
  const [error,setError]=useState(''),[notice,setNotice]=useState('');
- const load=useCallback(async()=>{
-  const {data:{session},error:se}=await supabase.auth.getSession();if(se||!session){router.replace('/User/Account/login/');return;}
+ const userIdRef=useRef<string|null>(null);
+ const applySnapshot=(snapshot:WithdrawalSnapshot)=>{setConfig(snapshot.config);setMethod(snapshot.method);setAmount(snapshot.amount);setBalance(snapshot.balance);setAvailable(snapshot.available);setReserved(snapshot.reserved);setLocked(snapshot.locked);setRequests(snapshot.requests);};
+ const load=useCallback(async(forceRefresh=false)=>{
+  const {data:{session},error:se}=await supabase.auth.getSession();
+  if(se||!session){clearWalletSessionCache();router.replace('/User/Account/login/');setLoading(false);return;}
+  const userId=session.user.id;userIdRef.current=userId;
+  if(!forceRefresh){
+   const cached=readWalletPageCache<WithdrawalSnapshot>(WITHDRAWAL_CACHE_KEY,userId);
+   if(cached){applySnapshot(cached);setLoading(false);return;}
+   setLoading(true);
+  }
+  setError('');
+  const showIntro=!forceRefresh&&!walletIntroWasShown('withdrawal',userId);
+  let introDelay:Promise<void>=Promise.resolve();
+  let introTimer:number|undefined;
+  if(showIntro){markWalletIntroShown('withdrawal',userId);introDelay=new Promise(resolve=>{introTimer=window.setTimeout(resolve,2900);});}
   const [{data:history,error:he},{data:policy,error:pe}]=await Promise.all([
    supabase.functions.invoke('withdrawal-api',{body:{action:'history'}}),
    supabase.functions.invoke('withdrawal-api',{body:{action:'config'}})
   ]);
+  await introDelay;
   if(he||pe){setError(he?.message||pe?.message||'Could not load Withdrawal settings.');setLoading(false);return;}
-  setBalance(Number(history?.balance||0));setAvailable(Number(history?.available_balance||0));setReserved(Number(history?.reserved_amount||0));setLocked(Boolean(history?.turnover_blocked));setRequests(history?.requests||[]);
-  const next=policy as Config;setConfig(next);const first=next?.methods?.find(m=>m.enabled);if(first)setMethod(first.code);setLoading(false);
- },[router]);
- useEffect(()=>{void load();const {data:sub}=supabase.auth.onAuthStateChange((_e,s)=>{if(!s)router.replace('/User/Account/login/');});return()=>sub.subscription.unsubscribe();},[load,router]);
+  const next=policy as Config;
+  const first=next?.methods?.find(m=>m.enabled);
+  const snapshot:WithdrawalSnapshot={
+   config:next,method:first?.code??method,amount,balance:Number(history?.balance||0),
+   available:Number(history?.available_balance||0),reserved:Number(history?.reserved_amount||0),
+   locked:Boolean(history?.turnover_blocked),requests:history?.requests||[]
+  };
+  applySnapshot(snapshot);
+  writeWalletPageCache(WITHDRAWAL_CACHE_KEY,userId,snapshot);
+  setLoading(false);
+ },[router,method,amount]);
+ useEffect(()=>{void load();const {data:sub}=supabase.auth.onAuthStateChange((_e,s)=>{if(!s){clearWalletSessionCache();userIdRef.current=null;router.replace('/User/Account/login/');}});return()=>sub.subscription.unsubscribe();},[load,router]);
  const enabledMethods=useMemo(()=>config?.methods?.filter(m=>m.enabled)||[],[config]);
  const amountN=Number(amount),mobileOk=/^01[3-9]\d{8}$/.test(account.replace(/[\s-]/g,''));
  const valid=!!config?.enabled&&!config.user_blocked&&!locked&&enabledMethods.some(m=>m.code===method)&&Number.isFinite(amountN)&&amountN>=Number(config?.min_amount)&&amountN<=Number(config?.max_amount)&&amountN<=available&&mobileOk;
@@ -44,10 +70,10 @@ export default function WithdrawalPage(){
  const submit=async(e:React.FormEvent)=>{e.preventDefault();if(!valid||busy)return;setBusy(true);setError('');setNotice('');
   const {data,error:apiError}=await supabase.functions.invoke('withdrawal-api',{body:{action:'create',method,account:account.replace(/[\s-]/g,''),amount:amountN,idempotency_key:crypto.randomUUID()}});
   setBusy(false);if(apiError||data?.error){setError(data?.error||apiError?.message||'Withdrawal request failed.');return;}
-  setNotice((data?.reused?'This request was already submitted.':'Withdrawal request submitted successfully.')+(data?.transaction_id?' Transaction ID: '+data.transaction_id:''));setAmount('');setAccount('');await load();
+  setNotice((data?.reused?'This request was already submitted.':'Withdrawal request submitted successfully.')+(data?.transaction_id?' Transaction ID: '+data.transaction_id:''));setAmount('');setAccount('');await load(true);
  };
  const cards:DepositMethod[]=enabledMethods.map(m=>({id:m.code,name:m.name,mark:BRANDS[m.code].mark,logoPath:BRANDS[m.code].logoPath,officialUrl:BRANDS[m.code].officialUrl}));
- if(loading)return <main className="withdraw-page"><header className="deposit-topbar"><Link href="/User/Account/Profiles/" className="deposit-back" aria-label="Back to profile">‹</Link><h1>Withdraw</h1><span className="deposit-topbar-space"/></header><p className="deposit-state">Loading wallet…</p><SiteFooter/></main>;
+ if(loading)return <main className="withdraw-page"><header className="deposit-topbar"><Link href="/User/Account/Profiles/" className="deposit-back" aria-label="Back to profile">‹</Link><h1>Withdraw</h1><span className="deposit-topbar-space"/></header><div className="wallet-page-loading" role="status" aria-live="polite">{t("Loading")}</div><SiteFooter/></main>;
  return <main className="withdraw-page">
   <header className="deposit-topbar"><Link href="/User/Account/Profiles/" className="deposit-back" aria-label="Back to profile">‹</Link><h1>Withdraw</h1><span className="deposit-topbar-space"/></header>
   <div className="deposit-content">
