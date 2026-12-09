@@ -296,3 +296,9 @@
 .deposit-balance-skeleton{display:inline-block;width:112px;height:20px;vertical-align:middle;border-radius:6px;background:linear-gradient(90deg,#18263B 25%,#29415D 45%,#18263B 65%);background-size:220% 100%;animation:deposit-balance-shimmer 1.15s ease-in-out infinite}
 @keyframes deposit-balance-shimmer{to{background-position-x:-220%}}
 @media(prefers-reduced-motion:reduce){.deposit-balance-skeleton{animation:none;background:#22344D}}
+
+/* Payment provider PNGs: keep the complete original logo inside the compact card mark. */
+.deposit-page .deposit-method-mark{overflow:hidden}
+.deposit-page .deposit-method-mark img{display:block;width:auto;height:auto;max-width:90%;max-height:28px;object-fit:contain;object-position:center}
+.deposit-page .deposit-method-mark [hidden]{display:none!important}
+@media(max-width:390px){.deposit-page .deposit-method-mark img{max-width:92%;max-height:27px}}
