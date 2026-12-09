@@ -1,0 +1,17 @@
+-- PRE-CHANGE INVENTORY / ROLLBACK REFERENCE
+-- Target: Central Supabase project fvoufgrczbtjryguyekk
+-- Prepared 2026-12-09. Source-level inventory only; not a full DB dump.
+-- Read-only inspection found no existing public.notifications table.
+-- Relevant existing triggers:
+-- profiles: enforce_profile_details_one_time_before_update
+-- deposit_requests: deposit_transaction_code_immutable
+-- withdrawal_requests: withdrawal_transaction_code_immutable
+-- withdrawal_user_blocks exists with RLS enabled.
+-- profiles columns: id, phone, game_id, full_name, email, full_address,
+-- birth_date, submitted_at, created_at, updated_at.
+--
+-- Proposed migration is additive. No existing trigger/function is replaced.
+-- If separately approved rollback is required, first export notification rows.
+-- Then remove only the four notification_* triggers, four emit_* functions,
+-- and public.notifications table created by the companion migration.
+-- Do not execute rollback automatically; dropping notifications is destructive.
