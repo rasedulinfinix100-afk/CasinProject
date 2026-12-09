@@ -955,6 +955,8 @@ This owner-approved implementation supersedes the earlier Withdrawal preview-onl
 
 
 
+**Player Turnover display correction (2026-12-09):** Owner reported that the Admin panel showed per-deposit turnover but Player Deposit History did not. The live DB read confirmed both existing deposits are correctly linked to their own turnover rows. Updated `deposit-player-api` history response to attach `turnover` directly to each deposit by `deposit_id`, and changed Player Deposit History to render a prominent Required / Completed / Remaining / Status card for that deposit. Deployed the updated player Edge Function with JWT verification enabled. Frontend build/deployment and authenticated browser verification for this correction are pending.
+
 **Latest delivery status (2026-12-09):** GitHub Actions Run #387 for commit `de338d4c11d55c722dc30a12df7b3b4731c07bc2` is currently `in_progress`; do not mark build/Pages deployment complete until the run succeeds. Admin Edge Function `deposit-admin-review` is deployed as ACTIVE version 6 with JWT verification enabled. Browser verification remains outstanding.
 
 **Scope note:** This is a narrowly scoped follow-up to the existing Deposit transaction/turnover feature requested by the owner. Preserve the existing turnover formula, settled-net-loss progress rules, wallet/ledger behavior, authorization and all unrelated Auth/Profile functions. Do not create or connect another Supabase project.
