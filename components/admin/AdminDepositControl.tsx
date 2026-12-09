@@ -79,11 +79,11 @@ export default function AdminDepositControl(){
     <label>Bonus maximum (BDT)<input type="number" min="0" step="0.01" value={form.bonus_max_amount} onChange={e=>setForm({...form,bonus_max_amount:e.target.value})}/></label>
     <label>Display order<input type="number" step="1" value={form.sort_order} onChange={e=>setForm({...form,sort_order:e.target.value})}/></label>
     <label>Logo Image URL (optional)<input type="url" value={form.logo_url} onChange={e=>setForm({...form,logo_url:e.target.value,logo_path:''})} placeholder="https://example.com/logo.svg"/></label>
-    <label>Local Logo Path (optional)<input value={form.logo_path} onChange={e=>setForm({...form,logo_path:e.target.value,logo_url:''})} placeholder="/images/payment-methods/bkash.svg"/></label>
+    <label>Local Logo Path (optional)<input value={form.logo_path} onChange={e=>setForm({...form,logo_path:e.target.value,logo_url:''})} placeholder="public/images/payment-methods/bkash.svg"/></label>
    </div>
    <label>Receiver mobile number<input type="tel" inputMode="numeric" maxLength={17} value={form.receiver_number} onChange={e=>setForm({...form,receiver_number:e.target.value})} placeholder="01XXXXXXXXX"/></label>
    <label className="adc-wide">Player payment instructions<textarea maxLength={2000} rows={3} value={form.instructions} onChange={e=>setForm({...form,instructions:e.target.value})} placeholder="Payment account and transfer instructions"/></label>
-   {(form.logo_url||form.logo_path)&&<div className="adc-logo-preview"><small>Logo Preview</small><img src={form.logo_url||`/CasinProject${form.logo_path}`} alt="Payment method logo preview" onError={e=>{e.currentTarget.style.display="none";}}/></div>}
+   {(form.logo_url||form.logo_path)&&<div className="adc-logo-preview"><small>Logo Preview</small><img src={form.logo_url||`/CasinProject${form.logo_path.startsWith("public/")?"/"+form.logo_path.slice(7):form.logo_path}`} alt="Payment method logo preview" onError={e=>{e.currentTarget.style.display="none";}}/></div>}
    <div className="adc-toggle-row"><label><input type="checkbox" checked={form.bonus_enabled} onChange={e=>setForm({...form,bonus_enabled:e.target.checked})}/> Enable bonus</label><label><input type="checkbox" checked={form.is_active} onChange={e=>setForm({...form,is_active:e.target.checked})}/> Active for players</label></div>
    <div className="adc-form-actions"><button type="submit" disabled={saving}>{saving?'Saving…':'Save Method'}</button><button type="button" onClick={()=>setForm(blank)}>Clear</button></div>
   </form>
