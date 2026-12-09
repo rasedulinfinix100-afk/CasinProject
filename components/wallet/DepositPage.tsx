@@ -7,7 +7,7 @@ import DepositMethodCard, { type DepositMethod } from './DepositMethodCard';
 import { supabase } from '../../lib/supabase';
 import './DepositPage.css';
 import {useLanguage} from '../LanguageProvider';
-import { clearWalletSessionCache, markWalletIntroShown, readWalletPageCache, readWalletPageCacheEntry, walletIntroWasShown, writeWalletPageCache, markTransactionsCacheStale } from './WalletSessionCache';
+import { clearWalletSessionCache, markWalletIntroShown, readWalletPageCache, walletIntroWasShown, writeWalletPageCache, markTransactionsCacheStale } from './WalletSessionCache';
 
 type Method={id:string;code:string;name:string;instructions:string;receiver_number:string;required_fields:string[];min_amount:number;max_amount:number;bonus_enabled:boolean;bonus_percent:number;bonus_max_amount:number};
 type DepositRow={id:string;transaction_code:string;method_name_snapshot:string;amount:number;bonus_amount_snapshot:number;payment_reference:string;status:string;rejection_reason:string|null;created_at:string;turnover?:Turnover|null};
@@ -51,14 +51,11 @@ export default function DepositPage(){
   const applySnapshot=(snapshot:DepositSnapshot)=>{setMethods(snapshot.methods);setSelectedMethod(snapshot.selectedMethod);setAmount(snapshot.amount);setDeposits(snapshot.deposits);setTurnovers(snapshot.turnovers);setBalance(snapshot.balance);};
   const load=async()=>{
    setError('');
-   const preAuthCache=readWalletPageCacheEntry<DepositSnapshot>(DEPOSIT_CACHE_KEY);
-   if(preAuthCache){applySnapshot(preAuthCache.data);setLoading(false);}
    const {data:sessionData,error:sessionError}=await supabase.auth.getSession();
    if(!active)return;
    const session=sessionData.session;
    if(sessionError||!session){clearWalletSessionCache();if(active){setError('Please sign in to create a deposit request.');setLoading(false);}return;}
    const userId=session.user.id;userIdRef.current=userId;
-   if(preAuthCache?.userId===userId){applySnapshot(preAuthCache.data);setLoading(false);return;}
    const cached=readWalletPageCache<DepositSnapshot>(DEPOSIT_CACHE_KEY,userId);
    if(cached){applySnapshot(cached);setLoading(false);return;}
    setLoading(true);
@@ -91,8 +88,8 @@ export default function DepositPage(){
  const wait=(ms:number)=>new Promise(resolve=>window.setTimeout(resolve,ms));
  const submit=async(e:React.FormEvent)=>{e.preventDefault();if(!selected||!validAmount||!receiverNumber||!validReference||sender.trim().length<5||submitting)return;setSubmitting(true);setSubmitStage('processing');setError('');setNotice('');const request=supabase.functions.invoke('deposit-player-api',{body:{action:'create',method_code:selected.code,amount:numericAmount,payment_reference:normalizedReference,sender_account:sender.trim(),idempotency_key:crypto.randomUUID()}});await wait(1900);setPaymentOpen(true);setSubmitStage('verifying');const [{data,error}]=await Promise.all([request,wait(2700)]);if(error||data?.error){setError(data?.error??error?.message??'Could not create deposit request. Please try again.');setPaymentOpen(false);setSubmitStage('idle');setSubmitting(false);return;}setSubmittedTransactionId(String(data?.transaction_id||''));setSubmitStage('success');if(userIdRef.current)markTransactionsCacheStale(userIdRef.current);setReference('');setSender('');await refresh();await wait(2100);router.push('/');};
  const cards:DepositMethod[]=methods.map(m=>{const key=METHOD_BRANDS[m.code.toLowerCase()]?'':m.name.toLowerCase().includes('bkash')?'bkash':m.name.toLowerCase().includes('nagad')?'nagad':m.name.toLowerCase().includes('rocket')?'rocket':m.name.toLowerCase().includes('upay')?'upay':'';const brand=METHOD_BRANDS[m.code.toLowerCase()]??METHOD_BRANDS[key];return {id:m.code,name:m.name,mark:brand?.mark??m.name,logoPath:brand?.logoPath??'',officialUrl:brand?.officialUrl??''};});
- if(loading)return <main className="deposit-page"><header className="deposit-topbar"><Link href="/User/Account/Profiles/" className="deposit-back" aria-label="Back to profile">‹</Link><h1>{t('Deposit')}</h1><span className="deposit-topbar-space"/></header><div className="wallet-page-loading" role="status" aria-live="polite">{t('Loading')}</div><SiteFooter/></main>;
- return <main className="deposit-page">
+ if(loading)return <main className="deposit-page page-enter"><header className="deposit-topbar"><Link href="/User/Account/Profiles/" className="deposit-back" aria-label="Back to profile">‹</Link><h1>{t('Deposit')}</h1><span className="deposit-topbar-space"/></header><div className="wallet-page-loading" role="status" aria-live="polite">{t('Loading')}</div><SiteFooter/></main>;
+ return <main className="deposit-page page-enter">
   <header className="deposit-topbar"><Link href="/User/Account/Profiles/" className="deposit-back" aria-label="Back to profile">‹</Link><h1>{t('Deposit')}</h1><span className="deposit-topbar-space"/></header>
   <div className="deposit-content"><section className="deposit-panel">
    <div className="deposit-currency-row"><span>{t('Wallet Balance')}</span><div className="deposit-currency"><span className="currency-symbol">৳</span><strong>{balance===null?'—':money(balance)}</strong></div></div>
