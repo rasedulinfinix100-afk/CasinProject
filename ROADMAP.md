@@ -1,6 +1,6 @@
 # CasinProject — Master Roadmap
 
-Last reviewed: 2026-12-09 (Deposit request verified; submit confirmation flow and local PNG logo handling updated; deployment pending)
+Last reviewed: 2026-12-09 (Profile-first architecture reconciled; Profile route guard added; wallet actions disabled pending separate Gaming/Financial project)
 Repository: https://github.com/rasedulinfinix100-afk/CasinProject
 Primary branch: `main`
 
@@ -146,11 +146,11 @@ Primary branch: `main`
 - [x] Do not fabricate wallet balance, XP, notifications or transaction data.
 - [x] Keep not-yet-implemented actions visibly present but disabled; no fake backend actions.
 - [ ] Browser-test signed-in and signed-out access, route refresh and responsive layout.
-- [ ] Connect wallet balance, Deposit and Withdraw through Central Wallet APIs and secure backend flows.
+- [ ] Wallet balance, Deposit and Withdraw are intentionally deferred to the separate Gaming/Financial Supabase Project; do not connect these Profile controls to Central User Project 1.
 - [ ] Implement transactions, bet/game history and referral destinations.
 - [ ] Implement notification preferences, DND, security/password/session controls, language and sound actions.- [x] Implement Profile Log out action using Supabase Auth `signOut()`; show a confirmation dialog, prevent duplicate clicks while processing, display a recoverable error if sign-out fails, and redirect to `/User/Account/login/` after success.
 - [ ] Verify logout and subsequent login end-to-end in a real browser, including session removal, refreshed header/footer state and protected Profile access.
-- [ ] Add authorization/redirect behavior for signed-out visitors to the Profile route.
+- [x] Add client-side authorization/redirect behavior for signed-out visitors to the Profile route; loading state is shown while the session is checked. (Server-side route authorization remains a separate future hardening item.)
 
 ## Main Admin Panel — `/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/`
 
@@ -677,3 +677,24 @@ This section supersedes any conflicting future-architecture statements in older 
 - The historical Deposit implementation, real transaction verification and related roadmap entries remain documented for traceability. They are paused/out of scope for the current Profile-only workstream.
 - No Gaming/Financial Project 2 connection or Bridge implementation is authorized by this roadmap correction.
 - Roadmap correction only: no application source, Supabase schema, SQL, Edge Function, deployment, financial record or existing Auth/Profile function was changed by this documentation update.
+
+
+## Profile Work Started — 2026-12-09
+
+### Read-only Profile implementation audit
+- [x] Review `ProfilePage.tsx`, `PlayerCard.tsx`, `SubmitDetailsPage.tsx`, `useAccountState.ts`, Profile settings components and the personal-details migration.
+- [x] Confirm Profile identity display reads the signed-in user's Game ID from `public.profiles`.
+- [x] Confirm Submit-Details reads and updates only the current user's `profiles` row and the database migration enforces all-or-none details plus one-time submission.
+- [x] Identify that the Profile route previously rendered its account content without an authentication redirect guard.
+- [x] Identify that the Profile Deposit action linked directly to the existing Central User Project Deposit route, which conflicts with the newly confirmed future architecture.
+- [x] Confirm Settings actions other than logout remain disabled placeholders; no unsupported functionality is represented as complete.
+
+### Safe frontend corrections applied
+- [x] Add a session-loading state and redirect signed-out visitors from the Profile route to the account login route.
+- [x] Disable both Deposit and Withdraw actions on Profile until the separate Gaming/Financial project and later Bridge are ready; do not route Profile wallet actions into Central User Project 1.
+- [x] Keep wallet balance as a non-fabricated placeholder; no balance API or financial database was connected or changed.
+- [ ] Run GitHub Actions build/type-check and verify the published Profile route after the latest commits.
+- [ ] Browser-test signed-in Profile access, signed-out redirect, refresh/session expiry, and disabled wallet actions on Android Chrome and desktop.
+- [ ] Continue the remaining Profile/Identity audit and implement the next approved missing Profile-only feature.
+
+**Change scope:** GitHub frontend files and `ROADMAP.md` only. No Supabase SQL, migration, table, RLS policy, Auth function, Edge Function, wallet/ledger/deposit data, Gaming project or Bridge was modified or deployed.
