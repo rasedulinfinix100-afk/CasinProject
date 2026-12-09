@@ -55,7 +55,7 @@ export function AccountStateProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let active = true;
-    const cachedAccount = readAccountCache();
+    let cachedAccount = readAccountCache();
 
     const load = async (userId: string | null) => {
       if (!userId) {
@@ -63,6 +63,7 @@ export function AccountStateProvider({ children }: { children: ReactNode }) {
         requestedUser.current = null;
         requestVersion.current += 1;
         clearAccountCache();
+        cachedAccount = null;
         if (active) setState({ loading: false, userId: null, gameId: null, phone: null });
         return;
       }
@@ -93,6 +94,7 @@ export function AccountStateProvider({ children }: { children: ReactNode }) {
         phone: error ? null : data?.phone ?? null,
       };
       setState(nextState);
+      cachedAccount = nextState;
       writeAccountCache(nextState);
     };
 
