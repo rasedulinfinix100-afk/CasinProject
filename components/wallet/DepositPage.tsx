@@ -10,10 +10,6 @@ type Method={id:string;code:string;name:string;instructions:string;receiver_numb
 type DepositRow={id:string;method_name_snapshot:string;amount:number;bonus_amount_snapshot:number;payment_reference:string;status:string;rejection_reason:string|null;created_at:string};
 type Turnover={id:string;deposit_amount:number;bonus_amount:number;required_amount:number;completed_amount:number;remaining_amount:number;status:string;created_at:string};
 const PRESETS=[150,500,5000,50000];
-const receiverNumbers=(text:string)=>{
- const matches=text.match(/(?:\+?880[\s-]?|0)?1[3-9](?:[\s-]?\d){8}/g)??[];
- return [...new Set(matches.map(raw=>{const digits=raw.replace(/\D/g,'');return digits.startsWith('880')?'0'+digits.slice(3):digits.length===10?'0'+digits:digits;}))];
-};
 const defaultAmount=(method:Method)=>String(PRESETS.find(v=>v>=Number(method.min_amount)&&v<=Number(method.max_amount))??Number(method.min_amount));
 
 export default function DepositPage(){
