@@ -48,7 +48,7 @@ export default function DepositPage(){
  const refresh=async()=>{const {data,error}=await supabase.functions.invoke('deposit-player-api',{body:{action:'history'}});if(!error&&data){const nextDeposits=data.deposits??[];const nextTurnovers=data.turnovers??[];const nextBalance=Number(data.balance??0);setDeposits(nextDeposits);setBalance(nextBalance);setTurnovers(nextTurnovers);if(cacheUserId.current){const old=readDepositCache();if(old?.userId===cacheUserId.current)writeDepositCache({...old,deposits:nextDeposits,turnovers:nextTurnovers,balance:nextBalance});}}};
  useLayoutEffect(()=>{let active=true;const cachedAtMount=readDepositCache();if(cachedAtMount){setMethods(cachedAtMount.methods??[]);setSelectedMethod(cachedAtMount.selectedMethod??'');setAmount(cachedAtMount.amount??'');setDeposits(cachedAtMount.deposits??[]);setTurnovers(cachedAtMount.turnovers??[]);setBalance(cachedAtMount.balance??null);}const load=async()=>{
   const {data:sessionData}=await supabase.auth.getSession();const userId=sessionData.session?.user.id??null;
-  if(!userId){cacheUserId.current=null;try{sessionStorage.removeItem(DEPOSIT_CACHE_KEY);}catch{}if(active){setError('Please sign in to create a deposit request.');setLoading(false);}return;}
+  if(!userId){cacheUserId.current=null;try{sessionStorage.removeItem(DEPOSIT_CACHE_KEY);sessionStorage.removeItem('casino:deposit-intro-seen:v1');}catch{}if(active){setError('Please sign in to create a deposit request.');setLoading(false);}return;}
   cacheUserId.current=userId;
   const introKey='casino:deposit-intro-seen:v1';const showIntro=sessionStorage.getItem(introKey)!=='1';if(showIntro&&active)setLoading(true);
   const cached=readDepositCache();const hasCache=cached?.userId===userId;
