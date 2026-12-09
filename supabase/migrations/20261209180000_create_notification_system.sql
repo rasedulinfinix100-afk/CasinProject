@@ -1,4 +1,4 @@
--- DRAFT ONLY: owner review required before applying.
+-- Applied to Central Supabase project fvoufgrczbtjryguyekk on 2026-12-09.
 -- Per-recipient notifications, automatic wallet/profile events and optional promotion URL.
 begin;
 create table public.notifications (
