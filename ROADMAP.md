@@ -1136,3 +1136,17 @@ This owner-approved implementation supersedes the earlier Withdrawal preview-onl
 - [x] Preserve each page's existing cached data restore and silent background revalidation; no Supabase SQL, Edge Function, API, wallet ledger, deposit/withdrawal processing or turnover logic changed.
 - [ ] Verify GitHub Actions build and Pages deployment for the latest commit.
 - [ ] Verify on Android: first entry shows the centered animation for 2.9 seconds, subsequent route returns/refreshes show cached data immediately, and a fresh login replays each page's animation once.
+
+
+## Deposit & Withdrawal API Request Deduplication — 2026-12-09
+
+### Session-cache behavior
+- [x] Stop refetching Deposit config/history on every Deposit page mount when a matching authenticated-user session cache already exists.
+- [x] Stop refetching Withdrawal config/history on every Withdrawal page mount when a matching authenticated-user session cache already exists.
+- [x] Preserve the first-visit 2.9-second intro; when cached data exists, render that snapshot after the intro without waiting for new API responses.
+- [x] Keep an explicit server refresh after a successful Withdrawal submission; Deposit refreshes its history/balance/turnover after successful submission.
+- [x] Preserve the existing per-user sessionStorage keys and logout/session-expiry cache cleanup.
+- [x] Frontend-only: no Supabase SQL, Edge Functions, API handlers, Wallet ledger, Deposit/Withdrawal processing or turnover logic changed.
+- [ ] Verify GitHub Actions build and Pages deployment for the latest commit.
+- [ ] Compare browser Network requests: first uncached entry should fetch once; route return/refresh in the same tab session should fetch zero config/history requests; successful submissions should perform only their required refresh.
+- [ ] Verify an Admin-side policy/status change is reflected after a fresh authenticated session or the next explicit refresh; cached display may otherwise remain until then.
