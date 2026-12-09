@@ -52,19 +52,19 @@ export default function SignupPage() {
 
   return <AuthLayout>
     <form className="auth-form" onSubmit={submit}>
-      <label htmlFor="signup-mobile">Mobile number</label>
+      <label htmlFor="signup-mobile">{t('Mobile Number')}</label>
       <div className="phone-field">
         <span className="phone-prefix">+88</span>
         <input id="signup-mobile" type="tel" inputMode="numeric" autoComplete="tel-national" value={mobile} onChange={(e) => setMobile(e.target.value)} placeholder="01XXXXXXXXX" required />
       </div>
-      <label htmlFor="signup-password">Password</label>
-      <input id="signup-password" type="password" autoComplete="new-password" minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password" required />
-      <label htmlFor="signup-confirm">Confirm password</label>
-      <input id="signup-confirm" type="password" autoComplete="new-password" minLength={8} value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder="Confirm password" required />
-      <button className="button button-primary button-submit" type="submit" disabled={loading}>{loading ? 'Please wait…' : 'Create account'}</button>
+      <label htmlFor="signup-password">{t('Password')}</label>
+      <input id="signup-password" type="password" autoComplete="new-password" minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} placeholder={t('Password')} required />
+      <label htmlFor="signup-confirm">{t('Confirm Password')}</label>
+      <input id="signup-confirm" type="password" autoComplete="new-password" minLength={8} value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder={t('Confirm Password')} required />
+      <button className="button button-primary button-submit" type="submit" disabled={loading}>{loading ? t('Please wait…') : t('Create Account')}</button>
       {notice && <p className="form-notice" role="status">{notice}</p>}
-      {gameId && <div className="game-id-result"><span>Your Game ID</span><strong>{gameId}</strong></div>}
-      <p className="auth-switch">Already registered? <a href="/CasinProject/User/Account/login/">Log in</a></p>
+      {gameId && <div className="game-id-result"><span>{t('Your Game ID')}</span><strong>{gameId}</strong></div>}
+      <p className="auth-switch">{t('Already registered?')} <a href="/CasinProject/User/Account/login/"{t('Log in')}</a></p>
     </form>
   </AuthLayout>;
 }
