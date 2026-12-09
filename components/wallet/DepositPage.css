@@ -163,3 +163,68 @@
  .deposit-page .preset-bonus{font-size:8px}
  .deposit-amount-field strong{font-size:10px}
 }
+
+
+/* Final Deposit palette alignment: use the verified site-wide navy/cyan tokens */
+.deposit-page{background:var(--bg,#080F1D);color:#F1F5F9}
+.deposit-topbar{background:rgba(8,15,29,.97);border-bottom:1px solid rgba(186,205,229,.12)}
+.deposit-topbar h1{color:#F1F5F9}
+.deposit-back{border:1px solid rgba(56,189,248,.12);background:#111C2E;color:#55CCF7}
+.deposit-panel{border:1px solid rgba(186,205,229,.16);background:#111C2E;box-shadow:0 10px 24px rgba(0,0,0,.16)}
+.deposit-currency-row{color:#B8C8DA}
+.deposit-currency{border:1px solid rgba(186,205,229,.14);background:#0B1525;color:#F1F5F9}
+.currency-symbol{background:#168FC4;color:#fff}
+.deposit-section-label,.deposit-amount-heading{color:#B8C8DA}
+.deposit-method-grid{border:1px solid rgba(186,205,229,.08);background:#0B1525}
+.deposit-page .deposit-method-card{border:1px solid rgba(186,205,229,.08);background:#18263B;color:#F1F5F9}
+.deposit-page .deposit-method-card.selected{border:1.5px solid #38BDF8;background:#142B40;box-shadow:0 0 0 1px rgba(56,189,248,.08)}
+.deposit-page .deposit-method-mark{background:#0B1525}
+.deposit-page .deposit-method-name{color:#F1F5F9}
+.deposit-page .deposit-method-check{background:#38BDF8;color:#061522}
+.deposit-amount-field{border:1px solid rgba(186,205,229,.14);background:#0B1525}
+.deposit-page .deposit-amount-field input,.deposit-page .deposit-amount-field input[type=number]{color:#F1F5F9}
+.deposit-amount-field strong{color:#55CCF7}
+.deposit-amount-help{color:#94A3B8}
+.deposit-page .deposit-presets button{border:1px solid rgba(186,205,229,.12);background:#18263B;color:#F1F5F9}
+.deposit-page .deposit-presets button.active{border:1.5px solid #38BDF8;background:#142B40;color:#F1F5F9}
+.deposit-page .preset-bonus{background:#168FC4;color:#fff}
+.deposit-page .deposit-bonus-link{color:#B8C8DA}
+.deposit-page .deposit-submit{background:linear-gradient(135deg,#55CCF7,#168FC4);color:#061522;box-shadow:0 4px 12px rgba(22,143,196,.12)}
+.deposit-notice{border-color:rgba(56,189,248,.12);background:rgba(56,189,248,.09);color:#A9DFF4}
+.deposit-guidelines{border:1px solid rgba(56,189,248,.12);background:#0D2033;color:#B8C8DA}
+.deposit-page .guideline-alert{background:#38BDF8;color:#061522}
+.deposit-guidelines ol{color:#B8C8DA}
+.deposit-protection{color:#55CCF7}
+.deposit-bonus-modal{border-color:rgba(56,189,248,.25);background:#111C2E}
+.deposit-bonus-modal h2{color:#F1F5F9}
+.bonus-preview-rate{color:#55CCF7}
+.deposit-page .bonus-modal-done{background:linear-gradient(135deg,#55CCF7,#168FC4);color:#061522}
+.deposit-payment-modal{border-color:rgba(56,189,248,.2);background:#111C2E}
+.deposit-payment-modal h2{color:#F1F5F9}
+.deposit-payment-instructions{background:#0B1525;color:#B8C8DA}
+.deposit-payment-instructions strong{color:#55CCF7}
+.deposit-payment-modal .deposit-extra-field{color:#B8C8DA}
+.deposit-payment-modal .deposit-extra-field input{background:#0B1525;border-color:rgba(186,205,229,.14);color:#F1F5F9}
+.deposit-receiver-list{border-color:rgba(56,189,248,.2);background:#0B1525}
+.deposit-receiver-heading{color:#B8C8DA}
+.deposit-receiver-row strong{color:#F1F5F9}
+.deposit-page .deposit-receiver-row button{border-color:rgba(56,189,248,.3);background:rgba(56,189,248,.12);color:#55CCF7}
+.deposit-instructions,.deposit-history{border-color:rgba(186,205,229,.12);background:#0E192A}
+.deposit-history h2,.deposit-instructions b{color:#EAF3FC}
+.deposit-instructions p,.deposit-history>p{color:#AFC2D5}
+.deposit-extra-field{color:#B8C8DA}
+.deposit-extra-field input{border-color:rgba(186,205,229,.14);background:#0B1525;color:#F1F5F9}
+.deposit-history article b{color:#EAF3FC}
+.deposit-history-status.approved,.deposit-history-status.completed,.deposit-history-status.cleared{background:#14364A;color:#8FD8F3}
+@media(max-width:390px){
+ .deposit-content{padding:9px 8px 14px}
+ .deposit-panel{padding:11px 9px 12px}
+ .deposit-method-grid{gap:5px;padding:5px}
+ .deposit-page .deposit-method-card{min-height:68px;padding:5px 3px}
+ .deposit-page .deposit-method-mark{height:26px;font-size:12px}
+ .deposit-page .deposit-method-name{font-size:10px}
+ .deposit-page .deposit-presets{gap:5px}
+ .deposit-page .deposit-presets button{min-height:49px;font-size:10px}
+ .deposit-page .preset-bonus{font-size:8px}
+ .deposit-amount-field strong{font-size:10px}
+}
