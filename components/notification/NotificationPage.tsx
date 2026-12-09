@@ -57,8 +57,13 @@ export default function NotificationPage(){
      userIdRef.current=userId;
      const cached=readCache(userId);
      if(cached){
+       // Render the session snapshot immediately, but never treat it as current.
+       // Always revalidate against notification-api so newly-created server
+       // notifications cannot remain hidden behind a stale session cache.
        setItems(cached);setLoading(false);
        try{sessionStorage.setItem(INTRO_PREFIX+userId,'1');}catch{}
+       await load(userId,false);
+       if(!alive)return;
      }else{
        const firstKey=INTRO_PREFIX+userId;
        let first=true;
