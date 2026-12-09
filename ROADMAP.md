@@ -1487,5 +1487,6 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Added Deposit-only logo image constraints (`max-width`, `max-height`, `object-fit: contain`, centered) to match the compact Withdrawal logo treatment; original PNG artwork is unchanged.
 - [x] Follow-up screenshot review found dark gutters on both sides of the Deposit logo because the image was constrained narrower than its dark mark container.
 - [x] Changed the Deposit logo mark and image canvas to white and made the PNG fill the mark width while preserving `object-fit: contain`; original logo image remains unchanged.
-- [ ] Verify GitHub Actions build/deploy after the white full-width Deposit logo canvas fix and re-check the live Deposit page in browser.
+- [x] User screenshot confirmed Deposit still differed visually; replaced the Deposit method grid/card/mark/image/check and responsive CSS with the same values and selectors as the verified Withdrawal grid (4 columns; same gaps, padding, card height, image max sizing and small-screen breakpoints).
+- [ ] Verify GitHub Actions build/deploy after matching Deposit grid to Withdrawal and re-check the live Deposit page in browser.
 - Scope safeguard: no wallet balance, deposit/withdrawal processing, bonus, turnover, or payout logic changed.
