@@ -178,9 +178,10 @@ export default function AdminUserDashboard(){
   </form></div>}
 
   {rolesOpen&&<div className="user-modal-backdrop"><section className="user-modal user-roles-modal"><h3>User Manager Roles</h3><p>Main Admin can grant/revoke the limited User Manager role. It cannot perform financial adjustments or assign Main Admin.</p>
-   <div className="user-role-list">{roles.length===0?<p>No User Manager roles assigned.</p>:roles.map(r=><div key={r.user_id}><span><b>{r.game_id}</b><small>{r.full_name||r.phone} · {r.role}</small></span><button disabled={saving} onClick={()=>{const target=users.find(u=>u.id===r.user_id)||({id:r.user_id} as UserRow);void setUserRole(target,false);}}>Revoke</button></div>)}</div>
+   <div className="user-role-list">{roles.filter(r=>r.role==='user_manager').length===0?<p>No User Manager roles assigned.</p>:roles.filter(r=>r.role==='user_manager').map(r=><div key={r.user_id}><span><b>{r.game_id}</b><small>{r.full_name||r.phone} · {r.role}</small></span><button disabled={saving} onClick={()=>{const target=users.find(u=>u.id===r.user_id)||({id:r.user_id} as UserRow);void setUserRole(target,false);}}>Revoke</button></div>)}</div>
+   {selected&&permissions.canManageRoles&&<div className="user-grant-role"><span><b>Selected: {selected.game_id}</b><small>{selected.full_name||selected.phone}</small></span><button disabled={saving||roles.some(r=>r.user_id===selected.id&&r.is_active)} onClick={()=>void setUserRole(selected,true)}>Grant User Manager</button></div>}
    <label>Reason for role change<input value={roleReason} onChange={e=>setRoleReason(e.target.value)} placeholder="Required reason"/></label>
-   <p className="user-role-hint">To grant User Manager, select a user in the directory, close this window, then use the Grant role control in their profile.</p>
+   <p className="user-role-hint">Only the limited User Manager role can be assigned here. Main Admin and financial roles are managed separately and cannot be granted from this screen.</p>
    <div className="user-modal-actions"><button type="button" onClick={()=>setRolesOpen(false)}>Close</button></div>
   </section></div>}
  </AdminShell>;
