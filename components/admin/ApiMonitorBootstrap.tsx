@@ -3,7 +3,7 @@
 // Captures browser API request metadata only. Request bodies, headers, tokens,
 // query strings and response payloads are intentionally never recorded.
 type ApiEntry = { id:number; at:string; method:string; endpoint:string; status:number|string; durationMs:number };
-declare global { interface Window { __casinoApiMonitor?: { entries:ApiEntry[]; nextId:number; push:(entry:Omit<ApiEntry,'id'>)=>void; clear:()=>void } } }
+declare global { interface Window { __casinoApiMonitor?: { entries:Array<{id:number;at:string;method:string;endpoint:string;status:number|string;durationMs:number}>; nextId:number; push:(entry:{at:string;method:string;endpoint:string;status:number|string;durationMs:number})=>void; clear:()=>void } } }
 
 if (typeof window !== 'undefined' && !window.__casinoApiMonitor) {
   const state = {
