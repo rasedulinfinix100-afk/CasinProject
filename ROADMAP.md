@@ -551,3 +551,12 @@ This section is the authoritative status correction for the earlier Deposit Admi
 - [x] Inspect GitHub Actions Run #250 logs after the first receiver-copy implementation; the build caught a missing closing angle bracket on the Deposit amount form.
 - [x] Correct the JSX form opening tag in commit `5f4efda4afe0a3e9c33dc2a6e7172d095ed0d43b`.
 - [ ] Run #254 for the corrected latest commit is queued/pending; wait for build, static artifact verification and Pages deploy to complete before calling this update live.
+
+
+### Deposit palette correction — 2026-12-09
+- [x] Re-check the canonical global stylesheet `styles/global.css` against the latest Deposit screenshot.
+- [x] Confirm the site's actual foundation palette: background `#080F1D`; primary panel `#111C2E`; secondary panel `#18263B`; input `#0B1525`; primary cyan `#38BDF8`; accent cyan `#168FC4`; brighter cyan highlight `#55CCF7`; muted text `#94A3B8`; main text `#F1F5F9`; border `rgba(186,205,229,.16)`.
+- [x] Identify that the Deposit page had a later charcoal/green override (`#202626`, `#2b3332`, `#28d98a`) that contradicted the canonical palette, despite earlier roadmap notes claiming palette alignment.
+- [x] Append a final scoped palette override to `components/wallet/DepositPage.css` to restore navy surfaces and cyan accents for method selection, bonus, CTA, guidance, receiver-copy, modals and status styling while retaining the compact sizing.
+- [ ] Verify the new navy/cyan Deposit rendering on Android Chrome after successful Pages deployment.
+- [ ] Run visual checks at 320px, 360px, 390px and desktop; confirm bottom navigation safe-area spacing and text contrast.
