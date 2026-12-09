@@ -1,6 +1,6 @@
 # CasinProject — Master Roadmap
 
-Last reviewed: 2026-12-09 (full roadmap reconciliation; Deposit implementation and Run #241 deployment verified)
+Last reviewed: 2026-12-09 (Deposit request verified; submit confirmation flow and local PNG logo handling updated; deployment pending)
 Repository: https://github.com/rasedulinfinix100-afk/CasinProject
 Primary branch: `main`
 
@@ -614,12 +614,14 @@ This section is the authoritative status correction for the earlier Deposit Admi
 
 ### Payment method logo assets
 - [x] Add separate local paths under `public/images/payment-methods/` for bKash, Nagad, Rocket and upay.
-- [x] Add per-provider official website references and published image URLs in `METHOD_BRANDS` and document all URLs/paths in `public/images/payment-methods/README.md`.
-- [x] Resolve logos by method code or visible method name so legacy method codes do not prevent the matching provider logo from appearing.
-- [x] Add remote logo image rendering with local SVG fallback for the GitHub Pages static site.
-- [ ] Replace local wordmark fallbacks with provider-authorized official logo master files when supplied/approved. Current external image files are served by a third-party checkout-logo collection, not directly by provider official domains; do not describe them as official source artwork.
-- [ ] Extend Admin payment-method configuration with editable logo URL and local asset path for future providers; ensure the player config reads those fields from the backend.
-- [ ] Add and test future provider logos using the same `public/images/payment-methods/{provider}.svg` convention.
+- [x] Register separate local PNG paths, official provider website references and text fallbacks for bKash, Nagad, Rocket and upay in `METHOD_BRANDS`.
+- [x] Render payment logos from local `public/images/payment-methods/{provider}.png` paths only; remove third-party remote image requests from the player Deposit cards.
+- [x] Apply the GitHub Pages `/CasinProject` base path to local logo URLs.
+- [x] Fall back to the payment method's text mark if a PNG is not present or fails to load, so missing artwork does not show a broken-image icon.
+- [ ] Add/replace the four actual PNG artwork files at their registered local paths; the owner will supply/update these assets later.
+- [ ] Confirm the final PNG artwork is provider-authorized and visually correct before marking the assets complete.
+- [ ] Extend Admin payment-method configuration with editable logo URL/local asset path for future providers only if that feature is later requested; current logos are frontend-local configuration.
+- [ ] Add and test future provider PNG logos using the same `public/images/payment-methods/{provider}.png` convention.
 
 ### Deployment
 - [ ] Verify GitHub Actions build, TypeScript checks, static artifact checks and Pages deployment for the latest Deposit confirmation and logo commits.
