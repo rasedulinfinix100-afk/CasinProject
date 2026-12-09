@@ -1,0 +1,46 @@
+.transactions-page{min-height:100svh;padding-bottom:calc(82px + env(safe-area-inset-bottom));background:#080F1D;color:#F1F5F9;font-family:'DM Sans',sans-serif}
+.transactions-page *{box-sizing:border-box}
+.transactions-topbar{height:50px;position:sticky;top:0;z-index:30;display:grid;grid-template-columns:34px 1fr 34px;align-items:center;padding:0 12px;background:rgba(8,15,29,.97);border-bottom:1px solid rgba(186,205,229,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.transactions-topbar h1{margin:0;text-align:center;font:700 15px 'Space Grotesk',sans-serif;color:#F1F5F9}
+.transactions-back,.transactions-refresh{width:30px;height:30px;display:grid;place-items:center;border:1px solid rgba(186,205,229,.14);border-radius:8px;background:#111C2E;color:#55CCF7;text-decoration:none;font-size:22px;line-height:1}
+.transactions-refresh{font-size:18px;cursor:pointer}
+.transactions-content{width:min(100%,560px);margin:0 auto;padding:17px 12px 24px}
+.transactions-heading{margin:0 2px 16px}
+.transactions-kicker{color:#38BDF8;font-size:9px;font-weight:700;letter-spacing:1.5px}
+.transactions-heading h2{margin:5px 0 3px;font:700 20px 'Space Grotesk',sans-serif;color:#F1F5F9}
+.transactions-heading p{margin:0;color:#94A3B8;font-size:11px}
+.transactions-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:13px}
+.transactions-tabs button{min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid rgba(186,205,229,.16);border-radius:10px;background:#111C2E;color:#B8C8DA;font:600 13px 'DM Sans',sans-serif;cursor:pointer}
+.transactions-tabs button.active{border-color:#38BDF8;background:#122A40;color:#55CCF7;box-shadow:inset 0 0 0 1px rgba(56,189,248,.12)}
+.transactions-tab-icon{width:22px;height:22px;display:grid;place-items:center;border-radius:7px;background:#0B1525;color:#55CCF7;font-size:17px}
+.transactions-list{overflow:hidden;border:1px solid rgba(186,205,229,.15);border-radius:12px;background:#111C2E}
+.transactions-list-head{min-height:43px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid rgba(186,205,229,.12)}
+.transactions-list-head h3{margin:0;color:#E6EEF8;font-size:12px;font-weight:700}
+.transactions-list-head>span{color:#94A3B8;font-size:9px}
+.transaction-item{min-width:0;padding:12px 10px;display:flex;align-items:flex-start;gap:9px;border-bottom:1px solid rgba(186,205,229,.08)}
+.transaction-item:last-child{border-bottom:0}
+.transaction-type-icon{width:31px;height:31px;flex:0 0 31px;display:grid;place-items:center;border-radius:9px;background:#0D2637;color:#55CCF7;font-size:18px;font-weight:700}
+.transaction-type-icon.withdrawal{background:#2A2030;color:#D4A5F7}
+.transaction-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.transaction-title-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.transaction-title-row>strong{color:#F1F5F9;font-size:11px}
+.transaction-main p{margin:0;color:#B8C8DA;font-size:10px}
+.transaction-main time{color:#8294AA;font-size:9px}
+.transaction-status{padding:3px 6px;border-radius:5px;background:#26384B;color:#C3D2E1;font-size:8px;font-weight:700}
+.transaction-status.approved,.transaction-status.paid_out{background:rgba(56,189,248,.13);color:#7DD3FC}
+.transaction-status.rejected{background:rgba(248,113,113,.12);color:#FCA5A5}
+.transaction-status.pending{background:rgba(251,191,36,.10);color:#FCD34D}
+.transaction-reason,.transaction-reference,.transaction-bonus{overflow-wrap:anywhere;color:#94A3B8;font-size:9px}
+.transaction-reason{color:#FCA5A5}
+.transaction-bonus{color:#7DD3FC}
+.transaction-amount{flex:0 0 auto;padding-top:1px;color:#7DD3FC;font:700 11px 'Space Grotesk',sans-serif;white-space:nowrap}
+.transactions-state,.transactions-empty{min-height:170px;padding:24px 15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:#94A3B8;font-size:11px}
+.transactions-spinner{width:20px;height:20px;border:2px solid rgba(56,189,248,.2);border-top-color:#38BDF8;border-radius:50%;animation:txspin .8s linear infinite}
+.transactions-error strong,.transactions-empty strong{color:#E2EAF4;font-size:12px}
+.transactions-error p,.transactions-empty p{max-width:270px;margin:0;color:#94A3B8;font-size:10px;line-height:1.5}
+.transactions-error button{min-height:32px;padding:0 13px;border:1px solid rgba(56,189,248,.4);border-radius:7px;background:#122A40;color:#55CCF7;font-size:10px}
+.transactions-empty-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:#0B1525;color:#55CCF7;font-size:24px}
+.transactions-note{margin:10px 2px;color:#71849A;font-size:9px;text-align:center}
+@keyframes txspin{to{transform:rotate(360deg)}}
+@media(min-width:560px){.transactions-content{padding-top:24px}.transactions-item{padding:14px}}
+@media(prefers-reduced-motion:reduce){.transactions-spinner{animation:none}}
