@@ -1603,3 +1603,24 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Preserved the success screen's 3.6-second display duration and existing Transaction ID display.
 - [x] Removed unused intermediate verification spinner CSS.
 - [ ] Verify on mobile: Submit -> Processing -> animated success tick, with no Verify Your Transaction spinner/text in between.
+
+
+## Withdrawal Auto-Rejection & Deposit-wise Turnover Details — 2026-12-10
+
+- [x] Remove the frontend-only turnover lock from Withdrawal submit validation; users can enter and submit a valid amount while turnover is incomplete.
+- [x] Keep method availability, account-number validation, configured min/max, user withdrawal block and available-balance checks enforced.
+- [x] Update the authoritative `withdrawal_create_request` RPC: lock the user's wallet row, re-read active/queued deposit turnover and active referral-transfer turnover, then create either `Pending` or `Rejected` in one transaction.
+- [x] Automatically rejected requests are inserted as `Rejected` with an explanatory reason; no pending reservation or wallet debit is created.
+- [x] Preserve idempotency and the existing Admin review flow. Admin approval continues to re-check deposit turnover and referral-turnover trigger protection before debit.
+- [x] Add a distinct `withdrawal_auto_rejected` notification type with a same-site **See Turnover** deep link; retain existing notifications for Admin-reviewed status changes.
+- [x] Add authenticated `withdrawal_player_turnover_details` RPC and `turnover_details` action to `withdrawal-api`; records are scoped to the authenticated user on the server.
+- [x] Add `/User/Wallets/Turnover/` page showing per-deposit Required, Completed, Remaining, multiplier, status and FIFO order, plus aggregate totals.
+- [x] Preserve Sequential FIFO: oldest Active turnover is processed first; next Queued turnover activates only after the previous record completes or is cleared. No carry-forward of excess net loss was introduced.
+- [x] Serialize withdrawal decisions with deposit approval and turnover event processing using the same per-user wallet row lock.
+- [x] Apply database changes only to Central User System project `fvoufgrczbtjryguyekk`; protected project `vdmvgafybznsdyfartfo` and Gaming project `gnmvuqanexrsrppiyuu` were not modified.
+- [x] Rollback-only SQL assertion passed for auto-rejection status, zero reserved amount, unchanged wallet balance and notification deep link.
+- [x] Read-only turnover details RPC check returned each user's deposit-specific snapshots and FIFO states.
+- [ ] Verify the new Withdrawal submit flow, Notification link and Turnover Details page in a real browser after GitHub Pages deployment.
+- [ ] Browser-test the normal Pending path after all deposit and referral turnover requirements are complete, then verify Admin approval/debit and payout.
+- [ ] Browser-test auto-Rejected path with incomplete turnover and confirm Wallet Balance/Available Balance remain unchanged.
+- [ ] Confirm the Pages workflow for the latest `main` commit completes successfully before declaring the new route live.
