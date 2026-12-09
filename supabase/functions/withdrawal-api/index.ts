@@ -18,6 +18,10 @@ Deno.serve(async(req:Request)=>{
    const {data,error}=await db.rpc("withdrawal_create_request",{p_user_id:user.id,p_method:String(b.method??""),p_account:String(b.account??""),p_account_name:String(b.account_name??""),p_amount:Number(b.amount),p_idempotency_key:String(b.idempotency_key??"")});
    if(error)throw error;return reply(data,201);
   }
+  if(b.action==="turnover_details"){
+   const {data,error}=await db.rpc("withdrawal_player_turnover_details",{p_user_id:user.id});
+   if(error)throw error;return reply(data);
+  }
   if(b.action==="history"){
    const {data,error}=await db.rpc("withdrawal_player_history",{p_user_id:user.id});
    if(error)throw error;return reply(data);
