@@ -66,12 +66,12 @@ export default function WithdrawalPage(){
  useEffect(()=>{void load();const {data:sub}=supabase.auth.onAuthStateChange((_e,s)=>{if(!s){clearWalletSessionCache();userIdRef.current=null;router.replace('/User/Account/login/');}});return()=>sub.subscription.unsubscribe();},[load,router]);
  const enabledMethods=useMemo(()=>config?.methods?.filter(m=>m.enabled)||[],[config]);
  const amountN=Number(amount),mobileOk=/^01[3-9]\d{8}$/.test(account.replace(/[\s-]/g,''));
- const valid=!!config?.enabled&&!config.user_blocked&&!locked&&enabledMethods.some(m=>m.code===method)&&Number.isFinite(amountN)&&amountN>=Number(config?.min_amount)&&amountN<=Number(config?.max_amount)&&amountN<=available&&mobileOk;
+ const valid=!!config?.enabled&&!config.user_blocked&&enabledMethods.some(m=>m.code===method)&&Number.isFinite(amountN)&&amountN>=Number(config?.min_amount)&&amountN<=Number(config?.max_amount)&&amountN<=available&&mobileOk;
  const choose=(id:string)=>{setMethod(id as Method);setError('');setNotice('');};
  const submit=async(e:React.FormEvent)=>{e.preventDefault();if(!valid||busy)return;setBusy(true);setError('');setNotice('');
   const {data,error:apiError}=await supabase.functions.invoke('withdrawal-api',{body:{action:'create',method,account:account.replace(/[\s-]/g,''),amount:amountN,idempotency_key:crypto.randomUUID()}});
   setBusy(false);if(apiError||data?.error){setError(data?.error||apiError?.message||'Withdrawal request failed.');return;}
-  setNotice((data?.reused?'This request was already submitted.':'Withdrawal request submitted successfully.')+(data?.transaction_id?' Transaction ID: '+data.transaction_id:''));if(userIdRef.current)markTransactionsCacheStale(userIdRef.current);setAmount('');amountRef.current='';setAccount('');
+  setNotice(data?.status==='rejected'?'This request was automatically rejected because turnover is incomplete. Open Notifications or See Turnover to review the remaining requirement.':(data?.reused?'This request was already submitted.':'Withdrawal request submitted successfully.')+(data?.transaction_id?' Transaction ID: '+data.transaction_id:''));if(userIdRef.current)markTransactionsCacheStale(userIdRef.current);setAmount('');amountRef.current='';setAccount('');
   // A successful withdrawal changes history/balance, not the admin policy.
   // Refresh only history and retain the already-loaded config to avoid a redundant config request.
   const {data:history,error:historyError}=await supabase.functions.invoke('withdrawal-api',{body:{action:'history'}});
@@ -99,7 +99,7 @@ export default function WithdrawalPage(){
     {reserved>0&&<p className="withdraw-reserved">Pending requests reserved: {fmt(reserved)}</p>}
     {config&&!config.enabled&&<div className="withdraw-policy-alert"><strong>{t('Withdrawal Temporarily Unavailable')}</strong><p>{config.disabled_reason||'Withdrawal is currently disabled. Please check again later.'}</p></div>}
     {config?.user_blocked&&<div className="withdraw-policy-alert"><strong>{t('Withdrawal Restricted')}</strong><p>{config.user_block_reason||'Your account is currently blocked from withdrawals. Please contact support.'}</p></div>}
-    {locked&&<div className="withdraw-policy-alert"><strong>{t('Withdrawal Locked')}</strong><p>{t('Complete all active or queued deposit turnover requirements before requesting a withdrawal.')}</p></div>}
+    {locked&&<div className="withdraw-policy-alert turnover-submit-info"><strong>{t('Turnover Incomplete')}</strong><p>{t('You can still submit this request. It will be automatically rejected until all deposit turnover requirements are complete.')} <Link href="/User/Wallets/Turnover/">{t('See Turnover')}</Link></p></div>}
     {loading?<p className="deposit-state">{t('Loading…')}</p>:enabledMethods.length===0?<p className="deposit-state">{t('No withdrawal methods are currently available.')}</p>:<>
      <div className="deposit-section-label">{t('Select Withdrawal Method')}</div>
      <div className="deposit-method-grid withdraw-method-grid">{cards.map(m=><DepositMethodCard key={m.id} method={m} selected={method===m.id} onSelect={choose}/>)}</div>
@@ -113,7 +113,7 @@ export default function WithdrawalPage(){
       <button className="deposit-submit" type="submit" disabled={!valid||busy}>{busy?t('Processing…'):t('Submit Withdrawal Request')} <span aria-hidden="true">↗</span></button>
      </form>
     </>}
-    <div className="deposit-guidelines"><span className="guideline-alert" aria-hidden="true">!</span><ol><li>{t('Withdrawal requests are reviewed by Admin before approval.')}</li><li>{t('Approved requests debit your wallet; Paid Out confirms the external payout was sent.')}</li><li>{t('Complete all active or queued deposit turnover requirements before requesting a withdrawal.')}</li></ol></div>
+    <div className="deposit-guidelines"><span className="guideline-alert" aria-hidden="true">!</span><ol><li>{t('Withdrawal requests are reviewed by Admin before approval.')}</li><li>{t('Approved requests debit your wallet; Paid Out confirms the external payout was sent.')}</li><li>{t('If deposit or referral turnover is incomplete, the request is recorded as Rejected automatically without reserving wallet funds.')}</li></ol></div>
    </section>
   </div><SiteFooter/>
  </main>;
