@@ -22,7 +22,7 @@ if (typeof window !== 'undefined' && !window.__casinoApiMonitor) {
       const raw = value instanceof Request ? value.url : String(value);
       const url = new URL(raw, window.location.origin);
       const path = url.pathname;
-      const isApi = path.startsWith('/api/') || /\/(functions|rest|auth|storage|realtime)\/v1\//.test(path);
+      const isApi = path.startsWith('/api/');
       return isApi ? path : null;
     } catch { return null; }
   };
