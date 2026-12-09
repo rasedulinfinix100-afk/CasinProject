@@ -29,7 +29,7 @@ Deno.serve(async(req:Request)=>{
   if(b.action==="admin_list"){
    const {data,error}=await db.rpc("withdrawal_admin_list",{
     p_admin_id:user.id,
-    p_status:["pending","approved","paid_out","rejected","all"].includes(b.status)?b.status:"pending",
+    p_status:b.search&&String(b.search).trim()?"all":(["pending","approved","paid_out","rejected","all"].includes(b.status)?b.status:"pending"),
     p_search:b.search==null?null:String(b.search).trim()
    });
    if(error)throw error;return reply(data);
