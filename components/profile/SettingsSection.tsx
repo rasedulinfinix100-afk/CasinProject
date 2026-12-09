@@ -49,7 +49,7 @@ router.replace('/User/Account/login/');
 router.refresh();
 }
 return <div className="profile-settings">
-<section className="settings-group" aria-label="Account settings"><SettingsRow icon="bell" title="Notifications" detail="Manage alerts"/><SettingsRow icon="moon" title="Do Not Disturb" detail="Coming soon"/></section>
+<section className="settings-group" aria-label="Account settings"><SettingsRow icon="moon" title="Do Not Disturb" detail="Coming soon"/></section>
 <section className="settings-group" aria-label="Security settings"><SettingsRow icon="shield" title="Security" detail="Password and sessions"/><SettingsRow icon="key" title="Change Password" detail="Update your account password" disabled={false} onClick={()=>{setError('');setSuccess('');setPasswordOpen(true);}}/></section>
 <section className="settings-group" aria-label="Preferences"><SettingsRow icon="globe" title="Language" detail="English"/><SettingsRow icon="volume" title="Sound" detail="Coming soon"/></section>
 <section className="settings-group" aria-label="Account"><SettingsRow icon="help" title="Help & Support" detail="Coming soon"/><SettingsRow icon="logout" title="Log out" detail="Sign out of your account" danger disabled={busy} onClick={()=>{setError('');setConfirmOpen(true);}}/></section>
