@@ -911,3 +911,6 @@ This owner-approved implementation supersedes the earlier Withdrawal preview-onl
 - [ ] Verify the new Edge Function returns correct results for the owner's authenticated account in browser.
 - [ ] Verify empty states, mixed chronological ordering, Deposit/Withdrawal tab switching, mobile widths 320px/360px/390px and desktop.
 - [ ] Verify GitHub Actions build and Pages deployment for the Transactions route.
+
+- [x] Store the deployed Edge Function source in repository at `supabase/functions/wallet-transactions-api/index.ts`.
+- [ ] Verify the latest main-branch build/deploy after persisting the function source.
