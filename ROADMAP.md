@@ -914,3 +914,23 @@ This owner-approved implementation supersedes the earlier Withdrawal preview-onl
 
 - [x] Store the deployed Edge Function source in repository at `supabase/functions/wallet-transactions-api/index.ts`.
 - [ ] Verify the latest main-branch build/deploy after persisting the function source.
+
+
+## Stable Wallet Transaction IDs — 2026-12-09
+
+- [x] Add a permanent human-readable Deposit ID in the format `DP` + 10 digits (example: `DP6478875486`).
+- [x] Add a permanent human-readable Withdrawal ID in the format `WD` + 10 digits (example: `WD9642796368`).
+- [x] Preserve existing UUID primary keys and all internal wallet-ledger / audit references; public transaction IDs are an additional identifier, not a replacement for UUIDs.
+- [x] Backfill IDs for existing Deposit and Withdrawal requests and enforce NOT NULL, format checks and unique indexes.
+- [x] Make transaction IDs immutable using database update triggers.
+- [x] Return transaction IDs from Deposit and Withdrawal create RPCs, including idempotent replay responses.
+- [x] Include IDs in Player Deposit history, Withdrawal history and the combined Transactions page.
+- [x] Include IDs in Admin Deposit Management and Withdrawal Management.
+- [x] Support server-side search by transaction ID in both Admin Management pages; an entered search term searches all statuses so the currently selected status filter does not hide the requested ID.
+- [x] Save the migration SQL backup before applying the migration: `supabase/backups/20261209150000_wallet_transaction_codes.backup.sql`.
+- [x] Apply migration `wallet_transaction_codes` successfully to Central Supabase Project `fvoufgrczbtjryguyekk`.
+- [x] Verify existing Deposit records have valid unique DP IDs; no existing Withdrawal requests were present at verification time.
+- [x] Verify exact Deposit ID lookup through the Admin Deposit list RPC returns the matching single request.
+- [x] Deploy updated `deposit-player-api`, `deposit-admin-review`, `withdrawal-api` and `wallet-transactions-api` with JWT verification enabled.
+- [ ] Submit a new real Deposit and Withdrawal request in browser and verify the generated ID is displayed, persists after refresh, and can be found by exact ID in the corresponding Admin Management page.
+- [ ] Verify latest GitHub Actions build and Pages deployment.
