@@ -2,6 +2,7 @@
 import {useState} from 'react';
 import {useRouter} from 'next/navigation';
 import {supabase} from '../../lib/supabase';
+import { clearWalletSessionCache } from '../wallet/WalletSessionCache';
 import SettingsRow from './SettingsRow';
 import { useLanguage } from '../LanguageProvider';
 import './SettingsSection.css';
