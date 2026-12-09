@@ -4,7 +4,8 @@ export type DepositMethod = {
   id: string;
   name: string;
   mark: string;
-  logoPath?: string;\n  logoUrl?: string;
+  logoPath?: string;
+  logoUrl?: string;
   officialUrl?: string;
 };
 
