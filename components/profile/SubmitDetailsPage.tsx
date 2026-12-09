@@ -184,13 +184,11 @@ export default function SubmitDetailsPage() {
 
         {details ? (
           <div className="details-readonly">
-            <div className="details-lock"><span>✓</span><div><strong>{t('Details submitted')}</strong><small>{t('Your information is locked and cannot be edited by your account.')}</small></div></div>
             <Detail label={t('Full Name')} value={details.full_name}/>
-            <Detail label={t('Mobile Number')} value={details.phone || phone}/>
-            <Detail label={t('Email Address')} value={details.email}/>
+            <Detail label={t('Mobile Number')} value={details.phone || phone} verified/>
+            <Detail label={t('Email Address')} value={details.email} verified/>
             <Detail label={t('Full Address')} value={details.full_address}/>
             <Detail label={t('Birth Date')} value={details.birth_date}/>
-            <p className="details-admin-note">{t('For corrections, please contact an administrator.')}</p>
           </div>
         ) : (
           <form className="details-form" onSubmit={handleSubmit}>
@@ -216,6 +214,14 @@ export default function SubmitDetailsPage() {
   );
 }
 
-function Detail({ label, value }: { label: string; value: string }) {
-  return <div className="details-value"><span>{label}</span><strong>{value || '—'}</strong></div>;
+function Detail({ label, value, verified = false }: { label: string; value: string; verified?: boolean }) {
+  return (
+    <div className="details-value">
+      <span className="details-value-label">{label}</span>
+      <div className="details-value-field">
+        <strong>{value || '—'}</strong>
+        {verified && <span className="details-verified" aria-label="Verified"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.4 12.2 2.6 14.7 2.5 16 4.7 18.2 6 17.9 8.5 19 10.7 17.6 12.8 17.4 15.3 15 16.4 13.7 18.5 11.2 18.1 9 19.2 7 17.6 4.5 17.4 3.5 15 1.4 13.7 1.8 11.2 .8 9 2.4 7 2.6 4.5 5 3.5 6.3 1.4 8.8 1.8Z"/><path d="m6 10.2 2.5 2.5 5.6-5.6"/></svg>Verified</span>}
+      </div>
+    </div>
+  );
 }
