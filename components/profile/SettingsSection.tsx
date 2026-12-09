@@ -45,8 +45,10 @@ setPasswordOpen(false);
 async function handleLogout(){
 if(busy)return;
 setBusy(true);setError('');
-const {error:signOutError}=await supabase.auth.signOut();
-if(signOutError){setError('Logout failed. Please check your connection and try again.');setBusy(false);return;}
+const {error:signOutError}=await supabase.auth.signOut({scope:'local'});
+if(signOutError){setError(signOutError.message||'Logout failed. Please try again.');setBusy(false);return;}
+clearWalletSessionCache();
+try { sessionStorage.removeItem('casino:account-cache:v1'); } catch {}
 setConfirmOpen(false);
 router.replace('/User/Account/login/');
 router.refresh();
