@@ -152,6 +152,7 @@ Primary branch: `main`
 - [ ] Implement notification preferences, DND, security/password/session controls, language and sound actions.- [x] Implement Profile Log out action using Supabase Auth `signOut()`; show a confirmation dialog, prevent duplicate clicks while processing, display a recoverable error if sign-out fails, and redirect to `/User/Account/login/` after success.
 - [ ] Verify logout and subsequent login end-to-end in a real browser, including session removal, refreshed header/footer state and protected Profile access.
 - [x] Add client-side authorization/redirect behavior for signed-out visitors to the Profile route; loading state is shown while the session is checked. (Server-side route authorization remains a separate future hardening item.)
+- [x] Center the Profile session-loading state in the available viewport and add a compact navy/cyan animated spinner with reduced-motion accommodation; frontend-only, with no additional Auth/profile requests or backend changes.
 
 ## Main Admin Panel — `/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/`
 
