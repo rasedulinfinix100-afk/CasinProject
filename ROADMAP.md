@@ -1698,3 +1698,11 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Verify deployed appearance on Android Chrome and inspect any route-specific regressions after Actions completes.
 
 - [x] Second-pass final polish: apply component-accurate typography, spacing, card, table, form and button sizing for Admin shell/dashboard/management, Profile player and wallet overview, in addition to Notification, Transactions and Referral surfaces.
+
+
+## Component-Level Frontend Redesign — 2026-12-10
+- [x] Replaced the shared payment-method card's legacy green/charcoal styling with the site's premium midnight/navy and cyan visual language.
+- [x] Standardized Deposit and Withdrawal payment-method tiles to matching dimensions, logo treatment, selection state, focus ring, borders and responsive behavior; retained the existing four-method grid and all selection handlers.
+- [x] Kept this first implementation batch CSS-only: no React state, validation, API calls, Supabase objects, wallet calculations, deposit/withdrawal rules or financial logic changed.
+- [ ] Continue the component-level redesign across Header/Footer, Login/Signup, Deposit/Withdrawal form surfaces, Transactions, Profile, Notifications and Admin pages; remove conflicting legacy styles in each component stylesheet as each page is reviewed.
+- [ ] Run a production build and inspect Android/mobile layouts after the complete redesign batch; then verify the live Pages deployment.
