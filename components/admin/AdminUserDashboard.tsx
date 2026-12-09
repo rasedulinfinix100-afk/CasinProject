@@ -1,6 +1,7 @@
 'use client';
 
-import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import type { FormEvent } from 'react';
 import AdminShell from './AdminShell';
 import { supabase } from '../../lib/supabase';
 import './AdminUserDashboard.css';
