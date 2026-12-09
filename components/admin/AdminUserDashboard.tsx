@@ -151,7 +151,7 @@ export default function AdminUserDashboard(){
       ['Game ID',detail.profile.game_id],['Mobile Number',detail.profile.phone],['Full Name',detail.profile.full_name],['Email Address',detail.profile.email],['Full Address',detail.profile.full_address],['Birth Date',detail.profile.birth_date],['Submitted At',date(detail.profile.submitted_at)],['Account Status',detail.account_status],['Lifetime Deposit',money(detail.summary.lifetime_deposit)],['Lifetime Withdrawal',money(detail.summary.lifetime_withdrawal)],['Pending Deposit',detail.summary.pending_deposit_count+' · '+money(detail.summary.pending_deposit_amount)],['Pending Withdrawal',detail.summary.pending_withdrawal_count+' · '+money(detail.summary.pending_withdrawal_amount)],['Wallet Balance',money(detail.wallet_balance)]
      ].map(([label,value])=><div className="user-detail-field" key={label}><small>{label}</small><b>{value||'—'}</b></div>)}</div>
      <div className="user-admin-actions">
-      {permissions.canEditProfile&&selected?.id!==adminUserId&&<button onClick={openEdit}>Edit Profile</button>}
+      {permissions.canEditProfile&&<button onClick={openEdit}>Edit Profile</button>}
       {permissions.canAdjustWallet&&selected?.id!==adminUserId&&<button onClick={()=>{setDirection('credit');setAdjustOpen(true);}}>Wallet Credit / Debit</button>}
       {permissions.canManageRoles&&<button onClick={()=>void loadRoles()}>Role Management</button>}
      </div>
