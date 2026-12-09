@@ -1170,3 +1170,23 @@ This owner-approved implementation supersedes the earlier Withdrawal preview-onl
 - [ ] Verify GitHub Actions build and GitHub Pages deployment for this rollback.
 - [ ] User to verify Deposit, Withdrawal, and Logout on Android after deployment.
 - [ ] Investigate the reported Logout failure separately if it persists; this rollback does not modify Supabase Auth or logout implementation.
+
+
+## Profile-Pattern Session Cache for Deposit & Withdrawal — 2026-12-09
+
+### Owner-approved behavior
+- [x] Add one shared wallet session-cache utility following the Profile cache principles: per-user sessionStorage snapshots, restore before awaiting Auth hydration, and reject snapshots belonging to a different user.
+- [x] Cache Deposit methods/config, selected method, amount display, wallet balance, Deposit history and turnover snapshot.
+- [x] Cache Withdrawal policy/method configuration, selected method, amount display, wallet balance, available/reserved balances, turnover lock and Withdrawal history.
+- [x] On a matching same-tab login session, restore the snapshot and skip repeat config/history Edge Function requests when returning to the page or refreshing.
+- [x] On the first uncached visit to each page for the authenticated user, show only centered plain “Loading” text (no spinner or loading animation) for at least 2.9 seconds while the initial API requests run.
+- [x] Keep the Deposit and Withdrawal first-visit markers separate and keyed by user ID; do not replay the Loading text when a matching page cache exists.
+- [x] Refresh the relevant page snapshot after successful Deposit/Withdrawal submission; do not cache Deposit sender/reference or Withdrawal account-number input.
+- [x] Clear both wallet snapshots and intro markers on logout/session expiry; validate the cached user ID against the current Supabase Auth session before using it.
+- [x] Preserve server-side financial validation; cached balances, turnover and policy are display snapshots only and never authorize a financial operation.
+- [x] Frontend-only implementation; no Supabase SQL, Edge Functions, API handlers, Wallet ledger, Deposit/Withdrawal processing or turnover logic changed.
+- [ ] Verify GitHub Actions build, static artifact validation and GitHub Pages deployment for the latest commit.
+- [ ] Verify on Android: first uncached entry shows centered plain Loading for 2.9 seconds; same-session return/refresh shows cached UI without repeat config/history requests.
+- [ ] Verify successful Deposit and Withdrawal submissions refresh only their required page data and update the stored snapshot.
+- [ ] Verify logout/account switch clears the wallet cache and that a different user never sees the previous user's snapshot.
+- [ ] Compare browser Network requests and confirm no duplicate config/history requests occur on same-session route returns.
