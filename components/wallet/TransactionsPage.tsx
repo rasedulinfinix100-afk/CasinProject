@@ -6,7 +6,7 @@ import SiteFooter from '../SiteFooter';
 import {supabase} from '../../lib/supabase';
 import './TransactionsPage.css';
 type Kind='deposit'|'withdrawal';
-type Tx={id:string;type:Kind;method:string;amount:number;bonus_amount:number;reference:string|null;status:string;rejection_reason:string|null;created_at:string;completed_at:string|null};
+type Tx={id:string;transaction_id:string;type:Kind;method:string;amount:number;bonus_amount:number;reference:string|null;status:string;rejection_reason:string|null;created_at:string;completed_at:string|null};
 const money=(n:number)=>'৳ '+Number(n||0).toLocaleString('en-BD',{minimumFractionDigits:2,maximumFractionDigits:2});
 const statusLabel=(s:string)=>s.replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase());
 export default function TransactionsPage(){
@@ -35,7 +35,7 @@ export default function TransactionsPage(){
     <div className="transactions-list-head"><h3>{kind==='deposit'?'Deposit History':'Withdrawal History'}</h3><span>{visible.length} records</span></div>
     {loading?<div className="transactions-state"><span className="transactions-spinner"/>Loading transactions…</div>:error?<div className="transactions-state transactions-error"><strong>Unable to load history</strong><p>{error}</p><button type="button" onClick={()=>void load()}>Try Again</button></div>:visible.length===0?<div className="transactions-empty"><span className="transactions-empty-icon">{kind==='deposit'?'↓':'↑'}</span><strong>No {kind} transactions yet</strong><p>Your {kind} records will appear here after you submit a request.</p></div>:visible.map(tx=><article className="transaction-item" key={tx.id}>
       <div className={'transaction-type-icon '+tx.type}>{tx.type==='deposit'?'↓':'↑'}</div>
-      <div className="transaction-main"><div className="transaction-title-row"><strong>{tx.type==='deposit'?'Deposit':'Withdrawal'}</strong><span className={'transaction-status '+tx.status}>{statusLabel(tx.status)}</span></div><p>{tx.method}</p><time dateTime={tx.created_at}>{new Date(tx.created_at).toLocaleString('en-BD',{dateStyle:'medium',timeStyle:'short'})}</time>{tx.rejection_reason&&<small className="transaction-reason">Reason: {tx.rejection_reason}</small>}{tx.reference&&<small className="transaction-reference">Reference: {tx.reference}</small>}{tx.bonus_amount>0&&<small className="transaction-bonus">Bonus: +{money(tx.bonus_amount)}</small>}</div>
+      <div className="transaction-main"><div className="transaction-title-row"><strong>{tx.type==='deposit'?'Deposit':'Withdrawal'}</strong><span className={'transaction-status '+tx.status}>{statusLabel(tx.status)}</span></div><p>{tx.method}</p><time dateTime={tx.created_at}>{new Date(tx.created_at).toLocaleString('en-BD',{dateStyle:'medium',timeStyle:'short'})}</time><small className="transaction-reference-id">Transaction ID: {tx.transaction_id}</small>{tx.rejection_reason&&<small className="transaction-reason">Reason: {tx.rejection_reason}</small>}{tx.reference&&<small className="transaction-reference">Reference: {tx.reference}</small>}{tx.bonus_amount>0&&<small className="transaction-bonus">Bonus: +{money(tx.bonus_amount)}</small>}</div>
       <strong className="transaction-amount">{tx.type==='withdrawal'?'−':'+'}{money(tx.amount)}</strong>
      </article>)}
    </section>
