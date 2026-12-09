@@ -31,7 +31,7 @@ export default function DepositPage(){
  const [methods,setMethods]=useState<Method[]>([]);const [selectedMethod,setSelectedMethod]=useState('');
  const [amount,setAmount]=useState('');const [reference,setReference]=useState('');const [referenceInputError,setReferenceInputError]=useState('');const [sender,setSender]=useState('');
  const [deposits,setDeposits]=useState<DepositRow[]>([]);const [turnovers,setTurnovers]=useState<Turnover[]>([]);const [balance,setBalance]=useState<number|null>(null);
- const [loading,setLoading]=useState(true);const [submitting,setSubmitting]=useState(false);const [notice,setNotice]=useState('');const [error,setError]=useState('');
+ const [loading,setLoading]=useState(true);const [firstIntro,setFirstIntro]=useState(false);const [submitting,setSubmitting]=useState(false);const [notice,setNotice]=useState('');const [error,setError]=useState('');
  const [paymentOpen,setPaymentOpen]=useState(false);const [submittedTransactionId,setSubmittedTransactionId]=useState('');const [submitStage,setSubmitStage]=useState<'idle'|'processing'|'verifying'|'success'>('idle');const [bonusOpen,setBonusOpen]=useState(false);const [copiedNumber,setCopiedNumber]=useState('');
  const selected=methods.find(m=>m.code===selectedMethod);
  const receiverNumber=selected?.receiver_number??'';
@@ -54,12 +54,12 @@ export default function DepositPage(){
   const cached=readDepositCache();const hasCache=cached?.userId===userId;
   if(hasCache&&active){setMethods(cached.methods??[]);setSelectedMethod(cached.selectedMethod??'');setAmount(cached.amount??'');setDeposits(cached.deposits??[]);setTurnovers(cached.turnovers??[]);setBalance(cached.balance??null);if(!showIntro)setLoading(false);}
   else if(active){setLoading(true);}
-  const introDelay=showIntro?new Promise<void>(resolve=>window.setTimeout(resolve,2900)):Promise.resolve();
+  const introDelay=showIntro?new Promise<void>(resolve=>{setFirstIntro(true);sessionStorage.setItem(introKey,'1');window.setTimeout(()=>{if(active)setFirstIntro(false);resolve();},2900);}):Promise.resolve();
   const [{data:config,error:configError},{data:history,error:historyError}]=await Promise.all([
    supabase.functions.invoke('deposit-player-api',{body:{action:'config'}}),
    supabase.functions.invoke('deposit-player-api',{body:{action:'history'}})
   ]);
-  await introDelay;if(showIntro)sessionStorage.setItem(introKey,'1');
+  await introDelay;
   if(!active)return;
   if(configError||!config){if(!hasCache)setError(configError?.message??'Deposit methods are unavailable.');setLoading(false);return;}
   const nextMethods=(config.methods??[]) as Method[];
@@ -77,7 +77,7 @@ export default function DepositPage(){
  const {data:authListener}=supabase.auth.onAuthStateChange((_event,session)=>{if(!session){cacheUserId.current=null;try{sessionStorage.removeItem(DEPOSIT_CACHE_KEY);sessionStorage.removeItem('casino:deposit-intro-seen:v1');}catch{}}});
  return()=>{active=false;authListener.subscription.unsubscribe();};
  },[]);
- if(loading)return <main className="deposit-page wallet-first-load"><div className="wallet-loading-content" role="status" aria-live="polite"><span className="wallet-loading-spinner" aria-hidden="true"/><strong>Loading</strong></div></main>;
+ if(firstIntro)return <main className="deposit-page wallet-first-load"><div className="wallet-loading-content" role="status" aria-live="polite"><span className="wallet-loading-spinner" aria-hidden="true"/><strong>Loading</strong></div></main>;
  const wait=(ms:number)=>new Promise(resolve=>window.setTimeout(resolve,ms));
  const submit=async(e:React.FormEvent)=>{e.preventDefault();if(!selected||!validAmount||!receiverNumber||!validReference||sender.trim().length<5||submitting)return;setSubmitting(true);setSubmitStage('processing');setError('');setNotice('');const request=supabase.functions.invoke('deposit-player-api',{body:{action:'create',method_code:selected.code,amount:numericAmount,payment_reference:normalizedReference,sender_account:sender.trim(),idempotency_key:crypto.randomUUID()}});await wait(1900);setPaymentOpen(true);setSubmitStage('verifying');const [{data,error}]=await Promise.all([request,wait(2700)]);if(error||data?.error){setError(data?.error??error?.message??'Could not create deposit request. Please try again.');setPaymentOpen(false);setSubmitStage('idle');setSubmitting(false);return;}setSubmittedTransactionId(String(data?.transaction_id||''));setSubmitStage('success');setReference('');setSender('');await refresh();await wait(2100);router.push('/');};
  const cards:DepositMethod[]=methods.map(m=>{const key=METHOD_BRANDS[m.code.toLowerCase()]?'':m.name.toLowerCase().includes('bkash')?'bkash':m.name.toLowerCase().includes('nagad')?'nagad':m.name.toLowerCase().includes('rocket')?'rocket':m.name.toLowerCase().includes('upay')?'upay':'';const brand=METHOD_BRANDS[m.code.toLowerCase()]??METHOD_BRANDS[key];return {id:m.code,name:m.name,mark:brand?.mark??m.name,logoPath:brand?.logoPath??'',officialUrl:brand?.officialUrl??''};});
