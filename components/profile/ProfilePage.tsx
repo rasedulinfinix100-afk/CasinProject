@@ -1,5 +1,8 @@
 'use client';
 
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+import { useAccountState } from '../../lib/useAccountState';
 import SiteFooter from '../SiteFooter';
 import ProfileTopBar from './ProfileTopBar';
 import PlayerCard from './PlayerCard';
@@ -11,6 +14,19 @@ import SettingsSection from './SettingsSection';
 import './ProfilePage.css';
 
 export default function ProfilePage() {
+  const router = useRouter();
+  const account = useAccountState();
+
+  useEffect(() => {
+    if (!account.loading && !account.userId) {
+      router.replace('/User/Account/login/');
+    }
+  }, [account.loading, account.userId, router]);
+
+  if (account.loading || !account.userId) {
+    return <main className="profile-page"><ProfileTopBar /><div className="profile-content" role="status">Loading your profile…</div></main>;
+  }
+
   return (
     <main className="profile-page">
       <ProfileTopBar />
