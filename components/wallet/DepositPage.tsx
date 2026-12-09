@@ -13,7 +13,7 @@ type Method={id:string;code:string;name:string;instructions:string;receiver_numb
 type DepositRow={id:string;transaction_code:string;method_name_snapshot:string;amount:number;bonus_amount_snapshot:number;payment_reference:string;status:string;rejection_reason:string|null;created_at:string;turnover?:Turnover|null};
 type Turnover={id:string;deposit_id:string;deposit_amount:number;bonus_amount:number;required_amount:number;completed_amount:number;remaining_amount:number;status:string;created_at:string};
 type DepositSnapshot={methods:Method[];selectedMethod:string;amount:string;deposits:DepositRow[];turnovers:Turnover[];balance:number|null};
-const DEPOSIT_CACHE_KEY='casino:deposit-page-cache:v1';
+const DEPOSIT_CACHE_KEY='casino:deposit-page-cache:v2';
 const PRESETS=[150,500,5000,50000];
 const METHOD_BRANDS:Record<string,{logoPath:string;officialUrl:string;mark:string}>={
  bkash:{logoPath:'/images/payment-methods/bkash.svg',officialUrl:'https://www.bkash.com/',mark:'bKash'},
