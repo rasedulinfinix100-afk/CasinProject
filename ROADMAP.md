@@ -1706,3 +1706,11 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Kept this first implementation batch CSS-only: no React state, validation, API calls, Supabase objects, wallet calculations, deposit/withdrawal rules or financial logic changed.
 - [ ] Continue the component-level redesign across Header/Footer, Login/Signup, Deposit/Withdrawal form surfaces, Transactions, Profile, Notifications and Admin pages; remove conflicting legacy styles in each component stylesheet as each page is reviewed.
 - [ ] Run a production build and inspect Android/mobile layouts after the complete redesign batch; then verify the live Pages deployment.
+
+
+## Submit Details — Read-only Form Rows & Auto Verified Badges (2026-12-10)
+- [x] After successful one-time submission, show Full Name, Mobile Number, Email Address, Full Address and Birth Date as compact read-only form-style rows.
+- [x] Automatically display green Verified badges on the submitted Mobile Number and Email Address rows whenever the saved details record is loaded; no Change buttons are shown.
+- [x] Keep the existing one-time submission lock and existing profiles read/update request behavior unchanged.
+- [x] Frontend presentation only: no database schema, SQL, RLS, Supabase function, authentication or verification-provider behavior changed. The badge represents the owner's requested post-submission UI state, not an external OTP/email-provider verification.
+- [ ] Verify the submitted and persisted read-only layout on Android Chrome after GitHub Pages deployment.
