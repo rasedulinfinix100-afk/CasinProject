@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import './WalletActions.css';
 
 export default function WalletActions() {
@@ -6,9 +7,9 @@ export default function WalletActions() {
       <button className="wallet-action wallet-action-primary" type="button" disabled aria-disabled="true">
         <span aria-hidden="true">＋</span> Deposit
       </button>
-      <button className="wallet-action wallet-action-secondary" type="button" disabled aria-disabled="true">
+      <Link className="wallet-action wallet-action-secondary" href="/User/Wallets/Withdrawal/">
         <span aria-hidden="true">↗</span> Withdraw
-      </button>
+      </Link>
     </section>
   );
 }
