@@ -331,3 +331,6 @@
 .deposit-page .deposit-presets button.no-bonus-preset{color:#7DD3FC}
 .deposit-page .deposit-presets .preset-amount{white-space:nowrap}
 @media(max-width:360px){.deposit-page .deposit-presets{gap:5px}.deposit-page .deposit-presets button{min-height:54px;padding-inline:1px;font-size:10px}}
+
+.deposit-page .deposit-presets .no-bonus-preset{min-width:0;min-height:62px;padding:8px 2px;display:flex;align-items:center;justify-content:center;border:1.5px solid #38BDF8;border-radius:7px;background:#142B40;color:#7DD3FC;font-size:11px;font-weight:700;white-space:nowrap}
+@media(max-width:360px){.deposit-page .deposit-presets .no-bonus-preset{min-height:54px;font-size:10px}}
