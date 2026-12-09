@@ -94,3 +94,30 @@
 .withdraw-page .withdraw-balance-skeleton{display:block;width:88px;height:13px;border-radius:5px;background:linear-gradient(90deg,#17263B 0%,#29435B 45%,#17263B 90%);background-size:220% 100%;animation:withdraw-balance-shimmer 1.25s ease-in-out infinite}
 @keyframes withdraw-balance-shimmer{0%{background-position:100% 0}100%{background-position:-120% 0}}
 @media(prefers-reduced-motion:reduce){.withdraw-page .withdraw-balance-skeleton{animation:none;background:#29435B}}
+
+
+/* Wallet UI consistency: exact same payment-method tile geometry as Deposit. */
+.withdraw-page .deposit-method-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:5px;
+  border:1px solid rgba(154,181,207,.14);border-radius:11px;background:#0D1726;
+}
+.withdraw-page .deposit-method-card{
+  min-height:68px;padding:5px 3px;gap:5px;
+  border:1px solid rgba(154,181,207,.14);border-radius:11px;
+  background:linear-gradient(155deg,#1A2A40,#142237);color:#F2F5F9;
+  font:650 10px/1.2 'Manrope','Noto Sans Bengali',sans-serif;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.025);
+}
+.withdraw-page .deposit-method-card:hover{border-color:rgba(112,198,226,.42);background:linear-gradient(155deg,#1D344A,#172A40)}
+.withdraw-page .deposit-method-card.selected{
+  border:1.5px solid #70C6E2;
+  background:linear-gradient(145deg,rgba(35,83,108,.78),rgba(19,48,69,.96));
+  box-shadow:inset 0 0 0 1px rgba(112,198,226,.12),0 0 0 2px rgba(112,198,226,.08);
+}
+.withdraw-page .deposit-method-mark{height:26px;border-radius:7px;background:#fff;overflow:hidden}
+.withdraw-page .deposit-method-mark img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;background:#fff;padding:0}
+.withdraw-page .deposit-method-name{font-size:10px;font-weight:700;color:#E8F0F7}
+.withdraw-page .deposit-method-check{top:3px;right:3px;width:15px;height:15px;background:#70C6E2;color:#071521}
+@media(min-width:560px){.withdraw-page .deposit-method-card{min-height:82px}.withdraw-page .deposit-method-mark{height:31px}}
+@media(max-width:390px){.withdraw-page .deposit-method-card{min-height:64px;gap:5px;padding:5px 3px}.withdraw-page .deposit-method-mark{height:24px}.withdraw-page .deposit-method-name{font-size:9px}}
+@media(max-width:320px){.withdraw-page .deposit-method-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.withdraw-page .deposit-method-card{min-height:68px}}
