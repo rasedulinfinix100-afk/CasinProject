@@ -1301,31 +1301,6 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Verify Withdrawal balance/history cache updates after submit; if history refresh fails, preserve the successful server submission notice and report refresh failure without replaying the create action.
 
 
-## Temporary Admin API Monitor — 2026-12-09
-
-- [x] Add a browser-side API request monitor bootstrap at the root so it observes API traffic during same-tab navigation.
-- [x] Capture Fetch and XMLHttpRequest API requests for Supabase REST/Auth/Functions/Realtime/Storage endpoints and same-origin `/api/` routes.
-- [x] Record only timestamp, HTTP method, endpoint pathname (without query string), status and duration; never record headers, tokens, passwords, request bodies or response payloads.
-- [x] Keep a maximum of 250 entries in current-tab memory only; reload clears the temporary log. No database, Supabase SQL, Edge Function, financial API or backend logging changes.
-- [x] Add a compact mobile-friendly Admin Panel page with All / 2xx / Other filters, summary counts, copy and clear actions.
-- [x] Protect the monitor route using the existing Admin user-management authorization check; add the route to Admin navigation.
-- [ ] Verify TypeScript/static build and GitHub Pages deployment.
-- [ ] Android test: open API Monitor, navigate to player pages and return; confirm requests appear and counts match the actual page navigation.
-- [ ] Verify monitor captures API calls from both fetch and XMLHttpRequest without exposing sensitive data; confirm reload clears the log.
-
-
-### API Monitor build correction — 2026-12-09
-
-- [x] GitHub Actions Run #584 exposed a TypeScript global Window declaration conflict between the monitor bootstrap and Admin page.
-- [x] Align both `window.__casinoApiMonitor` declarations to the same shared shape; no runtime monitoring behavior or backend code changed.
-- [x] GitHub Actions Run #586 exposed an implicit-`any` TypeScript error for `this` in the XMLHttpRequest `open()` wrapper.
-- [x] Add an explicit `XMLHttpRequest` `this` annotation and use a typed request reference; request capture behavior remains unchanged.
-- [x] GitHub Actions Run #587 then identified that the monitor endpoint helper returns `string | null`; update the XHR metadata type to accept the nullable endpoint.
-- [x] GitHub Actions Run #590 identified a second implicit-`any` `this` in the XMLHttpRequest `send()` wrapper; add the explicit `XMLHttpRequest` `this` annotation.
-- [x] GitHub Actions Run #591 identified an incompatible variadic `apply()` argument type for `XMLHttpRequest.send`; use its declared optional body signature and call the original method with that body.
-- [ ] Verify the next GitHub Actions build and Pages deployment after this correction.
-
-
 ## Login Success Redirect to Main Page — 2026-12-09
 
 - [x] After the existing `auth-account-login` Edge Function succeeds and Supabase Auth session is established with `setSession`, navigate the user to the site root using Next.js router navigation.
@@ -1336,65 +1311,10 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Browser-test mobile-number login and Game ID login; confirm both establish a session and redirect to the Main Page, then refresh and verify the session remains active.
 
 
-## API Monitor Fetch Hook Initialization Order Fix — 2026-12-09
+## Temporary API Monitor Removed — 2026-12-09
 
-- [x] Investigate the owner's Android screenshot showing Total API Calls = 0 after navigating through app pages.
-- [x] Identify that Supabase client modules are imported before the API Monitor bootstrap in the root layout, allowing the client to retain the original fetch reference before monitoring is installed.
-- [x] Move the API Monitor bootstrap import ahead of modules that initialize the Supabase client so the monitor wrapper is installed first.
-- [x] Frontend-only import-order correction in `app/layout.tsx`; no API payloads, request frequency, Supabase SQL, Auth, Edge Functions, wallet, deposit, withdrawal or financial logic changed.
-- [ ] Verify GitHub Actions build and GitHub Pages deployment.
-- [ ] Android test: clear API Monitor, navigate to Profile and other player pages, return to Monitor and confirm Supabase API calls are captured with method, endpoint, status and duration.
-- [ ] Confirm logout/login and same-session cache behavior separately; zero requests on a valid fresh-cache return can be expected, but first uncached data loads must be recorded.
-
-
-## Reliable Local Logout — 2026-12-09
-
-- [x] Change Profile logout from Supabase default/global sign-out to `supabase.auth.signOut({ scope: 'local' })`, so clearing the current device's session does not depend on a remote refresh-token revocation request succeeding.
-- [x] After successful local sign-out, clear the existing wallet page snapshots, intro markers and stale markers via `clearWalletSessionCache()`.
-- [x] Explicitly clear the cached account identity key `casino:account-cache:v1`, then navigate to the Login route and refresh the App Router.
-- [x] Keep logout errors visible if the local Auth SDK operation itself fails; do not claim success before it resolves.
-- [x] Frontend-only change in `components/profile/SettingsSection.tsx`; no Supabase SQL, Auth configuration, Edge Functions, financial APIs, wallet ledger, deposit/withdrawal processing or turnover logic changed.
-- [ ] Verify TypeScript/static build and GitHub Pages deployment.
-- [ ] Android test: logout while online, logout with unstable/offline network, confirm Login route appears and session stays signed out after refresh/reopen.
-- [ ] Verify another browser/device session behavior separately; local sign-out intentionally does not revoke sessions on other devices.
-
-
-### Logout build failure correction — 2026-12-09
-
-- [x] GitHub Actions Runs #599 and #600 failed at TypeScript validation because `clearWalletSessionCache` was called without importing it in `components/profile/SettingsSection.tsx`.
-- [x] Add the named import from the existing `components/wallet/WalletSessionCache.ts` utility; no new cache behavior or backend request is introduced.
-- [ ] Re-run TypeScript/static build and verify GitHub Pages deployment.
-
-
-## Logout Handles Missing Auth Session — 2026-12-09
-
-- [x] Diagnose Android screenshot showing Supabase `Auth session missing!` during logout.
-- [x] Treat the expected `AuthSessionMissingError` from local sign-out as an already-ended local session; continue clearing wallet/account caches and redirecting to Login.
-- [x] Continue showing other unexpected sign-out errors instead of hiding them.
-- [x] Frontend-only change; no Supabase SQL, Auth configuration, Edge Functions or financial logic changed.
-- [ ] Verify TypeScript/static build and GitHub Pages deployment.
-- [ ] Android test repeated logout with both active and already-missing sessions.
-
-
-## API Monitor Direct Supabase Fetch Instrumentation — 2026-12-09
-
-- [x] Investigate persistent zero API calls after bootstrap initialization-order changes.
-- [x] Instrument Supabase JS client through its `global.fetch` option so database, Auth, Storage, Realtime and Edge Function fetch calls are recorded at the client boundary.
-- [x] Restrict the bootstrap's global fetch wrapper to same-origin `/api/` requests to avoid duplicate Supabase entries.
-- [x] Continue recording only endpoint pathname, method, status, timestamp and duration; no headers, token, query string, body or response data.
-- [ ] Verify TypeScript/static build and GitHub Pages deployment.
-- [ ] Android test: clear monitor, visit Profile/Deposit/Withdrawal/Notifications, return and verify Supabase requests are listed once each.
-
-
-### API Monitor matcher build correction — 2026-12-09
-
-- [x] Runs #605 and #608 failed because the endpoint regular expression in `lib/supabase.ts` contained over-escaped slash delimiters and caused a TypeScript/webpack parse error.
-- [x] Replace the regex with a simple pathname segment inclusion check for Supabase API service paths.
-- [ ] Verify production build and Pages deployment.
-
-
-### API Monitor global type declaration correction — 2026-12-09
-
-- [x] Run #609 compiled JavaScript but failed TypeScript because `Window.__casinoApiMonitor` was declared with incompatible entry/push types in `lib/supabase.ts` and `components/admin/ApiMonitorBootstrap.tsx`.
-- [x] Align the bootstrap Window declaration to the same structural entry and push signature used by the Supabase client instrumentation.
-- [ ] Verify typecheck/build and GitHub Pages deployment.
+- [x] Remove the temporary Admin API Monitor route, navigation item, page, styles and root bootstrap.
+- [x] Restore `lib/supabase.ts` to the standard Supabase client configuration without monitor-specific fetch instrumentation.
+- [x] Remove temporary API Monitor troubleshooting notes; preserve unrelated roadmap history and all other project tasks.
+- [x] No Supabase SQL, Auth settings, Edge Functions, wallet, deposit/withdrawal or financial logic changed.
+- [ ] Verify GitHub Actions build and GitHub Pages deployment after removal.
