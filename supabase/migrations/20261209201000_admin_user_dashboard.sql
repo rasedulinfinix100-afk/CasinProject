@@ -244,6 +244,7 @@ AS $$
 DECLARE v_balance numeric(14,2);v_after numeric(14,2);v_reference uuid:=gen_random_uuid();
   v_existing public.wallet_ledger%ROWTYPE;v_type text;
 BEGIN
+  v_type:=CASE WHEN p_direction='credit' THEN 'admin_credit' ELSE 'admin_debit' END;
   IF NOT public.admin_user_has_permission(p_admin_id,'financial_adjust') THEN
     RAISE EXCEPTION 'Financial adjustment permission required' USING ERRCODE='42501';
   END IF;
@@ -257,7 +258,7 @@ BEGIN
   SELECT * INTO v_existing FROM public.wallet_ledger WHERE idempotency_key='admin-adjustment:'||p_idempotency_key;
   IF FOUND THEN
     IF v_existing.user_id<>p_target_user_id OR v_existing.amount<>p_amount
-      OR v_existing.entry_type<>CASE WHEN p_direction='credit' THEN 'admin_credit' ELSE 'admin_debit' END THEN
+      OR v_existing.entry_type<>v_type THEN
       RAISE EXCEPTION 'Idempotency key reused with different adjustment details' USING ERRCODE='23505';
     END IF;
     RETURN jsonb_build_object('adjusted',true,'already_applied',true,
@@ -274,7 +275,6 @@ BEGIN
   END IF;
   v_after:=CASE WHEN p_direction='credit' THEN v_balance+p_amount ELSE v_balance-p_amount END;
   UPDATE public.wallet_accounts SET balance=v_after,updated_at=now() WHERE user_id=p_target_user_id;
-  v_type:=CASE WHEN p_direction='credit' THEN 'admin_credit' ELSE 'admin_debit' END;
   INSERT INTO public.wallet_ledger(user_id,entry_type,amount,balance_after,reference_type,reference_id,idempotency_key,description,created_by)
     VALUES(p_target_user_id,v_type,p_amount,v_after,'admin_adjustment',v_reference,
       'admin-adjustment:'||p_idempotency_key,trim(p_reason),p_admin_id);
