@@ -75,6 +75,7 @@ Deno.serve(async (req: Request) => {
         p_amount: Number(body.amount),
         p_reason: String(body.reason ?? "").slice(0, 500),
         p_idempotency_key: String(body.idempotency_key ?? ""),
+        p_category: ["deposit_adjustment", "withdrawal_adjustment", "wallet_adjustment"].includes(body.category) ? body.category : "wallet_adjustment",
       }));
     }
     if (action === "roles_list") return reply(await call("admin_user_roles_list"));
