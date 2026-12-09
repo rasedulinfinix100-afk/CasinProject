@@ -1,6 +1,6 @@
 # CasinProject — Master Roadmap
 
-Last reviewed: 2026-12-09 (Withdrawal player/admin frontend scaffolds added; backend intentionally pending separate Gaming/Financial project)
+Last reviewed: 2026-12-09 (Owner confirmed: finish User Profile/Identity and existing user/account functions in the current Supabase project first; no Project 2 work or Lottery project)
 Repository: https://github.com/rasedulinfinix100-afk/CasinProject
 Primary branch: `main`
 
@@ -11,10 +11,11 @@ Primary branch: `main`
 - Hosting: GitHub Pages using Next.js static export (`output: 'export'`) with repository `basePath`; server-only Next.js features are not used on GitHub Pages. Backend operations use Supabase Edge Functions.
 - Backend: Supabase Edge Functions; each function entrypoint is named `index.ts`.
 - Supabase Project 1 (Central User System): `fvoufgrczbtjryguyekk` — confirmed by the project owner on 2026-12-09.
-- Supabase Project 2 (Gaming System): separate project; not yet connected/identified.
-- Central User System owns only Auth, user identity, Game ID, user profile, account details and profile/account-management functions. Do not implement new Gaming/Financial functions in this project.
-- Separate Gaming/Financial Supabase Project (Project 2, to be connected later) will own game registry/configuration, rounds, bets, results, game sessions, wallet, ledger, deposits, withdrawals, turnover and all gaming/financial administration.
-- A permanent secure server-to-server Bridge will later connect Project 2 to the Central User System for identity validation/mapping and minimum-necessary data exchange. Do not start Bridge implementation until the owner explicitly schedules that phase.
+- There is **no Lottery Project** in this CasinProject architecture. Do not refer to or assume a separate Lottery project exists.
+- The only currently identified Supabase project is the owner's existing Central User System: `fvoufgrczbtjryguyekk`.
+- Current priority: complete and verify User Profile, identity, Game ID, signup/login, session and account-management functions using the existing Supabase project and its existing approved functions.
+- A separate Gaming/Financial Supabase Project 2 is a future possibility for the game/financial phase; it is **not to be created, connected, configured or worked on now**. Revisit it only after the current User Profile/Identity and existing user/account-function work is complete and the owner explicitly starts the game-build phase.
+- Do not start a Bridge now. Any future cross-project Bridge must be separately designed and explicitly authorized after Project 2 exists.
 - Existing financial/deposit objects and functions currently observed in Project 1 are legacy/current-state artifacts. Their presence does not make Project 1 the intended owner of future Gaming/Financial functionality. Do not modify, migrate, delete, redeploy or extend them as part of the current Profile work.
 - Never expose Supabase secret/service-role keys in browser code or client-side environment variables.
 - All GitHub changes go directly to `main`; do not create branches.
@@ -37,7 +38,7 @@ Primary branch: `main`
 - [x] Add a branded App Router not-found page intended for static export as `404.html`.
 - [ ] Verify generated `out/404.html` and live custom 404 response (not yet proven).\n- [x] Change Pages workflow concurrency to queue deployments (`cancel-in-progress: false`) so new commits do not cancel an active publish.\n- [ ] Verify queued deployment behavior and public 404 response after deployment.
 - [x] Confirm Supabase Project 1: `fvoufgrczbtjryguyekk`.
-- [ ] Identify/connect the separate Supabase Gaming Project 2.
+- [ ] Finish the current Supabase User Profile/Identity and existing account-function work before considering any separate Gaming/Financial project.
 - [ ] Add final deployment smoke test against the public Pages URL.
 
 ## Design System Audit — Global Color, Typography & Sizing
@@ -637,7 +638,7 @@ This section is the authoritative status correction for the earlier Deposit Admi
 - [x] Show an inline validation message and disable Submit Deposit Request until the reference is valid.
 - [x] Send the normalized uppercase reference to the existing `deposit-player-api` create action.
 - [x] Keep the existing backend duplicate-reference protection unchanged; backend remains authoritative and must reject a previously used transaction reference.
-- [x] Keep this change limited to `components/wallet/DepositPage.tsx` and this roadmap; no Supabase schema, RPC, Edge Function, wallet, ledger or Lottery changes were made.
+- [x] Keep this change limited to `components/wallet/DepositPage.tsx` and this roadmap; no Supabase schema, RPC, Edge Function, wallet, ledger or changes to any separate Lottery project (none exists in this project architecture) were made.
 - [ ] Verify duplicate-reference rejection against the live backend using a safe test reference without creating or retaining an unintended real deposit.
 - [ ] Browser-test lowercase auto-uppercase, Bangla rejection, invalid characters, 5-character rejection, 6-character acceptance and 120-character limit on Android Chrome.
 - [ ] Verify GitHub Actions build and Pages deployment for the latest commit before considering the change live.
@@ -674,8 +675,8 @@ This section supersedes any conflicting future-architecture statements in older 
 
 ### Important current-state distinction
 - Read-only inspection on 2026-12-09 found financial/deposit tables and deposit-related Edge Functions present in Central User Project 1. This is a description of the observed current state only; it does not change the intended architecture above.
-- The historical Deposit implementation, real transaction verification and related roadmap entries remain documented for traceability. They are paused/out of scope for the current Profile-only workstream.
-- No Gaming/Financial Project 2 connection or Bridge implementation is authorized by this roadmap correction.
+- The historical Deposit implementation, real transaction verification and related roadmap entries remain documented for traceability; they do not change the current priority to finish User Profile/Identity first.
+- Project 2 creation/connection/configuration/work and Bridge implementation are explicitly deferred; no separate Lottery project exists.
 - Roadmap correction only: no application source, Supabase schema, SQL, Edge Function, deployment, financial record or existing Auth/Profile function was changed by this documentation update.
 
 
@@ -722,4 +723,16 @@ This section supersedes any conflicting future-architecture statements in older 
 - [ ] Implement atomic approval/rejection, immutable wallet ledger entries, idempotency, concurrency protection, withdrawal-lock enforcement and complete audit records before enabling actions.
 - [ ] Test role isolation, cross-user data protection, duplicate approvals, concurrent reviews and ledger reconciliation.
 
-**Scope / safety:** This authorized implementation created frontend-only routes/components/styles and navigation in the GitHub repository. It did not call Supabase, create a withdrawal request, read or write financial records, add SQL/migrations, deploy Edge Functions, or modify Central User Project 1 / protected Lottery project / Gaming Project 2. The Admin page currently uses the existing general AdminShell preview mode and contains no live data or financial controls; it must receive a separate secure Gaming/Financial authorization integration before production use.
+**Scope / safety:** This authorized implementation created frontend-only routes/components/styles and navigation in the GitHub repository. It did not call Supabase, create a withdrawal request, read or write financial records, add SQL/migrations, deploy Edge Functions, or modify the current Central User Supabase project; no separate Lottery project exists and no Gaming/Financial Project 2 was created or modified. The Admin page currently uses the existing general AdminShell preview mode and contains no live data or financial controls; it must receive a separate secure Gaming/Financial authorization integration before production use.
+
+
+## Owner Priority Confirmation — 2026-12-09
+
+- [x] Correct the roadmap: this CasinProject has **no separate Lottery Project**. Remove any implication that a protected Lottery project exists; older historical notes mentioning “Lottery” are not a project dependency.
+- [x] Confirm the current and only identified Supabase project is Central User System `fvoufgrczbtjryguyekk`.
+- [x] Record the owner's explicit priority: complete User Profile, identity, Game ID, signup/login, session and existing user/account-management functions in the current Supabase project first.
+- [x] Record that no work is to be done on Gaming/Financial Supabase Project 2 at this time. Do not create, connect, configure, migrate to or implement anything in Project 2 now.
+- [ ] Continue read-only audit and complete the remaining approved User Profile/Identity and existing account-function requirements in the current Supabase project.
+- [ ] After that work is complete, wait for the owner's explicit direction to begin game build and reassess the architecture then. Only consider creating a separate Gaming/Financial project if the later approved game architecture requires it.
+- [x] Keep Withdrawal Player/Admin pages as frontend-only preview scaffolds; no live withdrawal/backend work is in scope now.
+- **Safety / scope:** This roadmap correction changes documentation only. No Supabase project, schema, SQL, migration, Edge Function, Auth/Profile function, financial data, or deployment configuration was modified by this roadmap update.
