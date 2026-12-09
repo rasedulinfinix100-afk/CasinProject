@@ -1480,5 +1480,6 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Return configured Deposit logos from `deposit-player-api` and render them on the Deposit page, retaining existing branded SVG fallbacks.
 - [x] Add Withdrawal Admin per-method URL/local-path inputs, preview and dedicated audited save action.
 - [x] Return configured Withdrawal logos to both Admin settings and Player config; render them on the Withdrawal page, retaining existing branded SVG fallbacks.
-- [ ] Verify GitHub Pages build/deploy and browser-level Deposit/Withdrawal logo rendering with both URL and local path examples.
+- [x] GitHub Pages production build and deploy passed (Actions run #687; commit `2d74605729f89cb6cdc5fd2dca5d9c488aac9c32`).
+- [ ] Browser-level Admin save and Player rendering checks with real logo URL and `public/images/...` examples.
 - Scope safeguard: no wallet balance, deposit/withdrawal processing, bonus, turnover, or payout logic changed.
