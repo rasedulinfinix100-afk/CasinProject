@@ -592,3 +592,35 @@ This section is the authoritative status correction for the earlier Deposit Admi
 - [x] Remove the literal visible `\n` text accidentally inserted between the Receiver Number field and Player Payment Instructions label; restore a real JSX line break.
 - [ ] Verify the displayed example number is accepted by the Admin form and saved by the server; verify malformed numbers are rejected.
 - [ ] Re-run GitHub Actions build/type-check/artifact checks and confirm Pages deploy after this fix.
+
+
+## Deposit Submit Confirmation Flow & Payment Logos — 2026-12-09
+
+### Verified real deposit
+- [x] Verify the owner's submitted bKash deposit directly in Central User System database.
+- [x] Confirm one request is `approved`: principal ৳500, bonus ৳625.
+- [x] Confirm exactly two wallet ledger credits exist for the request: ৳500 `deposit_credit` and ৳625 `bonus_credit`; resulting recorded balance after credits ৳1,125.
+- [x] Confirm exactly one per-deposit turnover record exists: required ৳1,125, status `active`, remaining ৳1,125.
+- [x] Confirm the approval produced no duplicate ledger/turnover rows.
+
+### Player submit confirmation sequence
+- [x] On Submit Deposit Request, immediately change the button label to `Processing` and prevent repeat submission.
+- [x] Keep the request creation API call running while the first processing label is shown for at least 1.9 seconds.
+- [x] Then show a full-screen `Verify Your Transaction..` state for at least 2.7 seconds while awaiting the server response.
+- [x] Only after the backend confirms request creation, show `Successfully Verified..` for 2.1 seconds.
+- [x] Redirect to the Home route after the success state.
+- [x] On backend error, do not show success or redirect; close the status modal and display the error so the user can retry.
+- [ ] Browser-test the complete timing and redirect on Android Chrome; the minimum verify interval may extend if the backend request takes longer than 2.7 seconds.
+
+### Payment method logo assets
+- [x] Add separate local paths under `public/images/payment-methods/` for bKash, Nagad, Rocket and upay.
+- [x] Add per-provider official website references and published image URLs in `METHOD_BRANDS` and document all URLs/paths in `public/images/payment-methods/README.md`.
+- [x] Resolve logos by method code or visible method name so legacy method codes do not prevent the matching provider logo from appearing.
+- [x] Add remote logo image rendering with local SVG fallback for the GitHub Pages static site.
+- [ ] Replace local wordmark fallbacks with provider-authorized official logo master files when supplied/approved. Current external image files are served by a third-party checkout-logo collection, not directly by provider official domains; do not describe them as official source artwork.
+- [ ] Extend Admin payment-method configuration with editable logo URL and local asset path for future providers; ensure the player config reads those fields from the backend.
+- [ ] Add and test future provider logos using the same `public/images/payment-methods/{provider}.svg` convention.
+
+### Deployment
+- [ ] Verify GitHub Actions build, TypeScript checks, static artifact checks and Pages deployment for the latest Deposit confirmation and logo commits.
+- [ ] Verify the live player Deposit cards show the expected provider logos and the post-submit status flow works end-to-end.
