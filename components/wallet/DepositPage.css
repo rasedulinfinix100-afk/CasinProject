@@ -319,3 +319,13 @@
 @media(min-width:560px){.deposit-page .deposit-method-card{min-height:82px}}
 @media(max-width:390px){.deposit-page .deposit-content{padding:9px 8px 14px}.deposit-page .deposit-panel{padding:11px 9px 12px}.deposit-page .deposit-method-grid{gap:5px;padding:5px}.deposit-page .deposit-method-card{min-height:64px}.deposit-page .deposit-method-mark{height:24px}.deposit-page .deposit-method-name{font-size:9px}}
 @media(max-width:320px){.deposit-page .deposit-method-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.deposit-page .deposit-method-card{min-height:68px}}
+
+
+/* Explicit opt-in bonus selector: no bonus is the default. */
+.deposit-bonus-choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0 13px}
+.deposit-page .deposit-bonus-choice button{min-width:0;min-height:48px;padding:7px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1px solid rgba(186,205,229,.14);border-radius:8px;background:#18263B;color:#B8C8DA;font:600 10px 'DM Sans',sans-serif;text-align:center;box-shadow:none}
+.deposit-page .deposit-bonus-choice button.active{border:1.5px solid #38BDF8;background:#142B40;color:#F1F5F9}
+.deposit-page .deposit-bonus-choice button strong{font-size:11px;font-weight:750}
+.deposit-page .deposit-bonus-choice button small{color:#94A3B8;font-size:9px;font-weight:500}
+.deposit-page .deposit-bonus-choice button.active small{color:#7DD3FC}
+.deposit-page .deposit-bonus-choice button:focus-visible{outline:2px solid #38BDF8;outline-offset:2px}
