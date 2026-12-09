@@ -1357,3 +1357,10 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Verify TypeScript/static build and GitHub Pages deployment.
 - [ ] Android test: logout while online, logout with unstable/offline network, confirm Login route appears and session stays signed out after refresh/reopen.
 - [ ] Verify another browser/device session behavior separately; local sign-out intentionally does not revoke sessions on other devices.
+
+
+### Logout build failure correction — 2026-12-09
+
+- [x] GitHub Actions Runs #599 and #600 failed at TypeScript validation because `clearWalletSessionCache` was called without importing it in `components/profile/SettingsSection.tsx`.
+- [x] Add the named import from the existing `components/wallet/WalletSessionCache.ts` utility; no new cache behavior or backend request is introduced.
+- [ ] Re-run TypeScript/static build and verify GitHub Pages deployment.
