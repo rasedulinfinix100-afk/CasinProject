@@ -1517,3 +1517,13 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Kept transaction-cache invalidation after successful Deposit and Withdrawal submissions so the separate Transactions page can refresh and show new requests.
 - [x] No database, SQL, Edge Function, transaction records, turnover rules, wallet balance logic, deposit/withdrawal submission or admin processing was changed.
 - [ ] Verify both pages in an authenticated browser and confirm Deposit and Withdrawal history still appear correctly in the separate Transactions page.
+
+
+## Optional Deposit Bonus — 2026-12-10
+- [x] Root cause identified: the player Deposit form had no explicit bonus preference, and the server-side `deposit_create_request` RPC automatically calculated a bonus whenever the payment method had bonus enabled.
+- [x] Deposit UI now defaults to **No Bonus** and presents an explicit opt-in choice for the configured bonus; preset amount badges and estimated bonus are shown only when the user opts in.
+- [x] Deposit submission sends the explicit bonus preference to the authenticated Edge Function; the client cannot supply or alter the bonus percentage or amount.
+- [ ] Additive database migration updates the trusted request RPC to honor the opt-in flag and snapshot the configured no-bonus or with-bonus turnover multiplier. Existing six-argument callers default safely to no bonus.
+- [ ] Deploy the updated `deposit-player-api` Edge Function and verify a no-bonus request records zero bonus and uses the configured no-bonus turnover rule; verify opt-in request records the server-calculated bonus and with-bonus turnover rule.
+- [ ] Verify Admin approval credits only the recorded principal/bonus snapshot and does not change existing Deposit approval, wallet ledger, or turnover processing rules.
+- Scope: do not change Admin bonus settings, existing approved/pending deposits, balances, historical turnover rows, Withdrawal logic or payout processing.
