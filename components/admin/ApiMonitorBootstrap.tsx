@@ -47,7 +47,7 @@ if (typeof window !== 'undefined' && !window.__casinoApiMonitor) {
   const originalOpen = xhr.open;
   const originalSend = xhr.send;
   xhr.open = function(this: XMLHttpRequest, method:string, url:string | URL, ...rest:unknown[]) {
-    const request = this as XMLHttpRequest & {__casinoMethod?:string;__casinoEndpoint?:string;__casinoStarted?:number};
+    const request = this as XMLHttpRequest & {__casinoMethod?:string;__casinoEndpoint?:string | null;__casinoStarted?:number};
     request.__casinoMethod = method.toUpperCase();
     request.__casinoEndpoint = endpointOf(url);
     return (originalOpen as (...args:any[])=>void).call(this, method, url, ...rest);
