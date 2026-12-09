@@ -1003,3 +1003,18 @@ This owner-approved implementation supersedes the earlier Withdrawal preview-onl
 **Live database status:** Notification table exists with RLS enabled. Automatic triggers are installed for Deposit, Withdrawal, Withdrawal block/unblock and profile updates. Notification Edge Function is ACTIVE v2 with JWT verification. No wallet balance, ledger, turnover calculation or existing authentication function was changed by this feature.
 
 **Latest frontend workflow:** Run #412 for commit `15ef199b0745222b792fd09d8c6521414aa1cc82` is pending at the latest check. Do not claim Pages deployment or browser verification until confirmed.
+
+## Rejected Deposit Reconsideration — 2026-12-09
+
+- [x] Preserve the original Deposit request ID, transaction code, payment reference and original amount; no replacement request is created.
+- [x] Save the exact pre-change live `deposit_review_request` function source at `supabase/backups/20261209184000_pre_reconsider_deposit_review.backup.sql` (source-level function backup, not a full database backup).
+- [x] Add migration `20261209184000_allow_reconsider_rejected_deposit.sql` and apply it to Central Supabase `fvoufgrczbtjryguyekk`.
+- [x] Permit Deposit Main Admin to approve a previously rejected request after re-verifying payment; rejected requests cannot be rejected repeatedly.
+- [x] Keep approval atomic: same wallet principal/bonus ledger entries and same per-deposit turnover creation logic.
+- [x] Add defensive checks that refuse reconsideration if any deposit credit/bonus ledger row or turnover record already exists for that Deposit; this prevents duplicate credit and requires manual reconciliation if inconsistent historical financial rows exist.
+- [x] Clear the stale rejection reason on successful reconsideration while preserving the previous rejected state and reason in the Admin audit before-state; write a distinct `deposit_reconsidered_approved` audit action.
+- [x] Add Admin UI `Approve (Reconsider)` action for rejected rows with a payment-verification confirmation dialog.
+- [x] Verify the live RPC is SECURITY DEFINER, executable by service_role and not executable by authenticated directly; function source includes reconsideration logic.
+- [ ] Verify latest GitHub Pages build and deployment for the Admin UI.
+- [ ] Authenticated Admin browser test of a previously rejected request is pending; do not create fake deposits or financial test events.
+- [ ] Confirm the automatic notification trigger emits the normal Approved notification on the rejected-to-approved status change during a real authorized review.
