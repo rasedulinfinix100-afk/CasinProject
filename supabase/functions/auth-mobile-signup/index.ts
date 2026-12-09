@@ -34,8 +34,12 @@ Deno.serve(async (req: Request) => {
     const body = await req.json();
     const phone = normalizePhone(body.phone);
     const password = typeof body.password === "string" ? body.password : "";
+    const referralCode = typeof body.referral_code === "string" ? body.referral_code.trim().toUpperCase() : "";
     if (!phone || password.length < 8 || password.length > 128) {
       return json(400, { error: "Enter a valid mobile number and password (minimum 8 characters)." }, origin);
+    }
+    if (referralCode && !/^[A-F0-9]{10}$/.test(referralCode)) {
+      return json(400, { error: "This referral link is invalid." }, origin);
     }
 
     const url = Deno.env.get("SUPABASE_URL");
@@ -45,18 +49,20 @@ Deno.serve(async (req: Request) => {
 
     const admin = createClient(url, service, { auth: { persistSession: false, autoRefreshToken: false } });
     const client = createClient(url, anon, { auth: { persistSession: false, autoRefreshToken: false } });
+    if (referralCode) {
+      const { data: codeRow, error: codeError } = await admin.from("referral_codes")
+        .select("code").eq("code", referralCode).maybeSingle();
+      if (codeError || !codeRow) return json(400, { error: "This referral link is invalid or no longer active." }, origin);
+    }
     const email = internalEmail(phone);
 
     const { data: created, error: createError } = await admin.auth.admin.createUser({
       email,
       password,
       email_confirm: true,
-      user_metadata: { phone, auth_method: "mobile_password" },
+      user_metadata: { phone, auth_method: "mobile_password", ...(referralCode ? { referral_code: referralCode } : {}) },
     });
 
-    // A previous request may have created the Auth user but failed before returning
-    // the session. In that case, sign in to the existing account instead of failing
-    // every retry with email_exists.
     const alreadyExists = !!createError && (
       createError.code === "email_exists" ||
       createError.message.toLowerCase().includes("already been registered")
@@ -77,19 +83,27 @@ Deno.serve(async (req: Request) => {
     const userId = signedIn.user.id || created.user?.id;
     if (!userId) return json(503, { error: "Account session is incomplete. Please try Log in." }, origin);
     const { data: profile, error: profileError } = await admin
-      .from("profiles")
-      .select("game_id")
-      .eq("id", userId)
-      .maybeSingle();
-
+      .from("profiles").select("game_id").eq("id", userId).maybeSingle();
     if (profileError || !profile?.game_id) {
-      return json(503, { error: "Account exists, but its profile is not ready. Please contact support." }, origin);
+      return json(503, { error: "Account exists, but its profile is not ready. Please log in or contact support." }, origin);
+    }
+
+    let referralNotice: string | null = null;
+    if (referralCode) {
+      const { error: attributionError } = await admin.rpc("referral_attribute_signup", {
+        p_referred_user_id: userId, p_referral_code: referralCode,
+      });
+      if (attributionError) {
+        console.error("Signup referral attribution was not applied:", attributionError.message);
+        referralNotice = "Account created, but referral attribution could not be confirmed. Contact support before using another referral link.";
+      }
     }
 
     return json(200, {
       access_token: signedIn.session.access_token,
       refresh_token: signedIn.session.refresh_token,
       game_id: profile.game_id,
+      referral_notice: referralNotice,
     }, origin);
   } catch {
     return json(400, { error: "Invalid signup request." }, origin);
