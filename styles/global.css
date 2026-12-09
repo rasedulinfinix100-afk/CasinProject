@@ -129,3 +129,27 @@ button{cursor:pointer}
 /* Bengali font fallback for the persistent site language setting. */
 html[lang="bn"],html[lang="bn"] body{font-family:'Noto Sans Bengali','DM Sans',sans-serif}
 html[lang="bn"] button,html[lang="bn"] input,html[lang="bn"] textarea{font-family:inherit}
+
+/* Premium one-time-per-auth-session intro and lightweight route transitions */
+.page-enter{animation:casino-page-enter .24s ease-out both}
+@keyframes casino-page-enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.session-intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,rgba(24,104,151,.2),transparent 34%),radial-gradient(ellipse at 50% 100%,rgba(11,67,111,.18),transparent 50%),#050A13;animation:session-intro-in .38s ease-out both}
+.session-intro:before,.session-intro:after{content:"";position:absolute;inset:12px;border:1px solid rgba(56,189,248,.13);border-radius:18px;pointer-events:none}
+.session-intro:after{inset:20px;border-color:rgba(56,189,248,.07);border-radius:13px}
+.session-intro-content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;animation:session-content-in .8s .12s both}
+.session-intro-emblem{width:76px;height:76px;margin-bottom:24px;display:grid;place-items:center;border:1px solid rgba(91,205,250,.65);border-radius:23px;background:linear-gradient(145deg,#173D59,#0B1B2B);box-shadow:0 0 0 7px rgba(56,189,248,.055),0 0 48px rgba(56,189,248,.23),inset 0 0 22px rgba(56,189,248,.13);transform:rotate(-4deg)}
+.session-intro-emblem span{font:700 48px/1 'Space Grotesk',sans-serif;color:#B8EEFF;text-shadow:0 0 22px rgba(56,189,248,.8);transform:rotate(4deg)}
+.session-intro-kicker{font:600 10px/1.5 'DM Sans',sans-serif;letter-spacing:5px;color:#8EB9D2}
+.session-intro-title{margin-top:7px;font:700 clamp(34px,9vw,48px)/1.1 'Space Grotesk',sans-serif;letter-spacing:5px;color:#F1F8FC;text-shadow:0 0 28px rgba(56,189,248,.22)}
+.session-intro-title span{color:#38BDF8}
+.session-intro-rule{width:148px;height:1px;margin:20px 0 15px;background:linear-gradient(90deg,transparent,rgba(56,189,248,.7),transparent);position:relative}
+.session-intro-rule i{position:absolute;left:50%;top:-2px;width:5px;height:5px;border-radius:50%;background:#9BE7FF;box-shadow:0 0 12px #38BDF8}
+.session-intro-subtitle{font:600 9px/1.5 'DM Sans',sans-serif;letter-spacing:2.2px;color:#9DB4C7}
+.session-intro-orbit{position:absolute;width:min(82vw,430px);aspect-ratio:1;border:1px solid rgba(56,189,248,.12);border-radius:50%;box-shadow:0 0 60px rgba(15,120,180,.07);animation:session-orbit 9s linear infinite}
+.session-intro-orbit:before,.session-intro-orbit:after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:#75D9FF;box-shadow:0 0 16px 3px rgba(56,189,248,.8)}
+.session-intro-orbit:before{top:14%;left:19%}.session-intro-orbit:after{right:13%;bottom:24%;width:3px;height:3px}
+.session-intro-orbit-two{width:min(105vw,550px);border-color:rgba(56,189,248,.07);animation-direction:reverse;animation-duration:13s}
+.session-intro-glow{position:absolute;width:280px;height:280px;border-radius:50%;background:rgba(16,128,185,.11);filter:blur(70px);animation:session-glow 2.6s ease-in-out both}
+@keyframes session-orbit{to{transform:rotate(360deg)}}@keyframes session-glow{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:.85;transform:scale(1.2)}}
+@keyframes session-intro-in{from{opacity:0}to{opacity:1}}@keyframes session-content-in{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.page-enter,.session-intro,.session-intro-content,.session-intro-orbit,.session-intro-glow{animation:none!important}}
