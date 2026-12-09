@@ -879,3 +879,5 @@ This owner-approved implementation supersedes the earlier Withdrawal preview-onl
 - No Project 2, Bridge, or separate Lottery project was created or touched.
 - No real payout gateway is connected; Paid Out is an audited manual confirmation only.
 - No fake financial data, wallet balance changes or real-money test transactions were created.
+
+- [x] Follow-up verification: GitHub Actions Run #337 build job completed successfully, including Next.js static export and static artifact checks. Deploy job was still in progress at the latest check; public deployment is not yet claimed.
