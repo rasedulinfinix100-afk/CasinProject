@@ -30,7 +30,7 @@ function clearCache(){
   }catch{}
 }
 function delay(ms:number){return new Promise(resolve=>window.setTimeout(resolve,ms));}
-function NoticeTypeIcon({type}:{type:string}){if(type.startsWith('deposit'))return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v14m-6-6 6 6 6-6M5 21h14"/></svg>;if(type.startsWith('withdrawal'))return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V7m-6 6 6-6 6 6M5 3h14"/></svg>;return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 14.8 9l6.2.8-4.5 4.3 1.1 6.2L12 17.2l-5.6 3.1 1.1-6.2L3 9.8 9.2 9 12 3Z"/></svg>;}
+function NoticeTypeIcon({type}:{type:string}){if(type.startsWith('deposit'))return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5h17v10a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-10Z"/><path d="M3.5 8.5 5 5.8A2 2 0 0 1 6.8 4.5h10.4A2 2 0 0 1 19 5.8l1.5 2.7"/><path d="M12 1.8v10m-3.5-3.5L12 11.8l3.5-3.5"/><path d="M16.5 14.5h1"/></svg>;if(type.startsWith('withdrawal'))return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5h17v10a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-10Z"/><path d="M3.5 8.5 5 5.8A2 2 0 0 1 6.8 4.5h10.4A2 2 0 0 1 19 5.8l1.5 2.7"/><path d="M12 13.8v-10m-3.5 3.5L12 3.8l3.5 3.5"/><path d="M16.5 14.5h1"/></svg>;return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 14.8 9l6.2.8-4.5 4.3 1.1 6.2L12 17.2l-5.6 3.1 1.1-6.2L3 9.8 9.2 9 12 3Z"/></svg>;}
 
 export default function NotificationPage(){
  const router=useRouter();const {t}=useLanguage();
