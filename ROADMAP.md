@@ -1689,3 +1689,10 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Apply the shared palette and typography consistently across Admin, Notification, Profile, Referral, Deposit, Withdrawal, Transactions and Turnover CSS files.
 - [x] Update only CSS presentation and global font/theme declarations. No React/TypeScript component logic, event handlers, API calls, Supabase SQL, Edge Functions, wallet calculations, deposit/withdrawal rules or business logic changed.
 - [ ] Verify all internal routes and responsive layouts in Android Chrome after the Pages deployment succeeds; refine any page-specific visual regressions without changing functionality.
+
+
+## Premium UI Refinement — 2026-12-10 (Second Pass)
+- [x] Apply visibly stronger visual hierarchy across shared internal-page UI: larger readable headings/body copy, improved button sizing, refined compact spacing, layered card surfaces, subtle depth and accessible contrast.
+- [x] Refine Transactions, Notification, Referral, Profile and Admin visual styling through CSS overrides while preserving mobile layouts.
+- [x] Keep all updates presentation-only. No TS/TSX component code, functions, API behavior, Supabase objects, financial calculations, wallet rules, or deposit/withdrawal logic changed.
+- [ ] Verify deployed appearance on Android Chrome and inspect any route-specific regressions after Actions completes.
