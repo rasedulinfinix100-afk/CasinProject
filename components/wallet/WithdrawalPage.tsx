@@ -20,7 +20,7 @@ export default function WithdrawalPage(){
   if(se||!session){router.replace('/User/Account/login/');return;}
   const {data,error:apiError}=await supabase.functions.invoke('withdrawal-api',{body:{action:'history'}});
   if(apiError){setError(apiError.message||'Could not load wallet information.');setLoading(false);return;}
-  setBalance(Number(data?.balance||0));setAvailable(Number(data?.available_balance||0));setRequests(data?.requests||[]);setLoading(false);
+  setBalance(Number(data?.balance||0));setAvailable(Number(data?.available_balance||0));setLocked(Boolean(data?.turnover_blocked));setRequests(data?.requests||[]);setLoading(false);
  },[router]);
  useEffect(()=>{void load();const {data:sub}=supabase.auth.onAuthStateChange((_e,s)=>{if(!s)router.replace('/User/Account/login/');});return()=>sub.subscription.unsubscribe();},[load,router]);
  const amountN=Number(amount);
@@ -44,9 +44,9 @@ export default function WithdrawalPage(){
    <input id="withdraw-account" value={account} onChange={e=>setAccount(e.target.value.replace(/[^0-9\s-]/g,'').slice(0,34))} inputMode="numeric" maxLength={40} placeholder={method==='bank'?'Enter bank account number':'01XXXXXXXXX'}/>
    <label htmlFor="withdraw-amount">Withdrawal amount (BDT)</label>
    <input id="withdraw-amount" type="number" min="0.01" step="0.01" value={amount} onChange={e=>setAmount(e.target.value)} placeholder="Enter amount"/>
-   <div className="withdraw-note"><strong>Withdrawal eligibility</strong><p>Requests are blocked while an active or queued deposit turnover exists. Pending requests reserve wallet balance. No additional fee or minimum limit is applied by this form.</p></div>
+   <div className="withdraw-note"><strong>Withdrawal eligibility</strong><p>{locked?'Withdrawal is locked because you have an active or queued deposit turnover. Complete the turnover before requesting a withdrawal.':'No active or queued deposit turnover is currently blocking withdrawals.'} Pending requests reserve wallet balance. No additional fee or minimum limit is applied by this form.</p></div>
    {error&&<p className="withdraw-field-error" role="alert">{error}</p>}{notice&&<p className="withdraw-notice" role="status">{notice}</p>}
-   <button className="withdraw-submit" type="submit" disabled={!valid||busy}>{busy?'Submitting…':'Submit withdrawal request'}</button>
+   <button className="withdraw-submit" type="submit" disabled={!valid||busy||locked}>{busy?'Submitting…':'Submit withdrawal request'}</button>
   </form>
   <section className="withdraw-history"><h2>Withdrawal history</h2>{requests.length===0?<p>No withdrawal requests yet.</p>:requests.map(r=><article key={r.id}><div><strong>{fmt(Number(r.amount))}</strong><small>{methods.find(m=>m.id===r.payout_method)?.label} · {new Date(r.created_at).toLocaleString()}</small>{r.rejection_reason&&<small className="withdraw-field-error">Reason: {r.rejection_reason}</small>}</div><span className={'withdraw-status '+r.status}>{r.status}</span></article>)}</section>
   <SiteFooter/>
