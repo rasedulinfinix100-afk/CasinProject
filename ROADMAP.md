@@ -1248,3 +1248,29 @@ This section is the required implementation contract whenever a future player pa
 - Profile identity is supplied by the root `AccountStateProvider`; Wallet pages retain their existing page-specific data APIs.
 - `supabase.auth.getSession()` is still used by the Wallet pages to validate the user before cache use. This is a local Auth SDK session read in the normal case, but an expired session may require Auth refresh traffic; the page transition itself cannot eliminate that.
 - The transition is visual only; it does not claim that every API request is eliminated. Fresh cache skips page data requests; uncached, stale or manually refreshed data still requires the existing API.
+
+
+## Notification & Submit Details Session Loading — 2026-12-09
+
+### Notification page
+- [x] Add a per-user, per-tab notification snapshot at `casino:notification-page-cache:v1`; validate Supabase Auth user ID before restoring it.
+- [x] First uncached visit shows centered plain `Loading` for at least 2.9 seconds while the existing `notification-api` list action runs; same-session return restores cached notifications immediately without repeating the list request.
+- [x] Preserve the existing Realtime subscription and 500ms debounce. A Realtime event silently refreshes the list while the current notification cards remain visible.
+- [x] Persist successful mark-read and mark-all-read state changes to the local snapshot; manual refresh calls the existing list action without replacing the page with a full-screen loader.
+- [x] Clear notification cache and first-visit markers on logout or account mismatch. Existing API action names and payloads are unchanged.
+- [x] Frontend-only; no SQL, RLS, Edge Function, notification API backend, Auth, wallet or financial logic changed.
+- [ ] Verify TypeScript/build, GitHub Actions and Pages deployment.
+- [ ] Verify Android first visit, cached return, realtime refresh debounce, mark-read, mark-all-read, manual refresh, logout and account switching.
+- [ ] Compare browser Network requests: one list request on first uncached visit; zero on fresh-cache return; one on each debounced Realtime/manual refresh.
+
+### Submit Details page
+- [x] Add the shared `.page-enter` route transition and centered plain `Loading` text for at least 2.9 seconds on the first visit in the authenticated tab session.
+- [x] Keep the existing `profiles` select and conditional update behavior, including the one-time submission lock.
+- [x] Do not persist full name, email, full address, birth date, FormData or other personal form values in sessionStorage or another browser cache. The page re-reads the profile row on entry so locked details remain authoritative and current.
+- [x] After the first visit, avoid replaying the 2.9-second minimum; the page still waits for the required profile response before showing the form or locked details.
+- [x] Frontend-only; no SQL, schema, RLS, Auth, Edge Function or backend profile logic changed.
+- [ ] Verify build/deployment and test first visit, subsequent return, locked profile, form submission, logout and account switch on Android.
+- [ ] Verify personal details never appear in sessionStorage.
+
+### Privacy and freshness exception
+Submit Details cannot use the same instant data snapshot as non-sensitive page lists without storing personal identifying information. This implementation intentionally caches only a per-user first-visit timing marker; it re-fetches the profile fields from Supabase whenever the page mounts. Notification snapshots contain only the user's own notification display records and are keyed to the authenticated user ID.
