@@ -81,8 +81,8 @@ export default function NotificationPage(){
    void start();
    const {data:sub}=supabase.auth.onAuthStateChange((_event,session)=>{
      const nextId=session?.user.id??null;
-     if(!nextId){clearCache();userIdRef.current=null;router.replace('/User/Account/login/');}
-     else if(userIdRef.current&&userIdRef.current!==nextId){clearCache();userIdRef.current=nextId;setItems([]);setLoading(true);void load(nextId).finally(()=>{if(alive)setLoading(false);});}
+     if(!nextId){clearCache();userIdRef.current=null;if(refreshTimer)window.clearTimeout(refreshTimer);if(channel){void supabase.removeChannel(channel);channel=null;}router.replace('/User/Account/login/');}
+     else if(userIdRef.current&&userIdRef.current!==nextId){clearCache();userIdRef.current=nextId;setItems([]);setLoading(true);if(refreshTimer)window.clearTimeout(refreshTimer);if(channel)void supabase.removeChannel(channel);channel=supabase.channel('notifications-'+nextId).on('postgres_changes',{event:'*',schema:'public',table:'notifications',filter:'recipient_user_id=eq.'+nextId},()=>{if(refreshTimer)window.clearTimeout(refreshTimer);refreshTimer=window.setTimeout(()=>{if(alive)void load(nextId,false);},500);}).subscribe();void load(nextId).finally(()=>{if(alive)setLoading(false);});}
    });
    return()=>{alive=false;if(refreshTimer)window.clearTimeout(refreshTimer);sub.subscription.unsubscribe();if(channel)supabase.removeChannel(channel);};
  },[load,router]);
