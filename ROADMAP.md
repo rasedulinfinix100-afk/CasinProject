@@ -1414,8 +1414,8 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Added player route `app/User/Account/Referral/`, Referral link copy/share, referred count, rate display, earned totals, commission history, separate balance and transfer interface.
 - [x] Enabled the Profile Referral shortcut.
 - [x] Added Admin route `app/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Referral-Control/`, navigation item, independently configurable enable/rate controls and referral/commission/transfer reports.
-- [x] Deployed new `referral-system` Edge Function to Project 1 (ACTIVE, version 1, JWT verification enabled).
-- [x] Updated and deployed `auth-mobile-signup` (ACTIVE, version 5) to capture and securely process referral codes. Existing phone normalization, Game ID generation and session response remain intact.
+- [x] Deployed new `referral-system` Edge Function to Project 1 (ACTIVE, version 2, JWT verification enabled; includes lightweight Main Admin authorization check).
+- [x] Updated and deployed `auth-mobile-signup` (ACTIVE, version 7) to validate signup referral codes, pass them only at account creation and verify the immutable attribution result. Existing phone normalization, Game ID generation and session response remain intact.
 - [x] Referral commission stays separate from Main Wallet until user requests a transfer.
 - [x] Transfer atomically debits Referral Commission Balance, credits `wallet_accounts`, writes immutable referral and Main Wallet ledger entries, and creates a separate 1× referral transfer turnover record. Database idempotency and row locking prevent repeated/concurrent double transfers; the Player UI persists the pending operation key per user/tab, disables amount editing during retry and blocks rapid duplicate taps.
 - [x] Added the new `referral_transfer_credit` ledger entry type as an additive extension to the existing wallet ledger constraint; no existing wallet/deposit/withdrawal processing function was replaced.
@@ -1424,10 +1424,10 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] SQL rollback test passed for proportional deposit commission calculation, atomic transfer, idempotent retry and withdrawal blocking. Test changes were rolled back; verification confirmed no test attribution, commission, transfer or nonzero referral balance was left behind.
 - [x] Verified every existing profile has a referral code; player data and Admin summary RPCs return the expected initial empty state.
 - [ ] Admin must set the real signup, deposit and withdrawal commission rates before commissions can be earned. All three commission types default to disabled and zero.
-- [ ] Complete browser end-to-end tests with a new unused mobile number and a real referral link.
+- [ ] Complete browser end-to-end tests with a new unused mobile number and a real referral link (requires an owner-controlled unused mobile number and real browser session).
 - [ ] Complete end-to-end test of an approved referred Deposit and a paid-out referred Withdrawal; no live financial transaction was created or modified during implementation tests.
 - [ ] Verify player Referral page, Admin Control page, clipboard/share, settings save, and authorization denial in a real browser.
-- [ ] Verify latest GitHub Actions build, Pages artifact and deployed nested Referral routes.
+- [x] Verify GitHub Actions build, static export artifact and GitHub Pages deployment for the latest Referral implementation (Run #649, commit `c62c7c22ad925bf8c5134c4ff7753cb67b70c777`; build and deploy jobs succeeded). The live page itself could not be independently fetched from this environment; authenticated browser testing remains pending.
 - [ ] Game-result integration is intentionally deferred: no bet-volume or client-side turnover completion is accepted. Only trusted future game settlement events may add net losing amounts; until that integration is built and separately verified, transferred referral amounts remain withdrawal-locked.
 - [ ] Define and test future game turnover allocation for partial losses, wins, void/refunded bets, cancelled rounds and multiple transfers before enabling any turnover-completion integration.
 
@@ -1437,3 +1437,5 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Existing financial functions remain unchanged; Referral behavior is implemented through separate tables, triggers, RPCs and one isolated withdrawal eligibility guard.
 
 - [x] Final Signup hardening: referral attribution is only created by the account-creation database trigger. Removed the redundant post-signup attribution RPC to prevent an existing account from claiming a referral later; Signup now verifies the immutable stored attribution and displays an accurate notice.
+
+- [x] Referral Admin route uses a lightweight `admin_check` action for the route guard so the full Admin report is not fetched twice on initial page entry.
