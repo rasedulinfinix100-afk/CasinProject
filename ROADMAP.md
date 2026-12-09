@@ -1493,3 +1493,16 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Improved Admin Deposit Control method-save/archive errors to surface the Edge Function's actual validation message instead of only the generic non-2xx text.
 - [ ] Verify GitHub Actions build/deploy and confirm Nagad appears on the live Deposit page after config revalidation.
 - Scope safeguard: no wallet balance, deposit/withdrawal processing, bonus, turnover, or payout logic changed.
+
+## Deposit Admin Control — Atomic Method + Logo Save (2026-12-10)
+- [x] Confirmed the Admin Save failure from Supabase logs: the audited `deposit_admin_save_method` RPC returned 200, then a separate direct PATCH to `deposit_payment_methods` returned 403 / PostgreSQL 42501.
+- [x] Read-only privilege audit confirmed `service_role` has SELECT only on `deposit_payment_methods`; direct table UPDATE remains intentionally revoked.
+- [x] Added migration `20261210102000_atomic_deposit_method_logo_save.sql` and applied it to the confirmed Project 1 (`fvoufgrczbtjryguyekk`). The existing Main Admin SECURITY DEFINER RPC now validates and saves method configuration and optional logo metadata together, with the existing before/after audit record.
+- [x] Kept direct table write privileges revoked; no broad UPDATE grant was added.
+- [x] Updated `deposit-admin-control` Edge Function to remove the failing direct PATCH and return the RPC's complete saved row.
+- [x] Deployed `deposit-admin-control` to Project 1 (ACTIVE, version 7, JWT verification remains disabled as before; function performs its own bearer-token validation and Main Admin check).
+- [x] Rollback-only database test confirmed the RPC accepts and returns the logo path with the existing method fields; transaction was rolled back and a follow-up read confirmed no logo or configuration data was changed by the test.
+- [x] Read-only post-test check confirmed the existing Rocket configuration remains Minimum ৳100, Maximum ৳25,000, Bonus enabled at 125%, Bonus cap ৳31,250; no method state, wallet balance, deposit request, turnover record or payout was changed by the rollback test.
+- [ ] Verify a real Admin Panel Save from an authenticated browser and confirm the success message, persisted logo path and refreshed method list.
+- [ ] Verify GitHub Pages build/deployment for the latest `main` commit; this change also updates the Edge Function separately from the static Pages workflow.
+- Scope: this change only combines Deposit method settings and logo metadata in the already-authorized Admin RPC. Existing Deposit approval/credit, bonus calculation, turnover, Wallet, Withdrawal and payout processing logic remain untouched.
