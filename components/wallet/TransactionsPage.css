@@ -45,3 +45,14 @@
 @keyframes txspin{to{transform:rotate(360deg)}}
 @media(min-width:560px){.transactions-content{padding-top:24px}.transactions-item{padding:14px}}
 @media(prefers-reduced-motion:reduce){.transactions-spinner{animation:none}}
+
+
+/* Deposit-specific turnover summary in transaction history */
+.transaction-turnover{margin-top:8px;padding:8px 9px;border:1px solid rgba(56,189,248,.24);border-radius:8px;background:#0B2032}
+.transaction-turnover-head{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-bottom:7px}
+.transaction-turnover-head>b{color:#7DD3FC;font-size:9px;letter-spacing:.2px}
+.transaction-turnover-status{padding:2px 6px;border:1px solid rgba(56,189,248,.2);border-radius:20px;background:rgba(56,189,248,.1);color:#7DD3FC;font-size:8px;font-weight:700;text-transform:capitalize}
+.transaction-turnover-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.transaction-turnover-grid>span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.transaction-turnover-grid small{color:#94A3B8;font-size:8px}
+.transaction-turnover-grid strong{color:#EAF3FC;font-size:9px;font-weight:700;overflow-wrap:anywhere}
