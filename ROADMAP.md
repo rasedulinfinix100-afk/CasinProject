@@ -12,9 +12,10 @@ Primary branch: `main`
 - Backend: Supabase Edge Functions; each function entrypoint is named `index.ts`.
 - Supabase Project 1 (Central User System): `fvoufgrczbtjryguyekk` — confirmed by the project owner on 2026-12-09.
 - Supabase Project 2 (Gaming System): separate project; not yet connected/identified.
-- Central User System owns Auth, user profile, Game ID, wallet, deposits, withdrawals and financial ledger.
-- Gaming System owns game registry/configuration, rounds, bets, results, histories and game sessions.
-- All wallet operations from games must pass through a secure Universal Gaming Bridge. Gaming services must never directly mutate the central wallet.
+- Central User System owns only Auth, user identity, Game ID, user profile, account details and profile/account-management functions. Do not implement new Gaming/Financial functions in this project.
+- Separate Gaming/Financial Supabase Project (Project 2, to be connected later) will own game registry/configuration, rounds, bets, results, game sessions, wallet, ledger, deposits, withdrawals, turnover and all gaming/financial administration.
+- A permanent secure server-to-server Bridge will later connect Project 2 to the Central User System for identity validation/mapping and minimum-necessary data exchange. Do not start Bridge implementation until the owner explicitly schedules that phase.
+- Existing financial/deposit objects and functions currently observed in Project 1 are legacy/current-state artifacts. Their presence does not make Project 1 the intended owner of future Gaming/Financial functionality. Do not modify, migrate, delete, redeploy or extend them as part of the current Profile work.
 - Never expose Supabase secret/service-role keys in browser code or client-side environment variables.
 - All GitHub changes go directly to `main`; do not create branches.
 - Each frontend component is maintained in a separate file.
@@ -348,7 +349,7 @@ Function boundaries must remain separate; do not combine unrelated responsibilit
 - [x] Verify `public.profiles` contains the new columns and the separate details table no longer exists.
 - [ ] Test submission with a real signed-in test account and verify duplicate-submit rejection and admin correction flow.
 
-## Phase 02 — Central User System (Project 1)
+## Phase 02 — Central User System (Project 1: Profile & Identity only)
 
 - [x] Audit project status, public tables, migrations, Edge Functions, publishable key availability and security issues.
 - [x] Remove dependency on Supabase Phone Provider/SMS for mobile-password signup and login; hosted email/password Auth uses an internal non-deliverable identity behind Edge Functions.
@@ -650,3 +651,29 @@ This section is the authoritative status correction for the earlier Deposit Admi
 - [x] Preserve the 6–120 character rule and submit only the sanitized uppercase A–Z/0–9 value.
 - [ ] Verify typing and pasting Bangla words/numerals on Android Chrome; confirm no Bangla glyph remains in the input.
 - [ ] Verify GitHub Actions build and Pages deployment for this correction.
+
+
+## Authoritative Architecture & Work-Scope Correction — 2026-12-09
+
+This section supersedes any conflicting future-architecture statements in older roadmap entries. Historical implementation notes below are retained as a record of what was previously built and verified; they are not authorization or a requirement to extend that financial implementation in Project 1.
+
+### Current work priority — Central User Profile / Identity
+- [ ] Complete all remaining User Profile, Identity and Account Management requirements in Central User System Project 1 (`fvoufgrczbtjryguyekk`).
+- [ ] Audit the current Profile, Submit-Details, signup/login, session, profile RLS and related frontend/backend implementation read-only before selecting the next task.
+- [ ] Build only the missing Profile/Identity features that are explicitly in scope, using the existing approved Central User System profile/auth architecture.
+- [ ] Verify profile data ownership, one-time personal-details submission, duplicate handling, session refresh/logout, signed-out route protection and authorized admin profile correction.
+- [ ] Keep profile work isolated: do not add wallet, deposit, withdrawal, turnover, game, bet, result or other financial functionality to Project 1.
+- [ ] Do not change existing Auth functions or existing database functions unless the owner gives a specific, project-scoped authorization after review.
+
+### Deferred — separate Gaming/Financial Supabase Project 2
+- [ ] Connect and identify the separate Gaming/Financial Supabase project when the owner is ready.
+- [ ] Implement game services and all wallet/financial services only in that separate project.
+- [ ] Design and implement the permanent secure server-to-server Bridge only in its later dedicated phase, with identity validation/mapping, signed/authenticated requests, replay protection, least-privilege access and minimum-necessary data exchange.
+- [ ] Ensure Gaming/Financial services never receive Central User service-role credentials and never directly mutate Central User profile/auth records.
+- [ ] Migrate or recreate no existing Project 1 financial objects unless a separately reviewed migration plan and explicit authorization are provided.
+
+### Important current-state distinction
+- Read-only inspection on 2026-12-09 found financial/deposit tables and deposit-related Edge Functions present in Central User Project 1. This is a description of the observed current state only; it does not change the intended architecture above.
+- The historical Deposit implementation, real transaction verification and related roadmap entries remain documented for traceability. They are paused/out of scope for the current Profile-only workstream.
+- No Gaming/Financial Project 2 connection or Bridge implementation is authorized by this roadmap correction.
+- Roadmap correction only: no application source, Supabase schema, SQL, Edge Function, deployment, financial record or existing Auth/Profile function was changed by this documentation update.
