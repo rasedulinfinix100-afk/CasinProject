@@ -30,6 +30,8 @@ export default function WithdrawalPage(){
  const [balance,setBalance]=useState(0),[available,setAvailable]=useState(0),[reserved,setReserved]=useState(0),[locked,setLocked]=useState(false),[requests,setRequests]=useState<RequestRow[]>([]);
  const [error,setError]=useState(''),[notice,setNotice]=useState('');
  const userIdRef=useRef<string|null>(null);
+ const methodRef=useRef(method);methodRef.current=method;
+ const amountRef=useRef(amount);amountRef.current=amount;
  const applySnapshot=(snapshot:WithdrawalSnapshot)=>{setConfig(snapshot.config);setMethod(snapshot.method);setAmount(snapshot.amount);setBalance(snapshot.balance);setAvailable(snapshot.available);setReserved(snapshot.reserved);setLocked(snapshot.locked);setRequests(snapshot.requests);};
  const load=useCallback(async(forceRefresh=false)=>{
   const {data:{session},error:se}=await supabase.auth.getSession();
@@ -54,14 +56,14 @@ export default function WithdrawalPage(){
   const next=policy as Config;
   const first=next?.methods?.find(m=>m.enabled);
   const snapshot:WithdrawalSnapshot={
-   config:next,method:first?.code??method,amount,balance:Number(history?.balance||0),
+   config:next,method:first?.code??methodRef.current,amount:amountRef.current,balance:Number(history?.balance||0),
    available:Number(history?.available_balance||0),reserved:Number(history?.reserved_amount||0),
    locked:Boolean(history?.turnover_blocked),requests:history?.requests||[]
   };
   applySnapshot(snapshot);
   writeWalletPageCache(WITHDRAWAL_CACHE_KEY,userId,snapshot);
   setLoading(false);
- },[router,method,amount]);
+ },[router]);
  useEffect(()=>{void load();const {data:sub}=supabase.auth.onAuthStateChange((_e,s)=>{if(!s){clearWalletSessionCache();userIdRef.current=null;router.replace('/User/Account/login/');}});return()=>sub.subscription.unsubscribe();},[load,router]);
  const enabledMethods=useMemo(()=>config?.methods?.filter(m=>m.enabled)||[],[config]);
  const amountN=Number(amount),mobileOk=/^01[3-9]\d{8}$/.test(account.replace(/[\s-]/g,''));
