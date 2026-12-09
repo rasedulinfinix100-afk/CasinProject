@@ -31,7 +31,7 @@ export default function DepositPage(){
  const [paymentOpen,setPaymentOpen]=useState(false);const [acceptBonus,setAcceptBonus]=useState(false);const [submittedTransactionId,setSubmittedTransactionId]=useState('');const [submitStage,setSubmitStage]=useState<'idle'|'processing'|'verifying'|'success'>('idle');const [bonusOpen,setBonusOpen]=useState(false);const [copiedNumber,setCopiedNumber]=useState('');
  const selected=methods.find(m=>m.code===selectedMethod);
  const receiverNumber=selected?.receiver_number??'';
- const chooseMethod=(id:string)=>{setSelectedMethod(id);const m=methods.find(x=>x.code===id);if(m&&(!amount||Number(amount)<m.min_amount||Number(amount)>m.max_amount))setAmount(defaultAmount(m));setNotice('');setError('');};
+ const chooseMethod=(id:string)=>{setSelectedMethod(id);setAcceptBonus(false);const m=methods.find(x=>x.code===id);if(m&&(!amount||Number(amount)<m.min_amount||Number(amount)>m.max_amount))setAmount(defaultAmount(m));setNotice('');setError('');};
  const copyReceiver=async(number:string)=>{try{await navigator.clipboard.writeText(number);setCopiedNumber(number);window.setTimeout(()=>setCopiedNumber(''),1800);}catch{setError('Copy was blocked by the browser. Please select and copy the number manually.');}};
  
  const numericAmount=Number(amount);
