@@ -1,53 +1,25 @@
 'use client';
-
-import { useMemo, useState } from 'react';
+import { useCallback,useEffect,useMemo,useState } from 'react';
+import { supabase } from '../../lib/supabase';
 import './WithdrawalManagementPage.css';
-
-type Status = 'All' | 'Pending' | 'Approved' | 'Rejected';
-
-export default function WithdrawalManagementPage() {
-  const [status, setStatus] = useState<Status>('All');
-  const [query, setQuery] = useState('');
-  const [refreshedAt, setRefreshedAt] = useState<Date | null>(null);
-  const tabs: Status[] = ['All', 'Pending', 'Approved', 'Rejected'];
-  const normalizedQuery = query.trim();
-  const emptyMessage = useMemo(() => {
-    if (normalizedQuery) return 'No matching withdrawal requests';
-    if (status !== 'All') return `No ${status.toLowerCase()} requests`;
-    return 'No withdrawal data connected';
-  }, [normalizedQuery, status]);
-
-  const resetFilters = () => { setStatus('All'); setQuery(''); };
-  const refreshPreview = () => { resetFilters(); setRefreshedAt(new Date()); };
-
-  return (
-    <section className="withdraw-admin">
-      <div className="withdraw-admin-warning">
-        <strong>Frontend preview — live service not connected</strong>
-        <span>This workspace does not read withdrawal records or perform approvals. No financial data is shown and no request can be changed here.</span>
-      </div>
-      <div className="withdraw-admin-stats">
-        <article><span>Pending requests</span><strong>—</strong></article>
-        <article><span>Pending amount</span><strong>৳ —</strong></article>
-        <article><span>Approved today</span><strong>—</strong></article>
-        <article><span>Rejected today</span><strong>—</strong></article>
-      </div>
-      <div className="withdraw-admin-toolbar">
-        <input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search Game ID / mobile / reference" aria-label="Search withdrawals" />
-        <div className="withdraw-admin-toolbar-actions">
-          <div className="withdraw-admin-tabs" role="group" aria-label="Filter by request status">
-            {tabs.map(tab => <button type="button" key={tab} aria-pressed={status === tab} className={status === tab ? 'active' : ''} onClick={() => setStatus(tab)}>{tab}</button>)}
-          </div>
-          <button type="button" className="withdraw-admin-reset" onClick={refreshPreview}>Reset / Refresh</button>
-        </div>
-      </div>
-      {refreshedAt && <p className="withdraw-admin-refresh" role="status">Preview refreshed at {refreshedAt.toLocaleTimeString()} — no server data was requested.</p>}
-      <div className="withdraw-admin-table-wrap">
-        <table><thead><tr><th>Player</th><th>Method / Account</th><th>Amount</th><th>Requested</th><th>Status</th><th>Action</th></tr></thead>
-          <tbody><tr><td colSpan={6}><div className="withdraw-admin-empty"><strong>{emptyMessage}</strong><span>{normalizedQuery ? 'Try another Game ID, mobile number or transaction reference.' : status !== 'All' ? 'There are no connected records for this status.' : 'Withdrawal requests will appear here after a separately authorized Gaming/Financial backend is implemented.'}</span>{(normalizedQuery || status !== 'All') && <button type="button" onClick={resetFilters}>Clear filters</button>}</div></td></tr></tbody>
-        </table>
-      </div>
-      <div className="withdraw-admin-footnote"><strong>Production requirements</strong><p>Dedicated withdrawal-admin authorization, server-side request data, atomic approve/reject operations, idempotency, concurrency protection, turnover-lock enforcement, immutable ledger entries and audit history are not implemented. Deposit Admin access is not treated as withdrawal permission.</p></div>
-    </section>
-  );
+type Status='all'|'pending'|'approved'|'rejected';
+type Item={id:string;user_id:string;game_id:string|null;phone:string|null;payout_method:string;destination_account:string;account_holder_name:string|null;amount:number;status:Status;rejection_reason:string|null;created_at:string};
+type Stats={pending:number;approved_today:number;rejected_today:number;pending_amount:number};
+const fmt=(n:number)=>'৳ '+Number(n||0).toLocaleString('en-BD',{minimumFractionDigits:2,maximumFractionDigits:2});
+export default function WithdrawalManagementPage(){
+ const [status,setStatus]=useState<Status>('pending'),[query,setQuery]=useState(''),[items,setItems]=useState<Item[]>([]),[stats,setStats]=useState<Stats>({pending:0,approved_today:0,rejected_today:0,pending_amount:0});
+ const [loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState(''),[selected,setSelected]=useState<Item|null>(null),[reason,setReason]=useState('');
+ const load=useCallback(async()=>{setLoading(true);setError('');const {data,error}=await supabase.functions.invoke('withdrawal-api',{body:{action:'admin_list',status}});if(error){setError(error.message||'Could not load withdrawal requests.');setItems([]);}else{setItems(data?.requests||[]);setStats(data?.stats||{pending:0,approved_today:0,rejected_today:0,pending_amount:0});}setLoading(false);},[status]);
+ useEffect(()=>{void load();},[load]);
+ const filtered=useMemo(()=>{const q=query.trim().toLowerCase();return items.filter(x=>!q||[x.game_id,x.phone,x.id,x.destination_account].some(v=>String(v||'').toLowerCase().includes(q)));},[items,query]);
+ const review=async(decision:'approve'|'reject')=>{if(!selected||busy)return;if(decision==='reject'&&reason.trim().length<3){setError('Please enter a rejection reason (at least 3 characters).');return;}setBusy(true);setError('');const {error}=await supabase.functions.invoke('withdrawal-api',{body:{action:'admin_review',withdrawal_id:selected.id,decision,reason:decision==='reject'?reason.trim():null}});setBusy(false);if(error){setError(error.message||'Review failed.');return;}setSelected(null);setReason('');await load();};
+ return <section className="withdraw-admin">
+  <div className="withdraw-admin-stats"><article><span>Pending requests</span><strong>{stats.pending}</strong></article><article><span>Pending amount</span><strong>{fmt(stats.pending_amount)}</strong></article><article><span>Approved today</span><strong>{stats.approved_today}</strong></article><article><span>Rejected today</span><strong>{stats.rejected_today}</strong></article></div>
+  <div className="withdraw-admin-toolbar"><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search Game ID / mobile / request ID" aria-label="Search withdrawals"/><div className="withdraw-admin-toolbar-actions"><div className="withdraw-admin-tabs">{(['all','pending','approved','rejected'] as Status[]).map(s=><button key={s} className={status===s?'active':''} onClick={()=>setStatus(s)}>{s[0].toUpperCase()+s.slice(1)}</button>)}</div><button className="withdraw-admin-reset" onClick={()=>void load()}>Refresh</button></div></div>
+  {error&&<p className="withdraw-admin-error" role="alert">{error}</p>}
+  <div className="withdraw-admin-table-wrap"><table><thead><tr><th>Player</th><th>Method / Account</th><th>Amount</th><th>Requested</th><th>Status</th><th>Action</th></tr></thead><tbody>
+   {loading?<tr><td colSpan={6}>Loading requests…</td></tr>:filtered.length===0?<tr><td colSpan={6}><div className="withdraw-admin-empty"><strong>No matching withdrawal requests</strong></div></td></tr>:filtered.map(x=><tr key={x.id}><td><strong>{x.game_id||'—'}</strong><small>{x.phone||x.user_id}</small></td><td>{x.payout_method.toUpperCase()}<small>{x.destination_account}</small></td><td>{fmt(Number(x.amount))}</td><td>{new Date(x.created_at).toLocaleString()}</td><td><span className={'withdraw-status '+x.status}>{x.status}</span></td><td><button className="withdraw-admin-review" disabled={x.status!=='pending'} onClick={()=>{setSelected(x);setReason('');}}>Review</button></td></tr>)}
+  </tbody></table></div>
+  {selected&&<div className="withdraw-review-backdrop" onClick={()=>setSelected(null)}><section className="withdraw-review-modal" role="dialog" aria-modal="true" onClick={e=>e.stopPropagation()}><button className="withdraw-review-close" onClick={()=>setSelected(null)}>×</button><h2>Review withdrawal</h2><p>{selected.game_id||selected.user_id} · {fmt(Number(selected.amount))}</p><p>{selected.payout_method.toUpperCase()} · {selected.destination_account}</p><label>Rejection reason (required only to reject)</label><textarea value={reason} onChange={e=>setReason(e.target.value)} placeholder="Enter reason if rejecting"/><div className="withdraw-review-actions"><button disabled={busy} onClick={()=>void review('reject')}>Reject</button><button disabled={busy} onClick={()=>void review('approve')}>{busy?'Processing…':'Approve & debit wallet'}</button></div></section></div>}
+ </section>;
 }
