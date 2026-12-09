@@ -883,3 +883,6 @@ This owner-approved implementation supersedes the earlier Withdrawal preview-onl
 - [x] Follow-up verification: GitHub Actions Run #337 build job completed successfully, including Next.js static export and static artifact checks. Deploy job was still in progress at the latest check; public deployment is not yet claimed.
 
 - [x] Final deployment verification: Run #337 completed successfully for commit `03274ec5eb4493c7a7ce7850910a150aaa3c3216`; both build and deploy jobs succeeded. This verifies the code revision deployed through GitHub Pages. Browser-level visual and authenticated financial-flow tests remain pending.
+
+- [x] Add an explicit Admin confirmation modal and required checkbox before recording Paid Out; the Admin must confirm the external provider payment was actually sent. This records a manual confirmation only and does not transfer funds.
+- [ ] Verify the follow-up commit `75aea7022cfda3619286dd6d8878f3cdae374c03` build and deployment after this additional Paid Out confirmation safeguard.
