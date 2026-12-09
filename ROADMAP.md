@@ -1229,3 +1229,22 @@ This section is the required implementation contract whenever a future player pa
 - [ ] Verify manual refresh updates pending/approved/paid-out/rejected statuses without a full-page loading state.
 - [ ] Verify logout and account switch never display another user's transaction records.
 - [ ] Compare Network requests to confirm one history request on first uncached entry, zero on fresh-cache return, and one request only when stale or manually refreshed.
+
+## Wallet Page Smooth Entry & Auth-Safe Cache Alignment — 2026-12-09
+
+### Scope and safety boundary
+- [x] Frontend-only change on `main`; no Supabase SQL, tables, RLS, Edge Functions, financial API handlers, wallet ledger, balance calculation, Deposit/Withdrawal submit or turnover rules changed.
+- [x] Reuse the existing global `.page-enter` transition (240ms opacity + small upward movement) rather than introducing a new animation system or changing global styles.
+- [x] Apply the shared entry transition to Deposit, Withdrawal and Transactions page roots, including their initial Loading views.
+- [x] Remove Deposit and Withdrawal's pre-Auth cache rendering path. Their existing per-user snapshots are now read only after `supabase.auth.getSession()` confirms the current user ID, preventing another account's cached UI from appearing before session validation.
+- [x] Preserve existing API action names, request payloads, submit handlers, history refresh behavior, cache keys, cache data shapes, first-visit timing, and Transactions stale markers.
+- [ ] Verify TypeScript/build and GitHub Pages deployment for this change.
+- [ ] Android visual test: open all three pages from Profile and confirm consistent smooth entry with no sudden layout flash.
+- [ ] Network test: fresh cache should produce no page-history/config request; first uncached entry and explicit refresh should make only the expected requests.
+- [ ] Regression test: Deposit submission, Withdrawal submission, transaction history, balance display, turnover lock, logout and account switching.
+- [ ] If any existing backend/financial function appears to require modification, stop and request separate explicit authorization.
+
+### Audit findings and known limits
+- Profile identity is supplied by the root `AccountStateProvider`; Wallet pages retain their existing page-specific data APIs.
+- `supabase.auth.getSession()` is still used by the Wallet pages to validate the user before cache use. This is a local Auth SDK session read in the normal case, but an expired session may require Auth refresh traffic; the page transition itself cannot eliminate that.
+- The transition is visual only; it does not claim that every API request is eliminated. Fresh cache skips page data requests; uncached, stale or manually refreshed data still requires the existing API.
