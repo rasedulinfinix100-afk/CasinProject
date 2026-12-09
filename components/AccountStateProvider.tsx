@@ -11,7 +11,42 @@ export type AccountState = {
 };
 
 const EMPTY: AccountState = { loading: true, userId: null, gameId: null, phone: null };
+const ACCOUNT_CACHE_KEY = 'casino:account-cache:v1';
 const AccountStateContext = createContext<AccountState>(EMPTY);
+
+function readAccountCache(): AccountState | null {
+  try {
+    const raw = sessionStorage.getItem(ACCOUNT_CACHE_KEY);
+    if (!raw) return null;
+    const cached = JSON.parse(raw) as Partial<AccountState>;
+    if (typeof cached.userId !== 'string' || !cached.userId) return null;
+    return {
+      loading: false,
+      userId: cached.userId,
+      gameId: typeof cached.gameId === 'string' ? cached.gameId : null,
+      phone: typeof cached.phone === 'string' ? cached.phone : null,
+    };
+  } catch {
+    return null;
+  }
+}
+
+function writeAccountCache(account: AccountState) {
+  if (!account.userId || account.loading) return;
+  try {
+    sessionStorage.setItem(ACCOUNT_CACHE_KEY, JSON.stringify({
+      userId: account.userId,
+      gameId: account.gameId,
+      phone: account.phone,
+    }));
+  } catch {
+    // The live account state remains usable when browser storage is unavailable.
+  }
+}
+
+function clearAccountCache() {
+  try { sessionStorage.removeItem(ACCOUNT_CACHE_KEY); } catch {}
+}
 
 export function AccountStateProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<AccountState>(EMPTY);
@@ -20,27 +55,67 @@ export function AccountStateProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let active = true;
+    const cachedAccount = readAccountCache();
+
     const load = async (userId: string | null) => {
-      if (requestedUser.current === userId) return;
-      requestedUser.current = userId;
-      const version = ++requestVersion.current;
       if (!userId) {
+        if (requestedUser.current === null) return;
+        requestedUser.current = null;
+        requestVersion.current += 1;
+        clearAccountCache();
         if (active) setState({ loading: false, userId: null, gameId: null, phone: null });
         return;
       }
-      setState(previous => previous.userId === userId
-        ? { ...previous, loading: true }
-        : { loading: true, userId, gameId: null, phone: null });
-      const { data, error } = await supabase.from('profiles').select('game_id, phone').eq('id', userId).maybeSingle();
+
+      if (cachedAccount?.userId === userId) {
+        requestedUser.current = userId;
+        if (active) setState(cachedAccount);
+        return;
+      }
+
+      if (requestedUser.current === userId) return;
+      requestedUser.current = userId;
+      const version = ++requestVersion.current;
+      clearAccountCache();
+      if (active) setState({ loading: true, userId, gameId: null, phone: null });
+
+      const { data, error } = await supabase
+        .from('profiles')
+        .select('game_id, phone')
+        .eq('id', userId)
+        .maybeSingle();
+
       if (!active || version !== requestVersion.current) return;
-      setState({ loading: false, userId, gameId: error ? null : data?.game_id ?? null, phone: error ? null : data?.phone ?? null });
+      const nextState: AccountState = {
+        loading: false,
+        userId,
+        gameId: error ? null : data?.game_id ?? null,
+        phone: error ? null : data?.phone ?? null,
+      };
+      setState(nextState);
+      writeAccountCache(nextState);
     };
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => { void load(session?.user.id ?? null); });
-    void supabase.auth.getSession().then(({ data, error }) => {
-      if (!error) void load(data.session?.user.id ?? null);
-      else if (active) setState({ loading: false, userId: null, gameId: null, phone: null });
+
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      void load(session?.user.id ?? null);
     });
-    return () => { active = false; requestVersion.current += 1; listener.subscription.unsubscribe(); };
+
+    void supabase.auth.getSession().then(({ data, error }) => {
+      if (!active) return;
+      if (!error) {
+        void load(data.session?.user.id ?? null);
+      } else {
+        requestedUser.current = null;
+        clearAccountCache();
+        setState({ loading: false, userId: null, gameId: null, phone: null });
+      }
+    });
+
+    return () => {
+      active = false;
+      requestVersion.current += 1;
+      listener.subscription.unsubscribe();
+    };
   }, []);
 
   return <AccountStateContext.Provider value={state}>{children}</AccountStateContext.Provider>;
