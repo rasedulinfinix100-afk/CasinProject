@@ -35,16 +35,13 @@
 .transaction-bonus{color:#7DD3FC}
 .transaction-amount{flex:0 0 auto;padding-top:1px;color:#7DD3FC;font:700 11px 'Space Grotesk',sans-serif;white-space:nowrap}
 .transactions-state,.transactions-empty{min-height:170px;padding:24px 15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:#94A3B8;font-size:11px}
-.transactions-spinner{width:20px;height:20px;border:2px solid rgba(56,189,248,.2);border-top-color:#38BDF8;border-radius:50%;animation:txspin .8s linear infinite}
 .transactions-error strong,.transactions-empty strong{color:#E2EAF4;font-size:12px}
 .transactions-error p,.transactions-empty p{max-width:270px;margin:0;color:#94A3B8;font-size:10px;line-height:1.5}
 .transactions-error button{min-height:32px;padding:0 13px;border:1px solid rgba(56,189,248,.4);border-radius:7px;background:#122A40;color:#55CCF7;font-size:10px}
 .transactions-empty-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:#0B1525;color:#55CCF7;font-size:24px}
 .transactions-note{margin:10px 2px;color:#71849A;font-size:9px;text-align:center}
  .transaction-reference-id{color:#55CCF7;font-size:9px;font-weight:700;letter-spacing:.25px;overflow-wrap:anywhere}
-@keyframes txspin{to{transform:rotate(360deg)}}
 @media(min-width:560px){.transactions-content{padding-top:24px}.transactions-item{padding:14px}}
-@media(prefers-reduced-motion:reduce){.transactions-spinner{animation:none}}
 
 
 /* Deposit-specific turnover summary in transaction history */
@@ -56,3 +53,18 @@
 .transaction-turnover-grid>span{display:flex;flex-direction:column;gap:3px;min-width:0}
 .transaction-turnover-grid small{color:#94A3B8;font-size:8px}
 .transaction-turnover-grid strong{color:#EAF3FC;font-size:9px;font-weight:700;overflow-wrap:anywhere}
+
+
+/* First uncached entry: plain centered Loading text, matching wallet pages. */
+.transactions-page-loading{
+ min-height:calc(100svh - 50px - 82px - env(safe-area-inset-bottom));
+ display:grid;
+ place-items:center;
+ padding:24px;
+ color:#CBD5E1;
+ font-size:14px;
+ font-weight:600;
+ letter-spacing:.02em;
+ text-align:center;
+}
+.transactions-refresh:disabled{opacity:.65;cursor:wait}
