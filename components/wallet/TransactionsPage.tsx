@@ -62,8 +62,8 @@ export default function TransactionsPage(){
   return()=>{mountedRef.current=false;sub.subscription.unsubscribe();};
  },[load,router]);
  const visible=items.filter(x=>x.type===kind);
- if(loading)return <main className="transactions-page"><header className="transactions-topbar"><Link href="/User/Account/Profiles/" className="transactions-back" aria-label="Back to profile">‹</Link><h1>{t('Transactions')}</h1><span/></header><div className="transactions-page-loading" role="status" aria-live="polite">{t('Loading')}</div><SiteFooter/></main>;
- return <main className="transactions-page">
+ if(loading)return <main className="transactions-page page-enter"><header className="transactions-topbar"><Link href="/User/Account/Profiles/" className="transactions-back" aria-label="Back to profile">‹</Link><h1>{t('Transactions')}</h1><span/></header><div className="transactions-page-loading" role="status" aria-live="polite">{t('Loading')}</div><SiteFooter/></main>;
+ return <main className="transactions-page page-enter">
   <header className="transactions-topbar"><Link href="/User/Account/Profiles/" className="transactions-back" aria-label="Back to profile">‹</Link><h1>{t('Transactions')}</h1><button type="button" className="transactions-refresh" onClick={()=>void load(true)} aria-label="Refresh transactions" disabled={refreshing}>{refreshing?"…":"↻"}</button></header>
   <div className="transactions-content">
    <div className="transactions-heading"><span className="transactions-kicker">{t('WALLET ACTIVITY')}</span><h2>{t('Transaction History')}</h2><p>{t('View your Deposit and Withdrawal records.')}</p></div>
