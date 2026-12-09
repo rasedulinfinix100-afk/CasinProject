@@ -1535,3 +1535,11 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Replaced the separate bonus selector and amount presets with one four-column row: **No Bonus**, **100**, **500**, **1,000**.
 - [x] Deposit requests from this UI explicitly send `accept_bonus: false`; the server records zero bonus and applies the configured no-bonus turnover multiplier. Existing bonus configuration remains unchanged in Admin settings.
 - [ ] Verify the four tiles on the live mobile page and confirm all three amount presets respect the selected method's configured min/max limits.
+
+
+## Deposit Preset Amounts — 2026-12-10
+- [x] Added **5,000** and **25,000** BDT presets alongside **No Bonus**, **100**, **500**, and **1,000**.
+- [x] Changed the six-tile amount grid to a balanced three-column, two-row layout for mobile screens.
+- [x] Bumped the Deposit page cache key from v4 to v5 so stale cached amount **150** is not restored on page entry.
+- [x] Default amount selection now starts at **100 BDT** when the selected method's configured minimum/maximum allows it; otherwise it chooses the first valid preset or the method minimum.
+- [ ] Verify the six tiles and default **100 BDT** amount on the live mobile page.
