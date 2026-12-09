@@ -20,6 +20,11 @@ const BRANDS:Record<Method,{logoPath:string;mark:string;officialUrl:string}>={
 };
 const fmt=(n:number)=>'৳ '+Number(n||0).toLocaleString('en-BD',{minimumFractionDigits:2,maximumFractionDigits:2});
 const PRESETS=[100,200,500,1000,2000,5000];
+
+type WithdrawalPageCache={userId:string;config:Config;method:Method;balance:number;available:number;reserved:number;locked:boolean;requests:RequestRow[]};
+const WITHDRAWAL_CACHE_KEY='casino:withdrawal-page-cache:v1';
+function readWithdrawalCache():WithdrawalPageCache|null{try{const raw=sessionStorage.getItem(WITHDRAWAL_CACHE_KEY);return raw?JSON.parse(raw) as WithdrawalPageCache:null;}catch{return null;}}
+function writeWithdrawalCache(value:WithdrawalPageCache){try{sessionStorage.setItem(WITHDRAWAL_CACHE_KEY,JSON.stringify(value));}catch{}}
 export default function WithdrawalPage(){
  const router=useRouter();const {t}=useLanguage();
  const [loading,setLoading]=useState(true),[busy,setBusy]=useState(false);
@@ -27,16 +32,25 @@ export default function WithdrawalPage(){
  const [balance,setBalance]=useState(0),[available,setAvailable]=useState(0),[reserved,setReserved]=useState(0),[locked,setLocked]=useState(false),[requests,setRequests]=useState<RequestRow[]>([]);
  const [error,setError]=useState(''),[notice,setNotice]=useState('');
  const load=useCallback(async()=>{
-  const {data:{session},error:se}=await supabase.auth.getSession();if(se||!session){router.replace('/User/Account/login/');return;}
+  const {data:{session},error:se}=await supabase.auth.getSession();const userId=session?.user.id??null;
+  if(se||!userId){try{sessionStorage.removeItem(WITHDRAWAL_CACHE_KEY);}catch{}router.replace('/User/Account/login/');return;}
+  const cached=readWithdrawalCache();const hasCache=cached?.userId===userId;
+  if(hasCache){setConfig(cached!.config);setMethod(cached!.method);setBalance(cached!.balance);setAvailable(cached!.available);setReserved(cached!.reserved);setLocked(cached!.locked);setRequests(cached!.requests);setLoading(false);}
+  else setLoading(true);
   const [{data:history,error:he},{data:policy,error:pe}]=await Promise.all([
    supabase.functions.invoke('withdrawal-api',{body:{action:'history'}}),
    supabase.functions.invoke('withdrawal-api',{body:{action:'config'}})
   ]);
-  if(he||pe){setError(he?.message||pe?.message||'Could not load Withdrawal settings.');setLoading(false);return;}
-  setBalance(Number(history?.balance||0));setAvailable(Number(history?.available_balance||0));setReserved(Number(history?.reserved_amount||0));setLocked(Boolean(history?.turnover_blocked));setRequests(history?.requests||[]);
-  const next=policy as Config;setConfig(next);const first=next?.methods?.find(m=>m.enabled);if(first)setMethod(first.code);setLoading(false);
+  if(he||pe){if(!hasCache)setError(he?.message||pe?.message||'Could not load Withdrawal settings.');setLoading(false);return;}
+  const nextBalance=Number(history?.balance||0),nextAvailable=Number(history?.available_balance||0),nextReserved=Number(history?.reserved_amount||0),nextLocked=Boolean(history?.turnover_blocked);
+  const nextRequests=history?.requests||[];const nextConfig=policy as Config;
+  const first=nextConfig?.methods?.find(m=>m.enabled);
+  const nextMethod=hasCache&&nextConfig?.methods?.some(m=>m.enabled&&m.code===cached!.method)?cached!.method:(first?.code??'bkash');
+  setBalance(nextBalance);setAvailable(nextAvailable);setReserved(nextReserved);setLocked(nextLocked);setRequests(nextRequests);setConfig(nextConfig);setMethod(nextMethod);
+  writeWithdrawalCache({userId,config:nextConfig,method:nextMethod,balance:nextBalance,available:nextAvailable,reserved:nextReserved,locked:nextLocked,requests:nextRequests});
+  setLoading(false);
  },[router]);
- useEffect(()=>{void load();const {data:sub}=supabase.auth.onAuthStateChange((_e,s)=>{if(!s)router.replace('/User/Account/login/');});return()=>sub.subscription.unsubscribe();},[load,router]);
+ useEffect(()=>{void load();const {data:sub}=supabase.auth.onAuthStateChange((_e,s)=>{if(!s){try{sessionStorage.removeItem(WITHDRAWAL_CACHE_KEY);}catch{}router.replace('/User/Account/login/');}});return()=>sub.subscription.unsubscribe();},[load,router]);
  const enabledMethods=useMemo(()=>config?.methods?.filter(m=>m.enabled)||[],[config]);
  const amountN=Number(amount),mobileOk=/^01[3-9]\d{8}$/.test(account.replace(/[\s-]/g,''));
  const valid=!!config?.enabled&&!config.user_blocked&&!locked&&enabledMethods.some(m=>m.code===method)&&Number.isFinite(amountN)&&amountN>=Number(config?.min_amount)&&amountN<=Number(config?.max_amount)&&amountN<=available&&mobileOk;
