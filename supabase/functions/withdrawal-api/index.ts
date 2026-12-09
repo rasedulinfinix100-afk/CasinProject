@@ -28,7 +28,7 @@ Deno.serve(async(req:Request)=>{
    const {data:logos,error:logoError}=await db.from("withdrawal_method_settings").select("method_code,logo_url,logo_path");
    if(logoError)throw logoError;
    const logoMap=new Map((logos??[]).map((m:any)=>[m.method_code,m]));
-   return reply({...data,methods:(data.methods??[]).map((m:any)=>({...m,...(logoMap.get(m.method_code)||{})}))});
+   return reply({...data,methods:(data.methods??[]).map((m:any)=>({...m,...(logoMap.get(m.method_code||m.code)||{})}))});
   }
   if(b.action==="admin_list"){
    const {data,error}=await db.rpc("withdrawal_admin_list",{
