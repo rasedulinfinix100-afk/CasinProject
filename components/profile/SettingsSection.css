@@ -6,3 +6,14 @@
 .logout-dialog h2{margin:0 0 7px;font-size:17px;font-weight:700}.logout-dialog>p{margin:0 0 16px;color:#B8C8DA;font-size:12px;line-height:1.5}.logout-dialog .logout-dialog-error{margin:-5px 0 12px;text-align:left}
 .logout-dialog-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.logout-dialog-actions button{min-height:40px;padding:0 10px;border-radius:8px;font:600 12px 'DM Sans',sans-serif}
 .logout-cancel{border:1px solid rgba(186,205,229,.18);background:#18263B;color:#DCE6F2}.logout-confirm{border:1px solid transparent;background:linear-gradient(135deg,#F28B93,#D95F6B);color:#24090D}.logout-dialog-actions button:disabled{opacity:.55;cursor:wait}
+
+.password-success{margin:0;padding:9px 11px;border:1px solid rgba(56,189,248,.25);border-radius:9px;background:rgba(56,189,248,.08);color:#7DD3FC;font-size:12px;line-height:1.45}
+.password-dialog{text-align:left}
+.password-dialog .password-dialog-icon{margin-left:0;background:rgba(56,189,248,.12);color:#7DD3FC}
+.password-dialog h2,.password-dialog>p{text-align:left}
+.password-dialog form{display:flex;flex-direction:column;gap:8px}
+.password-field-label{margin-top:3px;color:#DCE6F2;font-size:12px;font-weight:600}
+.password-dialog-input{width:100%;min-height:42px;padding:0 11px;border:1px solid rgba(186,205,229,.2);border-radius:8px;outline:none;background:#0B1525;color:#F1F5F9;font:500 13px 'DM Sans',sans-serif}
+.password-dialog-input:focus{border-color:#38BDF8;box-shadow:0 0 0 2px rgba(56,189,248,.12)}
+.password-dialog .logout-dialog-error{margin:4px 0}
+.password-save{background:linear-gradient(135deg,#38BDF8,#168FC4);color:#061321}
