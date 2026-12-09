@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useMemo, useRef, useState, useLayoutEffect } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import SiteFooter from '../SiteFooter';
@@ -21,17 +21,12 @@ const METHOD_BRANDS:Record<string,{logoPath:string;officialUrl:string;mark:strin
 const BASE_PATH='/CasinProject';
 const defaultAmount=(method:Method)=>String(PRESETS.find(v=>v>=Number(method.min_amount)&&v<=Number(method.max_amount))??Number(method.min_amount));
 
-type DepositPageCache={userId:string;methods:Method[];selectedMethod:string;amount:string;deposits:DepositRow[];turnovers:Turnover[];balance:number|null};
-const DEPOSIT_CACHE_KEY='casino:deposit-page-cache:v1';
-function readDepositCache():DepositPageCache|null{try{const raw=sessionStorage.getItem(DEPOSIT_CACHE_KEY);return raw?JSON.parse(raw) as DepositPageCache:null;}catch{return null;}}
-function writeDepositCache(value:DepositPageCache){try{sessionStorage.setItem(DEPOSIT_CACHE_KEY,JSON.stringify(value));}catch{}}
-
 export default function DepositPage(){
- const router=useRouter();const {t}=useLanguage();const cacheUserId=useRef<string|null>(null);
+ const router=useRouter();const {t}=useLanguage();
  const [methods,setMethods]=useState<Method[]>([]);const [selectedMethod,setSelectedMethod]=useState('');
  const [amount,setAmount]=useState('');const [reference,setReference]=useState('');const [referenceInputError,setReferenceInputError]=useState('');const [sender,setSender]=useState('');
  const [deposits,setDeposits]=useState<DepositRow[]>([]);const [turnovers,setTurnovers]=useState<Turnover[]>([]);const [balance,setBalance]=useState<number|null>(null);
- const [loading,setLoading]=useState(true);const [firstIntro,setFirstIntro]=useState(false);const [submitting,setSubmitting]=useState(false);const [notice,setNotice]=useState('');const [error,setError]=useState('');
+ const [loading,setLoading]=useState(true);const [submitting,setSubmitting]=useState(false);const [notice,setNotice]=useState('');const [error,setError]=useState('');
  const [paymentOpen,setPaymentOpen]=useState(false);const [submittedTransactionId,setSubmittedTransactionId]=useState('');const [submitStage,setSubmitStage]=useState<'idle'|'processing'|'verifying'|'success'>('idle');const [bonusOpen,setBonusOpen]=useState(false);const [copiedNumber,setCopiedNumber]=useState('');
  const selected=methods.find(m=>m.code===selectedMethod);
  const receiverNumber=selected?.receiver_number??'';
@@ -45,41 +40,8 @@ export default function DepositPage(){
  const referenceError=referenceInputError||(reference.length===0?'':normalizedReference.length<6?'Transaction ID must contain at least 6 characters.':normalizedReference.length>120?'Transaction ID cannot exceed 120 characters.':'');
  const bonus=useMemo(()=>selected?.bonus_enabled&&validAmount?Math.min(Math.round((numericAmount*Number(selected.bonus_percent)/100)*100)/100,Number(selected.bonus_max_amount)):0,[selected,validAmount,numericAmount]);
  const money=(v:number)=>'৳ '+Number(v||0).toLocaleString('en-BD',{minimumFractionDigits:2,maximumFractionDigits:2});
- const refresh=async()=>{const {data,error}=await supabase.functions.invoke('deposit-player-api',{body:{action:'history'}});if(!error&&data){const nextDeposits=data.deposits??[];const nextTurnovers=data.turnovers??[];const nextBalance=Number(data.balance??0);setDeposits(nextDeposits);setBalance(nextBalance);setTurnovers(nextTurnovers);if(cacheUserId.current){const old=readDepositCache();if(old?.userId===cacheUserId.current)writeDepositCache({...old,deposits:nextDeposits,turnovers:nextTurnovers,balance:nextBalance});}}};
- useLayoutEffect(()=>{let active=true;const cachedAtMount=readDepositCache();if(cachedAtMount){setMethods(cachedAtMount.methods??[]);setSelectedMethod(cachedAtMount.selectedMethod??'');setAmount(cachedAtMount.amount??'');setDeposits(cachedAtMount.deposits??[]);setTurnovers(cachedAtMount.turnovers??[]);setBalance(cachedAtMount.balance??null);}const load=async()=>{
-  const {data:sessionData}=await supabase.auth.getSession();const userId=sessionData.session?.user.id??null;
-  if(!userId){cacheUserId.current=null;try{sessionStorage.removeItem(DEPOSIT_CACHE_KEY);sessionStorage.removeItem('casino:deposit-intro-seen:v1');}catch{}if(active){setError('Please sign in to create a deposit request.');setLoading(false);}return;}
-  cacheUserId.current=userId;
-  const introKey='casino:deposit-intro-seen:v1';const showIntro=sessionStorage.getItem(introKey)!=='1';if(showIntro&&active)setLoading(true);
-  const cached=readDepositCache();const hasCache=cached?.userId===userId;
-  if(hasCache&&active){setMethods(cached.methods??[]);setSelectedMethod(cached.selectedMethod??'');setAmount(cached.amount??'');setDeposits(cached.deposits??[]);setTurnovers(cached.turnovers??[]);setBalance(cached.balance??null);if(!showIntro)setLoading(false);}
-  else if(active){setLoading(true);}
-  const introDelay=showIntro?new Promise<void>(resolve=>{setFirstIntro(true);sessionStorage.setItem(introKey,'1');window.setTimeout(()=>{if(active)setFirstIntro(false);resolve();},2900);}):Promise.resolve();
-  // Render a matching cache immediately, then revalidate in the background
-  // so newly enabled methods and current wallet data are not hidden by stale cache.
-  const [{data:config,error:configError},{data:history,error:historyError}]=await Promise.all([
-   supabase.functions.invoke('deposit-player-api',{body:{action:'config'}}),
-   supabase.functions.invoke('deposit-player-api',{body:{action:'history'}})
-  ]);
-  await introDelay;
-  if(!active)return;
-  if(configError||!config){if(!hasCache)setError(configError?.message??'Deposit methods are unavailable.');setLoading(false);return;}
-  const nextMethods=(config.methods??[]) as Method[];
-  const nextSelected=hasCache&&nextMethods.some(m=>m.code===cached?.selectedMethod)?cached!.selectedMethod:(nextMethods[0]?.code??'');
-  const nextAmount=hasCache?cached!.amount:(nextMethods[0]?defaultAmount(nextMethods[0]):'');
-  setMethods(nextMethods);setSelectedMethod(nextSelected);setAmount(nextAmount);
-  const nextDeposits=!historyError&&history?(history.deposits??[]):(hasCache?cached!.deposits:[]);
-  const nextBalance=!historyError&&history?Number(history.balance??0):(hasCache?cached!.balance:null);
-  const nextTurnovers=!historyError&&history?(history.turnovers??[]):(hasCache?cached!.turnovers:[]);
-  setDeposits(nextDeposits);setBalance(nextBalance);setTurnovers(nextTurnovers);
-  if(!historyError&&history)writeDepositCache({userId,methods:nextMethods,selectedMethod:nextSelected,amount:nextAmount,deposits:nextDeposits,turnovers:nextTurnovers,balance:nextBalance});
-  setLoading(false);
- };
- void load();
- const {data:authListener}=supabase.auth.onAuthStateChange((_event,session)=>{if(!session){cacheUserId.current=null;try{sessionStorage.removeItem(DEPOSIT_CACHE_KEY);sessionStorage.removeItem('casino:deposit-intro-seen:v1');}catch{}}});
- return()=>{active=false;authListener.subscription.unsubscribe();};
- },[]);
- if(firstIntro)return <main className="deposit-page wallet-first-load"><div className="wallet-loading-content" role="status" aria-live="polite"><span className="wallet-loading-spinner" aria-hidden="true"/><strong>Loading</strong></div></main>;
+ const refresh=async()=>{const {data,error}=await supabase.functions.invoke('deposit-player-api',{body:{action:'history'}});if(!error&&data){setDeposits(data.deposits??[]);setBalance(Number(data.balance??0));setTurnovers(data.turnovers??[]);}};
+ useEffect(()=>{let active=true;const load=async()=>{setLoading(true);setError('');const {data:session}=await supabase.auth.getSession();if(!session.session){if(active){setError('Please sign in to create a deposit request.');setLoading(false);}return;}const {data:config,error:configError}=await supabase.functions.invoke('deposit-player-api',{body:{action:'config'}});if(!active)return;if(configError||!config){setError(configError?.message??'Deposit methods are unavailable.');setLoading(false);return;}setMethods(config.methods??[]);setSelectedMethod(config.methods?.[0]?.code??'');if(config.methods?.[0])setAmount(defaultAmount(config.methods[0]));const {data:history,error:historyError}=await supabase.functions.invoke('deposit-player-api',{body:{action:'history'}});if(!active)return;if(!historyError&&history){setDeposits(history.deposits??[]);setBalance(Number(history.balance??0));setTurnovers(history.turnovers??[]);}setLoading(false);};void load();return()=>{active=false;};},[]);
  const wait=(ms:number)=>new Promise(resolve=>window.setTimeout(resolve,ms));
  const submit=async(e:React.FormEvent)=>{e.preventDefault();if(!selected||!validAmount||!receiverNumber||!validReference||sender.trim().length<5||submitting)return;setSubmitting(true);setSubmitStage('processing');setError('');setNotice('');const request=supabase.functions.invoke('deposit-player-api',{body:{action:'create',method_code:selected.code,amount:numericAmount,payment_reference:normalizedReference,sender_account:sender.trim(),idempotency_key:crypto.randomUUID()}});await wait(1900);setPaymentOpen(true);setSubmitStage('verifying');const [{data,error}]=await Promise.all([request,wait(2700)]);if(error||data?.error){setError(data?.error??error?.message??'Could not create deposit request. Please try again.');setPaymentOpen(false);setSubmitStage('idle');setSubmitting(false);return;}setSubmittedTransactionId(String(data?.transaction_id||''));setSubmitStage('success');setReference('');setSender('');await refresh();await wait(2100);router.push('/');};
  const cards:DepositMethod[]=methods.map(m=>{const key=METHOD_BRANDS[m.code.toLowerCase()]?'':m.name.toLowerCase().includes('bkash')?'bkash':m.name.toLowerCase().includes('nagad')?'nagad':m.name.toLowerCase().includes('rocket')?'rocket':m.name.toLowerCase().includes('upay')?'upay':'';const brand=METHOD_BRANDS[m.code.toLowerCase()]??METHOD_BRANDS[key];return {id:m.code,name:m.name,mark:brand?.mark??m.name,logoPath:brand?.logoPath??'',officialUrl:brand?.officialUrl??''};});
