@@ -83,3 +83,8 @@
  letter-spacing:.02em;
  text-align:center;
 }
+
+.withdraw-policy-alert.turnover-submit-info{border-color:rgba(56,189,248,.2);background:rgba(56,189,248,.08)}
+.withdraw-policy-alert.turnover-submit-info strong{color:#7DD3FC}
+.withdraw-policy-alert.turnover-submit-info p{color:#B8C8DA}
+.withdraw-policy-alert.turnover-submit-info a{display:inline-block;margin-left:4px;color:#55CCF7;font-weight:800;text-decoration:underline}
