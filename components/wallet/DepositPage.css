@@ -302,3 +302,7 @@
 .deposit-page .deposit-method-mark img{display:block;width:auto;height:auto;max-width:90%;max-height:28px;object-fit:contain;object-position:center}
 .deposit-page .deposit-method-mark [hidden]{display:none!important}
 @media(max-width:390px){.deposit-page .deposit-method-mark img{max-width:92%;max-height:27px}}
+
+/* Deposit logo artwork includes a white canvas: extend it across the full mark so no dark side gutters remain. */
+.deposit-page .deposit-method-mark{background:#fff!important}
+.deposit-page .deposit-method-mark img{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain;object-position:center;border-radius:6px;background:#fff;padding:0}
