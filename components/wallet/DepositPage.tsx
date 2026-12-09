@@ -12,10 +12,10 @@ type DepositRow={id:string;method_name_snapshot:string;amount:number;bonus_amoun
 type Turnover={id:string;deposit_amount:number;bonus_amount:number;required_amount:number;completed_amount:number;remaining_amount:number;status:string;created_at:string};
 const PRESETS=[150,500,5000,50000];
 const METHOD_BRANDS:Record<string,{logoPath:string;officialUrl:string;mark:string}>={
- bkash:{logoPath:'/images/payment-methods/bkash.png',officialUrl:'https://www.bkash.com/',mark:'bKash'},
- nagad:{logoPath:'/images/payment-methods/nagad.png',officialUrl:'https://nagad.com.bd/',mark:'নগদ'},
- rocket:{logoPath:'/images/payment-methods/rocket.png',officialUrl:'https://www.dutchbanglabank.com/rocket',mark:'ROCKET'},
- upay:{logoPath:'/images/payment-methods/upay.png',officialUrl:'https://www.upaybd.com/',mark:'উপায়'}
+ bkash:{logoPath:'/images/payment-methods/bkash.svg',officialUrl:'https://www.bkash.com/',mark:'bKash'},
+ nagad:{logoPath:'/images/payment-methods/nagad.svg',officialUrl:'https://nagad.com.bd/',mark:'নগদ'},
+ rocket:{logoPath:'/images/payment-methods/rocket.svg',officialUrl:'https://www.dutchbanglabank.com/rocket',mark:'ROCKET'},
+ upay:{logoPath:'/images/payment-methods/upay.svg',officialUrl:'https://www.upaybd.com/',mark:'উপায়'}
 };
 const BASE_PATH='/CasinProject';
 const defaultAmount=(method:Method)=>String(PRESETS.find(v=>v>=Number(method.min_amount)&&v<=Number(method.max_amount))??Number(method.min_amount));
