@@ -37,6 +37,7 @@ export default function AdminUserDashboard(){
  const [profile,setProfile]=useState(emptyProfile);
  const [profileReason,setProfileReason]=useState('');
  const [direction,setDirection]=useState<'credit'|'debit'>('credit');
+ const [adjustCategory,setAdjustCategory]=useState<'deposit_adjustment'|'withdrawal_adjustment'|'wallet_adjustment'>('wallet_adjustment');
  const [amount,setAmount]=useState('');
  const [adjustReason,setAdjustReason]=useState('');
  const [roles,setRoles]=useState<any[]>([]);
@@ -87,7 +88,7 @@ export default function AdminUserDashboard(){
   e.preventDefault();if(!selected)return;setSaving(true);setError('');setNotice('');
   try{
    const idempotency_key=crypto.randomUUID();
-   const result=await invoke({action:'wallet_adjustment',user_id:selected.id,direction,amount:Number(amount),reason:adjustReason,idempotency_key});
+   const result=await invoke({action:'wallet_adjustment',user_id:selected.id,direction,category:adjustCategory,amount:Number(amount),reason:adjustReason,idempotency_key});
    setAdjustOpen(false);setAmount('');setAdjustReason('');
    setNotice(`Wallet ${direction} completed. New balance: ${money(result.balance_after)}`);
    await loadDetail(selected);await loadUsers();
@@ -158,7 +159,7 @@ export default function AdminUserDashboard(){
     {tab==='deposits'&&<HistoryTable rows={detail.deposits} columns={['transaction_code','method_name_snapshot','amount','status','created_at']} />}
     {tab==='withdrawals'&&<HistoryTable rows={detail.withdrawals} columns={['transaction_code','payout_method','amount','status','created_at']} />}
     {tab==='ledger'&&<HistoryTable rows={detail.ledger} columns={['entry_type','amount','balance_after','description','created_at']} />}
-    {tab==='audit'&&<HistoryTable rows={detail.adjustments} columns={['action','reason','reference_id','created_at']} />}
+    {tab==='audit'&&<HistoryTable rows={detail.adjustments} columns={['action','category','reason','reference_id','created_at']} />}
    </>}
   </section>
 
@@ -172,6 +173,7 @@ export default function AdminUserDashboard(){
   </form></div>}
 
   {adjustOpen&&selected&&<div className="user-modal-backdrop"><form className="user-modal" onSubmit={saveAdjustment}><h3>Wallet Adjustment</h3><p>Current balance: <b>{money(detail?.wallet_balance)}</b>. This creates an immutable ledger entry.</p>
+   <label>Adjustment Category<select value={adjustCategory} onChange={e=>setAdjustCategory(e.target.value as any)}><option value="deposit_adjustment">Deposit Adjustment</option><option value="withdrawal_adjustment">Withdrawal Adjustment</option><option value="wallet_adjustment">General Wallet Adjustment</option></select></label>
    <label>Adjustment Type<select value={direction} onChange={e=>setDirection(e.target.value as any)}><option value="credit">Credit (+)</option><option value="debit">Debit (−)</option></select></label>
    <label>Amount (BDT)<input required type="number" min="0.01" step="0.01" value={amount} onChange={e=>setAmount(e.target.value)}/></label>
    <label>Reason<input required minLength={3} maxLength={500} value={adjustReason} onChange={e=>setAdjustReason(e.target.value)} placeholder="Required audit reason"/></label>
