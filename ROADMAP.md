@@ -1714,3 +1714,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Keep the existing one-time submission lock and existing profiles read/update request behavior unchanged.
 - [x] Frontend presentation only: no database schema, SQL, RLS, Supabase function, authentication or verification-provider behavior changed. The badge represents the owner's requested post-submission UI state, not an external OTP/email-provider verification.
 - [ ] Verify the submitted and persisted read-only layout on Android Chrome after GitHub Pages deployment.
+
+
+## Submit Details — Verified Rows Visual Refinement (2026-12-10)
+- [x] Add the same site-accent Verified badge to Full Address and Birth Date, alongside Mobile Number and Email Address, in the submitted read-only view.
+- [x] Change Verified badge from green to the site's cyan accent (#70C6E2) with a matching dark check stroke.
+- [x] Remove the explanatory sentence beneath Personal Details.
+- [x] Dim the saved values slightly inside their read-only form rows so they look locked/non-editable while remaining legible.
+- [x] Presentation-only update; submission behavior, saved profile data and one-time lock are unchanged.
+- [ ] Verify the updated appearance in Android Chrome after Pages deployment.
