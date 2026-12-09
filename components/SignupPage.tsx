@@ -5,8 +5,10 @@ import type { FormEvent } from 'react';
 import AuthLayout from './AuthLayout';
 import { supabase, supabaseConfigReady } from '../lib/supabase';
 import { normalizeBangladeshPhone } from '../lib/phone';
+import {useLanguage} from './LanguageProvider';
 
 export default function SignupPage() {
+  const {t}=useLanguage();
   const [mobile, setMobile] = useState('');
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
