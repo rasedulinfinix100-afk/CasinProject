@@ -6,6 +6,7 @@ import SiteFooter from '../SiteFooter';
 import DepositMethodCard,{type DepositMethod} from './DepositMethodCard';
 import { supabase } from '../../lib/supabase';
 import './WithdrawalPage.css';
+import {useLanguage} from '../LanguageProvider';
 
 type Method='bkash'|'nagad'|'rocket'|'upay';
 type MethodConfig={code:Method;name:string;enabled:boolean};
@@ -20,7 +21,7 @@ const BRANDS:Record<Method,{logoPath:string;mark:string;officialUrl:string}>={
 const fmt=(n:number)=>'৳ '+Number(n||0).toLocaleString('en-BD',{minimumFractionDigits:2,maximumFractionDigits:2});
 const PRESETS=[100,200,500,1000,2000,5000];
 export default function WithdrawalPage(){
- const router=useRouter();
+ const router=useRouter();const {t}=useLanguage();
  const [loading,setLoading]=useState(true),[busy,setBusy]=useState(false);
  const [config,setConfig]=useState<Config|null>(null),[method,setMethod]=useState<Method>('bkash'),[amount,setAmount]=useState(''),[account,setAccount]=useState('');
  const [balance,setBalance]=useState(0),[available,setAvailable]=useState(0),[reserved,setReserved]=useState(0),[locked,setLocked]=useState(false),[requests,setRequests]=useState<RequestRow[]>([]);
@@ -51,28 +52,28 @@ export default function WithdrawalPage(){
   <header className="deposit-topbar"><Link href="/User/Account/Profiles/" className="deposit-back" aria-label="Back to profile">‹</Link><h1>Withdraw</h1><span className="deposit-topbar-space"/></header>
   <div className="deposit-content">
    <section className="deposit-panel">
-    <div className="deposit-currency-row"><span>Wallet Balance</span><div className="deposit-currency"><span className="currency-symbol">৳</span><strong>{fmt(balance)}</strong></div></div>
-    <div className="withdraw-available-row"><span>Available Balance</span><strong>{fmt(available)}</strong></div>
+    <div className="deposit-currency-row"><span>{t('Wallet Balance')}</span><div className="deposit-currency"><span className="currency-symbol">৳</span><strong>{fmt(balance)}</strong></div></div>
+    <div className="withdraw-available-row"><span>{t('Available Balance')}</span><strong>{fmt(available)}</strong></div>
     {reserved>0&&<p className="withdraw-reserved">Pending requests reserved: {fmt(reserved)}</p>}
-    {config&&!config.enabled&&<div className="withdraw-policy-alert"><strong>Withdrawal Temporarily Unavailable</strong><p>{config.disabled_reason||'Withdrawal is currently disabled. Please check again later.'}</p></div>}
-    {config?.user_blocked&&<div className="withdraw-policy-alert"><strong>Withdrawal Restricted</strong><p>{config.user_block_reason||'Your account is currently blocked from withdrawals. Please contact support.'}</p></div>}
-    {locked&&<div className="withdraw-policy-alert"><strong>Withdrawal Locked</strong><p>Complete all active or queued deposit turnover requirements before requesting a withdrawal.</p></div>}
-    {loading?<p className="deposit-state">Loading…</p>:enabledMethods.length===0?<p className="deposit-state">No withdrawal methods are currently available.</p>:<>
-     <div className="deposit-section-label">Select Withdrawal Method</div>
+    {config&&!config.enabled&&<div className="withdraw-policy-alert"><strong>{t('Withdrawal Temporarily Unavailable')}</strong><p>{config.disabled_reason||'Withdrawal is currently disabled. Please check again later.'}</p></div>}
+    {config?.user_blocked&&<div className="withdraw-policy-alert"><strong>{t('Withdrawal Restricted')}</strong><p>{config.user_block_reason||'Your account is currently blocked from withdrawals. Please contact support.'}</p></div>}
+    {locked&&<div className="withdraw-policy-alert"><strong>{t('Withdrawal Locked')}</strong><p>{t('Complete all active or queued deposit turnover requirements before requesting a withdrawal.')}</p></div>}
+    {loading?<p className="deposit-state">{t('Loading…')}</p>:enabledMethods.length===0?<p className="deposit-state">{t('No withdrawal methods are currently available.')}</p>:<>
+     <div className="deposit-section-label">{t('Select Withdrawal Method')}</div>
      <div className="deposit-method-grid withdraw-method-grid">{cards.map(m=><DepositMethodCard key={m.id} method={m} selected={method===m.id} onSelect={choose}/>)}</div>
      <form onSubmit={submit}>
-      <div className="deposit-amount-heading"><label htmlFor="withdraw-amount">Withdrawal Amount <span>({fmt(Number(config?.min_amount||0))} – {fmt(Number(config?.max_amount||0))})</span></label></div>
+      <div className="deposit-amount-heading"><label htmlFor="withdraw-amount">{t('Withdrawal Amount')} <span>({fmt(Number(config?.min_amount||0))} – {fmt(Number(config?.max_amount||0))})</span></label></div>
       <div className={'deposit-amount-field'+(amount&&(amountN<Number(config?.min_amount)||amountN>Number(config?.max_amount)||amountN>available)?' invalid':'')}><input id="withdraw-amount" type="number" inputMode="decimal" min={config?.min_amount} max={config?.max_amount} step="0.01" value={amount} onChange={e=>setAmount(e.target.value)} placeholder="Enter amount"/><strong>BDT</strong></div>
-      <p className="deposit-amount-help">{amount&&amountN>available?'Amount exceeds available balance.':amount&&(amountN<Number(config?.min_amount)||amountN>Number(config?.max_amount))?'Enter an amount within the configured limits.':'Admin-configured minimum and maximum withdrawal limits apply.'}</p>
+      <p className="deposit-amount-help">{amount&&amountN>available?'{t('Amount exceeds available balance.')}':amount&&(amountN<Number(config?.min_amount)||amountN>Number(config?.max_amount))?'{t('Enter an amount within the configured limits.')}':'{t('Admin-configured minimum and maximum withdrawal limits apply.')}'}</p>
       <div className="deposit-presets withdraw-presets">{PRESETS.filter(v=>config&&v>=config.min_amount&&v<=config.max_amount&&v<=available).map(v=><button type="button" key={v} className={amountN===v?'active':''} onClick={()=>setAmount(String(v))}><span className="preset-amount">৳ {v.toLocaleString('en-BD')}</span></button>)}</div>
       <label className="deposit-extra-field">bKash / Nagad / Rocket / Upay Account Number<input required inputMode="numeric" autoComplete="tel" maxLength={11} value={account} onChange={e=>setAccount(e.target.value.replace(/\D/g,'').slice(0,11))} placeholder="01XXXXXXXXX"/><small>Enter the registered 11-digit mobile wallet number.</small></label>
       {error&&<p className="deposit-notice error" role="alert">{error}</p>}{notice&&<p className="deposit-notice" role="status">{notice}</p>}
-      <button className="deposit-submit" type="submit" disabled={!valid||busy}>{busy?'Processing…':'Submit Withdrawal Request'} <span aria-hidden="true">↗</span></button>
+      <button className="deposit-submit" type="submit" disabled={!valid||busy}>{busy?'Processing…':'{t('Submit Withdrawal Request')}'} <span aria-hidden="true">↗</span></button>
      </form>
     </>}
-    <div className="deposit-guidelines"><span className="guideline-alert" aria-hidden="true">!</span><ol><li>Withdrawal requests are reviewed by Admin before approval.</li><li>Approved requests debit your wallet; Paid Out confirms the external payout was sent.</li><li>Active or queued deposit turnover must be completed before withdrawal.</li></ol></div>
+    <div className="deposit-guidelines"><span className="guideline-alert" aria-hidden="true">!</span><ol><li>{t('Withdrawal requests are reviewed by Admin before approval.')}</li><li>{t('Approved requests debit your wallet; Paid Out confirms the external payout was sent.')}</li><li>{t('Complete all active or queued deposit turnover requirements before requesting a withdrawal.')}</li></ol></div>
    </section>
-   <section className="deposit-history"><h2>Withdrawal History</h2>{requests.length===0?<p>No withdrawal requests yet.</p>:requests.map(r=><article key={r.id}><div><b>{fmt(Number(r.amount))}</b><small className="withdraw-history-id">Transaction ID: {r.transaction_code}</small><small>{r.payout_method.toUpperCase()} · {new Date(r.created_at).toLocaleString()}</small>{r.rejection_reason&&<small className="withdraw-history-reason">Reason: {r.rejection_reason}</small>}</div><span className={'deposit-history-status '+r.status}>{r.status.replace('_',' ')}</span></article>)}</section>
+   <section className="deposit-history"><h2>{t('Withdrawal History')}</h2>{requests.length===0?<p>{t('No withdrawal requests yet.')}</p>:requests.map(r=><article key={r.id}><div><b>{fmt(Number(r.amount))}</b><small className="withdraw-history-id">Transaction ID: {r.transaction_code}</small><small>{r.payout_method.toUpperCase()} · {new Date(r.created_at).toLocaleString()}</small>{r.rejection_reason&&<small className="withdraw-history-reason">Reason: {r.rejection_reason}</small>}</div><span className={'deposit-history-status '+r.status}>{r.status.replace('_',' ')}</span></article>)}</section>
   </div><SiteFooter/>
  </main>;
 }
