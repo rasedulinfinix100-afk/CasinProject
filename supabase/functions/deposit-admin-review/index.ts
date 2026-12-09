@@ -19,7 +19,7 @@ Deno.serve(async(req:Request)=>{
   if(b.action==="list"){
    const {data,error}=await db.rpc("deposit_admin_list_requests",{
     p_admin_id:user.id,
-    p_status:["pending","approved","rejected","all"].includes(b.status)?b.status:"pending",
+    p_status:b.search&&String(b.search).trim()?"all":(["pending","approved","rejected","all"].includes(b.status)?b.status:"pending"),
     p_search:b.search==null?null:String(b.search).trim()
    });
    if(error)throw error;
