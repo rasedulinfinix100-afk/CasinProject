@@ -24,7 +24,7 @@ export default function ProfilePage() {
   }, [account.loading, account.userId, router]);
 
   if (account.loading || !account.userId) {
-    return <main className="profile-page"><ProfileTopBar /><div className="profile-content" role="status">Loading your profile…</div></main>;
+    return <main className="profile-page"><ProfileTopBar /><div className="profile-loading" role="status" aria-live="polite"><span className="profile-loading__spinner" aria-hidden="true" /><span className="profile-loading__text">Loading your profile…</span></div></main>;
   }
 
   return (
