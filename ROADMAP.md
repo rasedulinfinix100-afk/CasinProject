@@ -1472,3 +1472,13 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Added a compact shimmer skeleton in the Wallet Balance amount area until the refreshed server balance is returned; respects reduced-motion preferences.
 - [x] No Supabase SQL, Edge Functions, wallet calculations, Deposit/Withdrawal processing or Referral transfer logic changed.
 - [ ] Verify in an authenticated browser: transfer Referral balance to Main Wallet, navigate to Deposit, confirm skeleton appears briefly and the displayed Main Wallet balance matches Profile/Referral Main Wallet.
+
+
+## Payment Method Logo Configuration (2026-12-10)
+- [x] Add optional `logo_url` and `logo_path` metadata to Deposit and Withdrawal payment-method settings; database checks accept either an HTTP(S) URL or a safe `/images/...` local path, never both.
+- [x] Add Deposit Admin URL/local-path inputs and preview; save logo metadata with the existing method save flow.
+- [x] Return configured Deposit logos from `deposit-player-api` and render them on the Deposit page, retaining existing branded SVG fallbacks.
+- [x] Add Withdrawal Admin per-method URL/local-path inputs, preview and dedicated audited save action.
+- [x] Return configured Withdrawal logos to both Admin settings and Player config; render them on the Withdrawal page, retaining existing branded SVG fallbacks.
+- [ ] Verify GitHub Pages build/deploy and browser-level Deposit/Withdrawal logo rendering with both URL and local path examples.
+- Scope safeguard: no wallet balance, deposit/withdrawal processing, bonus, turnover, or payout logic changed.
