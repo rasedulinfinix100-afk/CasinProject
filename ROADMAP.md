@@ -1038,10 +1038,12 @@ This owner-approved implementation supersedes the earlier Withdrawal preview-onl
 - [x] Add server-verified User Management access gate to AdminShell.
 - [x] Verify GitHub Actions Run #441: Next.js static export/build, static artifact validation and GitHub Pages deploy all succeeded for commit `fc389bac38831560dc818b5b7aa4721679c4bf62`.
 - [ ] Perform authenticated browser tests with a second ordinary user and a second authorized staff account; verify profile correction, role grant/revoke, and safe wallet adjustment using a dedicated non-production test user before operational use.
-- [ ] Do not test by editing the Main Admin's own profile or wallet; self-targeted edit/adjustment controls are hidden and backend rejects self-target financial/profile changes.
+- [x] Main Admin can correct their own personal profile through the same audited Profile Edit flow; self-targeted Wallet Adjustment remains prohibited.
 
 - [x] Add migration `20261209203000_admin_user_audit_hardening.sql`: Admin User Audit is append-only; browser and service-role direct table access to the User Manager role/audit tables is revoked, with writes only through audited SECURITY DEFINER RPCs.
 - [x] Verify live RPC access: service_role can execute the seven User Dashboard RPCs; authenticated cannot execute them directly. Read-only tests confirmed the dashboard summary, user list, role list and user detail response.
 - [x] Add `20261209204000_admin_adjustment_categories.sql`: classify manual ledger operations as Deposit Adjustment, Withdrawal Adjustment or General Wallet Adjustment; category is retained in immutable Admin audit and ledger description. This does not rewrite Deposit/Withdrawal request states or alter payout/deposit processing.
 - [x] Final deployment check: GitHub Actions Run #441 build and deploy jobs both succeeded. The Admin User Dashboard and Main Admin Overview changes are deployed through GitHub Pages.
 - [ ] Authenticated browser-level testing with multiple distinct user accounts remains pending; the current Central User System contains only one Auth user/profile, so no second real account is available for safe cross-user and role-grant testing.
+- [x] Fix User Dashboard visibility: authorized Main Admin now sees the **Edit Profile** button for the selected account, including their own profile; backend profile correction allows self-profile correction but still requires Main Admin permission, validated fields and an audit reason. Wallet self-adjustment remains blocked.
+- [x] Apply additive migration `20261209205000_allow_main_admin_self_profile_correction.sql`; no existing Auth, Deposit, Withdrawal or Wallet processing function was changed.
