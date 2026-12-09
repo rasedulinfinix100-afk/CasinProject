@@ -1696,3 +1696,5 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Refine Transactions, Notification, Referral, Profile and Admin visual styling through CSS overrides while preserving mobile layouts.
 - [x] Keep all updates presentation-only. No TS/TSX component code, functions, API behavior, Supabase objects, financial calculations, wallet rules, or deposit/withdrawal logic changed.
 - [ ] Verify deployed appearance on Android Chrome and inspect any route-specific regressions after Actions completes.
+
+- [x] Second-pass final polish: apply component-accurate typography, spacing, card, table, form and button sizing for Admin shell/dashboard/management, Profile player and wallet overview, in addition to Notification, Transactions and Referral surfaces.

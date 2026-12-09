@@ -327,3 +327,88 @@ small{letter-spacing:.005em}
   .admin-metric-card{padding:13px}
 }
 @media(prefers-reduced-motion:reduce){:where(button,a){transition:none!important}}
+
+
+/* FINAL PAGE-LEVEL POLISH: selectors aligned to shipped components */
+.admin-shell{background:#080D17;color:#F2F5F9}
+.admin-topbar{min-height:82px;padding:17px 30px;background:linear-gradient(105deg,#101D2E,#0D1726);border-bottom:1px solid rgba(154,181,207,.16)}
+.admin-topbar h1{font-size:23px;letter-spacing:-.04em}
+.admin-topbar p{font-size:13px;color:#AAB8C8}
+.admin-breadcrumb{font-size:10px;color:#91A3B8}
+.admin-page-content{padding:27px 30px 34px}
+.admin-sidebar{background:linear-gradient(180deg,#101C2C,#0B1422);border-right-color:rgba(154,181,207,.14)}
+.admin-brand{padding-bottom:27px}
+.admin-brand strong{font-size:15px;letter-spacing:1.2px}
+.admin-side-label{font-size:10px;color:#8D9FB3}
+.admin-side-link{min-height:44px;border-radius:10px;font-size:13px}
+.admin-side-link.active{background:linear-gradient(100deg,rgba(112,198,226,.16),rgba(112,198,226,.055));border-color:rgba(112,198,226,.24);color:#91D9EF}
+.admin-welcome h2{font-size:25px;line-height:1.2}
+.admin-welcome p{font-size:13px;color:#AAB8C8}
+.admin-eyebrow{font-size:10px;letter-spacing:1.8px}
+.admin-preview-banner{padding:12px 15px;border-radius:12px}
+.admin-preview-banner>span{font-size:9px}
+.admin-preview-banner p{font-size:12px}
+.admin-metrics-grid{gap:13px}
+.admin-metric-card{padding:17px;border-radius:15px;background:linear-gradient(145deg,#17263A,#111C2C);box-shadow:0 12px 28px rgba(0,0,0,.2)}
+.admin-metric-top{font-size:12px;color:#C0CBD8}
+.admin-metric-top i{width:34px;height:34px;border-radius:10px}
+.admin-metric-card>strong{font-size:27px;margin:14px 0 5px}
+.admin-metric-card>small{font-size:11px;color:#9AA9BA}
+.admin-dashboard-bottom{gap:14px;margin-top:17px}
+.admin-panel-card{padding:17px;border-radius:15px;background:linear-gradient(145deg,#152338,#101A2A);border-color:rgba(154,181,207,.15)}
+.admin-panel-heading h3{font-size:14px}
+.admin-panel-heading p{font-size:11px}
+.admin-pending-row{min-height:53px}
+.admin-pending-row b{font-size:12px}
+.admin-pending-row small{font-size:10px}
+.admin-quick-link{min-height:57px;font-size:12px}
+.admin-footer{font-size:9px}
+.adm-info,.adc-warning{padding:13px 15px;border-radius:11px;font-size:12px}
+.adm-info b,.adc-warning b{font-size:9px}
+.adm-stats{gap:12px}
+.adm-stats article{padding:15px;border-radius:13px;background:linear-gradient(145deg,#17263A,#111C2C)}
+.adm-stats small{font-size:11px;color:#AAB8C8}
+.adm-stats strong{font-size:23px}
+.adm-card,.adc-rule>div,.adc-card,.anm-form,.anm-list{padding:16px;border-radius:14px;background:#121F31;border-color:rgba(154,181,207,.15)}
+.adm-head h2,.adc-card h2,.anm-form h2,.anm-list h2{font-size:15px}
+.adm-head p,.adm-footnote,.adc-rule p,.adc-card p{font-size:11px;color:#AAB8C8}
+.adm-filters input,.adm-filters select{height:41px;font-size:12px;border-radius:9px}
+.adm-table-wrap th{font-size:10px;color:#9AAABD}
+.adm-table-wrap td{font-size:11px;padding:13px 9px}
+.adm-status{font-size:10px;padding:5px 8px}
+.adm-table-wrap button{font-size:11px;padding:7px 10px;border-radius:7px}
+.adc-rule small{font-size:9px}
+.adc-rule strong{font-size:16px}
+.adc-settings label,.adc-method-form label,.anm-form label{font-size:12px}
+.adc-settings input,.adc-method-form input:not([type=checkbox]),.adc-method-form textarea,.anm-form input,.anm-form textarea,.anm-form select{min-height:41px;font-size:13px;border-radius:9px}
+.adc-settings button,.adc-method-form button,.adc-method-row button,.anm-actions button,.anm-row-actions button{min-height:39px;font-size:12px;border-radius:9px}
+.anm-list article b{font-size:13px}
+.anm-list article small{font-size:10px}
+.anm-list article p{font-size:12px}
+.player-card{gap:14px;padding:12px 5px}
+.player-avatar{width:66px;height:66px;flex-basis:66px}
+.player-identity strong{font-size:18px;letter-spacing:-.025em}
+.player-identity span{font-size:13px;color:#AAB8C8}
+.account-shortcuts{gap:8px;padding:14px 9px;border-radius:15px;background:linear-gradient(145deg,#152338,#101A2A);border-color:rgba(154,181,207,.15)}
+.account-shortcut{min-height:70px;font-size:11px;gap:8px;color:#D5DEE8}
+.shortcut-icon{font-size:23px;color:#9ACFE0}
+.wallet-overview{padding:8px 5px 1px}
+.wallet-title{font-size:14px;color:#C9D4DF}
+.wallet-icon{width:30px;height:30px;background:#17374B;color:#91D9EF}
+.wallet-overview>strong{font-size:21px}
+.profile-content{gap:15px;padding:18px 15px 30px}
+.profile-loading__text{font-size:14px;color:#D0DAE5}
+@media(max-width:760px){
+ .admin-topbar{min-height:70px;padding:12px 15px}
+ .admin-topbar h1{font-size:18px}
+ .admin-page-content{padding:17px 13px 25px}
+ .admin-welcome h2{font-size:22px}
+ .admin-metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .admin-metric-card{padding:13px}
+ .admin-metric-card>strong{font-size:22px}
+ .admin-dashboard-bottom{grid-template-columns:1fr}
+ .adm-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .player-identity strong{font-size:17px}
+ .account-shortcuts{padding:11px 6px}
+ .account-shortcut{font-size:10px}
+}
