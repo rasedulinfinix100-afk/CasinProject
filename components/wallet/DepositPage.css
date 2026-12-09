@@ -325,7 +325,7 @@
 
 
 /* Four compact amount tiles: No Bonus + 100 / 500 / 1,000 BDT. */
-.deposit-page .deposit-presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:0 0 15px}
+.deposit-page .deposit-presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 15px}
 .deposit-page .deposit-presets button{min-width:0;min-height:62px;padding:8px 2px;border:1px solid rgba(186,205,229,.14);border-radius:7px;background:#18263B;color:#F1F5F9;font-size:11px;font-weight:700;white-space:nowrap}
 .deposit-page .deposit-presets button.active{border:1.5px solid #38BDF8;background:#142B40;color:#F1F5F9}
 .deposit-page .deposit-presets button.no-bonus-preset{color:#7DD3FC}
