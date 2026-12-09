@@ -1562,3 +1562,16 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 ## Deposit Amount Grid — 38px Tiles (2026-12-10)
 - [x] Reduced all four amount tiles (No Bonus, 100, 500, 1,000) to 38px height on mobile and larger screens, retaining the four-column layout and bonus percentage badges.
 - [ ] Verify the 38px tile layout on the live page after GitHub Pages deployment.
+
+
+## Secure Deposit Payment Modal — 2026-12-10
+- [x] Read the current master roadmap and inspect the complete player Deposit page, stylesheet, language provider, payment-method component, and `deposit-player-api/index.ts` before changing the payment flow.
+- [x] Add a full-screen **Preparing Your Payment....** screen with animated left-to-right dots for exactly 3.3 seconds after the user taps Deposit Via.
+- [x] Redesign the payment screen with a **Pay Secure** header, adjacent English/Bangla language controls, close control, amount-change warning, selected payment-method logo/name row, and one combined Admin-instructions + receiver-number/copy card.
+- [x] Remove the Sender Account / Mobile Number input from the player payment form; keep Transaction ID as the required user-supplied payment field.
+- [x] Keep the selected method's Admin-configured instructions, receiver number, logo and method name as the displayed source values.
+- [x] Additive migration `20261210123000_deposit_sender_number_optional.sql` applied to Central User System Project 1 (`fvoufgrczbtjryguyekk`): sender_account is nullable, sender_account is removed from method required_fields, and the trusted request RPC now accepts a missing sender while retaining the server-side bonus and turnover snapshot rules.
+- [x] Update and deploy `deposit-player-api` Edge Function version 8 with JWT verification enabled; it passes a nullable sender value to the trusted RPC.
+- [x] Rollback-only DB test passed: a new request with sender=NULL and No Bonus created the expected pending snapshot, stored no sender account and applied zero bonus; transaction rolled back with no persistent test request.
+- [ ] Verify the 3.3-second preparation animation, bilingual switch, method logo, Admin instructions, copy action and Transaction ID submission in a real mobile browser.
+- [ ] Verify a live authenticated deposit request after the browser test, then verify its Admin review/approval and wallet credit without changing existing financial approval logic.
