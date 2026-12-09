@@ -1,16 +1,100 @@
 'use client';
-import {useCallback,useEffect,useState} from 'react';
+import {useCallback,useEffect,useRef,useState} from 'react';
 import Link from 'next/link';
 import {useRouter} from 'next/navigation';
 import {supabase} from '../../lib/supabase';
 import './NotificationPage.css';
 import {useLanguage} from '../LanguageProvider';
+
 type Notice={id:string;notification_type:string;title:string;message:string;action_url:string|null;is_read:boolean;created_at:string;source_type:string};
+type NoticeCache={userId:string;items:Notice[];savedAt:number};
+const CACHE_KEY='casino:notification-page-cache:v1';
+const INTRO_PREFIX='casino:notification-intro:v1:';
+const INTRO_MS=2900;
+
+function readCache(userId:string):Notice[]|null{
+  try{
+    const raw=sessionStorage.getItem(CACHE_KEY);
+    if(!raw)return null;
+    const cache=JSON.parse(raw) as NoticeCache;
+    return cache.userId===userId&&Array.isArray(cache.items)?cache.items:null;
+  }catch{return null;}
+}
+function writeCache(userId:string,items:Notice[]){
+  try{sessionStorage.setItem(CACHE_KEY,JSON.stringify({userId,items,savedAt:Date.now()} satisfies NoticeCache));}catch{}
+}
+function clearCache(){
+  try{
+    sessionStorage.removeItem(CACHE_KEY);
+    for(const key of Object.keys(sessionStorage))if(key.startsWith(INTRO_PREFIX))sessionStorage.removeItem(key);
+  }catch{}
+}
+function delay(ms:number){return new Promise(resolve=>window.setTimeout(resolve,ms));}
+
 export default function NotificationPage(){
- const router=useRouter();const {t}=useLanguage();const [items,setItems]=useState<Notice[]>([]),[loading,setLoading]=useState(true),[error,setError]=useState('');
- const load=useCallback(async(showLoading=true,userId?:string)=>{if(showLoading)setLoading(true);setError('');let resolvedUserId=userId;if(!resolvedUserId){const {data:{session}}=await supabase.auth.getSession();resolvedUserId=session?.user.id;}if(!resolvedUserId){setLoading(false);router.replace('/User/Account/login/');return;}const {data,error}=await supabase.functions.invoke('notification-api',{body:{action:'list',limit:100}});if(error||data?.error){setError(data?.error||error?.message||'Unable to load notifications');setItems([]);}else setItems(data.notifications??[]);setLoading(false);},[router]);
- useEffect(()=>{let channel:any;let alive=true;let refreshTimer:number|undefined;void (async()=>{const {data:{session}}=await supabase.auth.getSession();if(!alive)return;if(!session){setLoading(false);router.replace('/User/Account/login/');return;}await load(true,session.user.id);if(!alive)return;channel=supabase.channel('notifications-'+session.user.id).on('postgres_changes',{event:'*',schema:'public',table:'notifications',filter:'recipient_user_id=eq.'+session.user.id},()=>{if(refreshTimer)window.clearTimeout(refreshTimer);refreshTimer=window.setTimeout(()=>{if(alive)void load(false,session.user.id);},500);}).subscribe();})();const {data:sub}=supabase.auth.onAuthStateChange((_e,s)=>{if(!s)router.replace('/User/Account/login/');});return()=>{alive=false;if(refreshTimer)window.clearTimeout(refreshTimer);sub.subscription.unsubscribe();if(channel)supabase.removeChannel(channel);};},[load,router]);
- const read=async(id:string)=>{const {error}=await supabase.functions.invoke('notification-api',{body:{action:'mark_read',notification_id:id}});if(!error)setItems(old=>old.map(x=>x.id===id?{...x,is_read:true}:x));};
- const allRead=async()=>{const {error}=await supabase.functions.invoke('notification-api',{body:{action:'mark_all_read'}});if(!error)setItems(old=>old.map(x=>({...x,is_read:true})));};
- return <main className="notice-page"><header className="notice-top"><Link href="/User/Account/Profiles/" aria-label="Back">‹</Link><div><h1>{t('Notifications')}</h1><p>{t('Updates about your account and activity')}</p></div><button onClick={()=>void load()} aria-label="Refresh">↻</button></header><div className="notice-toolbar"><span>{items.filter(x=>!x.is_read).length} {t('unread')}</span><button onClick={()=>void allRead()} disabled={!items.some(x=>!x.is_read)}>{t('Mark all as read')}</button></div>{loading?<div className="notice-state">{t('Loading notifications…')}</div>:error?<div className="notice-state">{error}<button onClick={()=>void load()}>{t('Retry')}</button></div>:items.length===0?<div className="notice-state"><b>{t('You’re all caught up')}</b><p>{t('New account and promotion updates will appear here.')}</p></div>:items.map(n=><article className={'notice-card '+(!n.is_read?'unread':'')} key={n.id} onClick={()=>{if(!n.is_read)void read(n.id);}}><span className="notice-icon">{n.notification_type.startsWith('deposit')?'↓':n.notification_type.startsWith('withdrawal')?'↑':n.notification_type==='promotion'?'★':'●'}</span><div className="notice-body"><div className="notice-title"><b>{n.title}</b>{!n.is_read&&<i>NEW</i>}</div><p>{n.message}</p><time>{new Date(n.created_at).toLocaleString('en-BD',{dateStyle:'medium',timeStyle:'short'})}</time>{n.action_url&&<a href={n.action_url} target="_blank" rel="noopener noreferrer" onClick={e=>e.stopPropagation()}>{t('View Promotion')} ↗</a>}</div></article>)}</main>;
+ const router=useRouter();const {t}=useLanguage();
+ const [items,setItems]=useState<Notice[]>([]),[loading,setLoading]=useState(true),[error,setError]=useState('');
+ const userIdRef=useRef<string|null>(null);
+ const applyItems=useCallback((userId:string,next:Notice[])=>{setItems(next);writeCache(userId,next);},[]);
+ const load=useCallback(async(userId:string,showError=true)=>{
+   const {data,error:invokeError}=await supabase.functions.invoke('notification-api',{body:{action:'list',limit:100}});
+   if(invokeError||data?.error){
+     if(showError)setError(data?.error||invokeError?.message||'Unable to load notifications');
+     return false;
+   }
+   applyItems(userId,data.notifications??[]);
+   setError('');
+   return true;
+ },[applyItems]);
+
+ useEffect(()=>{
+   let alive=true;let channel:any;let refreshTimer:number|undefined;
+   const start=async()=>{
+     const {data:{session}}=await supabase.auth.getSession();
+     if(!alive)return;
+     const userId=session?.user.id;
+     if(!userId){clearCache();setLoading(false);router.replace('/User/Account/login/');return;}
+     userIdRef.current=userId;
+     const cached=readCache(userId);
+     if(cached){
+       setItems(cached);setLoading(false);
+       try{sessionStorage.setItem(INTRO_PREFIX+userId,'1');}catch{}
+     }else{
+       const firstKey=INTRO_PREFIX+userId;
+       let first=true;
+       try{first=sessionStorage.getItem(firstKey)!=='1';}catch{}
+       const started=Date.now();
+       const [ok]=await Promise.all([load(userId),first?delay(INTRO_MS):Promise.resolve()]);
+       if(!alive)return;
+       if(first){try{sessionStorage.setItem(firstKey,'1');}catch{}}
+       if(!ok&&items.length===0)setItems([]);
+       setLoading(false);
+       // The timer is a minimum, not a fixed delay; a slow API remains the limiting factor.
+       void started;
+     }
+     if(!alive)return;
+     channel=supabase.channel('notifications-'+userId).on('postgres_changes',{event:'*',schema:'public',table:'notifications',filter:'recipient_user_id=eq.'+userId},()=>{
+       if(refreshTimer)window.clearTimeout(refreshTimer);
+       refreshTimer=window.setTimeout(()=>{if(alive)void load(userId,false);},500);
+     }).subscribe();
+   };
+   void start();
+   const {data:sub}=supabase.auth.onAuthStateChange((_event,session)=>{
+     const nextId=session?.user.id??null;
+     if(!nextId){clearCache();userIdRef.current=null;router.replace('/User/Account/login/');}
+     else if(userIdRef.current&&userIdRef.current!==nextId){clearCache();userIdRef.current=nextId;setItems([]);setLoading(true);void load(nextId).finally(()=>{if(alive)setLoading(false);});}
+   });
+   return()=>{alive=false;if(refreshTimer)window.clearTimeout(refreshTimer);sub.subscription.unsubscribe();if(channel)supabase.removeChannel(channel);};
+ },[load,router]);
+
+ const refresh=()=>{const id=userIdRef.current;if(id)void load(id);};
+ const read=async(id:string)=>{
+   const {error}=await supabase.functions.invoke('notification-api',{body:{action:'mark_read',notification_id:id}});
+   if(!error&&userIdRef.current)setItems(old=>{const next=old.map(x=>x.id===id?{...x,is_read:true}:x);writeCache(userIdRef.current!,next);return next;});
+ };
+ const allRead=async()=>{
+   const {error}=await supabase.functions.invoke('notification-api',{body:{action:'mark_all_read'}});
+   if(!error&&userIdRef.current)setItems(old=>{const next=old.map(x=>({...x,is_read:true}));writeCache(userIdRef.current!,next);return next;});
+ };
+ return <main className="notice-page page-enter"><header className="notice-top"><Link href="/User/Account/Profiles/" aria-label="Back">‹</Link><div><h1>{t('Notifications')}</h1><p>{t('Updates about your account and activity')}</p></div><button onClick={refresh} aria-label="Refresh">↻</button></header><div className="notice-toolbar"><span>{items.filter(x=>!x.is_read).length} {t('unread')}</span><button onClick={()=>void allRead()} disabled={!items.some(x=>!x.is_read)}>{t('Mark all as read')}</button></div>{loading?<div className="notice-state notice-loading">{t('Loading')}</div>:error?<div className="notice-state">{error}<button onClick={refresh}>{t('Retry')}</button></div>:items.length===0?<div className="notice-state"><b>{t('You’re all caught up')}</b><p>{t('New account and promotion updates will appear here.')}</p></div>:items.map(n=><article className={'notice-card '+(!n.is_read?'unread':'')} key={n.id} onClick={()=>{if(!n.is_read)void read(n.id);}}><span className="notice-icon">{n.notification_type.startsWith('deposit')?'↓':n.notification_type.startsWith('withdrawal')?'↑':n.notification_type==='promotion'?'★':'●'}</span><div className="notice-body"><div className="notice-title"><b>{n.title}</b>{!n.is_read&&<i>NEW</i>}</div><p>{n.message}</p><time>{new Date(n.created_at).toLocaleString('en-BD',{dateStyle:'medium',timeStyle:'short'})}</time>{n.action_url&&<a href={n.action_url} target="_blank" rel="noopener noreferrer" onClick={e=>e.stopPropagation()}>{t('View Promotion')} ↗</a>}</div></article>)}</main>;
 }
