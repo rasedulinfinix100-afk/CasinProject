@@ -974,29 +974,32 @@ This owner-approved implementation supersedes the earlier Withdrawal preview-onl
 
 ## Notification System — 2026-12-09
 
-### Owner-approved behavior
-- [x] User can view only their own notifications and mark one/all as Read; no user Hide/Unhide/Edit/Delete controls.
+### Owner-approved final behavior
+- [x] Player can view only their own notifications; mark one or all as Read. No player Hide/Unhide/Edit/Delete controls.
 - [x] Admin can create, edit and delete manual notifications for one selected user or all users.
-- [x] Promotion notifications support an optional HTTPS action URL (for example, a View Promotion link); URL is not required for ordinary notices.
-- [x] Automatic notifications required for Deposit pending/approved/rejected, Withdrawal pending/approved/rejected/paid-out, Withdrawal block/unblock, and Admin-updated profile fields (mobile, email, name, birth date, address).
-- [ ] Create Player page at `app/Notification/` and reusable notification UI components.
-- [ ] Add unread count and notification-bell integration.
-- [ ] Build Admin notification composer/manager with recipient selection, preview, URL validation and audit trail.
-- [ ] Implement secure notification API with strict session verification and Admin role authorization.
-- [ ] Implement all-user fan-out as individual per-recipient rows; prevent cross-user access and duplicate event delivery.
-- [ ] Add realtime or reliable refresh behavior for new notifications.
-- [ ] Verify automatic events with non-financial test fixtures or safe transaction rollback tests; do not fabricate/alter real wallet balances.
-- [ ] Verify authenticated Player/Admin flows and mobile layout.
+- [x] Promotion notifications support optional HTTPS action URL and a View Promotion link.
+- [x] Automatic Deposit Pending / Approved / Rejected notifications.
+- [x] Automatic Withdrawal Pending / Approved / Rejected / Paid Out notifications.
+- [x] Automatic Withdrawal Blocked / Unblocked notifications, including unblock implemented by deleting the block row.
+- [x] Automatic profile-change notification for phone, email, full name, date of birth and address; messages name changed fields but never disclose old/new private values.
+- [x] Notification bell unread count and player notification page at `app/Notification/`.
+- [x] Admin management page at `app/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Notifications/` and Admin sidebar link.
+- [x] Realtime refresh for own notification inserts/updates through Supabase Realtime; polling unread count in header.
+- [x] Admin broadcast paginates through the complete profile directory and inserts per-recipient rows in batches.
 
-### Database preparation (not applied)
-- [x] Read-only schema preflight on Central Supabase `fvoufgrczbtjryguyekk`: confirmed no existing `public.notifications` table.
-- [x] Record relevant pre-existing triggers on profiles, deposit_requests and withdrawal_requests; no existing notification trigger overwritten.
-- [x] Save source-level pre-change inventory at `supabase/backups/20261209180000_notification_prechange_inventory.backup.sql`.
-- [x] Draft additive migration at `supabase/migrations/20261209180000_create_notification_system.sql`, including per-recipient storage, unique event keys, RLS, optional HTTPS URL, and automatic event triggers.
-- [ ] Independently review migration syntax, grants, RLS, trigger semantics, Admin authorization and rollback plan.
-- [ ] Present final SQL and backup to owner for review before applying.
-- [ ] Apply migration only after explicit confirmation of the reviewed SQL; then verify schema and trigger inventory.
-- [ ] Implement manual notification CRUD and broadcast fan-out through a trusted Edge Function; never allow clients to write arbitrary recipient IDs.
-- [ ] Ensure System-generated notification content cannot be edited by players; manual notification management remains Admin-only.
+### Database and security
+- [x] Read-only preflight confirmed no existing `public.notifications` table; existing triggers on profiles/deposit/withdrawal remain intact.
+- [x] Save pre-change inventory/rollback reference at `supabase/backups/20261209180000_notification_prechange_inventory.backup.sql`.
+- [x] Apply additive migration `20261209180000_create_notification_system` to Central Supabase `fvoufgrczbtjryguyekk`.
+- [x] Apply `20261209182000_notify_withdrawal_unblock_and_optimize_policy`; unblock notification now fires when the existing RPC deletes a block row.
+- [x] Enable RLS; authenticated users can SELECT only rows where recipient_user_id = auth.uid(); clients have no direct INSERT/UPDATE/DELETE grants.
+- [x] Add notifications table to Supabase Realtime publication.
+- [x] Deploy `notification-api` v2 with JWT verification enabled. It validates sessions server-side and checks active Deposit Main Admin or Withdrawal Admin roles before Admin operations.
+- [x] Enforce HTTPS URL validation, title/message length limits, manual-only edit/delete, recipient scoping, and duplicate event prevention for automatic notifications.
+- [ ] Run safe end-to-end authenticated tests for Player read, Admin targeted send, broadcast, edit/delete, URL navigation, and automatic triggers; do not create fake financial activity or mutate live wallet balances.
+- [ ] Verify final GitHub Actions build and Pages deployment for latest commit.
+- [ ] Verify visual behavior on real mobile and desktop browser.
 
-**Current safety status:** No SQL was executed and no migration was applied. No Edge Function was deployed for Notifications. Existing wallet, deposit, withdrawal, profile and auth behavior remains unchanged by this preparation.
+**Live database status:** Notification table exists with RLS enabled. Automatic triggers are installed for Deposit, Withdrawal, Withdrawal block/unblock and profile updates. Notification Edge Function is ACTIVE v2 with JWT verification. No wallet balance, ledger, turnover calculation or existing authentication function was changed by this feature.
+
+**Latest frontend workflow:** Run #412 for commit `15ef199b0745222b792fd09d8c6521414aa1cc82` is pending at the latest check. Do not claim Pages deployment or browser verification until confirmed.
