@@ -1312,3 +1312,10 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Verify TypeScript/static build and GitHub Pages deployment.
 - [ ] Android test: open API Monitor, navigate to player pages and return; confirm requests appear and counts match the actual page navigation.
 - [ ] Verify monitor captures API calls from both fetch and XMLHttpRequest without exposing sensitive data; confirm reload clears the log.
+
+
+### API Monitor build correction — 2026-12-09
+
+- [x] GitHub Actions Run #584 exposed a TypeScript global Window declaration conflict between the monitor bootstrap and Admin page.
+- [x] Align both `window.__casinoApiMonitor` declarations to the same shared shape; no runtime monitoring behavior or backend code changed.
+- [ ] Verify the next GitHub Actions build and Pages deployment after this correction.
