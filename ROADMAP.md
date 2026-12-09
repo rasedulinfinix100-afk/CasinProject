@@ -1330,3 +1330,13 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Verify deployed function is ACTIVE at version 4 and the live source contains the corrected regexes.
 - [x] No SQL, schema, RLS, Auth provider configuration, other Edge Function, wallet, deposit/withdrawal or financial logic changed.
 - [ ] Owner to test a new signup using a mobile number not already registered and confirm Game ID + successful session setup.
+
+
+## Profiles SELECT Permission for Signup Function — 2026-12-09
+
+- [x] Inspect `public.profiles` schema and current privileges before changing anything.
+- [x] Confirm `service_role` lacked SELECT on `public.profiles`; INSERT/UPDATE/DELETE were also absent before the change.
+- [x] Apply the explicitly authorized single permission change: `GRANT SELECT ON TABLE public.profiles TO service_role;`.
+- [x] Verify `service_role` now has SELECT and still has no INSERT, UPDATE or DELETE privileges on `public.profiles`.
+- [x] No table/schema, row data, RLS policy, wallet, deposit/withdrawal or financial logic was changed.
+- [ ] Retry signup with a previously unused mobile number; confirm Auth user, profile Game ID, returned session and successful frontend navigation.
