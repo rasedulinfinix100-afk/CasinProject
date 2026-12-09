@@ -43,7 +43,7 @@ Deno.serve(async(req:Request)=>{
    return reply({...data,methods:(data.methods??[]).map((m:any)=>({...m,...(logoMap.get(m.method_code)||{})}))});
   }
   if(b.action==="admin_save_logo"){
-   const {data,error}=await db.rpc("withdrawal_admin_save_method_logo",{p_admin_id:user.id,p_method_code:String(b.method_code??""),p_logo_url:typeof b.logo_url==="string"?b.logo_url:null,p_logo_path:typeof b.logo_path==="string"?b.logo_path:null});
+   const {data,error}=await db.rpc("withdrawal_admin_save_method_logo",{p_admin_id:user.id,p_method_code:String(b.method_code??""),p_logo_url:typeof b.logo_url==="string"?b.logo_url:null,p_logo_path:typeof b.logo_path==="string"?(b.logo_path.trim().startsWith("public/")?"/"+b.logo_path.trim().slice(7):b.logo_path):null});
    if(error)throw error;return reply({method:data});
   }
   if(b.action==="admin_review"){
