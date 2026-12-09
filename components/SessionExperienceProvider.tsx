@@ -23,7 +23,7 @@ export function SessionExperienceProvider({ children }: { children: ReactNode })
         const current = sessionStorage.getItem(SESSION_KEY);
         if (current === userId) return;
         sessionStorage.setItem(SESSION_KEY, userId);
-        if (event === 'SIGNED_IN' || event === 'INITIAL_SESSION' || !current) {
+        if (current !== userId) {
           setShowIntro(true);
           introTimer = window.setTimeout(() => {
             if (active) setShowIntro(false);
