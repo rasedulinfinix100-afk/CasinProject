@@ -1586,3 +1586,10 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Deployed `deposit-player-api` to Central User System Project 1 (`fvoufgrczbtjryguyekk`), ACTIVE version 9, JWT verification enabled.
 - [ ] Verify on mobile that the orbital animation runs for 3.3 seconds, duplicate Transaction IDs are rejected before processing animation, and a fresh unique ID reaches the normal request flow.
 - [ ] Verify the animated check mark remains visible for 3.6 seconds after a successful request and the Admin approval/wallet-credit path remains unchanged.
+
+
+## Deposit Loader — Video-Matched Orbital Revision (2026-12-10)
+- [x] Reviewed the uploaded 1.62-second reference video frame-by-frame; the intended mark is two slim, open, tilted elliptical trails crossing in changing orbital planes, not two near-circular rings or a closed football-shaped outline.
+- [x] Replaced the prior near-circular paths with two asymmetrical elliptical orbital paths, soft tapered ends, thin white strokes and independent rotation/trail motion.
+- [x] Preserved the existing modal background color and 3.3-second preparation duration; no background from the reference video was copied.
+- [ ] Verify the revised loader on a real mobile browser and tune only if the rendered motion still differs from the reference footage.
