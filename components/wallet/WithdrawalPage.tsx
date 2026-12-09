@@ -72,7 +72,22 @@ export default function WithdrawalPage(){
  const submit=async(e:React.FormEvent)=>{e.preventDefault();if(!valid||busy)return;setBusy(true);setError('');setNotice('');
   const {data,error:apiError}=await supabase.functions.invoke('withdrawal-api',{body:{action:'create',method,account:account.replace(/[\s-]/g,''),amount:amountN,idempotency_key:crypto.randomUUID()}});
   setBusy(false);if(apiError||data?.error){setError(data?.error||apiError?.message||'Withdrawal request failed.');return;}
-  setNotice((data?.reused?'This request was already submitted.':'Withdrawal request submitted successfully.')+(data?.transaction_id?' Transaction ID: '+data.transaction_id:''));if(userIdRef.current)markTransactionsCacheStale(userIdRef.current);setAmount('');amountRef.current='';setAccount('');await load(true);
+  setNotice((data?.reused?'This request was already submitted.':'Withdrawal request submitted successfully.')+(data?.transaction_id?' Transaction ID: '+data.transaction_id:''));if(userIdRef.current)markTransactionsCacheStale(userIdRef.current);setAmount('');amountRef.current='';setAccount('');
+  // A successful withdrawal changes history/balance, not the admin policy.
+  // Refresh only history and retain the already-loaded config to avoid a redundant config request.
+  const {data:history,error:historyError}=await supabase.functions.invoke('withdrawal-api',{body:{action:'history'}});
+  const currentUserId=userIdRef.current;
+  if(!historyError&&history&&currentUserId&&config){
+   const snapshot:WithdrawalSnapshot={
+    config,method,amount:'',balance:Number(history.balance||0),
+    available:Number(history.available_balance||0),reserved:Number(history.reserved_amount||0),
+    locked:Boolean(history.turnover_blocked),requests:history.requests||[]
+   };
+   applySnapshot(snapshot);
+   writeWalletPageCache(WITHDRAWAL_CACHE_KEY,currentUserId,snapshot);
+  }else if(historyError){
+   setError(historyError.message||'Withdrawal was submitted, but history could not be refreshed.');
+  }
  };
  const cards:DepositMethod[]=enabledMethods.map(m=>({id:m.code,name:m.name,mark:BRANDS[m.code].mark,logoPath:BRANDS[m.code].logoPath,officialUrl:BRANDS[m.code].officialUrl}));
  if(loading)return <main className="withdraw-page page-enter"><header className="deposit-topbar"><Link href="/User/Account/Profiles/" className="deposit-back" aria-label="Back to profile">‹</Link><h1>Withdraw</h1><span className="deposit-topbar-space"/></header><div className="wallet-page-loading" role="status" aria-live="polite">{t("Loading")}</div><SiteFooter/></main>;
