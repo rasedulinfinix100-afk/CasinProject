@@ -1111,3 +1111,18 @@ This owner-approved implementation supersedes the earlier Withdrawal preview-onl
 - [ ] Verify first login shows the Profile loading state once, then verify route return and browser refresh do not show it again during the same session.
 - [ ] Verify logout and a subsequent login show the loading state once for the new session.
 - [ ] Verify latest GitHub Actions build and Pages deployment before declaring the change live.
+
+## Deposit & Withdrawal Session Cache — 2026-12-09
+
+- [x] Cache Deposit methods, selected method, amount display, balance, deposit history and turnover snapshot per authenticated user in sessionStorage.
+- [x] Cache Withdrawal policy/configuration, balance, available/reserved amounts, turnover lock state and withdrawal history per authenticated user in sessionStorage.
+- [x] Restore matching cached page data immediately on return/refresh in the same login session so the full-page Loading state is not shown again.
+- [x] Silently revalidate Deposit and Withdrawal data in the background after restoring cache; update balances, policy and request status without replacing the cached UI with a loading screen.
+- [x] Clear each page cache on sign-out and ignore cache belonging to a different authenticated user.
+- [x] Keep caches scoped to the current browser tab/session; do not persist withdrawal account-number form input.
+- [x] Keep changes frontend-only; no Supabase SQL, Auth functions, Edge Functions, Wallet ledger, Deposit/Withdrawal processing or turnover logic changed.
+- [ ] Verify first visit shows Loading once per page/session, then verify Back/Forward and refresh restore cached UI without showing Loading again.
+- [ ] Verify silent refresh updates balances and Deposit/Withdrawal request status after Admin-side changes.
+- [ ] Verify logout/account switch clears or ignores cached page data and a new login shows Loading once.
+- [ ] Verify GitHub Actions build, static artifact validation and Pages deployment for the latest commit.
+- [ ] Perform real Android browser tests; no live browser interaction has yet been performed for this change.
