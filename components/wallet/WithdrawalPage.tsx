@@ -16,10 +16,10 @@ type Config={enabled:boolean;disabled_reason:string|null;min_amount:number;max_a
 type WithdrawalSnapshot={config:Config;method:Method;amount:string;balance:number;available:number;reserved:number;locked:boolean;requests:RequestRow[]};
 const WITHDRAWAL_CACHE_KEY='casino:withdrawal-page-cache:v2';
 const BRANDS:Record<Method,{logoPath:string;mark:string;officialUrl:string}>={
- bkash:{logoPath:'/images/payment-methods/bkash.svg',mark:'bKash',officialUrl:'https://www.bkash.com/'},
- nagad:{logoPath:'/images/payment-methods/nagad.svg',mark:'নগদ',officialUrl:'https://nagad.com.bd/'},
- rocket:{logoPath:'/images/payment-methods/rocket.svg',mark:'ROCKET',officialUrl:'https://www.dutchbanglabank.com/rocket'},
- upay:{logoPath:'/images/payment-methods/upay.svg',mark:'উপায়',officialUrl:'https://www.upaybd.com/'}
+ bkash:{logoPath:'/images/payment-methods/bkash.png',mark:'bKash',officialUrl:'https://www.bkash.com/'},
+ nagad:{logoPath:'/images/payment-methods/nagad.png',mark:'নগদ',officialUrl:'https://nagad.com.bd/'},
+ rocket:{logoPath:'/images/payment-methods/rocket.png',mark:'ROCKET',officialUrl:'https://www.dutchbanglabank.com/rocket'},
+ upay:{logoPath:'/images/payment-methods/upay.png',mark:'উপায়',officialUrl:'https://www.upaybd.com/'}
 };
 const fmt=(n:number)=>'৳ '+Number(n||0).toLocaleString('en-BD',{minimumFractionDigits:2,maximumFractionDigits:2});
 const PRESETS=[100,200,500,1000,2000,5000];
