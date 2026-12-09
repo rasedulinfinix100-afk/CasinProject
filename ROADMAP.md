@@ -1483,5 +1483,7 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] GitHub Pages production build and deploy passed (Actions run #687; commit `2d74605729f89cb6cdc5fd2dca5d9c488aac9c32`).
 - [x] Owner uploaded the four supplied PNG assets to `public/images/payment-methods/`: `bkash.png`, `nagad.png`, `rocket.png`, `upay.png`; verified all four files exist on `main`.
 - [x] Updated Deposit and Withdrawal player fallback paths to use the supplied `.png` files; verified both components reference all four PNG paths.
-- [ ] Verify the upload-triggered GitHub Actions build/deploy (Run #695) and browser-level rendering on both player pages.
+- [x] Reviewed owner screenshots: Withdrawal PNG sizing is correct; Deposit image lacked a constrained `img` rule, causing the source PNG to render too large inside its mark container.
+- [x] Added Deposit-only logo image constraints (`max-width`, `max-height`, `object-fit: contain`, centered) to match the compact Withdrawal logo treatment; original PNG artwork is unchanged.
+- [ ] Verify GitHub Actions build/deploy after the Deposit logo sizing fix and re-check the live Deposit page in browser.
 - Scope safeguard: no wallet balance, deposit/withdrawal processing, bonus, turnover, or payout logic changed.
