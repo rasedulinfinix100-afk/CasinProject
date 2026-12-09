@@ -31,7 +31,7 @@ export default function WithdrawalPage(){
  const [config,setConfig]=useState<Config|null>(null),[method,setMethod]=useState<Method>('bkash'),[amount,setAmount]=useState(''),[account,setAccount]=useState('');
  const [balance,setBalance]=useState(0),[available,setAvailable]=useState(0),[reserved,setReserved]=useState(0),[locked,setLocked]=useState(false),[requests,setRequests]=useState<RequestRow[]>([]);
  const [error,setError]=useState(''),[notice,setNotice]=useState('');
- const load=useCallback(async()=>{
+ const load=useCallback(async(forceRefresh=false)=>{
   const {data:{session},error:se}=await supabase.auth.getSession();const userId=session?.user.id??null;
   if(se||!userId){try{sessionStorage.removeItem(WITHDRAWAL_CACHE_KEY);sessionStorage.removeItem('casino:withdrawal-intro-seen:v1');}catch{}router.replace('/User/Account/login/');return;}
   const introKey='casino:withdrawal-intro-seen:v1';const showIntro=sessionStorage.getItem(introKey)!=='1';if(showIntro)setLoading(true);
@@ -39,6 +39,9 @@ export default function WithdrawalPage(){
   if(hasCache){setConfig(cached!.config);setMethod(cached!.method);setBalance(cached!.balance);setAvailable(cached!.available);setReserved(cached!.reserved);setLocked(cached!.locked);setRequests(cached!.requests);if(!showIntro)setLoading(false);}
   else setLoading(true);
   const introDelay=showIntro?new Promise<void>(resolve=>{setFirstIntro(true);sessionStorage.setItem(introKey,'1');window.setTimeout(()=>{setFirstIntro(false);resolve();},2900);}):Promise.resolve();
+  // Reuse a matching session snapshot on route returns. Only an explicit
+  // post-submit refresh bypasses this guard and revalidates server state.
+  if(hasCache&&!forceRefresh){await introDelay;setLoading(false);return;}
   const [{data:history,error:he},{data:policy,error:pe}]=await Promise.all([
    supabase.functions.invoke('withdrawal-api',{body:{action:'history'}}),
    supabase.functions.invoke('withdrawal-api',{body:{action:'config'}})
@@ -61,7 +64,7 @@ export default function WithdrawalPage(){
  const submit=async(e:React.FormEvent)=>{e.preventDefault();if(!valid||busy)return;setBusy(true);setError('');setNotice('');
   const {data,error:apiError}=await supabase.functions.invoke('withdrawal-api',{body:{action:'create',method,account:account.replace(/[\s-]/g,''),amount:amountN,idempotency_key:crypto.randomUUID()}});
   setBusy(false);if(apiError||data?.error){setError(data?.error||apiError?.message||'Withdrawal request failed.');return;}
-  setNotice((data?.reused?'This request was already submitted.':'Withdrawal request submitted successfully.')+(data?.transaction_id?' Transaction ID: '+data.transaction_id:''));setAmount('');setAccount('');await load();
+  setNotice((data?.reused?'This request was already submitted.':'Withdrawal request submitted successfully.')+(data?.transaction_id?' Transaction ID: '+data.transaction_id:''));setAmount('');setAccount('');await load(true);
  };
  const cards:DepositMethod[]=enabledMethods.map(m=>({id:m.code,name:m.name,mark:BRANDS[m.code].mark,logoPath:BRANDS[m.code].logoPath,officialUrl:BRANDS[m.code].officialUrl}));
  if(firstIntro)return <main className="withdraw-page wallet-first-load"><div className="wallet-loading-content" role="status" aria-live="polite"><span className="wallet-loading-spinner" aria-hidden="true"/><strong>Loading</strong></div></main>;
