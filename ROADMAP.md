@@ -1287,3 +1287,15 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Verify full browser refresh does not replay the 2.9-second minimum after the intro marker exists; profile fields load from Supabase before display.
 - [ ] Verify logout/account switch clears in-memory details and never exposes another user's profile.
 - [ ] Verify GitHub Actions build and Pages deployment for the latest commit; perform Android browser testing.
+
+## Unnecessary API Request Reduction — 2026-12-09
+
+- [x] Submit Details: when the same authenticated user returns within the same tab and a matching in-memory profile snapshot exists, render that snapshot immediately and skip the duplicate `profiles SELECT` request.
+- [x] Submit Details: keep personal details in memory only; a full browser reload clears the snapshot and performs the required fresh profile read. Logout/account switch continues to clear the snapshot.
+- [x] Withdrawal: after a successful create request, call only `withdrawal-api` action `history` to refresh balance, available/reserved amounts, turnover lock and request rows; reuse the already-loaded policy/config instead of making a second `config` request.
+- [x] Preserve the existing Withdrawal create action, payload, idempotency key, financial validation and server-side processing. No SQL, schema, RLS, Edge Function/backend code or financial logic changed.
+- [x] Deposit continues to refresh only history after a successful Deposit; Notification continues to skip its initial list call when a valid same-user cache exists and refresh on debounced Realtime/manual refresh; Transactions continues to fetch only when cache is stale or manually refreshed.
+- [ ] Verify TypeScript/build and GitHub Actions/Pages deployment for these latest commits.
+- [ ] Browser Network verification required: same-tab Submit Details return should make zero `profiles SELECT` calls; successful Withdrawal should make one `create` plus one `history` request and zero additional `config` requests.
+- [ ] Verify fresh browser reload still fetches current Submit Details data, and logout/account switch never shows a previous user's snapshot.
+- [ ] Verify Withdrawal balance/history cache updates after submit; if history refresh fails, preserve the successful server submission notice and report refresh failure without replaying the create action.
