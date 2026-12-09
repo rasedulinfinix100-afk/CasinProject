@@ -1047,3 +1047,12 @@ This owner-approved implementation supersedes the earlier Withdrawal preview-onl
 - [ ] Authenticated browser-level testing with multiple distinct user accounts remains pending; the current Central User System contains only one Auth user/profile, so no second real account is available for safe cross-user and role-grant testing.
 - [x] Fix User Dashboard visibility: authorized Main Admin now sees the **Edit Profile** button for the selected account, including their own profile; backend profile correction allows self-profile correction but still requires Main Admin permission, validated fields and an audit reason. Wallet self-adjustment remains blocked.
 - [x] Apply additive migration `20261209205000_allow_main_admin_self_profile_correction.sql`; no existing Auth, Deposit, Withdrawal or Wallet processing function was changed.
+
+
+## Profile Navigation Corrections — 2026-12-09
+
+- [x] Enable the Profile Deposit button by replacing the disabled button with a Next.js link to `/User/Wallets/Deposit/`; the existing Deposit page and its API/financial logic are unchanged.
+- [x] Remove the Notifications / Manage alerts row from the Profile settings page only; the standalone Player Notifications page, header notification control, unread count and notification backend remain unchanged.
+- [ ] Verify the latest GitHub Actions build and Pages deployment.
+- [ ] Verify on mobile that Profile → Deposit opens the Deposit page and the Notifications row is absent while the standalone Notifications page remains accessible.
+- [ ] No Supabase SQL, Edge Function, wallet, deposit, withdrawal or financial logic was modified for these navigation/UI corrections.
