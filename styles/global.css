@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap');
 
 :root{
   font-family:'DM Sans',sans-serif;color:#F1F5F9;background:#080F1D;font-synthesis:none;
@@ -125,3 +125,7 @@ button{cursor:pointer}
  .site-header{min-height:70px;padding-left:max(28px,calc((100vw - 1100px)/2));padding-right:max(28px,calc((100vw - 1100px)/2))}
  .bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:min(100%,620px);border:1px solid rgba(186,205,229,.14);border-bottom:0;border-radius:14px 14px 0 0}
 }
+
+/* Bengali font fallback for the persistent site language setting. */
+html[lang="bn"],html[lang="bn"] body{font-family:'Noto Sans Bengali','DM Sans',sans-serif}
+html[lang="bn"] button,html[lang="bn"] input,html[lang="bn"] textarea{font-family:inherit}
