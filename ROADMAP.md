@@ -1088,3 +1088,15 @@ This owner-approved implementation supersedes the earlier Withdrawal preview-onl
 - [ ] Verify Header unread count and Wallet balance refresh on visible page return and on the 60-second interval without overlapping requests.
 - [ ] Verify rapid Notification Realtime events result in a single debounced list refresh and normal read/mark-all-read behavior.
 - [ ] Compare browser Network request counts before/after on Home, Profile, Deposit, Withdrawal, Transactions and Notifications. Browser-level measurements remain pending.
+
+
+## Login Session Experience & Page Animations — 2026-12-09
+
+### Owner-approved frontend behavior
+- [x] Add a premium 2.6-second branded intro on the first authenticated view of a login session.
+- [x] Store the intro-seen marker in sessionStorage keyed to the authenticated user ID; route changes and browser refreshes in the same tab/session do not replay it.
+- [x] Clear the intro marker on sign-out; a different signed-in user gets a fresh intro.
+- [x] Add a lightweight 240ms fade/slide transition for route content.
+- [x] Keep this change frontend-only; no Supabase Auth settings, SQL, Edge Functions, Wallet, Deposit, Withdrawal, balance or financial logic changed.
+- [ ] Verify the GitHub Actions build and Pages deployment.
+- [ ] Verify first login, route navigation, browser refresh, logout and next login on a real authenticated browser session.
