@@ -1,13 +1,3 @@
+import {useLanguage} from '../LanguageProvider';
 import './LevelCard.css';
-
-export default function LevelCard() {
-  return (
-    <section className="level-card" aria-label="Account level">
-      <div className="level-heading"><strong>PLAYER</strong><span>LEVEL</span></div>
-      <div className="level-progress-row">
-        <div className="level-track"><span /></div>
-        <span className="level-progress-label">Coming soon</span>
-      </div>
-    </section>
-  );
-}
+export default function LevelCard(){const {t}=useLanguage();return <section className="level-card" aria-label={t("Account level")}><div className="level-heading"><strong>{t("PLAYER")}</strong><span>{t("LEVEL")}</span></div><div className="level-progress-row"><div className="level-track"><span/></div><span className="level-progress-label">{t("Coming soon")}</span></div></section>;}
