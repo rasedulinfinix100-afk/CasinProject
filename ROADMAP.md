@@ -881,3 +881,5 @@ This owner-approved implementation supersedes the earlier Withdrawal preview-onl
 - No fake financial data, wallet balance changes or real-money test transactions were created.
 
 - [x] Follow-up verification: GitHub Actions Run #337 build job completed successfully, including Next.js static export and static artifact checks. Deploy job was still in progress at the latest check; public deployment is not yet claimed.
+
+- [x] Final deployment verification: Run #337 completed successfully for commit `03274ec5eb4493c7a7ce7850910a150aaa3c3216`; both build and deploy jobs succeeded. This verifies the code revision deployed through GitHub Pages. Browser-level visual and authenticated financial-flow tests remain pending.
