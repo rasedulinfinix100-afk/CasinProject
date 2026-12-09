@@ -13,7 +13,7 @@ type Method={id:string;code:string;name:string;instructions:string;receiver_numb
 type DepositRow={id:string;transaction_code:string;method_name_snapshot:string;amount:number;bonus_amount_snapshot:number;payment_reference:string;status:string;rejection_reason:string|null;created_at:string;turnover?:Turnover|null};
 type Turnover={id:string;deposit_id:string;deposit_amount:number;bonus_amount:number;required_amount:number;completed_amount:number;remaining_amount:number;status:string;created_at:string};
 type DepositSnapshot={methods:Method[];selectedMethod:string;amount:string;deposits:DepositRow[];turnovers:Turnover[];balance:number|null};
-const DEPOSIT_CACHE_KEY='casino:deposit-page-cache:v2';
+const DEPOSIT_CACHE_KEY='casino:deposit-page-cache:v3';
 const PRESETS=[150,500,5000,50000];
 const METHOD_BRANDS:Record<string,{logoPath:string;officialUrl:string;mark:string}>={
  bkash:{logoPath:'/images/payment-methods/bkash.png',officialUrl:'https://www.bkash.com/',mark:'bKash'},
@@ -62,9 +62,29 @@ export default function DepositPage(){
     // Keep the page cache for methods/history, but always revalidate the live wallet balance on entry.
     setBalance(null);
     setLoading(false);
-    const {data:latestHistory,error:latestHistoryError}=await supabase.functions.invoke('deposit-player-api',{body:{action:'history'}});
+    const [{data:latestConfig,error:latestConfigError},{data:latestHistory,error:latestHistoryError}]=await Promise.all([
+     supabase.functions.invoke('deposit-player-api',{body:{action:'config'}}),
+     supabase.functions.invoke('deposit-player-api',{body:{action:'history'}})
+    ]);
     if(!active)return;
-    if(!latestHistoryError&&latestHistory){
+    if(!latestConfigError&&latestConfig){
+     const latestMethods=(latestConfig.methods??[]) as Method[];
+     const selectedStillEnabled=latestMethods.some((m:Method)=>m.code===cached.selectedMethod);
+     const nextSelected=selectedStillEnabled?cached.selectedMethod:(latestMethods[0]?.code??'');
+     const selectedChanged=nextSelected!==cached.selectedMethod;
+     const nextAmount=selectedChanged&&latestMethods[0]?defaultAmount(latestMethods.find((m:Method)=>m.code===nextSelected)!):cached.amount;
+     const nextSnapshot:DepositSnapshot={
+      ...cached,methods:latestMethods,selectedMethod:nextSelected,amount:nextAmount,
+      deposits:!latestHistoryError&&latestHistory?(latestHistory.deposits??[]):cached.deposits,
+      turnovers:!latestHistoryError&&latestHistory?(latestHistory.turnovers??[]):cached.turnovers,
+      balance:!latestHistoryError&&latestHistory?Number(latestHistory.balance??0):cached.balance
+     };
+     applySnapshot(nextSnapshot);
+     writeWalletPageCache(DEPOSIT_CACHE_KEY,userId,nextSnapshot);
+    }else if(latestConfigError){
+     setError(latestConfigError.message||'Deposit methods could not be refreshed.');
+     if(!latestHistoryError&&latestHistory)setBalance(Number(latestHistory.balance??0));
+    }else if(!latestHistoryError&&latestHistory){
      const latestBalance=Number(latestHistory.balance??0);
      setBalance(latestBalance);
      writeWalletPageCache(DEPOSIT_CACHE_KEY,userId,{...cached,balance:latestBalance});
