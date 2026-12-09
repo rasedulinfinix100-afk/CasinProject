@@ -4,9 +4,9 @@ import './WalletActions.css';
 export default function WalletActions() {
   return (
     <section className="wallet-actions" aria-label="Wallet actions">
-      <button className="wallet-action wallet-action-primary" type="button" disabled aria-disabled="true">
+      <Link className="wallet-action wallet-action-primary" href="/User/Wallets/Deposit/">
         <span aria-hidden="true">＋</span> Deposit
-      </button>
+      </Link>
       <Link className="wallet-action wallet-action-secondary" href="/User/Wallets/Withdrawal/">
         <span aria-hidden="true">↗</span> Withdraw
       </Link>
