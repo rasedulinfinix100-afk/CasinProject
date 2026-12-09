@@ -49,13 +49,27 @@ export function markWalletIntroShown(page: 'deposit' | 'withdrawal' | 'transacti
   }
 }
 
+const TRANSACTIONS_STALE_PREFIX='casino:transactions-cache-stale:v1:';
+
+export function markTransactionsCacheStale(userId: string): void {
+  try { sessionStorage.setItem(TRANSACTIONS_STALE_PREFIX + userId, '1'); } catch {}
+}
+
+export function transactionsCacheIsStale(userId: string): boolean {
+  try { return sessionStorage.getItem(TRANSACTIONS_STALE_PREFIX + userId) === '1'; } catch { return false; }
+}
+
+export function clearTransactionsCacheStale(userId: string): void {
+  try { sessionStorage.removeItem(TRANSACTIONS_STALE_PREFIX + userId); } catch {}
+}
+
 export function clearWalletSessionCache(): void {
   try {
     for (const key of ['casino:deposit-page-cache:v1', 'casino:withdrawal-page-cache:v1', 'casino:transactions-page-cache:v1']) {
       sessionStorage.removeItem(key);
     }
     for (const key of Object.keys(sessionStorage)) {
-      if (key.startsWith('casino:deposit-intro:v1:') || key.startsWith('casino:withdrawal-intro:v1:') || key.startsWith('casino:transactions-intro:v1:')) {
+      if (key.startsWith('casino:deposit-intro:v1:') || key.startsWith('casino:withdrawal-intro:v1:') || key.startsWith('casino:transactions-intro:v1:') || key.startsWith(TRANSACTIONS_STALE_PREFIX)) {
         sessionStorage.removeItem(key);
       }
     }
