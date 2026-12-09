@@ -1593,3 +1593,13 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Replaced the prior near-circular paths with two asymmetrical elliptical orbital paths, soft tapered ends, thin white strokes and independent rotation/trail motion.
 - [x] Preserved the existing modal background color and 3.3-second preparation duration; no background from the reference video was copied.
 - [ ] Verify the revised loader on a real mobile browser and tune only if the rendered motion still differs from the reference footage.
+
+
+## Deposit Success Flow — Remove Intermediate Verify Screen (2026-12-10)
+- [x] Removed the full-screen **Verify Your Transaction..** spinner and supporting text that appeared between request submission and the success check.
+- [x] Kept the 3.3-second orbital preparation animation unchanged.
+- [x] Kept the Processing button state while the deposit request is being submitted to the server.
+- [x] After the server confirms a successful request, transition directly to the existing hand-drawn success tick screen.
+- [x] Preserved the success screen's 3.6-second display duration and existing Transaction ID display.
+- [x] Removed unused intermediate verification spinner CSS.
+- [ ] Verify on mobile: Submit -> Processing -> animated success tick, with no Verify Your Transaction spinner/text in between.
