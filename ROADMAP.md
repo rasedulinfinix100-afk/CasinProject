@@ -1,6 +1,6 @@
 # CasinProject — Master Roadmap
 
-Last reviewed: 2026-12-09 (Owner confirmed: finish User Profile/Identity and existing user/account functions in the current Supabase project first; no Project 2 work or Lottery project; Withdrawal routes verified in Pages Run #303)
+Last reviewed: 2026-12-09 (Referral System implemented in Project 1; final browser and Pages deployment verification in progress)
 Repository: https://github.com/rasedulinfinix100-afk/CasinProject
 Primary branch: `main`
 
@@ -1382,7 +1382,7 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 
 ### Proposed isolated function and page structure
 - [ ] Keep referral backend code isolated in its own Supabase Edge Function entrypoint: supabase/functions/referral-system/index.ts (one index.ts entrypoint for referral actions; do not mix handlers into existing deposit/withdrawal functions).
-- [ ] Proposed player route: app/User/Referral/ with separate components/styles following existing project conventions.
+- [ ] Proposed player route: app/User/Account/Referral/ with separate components/styles following existing project conventions.
 - [ ] Proposed Admin route: app/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Referral-Control/ with protected rate controls and reports.
 - [x] Owner confirmed on 2026-12-09: all Referral user data, referral attribution, commission configuration/records and Referral Commission Balance functions belong in the existing Supabase Central User System Project 1 (`fvoufgrczbtjryguyekk`). Project 2 does not exist yet and must not be created, connected or configured until Project 1 user-data functions are complete and the owner explicitly starts the gaming phase.
 - [ ] Design and implement Referral features within Project 1 using isolated referral tables/functions and strict separation from existing Wallet, Deposit, Withdrawal and financial processing logic. Any schema, SQL, RLS, Edge Function or ledger changes require explicit authorization and a reviewed design first.
@@ -1396,3 +1396,42 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] A transfer of ৳X creates exactly ৳X of 1× turnover target and remains non-withdrawable until qualifying game settlement events contribute net losses totaling the target.
 - [ ] Test partial losses, wins, void/refunded bets, round cancellation, multiple transfers, concurrent transfers, insufficient referral balance and withdrawal attempts before/after completion.
 - [ ] Verify all commission and transfer ledger entries are immutable, auditable, BDT-only and linked to their source event/transfer.
+
+
+## Referral System Implementation — 2026-12-09
+
+### Implemented in Central User System Project 1
+- [x] Confirmed Project 1 is the only backend used for Referral. Project 2 was not created, connected or modified.
+- [x] Created isolated Referral data structures: referral codes, immutable referral attribution, commission settings, commission ledger, separate Referral Commission Balance and ledger, transfer records, transfer-linked turnover records and Admin audit records.
+- [x] Generated a unique 10-character hexadecimal referral code for every existing profile and automatically generate a code for each newly created profile.
+- [x] Added signup URL capture using `?ref=CODE`; the signup Edge Function validates the code before account creation and records attribution during profile creation. A follow-up idempotent attribution call covers safe retry. Attribution is immutable, unique per referred account and rejects self-referral.
+- [x] Signup commission is a fixed Admin-configured BDT amount and is credited only when enabled.
+- [x] Deposit commission is triggered only on a Deposit transition to `approved`; pending/rejected requests do not earn commission.
+- [x] Withdrawal commission is triggered only on transition to `paid_out` with `paid_out_at` present; merely approved withdrawals do not earn commission.
+- [x] Per-৳100 commission calculation is proportional: `round(transaction_amount × rate / 100, 2)`, using PostgreSQL numeric rounding to 2 decimal BDT places. Signup commission is a fixed amount.
+- [x] Commission rates are read from server-side settings at the qualifying event; client-supplied amounts/rates are not accepted.
+- [x] Added authenticated player API and Main Admin-only API. Admin access requires active `main_admin` records in both existing Deposit and Withdrawal admin-role tables.
+- [x] Added player route `app/User/Account/Referral/`, Referral link copy/share, referred count, rate display, earned totals, commission history, separate balance and transfer interface.
+- [x] Enabled the Profile Referral shortcut.
+- [x] Added Admin route `app/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Referral-Control/`, navigation item, independently configurable enable/rate controls and referral/commission/transfer reports.
+- [x] Deployed new `referral-system` Edge Function to Project 1 (ACTIVE, version 1, JWT verification enabled).
+- [x] Updated and deployed `auth-mobile-signup` (ACTIVE, version 5) to capture and securely process referral codes. Existing phone normalization, Game ID generation and session response remain intact.
+- [x] Referral commission stays separate from Main Wallet until user requests a transfer.
+- [x] Transfer atomically debits Referral Commission Balance, credits `wallet_accounts`, writes immutable referral and Main Wallet ledger entries, and creates a separate 1× referral transfer turnover record. Idempotency and row locking prevent repeated/concurrent double transfers.
+- [x] Added the new `referral_transfer_credit` ledger entry type as an additive extension to the existing wallet ledger constraint; no existing wallet/deposit/withdrawal processing function was replaced.
+- [x] Added an isolated Withdrawal guard trigger. It blocks new requests and prevents previously pending requests from being approved/paid out while referral transfer turnover remains active. Existing Withdrawal RPC implementations were not modified.
+- [x] All Referral tables have RLS enabled; direct anon/authenticated table access is revoked. Privileged Referral RPC execution is restricted to service_role and called only after Edge Function JWT verification.
+- [x] SQL rollback test passed for proportional deposit commission calculation, atomic transfer, idempotent retry and withdrawal blocking. Test changes were rolled back; verification confirmed no test attribution, commission, transfer or nonzero referral balance was left behind.
+- [x] Verified every existing profile has a referral code; player data and Admin summary RPCs return the expected initial empty state.
+- [ ] Admin must set the real signup, deposit and withdrawal commission rates before commissions can be earned. All three commission types default to disabled and zero.
+- [ ] Complete browser end-to-end tests with a new unused mobile number and a real referral link.
+- [ ] Complete end-to-end test of an approved referred Deposit and a paid-out referred Withdrawal; no live financial transaction was created or modified during implementation tests.
+- [ ] Verify player Referral page, Admin Control page, clipboard/share, settings save, and authorization denial in a real browser.
+- [ ] Verify latest GitHub Actions build, Pages artifact and deployed nested Referral routes.
+- [ ] Game-result integration is intentionally deferred: no bet-volume or client-side turnover completion is accepted. Only trusted future game settlement events may add net losing amounts; until that integration is built and separately verified, transferred referral amounts remain withdrawal-locked.
+- [ ] Define and test future game turnover allocation for partial losses, wins, void/refunded bets, cancelled rounds and multiple transfers before enabling any turnover-completion integration.
+
+### Protected existing functionality
+- [x] No Project 2 creation or connection.
+- [x] No changes to existing Deposit approval/credit/bonus/turnover functions, Withdrawal create/review/paid-out functions, profile identity columns, existing wallet balance calculations or existing ledger rows.
+- [x] Existing financial functions remain unchanged; Referral behavior is implemented through separate tables, triggers, RPCs and one isolated withdrawal eligibility guard.
