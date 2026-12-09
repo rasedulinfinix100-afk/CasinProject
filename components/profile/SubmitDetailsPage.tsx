@@ -170,7 +170,7 @@ export default function SubmitDetailsPage() {
   }
 
   if (loading) {
-    return <main className="submit-details-page page-enter"><ProfileTopBar/><div className="details-loading">{t('Loading')}</div></main>;
+    return <main className="submit-details-page page-enter"><ProfileTopBar/><div className="details-loading" role="status" aria-label="Loading"><span className="details-loading-dots"><i/><i/><i/><i/><i/></span></div></main>;
   }
 
   return (
@@ -183,7 +183,7 @@ export default function SubmitDetailsPage() {
 
         {details ? (
           <div className="details-readonly">
-            <Detail label={t('Full Name')} value={details.full_name}/>
+            <Detail label={t('Full Name')} value={details.full_name} verified/>
             <Detail label={t('Mobile Number')} value={details.phone || phone} verified/>
             <Detail label={t('Email Address')} value={details.email} verified/>
             <Detail label={t('Full Address')} value={details.full_address} verified/>
