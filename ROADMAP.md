@@ -1404,7 +1404,7 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Confirmed Project 1 is the only backend used for Referral. Project 2 was not created, connected or modified.
 - [x] Created isolated Referral data structures: referral codes, immutable referral attribution, commission settings, commission ledger, separate Referral Commission Balance and ledger, transfer records, transfer-linked turnover records and Admin audit records.
 - [x] Generated a unique 10-character hexadecimal referral code for every existing profile and automatically generate a code for each newly created profile.
-- [x] Added signup URL capture using `?ref=CODE`; the signup Edge Function validates the code before account creation and records attribution during profile creation. A follow-up idempotent attribution call covers safe retry. Attribution is immutable, unique per referred account and rejects self-referral.
+- [x] Added signup URL capture using `?ref=CODE`; the signup Edge Function validates the code before account creation; an isolated after-profile-insert database trigger records attribution and signup commission atomically during account creation. The signup response verifies the stored attribution and reports if an already-existing account cannot be attributed. Attribution is immutable, unique per referred account and rejects self-referral.
 - [x] Signup commission is a fixed Admin-configured BDT amount and is credited only when enabled.
 - [x] Deposit commission is triggered only on a Deposit transition to `approved`; pending/rejected requests do not earn commission.
 - [x] Withdrawal commission is triggered only on transition to `paid_out` with `paid_out_at` present; merely approved withdrawals do not earn commission.
@@ -1417,7 +1417,7 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Deployed new `referral-system` Edge Function to Project 1 (ACTIVE, version 1, JWT verification enabled).
 - [x] Updated and deployed `auth-mobile-signup` (ACTIVE, version 5) to capture and securely process referral codes. Existing phone normalization, Game ID generation and session response remain intact.
 - [x] Referral commission stays separate from Main Wallet until user requests a transfer.
-- [x] Transfer atomically debits Referral Commission Balance, credits `wallet_accounts`, writes immutable referral and Main Wallet ledger entries, and creates a separate 1× referral transfer turnover record. Idempotency and row locking prevent repeated/concurrent double transfers.
+- [x] Transfer atomically debits Referral Commission Balance, credits `wallet_accounts`, writes immutable referral and Main Wallet ledger entries, and creates a separate 1× referral transfer turnover record. Database idempotency and row locking prevent repeated/concurrent double transfers; the Player UI persists the pending operation key per user/tab, disables amount editing during retry and blocks rapid duplicate taps.
 - [x] Added the new `referral_transfer_credit` ledger entry type as an additive extension to the existing wallet ledger constraint; no existing wallet/deposit/withdrawal processing function was replaced.
 - [x] Added an isolated Withdrawal guard trigger. It blocks new requests and prevents previously pending requests from being approved/paid out while referral transfer turnover remains active. Existing Withdrawal RPC implementations were not modified.
 - [x] All Referral tables have RLS enabled; direct anon/authenticated table access is revoked. Privileged Referral RPC execution is restricted to service_role and called only after Edge Function JWT verification.
@@ -1435,3 +1435,5 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] No Project 2 creation or connection.
 - [x] No changes to existing Deposit approval/credit/bonus/turnover functions, Withdrawal create/review/paid-out functions, profile identity columns, existing wallet balance calculations or existing ledger rows.
 - [x] Existing financial functions remain unchanged; Referral behavior is implemented through separate tables, triggers, RPCs and one isolated withdrawal eligibility guard.
+
+- [x] Final Signup hardening: referral attribution is only created by the account-creation database trigger. Removed the redundant post-signup attribution RPC to prevent an existing account from claiming a referral later; Signup now verifies the immutable stored attribution and displays an accurate notice.
