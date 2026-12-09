@@ -15,16 +15,18 @@ Deno.serve(async(req:Request)=>{
  try{
   const body=await req.json().catch(()=>({}));
   if(body.action!=="history")return reply({error:"Unknown action"},400);
-  const [{data:deposits,error:depositError},{data:withdrawals,error:withdrawalError}]=await Promise.all([
+  const [{data:deposits,error:depositError},{data:withdrawals,error:withdrawalError},{data:turnovers,error:turnoverError}]=await Promise.all([
    db.from("deposit_requests").select("id,transaction_code,method_code_snapshot,method_name_snapshot,amount,bonus_amount_snapshot,payment_reference,status,rejection_reason,created_at,reviewed_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(100),
-   db.from("withdrawal_requests").select("id,transaction_code,payout_method,amount,status,rejection_reason,created_at,reviewed_at,paid_out_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(100)
+   db.from("withdrawal_requests").select("id,transaction_code,payout_method,amount,status,rejection_reason,created_at,reviewed_at,paid_out_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(100),
+   db.from("deposit_turnovers").select("id,deposit_id,required_amount,completed_amount,remaining_amount,status").eq("user_id",user.id).order("created_at",{ascending:false}).limit(100)
   ]);
-  if(depositError||withdrawalError){
-   console.error("wallet-transactions-api query failed",{deposit:depositError?.message,withdrawal:withdrawalError?.message});
+  if(depositError||withdrawalError||turnoverError){
+   console.error("wallet-transactions-api query failed",{deposit:depositError?.message,withdrawal:withdrawalError?.message,turnover:turnoverError?.message});
    return reply({error:"Transaction history is temporarily unavailable"},500);
   }
+  const turnoverByDeposit=new Map((turnovers??[]).filter(x=>x.deposit_id).map(x=>[x.deposit_id,{required_amount:Number(x.required_amount),completed_amount:Number(x.completed_amount),remaining_amount:Number(x.remaining_amount),status:x.status}]));
   const transactions=[
-   ...(deposits??[]).map(x=>({id:x.id,transaction_id:x.transaction_code,type:"deposit",method:x.method_name_snapshot||x.method_code_snapshot||"Deposit",amount:Number(x.amount),bonus_amount:Number(x.bonus_amount_snapshot||0),reference:x.payment_reference,status:x.status,rejection_reason:x.rejection_reason,created_at:x.created_at,completed_at:x.reviewed_at})),
+   ...(deposits??[]).map(x=>({id:x.id,transaction_id:x.transaction_code,type:"deposit",method:x.method_name_snapshot||x.method_code_snapshot||"Deposit",amount:Number(x.amount),bonus_amount:Number(x.bonus_amount_snapshot||0),reference:x.payment_reference,status:x.status,rejection_reason:x.rejection_reason,created_at:x.created_at,completed_at:x.reviewed_at,turnover:turnoverByDeposit.get(x.id)??null})),
    ...(withdrawals??[]).map(x=>({id:x.id,transaction_id:x.transaction_code,type:"withdrawal",method:String(x.payout_method||"").toUpperCase(),amount:Number(x.amount),bonus_amount:0,reference:null,status:x.status,rejection_reason:x.rejection_reason,created_at:x.created_at,completed_at:x.paid_out_at||x.reviewed_at}))
   ].sort((a,b)=>new Date(b.created_at).getTime()-new Date(a.created_at).getTime()).slice(0,100);
   return reply({transactions,limit:100});
