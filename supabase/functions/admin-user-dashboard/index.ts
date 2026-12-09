@@ -32,7 +32,15 @@ Deno.serve(async (req: Request) => {
       if (error) throw error;
       return data;
     };
-    if (action === "summary") return reply({ summary: await call("admin_user_dashboard_summary") });
+    if (action === "summary") {
+      const [summary, canEditProfile, canAdjustWallet, canManageRoles] = await Promise.all([
+        call("admin_user_dashboard_summary"),
+        call("admin_user_has_permission", { p_permission: "profile_edit" }),
+        call("admin_user_has_permission", { p_permission: "financial_adjust" }),
+        call("admin_user_has_permission", { p_permission: "role_manage" }),
+      ]);
+      return reply({ summary, permissions: { canEditProfile, canAdjustWallet, canManageRoles } });
+    }
     if (action === "list") {
       const data = await call("admin_user_list", {
         p_query: typeof body.query === "string" ? body.query.slice(0, 120) : null,
