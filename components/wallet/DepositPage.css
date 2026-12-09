@@ -344,3 +344,22 @@
 .deposit-page .deposit-presets .preset-bonus{position:absolute;top:-6px;right:3px;z-index:1;display:block;padding:2px 5px;border-radius:3px;background:#168FC4;color:#fff;font-size:8px;font-weight:800;line-height:1.25;white-space:nowrap}
 .deposit-page .deposit-presets .preset-amount{white-space:nowrap}
 @media(max-width:360px){.deposit-page .deposit-presets{gap:5px}.deposit-page .deposit-presets button,.deposit-page .deposit-presets .no-bonus-preset{min-height:54px;padding-inline:1px;font-size:10px}.deposit-page .deposit-presets .preset-bonus{font-size:7px;right:1px}}
+
+
+/* Slimmer four-tile deposit amount row: reduce vertical bulk only. */
+.deposit-page .deposit-presets button,
+.deposit-page .deposit-presets .no-bonus-preset{
+  box-sizing:border-box;
+  height:50px;
+  min-height:50px;
+  padding:4px 2px;
+  line-height:1.15;
+}
+@media(max-width:360px){
+  .deposit-page .deposit-presets button,
+  .deposit-page .deposit-presets .no-bonus-preset{
+    height:46px;
+    min-height:46px;
+    padding:3px 1px;
+  }
+}
