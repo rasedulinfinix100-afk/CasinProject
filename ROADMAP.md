@@ -1190,3 +1190,42 @@ This owner-approved implementation supersedes the earlier Withdrawal preview-onl
 - [ ] Verify successful Deposit and Withdrawal submissions refresh only their required page data and update the stored snapshot.
 - [ ] Verify logout/account switch clears the wallet cache and that a different user never sees the previous user's snapshot.
 - [ ] Compare browser Network requests and confirm no duplicate config/history requests occur on same-session route returns.
+
+
+## Standard Session Cache & First-Visit Loading Architecture — Reusable Rule for All Future Pages
+
+This section is the required implementation contract whenever a future player page needs session caching, first-visit loading, or reduced repeat API calls. Read this section and inspect `components/wallet/WalletSessionCache.ts`, `components/AccountStateProvider.tsx`, and the closest existing page implementation before changing any page. Do not create a separate cache/timer architecture without documenting and approving the reason.
+
+### Required behavior
+- [x] Use one shared cache utility where the data shape and lifecycle are reusable; page-specific components own only their typed snapshot and API mapping.
+- [x] Scope every snapshot to the authenticated Supabase user ID and the current browser tab/session using `sessionStorage`; use a versioned key: `casino:<page>-page-cache:v1`.
+- [x] Use a separate per-user first-visit marker: `casino:<page>-intro:v1:<userId>`. Deposit, Withdrawal and Transactions each have independent markers.
+- [x] Validate the current Auth session and match its user ID before using a page snapshot. Never render a cached snapshot belonging to another account.
+- [x] On the first uncached page visit in the current login session, show plain centered `Loading` text for 2.9 seconds while the initial data request runs; no spinner, progress indicator or loading animation. If the API is slower, wait until the required data is ready before revealing the page.
+- [x] On same-session return/refresh with a valid, fresh snapshot, restore it without the first-visit Loading state and do not repeat the same API request.
+- [x] If a relevant mutation makes a cached page stale, keep the existing snapshot visible and revalidate in the background; replace it only after a successful server response. Clear the stale marker after success.
+- [x] Provide an explicit user refresh action where useful; it must refresh from the server without replacing an already visible page with a full-screen loader.
+- [x] Clear page snapshots, first-visit markers and stale markers on logout, missing/expired Auth session or account switch.
+- [x] Cache only data needed to render the page. Never persist passwords, access tokens, payment sender/account numbers, transaction reference inputs, or other sensitive form fields.
+- [x] Server/API responses remain authoritative. A cached balance, status, policy, turnover or transaction list is presentation data only and must never authorize or execute a financial action.
+- [x] Prevent duplicate requests, stale asynchronous state updates and post-unmount state writes. Keep loading/error/empty states explicit and accessible.
+- [x] Keep page CSS separate and use the approved compact navy/cyan theme. The first-visit loading state is plain text only, centered in the usable viewport.
+- [x] Keep the work frontend-only unless a separate backend change is explicitly requested and authorized. Do not alter SQL, RLS, Edge Functions, ledger, wallet, deposit, withdrawal or turnover rules as part of a UI/cache task.
+- [ ] Before applying this behavior to any additional page, inspect its current API/data dependencies and decide which events invalidate its cache; record that dependency in this roadmap.
+- [ ] For every future implementation, update this roadmap in the same change sequence with files, cache keys, invalidation events, tests and deployment status. Do not mark browser tests complete until they are actually performed.
+
+### Transactions page implementation — 2026-12-09
+- [x] Apply the shared cache utility to `components/wallet/TransactionsPage.tsx` using `casino:transactions-page-cache:v1`, scoped to the authenticated user.
+- [x] Cache the combined Deposit and Withdrawal transaction history so switching tabs does not trigger another request.
+- [x] First uncached visit shows only centered plain `Loading` for 2.9 seconds while `wallet-transactions-api` history is requested; removed the old spinner/loading animation.
+- [x] Same-session return/refresh restores the transaction snapshot without repeating the history request when it is fresh.
+- [x] Manual refresh fetches current history without hiding the existing transaction list behind a full-page loader.
+- [x] Successful Deposit and Withdrawal submissions mark the Transactions snapshot stale; on the next Transactions visit, keep cached rows visible while silently refreshing the latest combined history.
+- [x] Clear the Transactions cache, its first-visit marker and freshness marker together with the other wallet page caches on logout/session expiry.
+- [x] Preserve existing transaction display, filtering, turnover summary and the existing `wallet-transactions-api` action; no backend or financial processing logic changed.
+- [ ] Verify GitHub Actions build, static artifact checks and GitHub Pages deployment for this implementation.
+- [ ] Verify Android: first uncached visit shows centered plain Loading for 2.9 seconds; Deposit/Withdrawal tab switching makes no API request; Back/Forward and refresh restore cache immediately.
+- [ ] Verify a successful Deposit or Withdrawal request causes a single background Transactions history refresh on next visit and that the updated row/status appears.
+- [ ] Verify manual refresh updates pending/approved/paid-out/rejected statuses without a full-page loading state.
+- [ ] Verify logout and account switch never display another user's transaction records.
+- [ ] Compare Network requests to confirm one history request on first uncached entry, zero on fresh-cache return, and one request only when stale or manually refreshed.
