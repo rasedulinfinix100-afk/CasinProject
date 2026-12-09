@@ -20,6 +20,7 @@ export default function AdminUserDashboard(){
  const [users,setUsers]=useState<UserRow[]>([]);
  const [total,setTotal]=useState(0);
  const [summary,setSummary]=useState<any>(null);
+ const [adminUserId,setAdminUserId]=useState('');
  const [permissions,setPermissions]=useState<Permissions>({canEditProfile:false,canAdjustWallet:false,canManageRoles:false});
  const [selected,setSelected]=useState<UserRow|null>(null);
  const [detail,setDetail]=useState<Detail|null>(null);
@@ -54,7 +55,7 @@ export default function AdminUserDashboard(){
     invoke({action:'summary'}),
     invoke({action:'list',query,filter,page,page_size:20})
    ]);
-   setSummary(s.summary);setPermissions(s.permissions||{canEditProfile:false,canAdjustWallet:false,canManageRoles:false});
+   setSummary(s.summary);setAdminUserId(s.admin_user_id||'');setPermissions(s.permissions||{canEditProfile:false,canAdjustWallet:false,canManageRoles:false});
    setUsers(l.users||[]);setTotal(Number(l.total||0));
   }catch(e){setError(errText(e));}
   finally{setLoading(false);}
@@ -148,8 +149,8 @@ export default function AdminUserDashboard(){
       ['Game ID',detail.profile.game_id],['Mobile Number',detail.profile.phone],['Full Name',detail.profile.full_name],['Email Address',detail.profile.email],['Full Address',detail.profile.full_address],['Birth Date',detail.profile.birth_date],['Submitted At',date(detail.profile.submitted_at)],['Account Status',detail.account_status],['Lifetime Deposit',money(detail.summary.lifetime_deposit)],['Lifetime Withdrawal',money(detail.summary.lifetime_withdrawal)],['Pending Deposit',detail.summary.pending_deposit_count+' · '+money(detail.summary.pending_deposit_amount)],['Pending Withdrawal',detail.summary.pending_withdrawal_count+' · '+money(detail.summary.pending_withdrawal_amount)],['Wallet Balance',money(detail.wallet_balance)]
      ].map(([label,value])=><div className="user-detail-field" key={label}><small>{label}</small><b>{value||'—'}</b></div>)}</div>
      <div className="user-admin-actions">
-      {permissions.canEditProfile&&<button onClick={openEdit}>Edit Profile</button>}
-      {permissions.canAdjustWallet&&<button onClick={()=>{setDirection('credit');setAdjustOpen(true);}}>Wallet Credit / Debit</button>}
+      {permissions.canEditProfile&&selected?.id!==adminUserId&&<button onClick={openEdit}>Edit Profile</button>}
+      {permissions.canAdjustWallet&&selected?.id!==adminUserId&&<button onClick={()=>{setDirection('credit');setAdjustOpen(true);}}>Wallet Credit / Debit</button>}
       {permissions.canManageRoles&&<button onClick={()=>void loadRoles()}>Role Management</button>}
      </div>
     </>}
@@ -179,7 +180,7 @@ export default function AdminUserDashboard(){
 
   {rolesOpen&&<div className="user-modal-backdrop"><section className="user-modal user-roles-modal"><h3>User Manager Roles</h3><p>Main Admin can grant/revoke the limited User Manager role. It cannot perform financial adjustments or assign Main Admin.</p>
    <div className="user-role-list">{roles.filter(r=>r.role==='user_manager').length===0?<p>No User Manager roles assigned.</p>:roles.filter(r=>r.role==='user_manager').map(r=><div key={r.user_id}><span><b>{r.game_id}</b><small>{r.full_name||r.phone} · {r.role}</small></span><button disabled={saving} onClick={()=>{const target=users.find(u=>u.id===r.user_id)||({id:r.user_id} as UserRow);void setUserRole(target,false);}}>Revoke</button></div>)}</div>
-   {selected&&permissions.canManageRoles&&<div className="user-grant-role"><span><b>Selected: {selected.game_id}</b><small>{selected.full_name||selected.phone}</small></span><button disabled={saving||roles.some(r=>r.user_id===selected.id&&r.is_active)} onClick={()=>void setUserRole(selected,true)}>Grant User Manager</button></div>}
+   {selected&&permissions.canManageRoles&&selected.id!==adminUserId&&<div className="user-grant-role"><span><b>Selected: {selected.game_id}</b><small>{selected.full_name||selected.phone}</small></span><button disabled={saving||roles.some(r=>r.user_id===selected.id&&r.is_active)} onClick={()=>void setUserRole(selected,true)}>Grant User Manager</button></div>}
    <label>Reason for role change<input value={roleReason} onChange={e=>setRoleReason(e.target.value)} placeholder="Required reason"/></label>
    <p className="user-role-hint">Only the limited User Manager role can be assigned here. Main Admin and financial roles are managed separately and cannot be granted from this screen.</p>
    <div className="user-modal-actions"><button type="button" onClick={()=>setRolesOpen(false)}>Close</button></div>
