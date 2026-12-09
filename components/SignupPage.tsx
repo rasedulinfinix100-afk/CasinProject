@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import AuthLayout from './AuthLayout';
 import { supabase, supabaseConfigReady } from '../lib/supabase';
@@ -10,11 +10,17 @@ import {useLanguage} from './LanguageProvider';
 export default function SignupPage() {
   const {t}=useLanguage();
   const [mobile, setMobile] = useState('');
+  const [referralCode, setReferralCode] = useState('');
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
   const [notice, setNotice] = useState('');
   const [gameId, setGameId] = useState('');
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    const value = new URLSearchParams(window.location.search).get('ref');
+    if (value && /^[A-Fa-f0-9]{10}$/.test(value.trim())) setReferralCode(value.trim().toUpperCase());
+  }, []);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -30,7 +36,7 @@ export default function SignupPage() {
     setLoading(true);
     try {
       const { data, error } = await supabase.functions.invoke('auth-mobile-signup', {
-        body: { phone, password },
+        body: { phone, password, ...(referralCode ? { referral_code: referralCode } : {}) },
       });
       if (error) throw error;
       if (!data?.access_token || !data?.refresh_token || !data?.game_id) {
@@ -42,7 +48,7 @@ export default function SignupPage() {
       });
       if (sessionError) throw sessionError;
       setGameId(data.game_id);
-      setNotice('Account created successfully.');
+      setNotice(data.referral_notice || 'Account created successfully.');
     } catch (error) {
       setNotice(error instanceof Error ? error.message : 'Unable to create account.');
     } finally {
