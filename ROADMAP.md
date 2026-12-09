@@ -1,6 +1,6 @@
 # CasinProject — Master Roadmap
 
-Last reviewed: 2026-12-09 (Referral System implemented in Project 1; final browser and Pages deployment verification in progress)
+Last reviewed: 2026-12-10 (3-minute withdrawal hold and backend verification flow implemented; browser and latest Pages deployment verification pending)
 Repository: https://github.com/rasedulinfinix100-afk/CasinProject
 Primary branch: `main`
 
