@@ -11,9 +11,8 @@ import { clearWalletSessionCache, markWalletIntroShown, readWalletPageCache, wal
 
 type Method='bkash'|'nagad'|'rocket'|'upay';
 type MethodConfig={code:Method;name:string;enabled:boolean;logo_url?:string|null;logo_path?:string|null};
-type RequestRow={id:string;transaction_code:string;payout_method:Method;amount:number;status:'pending'|'approved'|'paid_out'|'rejected';rejection_reason:string|null;created_at:string;reviewed_at:string|null;paid_out_at?:string|null};
 type Config={enabled:boolean;disabled_reason:string|null;min_amount:number;max_amount:number;methods:MethodConfig[];user_blocked?:boolean;user_block_reason?:string|null};
-type WithdrawalSnapshot={config:Config;method:Method;amount:string;balance:number;available:number;reserved:number;locked:boolean;requests:RequestRow[]};
+type WithdrawalSnapshot={config:Config;method:Method;amount:string;balance:number;available:number;reserved:number;locked:boolean};
 const WITHDRAWAL_CACHE_KEY='casino:withdrawal-page-cache:v2';
 const BRANDS:Record<Method,{logoPath:string;mark:string;officialUrl:string}>={
  bkash:{logoPath:'/images/payment-methods/bkash.png',mark:'bKash',officialUrl:'https://www.bkash.com/'},
@@ -27,12 +26,12 @@ export default function WithdrawalPage(){
  const router=useRouter();const {t}=useLanguage();
  const [loading,setLoading]=useState(true),[busy,setBusy]=useState(false);
  const [config,setConfig]=useState<Config|null>(null),[method,setMethod]=useState<Method>('bkash'),[amount,setAmount]=useState(''),[account,setAccount]=useState('');
- const [balance,setBalance]=useState(0),[available,setAvailable]=useState(0),[reserved,setReserved]=useState(0),[locked,setLocked]=useState(false),[requests,setRequests]=useState<RequestRow[]>([]);
+ const [balance,setBalance]=useState(0),[available,setAvailable]=useState(0),[reserved,setReserved]=useState(0),[locked,setLocked]=useState(false);
  const [error,setError]=useState(''),[notice,setNotice]=useState('');
  const userIdRef=useRef<string|null>(null);
  const methodRef=useRef(method);methodRef.current=method;
  const amountRef=useRef(amount);amountRef.current=amount;
- const applySnapshot=(snapshot:WithdrawalSnapshot)=>{setConfig(snapshot.config);setMethod(snapshot.method);setAmount(snapshot.amount);setBalance(snapshot.balance);setAvailable(snapshot.available);setReserved(snapshot.reserved);setLocked(snapshot.locked);setRequests(snapshot.requests);};
+ const applySnapshot=(snapshot:WithdrawalSnapshot)=>{setConfig(snapshot.config);setMethod(snapshot.method);setAmount(snapshot.amount);setBalance(snapshot.balance);setAvailable(snapshot.available);setReserved(snapshot.reserved);setLocked(snapshot.locked);};
  const load=useCallback(async(forceRefresh=false)=>{
   const {data:{session},error:se}=await supabase.auth.getSession();
   if(se||!session){clearWalletSessionCache();router.replace('/User/Account/login/');setLoading(false);return;}
@@ -58,7 +57,7 @@ export default function WithdrawalPage(){
   const snapshot:WithdrawalSnapshot={
    config:next,method:first?.code??methodRef.current,amount:amountRef.current,balance:Number(history?.balance||0),
    available:Number(history?.available_balance||0),reserved:Number(history?.reserved_amount||0),
-   locked:Boolean(history?.turnover_blocked),requests:history?.requests||[]
+   locked:Boolean(history?.turnover_blocked)
   };
   applySnapshot(snapshot);
   writeWalletPageCache(WITHDRAWAL_CACHE_KEY,userId,snapshot);
@@ -81,7 +80,7 @@ export default function WithdrawalPage(){
    const snapshot:WithdrawalSnapshot={
     config,method,amount:'',balance:Number(history.balance||0),
     available:Number(history.available_balance||0),reserved:Number(history.reserved_amount||0),
-    locked:Boolean(history.turnover_blocked),requests:history.requests||[]
+    locked:Boolean(history.turnover_blocked)
    };
    applySnapshot(snapshot);
    writeWalletPageCache(WITHDRAWAL_CACHE_KEY,currentUserId,snapshot);
@@ -116,7 +115,6 @@ export default function WithdrawalPage(){
     </>}
     <div className="deposit-guidelines"><span className="guideline-alert" aria-hidden="true">!</span><ol><li>{t('Withdrawal requests are reviewed by Admin before approval.')}</li><li>{t('Approved requests debit your wallet; Paid Out confirms the external payout was sent.')}</li><li>{t('Complete all active or queued deposit turnover requirements before requesting a withdrawal.')}</li></ol></div>
    </section>
-   <section className="deposit-history"><h2>{t('Withdrawal History')}</h2>{requests.length===0?<p>{t('No withdrawal requests yet.')}</p>:requests.map(r=><article key={r.id}><div><b>{fmt(Number(r.amount))}</b><small className="withdraw-history-id">Transaction ID: {r.transaction_code}</small><small>{r.payout_method.toUpperCase()} · {new Date(r.created_at).toLocaleString()}</small>{r.rejection_reason&&<small className="withdraw-history-reason">Reason: {r.rejection_reason}</small>}</div><span className={'deposit-history-status '+r.status}>{r.status.replace('_',' ')}</span></article>)}</section>
   </div><SiteFooter/>
  </main>;
 }
