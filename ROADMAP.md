@@ -1340,3 +1340,52 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Verify `service_role` now has SELECT and still has no INSERT, UPDATE or DELETE privileges on `public.profiles`.
 - [x] No table/schema, row data, RLS policy, wallet, deposit/withdrawal or financial logic was changed.
 - [ ] Retry signup with a previously unused mobile number; confirm Auth user, profile Game ID, returned session and successful frontend navigation.
+
+
+
+## Referral & Commission System — Owner Requirements — 2026-12-09
+
+### Product behavior and referral attribution
+- [ ] Every registered user receives a unique referral link/code associated with that user's immutable account/Game ID.
+- [ ] A new account created through a valid referral link is attributed to the referring user exactly once. Do not allow self-referral, changing the referrer after signup, or duplicate attribution.
+- [ ] Referral page shows the user's referral link with copy/share action, referred-user count, commission rates and commission earnings/balance. Only the authenticated user's own referral data may be returned.
+- [ ] Referral attribution and commission calculation must be server-authoritative and idempotent; never trust client-submitted referrer IDs, deposit/withdrawal amounts, commission rates or earned totals.
+
+### Admin-configurable commission rules
+- [ ] Admin can set a fixed BDT commission per successfully created referred account (signup commission).
+- [ ] Admin can set the BDT commission earned per each ৳100 of a referred user's successfully completed/credited deposit.
+- [ ] Admin can set the BDT commission earned per each ৳100 of a referred user's successfully completed withdrawal.
+- [ ] Admin can independently enable/disable each commission type and update its rate. Define and display rounding rules for amounts that are not exact multiples of ৳100 before implementation.
+- [ ] Admin Referral Control page displays current rates/status and a protected commission ledger/report with referral, event type, source transaction/reference, calculation, amount, status and timestamps.
+- [ ] Player Referral page displays the active admin-defined rates and the user's accrued referral commission in BDT, separated by signup, deposit and withdrawal sources.
+
+### Separate Referral Commission Balance and instant transfer
+- [ ] All earned referral commissions remain in a separate Referral Commission Balance on the Referral page; they must not automatically increase the user's Main Wallet balance.
+- [ ] User can transfer from Referral Commission Balance to Main Balance. Transfer is instant and does not require Admin approval.
+- [ ] Transfer must be an atomic, server-authoritative ledger operation with idempotency protection; debit Referral Commission Balance and credit Main Balance exactly once. Prevent negative balances, duplicate taps/retries and concurrent double-spend.
+- [ ] Show transfer amount, available Referral Commission Balance, successful transfer result and resulting Main Balance to the authenticated user.
+- [ ] Referral commission transfer is immediately credited to Main Balance, but the transferred amount is subject to a 1× turnover requirement before it becomes withdrawable. Instant balance transfer does not mean instant withdrawal eligibility.
+- [ ] Keep the transferred amount's turnover requirement traceable separately from ordinary deposit turnover and other bonus turnover; define exact wallet/turnover ledger linkage before implementation.
+
+### Turnover rule for transferred referral commission — game phase dependency
+- [ ] Turnover target for a referral-to-main-balance transfer is 1× the transferred amount. Example: transfer ৳100 => required turnover ৳100.
+- [ ] Only net losing bets count toward this turnover. A losing bet of ৳10 contributes ৳10; a winning bet or a bet that does not result in a net loss contributes no losing turnover. The precise settlement formula must be finalized against the future game's authoritative bet/round records.
+- [ ] As games have not yet been implemented, do not build or simulate bet settlement/turnover accumulation now. Implement this game-event integration only during the separately authorized game-build phase, using finalized server-side game results.
+- [ ] Until the game integration exists, transferred referral funds must remain withdrawal-restricted; do not mark turnover complete based on time, deposits, client events, wager volume or fabricated results.
+- [ ] When cumulative qualifying net losses reach the 1× target, mark the corresponding transferred amount as turnover-complete and eligible under normal withdrawal rules. Define partial completion and multiple-transfer allocation before implementation.
+
+### Proposed isolated function and page structure
+- [ ] Keep referral backend code isolated in its own Supabase Edge Function entrypoint: supabase/functions/referral-system/index.ts (one index.ts entrypoint for referral actions; do not mix handlers into existing deposit/withdrawal functions).
+- [ ] Proposed player route: app/User/Referral/ with separate components/styles following existing project conventions.
+- [ ] Proposed Admin route: app/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Referral-Control/ with protected rate controls and reports.
+- [ ] Before creating/deploying the Referral Edge Function or any referral/commission/ledger/turnover schema, confirm which Supabase project owns the new gaming/financial wallet data. Do not repurpose or alter existing Central User System financial objects/functions without separate explicit approval.
+- [ ] No Referral UI, Edge Function, schema, SQL, commission ledger, wallet transfer or turnover implementation has been performed as part of recording these requirements.
+
+### Required acceptance tests before release
+- [ ] Valid referred signup credits exactly one signup commission to the referrer's Referral Commission Balance; ordinary signup credits none.
+- [ ] Referred deposit/withdrawal commission is calculated only from successfully completed/credited transactions using the admin rate active at the defined event time; failed, pending, rejected, reversed or duplicate transactions earn no commission (reversal/clawback behavior must be specified).
+- [ ] Self-referral, invalid referral code, duplicate attribution, duplicate event delivery and client amount/rate tampering are rejected safely.
+- [ ] Instant transfer updates both balances atomically without Admin approval; repeated requests cannot double-credit.
+- [ ] A transfer of ৳X creates exactly ৳X of 1× turnover target and remains non-withdrawable until qualifying game settlement events contribute net losses totaling the target.
+- [ ] Test partial losses, wins, void/refunded bets, round cancellation, multiple transfers, concurrent transfers, insufficient referral balance and withdrawal attempts before/after completion.
+- [ ] Verify all commission and transfer ledger entries are immutable, auditable, BDT-only and linked to their source event/transfer.
