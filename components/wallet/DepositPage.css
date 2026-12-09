@@ -322,10 +322,12 @@
 
 
 /* Explicit opt-in bonus selector: no bonus is the default. */
-.deposit-bonus-choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0 13px}
-.deposit-page .deposit-bonus-choice button{min-width:0;min-height:48px;padding:7px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1px solid rgba(186,205,229,.14);border-radius:8px;background:#18263B;color:#B8C8DA;font:600 10px 'DM Sans',sans-serif;text-align:center;box-shadow:none}
-.deposit-page .deposit-bonus-choice button.active{border:1.5px solid #38BDF8;background:#142B40;color:#F1F5F9}
-.deposit-page .deposit-bonus-choice button strong{font-size:11px;font-weight:750}
-.deposit-page .deposit-bonus-choice button small{color:#94A3B8;font-size:9px;font-weight:500}
-.deposit-page .deposit-bonus-choice button.active small{color:#7DD3FC}
-.deposit-page .deposit-bonus-choice button:focus-visible{outline:2px solid #38BDF8;outline-offset:2px}
+
+
+/* Four compact amount tiles: No Bonus + 100 / 500 / 1,000 BDT. */
+.deposit-page .deposit-presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:0 0 15px}
+.deposit-page .deposit-presets button{min-width:0;min-height:62px;padding:8px 2px;border:1px solid rgba(186,205,229,.14);border-radius:7px;background:#18263B;color:#F1F5F9;font-size:11px;font-weight:700;white-space:nowrap}
+.deposit-page .deposit-presets button.active{border:1.5px solid #38BDF8;background:#142B40;color:#F1F5F9}
+.deposit-page .deposit-presets button.no-bonus-preset{color:#7DD3FC}
+.deposit-page .deposit-presets .preset-amount{white-space:nowrap}
+@media(max-width:360px){.deposit-page .deposit-presets{gap:5px}.deposit-page .deposit-presets button{min-height:54px;padding-inline:1px;font-size:10px}}
