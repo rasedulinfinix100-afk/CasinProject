@@ -1318,4 +1318,6 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 
 - [x] GitHub Actions Run #584 exposed a TypeScript global Window declaration conflict between the monitor bootstrap and Admin page.
 - [x] Align both `window.__casinoApiMonitor` declarations to the same shared shape; no runtime monitoring behavior or backend code changed.
+- [x] GitHub Actions Run #586 exposed an implicit-`any` TypeScript error for `this` in the XMLHttpRequest `open()` wrapper.
+- [x] Add an explicit `XMLHttpRequest` `this` annotation and use a typed request reference; request capture behavior remains unchanged.
 - [ ] Verify the next GitHub Actions build and Pages deployment after this correction.
