@@ -640,3 +640,13 @@ This section is the authoritative status correction for the earlier Deposit Admi
 - [ ] Verify duplicate-reference rejection against the live backend using a safe test reference without creating or retaining an unintended real deposit.
 - [ ] Browser-test lowercase auto-uppercase, Bangla rejection, invalid characters, 5-character rejection, 6-character acceptance and 120-character limit on Android Chrome.
 - [ ] Verify GitHub Actions build and Pages deployment for the latest commit before considering the change live.
+
+
+### Transaction Reference Input Sanitization — 2026-12-09
+
+- [x] Strip every non-ASCII-alphanumeric character from the controlled input as the user types or pastes; Bangla text/numerals, spaces and symbols never remain visible in the field.
+- [x] Convert the remaining English letters to uppercase immediately.
+- [x] Show a brief inline warning when disallowed characters are entered and explain that they were removed.
+- [x] Preserve the 6–120 character rule and submit only the sanitized uppercase A–Z/0–9 value.
+- [ ] Verify typing and pasting Bangla words/numerals on Android Chrome; confirm no Bangla glyph remains in the input.
+- [ ] Verify GitHub Actions build and Pages deployment for this correction.
