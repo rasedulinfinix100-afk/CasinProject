@@ -1345,6 +1345,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 
 ## Referral & Commission System — Owner Requirements — 2026-12-09
 
+### Project ownership clarification — 2026-12-09
+- [x] Referral belongs to existing Project 1, not Project 2.
+- [x] Project 1 remains the home for all user-related data and functions, including referral attribution, commission settings/ledger and Referral Commission Balance.
+- [x] Project 2 is not yet created; defer its creation/configuration until Project 1 user-data functions are complete and gaming work is explicitly started.
+- [x] Preserve existing Project 1 wallet/deposit/withdrawal processing and financial logic; implement referral as isolated additions after design review and explicit authorization.
+
 ### Product behavior and referral attribution
 - [ ] Every registered user receives a unique referral link/code associated with that user's immutable account/Game ID.
 - [ ] A new account created through a valid referral link is attributed to the referring user exactly once. Do not allow self-referral, changing the referrer after signup, or duplicate attribution.
@@ -1378,7 +1384,8 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Keep referral backend code isolated in its own Supabase Edge Function entrypoint: supabase/functions/referral-system/index.ts (one index.ts entrypoint for referral actions; do not mix handlers into existing deposit/withdrawal functions).
 - [ ] Proposed player route: app/User/Referral/ with separate components/styles following existing project conventions.
 - [ ] Proposed Admin route: app/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Referral-Control/ with protected rate controls and reports.
-- [ ] Before creating/deploying the Referral Edge Function or any referral/commission/ledger/turnover schema, confirm which Supabase project owns the new gaming/financial wallet data. Do not repurpose or alter existing Central User System financial objects/functions without separate explicit approval.
+- [x] Owner confirmed on 2026-12-09: all Referral user data, referral attribution, commission configuration/records and Referral Commission Balance functions belong in the existing Supabase Central User System Project 1 (`fvoufgrczbtjryguyekk`). Project 2 does not exist yet and must not be created, connected or configured until Project 1 user-data functions are complete and the owner explicitly starts the gaming phase.
+- [ ] Design and implement Referral features within Project 1 using isolated referral tables/functions and strict separation from existing Wallet, Deposit, Withdrawal and financial processing logic. Any schema, SQL, RLS, Edge Function or ledger changes require explicit authorization and a reviewed design first.
 - [ ] No Referral UI, Edge Function, schema, SQL, commission ledger, wallet transfer or turnover implementation has been performed as part of recording these requirements.
 
 ### Required acceptance tests before release
