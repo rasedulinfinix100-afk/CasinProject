@@ -1075,3 +1075,16 @@ This owner-approved implementation supersedes the earlier Withdrawal preview-onl
 - [ ] Perform real-browser language-switch tests on Android and desktop.
 - [ ] Admin panel language/UI is intentionally unchanged; this feature targets the player-facing frontend only.
 - [ ] No Supabase SQL, database data, financial logic, Deposit/Withdrawal API, wallet functions or existing security policies were modified for language switching.
+## Frontend Request Optimization — 2026-12-09
+
+### Implemented on main
+- [x] Centralize player account identity and Profile summary in one application-level AccountStateProvider; Profile page, Player Card, Header/Footer consumers now share the same state instead of independently fetching the same profile row.
+- [x] Guard account profile loading against duplicate initial Auth/session events and stale asynchronous responses.
+- [x] Reduce Header background refresh frequency from every 30 seconds to every 60 seconds; run one combined refresh only while the document is visible and prevent overlapping refreshes. Removed the duplicate focus listener because visibility change already covers returning to the page.
+- [x] Debounce Notification Realtime refresh events by 500ms, reuse the already-resolved session user ID for list refresh, and avoid showing the full loading state for silent realtime refreshes.
+- [x] Keep this optimization frontend-only; no SQL, Supabase schema, Edge Function, RLS, wallet, Deposit, Withdrawal, turnover, or financial logic was changed.
+- [ ] Verify GitHub Actions build, static artifact validation and Pages deployment for the optimization commits.
+- [ ] Verify Profile and shared navigation render the same account identity without repeated profile reads; verify logout/login and account switching.
+- [ ] Verify Header unread count and Wallet balance refresh on visible page return and on the 60-second interval without overlapping requests.
+- [ ] Verify rapid Notification Realtime events result in a single debounced list refresh and normal read/mark-all-read behavior.
+- [ ] Compare browser Network request counts before/after on Home, Profile, Deposit, Withdrawal, Transactions and Notifications. Browser-level measurements remain pending.
