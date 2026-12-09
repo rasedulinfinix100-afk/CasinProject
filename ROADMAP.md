@@ -1557,3 +1557,8 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 ## Deposit Amount Grid — Slimmer Tiles (2026-12-10)
 - [x] Reduced the vertical height of the four amount tiles (No Bonus, 100, 500, 1,000) while preserving their four-column layout, bonus percentage badges, selection styling, and amount selection behavior.
 - [ ] Verify the slimmer tile height on the live mobile page after GitHub Pages deployment.
+
+
+## Deposit Amount Grid — 38px Tiles (2026-12-10)
+- [x] Reduced all four amount tiles (No Bonus, 100, 500, 1,000) to 38px height on mobile and larger screens, retaining the four-column layout and bonus percentage badges.
+- [ ] Verify the 38px tile layout on the live page after GitHub Pages deployment.
