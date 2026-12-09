@@ -22,10 +22,10 @@ export default function DepositPage(){
  const [deposits,setDeposits]=useState<DepositRow[]>([]);const [turnovers,setTurnovers]=useState<Turnover[]>([]);const [balance,setBalance]=useState<number|null>(null);
  const [loading,setLoading]=useState(true);const [submitting,setSubmitting]=useState(false);const [notice,setNotice]=useState('');const [error,setError]=useState('');
  const [paymentOpen,setPaymentOpen]=useState(false);const [bonusOpen,setBonusOpen]=useState(false);const [copiedNumber,setCopiedNumber]=useState('');
+ const selected=methods.find(m=>m.code===selectedMethod);
  const numbers=useMemo(()=>selected?receiverNumbers(selected.instructions??''):[],[selected]);
  const chooseMethod=(id:string)=>{setSelectedMethod(id);const m=methods.find(x=>x.code===id);if(m&&(!amount||Number(amount)<m.min_amount||Number(amount)>m.max_amount))setAmount(defaultAmount(m));setNotice('');setError('');};
  const copyReceiver=async(number:string)=>{try{await navigator.clipboard.writeText(number);setCopiedNumber(number);window.setTimeout(()=>setCopiedNumber(''),1800);}catch{setError('Copy was blocked by the browser. Please select and copy the number manually.');}};
- const selected=methods.find(m=>m.code===selectedMethod);
  const numericAmount=Number(amount);
  const validAmount=!!selected&&Number.isFinite(numericAmount)&&numericAmount>=Number(selected.min_amount)&&numericAmount<=Number(selected.max_amount);
  const bonus=useMemo(()=>selected?.bonus_enabled&&validAmount?Math.min(Math.round((numericAmount*Number(selected.bonus_percent)/100)*100)/100,Number(selected.bonus_max_amount)):0,[selected,validAmount,numericAmount]);
