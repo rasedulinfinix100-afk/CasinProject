@@ -19,8 +19,12 @@ type Details = {
 const INTRO_PREFIX = 'casino:submit-details-intro:v1:';
 const INTRO_MS = 2900;
 function delay(ms: number) { return new Promise(resolve => window.setTimeout(resolve, ms)); }
+type DetailsMemorySnapshot = { userId: string; phone: string; details: Details | null };
+let detailsMemorySnapshot: DetailsMemorySnapshot | null = null;
+
 function clearIntroMarkers() {
   try { for (const key of Object.keys(sessionStorage)) if (key.startsWith(INTRO_PREFIX)) sessionStorage.removeItem(key); } catch {}
+  detailsMemorySnapshot = null;
 }
 
 export default function SubmitDetailsPage() {
@@ -46,7 +50,14 @@ export default function SubmitDetailsPage() {
         return;
       }
       activeUserId = user.id;
-      let firstVisit = true;
+      const memorySnapshot = detailsMemorySnapshot?.userId === user.id ? detailsMemorySnapshot : null;
+      if (memorySnapshot) {
+        setPhone(memorySnapshot.phone);
+        setDetails(memorySnapshot.details);
+        setUserId(user.id);
+        setLoading(false);
+      }
+      let firstVisit = !memorySnapshot;
       try { firstVisit = sessionStorage.getItem(INTRO_PREFIX + user.id) !== '1'; } catch {}
       const minimumLoading = firstVisit ? delay(INTRO_MS) : Promise.resolve();
       const profileRequest = supabase
@@ -60,17 +71,21 @@ export default function SubmitDetailsPage() {
       if (profileError || !profile) {
         setError('Unable to load your account profile. Please try again later.');
       } else {
-        setPhone(profile.phone ?? '');
-        if (profile.full_name && profile.email && profile.full_address && profile.birth_date && profile.submitted_at) {
-          setDetails({
-            full_name: profile.full_name,
-            phone: profile.phone,
-            email: profile.email,
-            full_address: profile.full_address,
-            birth_date: profile.birth_date,
-            submitted_at: profile.submitted_at,
-          });
-        }
+        const nextPhone = profile.phone ?? '';
+        const nextDetails = profile.full_name && profile.email && profile.full_address && profile.birth_date && profile.submitted_at
+          ? {
+              full_name: profile.full_name,
+              phone: profile.phone,
+              email: profile.email,
+              full_address: profile.full_address,
+              birth_date: profile.birth_date,
+              submitted_at: profile.submitted_at,
+            }
+          : null;
+        setPhone(nextPhone);
+        setDetails(nextDetails);
+        detailsMemorySnapshot = { userId: user.id, phone: nextPhone, details: nextDetails };
+        setError('');
       }
       setUserId(user.id);
       setLoading(false);
@@ -132,14 +147,16 @@ export default function SubmitDetailsPage() {
       return;
     }
 
-    setDetails({
+    const savedDetails = {
       full_name: saved.full_name,
       phone: saved.phone,
       email: saved.email,
       full_address: saved.full_address,
       birth_date: saved.birth_date,
       submitted_at: saved.submitted_at,
-    });
+    };
+    setDetails(savedDetails);
+    detailsMemorySnapshot = { userId, phone: saved.phone ?? phone, details: savedDetails };
     setSuccess('Your details have been submitted and locked successfully.');
     setSaving(false);
   }
