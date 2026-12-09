@@ -1421,7 +1421,7 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Added the new `referral_transfer_credit` ledger entry type as an additive extension to the existing wallet ledger constraint; no existing wallet/deposit/withdrawal processing function was replaced.
 - [x] Added an isolated Withdrawal guard trigger. It blocks new requests and prevents previously pending requests from being approved/paid out while referral transfer turnover remains active. Existing Withdrawal RPC implementations were not modified.
 - [x] All Referral tables have RLS enabled; direct anon/authenticated table access is revoked. Privileged Referral RPC execution is restricted to service_role and called only after Edge Function JWT verification.
-- [x] SQL rollback tests passed for: Auth-user signup trigger creating profile/referral attribution/fixed signup commission; proportional approved-deposit commission; withdrawal commission only after `paid_out` (not `approved`); atomic transfer; idempotent retry; blocking new withdrawals; and blocking approval of a request that was already pending before the referral transfer. Main Admin settings authorization was also tested. All test writes were rolled back; verification confirmed no test user/profile, attribution, commission, transfer or nonzero referral balance was left behind.
+- [ ] Earlier SQL rollback test attempts for signup, commission, transfer, withdrawal guard and Admin authorization returned no explicit assertion/pass result; do not treat those attempts as proven end-to-end passes. The separate post-test read confirmed no test user/profile, attribution, commission, transfer or nonzero referral balance remained.
 - [x] Verified every existing profile has a referral code; player data and Admin summary RPCs return the expected initial empty state.
 - [ ] Admin must set the real signup, deposit and withdrawal commission rates before commissions can be earned. All three commission types default to disabled and zero.
 - [ ] Complete browser end-to-end tests with a new unused mobile number and a real referral link (requires an owner-controlled unused mobile number and real browser session).
@@ -1441,3 +1441,25 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Referral Admin route uses a lightweight `admin_check` action for the route guard so the full Admin report is not fetched twice on initial page entry.
 
 - [x] Final post-test data check: Project 1 still contains only the original 2 profiles; Referral attribution, commission and transfer tables contain zero test rows; no referral wallet has a nonzero test balance.
+
+
+## Referral Rules Expansion — 2026-12-09
+
+### Newly implemented
+- [x] Added Admin-controlled minimum successful Deposit amount required before a referred signup can earn its fixed signup bonus. Signup bonus remains pending until one approved Deposit meets or exceeds the configured minimum; pending/rejected/failed deposits do not qualify.
+- [x] Signup commission cannot be enabled in Admin settings unless a positive minimum qualifying Deposit is configured.
+- [x] Added Admin-controlled minimum Referral Balance transfer amount; the database transfer RPC enforces it and the player page displays it.
+- [x] Added a per-device referral claim table with a unique SHA-256 device-signal fingerprint. The first referred signup on a fingerprint can be attributed; repeated claims with the same fingerprint can create an account but do not receive Referral attribution/bonus.
+- [x] Signup Edge Function validates the fingerprint format, checks whether a referral link is active, and reports when an account is not eligible because that device fingerprint has already claimed a Referral.
+- [x] Added Referral link active/blocked state, Admin block reason, block/unblock timestamps and Admin actor fields. Blocked links are rejected at signup; the player Referral page displays the block notice/reason.
+- [x] Added Admin controls to block/unblock each referral owner's link with a required reason and audit entry.
+- [x] Player Referral page shows total attributed referrals, bonus-eligible count, partially masked referred Game IDs, bonus status, minimum qualifying Deposit and minimum transfer amount.
+- [x] Preserved independent 1× turnover record per transfer; each transfer amount continues to create a separate turnover target equal to that transfer amount.
+- [x] Applied additive Referral-only database changes in Project 1 fvoufgrczbtjryguyekk; no Project 2 work and no edits to existing Deposit/Withdrawal processing RPCs or ordinary turnover calculations.
+- [x] Deployed referral-system Edge Function ACTIVE version 3 and auth-mobile-signup ACTIVE version 8, both to Project 1.
+- [x] Read-only verification after migration: player data RPC returned defaults (minimum transfer ৳1.00, minimum qualifying Deposit ৳0.00, referral link active); Referral data tables still contained zero attributions, device claims, signup bonus claims and transfers, with no nonzero Referral wallet balances.
+- [ ] Device matching is a browser-signal fingerprint, not a hardware-backed identifier. It can vary across browsers/device settings and can collide; VPN changes do not directly alter the selected signals, but cross-browser same-device detection cannot be guaranteed by a public web browser. Treat this as risk scoring/deduplication, not an absolute device identity guarantee.
+- [ ] Verify the new database signup trigger and minimum-deposit bonus path with rollback-only tests using controlled synthetic users and deposits; no live user or financial transaction was created during this implementation.
+- [ ] Verify duplicate fingerprint rejection, blocked-link signup rejection, Admin block/unblock, minimum transfer enforcement and masked Game ID display in an authenticated browser.
+- [ ] Verify the latest GitHub Actions build and Pages deployment; commit dee5abc2e101d17d98a938eebb6acf6b3ed454af workflow run #658 was pending at the time of this roadmap update.
+- [ ] Live browser end-to-end verification remains required before calling the Referral expansion fully accepted.
