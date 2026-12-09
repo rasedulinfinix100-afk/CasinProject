@@ -1521,9 +1521,10 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 
 ## Optional Deposit Bonus — 2026-12-10
 - [x] Root cause identified: the player Deposit form had no explicit bonus preference, and the server-side `deposit_create_request` RPC automatically calculated a bonus whenever the payment method had bonus enabled.
-- [x] Deposit UI now defaults to **No Bonus** and presents an explicit opt-in choice for the configured bonus; preset amount badges and estimated bonus are shown only when the user opts in.
+- [x] Deposit UI now defaults to **No Bonus** and presents an explicit opt-in choice for the configured bonus; preset amount badges and estimated bonus are shown only when the user opts in. Changing payment methods resets the preference to No Bonus.
 - [x] Deposit submission sends the explicit bonus preference to the authenticated Edge Function; the client cannot supply or alter the bonus percentage or amount.
-- [ ] Additive database migration updates the trusted request RPC to honor the opt-in flag and snapshot the configured no-bonus or with-bonus turnover multiplier. Existing six-argument callers default safely to no bonus.
-- [ ] Deploy the updated `deposit-player-api` Edge Function and verify a no-bonus request records zero bonus and uses the configured no-bonus turnover rule; verify opt-in request records the server-calculated bonus and with-bonus turnover rule.
-- [ ] Verify Admin approval credits only the recorded principal/bonus snapshot and does not change existing Deposit approval, wallet ledger, or turnover processing rules.
+- [x] Added and applied additive migration `20261210110000_optional_deposit_bonus_opt_in.sql` in Central User System Project 1. The trusted seven-argument request RPC honors the explicit opt-in and snapshots the configured no-bonus or with-bonus turnover multiplier; legacy six-argument callers now default safely to no bonus.
+- [x] Deployed `deposit-player-api` to Project 1 (ACTIVE, version 7, JWT verification enabled). The Edge Function forwards only the user's boolean opt-in; bonus percentage and amount remain server-calculated.
+- [x] Rollback-only database test passed: ৳150 with No Bonus recorded ৳0 bonus and the configured 1× no-bonus multiplier; explicit opt-in recorded the server-calculated ৳187.50 bonus and configured 16× with-bonus multiplier. The transaction was rolled back and a follow-up read confirmed zero test requests remain.
+- [ ] Verify Admin approval in a browser credits only the recorded principal/bonus snapshot and does not change existing Deposit approval, wallet ledger, or turnover processing rules.
 - Scope: do not change Admin bonus settings, existing approved/pending deposits, balances, historical turnover rows, Withdrawal logic or payout processing.
