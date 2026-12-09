@@ -34,13 +34,16 @@ export default function WithdrawalPage(){
  const load=useCallback(async()=>{
   const {data:{session},error:se}=await supabase.auth.getSession();const userId=session?.user.id??null;
   if(se||!userId){try{sessionStorage.removeItem(WITHDRAWAL_CACHE_KEY);}catch{}router.replace('/User/Account/login/');return;}
+  const introKey='casino:withdrawal-intro-seen:v1';const showIntro=sessionStorage.getItem(introKey)!=='1';if(showIntro)setLoading(true);
   const cached=readWithdrawalCache();const hasCache=cached?.userId===userId;
-  if(hasCache){setConfig(cached!.config);setMethod(cached!.method);setBalance(cached!.balance);setAvailable(cached!.available);setReserved(cached!.reserved);setLocked(cached!.locked);setRequests(cached!.requests);setLoading(false);}
+  if(hasCache){setConfig(cached!.config);setMethod(cached!.method);setBalance(cached!.balance);setAvailable(cached!.available);setReserved(cached!.reserved);setLocked(cached!.locked);setRequests(cached!.requests);if(!showIntro)setLoading(false);}
   else setLoading(true);
+  const introDelay=showIntro?new Promise<void>(resolve=>window.setTimeout(resolve,2900)):Promise.resolve();
   const [{data:history,error:he},{data:policy,error:pe}]=await Promise.all([
    supabase.functions.invoke('withdrawal-api',{body:{action:'history'}}),
    supabase.functions.invoke('withdrawal-api',{body:{action:'config'}})
   ]);
+  await introDelay;if(showIntro)sessionStorage.setItem(introKey,'1');
   if(he||pe){if(!hasCache)setError(he?.message||pe?.message||'Could not load Withdrawal settings.');setLoading(false);return;}
   const nextBalance=Number(history?.balance||0),nextAvailable=Number(history?.available_balance||0),nextReserved=Number(history?.reserved_amount||0),nextLocked=Boolean(history?.turnover_blocked);
   const nextRequests=history?.requests||[];const nextConfig=policy as Config;
@@ -61,7 +64,7 @@ export default function WithdrawalPage(){
   setNotice((data?.reused?'This request was already submitted.':'Withdrawal request submitted successfully.')+(data?.transaction_id?' Transaction ID: '+data.transaction_id:''));setAmount('');setAccount('');await load();
  };
  const cards:DepositMethod[]=enabledMethods.map(m=>({id:m.code,name:m.name,mark:BRANDS[m.code].mark,logoPath:BRANDS[m.code].logoPath,officialUrl:BRANDS[m.code].officialUrl}));
- if(loading)return <main className="withdraw-page"><header className="deposit-topbar"><Link href="/User/Account/Profiles/" className="deposit-back" aria-label="Back to profile">‹</Link><h1>Withdraw</h1><span className="deposit-topbar-space"/></header><p className="deposit-state">Loading wallet…</p><SiteFooter/></main>;
+ if(loading)return <main className="withdraw-page wallet-first-load"><div className="wallet-loading-content" role="status" aria-live="polite"><span className="wallet-loading-spinner" aria-hidden="true"/><strong>Loading</strong></div></main>;
  return <main className="withdraw-page">
   <header className="deposit-topbar"><Link href="/User/Account/Profiles/" className="deposit-back" aria-label="Back to profile">‹</Link><h1>Withdraw</h1><span className="deposit-topbar-space"/></header>
   <div className="deposit-content">
