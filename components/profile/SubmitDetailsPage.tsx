@@ -36,6 +36,7 @@ export default function SubmitDetailsPage() {
 
   useEffect(() => {
     let active = true;
+    let activeUserId: string | null = null;
     const load = async () => {
       const { data: sessionData } = await supabase.auth.getSession();
       const user = sessionData.session?.user;
@@ -44,6 +45,7 @@ export default function SubmitDetailsPage() {
         router.replace('/User/Account/login/');
         return;
       }
+      activeUserId = user.id;
       let firstVisit = true;
       try { firstVisit = sessionStorage.getItem(INTRO_PREFIX + user.id) !== '1'; } catch {}
       const minimumLoading = firstVisit ? delay(INTRO_MS) : Promise.resolve();
@@ -79,8 +81,19 @@ export default function SubmitDetailsPage() {
     void load();
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
       if (!session) {
+        activeUserId = null;
         clearIntroMarkers();
+        setDetails(null);
+        setPhone('');
+        setUserId(null);
         router.replace('/User/Account/login/');
+      } else if (activeUserId && activeUserId !== session.user.id) {
+        setLoading(true);
+        setDetails(null);
+        setPhone('');
+        setUserId(null);
+        setError('');
+        void load();
       }
     });
     return () => {
