@@ -1681,3 +1681,11 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Verify the updated Notification and Transactions pages in Android Chrome after the GitHub Pages deployment completes.
 
 - [x] Refine the transaction SVGs to be wallet-based symbols: Deposit shows funds entering a wallet; Withdrawal shows funds leaving a wallet. Applied consistently to Notification and Transactions UI.
+
+
+## Premium Visual Identity Refresh — 2026-12-10
+- [x] Establish a unified premium visual foundation across every existing stylesheet: deep ink/navy surfaces, restrained blue-cyan accent, cool silver text hierarchy, consistent border treatment and refined typography.
+- [x] Standardize display typography on Sora and interface typography on Manrope, retaining Noto Sans Bengali for Bengali text support.
+- [x] Apply the shared palette and typography consistently across Admin, Notification, Profile, Referral, Deposit, Withdrawal, Transactions and Turnover CSS files.
+- [x] Update only CSS presentation and global font/theme declarations. No React/TypeScript component logic, event handlers, API calls, Supabase SQL, Edge Functions, wallet calculations, deposit/withdrawal rules or business logic changed.
+- [ ] Verify all internal routes and responsive layouts in Android Chrome after the Pages deployment succeeds; refine any page-specific visual regressions without changing functionality.

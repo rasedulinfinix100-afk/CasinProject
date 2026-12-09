@@ -1,60 +1,60 @@
 /* Withdrawal uses the approved Deposit page layout and design tokens. */
-.withdraw-page{min-height:100vh;padding-bottom:calc(118px + env(safe-area-inset-bottom));background:var(--bg,#080F1D);color:#F1F5F9;font-family:'DM Sans',sans-serif}
+.withdraw-page{min-height:100vh;padding-bottom:calc(118px + env(safe-area-inset-bottom));background:var(--bg,#070B14);color:#EDF2F7;font-family:'Manrope',sans-serif}
 .withdraw-page *{box-sizing:border-box}
-.withdraw-page .deposit-topbar{height:50px;position:sticky;top:0;z-index:30;display:grid;grid-template-columns:34px 1fr 34px;align-items:center;padding:0 12px;background:rgba(8,15,29,.97);border-bottom:1px solid rgba(186,205,229,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.withdraw-page .deposit-topbar h1{margin:0;text-align:center;font-size:15px;font-weight:700;color:#F1F5F9}
-.withdraw-page .deposit-back{width:30px;height:30px;border:1px solid rgba(56,189,248,.12);border-radius:8px;display:grid;place-items:center;background:#111C2E;color:#55CCF7;text-decoration:none;font-size:23px;line-height:1}
+.withdraw-page .deposit-topbar{height:50px;position:sticky;top:0;z-index:30;display:grid;grid-template-columns:34px 1fr 34px;align-items:center;padding:0 12px;background:rgba(8,15,29,.97);border-bottom:1px solid rgba(163,184,207,.11);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.withdraw-page .deposit-topbar h1{margin:0;text-align:center;font-size:15px;font-weight:700;color:#EDF2F7}
+.withdraw-page .deposit-back{width:30px;height:30px;border:1px solid rgba(90,186,216,.12);border-radius:8px;display:grid;place-items:center;background:#101A2A;color:#79CBE4;text-decoration:none;font-size:23px;line-height:1}
 .withdraw-page .deposit-topbar-space{width:30px}
 .withdraw-page .deposit-content{width:min(100%,560px);margin:0 auto;padding:10px 10px 16px}
-.withdraw-page .deposit-panel{padding:13px 11px 14px;border:1px solid rgba(186,205,229,.16);border-radius:14px;background:#111C2E;box-shadow:0 10px 24px rgba(0,0,0,.16)}
-.withdraw-page .deposit-currency-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;color:#B8C8DA;font-size:11px}
-.withdraw-page .deposit-currency{min-width:112px;height:36px;padding:0 7px;display:flex;align-items:center;gap:6px;border:1px solid rgba(186,205,229,.14);border-radius:9px;background:#0B1525;color:#F1F5F9}
-.withdraw-page .currency-symbol{width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:#168FC4;color:#fff;font-size:14px;font-weight:800}
+.withdraw-page .deposit-panel{padding:13px 11px 14px;border:1px solid rgba(163,184,207,.14);border-radius:14px;background:#101A2A;box-shadow:0 10px 24px rgba(0,0,0,.16)}
+.withdraw-page .deposit-currency-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;color:#C0CBD8;font-size:11px}
+.withdraw-page .deposit-currency{min-width:112px;height:36px;padding:0 7px;display:flex;align-items:center;gap:6px;border:1px solid rgba(163,184,207,.12);border-radius:9px;background:#0B1525;color:#EDF2F7}
+.withdraw-page .currency-symbol{width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:#267E9E;color:#fff;font-size:14px;font-weight:800}
 .withdraw-page .deposit-currency strong{font-size:12px}
-.withdraw-available-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 13px;padding:8px 9px;border:1px solid rgba(186,205,229,.1);border-radius:8px;background:#0B1525;color:#94A3B8;font-size:10px}
-.withdraw-available-row strong{color:#55CCF7;font-size:12px}
-.withdraw-reserved{margin:-7px 0 12px;color:#94A3B8;font-size:9px}
-.withdraw-page .deposit-section-label{margin-bottom:7px;color:#B8C8DA;font-size:11px}
+.withdraw-available-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 13px;padding:8px 9px;border:1px solid rgba(186,205,229,.1);border-radius:8px;background:#0B1525;color:#9AA9BA;font-size:10px}
+.withdraw-available-row strong{color:#79CBE4;font-size:12px}
+.withdraw-reserved{margin:-7px 0 12px;color:#9AA9BA;font-size:9px}
+.withdraw-page .deposit-section-label{margin-bottom:7px;color:#C0CBD8;font-size:11px}
 .withdraw-page .deposit-method-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:5px;margin:0 0 14px;border:1px solid rgba(186,205,229,.08);border-radius:10px;background:#0B1525}
-.withdraw-page .deposit-method-card{position:relative;appearance:none;-webkit-appearance:none;min-width:0;min-height:68px;padding:5px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid rgba(186,205,229,.08);border-radius:10px;background:#18263B;color:#F1F5F9;font:600 10px 'DM Sans',sans-serif;text-align:center;box-shadow:none;cursor:pointer}
-.withdraw-page .deposit-method-card.selected{border:1.5px solid #38BDF8;background:#142B40;box-shadow:0 0 0 1px rgba(56,189,248,.08)}
-.withdraw-page .deposit-method-card:focus-visible{outline:2px solid #38BDF8;outline-offset:2px}
-.withdraw-page .deposit-method-mark{width:100%;height:26px;display:grid;place-items:center;border-radius:6px;background:#0B1525;color:#F1F5F9;font-size:12px;font-weight:800;overflow:hidden}
+.withdraw-page .deposit-method-card{position:relative;appearance:none;-webkit-appearance:none;min-width:0;min-height:68px;padding:5px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid rgba(186,205,229,.08);border-radius:10px;background:#17263B;color:#EDF2F7;font:600 10px 'Manrope',sans-serif;text-align:center;box-shadow:none;cursor:pointer}
+.withdraw-page .deposit-method-card.selected{border:1.5px solid #5ABAD8;background:#142B40;box-shadow:0 0 0 1px rgba(90,186,216,.08)}
+.withdraw-page .deposit-method-card:focus-visible{outline:2px solid #5ABAD8;outline-offset:2px}
+.withdraw-page .deposit-method-mark{width:100%;height:26px;display:grid;place-items:center;border-radius:6px;background:#0B1525;color:#EDF2F7;font-size:12px;font-weight:800;overflow:hidden}
 .withdraw-page .deposit-method-mark img{display:block;max-width:90%;max-height:22px;object-fit:contain}
 .withdraw-page .mark-nagad{color:#F28A55}.withdraw-page .mark-bkash,.withdraw-page .mark-bkash-alt{color:#E77BAA}.withdraw-page .mark-upay{color:#D8CF72}
-.withdraw-page .deposit-method-name{color:#F1F5F9;font-size:10px;font-weight:600;white-space:nowrap}
-.withdraw-page .deposit-method-check{position:absolute;top:3px;right:3px;width:15px;height:15px;border-radius:50%;display:grid;place-items:center;background:#38BDF8;color:#061522;font-size:9px;font-weight:900}
-.withdraw-page .deposit-amount-heading{margin:0 0 5px;color:#B8C8DA;font-size:11px}
+.withdraw-page .deposit-method-name{color:#EDF2F7;font-size:10px;font-weight:600;white-space:nowrap}
+.withdraw-page .deposit-method-check{position:absolute;top:3px;right:3px;width:15px;height:15px;border-radius:50%;display:grid;place-items:center;background:#5ABAD8;color:#061522;font-size:9px;font-weight:900}
+.withdraw-page .deposit-amount-heading{margin:0 0 5px;color:#C0CBD8;font-size:11px}
 .withdraw-page .deposit-amount-heading label{display:block;font:inherit;color:inherit}
-.withdraw-page .deposit-amount-heading label span{color:#94A3B8;font-size:9px;white-space:normal}
-.withdraw-page .deposit-amount-field{width:100%;min-height:42px;padding:0 8px;display:flex;align-items:center;gap:8px;border:1px solid rgba(186,205,229,.14);border-radius:7px;background:#0B1525}
+.withdraw-page .deposit-amount-heading label span{color:#9AA9BA;font-size:9px;white-space:normal}
+.withdraw-page .deposit-amount-field{width:100%;min-height:42px;padding:0 8px;display:flex;align-items:center;gap:8px;border:1px solid rgba(163,184,207,.12);border-radius:7px;background:#0B1525}
 .withdraw-page .deposit-amount-field.invalid{border-color:#F87171}
-.withdraw-page .deposit-amount-field input{display:block;flex:1 1 auto;width:100%;min-width:0;height:39px;margin:0;padding:0 5px;border:0;outline:0;appearance:textfield;-moz-appearance:textfield;background:transparent;color:#F1F5F9;font-family:'DM Sans',sans-serif;font-size:14px}
+.withdraw-page .deposit-amount-field input{display:block;flex:1 1 auto;width:100%;min-width:0;height:39px;margin:0;padding:0 5px;border:0;outline:0;appearance:textfield;-moz-appearance:textfield;background:transparent;color:#EDF2F7;font-family:'Manrope',sans-serif;font-size:14px}
 .withdraw-page .deposit-amount-field input::-webkit-inner-spin-button,.withdraw-page .deposit-amount-field input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-.withdraw-page .deposit-amount-field strong{flex:0 0 auto;color:#55CCF7;font-size:11px}
-.withdraw-page .deposit-amount-help{min-height:10px;margin:3px 0 6px;color:#94A3B8;font-size:9px;line-height:1.4}
+.withdraw-page .deposit-amount-field strong{flex:0 0 auto;color:#79CBE4;font-size:11px}
+.withdraw-page .deposit-amount-help{min-height:10px;margin:3px 0 6px;color:#9AA9BA;font-size:9px;line-height:1.4}
 .withdraw-page .withdraw-presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:0 0 10px}
-.withdraw-page .withdraw-presets button{min-width:0;min-height:38px;padding:6px 3px;border:1px solid rgba(186,205,229,.12);border-radius:6px;background:#18263B;color:#F1F5F9;font:600 10px 'DM Sans',sans-serif}
-.withdraw-page .withdraw-presets button.active{border:1.5px solid #38BDF8;background:#142B40}
-.withdraw-page .deposit-extra-field{display:flex;flex-direction:column;gap:5px;margin:10px 0;color:#B8C8DA;font-size:10px}
-.withdraw-page .deposit-extra-field input{width:100%;height:40px;padding:0 10px;border:1px solid rgba(186,205,229,.14);border-radius:8px;background:#0B1525;color:#F1F5F9;font:inherit;font-size:12px}
-.withdraw-page .deposit-extra-field input:focus{outline:2px solid rgba(56,189,248,.35);border-color:#38BDF8}
-.withdraw-page .deposit-extra-field small{color:#94A3B8;font-size:9px}
-.withdraw-page .deposit-submit{width:100%;min-height:43px;margin:0;padding:0 12px;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid transparent;border-radius:7px;background:linear-gradient(135deg,#55CCF7,#168FC4);color:#061522;font:700 12px 'DM Sans',sans-serif}
+.withdraw-page .withdraw-presets button{min-width:0;min-height:38px;padding:6px 3px;border:1px solid rgba(163,184,207,.11);border-radius:6px;background:#17263B;color:#EDF2F7;font:600 10px 'Manrope',sans-serif}
+.withdraw-page .withdraw-presets button.active{border:1.5px solid #5ABAD8;background:#142B40}
+.withdraw-page .deposit-extra-field{display:flex;flex-direction:column;gap:5px;margin:10px 0;color:#C0CBD8;font-size:10px}
+.withdraw-page .deposit-extra-field input{width:100%;height:40px;padding:0 10px;border:1px solid rgba(163,184,207,.12);border-radius:8px;background:#0B1525;color:#EDF2F7;font:inherit;font-size:12px}
+.withdraw-page .deposit-extra-field input:focus{outline:2px solid rgba(90,186,216,.35);border-color:#5ABAD8}
+.withdraw-page .deposit-extra-field small{color:#9AA9BA;font-size:9px}
+.withdraw-page .deposit-submit{width:100%;min-height:43px;margin:0;padding:0 12px;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid transparent;border-radius:7px;background:linear-gradient(135deg,#79CBE4,#267E9E);color:#061522;font:700 12px 'Manrope',sans-serif}
 .withdraw-page .deposit-submit:disabled{opacity:.4;cursor:not-allowed}
-.withdraw-page .deposit-notice{margin:9px 0 0;padding:8px 10px;border:1px solid rgba(56,189,248,.12);border-radius:8px;background:rgba(56,189,248,.09);color:#A9DFF4;font-size:11px;line-height:1.45}
+.withdraw-page .deposit-notice{margin:9px 0 0;padding:8px 10px;border:1px solid rgba(90,186,216,.12);border-radius:8px;background:rgba(90,186,216,.09);color:#A9DFF4;font-size:11px;line-height:1.45}
 .withdraw-page .deposit-notice.error{border-color:rgba(248,113,113,.25);background:rgba(127,29,29,.15);color:#FCA5A5}
-.withdraw-page .deposit-guidelines{display:flex;align-items:flex-start;gap:7px;margin-top:14px;padding:10px;border:1px solid rgba(56,189,248,.12);border-radius:10px;background:#0D2033;color:#B8C8DA}
-.withdraw-page .guideline-alert{width:17px;height:17px;flex:0 0 17px;margin-top:1px;border-radius:50%;display:grid;place-items:center;background:#38BDF8;color:#061522;font-size:10px;font-weight:900}
-.withdraw-page .deposit-guidelines ol{flex:1;min-width:0;margin:0;padding-left:15px;color:#B8C8DA;font-size:9px;line-height:1.5}
+.withdraw-page .deposit-guidelines{display:flex;align-items:flex-start;gap:7px;margin-top:14px;padding:10px;border:1px solid rgba(90,186,216,.12);border-radius:10px;background:#0D2033;color:#C0CBD8}
+.withdraw-page .guideline-alert{width:17px;height:17px;flex:0 0 17px;margin-top:1px;border-radius:50%;display:grid;place-items:center;background:#5ABAD8;color:#061522;font-size:10px;font-weight:900}
+.withdraw-page .deposit-guidelines ol{flex:1;min-width:0;margin:0;padding-left:15px;color:#C0CBD8;font-size:9px;line-height:1.5}
 .withdraw-page .deposit-guidelines li+li{margin-top:3px}
-.withdraw-page .deposit-history{margin-top:10px;padding:9px;border:1px solid rgba(186,205,229,.12);border-radius:9px;background:#0E192A}
-.withdraw-page .deposit-history h2{margin:0 0 8px;color:#EAF3FC;font-size:11px}
+.withdraw-page .deposit-history{margin-top:10px;padding:9px;border:1px solid rgba(163,184,207,.11);border-radius:9px;background:#111D2E}
+.withdraw-page .deposit-history h2{margin:0 0 8px;color:#E7EDF4;font-size:11px}
 .withdraw-page .deposit-history>p{margin:5px 0 0;color:#AFC2D5;font-size:10px}
 .withdraw-page .deposit-history article{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:7px 0;border-top:1px solid rgba(186,205,229,.08)}
 .withdraw-page .deposit-history article>div{display:flex;flex-direction:column;gap:4px;min-width:0}
-.withdraw-page .deposit-history article b{color:#EAF3FC;font-size:10px}
-.withdraw-page .deposit-history article small{color:#8294AA;font-size:8px;overflow-wrap:anywhere}
+.withdraw-page .deposit-history article b{color:#E7EDF4;font-size:10px}
+.withdraw-page .deposit-history article small{color:#8B9BAE;font-size:8px;overflow-wrap:anywhere}
 .withdraw-page .deposit-history-status{flex:0 0 auto;padding:4px 6px;border-radius:5px;background:#26384B;color:#B9C9D9;font-size:8px;text-transform:capitalize}
 .withdraw-page .deposit-history-status.approved,.withdraw-page .deposit-history-status.paid_out{background:#14364A;color:#8FD8F3}
 .withdraw-page .deposit-history-status.rejected{background:#3B202A;color:#F3B3C0}
@@ -62,13 +62,13 @@
 .withdraw-policy-alert strong{display:block;color:#FCA5A5;font-size:11px}
 .withdraw-policy-alert p{margin:4px 0 0;color:#F0C4C8;font-size:10px;line-height:1.5;overflow-wrap:anywhere}
 .withdraw-history-reason{color:#FCA5A5!important}
-.withdraw-loading{padding:30px;text-align:center;color:#94A3B8}
+.withdraw-loading{padding:30px;text-align:center;color:#9AA9BA}
 @media(min-width:560px){.withdraw-page .deposit-content{padding-top:18px}.withdraw-page .deposit-panel{padding:20px 18px}.withdraw-page .deposit-method-card{min-height:82px}}
 @media(max-width:390px){.withdraw-page .deposit-content{padding:9px 8px 14px}.withdraw-page .deposit-panel{padding:11px 9px 12px}.withdraw-page .deposit-method-grid{gap:5px;padding:5px}.withdraw-page .deposit-method-card{min-height:64px}.withdraw-page .deposit-method-mark{height:24px}.withdraw-page .deposit-method-name{font-size:9px}}
 @media(max-width:320px){.withdraw-page .deposit-method-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.withdraw-page .deposit-method-card{min-height:68px}}
 @media(prefers-reduced-motion:reduce){.withdraw-page *{scroll-behavior:auto!important;transition:none!important}}
 
-.withdraw-history-id{color:#55CCF7!important;font-weight:700;letter-spacing:.25px}
+.withdraw-history-id{color:#79CBE4!important;font-weight:700;letter-spacing:.25px}
 
 
 /* Profile-style first-entry loading: plain centered text, no spinner/animation. */
@@ -84,13 +84,13 @@
  text-align:center;
 }
 
-.withdraw-policy-alert.turnover-submit-info{border-color:rgba(56,189,248,.2);background:rgba(56,189,248,.08)}
+.withdraw-policy-alert.turnover-submit-info{border-color:rgba(90,186,216,.2);background:rgba(90,186,216,.08)}
 .withdraw-policy-alert.turnover-submit-info strong{color:#7DD3FC}
-.withdraw-policy-alert.turnover-submit-info p{color:#B8C8DA}
-.withdraw-policy-alert.turnover-submit-info a{display:inline-block;margin-left:4px;color:#55CCF7;font-weight:800;text-decoration:underline}
+.withdraw-policy-alert.turnover-submit-info p{color:#C0CBD8}
+.withdraw-policy-alert.turnover-submit-info a{display:inline-block;margin-left:4px;color:#79CBE4;font-weight:800;text-decoration:underline}
 
 
 /* Wallet balance-only shimmer; the rest of the Withdrawal form remains stable. */
-.withdraw-page .withdraw-balance-skeleton{display:block;width:88px;height:13px;border-radius:5px;background:linear-gradient(90deg,#18263B 0%,#29435B 45%,#18263B 90%);background-size:220% 100%;animation:withdraw-balance-shimmer 1.25s ease-in-out infinite}
+.withdraw-page .withdraw-balance-skeleton{display:block;width:88px;height:13px;border-radius:5px;background:linear-gradient(90deg,#17263B 0%,#29435B 45%,#17263B 90%);background-size:220% 100%;animation:withdraw-balance-shimmer 1.25s ease-in-out infinite}
 @keyframes withdraw-balance-shimmer{0%{background-position:100% 0}100%{background-position:-120% 0}}
 @media(prefers-reduced-motion:reduce){.withdraw-page .withdraw-balance-skeleton{animation:none;background:#29435B}}
