@@ -1160,3 +1160,13 @@ This owner-approved implementation supersedes the earlier Withdrawal preview-onl
 - [x] Frontend-only correction; no Supabase SQL, Edge Functions, API handlers or financial processing logic changed.
 - [ ] Confirm fresh API responses and enabled methods on Android for both pages.
 - [ ] Investigate the Deposit Edge Function non-2xx response separately using its actual response details; the screenshot alone does not reveal the server-side cause.
+
+
+## Wallet Page Rollback — 2026-12-09
+
+- [x] Restored `DepositPage.tsx`, `WithdrawalPage.tsx`, `DepositPage.css`, and `WithdrawalPage.css` to the last pre-wallet-cache / pre-first-visit-animation versions from commit `7f7c67f`.
+- [x] Removed the recent wallet page sessionStorage cache, 2.9-second first-visit overlays, and background revalidation changes from these four wallet page files.
+- [x] Kept the existing Deposit/Withdrawal UI, submit flows, and financial API calls from the pre-cache versions.
+- [ ] Verify GitHub Actions build and GitHub Pages deployment for this rollback.
+- [ ] User to verify Deposit, Withdrawal, and Logout on Android after deployment.
+- [ ] Investigate the reported Logout failure separately if it persists; this rollback does not modify Supabase Auth or logout implementation.
