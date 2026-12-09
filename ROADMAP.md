@@ -1475,7 +1475,7 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 
 
 ## Payment Method Logo Configuration (2026-12-10)
-- [x] Add optional `logo_url` and `logo_path` metadata to Deposit and Withdrawal payment-method settings; database checks accept either an HTTP(S) URL or a safe `/images/...` local path, never both.
+- [x] Add optional `logo_url` and `logo_path` metadata to Deposit and Withdrawal payment-method settings; database checks accept either an HTTP(S) URL or a safe `public/images/...` (stored as `/images/...`) local path, never both.
 - [x] Add Deposit Admin URL/local-path inputs and preview; save logo metadata with the existing method save flow.
 - [x] Return configured Deposit logos from `deposit-player-api` and render them on the Deposit page, retaining existing branded SVG fallbacks.
 - [x] Add Withdrawal Admin per-method URL/local-path inputs, preview and dedicated audited save action.
