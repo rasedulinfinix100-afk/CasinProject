@@ -578,3 +578,9 @@ This section is the authoritative status correction for the earlier Deposit Admi
 - [ ] Verify Admin Main Admin can save/edit a disabled method with a number and cannot activate a method without a valid receiver number.
 - [ ] Run and confirm the latest GitHub Pages build/deployment and test the published mobile page.
 - **Scope:** Changes are limited to Deposit System schema/RPC, Deposit Admin/Player Edge Functions, Deposit Admin UI, Player Deposit UI/CSS and this roadmap. Existing Auth functions and other Central systems were not changed. Gaming Project 2 was not touched.
+
+
+### Deployment re-check — 2026-12-09
+- [x] Re-check Run #265: initial JSX syntax error is fixed and compilation succeeds, but TypeScript then found an obsolete inline receiver-number block referencing removed `numbers` state.
+- [x] Remove the obsolete inline receiver-number block; receiver display/copy now belongs only in the full-screen payment modal.
+- [ ] Run #266 for commit `95e177990671e20b8864a1b8a5938565c221e69e` is queued; await Next.js build, type-check, artifact verification and Pages deployment.
