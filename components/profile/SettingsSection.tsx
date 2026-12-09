@@ -3,10 +3,13 @@ import {useState} from 'react';
 import {useRouter} from 'next/navigation';
 import {supabase} from '../../lib/supabase';
 import SettingsRow from './SettingsRow';
+import { useLanguage } from '../LanguageProvider';
 import './SettingsSection.css';
 
 export default function SettingsSection(){
 const router=useRouter();
+const {language,setLanguage,t}=useLanguage();
+const [languageOpen,setLanguageOpen]=useState(false);
 const [confirmOpen,setConfirmOpen]=useState(false);
 const [passwordOpen,setPasswordOpen]=useState(false);
 const [busy,setBusy]=useState(false);
@@ -49,12 +52,13 @@ router.replace('/User/Account/login/');
 router.refresh();
 }
 return <div className="profile-settings">
-<section className="settings-group" aria-label="Account settings"><SettingsRow icon="moon" title="Do Not Disturb" detail="Coming soon"/></section>
-<section className="settings-group" aria-label="Security settings"><SettingsRow icon="shield" title="Security" detail="Password and sessions"/><SettingsRow icon="key" title="Change Password" detail="Update your account password" disabled={false} onClick={()=>{setError('');setSuccess('');setPasswordOpen(true);}}/></section>
-<section className="settings-group" aria-label="Preferences"><SettingsRow icon="globe" title="Language" detail="English"/><SettingsRow icon="volume" title="Sound" detail="Coming soon"/></section>
-<section className="settings-group" aria-label="Account"><SettingsRow icon="help" title="Help & Support" detail="Coming soon"/><SettingsRow icon="logout" title="Log out" detail="Sign out of your account" danger disabled={busy} onClick={()=>{setError('');setConfirmOpen(true);}}/></section>
+<section className="settings-group" aria-label="Account settings"><SettingsRow icon="moon" title={t("Do Not Disturb")} detail={t("Coming soon")}/></section>
+<section className="settings-group" aria-label="Security settings"><SettingsRow icon="shield" title={t("Security")} detail={t("Password and sessions")}/><SettingsRow icon="key" title={t("Change Password")} detail={t("Update your account password")} disabled={false} onClick={()=>{setError('');setSuccess('');setPasswordOpen(true);}}/></section>
+<section className="settings-group" aria-label="Preferences"><SettingsRow icon="globe" title={t("Language")} detail={language==="bn"?"বাংলা":"English"} disabled={false} onClick={()=>setLanguageOpen(true)}/><SettingsRow icon="volume" title={t("Sound")} detail={t("Coming soon")}/></section>
+<section className="settings-group" aria-label="Account"><SettingsRow icon="help" title={t("Help & Support")} detail={t("Coming soon")}/><SettingsRow icon="logout" title={t("Log out")} detail={t("Sign out of your account")} danger disabled={busy} onClick={()=>{setError('');setConfirmOpen(true);}}/></section>
 {success&&<p className="password-success" role="status">{success}</p>}
 {error&&!confirmOpen&&!passwordOpen&&<p className="logout-error" role="alert">{error}</p>}
+{languageOpen&&<div className="logout-dialog-backdrop" role="presentation" onClick={()=>setLanguageOpen(false)}><section className="logout-dialog" role="dialog" aria-modal="true" aria-labelledby="language-dialog-title" onClick={event=>event.stopPropagation()}><h2 id="language-dialog-title">{t("Language")}</h2><p>Choose the language for the website.</p><div className="logout-dialog-actions"><button type="button" className="logout-cancel" onClick={()=>{setLanguage("en");setLanguageOpen(false);}}>English {language==="en"?"✓":""}</button><button type="button" className="logout-confirm" onClick={()=>{setLanguage("bn");setLanguageOpen(false);}}>বাংলা {language==="bn"?"✓":""}</button></div></section></div>}
 {passwordOpen&&<div className="logout-dialog-backdrop" role="presentation" onClick={closePasswordDialog}>
 <section className="logout-dialog password-dialog" role="dialog" aria-modal="true" aria-labelledby="password-dialog-title" onClick={event=>event.stopPropagation()}>
 <div className="logout-dialog-icon password-dialog-icon" aria-hidden="true">⌑</div>
