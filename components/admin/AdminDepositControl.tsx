@@ -6,12 +6,12 @@ import { supabase } from '../../lib/supabase';
 import './AdminDepositControl.css';
 
 type Method = {
- id:string; code:string; name:string; instructions:string; min_amount:number; max_amount:number;
+ id:string; code:string; name:string; instructions:string; receiver_number:string; min_amount:number; max_amount:number;
  bonus_enabled:boolean; bonus_percent:number; bonus_max_amount:number; is_active:boolean;
  sort_order:number; archived_at:string|null;
 };
 type Settings={turnover_multiplier_with_bonus:number;turnover_multiplier_without_bonus:number;loss_balance_threshold:number};
-const blank={id:'',code:'',name:'',instructions:'',min_amount:'100',max_amount:'50000',bonus_enabled:false,bonus_percent:'0',bonus_max_amount:'0',is_active:false,sort_order:'0'};
+const blank={id:'',code:'',name:'',instructions:'',receiver_number:'',min_amount:'100',max_amount:'50000',bonus_enabled:false,bonus_percent:'0',bonus_max_amount:'0',is_active:false,sort_order:'0'};
 
 export default function AdminDepositControl(){
  const [settings,setSettings]=useState<Settings>({turnover_multiplier_with_bonus:1,turnover_multiplier_without_bonus:1,loss_balance_threshold:30});
@@ -37,15 +37,15 @@ export default function AdminDepositControl(){
  };
  const saveMethod=async(e:React.FormEvent)=>{
   e.preventDefault();setSaving(true);setMessage('');setError('');
-  if(form.is_active&&form.instructions.trim().length<5){setError('To activate this payment method, enter at least 5 characters of verified player payment instructions.');setSaving(false);return;}
+  if(form.is_active&&form.instructions.trim().length<5){setError('To activate this payment method, enter verified player payment instructions.');setSaving(false);return;}\n  if(form.is_active&&!/^01[3-9]\\d{8}$/.test(form.receiver_number.replace(/[\\s-]/g,''))){setError('Enter a valid Bangladesh receiver number (01XXXXXXXXX) before activating this method.');setSaving(false);return;}
   if(!form.code.trim()||!form.name.trim()||Number(form.min_amount)<=0||Number(form.max_amount)<Number(form.min_amount)){setError('Check the method code, name and deposit amount limits.');setSaving(false);return;}
-  const payload={...form,min_amount:Number(form.min_amount),max_amount:Number(form.max_amount),bonus_percent:Number(form.bonus_percent),bonus_max_amount:Number(form.bonus_max_amount),sort_order:Number(form.sort_order),required_fields:['payment_reference','sender_account']};
+  const payload={...form,receiver_number:form.receiver_number.replace(/[\\s-]/g,''),min_amount:Number(form.min_amount),max_amount:Number(form.max_amount),bonus_percent:Number(form.bonus_percent),bonus_max_amount:Number(form.bonus_max_amount),sort_order:Number(form.sort_order),required_fields:['payment_reference','sender_account']};
   const {data,error}=await supabase.functions.invoke('deposit-admin-control',{body:{action:'save_method',...payload}});
   if(error||data?.error){setError(data?.error??error?.message??'Method save failed');}
   else {setMessage('Payment method saved.');setForm(blank);await load();}
   setSaving(false);
  };
- const edit=(m:Method)=>setForm({id:m.id,code:m.code,name:m.name,instructions:m.instructions,min_amount:String(m.min_amount),max_amount:String(m.max_amount),bonus_enabled:m.bonus_enabled,bonus_percent:String(m.bonus_percent),bonus_max_amount:String(m.bonus_max_amount),is_active:m.is_active,sort_order:String(m.sort_order)});
+ const edit=(m:Method)=>setForm({id:m.id,code:m.code,name:m.name,instructions:m.instructions,receiver_number:m.receiver_number??'',min_amount:String(m.min_amount),max_amount:String(m.max_amount),bonus_enabled:m.bonus_enabled,bonus_percent:String(m.bonus_percent),bonus_max_amount:String(m.bonus_max_amount),is_active:m.is_active,sort_order:String(m.sort_order)});
  const archive=async(id:string)=>{
   if(!confirm('Archive this payment method?'))return;
   const {data,error}=await supabase.functions.invoke('deposit-admin-control',{body:{action:'archive_method',id}});
@@ -78,7 +78,7 @@ export default function AdminDepositControl(){
     <label>Bonus maximum (BDT)<input type="number" min="0" step="0.01" value={form.bonus_max_amount} onChange={e=>setForm({...form,bonus_max_amount:e.target.value})}/></label>
     <label>Display order<input type="number" step="1" value={form.sort_order} onChange={e=>setForm({...form,sort_order:e.target.value})}/></label>
    </div>
-   <label className="adc-wide">Player payment instructions<textarea maxLength={2000} rows={3} value={form.instructions} onChange={e=>setForm({...form,instructions:e.target.value})} placeholder="Payment account and transfer instructions"/></label>
+   <label>Receiver mobile number<input type="tel" inputMode="numeric" maxLength={17} value={form.receiver_number} onChange={e=>setForm({...form,receiver_number:e.target.value})} placeholder="01XXXXXXXXX"/></label>\n   <label className="adc-wide">Player payment instructions<textarea maxLength={2000} rows={3} value={form.instructions} onChange={e=>setForm({...form,instructions:e.target.value})} placeholder="Payment account and transfer instructions"/></label>
    <div className="adc-toggle-row"><label><input type="checkbox" checked={form.bonus_enabled} onChange={e=>setForm({...form,bonus_enabled:e.target.checked})}/> Enable bonus</label><label><input type="checkbox" checked={form.is_active} onChange={e=>setForm({...form,is_active:e.target.checked})}/> Active for players</label></div>
    <div className="adc-form-actions"><button type="submit" disabled={saving}>{saving?'Saving…':'Save Method'}</button><button type="button" onClick={()=>setForm(blank)}>Clear</button></div>
   </form>
