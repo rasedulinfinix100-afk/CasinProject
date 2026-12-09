@@ -1465,3 +1465,10 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Verify duplicate fingerprint rejection, blocked-link signup rejection, Admin block/unblock, minimum transfer enforcement and masked Game ID display in an authenticated browser.
 - [x] Verify GitHub Actions build, static export artifact checks and GitHub Pages deployment for the implementation commit `dee5abc2e101d17d98a938eebb6acf6b3ed454af` (Run #658: build and deploy jobs succeeded). The subsequent roadmap commits were also built and deployed successfully in Run #659 (commit `745c9cdf7d234f5e91b553235393a4ca7701eb80`; build and deploy jobs succeeded).
 - [ ] Live browser end-to-end verification remains required before calling the Referral expansion fully accepted.
+
+## Deposit Wallet Balance Refresh — 2026-12-10
+- [x] Identified stale Deposit page cache behavior: when a cached page snapshot existed, the page returned early and skipped the server history request, leaving Main Wallet balance stale after Referral-to-Main transfer.
+- [x] Updated only the Deposit page balance display path: cached methods/history remain available immediately, while the current authenticated session's balance is re-fetched from the existing `deposit-player-api` history action on each Deposit page entry.
+- [x] Added a compact shimmer skeleton in the Wallet Balance amount area until the refreshed server balance is returned; respects reduced-motion preferences.
+- [x] No Supabase SQL, Edge Functions, wallet calculations, Deposit/Withdrawal processing or Referral transfer logic changed.
+- [ ] Verify in an authenticated browser: transfer Referral balance to Main Wallet, navigate to Deposit, confirm skeleton appears briefly and the displayed Main Wallet balance matches Profile/Referral Main Wallet.
