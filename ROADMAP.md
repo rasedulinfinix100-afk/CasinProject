@@ -584,3 +584,11 @@ This section is the authoritative status correction for the earlier Deposit Admi
 - [x] Re-check Run #265: initial JSX syntax error is fixed and compilation succeeds, but TypeScript then found an obsolete inline receiver-number block referencing removed `numbers` state.
 - [x] Remove the obsolete inline receiver-number block; receiver display/copy now belongs only in the full-screen payment modal.
 - [ ] Run #266 for commit `95e177990671e20b8864a1b8a5938565c221e69e` is queued; await Next.js build, type-check, artifact verification and Pages deployment.
+
+
+### Admin Deposit Control screenshot fixes — 2026-12-09
+- [x] Review owner screenshots: active receiver validation rejected a correctly formatted local mobile number because the frontend regex was double-escaped (`\\d`), so it matched a literal backslash-d rather than digits.
+- [x] Fix frontend validation to `/^01[3-9]\d{8}$/` and normalize spaces/hyphens with `/[\s-]/g`, matching the database validation rule.
+- [x] Remove the literal visible `\n` text accidentally inserted between the Receiver Number field and Player Payment Instructions label; restore a real JSX line break.
+- [ ] Verify the displayed example number is accepted by the Admin form and saved by the server; verify malformed numbers are rejected.
+- [ ] Re-run GitHub Actions build/type-check/artifact checks and confirm Pages deploy after this fix.
