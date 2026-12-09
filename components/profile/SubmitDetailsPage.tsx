@@ -16,6 +16,10 @@ type Details = {
   submitted_at: string;
 };
 
+const INTRO_PREFIX = 'casino:submit-details-intro:v1:';
+const INTRO_MS = 2900;
+function delay(ms: number) { return new Promise(resolve => window.setTimeout(resolve, ms)); }
+
 export default function SubmitDetailsPage() {
   const {t}=useLanguage();
   const router = useRouter();
@@ -36,11 +40,16 @@ export default function SubmitDetailsPage() {
         router.replace('/User/Account/login/');
         return;
       }
-      const { data: profile, error: profileError } = await supabase
+      let firstVisit = true;
+      try { firstVisit = sessionStorage.getItem(INTRO_PREFIX + user.id) !== '1'; } catch {}
+      const startedAt = Date.now();
+      const minimumLoading = firstVisit ? delay(INTRO_MS) : Promise.resolve();
+      const profileRequest = supabase
         .from('profiles')
         .select('phone, full_name, email, full_address, birth_date, submitted_at')
         .eq('id', user.id)
         .maybeSingle();
+      const [{ data: profile, error: profileError }] = await Promise.all([profileRequest, minimumLoading]);
 
       if (!active) return;
       if (profileError || !profile) {
@@ -60,10 +69,18 @@ export default function SubmitDetailsPage() {
       }
       setUserId(user.id);
       setLoading(false);
+      if (firstVisit) {
+        try { sessionStorage.setItem(INTRO_PREFIX + user.id, '1'); } catch {}
+      }
     };
     void load();
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (!session) router.replace('/User/Account/login/');
+      if (!session) {
+        try {
+          sessionStorage.removeItem('casino:submit-details-intro:v1:' + (userId ?? ''));
+        } catch {}
+        router.replace('/User/Account/login/');
+      }
     });
     return () => {
       active = false;
@@ -114,11 +131,11 @@ export default function SubmitDetailsPage() {
   }
 
   if (loading) {
-    return <main className="submit-details-page"><ProfileTopBar/><div className="details-loading">{t('Loading your account details…')}</div></main>;
+    return <main className="submit-details-page page-enter"><ProfileTopBar/><div className="details-loading">{t('Loading')}</div></main>;
   }
 
   return (
-    <main className="submit-details-page">
+    <main className="submit-details-page page-enter">
       <ProfileTopBar />
       <section className="details-card">
         <div className="details-heading">
