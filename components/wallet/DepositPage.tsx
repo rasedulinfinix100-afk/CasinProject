@@ -10,20 +10,28 @@ type Method={id:string;code:string;name:string;instructions:string;required_fiel
 type DepositRow={id:string;method_name_snapshot:string;amount:number;bonus_amount_snapshot:number;payment_reference:string;status:string;rejection_reason:string|null;created_at:string};
 type Turnover={id:string;deposit_amount:number;bonus_amount:number;required_amount:number;completed_amount:number;remaining_amount:number;status:string;created_at:string};
 const PRESETS=[150,500,5000,50000];
+const receiverNumbers=(text:string)=>{
+ const matches=text.match(/(?:\+?880[\s-]?|0)?1[3-9](?:[\s-]?\d){8}/g)??[];
+ return [...new Set(matches.map(raw=>{const digits=raw.replace(/\D/g,'');return digits.startsWith('880')?'0'+digits.slice(3):digits.length===10?'0'+digits:digits;}))];
+};
+const defaultAmount=(method:Method)=>String(PRESETS.find(v=>v>=Number(method.min_amount)&&v<=Number(method.max_amount))??Number(method.min_amount));
 
 export default function DepositPage(){
  const [methods,setMethods]=useState<Method[]>([]);const [selectedMethod,setSelectedMethod]=useState('');
  const [amount,setAmount]=useState('');const [reference,setReference]=useState('');const [sender,setSender]=useState('');
  const [deposits,setDeposits]=useState<DepositRow[]>([]);const [turnovers,setTurnovers]=useState<Turnover[]>([]);const [balance,setBalance]=useState<number|null>(null);
  const [loading,setLoading]=useState(true);const [submitting,setSubmitting]=useState(false);const [notice,setNotice]=useState('');const [error,setError]=useState('');
- const [paymentOpen,setPaymentOpen]=useState(false);const [bonusOpen,setBonusOpen]=useState(false);
+ const [paymentOpen,setPaymentOpen]=useState(false);const [bonusOpen,setBonusOpen]=useState(false);const [copiedNumber,setCopiedNumber]=useState('');
+ const numbers=useMemo(()=>selected?receiverNumbers(selected.instructions??''):[],[selected]);
+ const chooseMethod=(id:string)=>{setSelectedMethod(id);const m=methods.find(x=>x.code===id);if(m&&(!amount||Number(amount)<m.min_amount||Number(amount)>m.max_amount))setAmount(defaultAmount(m));setNotice('');setError('');};
+ const copyReceiver=async(number:string)=>{try{await navigator.clipboard.writeText(number);setCopiedNumber(number);window.setTimeout(()=>setCopiedNumber(''),1800);}catch{setError('Copy was blocked by the browser. Please select and copy the number manually.');}};
  const selected=methods.find(m=>m.code===selectedMethod);
  const numericAmount=Number(amount);
  const validAmount=!!selected&&Number.isFinite(numericAmount)&&numericAmount>=Number(selected.min_amount)&&numericAmount<=Number(selected.max_amount);
  const bonus=useMemo(()=>selected?.bonus_enabled&&validAmount?Math.min(Math.round((numericAmount*Number(selected.bonus_percent)/100)*100)/100,Number(selected.bonus_max_amount)):0,[selected,validAmount,numericAmount]);
  const money=(v:number)=>'৳ '+Number(v||0).toLocaleString('en-BD',{minimumFractionDigits:2,maximumFractionDigits:2});
  const refresh=async()=>{const {data,error}=await supabase.functions.invoke('deposit-player-api',{body:{action:'history'}});if(!error&&data){setDeposits(data.deposits??[]);setBalance(Number(data.balance??0));setTurnovers(data.turnovers??[]);}};
- useEffect(()=>{let active=true;const load=async()=>{setLoading(true);setError('');const {data:session}=await supabase.auth.getSession();if(!session.session){if(active){setError('Please sign in to create a deposit request.');setLoading(false);}return;}const {data:config,error:configError}=await supabase.functions.invoke('deposit-player-api',{body:{action:'config'}});if(!active)return;if(configError||!config){setError(configError?.message??'Deposit methods are unavailable.');setLoading(false);return;}setMethods(config.methods??[]);setSelectedMethod(config.methods?.[0]?.code??'');const {data:history,error:historyError}=await supabase.functions.invoke('deposit-player-api',{body:{action:'history'}});if(!active)return;if(!historyError&&history){setDeposits(history.deposits??[]);setBalance(Number(history.balance??0));setTurnovers(history.turnovers??[]);}setLoading(false);};void load();return()=>{active=false;};},[]);
+ useEffect(()=>{let active=true;const load=async()=>{setLoading(true);setError('');const {data:session}=await supabase.auth.getSession();if(!session.session){if(active){setError('Please sign in to create a deposit request.');setLoading(false);}return;}const {data:config,error:configError}=await supabase.functions.invoke('deposit-player-api',{body:{action:'config'}});if(!active)return;if(configError||!config){setError(configError?.message??'Deposit methods are unavailable.');setLoading(false);return;}setMethods(config.methods??[]);setSelectedMethod(config.methods?.[0]?.code??'');if(config.methods?.[0])setAmount(defaultAmount(config.methods[0]));const {data:history,error:historyError}=await supabase.functions.invoke('deposit-player-api',{body:{action:'history'}});if(!active)return;if(!historyError&&history){setDeposits(history.deposits??[]);setBalance(Number(history.balance??0));setTurnovers(history.turnovers??[]);}setLoading(false);};void load();return()=>{active=false;};},[]);
  const submit=async(e:React.FormEvent)=>{e.preventDefault();if(!selected||!validAmount||reference.trim().length<3||sender.trim().length<5)return;setSubmitting(true);setError('');setNotice('');const {data,error}=await supabase.functions.invoke('deposit-player-api',{body:{action:'create',method_code:selected.code,amount:numericAmount,payment_reference:reference.trim(),sender_account:sender.trim(),idempotency_key:crypto.randomUUID()}});if(error||data?.error){setError(data?.error??error?.message??'Could not create deposit request.');}else{setNotice('Deposit request submitted. Your wallet will be credited only after Admin approval. Request ID: '+data.deposit_id);setReference('');setSender('');setPaymentOpen(false);await refresh();}setSubmitting(false);};
  const cards:DepositMethod[]=methods.map(m=>({id:m.code,name:m.name,mark:m.name==='Nagad'?'নগদ':m.name.toLowerCase().includes('upay')?'উপায়':'bKash'}));
  return <main className="deposit-page">
@@ -32,8 +40,9 @@ export default function DepositPage(){
    <div className="deposit-currency-row"><span>Wallet Balance</span><div className="deposit-currency"><span className="currency-symbol">৳</span><strong>{balance===null?'—':money(balance)}</strong></div></div>
    {loading?<p className="deposit-state">Loading deposit methods…</p>:methods.length===0?<p className="deposit-state">No deposit methods are currently available. Please check again later.</p>:<>
     <div className="deposit-section-label">Select Payment Method</div>
-    <div className="deposit-method-grid">{cards.map(method=><DepositMethodCard key={method.id} method={method} selected={selectedMethod===method.id} onSelect={id=>{setSelectedMethod(id);setNotice('');setError('');}}/>)}</div>
-    <form onSubmit={e=>{e.preventDefault();if(validAmount)setPaymentOpen(true);}}>
+    <div className="deposit-method-grid">{cards.map(method=><DepositMethodCard key={method.id} method={method} selected={selectedMethod===method.id} onSelect={chooseMethod}/>)}</div>
+    {selected&&numbers.length>0&&<section className="deposit-receiver-list" aria-label="Receiver numbers"><div className="deposit-receiver-heading">Send Money To</div>{numbers.map(number=><div className="deposit-receiver-row" key={number}><strong>{number}</strong><button type="button" onClick={()=>void copyReceiver(number)} aria-label={'Copy receiver number '+number}>{copiedNumber===number?'Copied':'Copy'}</button></div>)}</section>}
+    <form onSubmit={e=>{e.preventDefault();if(validAmount)setPaymentOpen(true);}}
      <div className="deposit-amount-heading"><label htmlFor="deposit-amount">Deposit Amount <span>({selected?.min_amount} - {Number(selected?.max_amount).toLocaleString('en-BD')} BDT)</span></label></div>
      <div className={'deposit-amount-field'+(amount&&!validAmount?' invalid':'')}><input id="deposit-amount" type="number" inputMode="decimal" min={selected?.min_amount} max={selected?.max_amount} step="1" value={amount} onChange={e=>setAmount(e.target.value)}/><strong>{selected?.bonus_enabled?'Extra +'+money(bonus):'No bonus available'}</strong></div>
      <p className="deposit-amount-help">{amount&&!validAmount?'Enter an amount within the selected method limits.':selected?.bonus_enabled?'Bonus is estimated here; final bonus is confirmed by the server.':'Bonus is currently unavailable for this method.'}</p>
