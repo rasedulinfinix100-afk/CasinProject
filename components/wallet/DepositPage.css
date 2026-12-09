@@ -265,3 +265,14 @@
 .deposit-success-transaction-id{display:block;margin-top:10px;padding:9px 11px;border:1px solid rgba(56,189,248,.25);border-radius:8px;background:#0B2032;color:#7DD3FC;font-size:12px;letter-spacing:.4px;overflow-wrap:anywhere}
 
 .deposit-turnover-detail{display:block;margin-top:5px;padding:6px 7px;border-left:2px solid #38BDF8;border-radius:3px;background:#0B2032;color:#A9DFF4!important;font-size:9px!important;line-height:1.5;overflow-wrap:anywhere}
+
+
+/* Per-deposit turnover summary: prominent and readable on player history */
+.deposit-turnover-card{display:block;margin-top:9px;padding:9px 10px;border:1px solid rgba(56,189,248,.24);border-radius:9px;background:linear-gradient(135deg,rgba(11,32,50,.98),rgba(14,25,42,.98));}
+.deposit-turnover-card-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.deposit-turnover-card-heading>b{color:#7DD3FC;font-size:10px;letter-spacing:.25px}
+.deposit-turnover-state{flex:0 0 auto;padding:3px 7px;border:1px solid rgba(56,189,248,.2);border-radius:20px;background:rgba(56,189,248,.1);color:#7DD3FC;font-size:8px;font-weight:800;text-transform:capitalize}
+.deposit-turnover-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.deposit-turnover-values>span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.deposit-turnover-values small{color:#94A3B8;font-size:8px}
+.deposit-turnover-values strong{color:#EAF3FC;font-size:10px;font-weight:700;overflow-wrap:anywhere}
