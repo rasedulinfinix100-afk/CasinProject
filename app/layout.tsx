@@ -1,4 +1,3 @@
-import ApiMonitorBootstrap from '../components/admin/ApiMonitorBootstrap';
 import type { Metadata } from 'next';
 import '../styles/global.css';
 import { LanguageProvider } from '../components/LanguageProvider';
@@ -12,5 +11,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><ApiMonitorBootstrap/><LanguageProvider><AccountStateProvider><SessionExperienceProvider>{children}</SessionExperienceProvider></AccountStateProvider></LanguageProvider></body></html>;
+  return <html lang="en"><body><LanguageProvider><AccountStateProvider><SessionExperienceProvider>{children}</SessionExperienceProvider></AccountStateProvider></LanguageProvider></body></html>;
 }
