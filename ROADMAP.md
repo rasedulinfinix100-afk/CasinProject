@@ -1345,3 +1345,15 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Verify GitHub Actions build and GitHub Pages deployment.
 - [ ] Android test: clear API Monitor, navigate to Profile and other player pages, return to Monitor and confirm Supabase API calls are captured with method, endpoint, status and duration.
 - [ ] Confirm logout/login and same-session cache behavior separately; zero requests on a valid fresh-cache return can be expected, but first uncached data loads must be recorded.
+
+
+## Reliable Local Logout — 2026-12-09
+
+- [x] Change Profile logout from Supabase default/global sign-out to `supabase.auth.signOut({ scope: 'local' })`, so clearing the current device's session does not depend on a remote refresh-token revocation request succeeding.
+- [x] After successful local sign-out, clear the existing wallet page snapshots, intro markers and stale markers via `clearWalletSessionCache()`.
+- [x] Explicitly clear the cached account identity key `casino:account-cache:v1`, then navigate to the Login route and refresh the App Router.
+- [x] Keep logout errors visible if the local Auth SDK operation itself fails; do not claim success before it resolves.
+- [x] Frontend-only change in `components/profile/SettingsSection.tsx`; no Supabase SQL, Auth configuration, Edge Functions, financial APIs, wallet ledger, deposit/withdrawal processing or turnover logic changed.
+- [ ] Verify TypeScript/static build and GitHub Pages deployment.
+- [ ] Android test: logout while online, logout with unstable/offline network, confirm Login route appears and session stays signed out after refresh/reopen.
+- [ ] Verify another browser/device session behavior separately; local sign-out intentionally does not revoke sessions on other devices.
