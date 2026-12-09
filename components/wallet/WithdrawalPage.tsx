@@ -9,7 +9,7 @@ import './WithdrawalPage.css';
 
 type Method='bkash'|'nagad'|'rocket'|'upay';
 type MethodConfig={code:Method;name:string;enabled:boolean};
-type RequestRow={id:string;payout_method:Method;amount:number;status:'pending'|'approved'|'paid_out'|'rejected';rejection_reason:string|null;created_at:string;reviewed_at:string|null;paid_out_at?:string|null};
+type RequestRow={id:string;transaction_code:string;payout_method:Method;amount:number;status:'pending'|'approved'|'paid_out'|'rejected';rejection_reason:string|null;created_at:string;reviewed_at:string|null;paid_out_at?:string|null};
 type Config={enabled:boolean;disabled_reason:string|null;min_amount:number;max_amount:number;methods:MethodConfig[];user_blocked?:boolean;user_block_reason?:string|null};
 const BRANDS:Record<Method,{logoPath:string;mark:string;officialUrl:string}>={
  bkash:{logoPath:'/images/payment-methods/bkash.svg',mark:'bKash',officialUrl:'https://www.bkash.com/'},
@@ -72,7 +72,7 @@ export default function WithdrawalPage(){
     </>}
     <div className="deposit-guidelines"><span className="guideline-alert" aria-hidden="true">!</span><ol><li>Withdrawal requests are reviewed by Admin before approval.</li><li>Approved requests debit your wallet; Paid Out confirms the external payout was sent.</li><li>Active or queued deposit turnover must be completed before withdrawal.</li></ol></div>
    </section>
-   <section className="deposit-history"><h2>Withdrawal History</h2>{requests.length===0?<p>No withdrawal requests yet.</p>:requests.map(r=><article key={r.id}><div><b>{fmt(Number(r.amount))}</b><small>{r.payout_method.toUpperCase()} · {new Date(r.created_at).toLocaleString()}</small>{r.rejection_reason&&<small className="withdraw-history-reason">Reason: {r.rejection_reason}</small>}</div><span className={'deposit-history-status '+r.status}>{r.status.replace('_',' ')}</span></article>)}</section>
+   <section className="deposit-history"><h2>Withdrawal History</h2>{requests.length===0?<p>No withdrawal requests yet.</p>:requests.map(r=><article key={r.id}><div><b>{fmt(Number(r.amount))}</b><small className="withdraw-history-id">Transaction ID: {r.transaction_code}</small><small>{r.payout_method.toUpperCase()} · {new Date(r.created_at).toLocaleString()}</small>{r.rejection_reason&&<small className="withdraw-history-reason">Reason: {r.rejection_reason}</small>}</div><span className={'deposit-history-status '+r.status}>{r.status.replace('_',' ')}</span></article>)}</section>
   </div><SiteFooter/>
  </main>;
 }
