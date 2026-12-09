@@ -350,16 +350,16 @@
 .deposit-page .deposit-presets button,
 .deposit-page .deposit-presets .no-bonus-preset{
   box-sizing:border-box;
-  height:50px;
-  min-height:50px;
-  padding:4px 2px;
+  height:38px;
+  min-height:38px;
+  padding:2px 2px;
   line-height:1.15;
 }
 @media(max-width:360px){
   .deposit-page .deposit-presets button,
   .deposit-page .deposit-presets .no-bonus-preset{
-    height:46px;
-    min-height:46px;
-    padding:3px 1px;
+    height:38px;
+    min-height:38px;
+    padding:2px 1px;
   }
 }
