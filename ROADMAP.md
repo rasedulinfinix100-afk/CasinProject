@@ -1,6 +1,6 @@
 # CasinProject — Master Roadmap
 
-Last reviewed: 2026-12-09 (Profile-first architecture reconciled; Profile route guard added; wallet actions disabled pending separate Gaming/Financial project)
+Last reviewed: 2026-12-09 (Withdrawal player/admin frontend scaffolds added; backend intentionally pending separate Gaming/Financial project)
 Repository: https://github.com/rasedulinfinix100-afk/CasinProject
 Primary branch: `main`
 
@@ -698,3 +698,28 @@ This section supersedes any conflicting future-architecture statements in older 
 - [ ] Continue the remaining Profile/Identity audit and implement the next approved missing Profile-only feature.
 
 **Change scope:** GitHub frontend files and `ROADMAP.md` only. No Supabase SQL, migration, table, RLS policy, Auth function, Edge Function, wallet/ledger/deposit data, Gaming project or Bridge was modified or deployed.
+
+
+## Withdrawal Player & Admin Frontend — 2026-12-09
+
+### Player Withdrawal page
+- [x] Add the player route at `/User/Wallets/Withdrawal/` with authenticated-session check and login redirect.
+- [x] Add payout-method selection for bKash, Nagad, Rocket and Bank; collect payout account details and requested BDT amount in a responsive form.
+- [x] Add an explicit preview-only notice explaining that no request is created or stored until the separate Gaming/Financial backend is connected.
+- [x] Do not display a fabricated balance, withdrawal limit, fee, turnover eligibility or request status.
+- [x] Link the Profile Withdraw action to the new player Withdrawal page.
+- [ ] Connect authoritative balance, payout-method policy, minimum/maximum amount, fee, turnover lock and withdrawal request creation only after the separate Gaming/Financial Supabase project is connected and reviewed.
+- [ ] Add request history/status and player cancellation policy after backend state-machine design.
+- [ ] Test session expiry, input validation, mobile layout and accessibility in Android Chrome and desktop.
+
+### Admin Withdrawal Management page
+- [x] Add the Admin route at `/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Withdrawal-management/`.
+- [x] Add a dedicated Admin navigation entry.
+- [x] Add summary metric placeholders, status filters, search field, responsive request table and empty state without fabricated records.
+- [x] Clearly label the page as a frontend scaffold; no withdrawal records are queried and no approve/reject controls are exposed.
+- [ ] Add a dedicated Gaming/Financial Admin authorization check; do not reuse Deposit-only authorization as proof of withdrawal permission.
+- [ ] Connect pending/approved/rejected request data and trusted server-side review actions only in the separate Gaming/Financial project.
+- [ ] Implement atomic approval/rejection, immutable wallet ledger entries, idempotency, concurrency protection, withdrawal-lock enforcement and complete audit records before enabling actions.
+- [ ] Test role isolation, cross-user data protection, duplicate approvals, concurrent reviews and ledger reconciliation.
+
+**Scope / safety:** This authorized implementation created frontend-only routes/components/styles and navigation in the GitHub repository. It did not call Supabase, create a withdrawal request, read or write financial records, add SQL/migrations, deploy Edge Functions, or modify Central User Project 1 / protected Lottery project / Gaming Project 2. The Admin page currently uses the existing general AdminShell preview mode and contains no live data or financial controls; it must receive a separate secure Gaming/Financial authorization integration before production use.
