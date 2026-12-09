@@ -74,7 +74,7 @@ export default function DepositPage(){
   setLoading(false);
  };
  void load();
- const {data:authListener}=supabase.auth.onAuthStateChange((_event,session)=>{if(!session){cacheUserId.current=null;try{sessionStorage.removeItem(DEPOSIT_CACHE_KEY);}catch{}}});
+ const {data:authListener}=supabase.auth.onAuthStateChange((_event,session)=>{if(!session){cacheUserId.current=null;try{sessionStorage.removeItem(DEPOSIT_CACHE_KEY);sessionStorage.removeItem('casino:deposit-intro-seen:v1');}catch{}}});
  return()=>{active=false;authListener.subscription.unsubscribe();};
  },[]);
  if(loading)return <main className="deposit-page wallet-first-load"><div className="wallet-loading-content" role="status" aria-live="polite"><span className="wallet-loading-spinner" aria-hidden="true"/><strong>Loading</strong></div></main>;
