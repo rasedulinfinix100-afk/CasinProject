@@ -64,7 +64,7 @@ export default function SignupPage() {
       <button className="button button-primary button-submit" type="submit" disabled={loading}>{loading ? t('Please wait…') : t('Create Account')}</button>
       {notice && <p className="form-notice" role="status">{notice}</p>}
       {gameId && <div className="game-id-result"><span>{t('Your Game ID')}</span><strong>{gameId}</strong></div>}
-      <p className="auth-switch">{t('Already registered?')} <a href="/CasinProject/User/Account/login/"{t('Log in')}</a></p>
+      <p className="auth-switch">{t('Already registered?')} <a href="/CasinProject/User/Account/login/">{t('Log in')}</a></p>
     </form>
   </AuthLayout>;
 }
