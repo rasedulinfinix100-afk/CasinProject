@@ -15,6 +15,16 @@ export default function SiteHeader() {
   useEffect(() => {
     if (!account.userId) { setUnread(0); setBalance(null); return; }
     let active = true;
+    let refreshInFlight = false;
+    const refresh = async () => {
+      if (refreshInFlight || document.visibilityState !== 'visible') return;
+      refreshInFlight = true;
+      try {
+        await Promise.all([loadUnread(), loadWallet()]);
+      } finally {
+        refreshInFlight = false;
+      }
+    };
     const loadUnread = async () => {
       const { data, error } = await supabase.functions.invoke('notification-api', { body: { action: 'unread_count' } });
       if (active && !error) setUnread(Number(data?.unread_count || 0));
@@ -23,17 +33,13 @@ export default function SiteHeader() {
       const { data, error } = await supabase.functions.invoke('withdrawal-api', { body: { action: 'history' } });
       if (active && !error && data && typeof data.balance !== 'undefined') setBalance(Number(data.balance));
     };
-    void loadUnread();
-    void loadWallet();
-    const timer = window.setInterval(() => { void loadUnread(); void loadWallet(); }, 30000);
-    const refreshOnFocus = () => { if (document.visibilityState === 'visible') { void loadWallet(); void loadUnread(); } };
-    window.addEventListener('focus', refreshOnFocus);
-    document.addEventListener('visibilitychange', refreshOnFocus);
+    void refresh();
+    const timer = window.setInterval(() => { void refresh(); }, 60000);
+    document.addEventListener('visibilitychange', refresh);
     return () => {
       active = false;
       window.clearInterval(timer);
-      window.removeEventListener('focus', refreshOnFocus);
-      document.removeEventListener('visibilitychange', refreshOnFocus);
+      document.removeEventListener('visibilitychange', refresh);
     };
   }, [account.userId]);
 
