@@ -626,3 +626,17 @@ This section is the authoritative status correction for the earlier Deposit Admi
 ### Deployment
 - [ ] Verify GitHub Actions build, TypeScript checks, static artifact checks and Pages deployment for the latest Deposit confirmation and logo commits.
 - [ ] Verify the live player Deposit cards show the expected provider logos and the post-submit status flow works end-to-end.
+
+
+## Deposit Transaction Reference Validation — 2026-12-09
+
+- [x] Normalize Payment Reference / Transaction ID input to uppercase immediately as the user types or pastes it.
+- [x] Accept only English letters A–Z and digits 0–9; reject Bangla characters, spaces and all special characters.
+- [x] Enforce a minimum of 6 and maximum of 120 characters in the player form.
+- [x] Show an inline validation message and disable Submit Deposit Request until the reference is valid.
+- [x] Send the normalized uppercase reference to the existing `deposit-player-api` create action.
+- [x] Keep the existing backend duplicate-reference protection unchanged; backend remains authoritative and must reject a previously used transaction reference.
+- [x] Keep this change limited to `components/wallet/DepositPage.tsx` and this roadmap; no Supabase schema, RPC, Edge Function, wallet, ledger or Lottery changes were made.
+- [ ] Verify duplicate-reference rejection against the live backend using a safe test reference without creating or retaining an unintended real deposit.
+- [ ] Browser-test lowercase auto-uppercase, Bangla rejection, invalid characters, 5-character rejection, 6-character acceptance and 120-character limit on Android Chrome.
+- [ ] Verify GitHub Actions build and Pages deployment for the latest commit before considering the change live.
