@@ -56,6 +56,9 @@ export function AccountStateProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let active = true;
     let cachedAccount = readAccountCache();
+    // Restore the previous session's cached identity before awaiting Auth hydration.
+    // The current Supabase session is still checked below; a missing/different user clears or replaces this cache.
+    if (cachedAccount) setState(cachedAccount);
 
     const load = async (userId: string | null) => {
       if (!userId) {
