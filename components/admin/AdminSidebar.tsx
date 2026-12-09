@@ -10,6 +10,7 @@ const items = [
   { label: 'User Dashboard', href: root + 'User-dashboard/', icon: 'users' },
   { label: 'Deposit Management', href: root + 'Deposit-management/', icon: 'down' },
   { label: 'Deposit Control', href: root + 'Deposit-Control-Dashboard/', icon: 'shield' },
+  { label: 'Withdrawal Management', href: root + 'Withdrawal-management/', icon: 'down' },
 ];
 
 function Icon({ name }: { name: string }) {
@@ -38,7 +39,7 @@ export default function AdminSidebar() {
         })}
       </nav>
       <div className="admin-sidebar-bottom">
-        <div className="admin-access-card"><Icon name="shield"/><span><b>Main Admin</b><small>Deposit scope · verified</small></span></div>
+        <div className="admin-access-card"><Icon name="shield"/><span><b>Main Admin</b><small>Preview workspace</small></span></div>
         <Link className="admin-exit-link" href="/"><Icon name="logout"/>Back to Website</Link>
       </div>
     </aside>
