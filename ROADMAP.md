@@ -814,3 +814,68 @@ This owner-confirmed requirement list supersedes any earlier narrower Withdrawal
 - [ ] Reuse the same payment-method card component/logo rendering convention used by Deposit; verify the actual local logo file extensions/paths before wiring them. Repository currently contains SVG assets in `public/images/payment-methods/`; the Deposit component's brand map currently references PNG paths, so reconcile this mismatch rather than shipping broken images or text-only fallbacks.
 - [ ] Keep Withdrawal-specific controls and copy (minimum/maximum, availability/closure reason, turnover lock, personal block, account destination) while matching Deposit visual hierarchy and spacing.
 - [ ] Browser compare Deposit and Withdrawal side by side at 320px, 360px, 390px and desktop; preserve responsive sizing and Android Chrome input/button resets.
+
+
+## Withdrawal Policy & Deposit-Matched UI Implementation — 2026-12-09
+
+This owner-approved implementation supersedes the earlier Withdrawal preview-only and Bank-method notes. Preserve earlier entries as historical records; this section records the current authoritative state.
+
+### Design-system requirements verified from this roadmap
+- [x] Use background `#080F1D`, primary card `#111C2E`, secondary surface `#18263B`, input `#0B1525`, accent `#38BDF8` / `#168FC4`, primary text `#F1F5F9`, muted text `#94A3B8`, and border `rgba(186,205,229,.16)`.
+- [x] Use DM Sans for interface/body and Space Grotesk for display/brand emphasis.
+- [x] Match Deposit's compact structure: sticky 50px top bar, centered 560px content, compact panel/method cards/amount field/preset controls, history cards and fixed footer with safe-area padding.
+- [x] Reuse `DepositMethodCard` and its local-logo rendering convention.
+- [x] Correct Deposit provider logo references from nonexistent PNG files to the existing local SVG files for bKash, Nagad, Rocket and Upay.
+- [x] Rebuild Withdrawal player page using the same compact navy/cyan Deposit visual hierarchy, with Withdrawal-specific policy messages, available balance, reserved balance, turnover lock, payout account, presets and request history.
+- [ ] Browser-compare Deposit and Withdrawal at 320px, 360px, 390px and desktop; Android Chrome visual verification remains pending.
+
+### Player Withdrawal
+- [x] Supported providers are exactly bKash, Nagad, Rocket and Upay. Bank removed from UI/API/database constraint; Upay added.
+- [x] Player page fetches authoritative policy/config and only renders enabled methods.
+- [x] Display wallet balance, available balance and pending reserved amount.
+- [x] Display configured min/max amount and enforce limits server-side.
+- [x] Display global disabled reason, per-user restriction reason and active/queued turnover lock.
+- [x] Validate Bangladesh mobile wallet number and amount; keep idempotent submission.
+- [x] Show Pending, Approved, Paid Out and Rejected history states.
+- [ ] Real authenticated browser test of request creation and player history remains pending; no fake request or real-money test was created.
+
+### Admin Withdrawal Management
+- [x] Add Admin controls for min/max BDT amount, global enable/disable and mandatory closure reason.
+- [x] Add independent enable/disable switches for bKash, Nagad, Rocket and Upay.
+- [x] Add Pending, Approved, Paid Out and Rejected filters.
+- [x] Preserve atomic Pending -> Approved wallet debit and Pending -> Rejected transitions.
+- [x] Add separate Approved -> Paid Out admin confirmation; this is a manual external payout confirmation, not a provider transfer.
+- [x] Add per-user Withdrawal block/unblock with mandatory reason, actor, timestamp and audit record.
+- [x] Show lifetime successful Deposit total (sum of approved/credited `deposit_requests.amount`) and lifetime successful Withdrawal total (sum of `withdrawal_requests.amount` with status `paid_out`) beside each request.
+- [ ] Test role isolation and user block/unblock in a real authenticated Admin browser session.
+
+### Central Supabase changes and safeguards
+- [x] Saved source-level pre-extension backup at `supabase/backups/20261209100000_pre_withdrawal_policy_extension.backup.sql`. This is not a full database dump.
+- [x] Saved exact live pre-change Admin-list function backup at `supabase/backups/20261209111500_pre_withdrawal_user_block_list_function.backup.sql`.
+- [x] Added and applied additive migration `20261209110000_extend_withdrawal_policy_and_paid_out.sql` to Central Supabase `fvoufgrczbtjryguyekk`.
+- [x] Added and applied additive migration `20261209112000_expose_withdrawal_user_block_status.sql`.
+- [x] New Withdrawal policy, method settings and per-user block tables have RLS enabled and direct table access revoked from anon/authenticated; trusted service role RPCs only.
+- [x] Verified live request constraints now allow only `bkash`, `nagad`, `rocket`, `upay` and statuses `pending`, `approved`, `paid_out`, `rejected`.
+- [x] Verified Withdrawal RPCs are SECURITY DEFINER with fixed `search_path`; execution remains service_role-only.
+- [x] Verified the seeded Main Admin is active in the Withdrawal-specific role table.
+- [x] Verified there are currently zero Withdrawal request rows; no financial records were fabricated.
+- [x] Initial global Withdrawal policy is deliberately **disabled** until the owner/Admin configures real min/max limits and explicitly enables it. Initial placeholder range is ৳1–৳1,000,000 and must not be treated as owner-approved business policy.
+- [x] Updated and deployed `withdrawal-api` Edge Function version 2 with JWT verification enabled; added config, admin policy save, block/unblock and Paid Out actions.
+- [ ] Reconcile migration version timestamps in Supabase history with repository migration filenames without reapplying prior DDL.
+- [ ] Review full audit of ledger triggers/constraints and run authorized non-financial integration checks; no real wallet lifecycle test has been performed.
+- [ ] Confirm exact backup restore procedure for the complete live Withdrawal schema before any future destructive operation.
+
+### GitHub implementation status
+- [x] Updated `components/wallet/WithdrawalPage.tsx` and `WithdrawalPage.css`.
+- [x] Updated `components/wallet/DepositPage.tsx` to use existing SVG logos.
+- [x] Updated `components/admin/WithdrawalManagementPage.tsx` and `WithdrawalManagementPage.css`.
+- [x] Changes were committed directly to `main`; no branch created.
+- [ ] GitHub Actions Run #337 (commit `03274ec5eb4493c7a7ce7850910a150aaa3c3216`) was still running at the time of this roadmap update; verify build and deployment conclusion before claiming the site is live.
+- [ ] After successful deployment, verify both routes, image loading, Admin config persistence, user restrictions and responsive layout in browser.
+
+### Scope protection
+- Existing Deposit/Auth/Profile functions and unrelated tables/policies were not intentionally modified.
+- Only the Central Supabase project `fvoufgrczbtjryguyekk` was used for this owner-authorized Withdrawal extension.
+- No Project 2, Bridge, or separate Lottery project was created or touched.
+- No real payout gateway is connected; Paid Out is an audited manual confirmation only.
+- No fake financial data, wallet balance changes or real-money test transactions were created.
