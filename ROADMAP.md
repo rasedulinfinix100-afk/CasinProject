@@ -1481,5 +1481,7 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Add Withdrawal Admin per-method URL/local-path inputs, preview and dedicated audited save action.
 - [x] Return configured Withdrawal logos to both Admin settings and Player config; render them on the Withdrawal page, retaining existing branded SVG fallbacks.
 - [x] GitHub Pages production build and deploy passed (Actions run #687; commit `2d74605729f89cb6cdc5fd2dca5d9c488aac9c32`).
-- [ ] Browser-level Admin save and Player rendering checks with real logo URL and `public/images/...` examples.
+- [x] Owner uploaded the four supplied PNG assets to `public/images/payment-methods/`: `bkash.png`, `nagad.png`, `rocket.png`, `upay.png`; verified all four files exist on `main`.
+- [x] Updated Deposit and Withdrawal player fallback paths to use the supplied `.png` files; verified both components reference all four PNG paths.
+- [ ] Verify the upload-triggered GitHub Actions build/deploy (Run #695) and browser-level rendering on both player pages.
 - Scope safeguard: no wallet balance, deposit/withdrawal processing, bonus, turnover, or payout logic changed.
