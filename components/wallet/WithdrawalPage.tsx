@@ -71,7 +71,7 @@ export default function WithdrawalPage(){
  const submit=async(e:React.FormEvent)=>{e.preventDefault();if(!valid||busy)return;setBusy(true);setError('');setNotice('');
   const {data,error:apiError}=await supabase.functions.invoke('withdrawal-api',{body:{action:'create',method,account:account.replace(/[\s-]/g,''),amount:amountN,idempotency_key:crypto.randomUUID()}});
   setBusy(false);if(apiError||data?.error){setError(data?.error||apiError?.message||'Withdrawal request failed.');return;}
-  setNotice(data?.status==='rejected'?'This request was automatically rejected because turnover is incomplete. Open Notifications or See Turnover to review the remaining requirement.':(data?.reused?'This request was already submitted.':'Withdrawal request submitted successfully.')+(data?.transaction_id?' Transaction ID: '+data.transaction_id:''));if(userIdRef.current)markTransactionsCacheStale(userIdRef.current);setAmount('');amountRef.current='';setAccount('');
+  setNotice(data?.status==='rejected'?'Your withdrawal is under 3-minute verification. The amount has been temporarily deducted and will be refunded automatically if turnover is incomplete.':(data?.reused?'This request was already submitted.':'Your withdrawal is under 3-minute verification. The amount has been temporarily deducted. The final status will update automatically within 3 minutes.')+(data?.transaction_id?' Transaction ID: '+data.transaction_id:''));if(userIdRef.current)markTransactionsCacheStale(userIdRef.current);setAmount('');amountRef.current='';setAccount('');
   // A successful withdrawal changes history/balance, not the admin policy.
   // Refresh only history and retain the already-loaded config to avoid a redundant config request.
   const {data:history,error:historyError}=await supabase.functions.invoke('withdrawal-api',{body:{action:'history'}});
@@ -99,7 +99,7 @@ export default function WithdrawalPage(){
     {reserved>0&&<p className="withdraw-reserved">Pending requests reserved: {fmt(reserved)}</p>}
     {config&&!config.enabled&&<div className="withdraw-policy-alert"><strong>{t('Withdrawal Temporarily Unavailable')}</strong><p>{config.disabled_reason||'Withdrawal is currently disabled. Please check again later.'}</p></div>}
     {config?.user_blocked&&<div className="withdraw-policy-alert"><strong>{t('Withdrawal Restricted')}</strong><p>{config.user_block_reason||'Your account is currently blocked from withdrawals. Please contact support.'}</p></div>}
-    {locked&&<div className="withdraw-policy-alert turnover-submit-info"><strong>{t('Turnover Incomplete')}</strong><p>{t('You can still submit this request. It will be automatically rejected until all deposit turnover requirements are complete.')} <Link href="/User/Wallets/Turnover/">{t('See Turnover')}</Link></p></div>}
+    {locked&&<div className="withdraw-policy-alert turnover-submit-info"><strong>{t('Turnover Incomplete')}</strong><p>{t('You can submit this request. It will enter a 3-minute verification period; if turnover is still incomplete, it will be rejected and the held amount refunded automatically.')} <Link href="/User/Wallets/Turnover/">{t('See Turnover')}</Link></p></div>}
     {loading?<p className="deposit-state">{t('Loading…')}</p>:enabledMethods.length===0?<p className="deposit-state">{t('No withdrawal methods are currently available.')}</p>:<>
      <div className="deposit-section-label">{t('Select Withdrawal Method')}</div>
      <div className="deposit-method-grid withdraw-method-grid">{cards.map(m=><DepositMethodCard key={m.id} method={m} selected={method===m.id} onSelect={choose}/>)}</div>
@@ -113,7 +113,7 @@ export default function WithdrawalPage(){
       <button className="deposit-submit" type="submit" disabled={!valid||busy}>{busy?t('Processing…'):t('Submit Withdrawal Request')} <span aria-hidden="true">↗</span></button>
      </form>
     </>}
-    <div className="deposit-guidelines"><span className="guideline-alert" aria-hidden="true">!</span><ol><li>{t('Withdrawal requests are reviewed by Admin before approval.')}</li><li>{t('Approved requests debit your wallet; Paid Out confirms the external payout was sent.')}</li><li>{t('If deposit or referral turnover is incomplete, the request is recorded as Rejected automatically without reserving wallet funds.')}</li></ol></div>
+    <div className="deposit-guidelines"><span className="guideline-alert" aria-hidden="true">!</span><ol><li>{t('Withdrawal requests are reviewed by Admin before approval.')}</li><li>{t('The amount is temporarily deducted during the 3-minute verification. Eligible requests move to Admin review; rejected requests are refunded automatically.')}</li><li>{t('If Admin rejects an eligible request, the held amount is returned to your wallet. Admin approval keeps the debit; Paid Out confirms the external payout.')}</li></ol></div>
    </section>
   </div><SiteFooter/>
  </main>;
