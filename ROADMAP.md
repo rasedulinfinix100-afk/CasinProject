@@ -1391,3 +1391,10 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Runs #605 and #608 failed because the endpoint regular expression in `lib/supabase.ts` contained over-escaped slash delimiters and caused a TypeScript/webpack parse error.
 - [x] Replace the regex with a simple pathname segment inclusion check for Supabase API service paths.
 - [ ] Verify production build and Pages deployment.
+
+
+### API Monitor global type declaration correction — 2026-12-09
+
+- [x] Run #609 compiled JavaScript but failed TypeScript because `Window.__casinoApiMonitor` was declared with incompatible entry/push types in `lib/supabase.ts` and `components/admin/ApiMonitorBootstrap.tsx`.
+- [x] Align the bootstrap Window declaration to the same structural entry and push signature used by the Supabase client instrumentation.
+- [ ] Verify typecheck/build and GitHub Pages deployment.
