@@ -945,12 +945,16 @@ This owner-approved implementation supersedes the earlier Withdrawal preview-onl
 - [x] Confirm the existing per-deposit turnover data model already stores `required_amount`, `completed_amount`, `remaining_amount` and `status`; no new turnover calculation formula or schema assumption is needed for the display feature.
 
 ### New owner-requested display requirement
-- [ ] For every Deposit transaction, associate its stable `DP##########` transaction ID with that Deposit's own turnover record using the existing `deposit_turnovers.deposit_id = deposit_requests.id` relationship.
+- [x] For every Deposit transaction, associate its stable `DP##########` transaction ID with that Deposit's own turnover record using the existing `deposit_turnovers.deposit_id = deposit_requests.id` relationship.
 - [x] Implement the Player Deposit History display by joining each deposit row to its turnover record through `deposit_id`; show Required, Completed, Remaining and Status per Deposit.
 - [x] Implement the Admin Deposit Management display by enriching the authorized admin list response with each row's own turnover record; no SQL migration or wallet mutation.
 - [x] Owner confirmed that the per-deposit turnover summary must appear in both Player Deposit History and Admin Deposit Management.
 - [ ] Verify the amount and status against the authoritative database record, including Active, Queued, Completed and Cleared states where records exist.
 - [ ] Verify Player and Admin per-deposit turnover amounts against live database rows, including refresh and mobile layout.
 - [ ] Verify GitHub Actions build, static artifact checks and Pages deployment for this UI/API change.
+
+
+
+**Latest delivery status (2026-12-09):** GitHub Actions Run #387 for commit `de338d4c11d55c722dc30a12df7b3b4731c07bc2` is currently `in_progress`; do not mark build/Pages deployment complete until the run succeeds. Admin Edge Function `deposit-admin-review` is deployed as ACTIVE version 6 with JWT verification enabled. Browser verification remains outstanding.
 
 **Scope note:** This is a narrowly scoped follow-up to the existing Deposit transaction/turnover feature requested by the owner. Preserve the existing turnover formula, settled-net-loss progress rules, wallet/ledger behavior, authorization and all unrelated Auth/Profile functions. Do not create or connect another Supabase project.
