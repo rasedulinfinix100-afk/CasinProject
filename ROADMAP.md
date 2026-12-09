@@ -1506,3 +1506,14 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Verify a real Admin Panel Save from an authenticated browser and confirm the success message, persisted logo path and refreshed method list.
 - [ ] Verify GitHub Pages build/deployment for the latest `main` commit; this change also updates the Edge Function separately from the static Pages workflow.
 - Scope: this change only combines Deposit method settings and logo metadata in the already-authorized Admin RPC. Existing Deposit approval/credit, bonus calculation, turnover, Wallet, Withdrawal and payout processing logic remain untouched.
+
+
+## Wallet Page History Separation — 2026-12-10
+- [x] Removed the Deposit History section from the Deposit player page; transaction records remain available through the dedicated Transactions page.
+- [x] Removed the Turnover Status section from the Deposit player page; turnover data and enforcement remain in the backend and are not deleted or modified.
+- [x] Removed the Withdrawal History section from the Withdrawal player page; withdrawal records remain available through the dedicated Transactions page.
+- [x] Kept the history API calls needed to refresh Deposit/Withdrawal wallet balance, available balance, reserved amount and turnover eligibility. The pages no longer store or render transaction-history arrays in their local page snapshots.
+- [x] Bumped the Deposit page cache key to v4 to discard snapshots containing the removed history-only fields.
+- [x] Kept transaction-cache invalidation after successful Deposit and Withdrawal submissions so the separate Transactions page can refresh and show new requests.
+- [x] No database, SQL, Edge Function, transaction records, turnover rules, wallet balance logic, deposit/withdrawal submission or admin processing was changed.
+- [ ] Verify both pages in an authenticated browser and confirm Deposit and Withdrawal history still appear correctly in the separate Transactions page.
