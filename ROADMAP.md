@@ -960,3 +960,13 @@ This owner-approved implementation supersedes the earlier Withdrawal preview-onl
 **Latest delivery status (2026-12-09):** GitHub Actions Run #387 for commit `de338d4c11d55c722dc30a12df7b3b4731c07bc2` is currently `in_progress`; do not mark build/Pages deployment complete until the run succeeds. Admin Edge Function `deposit-admin-review` is deployed as ACTIVE version 6 with JWT verification enabled. Browser verification remains outstanding.
 
 **Scope note:** This is a narrowly scoped follow-up to the existing Deposit transaction/turnover feature requested by the owner. Preserve the existing turnover formula, settled-net-loss progress rules, wallet/ledger behavior, authorization and all unrelated Auth/Profile functions. Do not create or connect another Supabase project.
+
+### Wallet Transactions — Deposit-specific Turnover visibility correction (2026-12-09)
+- [x] Identify from the owner-provided Android screenshot that the missing Turnover was on `Wallet → Transactions → Deposit History`, a different page from the Deposit page history.
+- [x] Extend `wallet-transactions-api` to fetch the signed-in user's turnover records and attach each turnover only to its matching Deposit via `deposit_turnovers.deposit_id = deposit_requests.id`.
+- [x] Update `TransactionsPage.tsx` to display Required, Completed, Remaining and Status inside each matching Deposit transaction; Withdrawal rows remain unchanged.
+- [x] Add responsive navy/cyan styling for the per-Deposit turnover summary.
+- [x] Deploy `wallet-transactions-api` with JWT verification enabled.
+- [ ] Verify GitHub Actions build and Pages deployment for the Transactions page correction.
+- [ ] Verify the live Android Transactions page shows the matching turnover amounts for each Deposit after refresh.
+
