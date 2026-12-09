@@ -803,3 +803,14 @@ This owner-confirmed requirement list supersedes any earlier narrower Withdrawal
 - Preserve existing Deposit/Auth/Profile functions and unrelated database objects. New additive Withdrawal-specific tables/functions/configuration are the only permitted backend scope.
 - Before any additional SQL migration, review the exact SQL and save a verified backup first. Never alter existing financial records to simulate tests.
 - All GitHub edits go directly to `main`; no branch creation.
+
+
+## Owner UI / Method Confirmation — 2026-12-09
+
+- [x] Owner explicitly confirms **Bank is not a Withdrawal method**. The only supported methods are bKash, Nagad, Rocket and Upay.
+- [x] Owner confirms the Player Withdrawal page must use the **same visual design and UI pattern as the existing Deposit page**, not the current standalone Withdrawal form styling.
+- [ ] Remove Bank from Withdrawal method constraints, server validation and any UI/configuration; add Upay as the fourth supported method. Use only `bkash`, `nagad`, `rocket`, `upay` codes.
+- [ ] Rebuild `components/wallet/WithdrawalPage.tsx` and its stylesheet to follow the Deposit page composition: compact sticky top bar, centered compact panel, wallet balance row, provider method cards with logos, amount field and presets where appropriate, matching navy/cyan styling, guidance/notice states, history cards and shared footer.
+- [ ] Reuse the same payment-method card component/logo rendering convention used by Deposit; verify the actual local logo file extensions/paths before wiring them. Repository currently contains SVG assets in `public/images/payment-methods/`; the Deposit component's brand map currently references PNG paths, so reconcile this mismatch rather than shipping broken images or text-only fallbacks.
+- [ ] Keep Withdrawal-specific controls and copy (minimum/maximum, availability/closure reason, turnover lock, personal block, account destination) while matching Deposit visual hierarchy and spacing.
+- [ ] Browser compare Deposit and Withdrawal side by side at 320px, 360px, 390px and desktop; preserve responsive sizing and Android Chrome input/button resets.
