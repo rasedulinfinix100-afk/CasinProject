@@ -1575,3 +1575,14 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Rollback-only DB test passed: a new request with sender=NULL and No Bonus created the expected pending snapshot, stored no sender account and applied zero bonus; transaction rolled back with no persistent test request.
 - [ ] Verify the 3.3-second preparation animation, bilingual switch, method logo, Admin instructions, copy action and Transaction ID submission in a real mobile browser.
 - [ ] Verify a live authenticated deposit request after the browser test, then verify its Admin review/approval and wallet credit without changing existing financial approval logic.
+
+
+## Deposit Payment Animation + Duplicate Transaction Guard — 2026-12-10
+- [x] Replaced the **Preparing Your Payment...** text/dot animation with two animated interwoven white orbital strokes, keeping the existing modal background unchanged and retaining the 3.3-second preparation duration.
+- [x] Added an authenticated `check_reference` action to `deposit-player-api`. Before the submit/verification animation starts, it checks the selected payment method's existing deposit references and immediately returns **This Transaction ID already submitted** for a duplicate.
+- [x] Kept the database unique constraint `UNIQUE(method_id, payment_reference)` as the final race-condition safeguard; duplicate-key responses are translated to the same user-facing message.
+- [x] Duplicate and validation errors are displayed inside the payment modal without starting the processing/verification animation.
+- [x] Replaced the static success tick with an animated SVG stroke that draws the check mark; extended the success screen from 2.1 to 3.6 seconds (+1.5 seconds).
+- [x] Deployed `deposit-player-api` to Central User System Project 1 (`fvoufgrczbtjryguyekk`), ACTIVE version 9, JWT verification enabled.
+- [ ] Verify on mobile that the orbital animation runs for 3.3 seconds, duplicate Transaction IDs are rejected before processing animation, and a fresh unique ID reaches the normal request flow.
+- [ ] Verify the animated check mark remains visible for 3.6 seconds after a successful request and the Admin approval/wallet-credit path remains unchanged.
