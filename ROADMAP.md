@@ -1324,3 +1324,13 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] GitHub Actions Run #590 identified a second implicit-`any` `this` in the XMLHttpRequest `send()` wrapper; add the explicit `XMLHttpRequest` `this` annotation.
 - [x] GitHub Actions Run #591 identified an incompatible variadic `apply()` argument type for `XMLHttpRequest.send`; use its declared optional body signature and call the original method with that body.
 - [ ] Verify the next GitHub Actions build and Pages deployment after this correction.
+
+
+## Login Success Redirect to Main Page — 2026-12-09
+
+- [x] After the existing `auth-account-login` Edge Function succeeds and Supabase Auth session is established with `setSession`, navigate the user to the site root using Next.js router navigation.
+- [x] Use the configured Next.js `basePath: '/CasinProject'` so GitHub Pages resolves the main page correctly; no hard-coded duplicate base path is added.
+- [x] Preserve existing mobile/Game ID validation, login request payload, session handling and error notices.
+- [x] Frontend-only change to `components/LoginPage.tsx`; no Supabase SQL, Auth configuration, Edge Function, profile, wallet or financial logic changed.
+- [ ] Verify GitHub Actions TypeScript/static build and Pages deployment.
+- [ ] Browser-test mobile-number login and Game ID login; confirm both establish a session and redirect to the Main Page, then refresh and verify the session remains active.
