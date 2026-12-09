@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { supabase } from '../../lib/supabase';
 import './ReferralPage.css';
@@ -32,6 +32,7 @@ export default function ReferralPage(){
   const [notice,setNotice]=useState('');
   const [userId,setUserId]=useState('');
   const [transferKey,setTransferKey]=useState('');
+  const transferLock=useRef(false);
 
   const load=useCallback(async()=>{
     setLoading(true);setError('');
@@ -62,14 +63,15 @@ export default function ReferralPage(){
     const value=Number(amount);
     if(!Number.isFinite(value)||value<=0||!Number.isInteger(value*100)){setNotice('Enter a valid amount up to 2 decimal places.');return;}
     if(!data||value>data.commission_balance){setNotice('Insufficient Referral Commission Balance.');return;}
+    if(transferLock.current)return;transferLock.current=true;
     setBusy(true);setNotice('');
     const key=transferKey||crypto.randomUUID();setTransferKey(key);
-    if(userId)sessionStorage.setItem('casino:referral-transfer-pending:'+userId,JSON.stringify({key,amount:value}));
+    try{if(userId)sessionStorage.setItem('casino:referral-transfer-pending:'+userId,JSON.stringify({key,amount:value}));}catch{}
     const {data:result,error:requestError}=await supabase.functions.invoke('referral-system',{body:{action:'transfer',amount:value,idempotency_key:key}});
-    if(requestError){setNotice(requestError.message||'Transfer failed. Retry the same transfer to safely confirm its status.');setBusy(false);return;}
-    if(userId)sessionStorage.removeItem('casino:referral-transfer-pending:'+userId);setTransferKey('');
+    if(requestError){setNotice(requestError.message||'Transfer failed. Retry the same transfer to safely confirm its status.');setBusy(false);transferLock.current=false;return;}
+    try{if(userId)sessionStorage.removeItem('casino:referral-transfer-pending:'+userId);}catch{}setTransferKey('');
     setNotice(`Transfer successful: ${money(Number(result.amount))}. Main Balance: ${money(Number(result.main_balance))}. 1× turnover is now required.`);
-    setAmount('');setBusy(false);await load();
+    setAmount('');setBusy(false);transferLock.current=false;await load();
   }
 
   if(loading)return <main className="referral-page"><div className="referral-loading">Loading</div></main>;
