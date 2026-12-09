@@ -33,7 +33,9 @@ Deno.serve(async(req:Request)=>{
     db.from("deposit_turnovers").select("id,deposit_id,deposit_amount,bonus_amount,required_amount,completed_amount,remaining_amount,status,created_at,activated_at,completed_at,cleared_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(50)
    ]);
    if(de||we||te)throw new Error("Wallet history unavailable");
-   return reply({deposits:deposits??[],balance:wallet?.balance??0,turnovers:turnovers??[]});
+   const turnoverByDeposit=new Map((turnovers??[]).filter(t=>t.deposit_id).map(t=>[t.deposit_id,t]));
+   const depositsWithTurnover=(deposits??[]).map(deposit=>({...deposit,turnover:turnoverByDeposit.get(deposit.id)??null}));
+   return reply({deposits:depositsWithTurnover,balance:wallet?.balance??0,turnovers:turnovers??[]});
   }
   if(b.action==="withdrawal_check"){
    const {data,error}=await db.rpc("deposit_withdrawal_lock_status",{p_user_id:user.id});
