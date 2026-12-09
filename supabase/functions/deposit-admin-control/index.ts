@@ -37,9 +37,9 @@ Deno.serve(async(req)=>{
    const id=typeof b.id==="string"&&b.id.length>0?b.id:null;
    const {data,error}=await db.rpc("deposit_admin_save_method",{p_admin_id:user.id,p_method:method,p_method_id:id});
    if(error)throw error;
-   const {error:logoError}=await db.from("deposit_payment_methods").update({logo_url:method.logo_url||null,logo_path:method.logo_path||null}).eq("id",data.id);
-   if(logoError)throw logoError;
-   return reply({method:{...data,logo_url:method.logo_url||null,logo_path:method.logo_path||null}});
+   // Logo metadata is now saved atomically by deposit_admin_save_method.
+   // Do not issue a direct table PATCH: service_role intentionally has SELECT-only table access.
+   return reply({method:data});
   }
   if(b.action==="archive_method"){
    if(typeof b.id!=="string"||!b.id)return reply({error:"Method ID required"},400);
