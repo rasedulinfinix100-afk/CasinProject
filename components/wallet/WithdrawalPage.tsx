@@ -61,6 +61,7 @@ export default function WithdrawalPage(){
   };
   applySnapshot(snapshot);
   writeWalletPageCache(WITHDRAWAL_CACHE_KEY,userId,snapshot);
+  setBalanceLoading(false);
   setLoading(false);
  },[router]);
  useEffect(()=>{void load();const {data:sub}=supabase.auth.onAuthStateChange((_e,s)=>{if(!s){clearWalletSessionCache();userIdRef.current=null;router.replace('/User/Account/login/');}});return()=>sub.subscription.unsubscribe();},[load,router]);
@@ -87,6 +88,7 @@ export default function WithdrawalPage(){
   }else if(historyError){
    setError(historyError.message||'Withdrawal was submitted, but history could not be refreshed.');
   }
+  setBalanceLoading(false);
  };
  const cards:DepositMethod[]=enabledMethods.map(m=>({id:m.code,name:m.name,mark:BRANDS[m.code].mark,logoPath:m.logo_path||BRANDS[m.code].logoPath,logoUrl:m.logo_url||undefined,officialUrl:BRANDS[m.code].officialUrl}));
 
