@@ -934,3 +934,21 @@ This owner-approved implementation supersedes the earlier Withdrawal preview-onl
 - [x] Deploy updated `deposit-player-api`, `deposit-admin-review`, `withdrawal-api` and `wallet-transactions-api` with JWT verification enabled.
 - [ ] Submit a new real Deposit and Withdrawal request in browser and verify the generated ID is displayed, persists after refresh, and can be found by exact ID in the corresponding Admin Management page.
 - [ ] Verify latest GitHub Actions build and Pages deployment.
+
+
+## Deposit Transaction ID Deployment & Per-Deposit Turnover Visibility — 2026-12-09
+
+### Transaction ID deployment verification
+- [x] Confirm the latest main-branch GitHub Actions Run #379 completed successfully for commit `8f2a67df735da242970ec8c5e3cba9d34e5da3f4`; the workflow's build and deployment job passed.
+- [x] Confirm the stable DP/WD transaction-ID migration and player/admin/API source changes are present on `main`.
+- [x] Read-only database verification: 2 Deposit requests, 2 per-deposit turnover records, both turnover records linked to a Deposit through `deposit_id`, and 2 open (Active/Queued) turnover records at the time of verification.
+- [x] Confirm the existing per-deposit turnover data model already stores `required_amount`, `completed_amount`, `remaining_amount` and `status`; no new turnover calculation formula or schema assumption is needed for the display feature.
+
+### New owner-requested display requirement
+- [ ] For every Deposit transaction, associate its stable `DP##########` transaction ID with that Deposit's own turnover record using the existing `deposit_turnovers.deposit_id = deposit_requests.id` relationship.
+- [ ] Display that specific Deposit's required, completed and remaining turnover amounts plus its status; do not show a user's combined turnover as if it belongs to one Deposit.
+- [ ] Confirm the exact UI surface with the owner (Player Deposit History / combined Transactions page / Admin Deposit Management) before changing the presentation.
+- [ ] Verify the amount and status against the authoritative database record, including Active, Queued, Completed and Cleared states where records exist.
+- [ ] Complete real-browser refresh/mobile checks and verify the latest GitHub Actions build/deployment after the UI change.
+
+**Scope note:** This is a narrowly scoped follow-up to the existing Deposit transaction/turnover feature requested by the owner. Preserve the existing turnover formula, settled-net-loss progress rules, wallet/ledger behavior, authorization and all unrelated Auth/Profile functions. Do not create or connect another Supabase project.
