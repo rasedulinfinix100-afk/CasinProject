@@ -52,7 +52,7 @@ if (typeof window !== 'undefined' && !window.__casinoApiMonitor) {
     request.__casinoEndpoint = endpointOf(url);
     return (originalOpen as (...args:any[])=>void).call(this, method, url, ...rest);
   } as typeof xhr.open;
-  xhr.send = function(this: XMLHttpRequest, ...args: any[]) {
+  xhr.send = function(this: XMLHttpRequest, body?: Document | XMLHttpRequestBodyInit | null) {
     const request = this as XMLHttpRequest & {__casinoMethod?:string;__casinoEndpoint?:string;__casinoStarted?:number;__casinoLogged?:boolean};
     if (request.__casinoEndpoint) {
       request.__casinoStarted = performance.now();
@@ -63,7 +63,7 @@ if (typeof window !== 'undefined' && !window.__casinoApiMonitor) {
         state.push({ at:new Date().toISOString(), method:request.__casinoMethod || 'GET', endpoint:request.__casinoEndpoint!, status:request.status || 'NETWORK ERROR', durationMs:Math.round(performance.now()-(request.__casinoStarted || performance.now())) });
       }, { once:true });
     }
-    return originalSend.apply(this, args);
+    return originalSend.call(this, body);
   } as typeof xhr.send;
 }
 
