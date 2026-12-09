@@ -1039,3 +1039,6 @@ This owner-approved implementation supersedes the earlier Withdrawal preview-onl
 - [ ] Verify latest GitHub Actions build and GitHub Pages deployment.
 - [ ] Perform authenticated browser tests with a second ordinary user and a second authorized staff account; verify profile correction, role grant/revoke, and safe wallet adjustment using a dedicated non-production test user before operational use.
 - [ ] Do not test by editing the Main Admin's own profile or wallet; self-targeted edit/adjustment controls are hidden and backend rejects self-target financial/profile changes.
+
+- [x] Add migration `20261209203000_admin_user_audit_hardening.sql`: Admin User Audit is append-only; browser and service-role direct table access to the User Manager role/audit tables is revoked, with writes only through audited SECURITY DEFINER RPCs.
+- [x] Verify live RPC access: service_role can execute the seven User Dashboard RPCs; authenticated cannot execute them directly. Read-only tests confirmed the dashboard summary, user list, role list and user detail response.
