@@ -1643,3 +1643,19 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Browser-test countdown/status, wallet balance refresh, Notifications and Transactions history on mobile.
 - [ ] Confirm GitHub Actions build and Pages deployment succeed for the latest `main` commit.
 - [ ] Observe the scheduled worker in Cron job history and confirm due requests are processed within the configured 5-second scheduler interval after the 180-second deadline.
+
+
+## Withdrawal Page — Balance Refresh & Compact UI (2026-12-10)
+
+- [x] Confirmed the player page renders only the Wallet Balance row; the separate Available Balance row and the two explanatory guidance blocks are not present in the current JSX.
+- [x] Confirmed the preset amount grid is exactly **৳100, ৳500, ৳1,000** and the amount heading is **Min**.
+- [x] Updated cached-page entry to refresh the latest wallet history/balance once on each page visit while retaining cached withdrawal policy and method configuration; this avoids repeating the configuration API call.
+- [x] Added a compact shimmer skeleton only in the Wallet Balance value area during initial load, page-entry refresh and post-submission refresh; the rest of the page remains stable.
+- [x] Kept the wallet balance display and existing server-side available-balance validation; no wallet, withdrawal, turnover, payout, SQL or Edge Function logic changed.
+- [ ] Verify balance refresh and skeleton behavior on an authenticated Android browser after Pages deployment.
+
+## Withdrawal Auto-Reject Notification — Read-only Investigation (2026-12-10)
+
+- [x] Inspected the active emit_withdrawal_notification() trigger function and confirmed it handles processing → rejected transitions with notification type withdrawal_auto_rejected, an explanatory rejection message and the Turnover Details action URL.
+- [x] Read-only database check found two earlier auto-rejected requests, each with its corresponding withdrawal_auto_rejected notification row.
+- [ ] No newer rejected request exists in the current database snapshot after the 3-minute hold flow was introduced; therefore the latest-flow notification delivery is not yet proven. Verify on the next naturally occurring auto-rejected request and check the matching notification in the user's inbox.
