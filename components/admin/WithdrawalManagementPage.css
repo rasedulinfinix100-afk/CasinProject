@@ -27,3 +27,5 @@
 @media(max-width:480px){.withdraw-admin-settings{padding:12px}.withdraw-admin-settings-head{flex-direction:column}.withdraw-admin-methods{gap:10px}.withdraw-admin-policy-grid{gap:8px}}
 
 .withdraw-admin-transaction-code{color:#55CCF7!important;font-weight:700;letter-spacing:.25px}
+
+.withdraw-admin-logo-fields{display:grid;grid-template-columns:minmax(140px,1fr) minmax(140px,1fr) auto auto;align-items:center;gap:7px;margin:6px 0 12px 26px}.withdraw-admin-logo-fields input{min-width:0;width:100%;padding:8px 9px;border:1px solid #334155;border-radius:7px;background:#0b1423;color:#f1f5f9;font-size:11px}.withdraw-admin-logo-fields button{padding:8px 10px;border:1px solid #168fc4;border-radius:7px;background:#102b42;color:#dff5ff;font-size:11px;font-weight:700}.withdraw-admin-logo-fields img{width:42px;height:34px;object-fit:contain;background:#fff;border-radius:6px;padding:3px}@media(max-width:680px){.withdraw-admin-logo-fields{grid-template-columns:1fr 1fr;margin-left:0}.withdraw-admin-logo-fields button{grid-column:1}.withdraw-admin-logo-fields img{grid-column:2;grid-row:2;justify-self:start}}
