@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import type { FormEvent } from 'react';
 import AuthLayout from './AuthLayout';
 import { supabase, supabaseConfigReady } from '../lib/supabase';
@@ -8,6 +9,7 @@ import { normalizeBangladeshPhone } from '../lib/phone';
 import {useLanguage} from './LanguageProvider';
 
 export default function LoginPage() {
+  const router = useRouter();
   const {t}=useLanguage();
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
@@ -39,7 +41,7 @@ export default function LoginPage() {
         refresh_token: data.refresh_token,
       });
       if (sessionError) throw sessionError;
-      setNotice('Logged in successfully.');
+      router.replace('/');
     } catch (error) {
       setNotice(error instanceof Error ? error.message : 'Unable to log in.');
     } finally {
