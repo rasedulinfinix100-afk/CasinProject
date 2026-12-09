@@ -88,10 +88,22 @@ Deno.serve(async (req: Request) => {
       return json(503, { error: "Account exists, but its profile is not ready. Please log in or contact support." }, origin);
     }
 
+    let referralNotice: string | null = null;
+    if (referralCode) {
+      const { data: attribution, error: attributionError } = await admin.from("referral_attributions")
+        .select("referral_code_snapshot").eq("referred_user_id", userId).maybeSingle();
+      if (attributionError || !attribution || attribution.referral_code_snapshot !== referralCode) {
+        referralNotice = alreadyExists
+          ? "This account already existed. Referral codes can only be applied when an account is first created."
+          : "Account created, but Referral attribution could not be confirmed. Please contact support.";
+      }
+    }
+
     return json(200, {
       access_token: signedIn.session.access_token,
       refresh_token: signedIn.session.refresh_token,
       game_id: profile.game_id,
+      referral_notice: referralNotice,
     }, origin);
   } catch {
     return json(400, { error: "Invalid signup request." }, origin);
