@@ -4,6 +4,7 @@ import { FormEvent, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { supabase } from '../../lib/supabase';
 import ProfileTopBar from './ProfileTopBar';
+import {useLanguage} from '../LanguageProvider';
 import './SubmitDetailsPage.css';
 
 type Details = {
@@ -16,6 +17,7 @@ type Details = {
 };
 
 export default function SubmitDetailsPage() {
+  const {t}=useLanguage();
   const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -112,7 +114,7 @@ export default function SubmitDetailsPage() {
   }
 
   if (loading) {
-    return <main className="submit-details-page"><ProfileTopBar/><div className="details-loading">Loading your account details…</div></main>;
+    return <main className="submit-details-page"><ProfileTopBar/><div className="details-loading">{t('Loading your account details…')}</div></main>;
   }
 
   return (
@@ -120,36 +122,36 @@ export default function SubmitDetailsPage() {
       <ProfileTopBar />
       <section className="details-card">
         <div className="details-heading">
-          <h2>Personal Details</h2>
-          <p>Submit your account information carefully. Once submitted, only an administrator can change it.</p>
+          <h2>{t('Personal Details')}</h2>
+          <p>{t('Submit your account information carefully. Once submitted, only an administrator can change it.')}</p>
         </div>
 
         {details ? (
           <div className="details-readonly">
-            <div className="details-lock"><span>✓</span><div><strong>Details submitted</strong><small>Your information is locked and cannot be edited by your account.</small></div></div>
-            <Detail label="Full Name" value={details.full_name}/>
-            <Detail label="Mobile Number" value={details.phone || phone}/>
-            <Detail label="Email Address" value={details.email}/>
-            <Detail label="Full Address" value={details.full_address}/>
-            <Detail label="Birth Date" value={details.birth_date}/>
-            <p className="details-admin-note">For corrections, please contact an administrator.</p>
+            <div className="details-lock"><span>✓</span><div><strong>{t('Details submitted')}</strong><small>{t('Your information is locked and cannot be edited by your account.')}</small></div></div>
+            <Detail label={t('Full Name')} value={details.full_name}/>
+            <Detail label={t('Mobile Number')} value={details.phone || phone}/>
+            <Detail label={t('Email Address')} value={details.email}/>
+            <Detail label={t('Full Address')} value={details.full_address}/>
+            <Detail label={t('Birth Date')} value={details.birth_date}/>
+            <p className="details-admin-note">{t('For corrections, please contact an administrator.')}</p>
           </div>
         ) : (
           <form className="details-form" onSubmit={handleSubmit}>
-            <label htmlFor="full_name">Full Name</label>
-            <input id="full_name" name="full_name" type="text" minLength={2} maxLength={120} autoComplete="name" placeholder="Enter your full name" required/>
-            <label htmlFor="phone">Mobile Number</label>
+            <label htmlFor="full_name">{t('Full Name')}</label>
+            <input id="full_name" name="full_name" type="text" minLength={2} maxLength={120} autoComplete="name" placeholder={t('Enter your full name')} required/>
+            <label htmlFor="phone">{t('Mobile Number')}</label>
             <input id="phone" type="tel" value={phone || 'Loading registered number…'} readOnly disabled/>
-            <label htmlFor="email">Email Address</label>
-            <input id="email" name="email" type="email" maxLength={254} autoComplete="email" placeholder="Enter your email address" required/>
-            <label htmlFor="full_address">Full Address</label>
-            <textarea id="full_address" name="full_address" minLength={5} maxLength={500} autoComplete="street-address" placeholder="House, road, area, city and district" rows={3} required/>
-            <label htmlFor="birth_date">Birth Date</label>
+            <label htmlFor="email">{t('Email Address')}</label>
+            <input id="email" name="email" type="email" maxLength={254} autoComplete="email" placeholder={t('Enter your email address')} required/>
+            <label htmlFor="full_address">{t('Full Address')}</label>
+            <textarea id="full_address" name="full_address" minLength={5} maxLength={500} autoComplete="street-address" placeholder={t('House, road, area, city and district')} rows={3} required/>
+            <label htmlFor="birth_date">{t('Birth Date')}</label>
             <input id="birth_date" name="birth_date" type="date" max={new Date().toISOString().slice(0,10)} required/>
             {error && <p className="details-message details-error" role="alert">{error}</p>}
             {success && <p className="details-message details-success" role="status">{success}</p>}
-            <button className="details-submit" type="submit" disabled={saving || !phone}>{saving ? 'Submitting…' : 'Submit Details'}</button>
-            <p className="details-privacy-note">Your registered number is detected automatically. You can submit these details only once.</p>
+            <button className="details-submit" type="submit" disabled={saving || !phone}>{saving ? t('Submitting…') : t('Submit Details')}</button>
+            <p className="details-privacy-note">{t('Your registered number is detected automatically. You can submit these details only once.')}</p>
           </form>
         )}
         {error && details && <p className="details-message details-error" role="alert">{error}</p>}
