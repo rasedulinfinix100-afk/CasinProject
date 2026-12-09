@@ -42,7 +42,7 @@ export default function DepositPage(){
     <div className="deposit-section-label">Select Payment Method</div>
     <div className="deposit-method-grid">{cards.map(method=><DepositMethodCard key={method.id} method={method} selected={selectedMethod===method.id} onSelect={chooseMethod}/>)}</div>
     {selected&&numbers.length>0&&<section className="deposit-receiver-list" aria-label="Receiver numbers"><div className="deposit-receiver-heading">Send Money To</div>{numbers.map(number=><div className="deposit-receiver-row" key={number}><strong>{number}</strong><button type="button" onClick={()=>void copyReceiver(number)} aria-label={'Copy receiver number '+number}>{copiedNumber===number?'Copied':'Copy'}</button></div>)}</section>}
-    <form onSubmit={e=>{e.preventDefault();if(validAmount)setPaymentOpen(true);}}
+    <form onSubmit={e=>{e.preventDefault();if(validAmount)setPaymentOpen(true);}}>
      <div className="deposit-amount-heading"><label htmlFor="deposit-amount">Deposit Amount <span>({selected?.min_amount} - {Number(selected?.max_amount).toLocaleString('en-BD')} BDT)</span></label></div>
      <div className={'deposit-amount-field'+(amount&&!validAmount?' invalid':'')}><input id="deposit-amount" type="number" inputMode="decimal" min={selected?.min_amount} max={selected?.max_amount} step="1" value={amount} onChange={e=>setAmount(e.target.value)}/><strong>{selected?.bonus_enabled?'Extra +'+money(bonus):'No bonus available'}</strong></div>
      <p className="deposit-amount-help">{amount&&!validAmount?'Enter an amount within the selected method limits.':selected?.bonus_enabled?'Bonus is estimated here; final bonus is confirmed by the server.':'Bonus is currently unavailable for this method.'}</p>
