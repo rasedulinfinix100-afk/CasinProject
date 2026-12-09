@@ -896,3 +896,18 @@ This owner-approved implementation supersedes the earlier Withdrawal preview-onl
 - [x] Method Enable/Disable save path is user-confirmed working in the Admin Panel.
 - [x] Treat the Withdrawal audit action constraint fix as verified by owner in the live UI.
 - [ ] Keep full authenticated Admin/Player end-to-end lifecycle and responsive browser verification tracked separately; user confirmation of settings save does not itself establish real payout processing or every financial lifecycle path.
+
+
+## Wallet Transactions Page — 2026-12-09
+
+- [x] Create route `app/User/Wallets/Transactions/page.tsx`.
+- [x] Create separate UI component and stylesheet: `components/wallet/TransactionsPage.tsx` and `TransactionsPage.css`.
+- [x] Add two independent history tabs/buttons: Deposit and Withdrawal.
+- [x] Enable the Profile Transactions shortcut and link it to `/User/Wallets/Transactions/`.
+- [x] Create and deploy a dedicated Central Supabase Edge Function `wallet-transactions-api` with its own `index.ts` (Version 1; JWT verification enabled).
+- [x] The Edge Function validates the bearer session using Supabase Auth and queries both transaction tables strictly with the authenticated user's UID; no user ID is accepted from the browser.
+- [x] Merge and sort Deposit and Withdrawal rows by creation time, newest first; include request status, amount, provider/method, timestamps, rejection reason, Deposit reference and bonus amount where present.
+- [x] No SQL migration, table change, wallet balance mutation, Deposit API modification, or Withdrawal API modification was made for this page.
+- [ ] Verify the new Edge Function returns correct results for the owner's authenticated account in browser.
+- [ ] Verify empty states, mixed chronological ordering, Deposit/Withdrawal tab switching, mobile widths 320px/360px/390px and desktop.
+- [ ] Verify GitHub Actions build and Pages deployment for the Transactions route.
