@@ -25,3 +25,5 @@
 .withdraw-admin-paid{padding:7px 9px;min-height:30px;font-size:10px}
 .withdraw-admin-footnote{margin:0;padding:12px;border:1px solid rgba(56,189,248,.14);border-radius:9px;background:#0D2033;color:#B8C8DA;font-size:11px;line-height:1.55}
 @media(max-width:480px){.withdraw-admin-settings{padding:12px}.withdraw-admin-settings-head{flex-direction:column}.withdraw-admin-methods{gap:10px}.withdraw-admin-policy-grid{gap:8px}}
+
+.withdraw-admin-transaction-code{color:#55CCF7!important;font-weight:700;letter-spacing:.25px}
