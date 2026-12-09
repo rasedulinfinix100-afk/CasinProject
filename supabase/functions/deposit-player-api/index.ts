@@ -22,9 +22,19 @@ Deno.serve(async(req:Request)=>{
    if(me||se)throw new Error("Deposit configuration unavailable");
    return reply({methods:methods??[],settings});
   }
+  if(b.action==="check_reference"){
+   const methodCode=String(b.method_code??"");
+   const reference=String(b.payment_reference??"").trim().toUpperCase();
+   if(!/^[A-Z0-9]{6,120}$/.test(reference))return reply({error:"Enter a valid Transaction ID."},400);
+   const {data:method,error:methodError}=await db.from("deposit_payment_methods").select("id").eq("code",methodCode).eq("is_active",true).is("archived_at",null).maybeSingle();
+   if(methodError||!method)return reply({error:"Payment method unavailable."},400);
+   const {data:existing,error:lookupError}=await db.from("deposit_requests").select("id").eq("method_id",method.id).eq("payment_reference",reference).limit(1).maybeSingle();
+   if(lookupError)throw new Error("Could not check Transaction ID.");
+   return reply({duplicate:!!existing});
+  }
   if(b.action==="create"){
    const {data,error}=await db.rpc("deposit_create_request",{p_user_id:user.id,p_method_code:String(b.method_code??""),p_amount:Number(b.amount),p_payment_reference:String(b.payment_reference??""),p_sender_account:typeof b.sender_account==="string"?b.sender_account:null,p_accept_bonus:b.accept_bonus===true,p_idempotency_key:String(b.idempotency_key??"")});
-   if(error)throw error;return reply(data,201);
+   if(error){if(error.code==="23505")return reply({error:"This Transaction ID already submitted",duplicate:true},409);throw error;}return reply(data,201);
   }
   if(b.action==="history"){
    const [{data:deposits,error:de},{data:wallet,error:we},{data:turnovers,error:te}]=await Promise.all([
@@ -44,6 +54,8 @@ Deno.serve(async(req:Request)=>{
   return reply({error:"Unknown action"},400);
  }catch(e){
   const message=e instanceof Error?e.message:"Request failed";
+  const code=typeof e==="object"&&e!==null&&"code" in e?String((e as {code:unknown}).code):"";
+  if(code==="23505")return reply({error:"This Transaction ID already submitted",duplicate:true},409);
   console.error("deposit-player-api:",message);return reply({error:message},400);
  }
 });
