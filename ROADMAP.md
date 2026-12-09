@@ -1624,3 +1624,22 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Browser-test the normal Pending path after all deposit and referral turnover requirements are complete, then verify Admin approval/debit and payout.
 - [ ] Browser-test auto-Rejected path with incomplete turnover and confirm Wallet Balance/Available Balance remain unchanged.
 - [ ] Confirm the Pages workflow for the latest `main` commit completes successfully before declaring the new route live.
+## Withdrawal — 3-Minute Hold & Verification Flow (2026-12-10)
+
+- [x] Owner explicitly authorized a 3-minute backend verification window before Admin review.
+- [x] Add a `processing` state and server-side `process_after` timestamp; the 180-second deadline is set by PostgreSQL, not by the browser.
+- [x] Deduct the requested amount atomically from the Main Wallet at submission and write an immutable `withdrawal_hold` ledger entry.
+- [x] Add `funds_debited` compatibility tracking so older pending requests retain their original Admin-approval debit behavior and new held requests are never debited twice.
+- [x] Enable Supabase Cron and schedule the database worker every 5 seconds; it processes due requests independently of the user's browser session.
+- [x] After the verification window, re-check both deposit FIFO turnover and referral-transfer turnover: eligible requests move to Admin `Pending`; blocked requests become `Rejected` and receive an atomic, idempotent wallet refund.
+- [x] Update Admin review: approval retains the already-held debit; Admin rejection refunds held funds exactly once; legacy non-held requests retain their original debit/release behavior.
+- [x] Update wallet history's available-balance calculation so held funds are not subtracted a second time; historical pending reservations remain supported.
+- [x] Add automatic notifications for Verification, Admin Pending, automatic Rejection and refund, and Admin Rejection/refund.
+- [x] Update the player Withdrawal guidance and Transactions status styling for the 3-minute verification state.
+- [x] Apply additive changes only to Central User System Project 1 (`fvoufgrczbtjryguyekk`); protected project `vdmvgafybznsdyfartfo` and Gaming project `gnmvuqanexrsrppiyuu` were not modified.
+- [x] Rollback-only database test passed: request entered Processing, wallet debit and hold ledger were created, overdue worker changed the request to Rejected, issued one refund ledger entry, and restored the exact original wallet balance.
+- [ ] Verify eligible request transitions from Processing to Pending after 180 seconds, then Admin approval does not debit twice.
+- [ ] Verify Admin rejection refunds a held request exactly once.
+- [ ] Browser-test countdown/status, wallet balance refresh, Notifications and Transactions history on mobile.
+- [ ] Confirm GitHub Actions build and Pages deployment succeed for the latest `main` commit.
+- [ ] Observe the scheduled worker in Cron job history and confirm due requests are processed within the configured 5-second scheduler interval after the 180-second deadline.
