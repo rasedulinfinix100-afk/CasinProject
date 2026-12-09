@@ -11,8 +11,8 @@ import { clearWalletSessionCache, markWalletIntroShown, readWalletPageCache, wal
 
 type Method={id:string;code:string;name:string;instructions:string;receiver_number:string;required_fields:string[];min_amount:number;max_amount:number;bonus_enabled:boolean;bonus_percent:number;bonus_max_amount:number;logo_url?:string|null;logo_path?:string|null};
 type DepositSnapshot={methods:Method[];selectedMethod:string;amount:string;balance:number|null};
-const DEPOSIT_CACHE_KEY='casino:deposit-page-cache:v4';
-const PRESETS=[100,500,1000];
+const DEPOSIT_CACHE_KEY='casino:deposit-page-cache:v5';
+const PRESETS=[100,500,1000,5000,25000];
 const METHOD_BRANDS:Record<string,{logoPath:string;officialUrl:string;mark:string}>={
  bkash:{logoPath:'/images/payment-methods/bkash.png',officialUrl:'https://www.bkash.com/',mark:'bKash'},
  nagad:{logoPath:'/images/payment-methods/nagad.png',officialUrl:'https://nagad.com.bd/',mark:'নগদ'},
