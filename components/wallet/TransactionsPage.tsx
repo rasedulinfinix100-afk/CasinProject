@@ -6,7 +6,7 @@ import SiteFooter from '../SiteFooter';
 import {supabase} from '../../lib/supabase';
 import './TransactionsPage.css';
 import {useLanguage} from '../LanguageProvider';
-import {clearWalletSessionCache,markWalletIntroShown,readWalletPageCache,readWalletPageCacheEntry,walletIntroWasShown,writeWalletPageCache} from './WalletSessionCache';
+import {clearWalletSessionCache,markWalletIntroShown,readWalletPageCache,walletIntroWasShown,writeWalletPageCache} from './WalletSessionCache';
 type Kind='deposit'|'withdrawal';
 type TurnoverSummary={required_amount:number;completed_amount:number;remaining_amount:number;status:string};
 type Tx={id:string;transaction_id:string;type:Kind;method:string;amount:number;bonus_amount:number;reference:string|null;status:string;rejection_reason:string|null;created_at:string;completed_at:string|null;turnover?:TurnoverSummary|null};
@@ -19,14 +19,11 @@ export default function TransactionsPage(){
  const [kind,setKind]=useState<Kind>('deposit'),[items,setItems]=useState<Tx[]>([]),[loading,setLoading]=useState(true),[refreshing,setRefreshing]=useState(false),[error,setError]=useState('');
  const mountedRef=useRef(true);
  const load=useCallback(async(forceRefresh=false)=>{
-  const cachedEntry=!forceRefresh?readWalletPageCacheEntry<TransactionsSnapshot>(TRANSACTIONS_CACHE_KEY):null;
-  if(cachedEntry){setItems(cachedEntry.data.items);setLoading(false);}
   const {data:{session},error:sessionError}=await supabase.auth.getSession();
   if(!mountedRef.current)return;
   if(sessionError||!session){clearWalletSessionCache();router.replace('/User/Account/login/');setLoading(false);return;}
   const userId=session.user.id;
   if(!forceRefresh){
-   if(cachedEntry?.userId===userId){setItems(cachedEntry.data.items);setLoading(false);return;}
    const cached=readWalletPageCache<TransactionsSnapshot>(TRANSACTIONS_CACHE_KEY,userId);
    if(cached){setItems(cached.items);setLoading(false);return;}
    setLoading(true);
@@ -60,6 +57,7 @@ export default function TransactionsPage(){
   return()=>{mountedRef.current=false;sub.subscription.unsubscribe();};
  },[load,router]);
  const visible=items.filter(x=>x.type===kind);
+ if(loading)return <main className="transactions-page"><header className="transactions-topbar"><Link href="/User/Account/Profiles/" className="transactions-back" aria-label="Back to profile">‹</Link><h1>{t('Transactions')}</h1><span/></header><div className="transactions-page-loading" role="status" aria-live="polite">{t('Loading')}</div><SiteFooter/></main>;
  return <main className="transactions-page">
   <header className="transactions-topbar"><Link href="/User/Account/Profiles/" className="transactions-back" aria-label="Back to profile">‹</Link><h1>{t('Transactions')}</h1><button type="button" className="transactions-refresh" onClick={()=>void load(true)} aria-label="Refresh transactions" disabled={refreshing}>{refreshing?"…":"↻"}</button></header>
   <div className="transactions-content">
@@ -70,7 +68,7 @@ export default function TransactionsPage(){
    </div>
    <section className="transactions-list" aria-live="polite">
     <div className="transactions-list-head"><h3>{t(kind==='deposit'?'Deposit History':'Withdrawal History')}</h3><span>{visible.length} {t('records')}</span></div>
-    {loading?<div className="transactions-page-loading" role="status" aria-live="polite">{t('Loading')}</div>:error?<div className="transactions-state transactions-error"><strong>{t('Unable to load history')}</strong><p>{error}</p><button type="button" onClick={()=>void load()}>{t('Try Again')}</button></div>:visible.length===0?<div className="transactions-empty"><span className="transactions-empty-icon">{kind==='deposit'?'↓':'↑'}</span><strong>{t(kind==='deposit'?'No deposit transactions yet':'No withdrawal transactions yet')}</strong><p>{t('Your {kind} records will appear here after you submit a request.')}</p></div>:visible.map(tx=><article className="transaction-item" key={tx.id}>
+    {error?<div className="transactions-state transactions-error"><strong>{t('Unable to load history')}</strong><p>{error}</p><button type="button" onClick={()=>void load()}>{t('Try Again')}</button></div>:visible.length===0?<div className="transactions-empty"><span className="transactions-empty-icon">{kind==='deposit'?'↓':'↑'}</span><strong>{t(kind==='deposit'?'No deposit transactions yet':'No withdrawal transactions yet')}</strong><p>{t('Your {kind} records will appear here after you submit a request.')}</p></div>:visible.map(tx=><article className="transaction-item" key={tx.id}>
       <div className={'transaction-type-icon '+tx.type}>{tx.type==='deposit'?'↓':'↑'}</div>
       <div className="transaction-main"><div className="transaction-title-row"><strong>{tx.type==='deposit'?'Deposit':'Withdrawal'}</strong><span className={'transaction-status '+tx.status}>{statusLabel(tx.status)}</span></div><p>{tx.method}</p><time dateTime={tx.created_at}>{new Date(tx.created_at).toLocaleString('en-BD',{dateStyle:'medium',timeStyle:'short'})}</time><small className="transaction-reference-id">Transaction ID: {tx.transaction_id}</small>{tx.rejection_reason&&<small className="transaction-reason">Reason: {tx.rejection_reason}</small>}{tx.reference&&<small className="transaction-reference">Reference: {tx.reference}</small>}{tx.bonus_amount>0&&<small className="transaction-bonus">Bonus: +{money(tx.bonus_amount)}</small>}{tx.type==='deposit'&&tx.turnover&&<div className="transaction-turnover"><div className="transaction-turnover-head"><b>Deposit Turnover</b><span className={'transaction-turnover-status '+tx.turnover.status}>{statusLabel(tx.turnover.status)}</span></div><div className="transaction-turnover-grid"><span><small>Required</small><strong>{money(tx.turnover.required_amount)}</strong></span><span><small>Completed</small><strong>{money(tx.turnover.completed_amount)}</strong></span><span><small>Remaining</small><strong>{money(tx.turnover.remaining_amount)}</strong></span></div></div>}</div>
       <strong className="transaction-amount">{tx.type==='withdrawal'?'−':'+'}{money(tx.amount)}</strong>
