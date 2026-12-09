@@ -1,5 +1,5 @@
 'use client';
-import { useCallback,useEffect,useMemo,useState } from 'react';
+import { useCallback,useEffect,useLayoutEffect,useMemo,useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import SiteFooter from '../SiteFooter';
@@ -50,7 +50,7 @@ export default function WithdrawalPage(){
   writeWithdrawalCache({userId,config:nextConfig,method:nextMethod,balance:nextBalance,available:nextAvailable,reserved:nextReserved,locked:nextLocked,requests:nextRequests});
   setLoading(false);
  },[router]);
- useEffect(()=>{void load();const {data:sub}=supabase.auth.onAuthStateChange((_e,s)=>{if(!s){try{sessionStorage.removeItem(WITHDRAWAL_CACHE_KEY);}catch{}router.replace('/User/Account/login/');}});return()=>sub.subscription.unsubscribe();},[load,router]);
+ useLayoutEffect(()=>{const cachedAtMount=readWithdrawalCache();if(cachedAtMount){setConfig(cachedAtMount.config);setMethod(cachedAtMount.method);setBalance(cachedAtMount.balance);setAvailable(cachedAtMount.available);setReserved(cachedAtMount.reserved);setLocked(cachedAtMount.locked);setRequests(cachedAtMount.requests);setLoading(false);}void load();const {data:sub}=supabase.auth.onAuthStateChange((_e,s)=>{if(!s){try{sessionStorage.removeItem(WITHDRAWAL_CACHE_KEY);}catch{}router.replace('/User/Account/login/');}});return()=>sub.subscription.unsubscribe();},[load,router]);
  const enabledMethods=useMemo(()=>config?.methods?.filter(m=>m.enabled)||[],[config]);
  const amountN=Number(amount),mobileOk=/^01[3-9]\d{8}$/.test(account.replace(/[\s-]/g,''));
  const valid=!!config?.enabled&&!config.user_blocked&&!locked&&enabledMethods.some(m=>m.code===method)&&Number.isFinite(amountN)&&amountN>=Number(config?.min_amount)&&amountN<=Number(config?.max_amount)&&amountN<=available&&mobileOk;
