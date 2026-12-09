@@ -10,7 +10,7 @@ import {useLanguage} from '../LanguageProvider';
 import { clearWalletSessionCache, markWalletIntroShown, readWalletPageCache, walletIntroWasShown, writeWalletPageCache, markTransactionsCacheStale } from './WalletSessionCache';
 
 type Method='bkash'|'nagad'|'rocket'|'upay';
-type MethodConfig={code:Method;name:string;enabled:boolean};
+type MethodConfig={code:Method;name:string;enabled:boolean;logo_url?:string|null;logo_path?:string|null};
 type RequestRow={id:string;transaction_code:string;payout_method:Method;amount:number;status:'pending'|'approved'|'paid_out'|'rejected';rejection_reason:string|null;created_at:string;reviewed_at:string|null;paid_out_at?:string|null};
 type Config={enabled:boolean;disabled_reason:string|null;min_amount:number;max_amount:number;methods:MethodConfig[];user_blocked?:boolean;user_block_reason?:string|null};
 type WithdrawalSnapshot={config:Config;method:Method;amount:string;balance:number;available:number;reserved:number;locked:boolean;requests:RequestRow[]};
@@ -89,7 +89,7 @@ export default function WithdrawalPage(){
    setError(historyError.message||'Withdrawal was submitted, but history could not be refreshed.');
   }
  };
- const cards:DepositMethod[]=enabledMethods.map(m=>({id:m.code,name:m.name,mark:BRANDS[m.code].mark,logoPath:BRANDS[m.code].logoPath,officialUrl:BRANDS[m.code].officialUrl}));
+ const cards:DepositMethod[]=enabledMethods.map(m=>({id:m.code,name:m.name,mark:BRANDS[m.code].mark,logoPath:m.logo_path||BRANDS[m.code].logoPath,logoUrl:m.logo_url||undefined,officialUrl:BRANDS[m.code].officialUrl}));
  if(loading)return <main className="withdraw-page page-enter"><header className="deposit-topbar"><Link href="/User/Account/Profiles/" className="deposit-back" aria-label="Back to profile">‹</Link><h1>Withdraw</h1><span className="deposit-topbar-space"/></header><div className="wallet-page-loading" role="status" aria-live="polite">{t("Loading")}</div><SiteFooter/></main>;
  return <main className="withdraw-page page-enter">
   <header className="deposit-topbar"><Link href="/User/Account/Profiles/" className="deposit-back" aria-label="Back to profile">‹</Link><h1>Withdraw</h1><span className="deposit-topbar-space"/></header>
