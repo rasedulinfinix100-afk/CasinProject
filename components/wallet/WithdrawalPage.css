@@ -88,3 +88,9 @@
 .withdraw-policy-alert.turnover-submit-info strong{color:#7DD3FC}
 .withdraw-policy-alert.turnover-submit-info p{color:#B8C8DA}
 .withdraw-policy-alert.turnover-submit-info a{display:inline-block;margin-left:4px;color:#55CCF7;font-weight:800;text-decoration:underline}
+
+
+/* Wallet balance-only shimmer; the rest of the Withdrawal form remains stable. */
+.withdraw-page .withdraw-balance-skeleton{display:block;width:88px;height:13px;border-radius:5px;background:linear-gradient(90deg,#18263B 0%,#29435B 45%,#18263B 90%);background-size:220% 100%;animation:withdraw-balance-shimmer 1.25s ease-in-out infinite}
+@keyframes withdraw-balance-shimmer{0%{background-position:100% 0}100%{background-position:-120% 0}}
+@media(prefers-reduced-motion:reduce){.withdraw-page .withdraw-balance-skeleton{animation:none;background:#29435B}}
