@@ -75,7 +75,8 @@ export default function WithdrawalPage(){
   const statusMessage=data?.status==='processing'?'Your withdrawal is under 3-minute verification. The amount has been temporarily deducted. The final status will update automatically within 3 minutes.':data?.status==='pending'?'Your withdrawal is awaiting Admin review.':data?.status==='rejected'?'This withdrawal request was rejected. Any held amount has been returned to your wallet.':data?.reused?'This request was already submitted.':'Withdrawal request submitted.';setNotice(statusMessage+(data?.transaction_id?' Transaction ID: '+data.transaction_id:''));if(userIdRef.current)markTransactionsCacheStale(userIdRef.current);setAmount('');amountRef.current='';setAccount('');
   // A successful withdrawal changes history/balance, not the admin policy.
   // Refresh only history and retain the already-loaded config to avoid a redundant config request.
-  setBalanceLoading(true);\n  const {data:history,error:historyError}=await supabase.functions.invoke('withdrawal-api',{body:{action:'history'}});
+  setBalanceLoading(true);
+  const {data:history,error:historyError}=await supabase.functions.invoke('withdrawal-api',{body:{action:'history'}});
   const currentUserId=userIdRef.current;
   if(!historyError&&history&&currentUserId&&config){
    const snapshot:WithdrawalSnapshot={
