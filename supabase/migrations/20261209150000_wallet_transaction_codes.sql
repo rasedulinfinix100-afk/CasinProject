@@ -380,3 +380,24 @@ GRANT EXECUTE ON FUNCTION public.withdrawal_admin_list(uuid,text,text) TO servic
 
 COMMENT ON COLUMN public.deposit_requests.transaction_code IS 'Immutable player/admin-facing transaction ID, format DP plus 10 digits.';
 COMMENT ON COLUMN public.withdrawal_requests.transaction_code IS 'Immutable player/admin-facing transaction ID, format WD plus 10 digits.';
+
+CREATE OR REPLACE FUNCTION public.prevent_wallet_transaction_code_change()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path = public, pg_temp
+AS $$
+BEGIN
+  IF NEW.transaction_code IS DISTINCT FROM OLD.transaction_code THEN
+    RAISE EXCEPTION 'Transaction ID is immutable';
+  END IF;
+  RETURN NEW;
+END;
+$$;
+REVOKE ALL ON FUNCTION public.prevent_wallet_transaction_code_change() FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.prevent_wallet_transaction_code_change() TO service_role;
+CREATE TRIGGER deposit_transaction_code_immutable
+  BEFORE UPDATE OF transaction_code ON public.deposit_requests
+  FOR EACH ROW EXECUTE FUNCTION public.prevent_wallet_transaction_code_change();
+CREATE TRIGGER withdrawal_transaction_code_immutable
+  BEFORE UPDATE OF transaction_code ON public.withdrawal_requests
+  FOR EACH ROW EXECUTE FUNCTION public.prevent_wallet_transaction_code_change();
