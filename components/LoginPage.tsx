@@ -58,7 +58,7 @@ export default function LoginPage() {
       <input id="login-password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder={t('Password')} required />
       <button className="button button-primary button-submit" type="submit" disabled={loading}>{loading ? t('Please wait…') : t('Log in')}</button>
       {notice && <p className="form-notice" role="status">{notice}</p>}
-      <p className="auth-switch">{t('New account?')} <a href="/CasinProject/User/Account/signup/"{t('Sign up')}</a></p>
+      <p className="auth-switch">{t('New account?')} <a href="/CasinProject/User/Account/signup/">{t('Sign up')}</a></p>
     </form>
   </AuthLayout>;
 }
