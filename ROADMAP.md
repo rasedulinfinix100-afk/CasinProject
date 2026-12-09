@@ -545,3 +545,9 @@ This section is the authoritative status correction for the earlier Deposit Admi
 - [ ] Confirm with the owner that receiver numbers are entered consistently in the Admin instructions field, and consider a dedicated structured receiver-number field if multiple payment account types/labels are needed.
 - [ ] Verify 320px, 360px, 390px and desktop rendering after the Pages deployment; adjust further from actual device screenshots if necessary.
 - [ ] Run the latest GitHub Actions build and confirm public Pages deployment before treating these UI changes as live.
+
+
+### Build verification correction — 2026-12-09
+- [x] Inspect GitHub Actions Run #250 logs after the first receiver-copy implementation; the build caught a missing closing angle bracket on the Deposit amount form.
+- [x] Correct the JSX form opening tag in commit `5f4efda4afe0a3e9c33dc2a6e7172d095ed0d43b`.
+- [ ] Run #254 for the corrected latest commit is queued/pending; wait for build, static artifact verification and Pages deploy to complete before calling this update live.
