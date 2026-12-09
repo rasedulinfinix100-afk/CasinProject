@@ -970,3 +970,33 @@ This owner-approved implementation supersedes the earlier Withdrawal preview-onl
 - [ ] Verify GitHub Actions build and Pages deployment for the Transactions page correction.
 - [ ] Verify the live Android Transactions page shows the matching turnover amounts for each Deposit after refresh.
 
+
+
+## Notification System — 2026-12-09
+
+### Owner-approved behavior
+- [x] User can view only their own notifications and mark one/all as Read; no user Hide/Unhide/Edit/Delete controls.
+- [x] Admin can create, edit and delete manual notifications for one selected user or all users.
+- [x] Promotion notifications support an optional HTTPS action URL (for example, a View Promotion link); URL is not required for ordinary notices.
+- [x] Automatic notifications required for Deposit pending/approved/rejected, Withdrawal pending/approved/rejected/paid-out, Withdrawal block/unblock, and Admin-updated profile fields (mobile, email, name, birth date, address).
+- [ ] Create Player page at `app/Notification/` and reusable notification UI components.
+- [ ] Add unread count and notification-bell integration.
+- [ ] Build Admin notification composer/manager with recipient selection, preview, URL validation and audit trail.
+- [ ] Implement secure notification API with strict session verification and Admin role authorization.
+- [ ] Implement all-user fan-out as individual per-recipient rows; prevent cross-user access and duplicate event delivery.
+- [ ] Add realtime or reliable refresh behavior for new notifications.
+- [ ] Verify automatic events with non-financial test fixtures or safe transaction rollback tests; do not fabricate/alter real wallet balances.
+- [ ] Verify authenticated Player/Admin flows and mobile layout.
+
+### Database preparation (not applied)
+- [x] Read-only schema preflight on Central Supabase `fvoufgrczbtjryguyekk`: confirmed no existing `public.notifications` table.
+- [x] Record relevant pre-existing triggers on profiles, deposit_requests and withdrawal_requests; no existing notification trigger overwritten.
+- [x] Save source-level pre-change inventory at `supabase/backups/20261209180000_notification_prechange_inventory.backup.sql`.
+- [x] Draft additive migration at `supabase/migrations/20261209180000_create_notification_system.sql`, including per-recipient storage, unique event keys, RLS, optional HTTPS URL, and automatic event triggers.
+- [ ] Independently review migration syntax, grants, RLS, trigger semantics, Admin authorization and rollback plan.
+- [ ] Present final SQL and backup to owner for review before applying.
+- [ ] Apply migration only after explicit confirmation of the reviewed SQL; then verify schema and trigger inventory.
+- [ ] Implement manual notification CRUD and broadcast fan-out through a trusted Edge Function; never allow clients to write arbitrary recipient IDs.
+- [ ] Ensure System-generated notification content cannot be edited by players; manual notification management remains Admin-only.
+
+**Current safety status:** No SQL was executed and no migration was applied. No Edge Function was deployed for Notifications. Existing wallet, deposit, withdrawal, profile and auth behavior remains unchanged by this preparation.
