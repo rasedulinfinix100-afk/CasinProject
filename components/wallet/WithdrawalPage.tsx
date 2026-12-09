@@ -1,54 +1,78 @@
 'use client';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback,useEffect,useMemo,useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import SiteFooter from '../SiteFooter';
+import DepositMethodCard,{type DepositMethod} from './DepositMethodCard';
 import { supabase } from '../../lib/supabase';
 import './WithdrawalPage.css';
 
-type Method='bkash'|'nagad'|'rocket'|'bank';
-type RequestRow={id:string;payout_method:Method;amount:number;status:'pending'|'approved'|'rejected';rejection_reason:string|null;created_at:string;reviewed_at:string|null};
-const methods:{id:Method;label:string}[]=[{id:'bkash',label:'bKash'},{id:'nagad',label:'Nagad'},{id:'rocket',label:'Rocket'},{id:'bank',label:'Bank'}];
+type Method='bkash'|'nagad'|'rocket'|'upay';
+type MethodConfig={code:Method;name:string;enabled:boolean};
+type RequestRow={id:string;payout_method:Method;amount:number;status:'pending'|'approved'|'paid_out'|'rejected';rejection_reason:string|null;created_at:string;reviewed_at:string|null;paid_out_at?:string|null};
+type Config={enabled:boolean;disabled_reason:string|null;min_amount:number;max_amount:number;methods:MethodConfig[];user_blocked?:boolean;user_block_reason?:string|null};
+const BRANDS:Record<Method,{logoPath:string;mark:string;officialUrl:string}>={
+ bkash:{logoPath:'/images/payment-methods/bkash.svg',mark:'bKash',officialUrl:'https://www.bkash.com/'},
+ nagad:{logoPath:'/images/payment-methods/nagad.svg',mark:'নগদ',officialUrl:'https://nagad.com.bd/'},
+ rocket:{logoPath:'/images/payment-methods/rocket.svg',mark:'ROCKET',officialUrl:'https://www.dutchbanglabank.com/rocket'},
+ upay:{logoPath:'/images/payment-methods/upay.svg',mark:'উপায়',officialUrl:'https://www.upaybd.com/'}
+};
 const fmt=(n:number)=>'৳ '+Number(n||0).toLocaleString('en-BD',{minimumFractionDigits:2,maximumFractionDigits:2});
+const PRESETS=[100,200,500,1000,2000,5000];
 export default function WithdrawalPage(){
  const router=useRouter();
  const [loading,setLoading]=useState(true),[busy,setBusy]=useState(false);
- const [method,setMethod]=useState<Method>('bkash'),[amount,setAmount]=useState(''),[account,setAccount]=useState(''),[accountName,setAccountName]=useState('');
- const [balance,setBalance]=useState(0),[available,setAvailable]=useState(0),[locked,setLocked]=useState(false),[requests,setRequests]=useState<RequestRow[]>([]);
- const [notice,setNotice]=useState(''),[error,setError]=useState('');
+ const [config,setConfig]=useState<Config|null>(null),[method,setMethod]=useState<Method>('bkash'),[amount,setAmount]=useState(''),[account,setAccount]=useState('');
+ const [balance,setBalance]=useState(0),[available,setAvailable]=useState(0),[reserved,setReserved]=useState(0),[locked,setLocked]=useState(false),[requests,setRequests]=useState<RequestRow[]>([]);
+ const [error,setError]=useState(''),[notice,setNotice]=useState('');
  const load=useCallback(async()=>{
-  const {data:{session},error:se}=await supabase.auth.getSession();
-  if(se||!session){router.replace('/User/Account/login/');return;}
-  const {data,error:apiError}=await supabase.functions.invoke('withdrawal-api',{body:{action:'history'}});
-  if(apiError){setError(apiError.message||'Could not load wallet information.');setLoading(false);return;}
-  setBalance(Number(data?.balance||0));setAvailable(Number(data?.available_balance||0));setLocked(Boolean(data?.turnover_blocked));setRequests(data?.requests||[]);setLoading(false);
+  const {data:{session},error:se}=await supabase.auth.getSession();if(se||!session){router.replace('/User/Account/login/');return;}
+  const [{data:history,error:he},{data:policy,error:pe}]=await Promise.all([
+   supabase.functions.invoke('withdrawal-api',{body:{action:'history'}}),
+   supabase.functions.invoke('withdrawal-api',{body:{action:'config'}})
+  ]);
+  if(he||pe){setError(he?.message||pe?.message||'Could not load Withdrawal settings.');setLoading(false);return;}
+  setBalance(Number(history?.balance||0));setAvailable(Number(history?.available_balance||0));setReserved(Number(history?.reserved_amount||0));setLocked(Boolean(history?.turnover_blocked));setRequests(history?.requests||[]);
+  const next=policy as Config;setConfig(next);const first=next?.methods?.find(m=>m.enabled);if(first)setMethod(first.code);setLoading(false);
  },[router]);
  useEffect(()=>{void load();const {data:sub}=supabase.auth.onAuthStateChange((_e,s)=>{if(!s)router.replace('/User/Account/login/');});return()=>sub.subscription.unsubscribe();},[load,router]);
- const amountN=Number(amount);
- const mobileOk=/^01[3-9]\d{8}$/.test(account.replace(/[\s-]/g,''));
- const valid=Number.isFinite(amountN)&&amountN>0&&amountN<=available&&(method==='bank'?accountName.trim().length>=2&&account.trim().length>=8:mobileOk);
+ const enabledMethods=useMemo(()=>config?.methods?.filter(m=>m.enabled)||[],[config]);
+ const amountN=Number(amount),mobileOk=/^01[3-9]\d{8}$/.test(account.replace(/[\s-]/g,''));
+ const valid=!!config?.enabled&&!config.user_blocked&&!locked&&enabledMethods.some(m=>m.code===method)&&Number.isFinite(amountN)&&amountN>=Number(config?.min_amount)&&amountN<=Number(config?.max_amount)&&amountN<=available&&mobileOk;
+ const choose=(id:string)=>{setMethod(id as Method);setError('');setNotice('');};
  const submit=async(e:React.FormEvent)=>{e.preventDefault();if(!valid||busy)return;setBusy(true);setError('');setNotice('');
-  const {data,error:apiError}=await supabase.functions.invoke('withdrawal-api',{body:{action:'create',method,account:account.trim(),account_name:accountName.trim(),amount:amountN,idempotency_key:crypto.randomUUID()}});
-  setBusy(false);
-  if(apiError){setError(apiError.message||'Withdrawal request failed.');return;}
-  setNotice(data?.reused?'This request was already submitted.':'Withdrawal request submitted successfully.');setAmount('');setAccount('');setAccountName('');await load();
+  const {data,error:apiError}=await supabase.functions.invoke('withdrawal-api',{body:{action:'create',method,account:account.replace(/[\s-]/g,''),amount:amountN,idempotency_key:crypto.randomUUID()}});
+  setBusy(false);if(apiError||data?.error){setError(data?.error||apiError?.message||'Withdrawal request failed.');return;}
+  setNotice(data?.reused?'This request was already submitted.':'Withdrawal request submitted successfully.');setAmount('');setAccount('');await load();
  };
- if(loading)return <main className="withdraw-page"><header className="withdraw-top"><button onClick={()=>router.back()} aria-label="Go back">‹</button><h1>Withdraw</h1><span/></header><p className="withdraw-loading">Loading wallet…</p></main>;
+ const cards:DepositMethod[]=enabledMethods.map(m=>({id:m.code,name:m.name,mark:BRANDS[m.code].mark,logoPath:BRANDS[m.code].logoPath,officialUrl:BRANDS[m.code].officialUrl}));
+ if(loading)return <main className="withdraw-page"><header className="deposit-topbar"><Link href="/User/Account/Profiles/" className="deposit-back" aria-label="Back to profile">‹</Link><h1>Withdraw</h1><span className="deposit-topbar-space"/></header><p className="deposit-state">Loading wallet…</p><SiteFooter/></main>;
  return <main className="withdraw-page">
-  <header className="withdraw-top"><button onClick={()=>router.back()} aria-label="Go back">‹</button><h1>Withdraw</h1><span/></header>
-  <section className="withdraw-balance"><span>Wallet balance</span><strong>{fmt(balance)}</strong><small>Available for new withdrawal: {fmt(available)}</small></section>
-  <form className="withdraw-form" onSubmit={submit}>
-   <div className="withdraw-section-title">Payout method</div>
-   <div className="withdraw-methods" role="group" aria-label="Choose payout method">{methods.map(m=><button type="button" key={m.id} aria-pressed={method===m.id} className={method===m.id?'selected':''} onClick={()=>setMethod(m.id)}>{m.label}</button>)}</div>
-   {method==='bank'&&<><label htmlFor="withdraw-account-name">Account holder name</label><input id="withdraw-account-name" value={accountName} onChange={e=>setAccountName(e.target.value)} maxLength={80} placeholder="Name as registered with the bank"/></>}
-   <label htmlFor="withdraw-account">{method==='bank'?'Bank account number':'Mobile wallet number'}</label>
-   <input id="withdraw-account" value={account} onChange={e=>setAccount(e.target.value.replace(/[^0-9\s-]/g,'').slice(0,34))} inputMode="numeric" maxLength={40} placeholder={method==='bank'?'Enter bank account number':'01XXXXXXXXX'}/>
-   <label htmlFor="withdraw-amount">Withdrawal amount (BDT)</label>
-   <input id="withdraw-amount" type="number" min="0.01" step="0.01" value={amount} onChange={e=>setAmount(e.target.value)} placeholder="Enter amount"/>
-   <div className="withdraw-note"><strong>Withdrawal eligibility</strong><p>{locked?'Withdrawal is locked because you have an active or queued deposit turnover. Complete the turnover before requesting a withdrawal.':'No active or queued deposit turnover is currently blocking withdrawals.'} Pending requests reserve wallet balance. No additional fee or minimum limit is applied by this form.</p></div>
-   {error&&<p className="withdraw-field-error" role="alert">{error}</p>}{notice&&<p className="withdraw-notice" role="status">{notice}</p>}
-   <button className="withdraw-submit" type="submit" disabled={!valid||busy||locked}>{busy?'Submitting…':'Submit withdrawal request'}</button>
-  </form>
-  <section className="withdraw-history"><h2>Withdrawal history</h2>{requests.length===0?<p>No withdrawal requests yet.</p>:requests.map(r=><article key={r.id}><div><strong>{fmt(Number(r.amount))}</strong><small>{methods.find(m=>m.id===r.payout_method)?.label} · {new Date(r.created_at).toLocaleString()}</small>{r.rejection_reason&&<small className="withdraw-field-error">Reason: {r.rejection_reason}</small>}</div><span className={'withdraw-status '+r.status}>{r.status}</span></article>)}</section>
-  <SiteFooter/>
+  <header className="deposit-topbar"><Link href="/User/Account/Profiles/" className="deposit-back" aria-label="Back to profile">‹</Link><h1>Withdraw</h1><span className="deposit-topbar-space"/></header>
+  <div className="deposit-content">
+   <section className="deposit-panel">
+    <div className="deposit-currency-row"><span>Wallet Balance</span><div className="deposit-currency"><span className="currency-symbol">৳</span><strong>{fmt(balance)}</strong></div></div>
+    <div className="withdraw-available-row"><span>Available Balance</span><strong>{fmt(available)}</strong></div>
+    {reserved>0&&<p className="withdraw-reserved">Pending requests reserved: {fmt(reserved)}</p>}
+    {config&&!config.enabled&&<div className="withdraw-policy-alert"><strong>Withdrawal Temporarily Unavailable</strong><p>{config.disabled_reason||'Withdrawal is currently disabled. Please check again later.'}</p></div>}
+    {config?.user_blocked&&<div className="withdraw-policy-alert"><strong>Withdrawal Restricted</strong><p>{config.user_block_reason||'Your account is currently blocked from withdrawals. Please contact support.'}</p></div>}
+    {locked&&<div className="withdraw-policy-alert"><strong>Withdrawal Locked</strong><p>Complete all active or queued deposit turnover requirements before requesting a withdrawal.</p></div>}
+    {loading?<p className="deposit-state">Loading…</p>:enabledMethods.length===0?<p className="deposit-state">No withdrawal methods are currently available.</p>:<>
+     <div className="deposit-section-label">Select Withdrawal Method</div>
+     <div className="deposit-method-grid withdraw-method-grid">{cards.map(m=><DepositMethodCard key={m.id} method={m} selected={method===m.id} onSelect={choose}/>)}</div>
+     <form onSubmit={submit}>
+      <div className="deposit-amount-heading"><label htmlFor="withdraw-amount">Withdrawal Amount <span>({fmt(Number(config?.min_amount||0))} – {fmt(Number(config?.max_amount||0))})</span></label></div>
+      <div className={'deposit-amount-field'+(amount&&(amountN<Number(config?.min_amount)||amountN>Number(config?.max_amount)||amountN>available)?' invalid':'')}><input id="withdraw-amount" type="number" inputMode="decimal" min={config?.min_amount} max={config?.max_amount} step="0.01" value={amount} onChange={e=>setAmount(e.target.value)} placeholder="Enter amount"/><strong>BDT</strong></div>
+      <p className="deposit-amount-help">{amount&&amountN>available?'Amount exceeds available balance.':amount&&(amountN<Number(config?.min_amount)||amountN>Number(config?.max_amount))?'Enter an amount within the configured limits.':'Admin-configured minimum and maximum withdrawal limits apply.'}</p>
+      <div className="deposit-presets withdraw-presets">{PRESETS.filter(v=>config&&v>=config.min_amount&&v<=config.max_amount&&v<=available).map(v=><button type="button" key={v} className={amountN===v?'active':''} onClick={()=>setAmount(String(v))}><span className="preset-amount">৳ {v.toLocaleString('en-BD')}</span></button>)}</div>
+      <label className="deposit-extra-field">bKash / Nagad / Rocket / Upay Account Number<input required inputMode="numeric" autoComplete="tel" maxLength={11} value={account} onChange={e=>setAccount(e.target.value.replace(/\D/g,'').slice(0,11))} placeholder="01XXXXXXXXX"/><small>Enter the registered 11-digit mobile wallet number.</small></label>
+      {error&&<p className="deposit-notice error" role="alert">{error}</p>}{notice&&<p className="deposit-notice" role="status">{notice}</p>}
+      <button className="deposit-submit" type="submit" disabled={!valid||busy}>{busy?'Processing…':'Submit Withdrawal Request'} <span aria-hidden="true">↗</span></button>
+     </form>
+    </>}
+    <div className="deposit-guidelines"><span className="guideline-alert" aria-hidden="true">!</span><ol><li>Withdrawal requests are reviewed by Admin before approval.</li><li>Approved requests debit your wallet; Paid Out confirms the external payout was sent.</li><li>Active or queued deposit turnover must be completed before withdrawal.</li></ol></div>
+   </section>
+   <section className="deposit-history"><h2>Withdrawal History</h2>{requests.length===0?<p>No withdrawal requests yet.</p>:requests.map(r=><article key={r.id}><div><b>{fmt(Number(r.amount))}</b><small>{r.payout_method.toUpperCase()} · {new Date(r.created_at).toLocaleString()}</small>{r.rejection_reason&&<small className="withdraw-history-reason">Reason: {r.rejection_reason}</small>}</div><span className={'deposit-history-status '+r.status}>{r.status.replace('_',' ')}</span></article>)}</section>
+  </div><SiteFooter/>
  </main>;
 }
