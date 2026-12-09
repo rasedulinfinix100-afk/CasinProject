@@ -1668,3 +1668,14 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Found the player Notification page's stale-cache defect: when sessionStorage contained a cached list, the page rendered it and skipped the `notification-api` list request entirely. New server notifications could therefore remain invisible until cache/session reset or a realtime event happened to refresh them.
 - [x] Fixed cached Notification page entry to display cached content immediately and always revalidate the latest notification list through `notification-api` in the background.
 - [ ] Verify on the live Android page after GitHub Pages deployment; confirm the existing auto-reject notification appears without clearing app/site cache.
+
+
+## Wallet History & Notification Icon Refinement — 2026-12-10
+- [x] Replace Deposit/Withdrawal arrow glyphs in Notification cards with distinct inline SVG transaction icons.
+- [x] Replace Deposit/Withdrawal arrow glyphs in Transactions tabs, empty state and transaction rows with distinct inline SVG icons.
+- [x] Remove the entire Deposit Turnover summary panel (Queued / Required / Completed / Remaining) from Deposit History UI only; backend turnover enforcement and transaction data remain unchanged.
+- [x] Rename the Deposit History `Reference` label to `Trx`.
+- [x] Show the payment-method logo beside the method name in Deposit History using the existing `public/images/payment-methods/` assets (bKash, Nagad, Rocket, Upay).
+- [x] Show the corresponding payment-method logo in Withdrawal History using the same existing assets.
+- [x] Keep changes frontend-only; no Supabase SQL, Edge Function, wallet balance, deposit, withdrawal or turnover logic changed.
+- [ ] Verify the updated Notification and Transactions pages in Android Chrome after the GitHub Pages deployment completes.
