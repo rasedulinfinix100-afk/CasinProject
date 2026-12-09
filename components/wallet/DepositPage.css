@@ -111,3 +111,55 @@
 .deposit-payment-modal .deposit-extra-field input{background:#252d2c;border-color:rgba(255,255,255,.08);color:#f6f8f7}
 .deposit-page .bonus-modal-done{background:#28d98a;color:#062519}
 @media(max-width:390px){.deposit-content{padding:12px 10px 18px}.deposit-panel{padding:14px 11px 16px}.deposit-method-grid{gap:7px;padding:6px}.deposit-page .deposit-method-card{min-height:96px;padding:8px 5px}.deposit-page .deposit-method-mark{height:42px}.deposit-page .deposit-method-name{font-size:12px}.deposit-page .deposit-presets{gap:7px}.deposit-page .deposit-presets button{min-height:72px;font-size:12px}.deposit-page .preset-bonus{font-size:10px}.deposit-amount-field strong{font-size:12px}}
+
+
+/* Compact mobile scale based on the supplied 709px-wide reference screenshot */
+.deposit-page{padding-bottom:calc(118px + env(safe-area-inset-bottom))}
+.deposit-content{max-width:560px;padding:10px 10px 16px}
+.deposit-panel{padding:13px 11px 14px;border-radius:14px}
+.deposit-currency-row{margin-bottom:13px;font-size:11px}
+.deposit-currency{min-width:112px;height:36px;padding:0 7px;gap:6px}
+.currency-symbol{width:23px;height:23px;font-size:14px}
+.deposit-currency strong{font-size:12px}
+.deposit-section-label{font-size:11px;margin-bottom:7px}
+.deposit-method-grid{gap:7px;padding:6px;margin-bottom:14px;border-radius:10px}
+.deposit-page .deposit-method-card{min-height:76px;padding:6px 5px;gap:5px;border-radius:10px}
+.deposit-page .deposit-method-mark{height:30px;border-radius:6px;font-size:13px}
+.deposit-page .deposit-method-name{font-size:11px}
+.deposit-page .deposit-method-check{top:3px;right:3px;width:15px;height:15px;font-size:9px}
+.deposit-amount-heading{margin-bottom:5px;font-size:11px}
+.deposit-amount-field{min-height:42px;padding:0 8px;border-radius:7px}
+.deposit-page .deposit-amount-field input,.deposit-page .deposit-amount-field input[type=number]{height:39px;font-size:14px}
+.deposit-amount-field strong{font-size:11px}
+.deposit-amount-help{min-height:10px;margin:3px 0 6px;font-size:9px}
+.deposit-presets{gap:6px;margin-bottom:12px}
+.deposit-page .deposit-presets button{min-height:55px;padding:10px 3px 5px;border-radius:6px;font-size:11px}
+.deposit-page .preset-bonus{top:-5px;right:0;padding:2px 5px;font-size:9px}
+.deposit-bonus-link-row{margin-bottom:13px}
+.deposit-page .deposit-bonus-link{min-height:23px;font-size:10px}
+.deposit-page .deposit-submit{min-height:43px;border-radius:7px;font-size:12px}
+.deposit-guidelines{gap:7px;margin-top:14px;padding:10px;border-radius:10px}
+.deposit-page .guideline-alert{width:17px;height:17px;flex-basis:17px;font-size:10px}
+.deposit-guidelines ol{padding-left:15px;font-size:10px;line-height:1.45}
+.deposit-protection{margin-top:13px;font-size:12px}
+.deposit-receiver-list{margin:0 0 13px;padding:9px 10px;border:1px solid rgba(40,217,138,.2);border-radius:9px;background:#252d2c}
+.deposit-receiver-heading{margin-bottom:6px;color:#b7c4bf;font-size:10px;font-weight:600}
+.deposit-receiver-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:34px}
+.deposit-receiver-row+ .deposit-receiver-row{border-top:1px solid rgba(255,255,255,.06)}
+.deposit-receiver-row strong{font-size:15px;letter-spacing:.4px;color:#f7faf8;font-variant-numeric:tabular-nums}
+.deposit-page .deposit-receiver-row button{min-width:57px;min-height:27px;padding:4px 9px;border:1px solid rgba(40,217,138,.3);border-radius:6px;background:rgba(40,217,138,.12);color:#28d98a;font:700 10px 'DM Sans',sans-serif}
+.deposit-history{margin-top:10px;padding:9px}
+.deposit-history h2,.deposit-instructions b{font-size:11px}
+.deposit-history article{padding:7px 0}
+@media(max-width:390px){
+ .deposit-content{padding:9px 8px 14px}
+ .deposit-panel{padding:11px 9px 12px}
+ .deposit-method-grid{gap:5px;padding:5px}
+ .deposit-page .deposit-method-card{min-height:68px;padding:5px 3px}
+ .deposit-page .deposit-method-mark{height:26px;font-size:12px}
+ .deposit-page .deposit-method-name{font-size:10px}
+ .deposit-page .deposit-presets{gap:5px}
+ .deposit-page .deposit-presets button{min-height:49px;font-size:10px}
+ .deposit-page .preset-bonus{font-size:8px}
+ .deposit-amount-field strong{font-size:10px}
+}
