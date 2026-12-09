@@ -46,17 +46,20 @@ export default function DepositPage(){
  const bonus=useMemo(()=>selected?.bonus_enabled&&validAmount?Math.min(Math.round((numericAmount*Number(selected.bonus_percent)/100)*100)/100,Number(selected.bonus_max_amount)):0,[selected,validAmount,numericAmount]);
  const money=(v:number)=>'৳ '+Number(v||0).toLocaleString('en-BD',{minimumFractionDigits:2,maximumFractionDigits:2});
  const refresh=async()=>{const {data,error}=await supabase.functions.invoke('deposit-player-api',{body:{action:'history'}});if(!error&&data){const nextDeposits=data.deposits??[];const nextTurnovers=data.turnovers??[];const nextBalance=Number(data.balance??0);setDeposits(nextDeposits);setBalance(nextBalance);setTurnovers(nextTurnovers);if(cacheUserId.current){const old=readDepositCache();if(old?.userId===cacheUserId.current)writeDepositCache({...old,deposits:nextDeposits,turnovers:nextTurnovers,balance:nextBalance});}}};
- useLayoutEffect(()=>{let active=true;const cachedAtMount=readDepositCache();if(cachedAtMount){setMethods(cachedAtMount.methods??[]);setSelectedMethod(cachedAtMount.selectedMethod??'');setAmount(cachedAtMount.amount??'');setDeposits(cachedAtMount.deposits??[]);setTurnovers(cachedAtMount.turnovers??[]);setBalance(cachedAtMount.balance??null);setLoading(false);}const load=async()=>{
+ useLayoutEffect(()=>{let active=true;const cachedAtMount=readDepositCache();if(cachedAtMount){setMethods(cachedAtMount.methods??[]);setSelectedMethod(cachedAtMount.selectedMethod??'');setAmount(cachedAtMount.amount??'');setDeposits(cachedAtMount.deposits??[]);setTurnovers(cachedAtMount.turnovers??[]);setBalance(cachedAtMount.balance??null);}const load=async()=>{
   const {data:sessionData}=await supabase.auth.getSession();const userId=sessionData.session?.user.id??null;
   if(!userId){cacheUserId.current=null;try{sessionStorage.removeItem(DEPOSIT_CACHE_KEY);}catch{}if(active){setError('Please sign in to create a deposit request.');setLoading(false);}return;}
   cacheUserId.current=userId;
+  const introKey='casino:deposit-intro-seen:v1';const showIntro=sessionStorage.getItem(introKey)!=='1';if(showIntro&&active)setLoading(true);
   const cached=readDepositCache();const hasCache=cached?.userId===userId;
-  if(hasCache&&active){setMethods(cached.methods??[]);setSelectedMethod(cached.selectedMethod??'');setAmount(cached.amount??'');setDeposits(cached.deposits??[]);setTurnovers(cached.turnovers??[]);setBalance(cached.balance??null);setLoading(false);}
+  if(hasCache&&active){setMethods(cached.methods??[]);setSelectedMethod(cached.selectedMethod??'');setAmount(cached.amount??'');setDeposits(cached.deposits??[]);setTurnovers(cached.turnovers??[]);setBalance(cached.balance??null);if(!showIntro)setLoading(false);}
   else if(active){setLoading(true);}
+  const introDelay=showIntro?new Promise<void>(resolve=>window.setTimeout(resolve,2900)):Promise.resolve();
   const [{data:config,error:configError},{data:history,error:historyError}]=await Promise.all([
    supabase.functions.invoke('deposit-player-api',{body:{action:'config'}}),
    supabase.functions.invoke('deposit-player-api',{body:{action:'history'}})
   ]);
+  await introDelay;if(showIntro)sessionStorage.setItem(introKey,'1');
   if(!active)return;
   if(configError||!config){if(!hasCache)setError(configError?.message??'Deposit methods are unavailable.');setLoading(false);return;}
   const nextMethods=(config.methods??[]) as Method[];
@@ -74,6 +77,7 @@ export default function DepositPage(){
  const {data:authListener}=supabase.auth.onAuthStateChange((_event,session)=>{if(!session){cacheUserId.current=null;try{sessionStorage.removeItem(DEPOSIT_CACHE_KEY);}catch{}}});
  return()=>{active=false;authListener.subscription.unsubscribe();};
  },[]);
+ if(loading)return <main className="deposit-page wallet-first-load"><div className="wallet-loading-content" role="status" aria-live="polite"><span className="wallet-loading-spinner" aria-hidden="true"/><strong>Loading</strong></div></main>;
  const wait=(ms:number)=>new Promise(resolve=>window.setTimeout(resolve,ms));
  const submit=async(e:React.FormEvent)=>{e.preventDefault();if(!selected||!validAmount||!receiverNumber||!validReference||sender.trim().length<5||submitting)return;setSubmitting(true);setSubmitStage('processing');setError('');setNotice('');const request=supabase.functions.invoke('deposit-player-api',{body:{action:'create',method_code:selected.code,amount:numericAmount,payment_reference:normalizedReference,sender_account:sender.trim(),idempotency_key:crypto.randomUUID()}});await wait(1900);setPaymentOpen(true);setSubmitStage('verifying');const [{data,error}]=await Promise.all([request,wait(2700)]);if(error||data?.error){setError(data?.error??error?.message??'Could not create deposit request. Please try again.');setPaymentOpen(false);setSubmitStage('idle');setSubmitting(false);return;}setSubmittedTransactionId(String(data?.transaction_id||''));setSubmitStage('success');setReference('');setSender('');await refresh();await wait(2100);router.push('/');};
  const cards:DepositMethod[]=methods.map(m=>{const key=METHOD_BRANDS[m.code.toLowerCase()]?'':m.name.toLowerCase().includes('bkash')?'bkash':m.name.toLowerCase().includes('nagad')?'nagad':m.name.toLowerCase().includes('rocket')?'rocket':m.name.toLowerCase().includes('upay')?'upay':'';const brand=METHOD_BRANDS[m.code.toLowerCase()]??METHOD_BRANDS[key];return {id:m.code,name:m.name,mark:brand?.mark??m.name,logoPath:brand?.logoPath??'',officialUrl:brand?.officialUrl??''};});
