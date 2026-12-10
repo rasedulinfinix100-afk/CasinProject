@@ -2125,3 +2125,9 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Supabase security issue scan found no new Promo Bonus SECURITY DEFINER privilege or mutable-search-path warnings. Remaining warnings are pre-existing: `public.rls_auto_enable()`, `public.deposit_prevent_ledger_mutation()`, and Auth leaked-password protection setting.
 - [x] Corrected Promo Bonus claim notification to use a null `action_url`, because the existing notifications table accepts HTTPS URLs only. The latest `promo_bonus_claim` definition preserves the wallet-ledger description and uses the existing `bonus_credit` entry type.
 - [x] GitHub Actions run #912 built and deployed the Player/Admin frontend successfully; latest migration/roadmap-only commits are queued for a final Pages build.
+
+
+### Withdrawal player-side lock visibility
+- [x] Updated `components/wallet/WithdrawalPage.tsx` to read the new Promo Bonus player turnover status alongside the existing Withdrawal history/config requests.
+- [x] Disable the Withdrawal submit action while any Deposit, Referral or Promo Bonus turnover is active/queued and show a clear turnover requirement notice; server-side new trigger remains the final enforcement.
+- [x] Keep existing Withdrawal Edge Function, withdrawal RPCs, deposit/referral turnover functions, amount calculations, hold and payout logic unchanged.
