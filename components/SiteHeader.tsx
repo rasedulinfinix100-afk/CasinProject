@@ -72,3 +72,56 @@ export default function SiteHeader() {
     </header>
   );
 }
+
+      <style jsx global>{`
+        html[data-theme-scope="player"] .site-header {
+          background: rgba(8, 13, 24, .96) !important;
+          border-bottom: 1px solid #29364B !important;
+          color: #F5F7FC !important;
+        }
+        html[data-theme-scope="player"] .site-header .brand,
+        html[data-theme-scope="player"] .site-header .brand > span:last-child {
+          color: #F5F7FC !important;
+        }
+        html[data-theme-scope="player"] .site-header .brand-mark {
+          background: #3563EB !important;
+          color: #F5F7FC !important;
+          border: 1px solid #64748B;
+          box-shadow: none !important;
+        }
+        html[data-theme-scope="player"] .site-header .brand-dot {
+          color: #F5F7FC !important;
+        }
+        html[data-theme-scope="player"] .site-header .balance-label {
+          color: #AAB5C7 !important;
+        }
+        html[data-theme-scope="player"] .site-header .header-balance strong {
+          color: #F5F7FC !important;
+        }
+        html[data-theme-scope="player"] .site-header .notification-button {
+          background: #151F31 !important;
+          color: #F5F7FC !important;
+          border: 1px solid #29364B !important;
+        }
+        html[data-theme-scope="player"] .site-header .notification-dot {
+          background: #3563EB !important;
+          border: 1px solid #F5F7FC;
+        }
+        html[data-theme-scope="player"] .site-header .button-primary {
+          background: #3563EB !important;
+          border-color: #3563EB !important;
+          color: #F5F7FC !important;
+          box-shadow: none !important;
+        }
+        html[data-theme-scope="player"] .site-header :is(.notification-button, .button-small):focus-visible {
+          outline: 2px solid #64748B !important;
+          outline-offset: 3px;
+        }
+        @media (max-width: 360px) {
+          html[data-theme-scope="player"] .site-header { gap: 8px; padding-left: 11px; padding-right: 11px; }
+          html[data-theme-scope="player"] .site-header .header-left { gap: 8px; }
+          html[data-theme-scope="player"] .site-header .brand { font-size: 14px; letter-spacing: 1px; }
+          html[data-theme-scope="player"] .site-header .brand-mark { width: 28px; height: 28px; }
+          html[data-theme-scope="player"] .site-header .header-balance strong { font-size: 14px; }
+        }
+      `}</style>
