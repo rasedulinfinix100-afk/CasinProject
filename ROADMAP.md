@@ -2695,3 +2695,13 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Corrected flight interpolation so the original lighter ray band transitions toward black and the original darker ray band transitions toward white.
 - [x] Waiting appearance, ray geometry and opacity remain unchanged; no extra glow or blur.
 - [ ] Verify Build/Deploy and owner Android review.
+
+
+## Aviator video motion calibration — 2026-12-10
+
+- [x] Calibrated radial visual to the reference: a gradual cool-blue center bloom behind the multiplier while the existing black/grey fan rays and their opacity remain unchanged.
+- [x] Separated aircraft movement from multiplier value. The plane now follows elapsed flight time along a low-to-high curved trajectory, eases into the upper-right envelope, and has subtle settling/bob movement.
+- [x] Red trail and translucent red area are drawn progressively along the same curved aircraft path.
+- [x] Slowed and separated the multiplier animation to match the video rather than forcing it to move at the aircraft's speed.
+- [ ] Verify GitHub Actions Build and Deploy and owner Android review.
+- **Scope:** Frontend animation only; no gameplay outcome, wallet, Supabase, SQL, Edge Functions or Bridge logic changed.
