@@ -170,7 +170,7 @@ Deno.serve(async (req: Request) => {
     : action === "refund" ? "refund" : null;
   if (!opType) return json({ error: "UNKNOWN_ACTION" }, 400);
   const requiredScope = opType === "bet_debit" ? "bet:debit"
-    : opType === "settlement_credit" ? "settlement:credit" : "bet:debit";
+    : opType === "settlement_credit" ? "settlement:credit" : "refund";
   if (!hasScope(game, requiredScope)) return json({ error: "SCOPE_DENIED" }, 403);
   const session = await authenticateSession(req, game.id);
   if (!session) return json({ error: "INVALID_OR_EXPIRED_SESSION" }, 401);
