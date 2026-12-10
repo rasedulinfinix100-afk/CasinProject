@@ -1758,3 +1758,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Removed shortcut link underlines in both normal and visited/interaction states; preserve navigation.
 - [ ] Verify every page visually in Android Chrome and refine any remaining component-specific exceptions.
 - [ ] Confirm production build and GitHub Pages deployment for this contrast pass.
+
+
+## Premium Light Mode Palette Rebuild — 2026-12-10
+- [x] Rebuild Light Mode with dedicated white/slate surfaces, high-contrast dark text, secondary/muted text, cyan-blue accent, and a separate solid button palette.
+- [x] Apply Light Mode-only overrides across Profile, Transactions, Referral, Deposit, Withdrawal, Submit Details, Notifications, Settings, and Admin surfaces, controls, tables and dialogs.
+- [x] Preserve existing Dark Mode CSS by gating the new palette and overrides exclusively behind `html[data-theme="light"]`; Dark remains the default and is not recolored by this pass.
+- [x] Keep Player and Admin display-mode preferences independent.
+- [ ] Verify all pages visually at Android mobile widths and correct any remaining component-specific contrast exceptions.
+- [ ] Confirm production build and GitHub Pages deployment for this palette rebuild.
