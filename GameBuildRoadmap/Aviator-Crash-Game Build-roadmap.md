@@ -36,13 +36,55 @@
 - Use targeted queries and event-driven updates where possible; avoid repeated polling that creates unnecessary database load or log volume.
 - This rule applies to both Supabase projects and all Aviator development, testing, Bridge integration and deployment work. Existing protected Project 1 objects and financial logic remain unchanged unless separately authorized.
 
+
+## Initial reference video observations — 2026-12-10
+
+**Source:** Owner-uploaded `VID_20261210_134447.mp4`.
+
+**Media facts:** 22.34 seconds; portrait mobile capture; 590 × 1280 video frame; approximately 36.43 frames/second. The browser chrome and Android status/navigation bars are visible in the recording and must not be mistaken for game UI.
+
+### Timestamped gameplay observations
+
+| Timestamp | Directly observed content |
+|---|---|
+| 00:00 | A round is already at its result state: red `FLEW AWAY!` text and red `1.03x` multiplier. |
+| 00:01–00:05 | A UFC/Aviator sponsor interstitial occupies the game stage; a horizontal progress indicator is visible. |
+| 00:08 | The red aircraft is near the lower-left starting area; both green Bet buttons appear visually dimmed. The exact reason/state is not proven by this clip alone. |
+| 00:10 | Live flight is visible; multiplier reads `1.05x`; a red curved trajectory begins behind the aircraft. |
+| 00:11 | Multiplier reads `1.13x`; the red path/filled area grows from the lower-left. |
+| 00:15 | Multiplier reads `1.61x`; aircraft has moved upward/right along the curve. |
+| 00:20 | Multiplier reads `2.43x`; aircraft is near the right side; a purple glow appears behind the multiplier. |
+| 00:21 | Result state: `FLEW AWAY!` and red `2.50x`. |
+| 00:22 | The recent-round history begins with the new `2.50x` result. |
+
+### Mobile UI structure observed
+
+1. A dark top game header: red Aviator wordmark at left, a dropdown/chevron control near the center, displayed balance `0.11 BDT`, menu icon and chat icon.
+2. A narrow horizontal recent-multiplier strip immediately below the header, using multiple text colors and an overflow control.
+3. A rounded game stage with a black radial-ray background, red aircraft, large central multiplier/result text, curved red flight line and shaded red area during flight, plus a small player-avatar/count area near the lower-right.
+4. Two vertically stacked betting cards. Each visibly has Bet/Auto tabs, a stake amount with minus/plus controls, quick amount chips labelled `100`, `200`, `500`, and `10,000`, and a large green `Bet 1.00 BDT` button. The second card has an additional small control at its upper-right.
+5. A lower results/feed section with `All Bets`, `Previous`, and `Top` tabs, participant/avatar information, bet count and `Total win BDT` summary.
+6. A pale bottom navigation strip with Home, a prominent central Plus button and a third navigation icon.
+
+### What this clip does not establish
+
+- It does not show the complete pre-round countdown or the exact moment betting opens/closes.
+- It does not show a user placing a bet, the user's own accepted-bet state, manual Cash Out, or the Cash Out success state.
+- It shows an Auto tab but does not demonstrate Auto Bet or Auto Cash Out configuration/behavior.
+- It does not provide desktop layout, sound behavior, full account/menu/chat flows, or enough evidence to determine exact pixel measurements, responsive breakpoints or animation easing.
+- The displayed balance and feed figures belong to the reference session; they are visual observations only and must never be reused as project financial data or test fixtures.
+
+**Implementation implications:** Treat this as the first mobile visual reference. Match the visible composition, two-slot structure, red flight visualization and crash/result presentation as the initial frontend target. Keep all game outcomes and wallet operations server-authoritative. Do not infer missing bet/cashout behavior from the static controls; record it after a suitable reference segment is provided.
+
+
 ## 1. Scope and owner-confirmed decisions
 
 - [x] Owner selected a high-fidelity, as-close-as-possible recreation of Aviator's visual design and gameplay flow rather than a loosely inspired generic crash game.
 - [x] Owner requested a dedicated game roadmap so a new ChatGPT conversation can resume work without relying on chat history.
 - [x] Dedicated roadmap location confirmed: `GameBuildRoadmap/Aviator-Crash-Game Build-roadmap.md`.
 - [x] The existing root `ROADMAP.md` is to be reserved for project structure, architecture, functions, integrations and technical documentation; day-to-day Aviator task progress belongs here.
-- [ ] Obtain/record reference screenshots or screen recording for exact measurements, responsive states, animations and control details before final visual implementation.
+- [x] Review the first owner-provided mobile reference video and record timestamped visual/gameplay observations in this roadmap.
+- [ ] Capture remaining states not present in the first clip (pre-round countdown, bet placement, manual Cash Out, Auto behavior) and desktop layout before final visual implementation.
 - [x] Define a video-review workflow: inspect key gameplay states, note timestamps, and preserve observations in this roadmap for continuity.
 - [ ] Confirm any game-specific details not yet stated by the owner (bet limits, currency display, round timings, autoplay limits, sound preferences and history depth) before treating them as fixed requirements.
 
@@ -129,7 +171,8 @@ The exact state names may be adjusted during implementation, but transitions, de
 
 ## 4. Visual and interaction implementation
 
-- [ ] Inspect reference game on mobile and desktop; capture all meaningful UI states.
+- [x] Review the initial mobile reference video and record the visible game states.
+- [ ] Inspect remaining mobile states and desktop layout; capture the missing interactions before final visual acceptance.
 - [ ] Review owner-provided reference video (if supplied and accessible), record timestamps and translate it into a written visual/interaction specification.
 - [ ] Create a visual specification: viewport dimensions, layout regions, spacing, typography, color samples, icon sizes and control dimensions.
 - [ ] Build the game page shell and responsive stage.
@@ -213,7 +256,7 @@ The game is not production-ready until visual/functional acceptance, registered-
 |---|---|---|
 | Owner's high-fidelity Aviator target | Confirmed | User confirmed on 2026-12-10 |
 | Dedicated roadmap | Created | This file |
-| Reference capture/specification | Pending | No reference assets captured in this work |
+| Reference capture/specification | In progress | Initial 22.34s mobile clip reviewed; missing bet/cashout/countdown and desktop states remain |
 | Game UI implementation | Not started | No game source files created |
 | Animation implementation | Not started | No game source files created |
 | Game engine | Not started | No Aviator round engine created |
@@ -276,3 +319,17 @@ Copy this block into the Work Log for each meaningful work batch:
 - Implementation summary: The descriptive filename is now the only file inside `GameBuildRoadmap/`. The root `ROADMAP.md` remains in place for overall project architecture and technical documentation; it is not a duplicate and must not be deleted.
 - Supabase changes: None. No Supabase queries, logs, SQL, Storage objects, tables, functions or deployments were used or changed.
 - Next exact step: Owner supplies the Aviator reference video for timestamped review.
+
+
+### 2026-12-10 — First owner-provided Aviator reference video reviewed
+- Status: Completed (initial reference review; visual specification remains in progress)
+- Scope authorized: Review the uploaded reference video and preserve observations for future development sessions.
+- Source reviewed: `VID_20261210_134447.mp4` (22.34s, 590 × 1280 portrait capture).
+- Files changed: `GameBuildRoadmap/Aviator-Crash-Game Build-roadmap.md`.
+- Implementation summary: Added timestamped observations from the initial result through sponsor interstitial, live flight, multiplier progression, 2.50x crash and history update. Documented the mobile header, multiplier strip, game stage, two betting slots, lower feed/tabs and bottom navigation, and explicitly listed interaction states not shown.
+- Tests executed: Video decoded and sampled across the timeline; representative frames visually inspected. No external reference or live site calls were made.
+- Test results: Initial mobile presentation and one flight/crash sequence recorded. Bet placement, manual cashout, Auto behavior, pre-round countdown and desktop UI remain unverified.
+- Supabase changes: None. No Supabase query, log query, SQL, table, function, Storage object, telemetry or deployment was used or changed.
+- Known issues / blockers: The short clip does not contain all interaction states needed for a full-fidelity build; visual dimensions and timings beyond the observed timestamps remain approximate.
+- Remaining work: Inspect one reference segment covering countdown, bet placement and manual cashout; inspect Auto behavior if it is part of the target; obtain desktop reference if desktop support is required.
+- Next exact step: Convert the recorded mobile layout into a component-level visual specification, then inspect the existing repository game routes/components before writing game UI code.
