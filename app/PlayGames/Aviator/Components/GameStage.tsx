@@ -5,9 +5,8 @@ const planeSrc = '/CasinProject/images/aviator-plane.svg';
 
 function flightPoint(progress: number) {
   const p = Math.max(0, Math.min(1, progress));
-  const eased = p * p * (3 - 2 * p);
   const x = 60 + p * 850;
-  const risingY = 430 - eased * 245;
+  const risingY = 430 - p * 245;
   const oscillationStart = 0.7;
   const amplitudeProgress = Math.max(0, Math.min(1, (p - oscillationStart) / 0.09));
   const smoothAmplitude = amplitudeProgress * amplitudeProgress * (3 - 2 * amplitudeProgress);
