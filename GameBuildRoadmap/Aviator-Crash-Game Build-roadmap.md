@@ -889,3 +889,13 @@ Copy this block into the Work Log for each meaningful work batch:
 - [ ] Verify GitHub Actions Build and Deploy.
 - [ ] Owner Android visual review pending to confirm the 10% tint and transition feel.
 - **Scope:** CSS presentation only; game logic, round timing, crash, bets/cashout, Supabase, SQL, Edge Functions, Bridge and wallet are unchanged.
+
+
+## Owner refinement — fixed low-opacity color and stable brightness (2026-12-10)
+
+- [x] Set the flight-ray layer to a fixed 6% opacity for the complete color cycle, applying the same opacity to both alternating ray colors.
+- [x] Remove saturation and brightness animation; animate hue only so the CSS does not intentionally darken or brighten the rays as flight progresses.
+- [x] Keep the 1.8-second opacity fade between the flight tint and monochrome waiting/crash state.
+- [ ] Verify GitHub Actions Build and Deploy.
+- [ ] Owner Android visual review pending to confirm the 6% tint is sufficiently subtle and the perceived brightness remains steady.
+- **Scope:** CSS presentation only; no gameplay, Supabase, SQL, Edge Functions, Bridge, wallet or financial logic changed.
