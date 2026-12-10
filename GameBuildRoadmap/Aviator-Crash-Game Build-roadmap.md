@@ -1055,3 +1055,19 @@ Copy this block into the Work Log for each meaningful work batch:
 - **Commits:** `16f81b58b986e6e144d38e548c7996ba80b12e9a` (smooth takeoff and launch anchor); `6c1f483c538402d6e01b5e49b285234bbff752f8` (no-scroll compact menu).
 - **Scope:** Aviator frontend animation and menu layout only. No game timing/outcome, bet, cashout, Supabase, SQL, Edge Function, Bridge, wallet or financial logic changed.
 - **Next exact step:** Confirm latest GitHub Pages deployment, then owner verifies that the plane stays at the lower-left launch point until countdown ends, takes off smoothly, and all menu controls are visible at once on Android.
+
+
+## Owner screenshot correction — gentle idle aircraft bob and uninterrupted takeoff — 2026-12-10
+
+- **Screenshot finding:** The aircraft was already positioned at the lower-left launch corner, but it was static while waiting. The previous waiting image and live-flight aircraft were separate conditional DOM nodes, so switching phases could restart rendering and create a visible size/position jolt.
+- [x] Remove the separate waiting-only aircraft image and render one persistent aircraft node for waiting, flying and crash phases.
+- [x] Keep its waiting position anchored to the exact initial flight point (x=60, y=478 in the stage coordinate system).
+- [x] Add a very subtle 3px up/down idle bob to the aircraft image.
+- [x] Keep the same bob animation continuously active through the waiting-to-flying phase transition so the aircraft does not remount, resize or snap when takeoff begins.
+- [x] Preserve the smoothstep flight trajectory so takeoff accelerates smoothly from zero initial velocity.
+- [x] Preserve aircraft dimensions, artwork, propeller, trail, crash and game logic.
+- [ ] Verify GitHub Actions Build/Deploy and owner Android recording review for the idle bob and seamless handoff.
+- **Files changed:** `app/PlayGames/Aviator/Components/GameStage.tsx`, `app/PlayGames/Aviator/Components/styles/aviator.css`, and this roadmap.
+- **Commits:** `6ef51b0d2af41e5d8144043b0e2728089491ce44` (single persistent aircraft node); `960dcf62f1588825b29e228312b65dc4400dc6d3` (gentle continuous bob).
+- **Scope:** Visual aircraft continuity only. No multiplier, crash outcome, bet/cashout, Supabase, SQL, Edge Function, Bridge, wallet or financial logic changed.
+- **Next exact step:** Confirm Build/Deploy, then owner checks the aircraft gently bobbing at the lower-left launch point and taking off from the same live position without a bump or scale change.
