@@ -16,6 +16,26 @@
 - `Aviator` identifies the target game, `Crash-Game` identifies the game genre, and `Build-roadmap` states that this document tracks implementation scope, progress, tests, blockers and next steps.
 - Keep this exact filename and path as the authoritative Aviator game progress document unless the owner explicitly requests another rename.
 
+
+## Reference video review and visual-memory workflow
+
+- The owner may provide a screen-recording/video of the reference Aviator game. Review the supplied video when the chat upload is accessible; if direct video playback is unavailable in the client or the file cannot be decoded, ask for a shorter clip or key screenshots rather than guessing.
+- Inspect the video in sequence and record useful timestamps and observations for: initial/loading screen, betting-open countdown, bet placement, plane takeoff, multiplier progression, manual/automatic cashout, crash, round result, history updates, and next-round transition.
+- Convert observations into a durable written UI/interaction specification in this roadmap: layout regions, colors, dimensions/relative proportions, typography, control states, animation timing, transitions, and responsive behavior. Record timestamps so implementation can return to the relevant moment without repeatedly reviewing the entire video.
+- Maintain a concise reference-observation log here so later chats can continue from the documented findings. Do not claim perfect visual fidelity for details that are not visible or measurable in the supplied reference.
+- Request only the minimum additional screenshot/clip needed to resolve a specific unclear state. Do not ask the owner to repeatedly resend already documented reference material.
+
+## Supabase logs, queries and storage minimization — mandatory rule
+
+- **Do not run unnecessary Supabase queries, log queries, polling, or diagnostic requests.** Before each request, identify the exact question it must answer and whether existing repository documentation or prior verified output already answers it.
+- Query Supabase logs only when a concrete error, failed test, or deployment issue requires those logs to diagnose. Limit the time range, function/project and result count to the smallest useful scope; avoid broad repeated log scans.
+- Do not create, persist, copy, or store verbose diagnostic logs, raw request/response dumps, duplicate event records, test spam, or unnecessary debug data in Supabase tables, Storage buckets, or other project storage.
+- Do not add logging tables, telemetry, analytics, or persistent debug records merely for convenience. Any persistent diagnostic storage requires a demonstrated need and explicit owner authorization.
+- Prefer local/test-run summaries and short, redacted findings in this roadmap. Never record secrets, access tokens, personal data, or full financial payloads here.
+- Keep production logging minimal and purposeful: record only operational/security events required to diagnose or audit real failures, with appropriate redaction and retention. Do not log every animation frame, multiplier tick, polling cycle, or routine UI event.
+- Use targeted queries and event-driven updates where possible; avoid repeated polling that creates unnecessary database load or log volume.
+- This rule applies to both Supabase projects and all Aviator development, testing, Bridge integration and deployment work. Existing protected Project 1 objects and financial logic remain unchanged unless separately authorized.
+
 ## 1. Scope and owner-confirmed decisions
 
 - [x] Owner selected a high-fidelity, as-close-as-possible recreation of Aviator's visual design and gameplay flow rather than a loosely inspired generic crash game.
@@ -23,6 +43,7 @@
 - [x] Dedicated roadmap location confirmed: `GameBuildRoadmap/Aviator-Crash-Game Build-roadmap.md`.
 - [x] The existing root `ROADMAP.md` is to be reserved for project structure, architecture, functions, integrations and technical documentation; day-to-day Aviator task progress belongs here.
 - [ ] Obtain/record reference screenshots or screen recording for exact measurements, responsive states, animations and control details before final visual implementation.
+- [x] Define a video-review workflow: inspect key gameplay states, note timestamps, and preserve observations in this roadmap for continuity.
 - [ ] Confirm any game-specific details not yet stated by the owner (bet limits, currency display, round timings, autoplay limits, sound preferences and history depth) before treating them as fixed requirements.
 
 ### Fidelity target
@@ -109,6 +130,7 @@ The exact state names may be adjusted during implementation, but transitions, de
 ## 4. Visual and interaction implementation
 
 - [ ] Inspect reference game on mobile and desktop; capture all meaningful UI states.
+- [ ] Review owner-provided reference video (if supplied and accessible), record timestamps and translate it into a written visual/interaction specification.
 - [ ] Create a visual specification: viewport dimensions, layout regions, spacing, typography, color samples, icon sizes and control dimensions.
 - [ ] Build the game page shell and responsive stage.
 - [ ] Build the plane and flight-path animation with stable frame timing.
@@ -230,3 +252,18 @@ Copy this block into the Work Log for each meaningful work batch:
 - Remaining work:
 - Next exact step:
 ```
+
+
+### 2026-12-10 — Video reference and Supabase storage/logging safeguards recorded
+- Status: Completed (documentation only)
+- Scope authorized: Add the owner's requested workflow and strict operational safeguard to the Aviator roadmap.
+- Files created/changed: `GameBuildRoadmap/Aviator-Crash-Game Build-roadmap.md`.
+- Implementation summary: Documented how to review owner-provided reference video, retain timestamped observations for future chats, and avoid asking for redundant reference material. Added mandatory rules against unnecessary Supabase/log queries, repeated polling, verbose diagnostic persistence, duplicate test records and unapproved logging/telemetry storage.
+- Tests executed: Re-fetched the current root roadmap, Universal Gaming Bridge documentation and this Aviator roadmap before editing; verified the target file and current SHA.
+- Test results: Documentation content updated; no Supabase request, SQL, table, function, Storage object, log query or deployment was performed.
+- Commit: Pending GitHub write result.
+- Deployment status: Not applicable.
+- Supabase changes: None.
+- Known issues / blockers: Video review depends on the uploaded file being accessible and supported in the chat session. If not, use selected screenshots or a shorter clip.
+- Remaining work: Owner to provide the reference video.
+- Next exact step: Review the supplied video and record timestamped design/behavior observations before implementation.
