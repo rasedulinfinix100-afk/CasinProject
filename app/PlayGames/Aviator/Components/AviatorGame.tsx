@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import AviatorHeader from './AviatorHeader';
 import RecentRounds from './RecentRounds';
 import GameStage from './GameStage';
@@ -19,6 +19,8 @@ export default function AviatorGame() {
   const [phase,setPhase]=useState<RoundPhase>('waiting');
   const [countdown,setCountdown]=useState(8);
   const [multiplier,setMultiplier]=useState(1);
+  const [flightElapsedMs,setFlightElapsedMs]=useState(0);
+  const flightStartedAt=useRef(0);
   const [crashAt,setCrashAt]=useState(2.5);
   const [slots,setSlots]=useState<BetSlotState[]>(initialSlots);
   const [history,setHistory]=useState<RoundHistoryItem[]>([{id:1,multiplier:1.42},{id:2,multiplier:2.18},{id:3,multiplier:1.09},{id:4,multiplier:4.72},{id:5,multiplier:1.67},{id:6,multiplier:8.23}]);
@@ -46,23 +48,25 @@ export default function AviatorGame() {
     const timer=window.setInterval(()=>{
       if(phase==='waiting'){
         setCountdown(value=>{
-          if(value<=1){setPhase('flying');setMultiplier(1);setCrashAt(Number((1.25+Math.random()*5.5).toFixed(2)));return 8;}
+          if(value<=1){flightStartedAt.current=performance.now();setFlightElapsedMs(0);setPhase('flying');setMultiplier(1);setCrashAt(Number((1.25+Math.random()*5.5).toFixed(2)));return 8;}
           return value-1;
         });
       } else if(phase==='flying'){
         const now = performance.now();
         const elapsedMs = Math.max(0, Math.min(100, now - previousFlightTick));
         previousFlightTick = now;
-        setMultiplier(value=>{
-          const next=value*Math.pow(1.0009,(elapsedMs/16)*3.84);
-          if(next>=crashAt){
-            setPhase('crashed');
-            setSlots(current=>current.map(slot=>slot.status==='active'?{...slot,status:'lost'}:slot));
-            setHistory(current=>[{id:Date.now(),multiplier:crashAt},...current].slice(0,12));
-            return crashAt;
-          }
-          return next;
-        });
+        const flightMs = Math.max(0, now - flightStartedAt.current);
+        setFlightElapsedMs(flightMs);
+        // Reference pace: the multiplier rises smoothly and more slowly than the aircraft's visible travel.
+        const next = Math.exp(0.085 * (flightMs / 1000));
+        if(next>=crashAt){
+          setPhase('crashed');
+          setSlots(current=>current.map(slot=>slot.status==='active'?{...slot,status:'lost'}:slot));
+          setHistory(current=>[{id:Date.now(),multiplier:crashAt},...current].slice(0,12));
+          setMultiplier(crashAt);
+        } else {
+          setMultiplier(next);
+        }
       } else {
         setPhase('waiting');setCountdown(8);
         setSlots(current=>current.map(slot=>slot.status==='lost'||slot.status==='cashed'?{...slot,status:'ready',cashoutAt:null,payout:0}:slot));
@@ -138,7 +142,7 @@ export default function AviatorGame() {
       <BetsFeed phase={phase} multiplier={multiplier}/>
       <div className="aviator-main">
         <RecentRounds items={history}/>
-        <GameStage phase={phase} multiplier={multiplier} countdown={countdown} crashAt={crashAt}/>
+        <GameStage phase={phase} multiplier={multiplier} countdown={countdown} crashAt={crashAt} flightElapsedMs={flightElapsedMs}/>
         <BettingPanel slots={slots} phase={phase} multiplier={multiplier} onAmountChange={changeAmount} onBet={placeBet} onCashout={cashout} onCancel={cancel}/>
         <div className="aviator-mobile-feed"><BetsFeed phase={phase} multiplier={multiplier}/></div>
         <div className="aviator-footer"><span>ROUND #{roundNumber}</span><span>DEMO MODE · NO REAL MONEY</span><button onClick={()=>setTutorial(true)}>HOW TO PLAY ?</button></div>
