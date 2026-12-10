@@ -1972,3 +1972,13 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Preserve meaningful transaction status distinctions, payment logo white plates, Player Light Mode, Admin theme, TransactionPage.tsx, tab/data loading behavior, filters, transaction history and turnover display. CSS-only; no Supabase, SQL, Edge Functions or financial logic changed.
 - [x] Re-fetch Transactions CSS and roadmap from `main` to verify the committed spacing and role-specific palette rules.
 - [ ] Verify actual mobile rendering on Android Chrome after deployment, including empty history, populated history, pending/processing/approved/rejected statuses, turnover summary and safe-area/footer spacing.
+
+
+## Player Transactions — Android Screenshot Palette Correction (2026-12-10)
+- [x] Recheck the owner-provided Android Chrome screenshots against the seven approved Player Dark Mode color roles.
+- [x] Correct the WALLET ACTIVITY kicker to Secondary Text `#AAB5C7` instead of the legacy gold accent.
+- [x] Correct the Transactions back-arrow icon to Main Text & Icons `#F5F7FC` instead of the legacy gold accent.
+- [x] Force the selected Deposit/Withdrawal tab to Card Surface `#151F31`, Main Text `#F5F7FC`, and Active Border `#64748B`; remove the legacy blue active-tab border/glow. Primary Blue `#3563EB` remains reserved for primary-action/icon emphasis.
+- [x] Apply the final overrides at the end of the Player Dark Mode Transactions stylesheet cascade; Player Light Mode and Admin theme remain untouched.
+- [x] CSS-only update to `components/wallet/TransactionsPage.css`; no TSX, tab behavior, transaction records, status handling, turnover, wallet, Supabase, SQL, Edge Function or financial logic changed.
+- [ ] Rebuild and verify the latest GitHub Pages deployment in Android Chrome; source-level correction is committed, but live visual confirmation is still pending.
