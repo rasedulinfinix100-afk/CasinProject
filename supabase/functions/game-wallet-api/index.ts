@@ -31,7 +31,7 @@ Deno.serve(async (req: Request) => {
   const externalEventId = body.external_event_id;
   const amountText = String(body.amount ?? "");
   const relatedBetLedgerId = body.related_bet_ledger_id == null ? null : body.related_bet_ledger_id;
-  const validAmount = /^(?:0|[1-9][0-9]{0,11})(?:\\.[0-9]{1,2})?$/.test(amountText);
+  const validAmount = /^(?:0|[1-9][0-9]{0,11})(?:\.[0-9]{1,2})?$/.test(amountText);
   const amount = validAmount ? Number(amountText) : NaN;
   if (!validUuid(gameIdInput) || !["bet_debit", "settlement_credit", "refund"].includes(operationType) ||
       typeof idempotencyKey !== "string" || idempotencyKey.length < 8 || idempotencyKey.length > 128 ||
