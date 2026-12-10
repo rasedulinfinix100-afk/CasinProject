@@ -2018,3 +2018,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Preserve the existing desktop Profile content padding at widths 700px and above: `22px 24px 32px`.
 - [x] CSS-only update to `components/profile/ProfilePage.css`; preserve Profile TSX, component behavior, auth/session, settings, navigation, Player Light Mode, Player Dark Mode palette, Admin theme and all backend/financial logic.
 - [ ] Verify the rendered Profile spacing on Android Chrome after the GitHub Pages deployment.
+
+
+## Player Profile — Centered, Scroll-Locked Dialogs & Placeholder Balance Removal (2026-12-10)
+- [x] Keep the Log out confirmation and Change Password dialogs fixed at the viewport center using a fixed full-screen backdrop and centered grid placement.
+- [x] Lock document scrolling while a Profile dialog is open, then restore the previous body overflow/overscroll styles when the dialog closes or unmounts.
+- [x] Prevent backdrop scrolling and dialog overflow; constrain dialog height to the viewport so the compact confirmation/password dialogs remain within the visible screen.
+- [x] Remove the Profile WalletOverview placeholder component from the page composition, including both “Total Balance” and “৳ —”; no balance source or financial behavior is added.
+- [x] Preserve logout, Supabase Auth password update, language selection, error handling, and all backend/session behavior. Frontend-only; no Supabase, SQL, schema, RLS, Edge Function or financial logic changed.
+- [ ] Verify both dialogs on Android Chrome at short and standard viewport heights, including open/close scroll restoration and keyboard interaction for Change Password.
