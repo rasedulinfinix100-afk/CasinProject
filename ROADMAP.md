@@ -2548,3 +2548,10 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Correct `supabase/UNIVERSAL_GAMING_BRIDGE.md` to reference the actual Project 1 migration filename: `20261210065215_game_wallet_api_atomic_v1.sql`.
 - [x] Mark the pre-`game-wallet-api` Critical Wallet Settlement Gate as **Historical / Superseded**, retain its historical context, and state the current API integration status and remaining game-registration/conformance-test gate.
 - [x] Documentation-only change: no Supabase SQL, database objects, Edge Function source, secrets, or deployments were changed.
+
+## Owner priority update — Aviator aircraft work paused (2026-12-10)
+
+- [x] Owner instruction: pause all Aviator aircraft artwork/propeller work for now; retain the current deployed implementation without further aircraft-related edits.
+- [x] Mark the aircraft-specific follow-up as **PAUSED**, not cancelled. Do not spend the next implementation cycle on aircraft artwork, propeller animation, aircraft positioning or aircraft-specific visual QA unless the owner explicitly resumes it.
+- [x] Confirmed the latest aircraft-related GitHub Pages workflow Run #1047 (commit `c12c9ae07e68283be680ad7128cd07668797fe8c`) completed successfully: Build SUCCESS and Deploy SUCCESS. This is deployment status only, not a new visual verification of the propeller correction.
+- [ ] Resume the remaining non-aircraft roadmap work in priority order, beginning with outstanding core account/profile and public-site verification gates, then Admin/notification and remaining UI/functional verification items. Preserve all existing Project 1 protection and Supabase minimization rules.
