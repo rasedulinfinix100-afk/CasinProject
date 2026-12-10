@@ -1,6 +1,6 @@
 # CasinProject — Master Roadmap
 
-Last reviewed: 2026-12-10 (Universal Gaming Bridge architecture and Project 2 shared-core/table-minimization principles owner-confirmed; implementation not started)
+Last reviewed: 2026-12-10 (Project 2 CasinProject-Gaming created and connection verified ACTIVE_HEALTHY; minimal logging/storage policy recorded)
 Repository: https://github.com/rasedulinfinix100-afk/CasinProject
 Primary branch: `main`
 
@@ -2364,10 +2364,28 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 **Current status:** The shared-core/table-minimization direction is confirmed; the actual table count, column definitions, relationships and final schema remain undecided and must be designed and reviewed before implementation. No SQL or database changes are authorized by this roadmap entry.
 
 
-## Project 2 Supabase Project Naming — Pending Owner Selection (2026-12-10)
+## Project 2 Supabase Project — Created and Connection Verified (2026-12-10)
 
-- [x] Confirm from the current roadmap review that Project 2 is described by its role as the separate **Gaming System**, but no exact Supabase dashboard project name, project reference or region has been selected/recorded.
-- [ ] Owner to select and confirm the exact Project 2 display name before project creation.
-- [ ] After creation, record the actual Supabase project reference and region in the appropriate protected project documentation; never record or expose secrets.
-- **Naming proposals only (not owner-approved names):** `CasinProject-Gaming`, `CasinProject-Gaming-System`, or `Casino-Gaming-Core`. Do not treat any proposal as the actual project name until the owner confirms it.
-- **Status:** No Supabase project was created, connected or configured as part of this naming review. No SQL, migration, table, function or database change was performed.
+- [x] Owner confirms the Project 2 Supabase project name: `CasinProject-Gaming`.
+- [x] Supabase connection/list-projects check confirms Project 2 is visible in the connected Supabase account.
+- [x] Verified project reference: `tvmzoquucfxtqddmftid`.
+- [x] Verified region: `ap-south-1`.
+- [x] Verified status: `ACTIVE_HEALTHY` (project details fetched successfully; ready for database tools).
+- [ ] Perform a separate, read-only initial audit of Project 2's existing database objects/settings before any migration or schema changes.
+- [ ] Obtain owner approval of the reviewed Project 2 schema before creating tables or running SQL.
+- **Status/scope:** Project existence and connectivity only were checked. No SQL, migration, table, column, function, configuration, log query or database mutation was performed during this connection check. Project 1 remains protected and unchanged.
+
+
+## Logging, Diagnostics & Storage-Minimization Policy (2026-12-10)
+
+### Owner-confirmed requirements
+
+- [x] Avoid unnecessary, noisy or repetitive application logs, database log records, diagnostic queries and log polling; the owner explicitly wants to prevent avoidable storage consumption and log growth.
+- [x] Do not run broad or repeated Supabase log queries when they are not required to answer a specific diagnostic question.
+- [x] Do not add verbose request/response dumps, repeated success logs, per-render/per-poll logs or high-volume debug traces to Edge Functions or game services.
+- [ ] Before implementing logging, define a concise event policy: retain only operationally useful warnings/errors, security events and essential financial/audit events, with correlation/reference IDs and minimal safe metadata.
+- [ ] Never log passwords, OTPs, access/session tokens, API keys, service-role keys, payment secrets or unnecessary personal data.
+- [ ] Prefer bounded retention, sampling/rate-limiting for repetitive non-critical diagnostics, and documented cleanup/retention settings where supported; do not disable essential security or financial auditability to save storage.
+- [ ] Keep application/database audit records distinct from Supabase platform diagnostic logs; verify actual retention and storage behavior before changing settings.
+- [ ] Query logs only for a defined issue and narrow time window; do not poll logs in a loop or use log queries as routine health checks.
+- **Status:** This policy is a design and operating requirement. No log settings, retention configuration, database objects or stored log records were changed by recording it.
