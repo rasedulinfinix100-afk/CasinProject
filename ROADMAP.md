@@ -2042,3 +2042,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Remove the shared `SiteFooter` from the Deposit page in both loading and loaded states, as requested; this does not remove the footer from other pages.
 - [x] Preserve Deposit method configuration, amount/bonus validation, receiver instructions, request submission, balance/history, Supabase calls, Edge Functions and all financial behavior. Frontend presentation only.
 - [ ] Verify logo proportions and absence of the bottom footer on Android Chrome after deployment, including all four methods and loading state.
+
+
+## Player Deposit — Final Logo Scale & Footer Deployment Root Cause (2026-12-10)
+- [x] Reduce payment logo image width from 88% to 72% of the white logo plate while retaining intrinsic image dimensions and `object-fit: contain`, giving each of the three method cards more horizontal breathing room.
+- [x] Remove the Deposit page's reserved 72px bottom-navigation spacing; retain only a small safe-area-aware page bottom inset.
+- [x] Confirm the shared `SiteFooter` was already removed from DepositPage.tsx. The reason it remained visible in the supplied screenshot was deployment, not a remaining footer import: the earlier TSX removal commit's GitHub Actions run was cancelled, while the CSS-only run completed. Recommit the footer-free route to trigger a fresh deployment.
+- [x] Keep the footer on other routes; DepositPage.tsx has no SiteFooter import or render in either loading or loaded state.
+- [x] Frontend-only presentation change; preserve Deposit method selection, logos/URLs, payment submission, balance, Supabase, Edge Functions and financial rules.
+- [ ] Verify successful deployment and inspect Android Chrome: logo scale, no Deposit bottom navigation, safe-area spacing and other routes' footer unchanged.
