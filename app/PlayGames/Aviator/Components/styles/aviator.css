@@ -975,38 +975,31 @@
   transition:width 1s linear!important;
 }
 
-/* Owner refinement: fixed 6% opacity for every flight-ray color; hue-only animation avoids brightness drift. */
+/* Owner correction: fixed 6% ray opacity; invert original monochrome rays progressively with flight progress. */
 .aviator-stage:before{
-  transition:opacity 1.8s ease-in-out!important;
+  transition:none!important;
 }
 .stage-flying.aviator-stage:before{
   background:repeating-conic-gradient(
     from 0deg at 0% 100%,
-    #ff4b69 0deg 7deg,
-    #172b4a 7deg 14deg
+    #050606 0deg 7deg,
+    #f5f5f5 7deg 14deg
   )!important;
   opacity:.06!important;
-  filter:hue-rotate(0deg);
-  animation:aviator-direct-ray-recolor 12s linear infinite;
-  transition:opacity 1.8s ease-in-out!important;
-  will-change:filter,opacity;
+  filter:invert(var(--ray-invert, 0));
+  animation:none!important;
+  transition:none!important;
+  will-change:filter;
 }
-@keyframes aviator-direct-ray-recolor{
-  0%{filter:hue-rotate(0deg)}
-  50%{filter:hue-rotate(180deg)}
-  100%{filter:hue-rotate(360deg)}
-}
-/* Waiting/crash retains the original monochrome rays and fades smoothly. */
+/* Outside flight, preserve the existing monochrome radial rays. */
 .aviator-stage:not(.stage-flying):before{
   animation:none!important;
   filter:none!important;
   opacity:.78!important;
-  transition:opacity 1.8s ease-in-out!important;
+  transition:none!important;
 }
 @media(prefers-reduced-motion:reduce){
   .stage-flying.aviator-stage:before{
-    animation:none!important;
-    filter:none!important;
-    opacity:.06!important;
+    filter:invert(var(--ray-invert, 0));
   }
 }
