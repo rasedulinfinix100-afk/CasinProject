@@ -831,3 +831,18 @@ Copy this block into the Work Log for each meaningful work batch:
 - [ ] Verify GitHub Actions Build and Deploy.
 - [ ] Owner must review a new Android recording to confirm speed, smoothness and aircraft/trail alignment under real device rendering. 60 updates/second is the intended foreground cadence, not a guarantee under mobile browser throttling.
 - **Safety boundary:** local demo visual/game loop only. No Supabase, SQL, Edge Function, Bridge, wallet or real-money operations changed.
+
+## Owner request — continuous countdown bar and constant faster flight speed (2026-12-10)
+
+### Countdown progress bar
+- [x] Keep the visible `Next round in Ns` label and integer-second countdown unchanged.
+- [x] Change the progress fill transition from 200 ms to a linear 1000 ms transition so each one-second countdown step fills continuously instead of jumping.
+
+### Flight speed consistency
+- [x] Increase the flight rate a further 25% from the previous 2x update (current multiplier growth exponent: 3.84 per 16 ms at nominal cadence).
+- [x] Base multiplier growth on measured elapsed time between game-loop ticks, capped at 100 ms per update to avoid a huge catch-up jump after a background-tab pause.
+- [x] Change aircraft/trail progress mapping to `ln(multiplier) / ln(crashAt)`. Since multiplier growth is exponential in elapsed time, this maps the visual path parameter approximately linearly to elapsed flight time, preventing the plane from appearing slow at take-off and accelerating sharply toward crash.
+- [x] Preserve the same shared flight coordinate for plane and trail, existing curve, crash threshold, waiting/crashed phases, bet/cashout and demo-credit behavior.
+- [ ] Verify Build and Deploy.
+- [ ] Owner Android recording review required to confirm the progress bar is continuous and aircraft speed looks even from take-off to crash. Browser scheduling can still throttle background tabs/mobile devices.
+- **Safety boundary:** frontend local demo only. No Supabase, SQL, Edge Functions, Bridge, wallet or real-money code changed.
