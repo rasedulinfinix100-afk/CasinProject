@@ -2519,13 +2519,13 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Re-read the latest main-branch roadmap before implementation.
 - [x] Re-audit Project 1 read-only: existing wallet_accounts, wallet_ledger, append-only ledger protection, unique ledger idempotency, non-negative balance constraint, existing Deposit Turnover and Promo Bonus Turnover processors.
 - [x] Confirm the 14 pre-existing Project 1 Edge Functions before implementation.
-- [x] Add only new Project 1 objects in migration `20261210150000_game_wallet_api_atomic_v1`: `game_wallet_clients`, `game_wallet_operations`, and server-only `game_wallet_apply_operation`.
+- [x] Add only new Project 1 objects in migration `20261210065215_game_wallet_api_atomic_v1`: `game_wallet_clients`, `game_wallet_operations`, and server-only `game_wallet_apply_operation`.
 - [x] Enable RLS and revoke anon/authenticated table/function access; grant only service_role access/execute.
 - [x] Implement atomic bet debit with wallet row lock, non-negative balance protection, and pending-withdrawal reservation awareness.
 - [x] Implement settlement credit linked to a successful bet debit; process existing Deposit and Promo Bonus turnover events transactionally.
 - [x] Implement full-stake refund only, disallowing refund after settlement or duplicate refund.
-- [x] Deploy new Project 1 Edge Function `game-wallet-api` (ACTIVE v1; verify_jwt=false with custom game-key + Bridge-session validation).
-- [x] Integrate Project 1 API with Project 2 Bridge through session-bound authorization callback; update the same Universal Bridge function (ACTIVE v5), no per-game Bridge function.
+- [x] Deploy new Project 1 Edge Function `game-wallet-api` (ACTIVE v2; verify_jwt=false with custom game-key + Bridge-session validation).
+- [x] Integrate Project 1 API with Project 2 Bridge through session-bound authorization callback; update the same Universal Bridge function (ACTIVE v7), no per-game Bridge function.
 - [x] Store only SHA-256 game-key hashes in Project 1 allowlist; never share Project 1 service-role key with Project 2.
 - [ ] Register each actual game key hash in both Project 1 `game_wallet_clients` and Project 2 `bridge_games` using the same game UUID before enabling money operations.
 - [ ] Run HTTP conformance tests with a registered test game and dedicated test account, including insufficient funds, replay/idempotency, duplicate event, bet debit, payout, refund and turnover completion. No live transaction was run in this implementation.
