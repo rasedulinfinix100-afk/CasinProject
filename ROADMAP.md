@@ -1820,3 +1820,20 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - Updated primary wallet actions, form submissions, referral controls, password controls, active tabs, selected payment-method tiles, transaction identifiers and input focus/placeholder colors.
 - Admin theme, payment-method logo artwork, semantic success/warning/error status colors, app logic, SQL, Edge Functions, Supabase projects and wallet/turnover rules were not changed.
 - Production build/deployment verification and visual confirmation on actual mobile pages remain required.
+
+
+## Obsidian Royale — Deep Player Color Audit & Palette Application (2026-12-10)
+- [x] Re-read the complete main branch recursive repository tree: 178 tracked files; GitHub reported truncated=false.
+- [x] Reviewed all 28 tracked CSS stylesheets, including shared/global styles, Player Profile, Deposit, Withdrawal, Transactions, Turnover, Referral, Notifications, payment-method cards and Admin styles.
+- [x] Inspected the root layout and DisplayModeProvider; confirmed Player/Admin display-mode preferences are stored separately and the theme scope is applied to the document root.
+- [x] Scanned App Router page wrappers and the visual React component files inspected during this pass for inline CSS color declarations; inspected UI components contain no inline hex/RGB color declarations. Existing dynamic inline widths remain layout-only.
+- [x] Identified the main source of palette drift: styles/global.css contained multiple accumulated, contradictory player theme override layers, while individual component stylesheets still carried older navy/cyan/teal and mixed legacy color values.
+- [x] Applied a final, centralized Player-only Obsidian Royale token layer in styles/global.css; it establishes coordinated Dark and Light palettes and overrides shared Player page surfaces, cards, text, inputs, primary actions, selected method tiles, focus states and semantic status colors.
+- [x] Dark palette: Obsidian #080D18, Midnight Surface #111B2B, Raised Surface #1A2940, Champagne Gold #D6B15E, Luminous Blue #426BFF, Emerald Success #22A879, primary text #F7F8FC, secondary text #B8C2D2.
+- [x] Light palette: Warm Ivory #F7F5EF, White Surface #FFFFFF, primary text #171B24, secondary text #48515D, Royal Blue #315BFF, Champagne Accent #9A722A, Emerald Success #167A55.
+- [x] Updated browser theme-color metadata to the new Dark Mode base #080D18.
+- [x] Kept the final palette layer scoped to data-theme-scope=player; Admin component styles and independent Admin display-mode preference were not recolored.
+- [x] Preserved payment logo artwork on white logo plates and retained existing component structure, responsive layout, state, handlers, API calls and business rules.
+- [x] No Supabase projects, SQL, migrations, Edge Functions, wallet/deposit/withdrawal/turnover logic or user data were accessed or changed during this color pass.
+- [ ] Run and inspect the production GitHub Actions build for the latest palette commits.
+- [ ] Visually verify every Player route in Android Chrome in both Dark and Light modes, including small screens, focus/hover/disabled states and payment method selection. Source-level review does not substitute for rendered-device verification.
