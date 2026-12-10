@@ -628,3 +628,138 @@ html[data-theme="light"] .display-mode-setting{background:#FFFFFF!important}
 html[data-theme="light"] .display-mode-options{background:#F1F5F9!important}
 html[data-theme="light"] .display-mode-options button{color:#526579!important}
 html[data-theme="light"] .display-mode-options button.active{background:#E2F1F6!important;color:#176783!important;border-color:#B8DCE8!important}
+
+
+/* Premium Light Mode: a separate white/slate/cyan palette.
+   All selectors are gated by data-theme=light so the existing Dark design is untouched. */
+html[data-theme="light"]{
+ color-scheme:light;
+ --lm-page:#F3F6FA;
+ --lm-surface:#FFFFFF;
+ --lm-surface-soft:#F7F9FC;
+ --lm-surface-muted:#EAF0F5;
+ --lm-border:#D7E0E9;
+ --lm-border-strong:#B9CCD9;
+ --lm-text:#172638;
+ --lm-text-secondary:#40566C;
+ --lm-muted:#64788D;
+ --lm-accent:#176783;
+ --lm-accent-soft:#E2F1F6;
+ --lm-button:#176783;
+ --lm-button-hover:#12566E;
+ --lm-button-text:#FFFFFF;
+ --lm-shadow:0 5px 18px rgba(25,45,65,.07);
+}
+html[data-theme="light"] body{background:var(--lm-page)!important;color:var(--lm-text)!important}
+html[data-theme="light"] :is(.profile-page,.transactions-page,.referral-page,.notice-page,.submit-details-page,.deposit-page,.withdraw-page,.admin-shell,.admin-main){
+ background:var(--lm-page)!important;color:var(--lm-text)!important;
+}
+html[data-theme="light"] :is(.profile-topbar,.transactions-topbar,.deposit-topbar,.admin-topbar,.admin-sidebar,.notice-top){
+ background:var(--lm-surface)!important;color:var(--lm-text)!important;border-color:var(--lm-border)!important;
+ box-shadow:0 2px 10px rgba(25,45,65,.035);
+}
+html[data-theme="light"] :is(.profile-topbar h1,.transactions-topbar h1,.deposit-topbar h1,.admin-topbar h1,.admin-brand,.notice-top h1){color:var(--lm-text)!important}
+html[data-theme="light"] :is(.profile-back,.transactions-back,.transactions-refresh,.deposit-back,.referral-header>button){
+ background:var(--lm-surface-muted)!important;color:var(--lm-accent)!important;border:1px solid var(--lm-border)!important;
+}
+html[data-theme="light"] :is(.player-card,.level-card,.wallet-actions,.account-shortcuts,.settings-group,.details-card,.transactions-list,.referral-panel,.deposit-panel,.withdraw-page .deposit-panel,.notice-card,.notice-toolbar,.admin-panel-card,.admin-metric-card,.adm-card,.anm-form,.anm-list,.adc-card,.withdraw-admin-settings,.withdraw-admin-table-wrap,.ref-admin-table-panel){
+ background:var(--lm-surface)!important;color:var(--lm-text)!important;border:1px solid var(--lm-border)!important;box-shadow:var(--lm-shadow)!important;
+}
+html[data-theme="light"] :is(.player-identity strong,.wallet-overview>strong,.transactions-heading h2,.transactions-list-head h3,.transaction-title-row>strong,.referral-header h1,.referral-panel h2,.referral-section-title h2,.details-heading h2,.details-form label,.admin-welcome h2,.admin-panel-heading h3,.adm-head h2,.anm-form h2,.anm-list h2,.adc-card h2){
+ color:var(--lm-text)!important;
+}
+html[data-theme="light"] :is(.player-identity span,.wallet-title,.transactions-heading p,.transactions-list-head>span,.transaction-main p,.transaction-main time,.transaction-reference,.transaction-reason,.referral-header p,.referral-balance-card span,.referral-balance-card small,.referral-muted,.referral-rate-row,.referral-history-row,.details-value-label,.details-privacy-note,.admin-topbar p,.admin-breadcrumb,.admin-footer,.admin-welcome p,.admin-panel-heading p,.adm-head p,.adm-footnote,.settings-row-detail,.notice-body p,.notice-body time){
+ color:var(--lm-muted)!important;
+}
+html[data-theme="light"] :is(.account-shortcut,.account-shortcut:link,.account-shortcut:visited,.account-shortcut:hover,.account-shortcut:active,.account-shortcut:focus){
+ color:var(--lm-text-secondary)!important;text-decoration:none!important;
+}
+html[data-theme="light"] .shortcut-icon,
+html[data-theme="light"] .settings-row-icon{color:var(--lm-accent)!important}
+html[data-theme="light"] :is(.wallet-icon,.player-avatar,.transaction-type-icon,.transactions-tab-icon,.transactions-empty-icon,.notice-icon){
+ background:var(--lm-accent-soft)!important;color:var(--lm-accent)!important;border-color:var(--lm-border-strong)!important;
+}
+html[data-theme="light"] .player-avatar svg{stroke:var(--lm-accent)!important}
+html[data-theme="light"] .transactions-tabs button{
+ background:var(--lm-surface)!important;color:var(--lm-text-secondary)!important;border:1px solid var(--lm-border)!important;
+}
+html[data-theme="light"] .transactions-tabs button.active{
+ background:var(--lm-accent-soft)!important;color:var(--lm-accent)!important;border-color:var(--lm-accent)!important;
+}
+html[data-theme="light"] .transaction-item{background:var(--lm-surface)!important;border-bottom:1px solid #E7EDF2!important}
+html[data-theme="light"] .transaction-amount,
+html[data-theme="light"] .transaction-reference-id,
+html[data-theme="light"] .referral-balance-card strong,
+html[data-theme="light"] .referral-section-title span,
+html[data-theme="light"] .referral-rate-row b,
+html[data-theme="light"] .referral-history-row strong{color:var(--lm-accent)!important}
+html[data-theme="light"] .referral-balance-card{
+ background:linear-gradient(135deg,#EAF4F8,#FFFFFF)!important;border:1px solid #C9DFE8!important;
+}
+html[data-theme="light"] :is(.referral-link-field,.referral-transfer-row input,.deposit-currency,.deposit-amount-field,.deposit-extra-field input,.deposit-instructions,.deposit-history,.deposit-payment-instructions){
+ background:var(--lm-surface-soft)!important;border:1px solid var(--lm-border)!important;color:var(--lm-text)!important;
+}
+html[data-theme="light"] .referral-link-field span{color:var(--lm-text-secondary)!important}
+html[data-theme="light"] .deposit-method-grid,
+html[data-theme="light"] .withdraw-page .deposit-method-grid{
+ background:var(--lm-surface-muted)!important;border:1px solid var(--lm-border)!important;
+}
+html[data-theme="light"] :is(.deposit-page .deposit-method-card,.withdraw-page .deposit-method-card){
+ background:linear-gradient(155deg,#FFFFFF,#F0F5F9)!important;color:var(--lm-text-secondary)!important;border:1px solid var(--lm-border)!important;
+}
+html[data-theme="light"] :is(.deposit-page .deposit-method-card.selected,.withdraw-page .deposit-method-card.selected){
+ background:var(--lm-accent-soft)!important;color:var(--lm-accent)!important;border:1.5px solid var(--lm-accent)!important;
+}
+html[data-theme="light"] :is(.deposit-method-mark,.withdraw-page .deposit-method-mark){background:#FFFFFF!important}
+html[data-theme="light"] :is(.deposit-method-name,.withdraw-page .deposit-method-name){color:var(--lm-text-secondary)!important}
+html[data-theme="light"] :is(.deposit-section-label,.deposit-amount-heading,.deposit-currency-row,.deposit-content,.deposit-amount-help,.deposit-guidelines,.deposit-guidelines ol,.deposit-instructions p,.deposit-history>p,.deposit-extra-field){
+ color:var(--lm-text-secondary)!important;
+}
+html[data-theme="light"] :is(.deposit-page .deposit-amount-field input,.deposit-page .deposit-amount-field input[type=number],.deposit-extra-field input,.deposit-panel input,.deposit-panel textarea,.deposit-panel select,.withdraw-page input){
+ background:var(--lm-surface-soft)!important;color:var(--lm-text)!important;border-color:var(--lm-border)!important;
+}
+html[data-theme="light"] .deposit-page .deposit-amount-field input{background:transparent!important}
+html[data-theme="light"] :is(.deposit-guidelines,.deposit-notice,.withdraw-policy-alert,.deposit-receiver-list){
+ background:#EFF6FA!important;border:1px solid #D4E7EF!important;color:var(--lm-text-secondary)!important;
+}
+html[data-theme="light"] :is(.deposit-page .deposit-submit,.withdraw-page .deposit-submit,.referral-primary,.referral-link-field button,.details-submit,.button-primary,.button-submit,.admin-page-content button:not(.admin-side-link):not(.admin-display-mode-options button):not(.display-mode-options button),.admin-display-mode-options button.active,.display-mode-options button.active){
+ background:var(--lm-button)!important;color:var(--lm-button-text)!important;border-color:var(--lm-button)!important;box-shadow:0 3px 9px rgba(23,103,131,.16)!important;
+}
+html[data-theme="light"] :is(.deposit-page .deposit-submit,.withdraw-page .deposit-submit,.referral-primary,.referral-link-field button,.details-submit,.button-primary,.button-submit):hover{
+ background:var(--lm-button-hover)!important;
+}
+html[data-theme="light"] :is(.deposit-page .deposit-presets button,.withdraw-page .deposit-presets button,.withdraw-page .withdraw-presets button){
+ background:var(--lm-surface-soft)!important;color:var(--lm-text-secondary)!important;border:1px solid var(--lm-border)!important;
+}
+html[data-theme="light"] :is(.deposit-page .deposit-presets button.active,.withdraw-page .deposit-presets button.active,.withdraw-page .withdraw-presets button.active){
+ background:var(--lm-accent-soft)!important;color:var(--lm-accent)!important;border-color:var(--lm-accent)!important;
+}
+html[data-theme="light"] :is(.deposit-bonus-link,.deposit-bonus-link span){color:var(--lm-accent)!important}
+html[data-theme="light"] :is(.details-value-field,.details-form input:disabled){
+ background:var(--lm-surface-muted)!important;border-color:var(--lm-border)!important;
+}
+html[data-theme="light"] .details-value-field strong{color:#40566C!important}
+html[data-theme="light"] .details-verified{color:var(--lm-accent)!important}
+html[data-theme="light"] .details-verified svg{fill:var(--lm-accent)!important}
+html[data-theme="light"] .details-verified svg path:last-child{stroke:#FFFFFF!important}
+html[data-theme="light"] :is(.settings-row,.display-mode-setting){background:var(--lm-surface)!important;color:var(--lm-text)!important;border-color:#E5EBF0!important}
+html[data-theme="light"] :is(.settings-row-title,.settings-row strong,.display-mode-setting-copy strong){color:var(--lm-text)!important}
+html[data-theme="light"] :is(.settings-row-detail,.display-mode-setting-copy small){color:var(--lm-muted)!important}
+html[data-theme="light"] :is(.display-mode-options,.admin-display-mode-options){background:var(--lm-surface-muted)!important;border-color:var(--lm-border)!important}
+html[data-theme="light"] :is(.display-mode-options button,.admin-display-mode-options button){background:transparent!important;color:var(--lm-text-secondary)!important}
+html[data-theme="light"] :is(.display-mode-options button.active,.admin-display-mode-options button.active){background:var(--lm-accent-soft)!important;color:var(--lm-accent)!important;border-color:var(--lm-border-strong)!important}
+html[data-theme="light"] :is(input,textarea,select,.password-dialog-input,.adm-filters input,.adm-filters select,.adc-settings input,.adc-method-form input,.adc-method-form textarea,.anm-form input,.anm-form textarea,.anm-form select){
+ background:var(--lm-surface-soft)!important;color:var(--lm-text)!important;border-color:var(--lm-border)!important;
+}
+html[data-theme="light"] input::placeholder,
+html[data-theme="light"] textarea::placeholder{color:#8192A4!important;opacity:1}
+html[data-theme="light"] :is(.admin-side-link,.admin-exit-link){color:var(--lm-text-secondary)!important}
+html[data-theme="light"] .admin-side-link.active{background:var(--lm-accent-soft)!important;color:var(--lm-accent)!important;border-color:var(--lm-border-strong)!important}
+html[data-theme="light"] :is(.admin-access-card,.admin-display-mode){background:var(--lm-surface-soft)!important;border-color:var(--lm-border)!important}
+html[data-theme="light"] .admin-access-card b{color:var(--lm-text)!important}
+html[data-theme="light"] .admin-display-mode strong{color:var(--lm-text)!important}
+html[data-theme="light"] :is(.admin-table-wrap,.adm-table-wrap,.withdraw-admin-table-wrap,.ref-admin-table-wrap){background:var(--lm-surface)!important}
+html[data-theme="light"] :is(.admin-table-wrap th,.adm-table-wrap th,.withdraw-admin-table-wrap th,.ref-admin-table-wrap th){background:var(--lm-surface-muted)!important;color:var(--lm-text-secondary)!important;border-color:var(--lm-border)!important}
+html[data-theme="light"] :is(.admin-table-wrap td,.adm-table-wrap td,.withdraw-admin-table-wrap td,.ref-admin-table-wrap td){color:var(--lm-text-secondary)!important;border-color:#E5EBF0!important}
+html[data-theme="light"] :is(.logout-dialog,.withdraw-review-modal,.adm-reject-modal){background:#FFFFFF!important;color:var(--lm-text)!important;border-color:var(--lm-border)!important}
+html[data-theme="light"] :is(.logout-dialog h2,.withdraw-review-modal h2,.adm-reject-modal h2){color:var(--lm-text)!important}
