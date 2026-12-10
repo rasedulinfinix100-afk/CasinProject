@@ -89,8 +89,9 @@ Deno.serve(async (req: Request) => {
       bridge_version: BRIDGE_VERSION,
       contract_version: "1.0.0",
       status: "operational",
-      wallet_adapter: "unavailable",
-      money_operations_enabled: false,
+      wallet_adapter: "game-wallet-api",
+      money_operations_enabled: true,
+      game_registration_required: true,
     });
   }
 
