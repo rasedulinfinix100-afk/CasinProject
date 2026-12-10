@@ -2075,3 +2075,44 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Match the final Deposit white logo plate dimensions (88% width, 32px height) and logo image limits (58% width, 20px height), centered with `object-fit: contain` to preserve intrinsic proportions and breathing room on all sides.
 - [x] Preserve existing Withdrawal method order, logo sources, selection/check state, account/amount controls, validation, request submission, history, turnover/withdrawal restrictions, session/cache behavior and footer. CSS-only; no Supabase, SQL, Edge Functions, wallet or financial logic changed.
 - [ ] Verify Deposit/Withdrawal grid and logo parity in Android Chrome after GitHub Pages deployment.
+
+
+## Promo Bonus System — Initial Implementation & Safety Audit (2026-12-10)
+
+### Owner-approved rules
+- [x] Turnover multiplier is configured separately for every Promo Code by Main Admin.
+- [x] Promo Code expiry is configured by Main Admin for each code.
+- [x] Each user can claim each Promo Code only once.
+- [x] Main Admin controls fixed bonus amount, maximum total claims, start/expiry and Active/Disabled status.
+
+### Read-only architecture audit completed before implementation
+- [x] Confirmed the only connected Supabase project is Central User System `fvoufgrczbtjryguyekk` (ACTIVE_HEALTHY, PostgreSQL 17). No Gaming/Financial Project 2 is connected or created.
+- [x] Audited the existing Main Wallet, append-only `wallet_ledger`, deposit-turnover queue, withdrawal request triggers, existing Deposit/Withdrawal/Main Admin role records, and deployed Edge Function inventory.
+- [x] Confirmed `wallet_ledger.entry_type` already permits `bonus_credit`; Promo Bonus credits use this existing allowed type with `reference_type='promo_bonus'` and a unique idempotency key. No existing ledger constraint or function was replaced.
+- [x] Confirmed current withdrawal creation deducts from the Main Wallet and uses existing withdrawal triggers. Promo turnover is enforced with a new isolated BEFORE INSERT / status-transition trigger; existing Withdrawal Edge Function and RPC definitions remain unchanged.
+- [x] Existing Main Admin authorization requires both active `deposit_admin_roles.main_admin` and `withdrawal_admin_roles.main_admin` assignments; the new Promo Bonus controls use the same dual-role rule.
+
+### New database objects — additive migrations only
+- [x] `supabase/migrations/20261210101500_create_promo_bonus_system.sql`: creates isolated Promo Code, claim, turnover, turnover-event and admin-audit tables; RLS enabled and client-role table access revoked.
+- [x] Adds isolated service-role-only RPCs for Main Admin create/update/list/claim-history/audit, player claim/status, and game-settlement net-loss turnover processing.
+- [x] Adds `private.promo_bonus_withdrawal_guard()` and trigger `promo_bonus_withdrawal_turnover_guard` on `withdrawal_requests`; active/queued Promo Bonus turnover blocks new withdrawals and approval transitions. Existing withdrawal functions were not edited.
+- [x] `supabase/migrations/20261210102000_lock_down_promo_bonus_trigger.sql`: explicitly revokes direct anon/authenticated execution of the new trigger function.
+- [x] Both additive migrations successfully applied to Supabase Project `fvoufgrczbtjryguyekk`.
+
+### New Edge Function
+- [x] `supabase/functions/promo-bonus-api/index.ts`: separate Edge Function; verifies user sessions, verifies Main Admin role for all admin actions, handles player claim/status and Admin create/update/list/claims/audit.
+- [x] Edge Function deployed as `promo-bonus-api` version 1; existing Edge Functions were not redeployed or overwritten.
+- [x] Includes a separate secret-protected `process_turnover_event` action for trusted future game settlement calls; requires `PROMO_BONUS_INTERNAL_SECRET` to be configured before use.
+
+### New frontend paths
+- [x] `app/User/Bonus/page.tsx` → `components/bonus/BonusClaimPage.tsx` + `components/bonus/BonusClaimPage.css`; compact single-form Promo Code claim UI.
+- [x] `app/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Promo-Bonus/page.tsx` → `components/bonus/AdminPromoBonus.tsx` + `components/bonus/AdminPromoBonus.css`.
+- [x] Added Promo Bonus navigation entry to `components/admin/AdminSidebar.tsx`.
+- [x] Added a dedicated `requirePromoBonusAdmin` access gate to `components/admin/AdminShell.tsx`; it uses the new Edge Function's Main Admin check.
+
+### Important remaining integration / verification
+- [ ] No game settlement Edge Function or game engine is currently present in this repository. The new net-loss turnover RPC is ready, but actual settled-game events must be connected to `promo_bonus_process_turnover_event` before users can complete Promo Bonus turnover by playing. Do not fake or manually fabricate game settlements.
+- [ ] Configure `PROMO_BONUS_INTERNAL_SECRET` for the trusted game-settlement caller before enabling that integration.
+- [ ] Complete GitHub Pages build/deployment and browser test of Player Bonus and Admin Promo Bonus pages.
+- [ ] Test valid/invalid/expired/disabled code, per-user duplicate claim, global claim limit concurrency, Main Wallet ledger credit, notification, admin role denial, turnover queue progression, and withdrawal lock/release.
+- [ ] Verify Supabase security issues after the new trigger function permission lockdown; no existing financial/auth function is to be edited as part of this feature.
