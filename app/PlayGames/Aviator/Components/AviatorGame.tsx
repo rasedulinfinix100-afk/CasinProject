@@ -29,7 +29,7 @@ export default function AviatorGame() {
   const roundNumber=useMemo(()=>history.length+1,[history.length]);
 
   useEffect(()=>{
-    const intervalMs = phase === 'waiting' ? 1000 : phase === 'crashed' ? 1500 : 250;
+    const intervalMs = phase === 'waiting' ? 1000 : phase === 'crashed' ? 1500 : 16;
     const timer=window.setInterval(()=>{
       if(phase==='waiting'){
         setCountdown(value=>{
@@ -38,7 +38,7 @@ export default function AviatorGame() {
         });
       } else if(phase==='flying'){
         setMultiplier(value=>{
-          const next=value*Math.pow(1.0009,24);
+          const next=value*Math.pow(1.0009,3.072);
           if(next>=crashAt){
             setPhase('crashed');
             setSlots(current=>current.map(slot=>slot.status==='active'?{...slot,status:'lost'}:slot));
