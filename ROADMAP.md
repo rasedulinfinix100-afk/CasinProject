@@ -1,6 +1,6 @@
 # CasinProject — Master Roadmap
 
-Last reviewed: 2026-12-10 (3-minute withdrawal hold and backend verification flow implemented; browser and latest Pages deployment verification pending)
+Last reviewed: 2026-12-10 (Support Ticket system implemented; backend security verified; final Pages build and browser QA pending)
 Repository: https://github.com/rasedulinfinix100-afk/CasinProject
 Primary branch: `main`
 
@@ -2158,3 +2158,41 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Re-deployed only the isolated `promo-bonus-api` Edge Function as version 2. No existing Deposit, Withdrawal, Referral, Auth or wallet functions were redeployed or changed.
 - [ ] Verify invalid alphabetic code and numeric code on Android Chrome; confirm the modal appears and no wallet credit is created.
 - [ ] Verify valid, duplicate, expired and disabled Promo Code outcomes remain correct after deployment.
+
+
+## Support Ticket System — Player Conversations & Main Admin Management (2026-12-10)
+
+### Owner-approved scope
+- [x] Add the player support route at `/Support-trick/`; sign-in is required.
+- [x] No screenshot, image, file-upload or attachment control is included.
+- [x] Player submits a category, subject and written description; the server derives Game ID, phone and email from the authenticated account/profile and stores an immutable identity snapshot on the ticket.
+- [x] Generate a unique human-readable `SUP-YYYYMMDD-XXXXXX` ticket reference.
+- [x] Support multiple player/admin messages in the same ticket, preserving sender role and timestamps.
+- [x] Player can view ticket history and continue conversations; replying to a Resolved ticket reopens it as Under Review.
+- [x] Closed tickets reject both player and Admin replies; Admin can set status, priority and assign only an active Main Admin.
+- [x] Main Admin can search by Ticket ID or Game ID, filter by status/category, review the conversation and activity history, reply, change status/priority and assign.
+- [x] Add Support shortcut to the player Profile and Support Management entry to the Admin sidebar.
+
+### Frontend files
+- [x] `app/Support-trick/page.tsx`
+- [x] `components/support/SupportPage.tsx` and `SupportPage.css`
+- [x] `app/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Support-management/page.tsx`
+- [x] `components/admin/SupportManagement.tsx` and `SupportManagement.css`
+- [x] Extend `components/admin/AdminShell.tsx` with a dedicated Support Main Admin access check; preserve the existing Main Admin dual-role verification.
+- [x] Add the Support Management navigation entry in `components/admin/AdminSidebar.tsx`.
+
+### Isolated database and Edge Function
+- [x] Additive migration: `supabase/migrations/20261210090000_create_support_ticket_system.sql`.
+- [x] Create isolated `support_tickets`, `support_messages` and `support_ticket_events` tables with indexes and RLS enabled.
+- [x] Revoke direct table privileges from `anon` and `authenticated`; grant the new tables to `service_role` only.
+- [x] Verify all three tables exist, RLS is enabled, and anon/authenticated SELECT privileges are false.
+- [x] New isolated Edge Function source: `supabase/functions/support-ticket-api/index.ts`.
+- [x] Deploy only `support-ticket-api`; current deployed version is 4, ACTIVE. The function performs explicit Supabase Auth token verification and server-side Main Admin checks. Supabase gateway JWT verification is disabled because the function validates the bearer token itself.
+- [x] Create notifications for new tickets, player replies, Admin replies and status changes using the existing notifications table; no changes to `notification-api`.
+- [x] Keep all existing Auth, Deposit, Withdrawal, Referral, Promo Bonus, Wallet and financial Edge Functions unchanged.
+
+### Verification still required
+- [ ] Latest GitHub Pages workflow must complete successfully for the latest `main` commit; inspect the exported Support routes and deployment artifact.
+- [ ] Browser-test signed-out redirect, signed-in player profile identity, ticket creation, ticket list, repeated two-way messages, resolved-ticket reopening, closed-ticket lock, notification delivery and unauthorized Admin denial.
+- [ ] Browser-test Main Admin filters, assignment, priority/status changes and activity history.
+- [ ] Confirm live URLs on Android Chrome after Pages deployment. Do not treat source inspection or a successful build as proof of live browser behavior.
