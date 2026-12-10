@@ -15,11 +15,11 @@ Primary branch: `main`
 - The only currently identified Supabase project is the owner's existing Central User System: `fvoufgrczbtjryguyekk`.
 - Current priority: complete and verify User Profile, identity, Game ID, signup/login, session and account-management functions using the existing Supabase project and its existing approved functions.
 - Supabase Project 2 is the separate Gaming System. The owner intends to create it shortly; it does not exist as a connected/verified project in the current repository context as of this roadmap update.
-- Project 1 (`fvoufgrczbtjryguyekk`) is the protected Central User System and remains the authoritative owner of user identity/profile/authentication and the existing central-user data. **Do not modify Project 1** for Project 2 or Bridge work under the current owner instruction.
+- Project 1 (`fvoufgrczbtjryguyekk`) remains the authoritative owner of user identity/profile/authentication and the central wallet/ledger. Existing Project 1 objects remain protected; only the narrowly scoped, newly authorized `game-wallet-api` adapter and its additive private-to-service-role support objects are permitted under the owner authorization recorded on 2026-12-10. Do not edit or replace existing Project 1 functions or financial logic.
 - Project 2 will own gaming infrastructure and game-specific data. Every current and future game must use one shared, game-agnostic Universal Gaming Bridge contract/service; do not create a separate bridge implementation per game.
 - The Universal Gaming Bridge is a required shared integration layer between Project 2 games and Project 1's approved server-side capabilities. Project 2 games must never directly access or mutate Project 1 tables, wallet records or ledger.
 - The owner explicitly requested a reusable architecture that can support many future games (including dozens or hundreds) without redesigning or rewriting the Bridge for each game. New games must integrate through a versioned, documented standard contract and game registration/configuration, not custom wallet/auth logic.
-- **Project 1 protection is absolute under the current instruction:** no SQL, migration, schema/RLS/policy, table, trigger, RPC, Edge Function, secret, configuration, deployment, data or financial-logic changes in Project 1. If read-only audit finds no suitable existing Project 1 server-side API for a required operation, stop and explain the limitation; request a separate explicit, narrowly scoped exception before proposing any Project 1 change. Never silently work around this rule.
+- **Project 1 protection remains the default:** do not modify any existing Project 1 table, trigger, policy, RPC, Edge Function, secret, configuration, deployment, data or financial logic. The owner granted one explicit narrow exception on 2026-12-10: add a separate `game-wallet-api` Edge Function plus its new isolated support table(s)/RPC only. Existing Auth/Profile/Deposit/Withdrawal/Admin/Referral/Support functions must remain byte-for-byte untouched. No Project 1 service-role key may be shared with Project 2.
 - Project 2 creation, connection, configuration, migrations, functions and Bridge implementation each require the owner's explicit authorization. The current architecture decision does not itself authorize execution.
 - Existing financial/deposit objects and functions currently observed in Project 1 are legacy/current-state artifacts. Their presence does not make Project 1 the intended owner of future Gaming/Financial functionality. Do not modify, migrate, delete, redeploy or extend them as part of the current Profile work.
 - Never expose Supabase secret/service-role keys in browser code or client-side environment variables.
@@ -2510,3 +2510,25 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Runtime HTTP/conformance tests against a registered game and the real-money wallet lifecycle have not been completed. No game has been registered; do not label the financial Bridge production-ready.
 
 **Accurate status:** The single reusable Project 2 Universal Bridge core is deployed and version-controlled. It is ready for future game registration/session integration and safely rejects money movement until the protected Project 1 central-wallet interface exists. Full real-money settlement is not complete, and Project 1 remains untouched.
+
+
+## Isolated Project 1 Game Wallet API — Owner-Authorized Implementation (2026-12-10)
+
+**Scope authorization:** The owner explicitly authorized a separate Project 1 `game-wallet-api` without modifying or replacing any existing Project 1 function. This narrow exception supersedes earlier absolute no-change notes only for the new adapter and its additive support objects.
+
+- [x] Re-read the latest main-branch roadmap before implementation.
+- [x] Re-audit Project 1 read-only: existing wallet_accounts, wallet_ledger, append-only ledger protection, unique ledger idempotency, non-negative balance constraint, existing Deposit Turnover and Promo Bonus Turnover processors.
+- [x] Confirm the 14 pre-existing Project 1 Edge Functions before implementation.
+- [x] Add only new Project 1 objects in migration `20261210150000_game_wallet_api_atomic_v1`: `game_wallet_clients`, `game_wallet_operations`, and server-only `game_wallet_apply_operation`.
+- [x] Enable RLS and revoke anon/authenticated table/function access; grant only service_role access/execute.
+- [x] Implement atomic bet debit with wallet row lock, non-negative balance protection, and pending-withdrawal reservation awareness.
+- [x] Implement settlement credit linked to a successful bet debit; process existing Deposit and Promo Bonus turnover events transactionally.
+- [x] Implement full-stake refund only, disallowing refund after settlement or duplicate refund.
+- [x] Deploy new Project 1 Edge Function `game-wallet-api` (ACTIVE v1; verify_jwt=false with custom game-key + Bridge-session validation).
+- [x] Integrate Project 1 API with Project 2 Bridge through session-bound authorization callback; update the same Universal Bridge function (ACTIVE v5), no per-game Bridge function.
+- [x] Store only SHA-256 game-key hashes in Project 1 allowlist; never share Project 1 service-role key with Project 2.
+- [ ] Register each actual game key hash in both Project 1 `game_wallet_clients` and Project 2 `bridge_games` using the same game UUID before enabling money operations.
+- [ ] Run HTTP conformance tests with a registered test game and dedicated test account, including insufficient funds, replay/idempotency, duplicate event, bet debit, payout, refund and turnover completion. No live transaction was run in this implementation.
+- [ ] Verify game lifecycle end-to-end before marking real-money game play production-ready.
+
+**Verified status:** The isolated Project 1 API and additive migration are deployed/applied; the same Project 2 Universal Bridge is updated to call it. Existing Project 1 Edge Functions were not modified. No game is registered yet, so no live game wallet transaction can be tested and production readiness is not claimed.
