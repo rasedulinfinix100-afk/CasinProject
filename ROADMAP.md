@@ -2625,3 +2625,13 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - Retained the 1.8-second fade between flight color and monochrome waiting/crash appearance.
 - Detailed implementation and pending Android visual verification are recorded in `GameBuildRoadmap/Aviator-Crash-Game Build-roadmap.md`.
 - CSS-only change; no gameplay, Supabase, SQL, Edge Functions, Bridge, wallet or financial logic changed.
+
+
+## Aviator radial ray inversion correction (2026-12-10)
+
+- Removed the previous hue-cycling animation.
+- Kept the original monochrome radial rays and fixed the flying layer at 6% opacity from the first flying frame, preventing an opacity transition from the waiting-state value from causing an initial dark flash.
+- Connected ray inversion to normalized flight progress: dark rays progressively lighten toward white while light rays darken toward black from take-off to crash.
+- Waiting and crashed phases retain the original monochrome rays.
+- Details and pending Android verification are recorded in `GameBuildRoadmap/Aviator-Crash-Game Build-roadmap.md`.
+- Presentation-only change; no gameplay, Supabase, SQL, Edge Functions, Bridge, wallet or financial logic changed.
