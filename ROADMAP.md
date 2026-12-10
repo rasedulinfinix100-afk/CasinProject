@@ -1802,3 +1802,11 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - Set primary action buttons to blue `#1F51FF` with white text and hover blue `#1743E8`.
 - Scope remains limited to player Light Mode; Dark Mode and Admin Mode are unchanged.
 - Verify production build/deployment and inspect the supplied page screenshots for any remaining component-specific contrast issues.
+
+
+## Permanent Player Theme Color Palette
+- Player Dark Mode (default): primary text `#FFFFFF`, secondary text `#F2F3F4`, primary buttons `#1F51FF` (hover `#1743E8`).
+- Player Light Mode remains enabled: primary text `#000000`, secondary text `#2A3439`, primary buttons `#1F51FF`.
+- Previous cyan/teal player text and primary button palette is superseded by these values.
+- Changes are scoped to player themes; Admin Mode and application/business logic remain unchanged.
+- Validate production build/deployment and review the user's page-by-page screenshots for any component-specific exceptions.
