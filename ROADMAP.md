@@ -2635,3 +2635,13 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - Waiting and crashed phases retain the original monochrome rays.
 - Details and pending Android verification are recorded in `GameBuildRoadmap/Aviator-Crash-Game Build-roadmap.md`.
 - Presentation-only change; no gameplay, Supabase, SQL, Edge Functions, Bridge, wallet or financial logic changed.
+
+
+## Aviator radial-ray glow and smooth-flow refinement (2026-12-10)
+
+- Increased the flight radial-ray opacity to a fixed 8%.
+- Registered the numeric flight-progress CSS property and added a short linear interpolation so black/white inversion flows smoothly rather than stepping between render updates.
+- Added a restrained blurred screen-blend layer to softly glow whichever radial bands are currently white/light.
+- Hue animation remains removed; waiting and crashed phases retain the original monochrome rays.
+- Detailed changes and pending Android visual verification are recorded in `GameBuildRoadmap/Aviator-Crash-Game Build-roadmap.md`.
+- Presentation-only change; no gameplay, Supabase, SQL, Edge Functions, Bridge, wallet or financial logic changed.
