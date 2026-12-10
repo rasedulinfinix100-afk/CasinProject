@@ -2645,3 +2645,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - Hue animation remains removed; waiting and crashed phases retain the original monochrome rays.
 - Detailed changes and pending Android visual verification are recorded in `GameBuildRoadmap/Aviator-Crash-Game Build-roadmap.md`.
 - Presentation-only change; no gameplay, Supabase, SQL, Edge Functions, Bridge, wallet or financial logic changed.
+
+
+## Aviator radial-ray waiting-state restoration — 2026-12-10
+
+- [x] Restore the subdued original dark monochrome radial background during waiting and after crash; the high-contrast white/black treatment is now flight-only.
+- [x] Keep the 8% inversion and soft white-ray glow restricted to the flying phase.
+- [x] Interpolate the registered flight-progress property itself at 100ms so inversion follows render updates smoothly.
+- [ ] Verify GitHub Actions Build and Deploy and review the owner’s Android screenshot.
+- **Scope:** CSS presentation only; no game logic, Supabase, SQL, Edge Functions, Bridge, wallet or financial logic changed.
