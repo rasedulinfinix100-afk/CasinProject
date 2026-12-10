@@ -1875,3 +1875,10 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - This is a centralized stylesheet override, not a claim that every individual component stylesheet or TSX file has been individually rewritten. The previous review covered 28 CSS stylesheets and representative TSX components; a complete repository-wide TSX audit still needs a reliable full file-tree inventory and per-file review.
 - No Supabase project, SQL, Edge Function, wallet, deposit, withdrawal, turnover, or financial logic was changed.
 - Build/deploy and live visual verification remain pending.
+
+
+## Login Page — Midnight Royale Palette Alignment (2026-12-10)
+- [x] Update only `components/LoginPage.tsx` with the approved Player palette: background `#080D18`, card `#151F31`, primary `#3563EB`, text/icons `#F5F7FC`, active border `#64748B`, normal border `#29364B`, and secondary text `#AAB5C7`.
+- [x] Scope the new styling to the Login form; leave Signup markup and styles, authentication behavior, routing, APIs, Supabase and financial logic unchanged.
+- [x] Re-fetch the committed Login component and verify all seven palette values are present.
+- [ ] Run the production build and visually verify Login on Android/mobile; deployment verification remains pending.
