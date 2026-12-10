@@ -17,7 +17,7 @@ function flightPoint(progress: number) {
 }
 
 export default function GameStage({ phase, multiplier, countdown, crashAt }: Props) {
-  const progress = Math.max(0, Math.min(1, (multiplier - 1) / Math.max(0.01, crashAt - 1)));
+  const progress = Math.max(0, Math.min(1, Math.log(Math.max(1, multiplier)) / Math.max(0.0001, Math.log(Math.max(1.01, crashAt)))));
   const pointCount = Math.max(2, Math.ceil(progress * 100));
   const points = Array.from({ length: pointCount + 1 }, (_, index) => flightPoint(progress * index / pointCount));
   const first = points[0];
