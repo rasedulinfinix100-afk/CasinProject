@@ -339,3 +339,20 @@ html[data-theme="dark"][data-theme-scope="player"] .transaction-status.processin
 html[data-theme="dark"][data-theme-scope="player"] .transactions-page-loading{
   color:#AAB5C7 !important;
 }
+
+
+/* Android screenshot follow-up — enforce the approved semantic colors at the end of the cascade. */
+html[data-theme="dark"][data-theme-scope="player"] .transactions-kicker{
+  color:#AAB5C7 !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .transactions-back{
+  color:#F5F7FC !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .transactions-tabs button.active,
+html[data-theme="dark"][data-theme-scope="player"] .transactions-tabs button[aria-selected="true"]{
+  background:#151F31 !important;
+  color:#F5F7FC !important;
+  border-color:#64748B !important;
+  box-shadow:none !important;
+  outline-color:#64748B !important;
+}
