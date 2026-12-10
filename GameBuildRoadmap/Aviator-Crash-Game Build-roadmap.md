@@ -779,3 +779,13 @@ Copy this block into the Work Log for each meaningful work batch:
 - [ ] Verify the new screenshot after the Build and Deploy run completes.
 - [ ] Owner confirmation of final UI dimensions remains pending.
 - **Scope:** CSS-only visual refinement; no aircraft artwork, gameplay behavior, wallet, Supabase, SQL or Edge Function changes.
+
+## Owner request — increase Bet 1 and Bet 2 card height by 10% (2026-12-10)
+
+- Owner clarified that the two outer betting cards (Bet 1 and Bet 2), not the green action buttons, should each become approximately 10% thicker/taller.
+- [x] Increased only vertical padding for both betting cards; card width and internal two-column arrangement remain unchanged.
+- [x] Applied responsive vertical spacing for narrow mobile and 521–820 CSS-pixel Android Desktop-site layouts.
+- [x] Preserved the prior 82px narrow-mobile / 108px desktop-site green action-button height and the +10% game-stage height.
+- [ ] Verify Build and Deploy for this card-height update.
+- [ ] Owner visual confirmation pending.
+- **Scope:** CSS-only; no aircraft artwork, game behavior, wallet, Supabase, SQL or Edge Function changes.
