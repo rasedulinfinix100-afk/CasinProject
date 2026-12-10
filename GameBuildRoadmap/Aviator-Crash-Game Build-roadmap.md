@@ -720,3 +720,13 @@ Copy this block into the Work Log for each meaningful work batch:
 - [ ] Review on Android after deployment; check color contrast and readability in both bright and dim environments.
 - **Paused scope:** no aircraft artwork/propeller work resumed.
 - **Backend boundary:** no Supabase, SQL, Edge Function, wallet, Bridge or real-money logic changed.
+
+## Owner clarification — match supplied real-game visual skin (2026-12-10)
+
+- Owner clarified that the reference game's visual treatment should be followed directly, not recolored to preserve the project's previous navy/blue palette.
+- [x] Override the Aviator page skin toward the reference's near-black/charcoal surfaces, dark rounded bet panels, charcoal amount/preset controls, vivid flat green primary Bet button, and gray selected tabs.
+- [x] Keep the existing content hierarchy, readable sizing, two independent demo slots and all game logic unchanged.
+- [x] Do not resume aircraft artwork or propeller work; aircraft scope remains paused.
+- [ ] Verify the visual result on the owner's Android screenshot after the matching CSS deployment succeeds.
+- [ ] Compare exact control/background colors and corner shapes against the supplied reference image; adjust only after owner review.
+- **Backend boundary:** no Supabase, SQL, Edge Function, wallet, Bridge or real-money changes.
