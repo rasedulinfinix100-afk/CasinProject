@@ -1,9 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" role="img" aria-label="Red Aviator-style airplane">
 <defs>
  <linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff2947"/><stop offset="1" stop-color="#c9002b"/></linearGradient>
- <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-</defs>
-<g fill="url(#red)" stroke="#ff3452" stroke-width="5" stroke-linejoin="round" filter="url(#glow)">
+ </defs>
+<g fill="url(#red)" stroke="#ff3452" stroke-width="5" stroke-linejoin="round">
  <path d="M48 246 Q76 220 118 224 L190 246 L263 238 L334 163 Q359 137 402 145 L636 229 L770 185 Q817 169 861 181 L892 198 L861 222 Q829 240 779 244 L330 322 L294 342 L303 309 L210 322 L225 296 L143 292 L91 314 L107 279 L50 270 Z"/>
  <path d="M298 242 L410 90 Q431 64 470 79 L661 178 L614 212 L378 270 Z"/>
  <path d="M356 284 L490 337 L803 274 Q839 267 861 247 L871 231 L888 245 Q867 284 819 296 L409 365 L350 337 Z"/>
