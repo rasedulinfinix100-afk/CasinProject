@@ -2067,3 +2067,11 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Set the logo image to max 58% width and 20px height, preserving intrinsic proportions with `object-fit: contain`; apply the same compact sizing on narrow mobile screens.
 - [x] Preserve the three-column grid, method-card size, names, selection state, logo URLs and Deposit behavior. CSS-only; no backend or financial logic changed.
 - [ ] Verify the updated logo and plate proportions in Android Chrome after deployment.
+
+
+## Player Withdrawal — Match Deposit Three-Column Grid & Logo Sizing (2026-12-10)
+- [x] Change Withdrawal payment-method grid to three columns per row, including narrow screens at 320px and below.
+- [x] Match Deposit method-card geometry: card min-height, padding, gaps, grid spacing and borders.
+- [x] Match the final Deposit white logo plate dimensions (88% width, 32px height) and logo image limits (58% width, 20px height), centered with `object-fit: contain` to preserve intrinsic proportions and breathing room on all sides.
+- [x] Preserve existing Withdrawal method order, logo sources, selection/check state, account/amount controls, validation, request submission, history, turnover/withdrawal restrictions, session/cache behavior and footer. CSS-only; no Supabase, SQL, Edge Functions, wallet or financial logic changed.
+- [ ] Verify Deposit/Withdrawal grid and logo parity in Android Chrome after GitHub Pages deployment.
