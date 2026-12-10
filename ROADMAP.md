@@ -2679,3 +2679,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Removed the experimental inversion, opacity and glow/blur overrides; no further radial changes are planned without explicit owner authorization.
 - [ ] Verify GitHub Actions Build and Deploy.
 - **Scope:** Aviator CSS only; no gameplay or backend/financial logic changed.
+
+
+## Aviator menu and video-matched radial behavior — 2026-12-10
+
+- [x] Implemented the video-referenced Aviator menu with demo profile/avatar, Sound/Music/Animation switches, and six menu destinations.
+- [x] Added outside-click/Escape close behavior and a mobile-friendly dark overlay panel.
+- [x] Added flight-progress-driven monochrome radial color interpolation while preserving original radial opacity and ray geometry; no extra blur/glow or opacity boost.
+- [ ] Verify GitHub Actions Build and Deploy and owner Android review.
+- **Scope:** Aviator frontend only; no Supabase, SQL, Edge Functions, Bridge, wallet or settlement logic changed.
