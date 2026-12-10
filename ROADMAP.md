@@ -2654,3 +2654,11 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Interpolate the registered flight-progress property itself at 100ms so inversion follows render updates smoothly.
 - [ ] Verify GitHub Actions Build and Deploy and review the owner’s Android screenshot.
 - **Scope:** CSS presentation only; no game logic, Supabase, SQL, Edge Functions, Bridge, wallet or financial logic changed.
+
+
+## Aviator ray-glow strength correction — 2026-12-10
+
+- [x] Corrected the owner screenshot feedback: reduced the companion glow from a broad 5px / 22% haze to a minimal 1.25px / 7% glow, preserving crisp original ray edges.
+- [x] Glow remains tied to the progress-inverted light ray bands and is shown only during flight; the 8% primary ray opacity and waiting/crash monochrome state remain unchanged.
+- [ ] Verify GitHub Actions Build and Deploy and owner Android visual review.
+- **Scope:** CSS presentation only; no game or backend/financial logic changed.
