@@ -1837,3 +1837,32 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] No Supabase projects, SQL, migrations, Edge Functions, wallet/deposit/withdrawal/turnover logic or user data were accessed or changed during this color pass.
 - [ ] Run and inspect the production GitHub Actions build for the latest palette commits.
 - [ ] Visually verify every Player route in Android Chrome in both Dark and Light modes, including small screens, focus/hover/disabled states and payment method selection. Source-level review does not substitute for rendered-device verification.
+
+
+## Obsidian Royale — Full Color Audit & Player Palette Alignment (2026-12-10)
+
+### Audit scope completed
+- Reviewed the repository tree (complete, not truncated) and identified 28 CSS stylesheets plus App Router page wrappers and UI component TSX files.
+- Inspected all 28 CSS stylesheets: 9 Admin stylesheets, 1 notification stylesheet, 10 profile stylesheets, 2 referral stylesheets, 5 wallet stylesheets, and the global stylesheet.
+- Checked representative Player TSX components for inline hex colors and inline style color declarations, including Deposit/Withdrawal, DepositMethodCard, Profile, Notification, Referral, AdminShell, DisplayModeProvider, Login, Signup, LandingPage, and root layout. No inline hex color declarations were found in the inspected Player components.
+- Confirmed DisplayModeProvider keeps Player and Admin preferences separate and applies data-theme-scope independently.
+- Audit found legacy hard-coded palette values and multiple historical token families in the global stylesheet and component styles. The previous Player-only palette override did not remap all legacy shared token names; this pass maps the legacy --bg, --panel, --accent, --cp-* and --lm-* tokens to Obsidian Royale within Player scope.
+- Admin CSS retains its separate existing dark navy/cyan palette; no Admin stylesheet was recolored.
+
+### Palette selected and applied
+**Player Dark:** Background #080D18; Surface #111B2B; Raised #1A2940; Champagne Gold #D6B15E; Royal Blue #426BFF; Text #F7F8FC; Muted #B8C2D2; Success #22A879.
+
+**Player Light:** Background #F7F5EF; Surface #FFFFFF; Raised #F0EEE7; Royal Blue #315BFF; Champagne Gold #9A722A; Text #171B24; Muted #48515D; Success #167A55.
+
+### Applied in this pass
+- Added Player-scoped legacy token remapping and component surface alignment to styles/global.css.
+- Preserved the independent Admin theme scope.
+- Preserved white backgrounds behind payment logo artwork.
+- No Supabase SQL, Edge Functions, wallet rules, deposit/withdrawal processing, turnover logic, payment method configuration, or user data were changed.
+
+### Remaining verification (do not mark complete until checked)
+- Run the production build and GitHub Pages deployment for this latest commit.
+- Inspect the deployed Player routes in Android Chrome in both Dark and Light modes: Home, Login, Signup, Profile, Submit Details, Deposit, Withdrawal, Transactions, Turnover, Notifications, and Referral.
+- Inspect Admin routes separately in Admin Dark and Light modes to confirm the Admin palette remains unchanged.
+- Specifically verify payment method tiles/logos, selected states, disabled states, modal surfaces, status colors, form contrast, and compact layout at mobile width.
+- Visual browser verification is not claimed by this source audit alone.
