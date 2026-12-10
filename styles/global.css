@@ -1529,3 +1529,68 @@ html[data-theme-scope="player"] :where(
   outline: 2px solid var(--or-gold) !important;
   outline-offset: 3px;
 }
+
+
+/* Obsidian Royale audit pass: align legacy shared tokens with the selected palette.
+   This keeps older page/component rules on the same tokens without touching Admin. */
+html[data-theme-scope="player"] {
+  --bg: var(--or-bg);
+  --panel: var(--or-surface);
+  --panel2: var(--or-raised);
+  --panel3: var(--or-soft);
+  --surface: var(--or-surface);
+  --accent: var(--or-gold);
+  --accent2: var(--or-blue);
+  --accent-strong: var(--or-blue);
+  --accent-deep: var(--or-blue-hover);
+  --muted: var(--or-muted);
+  --text: var(--or-text);
+  --cp-bg: var(--or-bg);
+  --cp-surface: var(--or-surface);
+  --cp-surface-raised: var(--or-raised);
+  --cp-surface-soft: var(--or-soft);
+  --cp-border: var(--or-border);
+  --cp-border-strong: var(--or-border-strong);
+  --cp-text: var(--or-text);
+  --cp-muted: var(--or-muted);
+  --cp-subtle: var(--or-subtle);
+  --cp-accent: var(--or-gold);
+  --cp-accent-bright: var(--or-blue);
+  --cp-accent-deep: var(--or-blue-hover);
+  --cp-success: var(--or-success);
+  --lm-page: var(--or-bg);
+  --lm-surface: var(--or-surface);
+  --lm-surface-soft: var(--or-soft);
+  --lm-surface-muted: var(--or-raised);
+  --lm-border: var(--or-border);
+  --lm-border-strong: var(--or-border-strong);
+  --lm-text: var(--or-text);
+  --lm-text-secondary: var(--or-muted);
+  --lm-muted: var(--or-subtle);
+  --lm-accent: var(--or-gold);
+  --lm-button: var(--or-blue);
+  --lm-button-hover: var(--or-blue-hover);
+  --lm-button-text: #FFFFFF;
+}
+html[data-theme-scope="player"] :is(
+  .profile-page,.transactions-page,.referral-page,.notice-page,
+  .submit-details-page,.deposit-page,.withdraw-page,.turnover-page,
+  .landing-page,.auth-layout,.not-found-page
+) { background-color: var(--or-bg) !important; color: var(--or-text) !important; }
+html[data-theme-scope="player"] :is(
+  .profile-page [class*="card"],.profile-page [class*="panel"],
+  .transactions-page [class*="card"],.transactions-page [class*="panel"],
+  .referral-page [class*="card"],.referral-page [class*="panel"],
+  .notice-page [class*="card"],.notice-page [class*="panel"],
+  .submit-details-page [class*="card"],.submit-details-page [class*="panel"],
+  .turnover-page [class*="card"],.turnover-page [class*="panel"]
+) {
+  border-color: var(--or-border);
+}
+html[data-theme-scope="player"] :is(
+  .deposit-page .deposit-method-card,.withdraw-page .deposit-method-card
+) { color: var(--or-text) !important; }
+html[data-theme-scope="player"] :is(
+  .deposit-page .deposit-method-mark,.withdraw-page .deposit-method-mark,
+  .deposit-page .deposit-method-mark img,.withdraw-page .deposit-method-mark img
+) { background-color: #FFFFFF !important; }
