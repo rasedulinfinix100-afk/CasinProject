@@ -1882,3 +1882,10 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Scope the new styling to the Login form; leave Signup markup and styles, authentication behavior, routing, APIs, Supabase and financial logic unchanged.
 - [x] Re-fetch the committed Login component and verify all seven palette values are present.
 - [ ] Run the production build and visually verify Login on Android/mobile; deployment verification remains pending.
+
+
+## Signup Page — Midnight Royale Palette Alignment (2026-12-10)
+- [x] Update only `components/SignupPage.tsx` with the approved Player palette: background `#080D18`, card `#151F31`, primary `#3563EB`, text/icons `#F5F7FC`, active border `#64748B`, normal border `#29364B`, and secondary text `#AAB5C7`.
+- [x] Scope the styling to the Signup form, including phone prefix, inputs, submit button, notices and Game ID result; Login styling and registration/authentication behavior remain unchanged.
+- [x] Re-fetch the committed Signup component and verify all seven palette values are present.
+- [ ] Run the production build and visually verify Signup on Android/mobile; deployment verification remains pending.
