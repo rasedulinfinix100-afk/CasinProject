@@ -123,7 +123,10 @@ Deno.serve(async (req: Request) => {
         if (statuses.includes(String(body.status ?? ""))) q = q.eq("status", String(body.status));
         if (categories.includes(String(body.category ?? ""))) q = q.eq("category", String(body.category));
         const search = String(body.search ?? "").trim().slice(0, 100);
-        if (search) q = q.or(`ticket_id.ilike.%${search.replace(/[,%()]/g,"") }%,game_id.ilike.%${search.replace(/[,%()]/g,"") }%`);
+        if (search) {
+          const term = search.replace(/[,%()]/g, "");
+          q = q.or(`ticket_id.ilike.%${term}%,game_id.ilike.%${term}%`);
+        }
         const { data, error } = await q;
         if (error) throw error;
         return reply({ tickets: data ?? [] }, 200, origin);
