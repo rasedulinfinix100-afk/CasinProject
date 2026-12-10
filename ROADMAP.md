@@ -1785,3 +1785,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Kept white text on solid primary buttons and preserved distinct readable semantic colors for approved, pending, rejected, warning, and active states.
 - [x] Scoped the contrast pass to Player Light Mode only; Admin Mode and Dark Mode are unchanged. No application logic or Supabase behavior changed.
 - [ ] Confirm production build and GitHub Pages deployment, then visually verify all player routes on Android Chrome.
+
+
+## Player Light Mode — White / Black / Charcoal Palette — 2026-12-10
+- [x] Replace the previous blue-tinted Light Mode palette with clean white surfaces (#FFFFFF).
+- [x] Set primary text to pure black (#000000) and secondary/muted text to charcoal (#2A3439).
+- [x] Update player cards, forms, navigation controls, inputs, and primary buttons to match the new palette while retaining readable white text on dark buttons.
+- [x] Keep changes scoped to Player Light Mode; Dark Mode, Admin Mode, and all application/financial logic remain unchanged.
+- [ ] Verify production build and GitHub Pages deployment.
+- [ ] Visually review the supplied page screenshots and adjust any component-specific contrast issues.
