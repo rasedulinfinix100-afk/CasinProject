@@ -858,3 +858,29 @@
   .slot-action{min-height:76px!important;font-size:17px!important}
   .slot-action small{font-size:12px!important}
 }
+
+/* Final owner-requested button height + slight UI zoom refinement — 2026-12-10 */
+@media (min-width:521px) and (max-width:820px){
+  .aviator-layout{padding:10px!important;gap:8px!important}
+  .aviator-main{gap:8px!important}
+  .aviator-recent{height:40px!important}
+  .aviator-stage{height:clamp(270px,48vw,340px)!important;min-height:270px!important}
+  .stage-multiplier{font-size:clamp(64px,10vw,82px)!important}
+  .slot-top{margin-bottom:7px!important}
+  .slot-amount{height:46px!important}
+  .slot-amount>button{width:28px!important;height:28px!important;flex-basis:28px!important}
+  .slot-amount strong{font-size:17px!important}
+  .slot-presets{margin-top:5px!important;gap:4px!important}
+  .slot-presets button{height:23px!important;font-size:11px!important}
+  .slot-action{min-height:0!important;height:100%!important;max-height:145px!important;border-radius:24px!important;font-size:22px!important}
+  .slot-action small{font-size:16px!important}
+  .bet-slot{padding:9px!important}
+  .slot-controls{gap:9px!important}
+}
+@media(max-width:520px){
+  .slot-action{min-height:0!important;max-height:118px!important}
+  .slot-amount strong{font-size:16px!important}
+  .slot-presets button{height:26px!important;font-size:10px!important}
+  .aviator-brand{font-size:21px!important}
+  .stage-multiplier{font-size:clamp(50px,14vw,64px)!important}
+}
