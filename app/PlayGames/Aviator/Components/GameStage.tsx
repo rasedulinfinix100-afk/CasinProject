@@ -41,6 +41,7 @@ export default function GameStage({ phase, multiplier, countdown, crashAt, fligh
           </defs>
           <path d={`${trailPath} L ${last.x.toFixed(1)} 500 L ${first.x.toFixed(1)} 500 Z`} fill="url(#flightFill)"/>
           <path d={trailPath} fill="none" stroke="#ff2945" strokeWidth="3.6" strokeOpacity=".98" strokeLinecap="round" strokeLinejoin="round"/>
+          <path d={`M ${last.x.toFixed(1)} ${last.y.toFixed(1)} L ${last.x.toFixed(1)} 500`} fill="none" stroke="#ff2945" strokeWidth="2" strokeOpacity=".38" strokeLinecap="round"/>
         </svg>
         <div className="stage-plane" style={{ left: `${last.x / 10 - 7}%`, bottom: `${(500 - last.y) / 5 - 4.5}%` }}><img src={planeSrc} alt="Aviator aircraft" draggable="false"/></div>
         <div className="stage-flight-caption">THE FLIGHT IS LIVE</div>
