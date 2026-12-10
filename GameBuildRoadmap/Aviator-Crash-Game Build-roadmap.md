@@ -687,3 +687,15 @@ Copy this block into the Work Log for each meaningful work batch:
 - [ ] Verify the deployed page on 320px, 360px, 390px and a wider mobile/tablet viewport; check no horizontal overflow and that both slots and feed remain usable.
 - [ ] Test waiting, flying, queued bet, independent slot action, cash-out, cancel and crash/result UI states after deployment. These remain local demo behaviors only.
 - [ ] Review true desktop browser layout separately; do not infer desktop-PC behavior from a phone capture.
+
+## Mobile viewport fit correction — owner screenshot comparison (2026-12-10)
+
+- Owner clarified that the prior horizontal Bet Slot refinement still exceeded the usable mobile viewport: the lower part of Bet 2 and the Bets Feed were pushed below the visible screen.
+- Compared the owner's latest 709×1536 screenshot against the 590×1280 real-game recording. The primary mismatch is vertical density: the local Game Stage and each Bet Slot occupy substantially more screen height, so the complete game stack does not fit in the first viewport.
+- [x] Add a dedicated compact mobile pass for the game stage, waiting/crash elements, round ticker, Bet Slot controls, preset buttons and Bets Feed.
+- [x] Keep the two independent Bet Slots and preserve their side-by-side control composition (amount/presets left, action button right).
+- [x] Preserve all existing round, multiplier, demo credit and slot state logic; CSS-only change.
+- [x] Keep the aircraft artwork unchanged; aircraft work remains paused.
+- [ ] Verify on the owner's Android viewport that both Bet Slots and the start of Bets Feed fit without vertical scrolling; capture at 360px/393px CSS widths and a short-height viewport.
+- [ ] Verify desktop/tablet layout remains unchanged.
+- **Backend boundary:** no Supabase query, SQL, Edge Function, wallet, Bridge or real-money logic changed.
