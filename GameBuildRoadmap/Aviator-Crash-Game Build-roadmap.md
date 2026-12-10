@@ -261,9 +261,18 @@ Copy this block into the Work Log for each meaningful work batch:
 - Implementation summary: Documented how to review owner-provided reference video, retain timestamped observations for future chats, and avoid asking for redundant reference material. Added mandatory rules against unnecessary Supabase/log queries, repeated polling, verbose diagnostic persistence, duplicate test records and unapproved logging/telemetry storage.
 - Tests executed: Re-fetched the current root roadmap, Universal Gaming Bridge documentation and this Aviator roadmap before editing; verified the target file and current SHA.
 - Test results: Documentation content updated; no Supabase request, SQL, table, function, Storage object, log query or deployment was performed.
-- Commit: Pending GitHub write result.
+- Commit: Committed to `main`; see repository history for the exact commit SHA.
 - Deployment status: Not applicable.
 - Supabase changes: None.
 - Known issues / blockers: Video review depends on the uploaded file being accessible and supported in the chat session. If not, use selected screenshots or a shorter clip.
 - Remaining work: Owner to provide the reference video.
 - Next exact step: Review the supplied video and record timestamped design/behavior observations before implementation.
+
+
+### 2026-12-10 — Duplicate roadmap consolidation
+- Status: Completed (documentation housekeeping)
+- Scope authorized: Keep one authoritative Aviator-specific roadmap and remove the redundant older copy.
+- Files changed: Retained `GameBuildRoadmap/Aviator-Crash-Game Build-roadmap.md`; deleted `GameBuildRoadmap/aviator-roadmap.md` after confirming it was an older duplicate.
+- Implementation summary: The descriptive filename is now the only file inside `GameBuildRoadmap/`. The root `ROADMAP.md` remains in place for overall project architecture and technical documentation; it is not a duplicate and must not be deleted.
+- Supabase changes: None. No Supabase queries, logs, SQL, Storage objects, tables, functions or deployments were used or changed.
+- Next exact step: Owner supplies the Aviator reference video for timestamped review.
