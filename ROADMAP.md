@@ -1897,3 +1897,13 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] No Supabase project, SQL, schema, RLS, Edge Function, wallet, deposit, withdrawal, turnover, balance or financial logic was changed.
 - [x] Re-fetch the committed Transactions stylesheet and roadmap from `main` to verify the source updates.
 - [ ] Run production build/static export and verify Transactions on Android Chrome in Player Dark and Light modes, including Deposit/Withdrawal tabs, status states, empty/error/loading states and mobile widths; then confirm GitHub Pages deployment.
+
+
+## Player Referral — Midnight Royale Palette Alignment (2026-12-10)
+- [x] Update only `components/referral/ReferralPage.css` with the approved Player Dark Mode palette: background `#080D18`, card surface `#151F31`, primary blue `#3563EB`, text/icons `#F5F7FC`, active/focus border `#64748B`, normal border `#29364B`, and secondary text `#AAB5C7`.
+- [x] Align the Referral page background/header, commission balance card, referral link panel, copy/share actions, commission totals/rates, transfer input/button, notices, blocked state, referred-account history, recent commissions and transfer-turnover history.
+- [x] Scope the new rules to `html[data-theme="dark"][data-theme-scope="player"]`; preserve Player Light Mode and the separate Admin Referral Control theme.
+- [x] Preserve `ReferralPage.tsx` and all existing behavior: authentication/redirect, referral data API, copy/share actions, transfer validation/idempotency/session recovery, commission/rate display and turnover/history data.
+- [x] No Supabase project, SQL, schema, RLS, Edge Function, referral commission, transfer, wallet, turnover or financial logic was changed.
+- [x] Re-fetch the committed Referral stylesheet and roadmap from `main` to verify the source updates.
+- [ ] Run production build/static export and verify Referral on Android Chrome in Player Dark and Light modes, including blocked/error/notice states, transfer controls and mobile widths; then confirm GitHub Pages deployment.
