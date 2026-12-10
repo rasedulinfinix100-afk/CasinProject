@@ -930,3 +930,12 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Added interpolation on the registered progress property itself (100ms linear) to smooth progress-driven inversion.
 - [ ] Verify GitHub Actions Build and Deploy; owner Android review pending.
 - **Scope:** CSS presentation only; no gameplay or backend/financial logic changed.
+
+
+## Owner screenshot correction — reduce radial haze, retain subtle white-ray glow (2026-12-10)
+
+- [x] The screenshot showed the 5px blur at 22% opacity created a smoky grey haze instead of a subtle glow on the light rays.
+- [x] Reduced the glow companion to 1.25px blur and 7% opacity so the original radial ray edges remain crisp while only light bands receive a restrained glow.
+- [x] Kept 8% primary ray opacity, progress-driven inversion and the original waiting/crash monochrome treatment.
+- [ ] Verify GitHub Actions Build and Deploy and owner Android visual review.
+- **Scope:** CSS presentation only; no gameplay or backend/financial logic changed.
