@@ -699,3 +699,12 @@ Copy this block into the Work Log for each meaningful work batch:
 - [ ] Verify on the owner's Android viewport that both Bet Slots and the start of Bets Feed fit without vertical scrolling; capture at 360px/393px CSS widths and a short-height viewport.
 - [ ] Verify desktop/tablet layout remains unchanged.
 - **Backend boundary:** no Supabase query, SQL, Edge Function, wallet, Bridge or real-money logic changed.
+
+## Mobile readability rebalance — owner screenshot review (2026-12-10)
+
+- Owner reviewed the compact viewport result and correctly identified that the stage, aircraft, bet amount, presets and labels had become too small.
+- [x] Increase mobile Game Stage height and multiplier/aircraft scale from the overly compressed viewport-fit pass.
+- [x] Restore readable Bet Slot amount controls, preset targets, action button and labels while keeping amount/presets beside the action button.
+- [x] Increase spacing and Bets Feed row readability modestly; do not force the entire feed into the first viewport at the expense of legibility.
+- [x] Keep all round/bet state logic and the paused aircraft implementation unchanged; CSS-only update.
+- [ ] Recheck the owner's Android screenshot after the new deployment. Target: clear, comfortably tappable controls; Bet 1 and Bet 2 visible, with Bets Feed beginning below them when viewport height permits.
