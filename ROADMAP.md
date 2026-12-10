@@ -1982,3 +1982,13 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Apply the final overrides at the end of the Player Dark Mode Transactions stylesheet cascade; Player Light Mode and Admin theme remain untouched.
 - [x] CSS-only update to `components/wallet/TransactionsPage.css`; no TSX, tab behavior, transaction records, status handling, turnover, wallet, Supabase, SQL, Edge Function or financial logic changed.
 - [ ] Rebuild and verify the latest GitHub Pages deployment in Android Chrome; source-level correction is committed, but live visual confirmation is still pending.
+
+
+## Player Transactions — Global Cascade Root-Cause Fix (2026-12-10)
+- [x] Trace the screenshot mismatch to legacy `styles/global.css` Player theme rules: the global `!important` palette map was overriding the page stylesheet for the selected tab border, `WALLET ACTIVITY` kicker and back-arrow icon.
+- [x] Add higher-specificity Player Dark Mode rules at the end of `styles/global.css` so the selected Deposit/Withdrawal tab uses Card Surface `#151F31`, Main Text `#F5F7FC`, and Active Border `#64748B`, without a blue/gold border or glow.
+- [x] Explicitly map the unselected tab to Card Surface `#151F31`, Secondary Text `#AAB5C7`, and Normal Border `#29364B`.
+- [x] Map `WALLET ACTIVITY` to Secondary Text `#AAB5C7` and the Transactions back-arrow to Main Text & Icons `#F5F7FC`.
+- [x] Scope the correction to Player Dark Mode Transactions only; do not change Player Light Mode, Admin theme, Deposit/Withdrawal styles, or any application/financial behavior.
+- [x] CSS-only change; no TSX, Supabase, SQL, Edge Functions, wallet records, transaction logic or turnover logic changed.
+- [ ] Run/verify the production GitHub Pages build and inspect the deployed result on Android Chrome. A source-level CSS check is not proof of live rendering.
