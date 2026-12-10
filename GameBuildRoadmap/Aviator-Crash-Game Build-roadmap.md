@@ -77,6 +77,68 @@
 **Implementation implications:** Treat this as the first mobile visual reference. Match the visible composition, two-slot structure, red flight visualization and crash/result presentation as the initial frontend target. Keep all game outcomes and wallet operations server-authoritative. Do not infer missing bet/cashout behavior from the static controls; record it after a suitable reference segment is provided.
 
 
+
+## Second reference video observations — betting, independent cash-out and queued bets (2026-12-10)
+
+**Source:** Owner-uploaded `SVID_20261210_135125_1.mp4`.
+
+**Media facts:** Approximately 42.00 seconds; portrait mobile capture; 590 × 1280 video frame; approximately 31.50 frames/second. The recording begins during an already-running round, so it does not show the full start/countdown of that first round.
+
+### Timestamped observations
+
+| Timestamp | Directly observed content |
+|---|---|
+| 00:00 | The round is already running at `1.11x`. Both betting slots show `10,000.00 BDT` stake and orange `Cash Out 11,100.00 BDT` buttons. |
+| 00:03–00:05 | Multiplier grows through `1.39x`, `1.51x`, `1.63x`; both Cash Out values update with it. |
+| 00:05–00:06 | First slot cash-out succeeds. A green top notification reads `You have cashed out!`, `1.67x`, `Win BDT 16,700.00`. That slot changes to a green `Bet 10,000.00 BDT` button; the second slot remains orange and active. |
+| 00:07–00:13 | The round continues from about `1.92x` to `3.04x`. The already-cashed-out slot remains available as green Bet; the other slot's orange Cash Out amount continues increasing. |
+| 00:14–00:15 | The second slot also becomes green Bet. A top notification shows `You have cashed out!`, `3.19x`, `Win BDT 31,900.00`. Both slots are now out of the live bet state while the round continues. |
+| 00:17–00:20 | Multiplier continues to `4.06x`, `4.38x`, `4.64x`, then `5.04x`; both slots remain green Bet. |
+| 00:21–00:23 | Crash/result appears: `FLEW AWAY!` and red `5.35x`. The history strip updates with `5.35x`. |
+| 00:24 | First slot shows a red `Cancel` button with `Waiting for next round`; second slot still shows green Bet. This is evidence of a queued next-round bet in one slot. |
+| 00:25–00:30 | UFC/Aviator sponsor interstitial is shown in the stage. Both slots show red Cancel; the queue/cancel state remains visible. |
+| 00:31–00:32 | A new round begins at `1.00x` then `1.10x`. Both slots show orange Cash Out, initially `0 BDT` at the start and then `11,000.00 BDT` for each `10,000.00 BDT` stake. This indicates the queued bets are live in the new round and the displayed cash-out amount starts at zero/initial value before increasing. |
+| 00:33–00:34 | At `1.19x` and then `1.28x`, one slot changes to green Bet after a successful cash-out notification: `1.14x`, `Win BDT 11,400.00`. The other slot remains orange Cash Out and continues showing its live return. |
+| 00:35–00:36 | The second slot also changes to green Bet before/around the crash. The round result is red `FLEW AWAY!`, `1.35x`. The exact second-slot cash-out multiplier and payout are not readable in the video. |
+| 00:37–00:39 | Both slots show red `Cancel` with `Waiting for next round`, indicating that next-round bets can be queued again after the crash. |
+| 00:40–00:41 | Sponsor interstitial appears again while both red Cancel buttons remain visible. |
+
+### Betting slot behavior directly supported by this video
+
+- The mobile UI has two independent betting slots.
+- Each slot has its own stake amount, quick amount controls, minus/plus controls and action button.
+- Each active slot displays an orange Cash Out button with a live return amount.
+- Cashing out one slot does not automatically cash out the other slot. The other slot can remain active while the first returns to a green Bet state.
+- Successful cash-out produces a temporary green notification near the top with the cash-out multiplier and win amount.
+- After the round crashes, the player can queue a bet for the next round; the slot displays a red Cancel button and the text `Waiting for next round`.
+- A queued bet transitions to an orange Cash Out state when the next round starts. The displayed return then rises with the live multiplier.
+- A slot that has already cashed out becomes available for another Bet while the same round is still running, as seen in the first round.
+- The second round also shows a slot returning to green Bet after cash-out while the other slot remains active.
+
+### Visual states and colors observed
+
+| State | Button/notification presentation |
+|---|---|
+| Ready to place a bet | Green `Bet` button, showing stake amount |
+| Bet active during flight | Orange `Cash Out` button, showing current return |
+| Bet queued for next round | Red `Cancel` button with `Waiting for next round` |
+| Cash-out confirmation | Green top toast with cash-out multiplier and `Win BDT` amount |
+| Crash result | `FLEW AWAY!` text and large red crash multiplier |
+
+The stage retains the dark radial-ray background, blue/purple glow around the white live multiplier, red aircraft and red flight curve with a filled red area under the curve. At crash, the multiplier is red and the flight curve/aircraft disappear or are no longer prominent. The top recent-results strip and the lower All Bets / Previous / Top feed remain present.
+
+### Important limits and values not to treat as requirements
+
+- The video does not show a full countdown before the first visible round, because recording starts at `1.11x`.
+- It does not show the Auto tab being opened or configured. The video therefore does not establish Auto Bet or Auto Cash Out details.
+- The exact second-slot cash-out multiplier/payout in the second round is not legible.
+- The reference session displays `10,000 BDT` stake examples and large account-balance values. These are visual sample values only, not approved minimum/maximum bet rules, default stakes, project user data or wallet test data.
+- The sponsor interstitial is visible, but its required ownership, exact duration and whether to reproduce the sponsor content have not been specified.
+- No desktop layout is included.
+
+**Implementation implications:** Build each betting slot as an independent state machine. A slot must support ready → queued/cancel → active cash-out → cashed-out/ready independently of the other slot. Round state remains shared and server-authoritative. Cash-out acceptance, multiplier and payout must come from the game server; the displayed reference numbers are not trusted game inputs. A successful cash-out must not stop the other slot or the overall round.
+
+
 ## 1. Scope and owner-confirmed decisions
 
 - [x] Owner selected a high-fidelity, as-close-as-possible recreation of Aviator's visual design and gameplay flow rather than a loosely inspired generic crash game.
@@ -84,7 +146,8 @@
 - [x] Dedicated roadmap location confirmed: `GameBuildRoadmap/Aviator-Crash-Game Build-roadmap.md`.
 - [x] The existing root `ROADMAP.md` is to be reserved for project structure, architecture, functions, integrations and technical documentation; day-to-day Aviator task progress belongs here.
 - [x] Review the first owner-provided mobile reference video and record timestamped visual/gameplay observations in this roadmap.
-- [ ] Capture remaining states not present in the first clip (pre-round countdown, bet placement, manual Cash Out, Auto behavior) and desktop layout before final visual implementation.
+- [x] Review the second owner-provided video covering live Bet/Cash Out slot states, independent two-slot cash-out, next-round queue/cancel and crash transition.
+- [ ] Capture remaining states not present in the clips (pre-round countdown, Auto behavior/configuration) and desktop layout before final visual implementation.
 - [x] Define a video-review workflow: inspect key gameplay states, note timestamps, and preserve observations in this roadmap for continuity.
 - [ ] Confirm any game-specific details not yet stated by the owner (bet limits, currency display, round timings, autoplay limits, sound preferences and history depth) before treating them as fixed requirements.
 
@@ -173,7 +236,8 @@ The exact state names may be adjusted during implementation, but transitions, de
 
 - [x] Review the initial mobile reference video and record the visible game states.
 - [ ] Inspect remaining mobile states and desktop layout; capture the missing interactions before final visual acceptance.
-- [ ] Review owner-provided reference video (if supplied and accessible), record timestamps and translate it into a written visual/interaction specification.
+- [x] Review the first two owner-provided reference videos, record timestamps and translate visible states into this written visual/interaction specification.
+- [ ] Review any additional reference segment needed for countdown, Auto configuration or desktop layout.
 - [ ] Create a visual specification: viewport dimensions, layout regions, spacing, typography, color samples, icon sizes and control dimensions.
 - [ ] Build the game page shell and responsive stage.
 - [ ] Build the plane and flight-path animation with stable frame timing.
@@ -256,7 +320,7 @@ The game is not production-ready until visual/functional acceptance, registered-
 |---|---|---|
 | Owner's high-fidelity Aviator target | Confirmed | User confirmed on 2026-12-10 |
 | Dedicated roadmap | Created | This file |
-| Reference capture/specification | In progress | Initial 22.34s mobile clip reviewed; missing bet/cashout/countdown and desktop states remain |
+| Reference capture/specification | In progress | Two mobile clips reviewed; independent slot Bet/Cash Out, queued bets and crash are documented; countdown, Auto configuration and desktop remain pending |
 | Game UI implementation | Not started | No game source files created |
 | Animation implementation | Not started | No game source files created |
 | Game engine | Not started | No Aviator round engine created |
@@ -333,3 +397,17 @@ Copy this block into the Work Log for each meaningful work batch:
 - Known issues / blockers: The short clip does not contain all interaction states needed for a full-fidelity build; visual dimensions and timings beyond the observed timestamps remain approximate.
 - Remaining work: Inspect one reference segment covering countdown, bet placement and manual cashout; inspect Auto behavior if it is part of the target; obtain desktop reference if desktop support is required.
 - Next exact step: Convert the recorded mobile layout into a component-level visual specification, then inspect the existing repository game routes/components before writing game UI code.
+
+
+### 2026-12-10 — Second Aviator reference video reviewed (betting and cash-out behavior)
+- Status: Completed (second reference review; full visual specification remains in progress)
+- Scope authorized: Review the uploaded short video and preserve timestamped gameplay behavior for implementation.
+- Source reviewed: `SVID_20261210_135125_1.mp4` (approximately 42.00s, 590 × 1280 portrait capture).
+- Files changed: `GameBuildRoadmap/Aviator-Crash-Game Build-roadmap.md`.
+- Implementation summary: Recorded a round ending at 5.35x, two independent 10,000 BDT example slots, two successful cash-out notifications, per-slot state changes, a next-round Cancel/queue state, the next round's 1.00x start, a subsequent 1.35x crash, the visible button-state color mapping, and sponsor interstitials. Added explicit boundaries for unobserved Auto/countdown/desktop behavior and prohibited treating video sample balances/stakes as project financial settings.
+- Tests executed: Decoded the uploaded clip and visually reviewed representative frames across its 42-second timeline, including the two round transitions and cash-out notifications.
+- Test results: Independent two-slot cash-out and queue/cancel behavior are now supported by direct reference evidence. The precise second cash-out value in the second round remains unreadable.
+- Supabase changes: None. No Supabase queries, log queries, SQL, table/function changes, Storage writes, telemetry or deployments were performed.
+- Known issues / blockers: The clips do not establish Auto behavior, full pre-round countdown, exact sponsor/interstitial timing, or desktop layout.
+- Remaining work: Inspect existing repository route/component conventions; prepare a component-level visual spec. Request another clip only if a specific missing state is necessary.
+- Next exact step: Audit existing game-related app/components and package/deployment conventions read-only, then build the mobile game-stage and two independent betting-slot UI in demo mode without any Supabase writes or real-money calls.
