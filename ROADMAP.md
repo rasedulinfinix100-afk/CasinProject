@@ -197,8 +197,7 @@ Primary branch: `main`
 - [x] Record before/after balance snapshots, immutable ledger references, actor and reason atomically with idempotency protection.
 - [ ] Keep deposit and withdrawal request state transitions separate from manual balance adjustments. Approving/rejecting a request must follow a defined state machine and must not double-credit/double-debit.
 - [x] Apply JWT validation and per-action server-side role checks to User Dashboard read, profile correction, role management and financial adjustment APIs.
-- [ ] Add search/query rate limits, pagination limits and input validation; avoid bulk exposure of sensitive personal data.- [ ] Complete authenticated multi-user isolation, concurrent adjustment, duplicate retry and browser tests before enabling operational use; read-only RPC permission checks passed.### Admin implementation order and dependencies
-- [ ] First inspect and document the live Central User System schema, current Auth users, profiles RLS, existing admin/role objects, and any wallet/deposit/withdrawal tables or Edge Functions. Read-only inspection first.
+- [ ] Add search/query rate limits, pagination limits and input validation; avoid bulk exposure of sensitive personal data.- [ ] Complete authenticated multi-user isolation, concurrent adjustment, duplicate retry and browser tests before enabling operational use; read-only RPC permission checks passed.### Admin implementation order and dependencies- [ ] First inspect and document the live Central User System schema, current Auth users, profiles RLS, existing admin/role objects, and any wallet/deposit/withdrawal tables or Edge Functions. Read-only inspection first.
 - [ ] Confirm the exact existing Auth account that the owner intends to promote to Main Admin; do not grant a role until identity is verified and the reviewed plan is approved.
 - [ ] Design and review the role/permission model and audit schema; prepare SQL migration and a verified backup before any database change.
 - [ ] Design the Central Wallet ledger and deposit/withdrawal data model or reuse verified existing structures; no schema assumption or direct balance mutation.
@@ -397,8 +396,7 @@ Function boundaries must remain separate; do not combine unrelated responsibilit
 ## Phase 06 — Security & Release Testing
 - [ ] Authentication and authorization tests.
 - [ ] RLS and cross-user isolation tests.- [ ] Wallet concurrency, idempotency and reconciliation tests.
-- [ ] Abuse/rate-limit and input validation tests.
-- [ ] Error handling, recovery and audit review.
+- [ ] Abuse/rate-limit and input validation tests.- [ ] Error handling, recovery and audit review.
 - [ ] Production smoke tests and release checklist.
 
 ## Phase 07 — Multi-game Expansion
@@ -597,8 +595,7 @@ This section is the authoritative status correction for the earlier Deposit Admi
 - [x] Confirm exactly two wallet ledger credits exist for the request: ৳500 `deposit_credit` and ৳625 `bonus_credit`; resulting recorded balance after credits ৳1,125.
 - [x] Confirm exactly one per-deposit turnover record exists: required ৳1,125, status `active`, remaining ৳1,125.- [x] Confirm the approval produced no duplicate ledger/turnover rows.
 
-### Player submit confirmation sequence
-- [x] On Submit Deposit Request, immediately change the button label to `Processing` and prevent repeat submission.
+### Player submit confirmation sequence- [x] On Submit Deposit Request, immediately change the button label to `Processing` and prevent repeat submission.
 - [x] Keep the request creation API call running while the first processing label is shown for at least 1.9 seconds.
 - [x] Then show a full-screen `Verify Your Transaction..` state for at least 2.7 seconds while awaiting the server response.
 - [x] Only after the backend confirms request creation, show `Successfully Verified..` for 2.1 seconds.
@@ -797,8 +794,7 @@ This owner-confirmed requirement list supersedes any earlier narrower Withdrawal
 ## Owner UI / Method Confirmation — 2026-12-09
 
 - [x] Owner explicitly confirms **Bank is not a Withdrawal method**. The only supported methods are bKash, Nagad, Rocket and Upay.
-- [x] Owner confirms the Player Withdrawal page must use the **same visual design and UI pattern as the existing Deposit page**, not the current standalone Withdrawal form styling.
-- [ ] Remove Bank from Withdrawal method constraints, server validation and any UI/configuration; add Upay as the fourth supported method. Use only `bkash`, `nagad`, `rocket`, `upay` codes.
+- [x] Owner confirms the Player Withdrawal page must use the **same visual design and UI pattern as the existing Deposit page**, not the current standalone Withdrawal form styling.- [ ] Remove Bank from Withdrawal method constraints, server validation and any UI/configuration; add Upay as the fourth supported method. Use only `bkash`, `nagad`, `rocket`, `upay` codes.
 - [ ] Rebuild `components/wallet/WithdrawalPage.tsx` and its stylesheet to follow the Deposit page composition: compact sticky top bar, centered compact panel, wallet balance row, provider method cards with logos, amount field and presets where appropriate, matching navy/cyan styling, guidance/notice states, history cards and shared footer.
 - [ ] Reuse the same payment-method card component/logo rendering convention used by Deposit; verify the actual local logo file extensions/paths before wiring them. Repository currently contains SVG assets in `public/images/payment-methods/`; the Deposit component's brand map currently references PNG paths, so reconcile this mismatch rather than shipping broken images or text-only fallbacks.
 - [ ] Keep Withdrawal-specific controls and copy (minimum/maximum, availability/closure reason, turnover lock, personal block, account destination) while matching Deposit visual hierarchy and spacing.
@@ -997,8 +993,7 @@ This owner-approved implementation supersedes the earlier Withdrawal preview-onl
 - [x] Add migration `20261209184000_allow_reconsider_rejected_deposit.sql` and apply it to Central Supabase `fvoufgrczbtjryguyekk`.
 - [x] Permit Deposit Main Admin to approve a previously rejected request after re-verifying payment; rejected requests cannot be rejected repeatedly.
 - [x] Keep approval atomic: same wallet principal/bonus ledger entries and same per-deposit turnover creation logic.
-- [x] Add defensive checks that refuse reconsideration if any deposit credit/bonus ledger row or turnover record already exists for that Deposit; this prevents duplicate credit and requires manual reconciliation if inconsistent historical financial rows exist.
-- [x] Clear the stale rejection reason on successful reconsideration while preserving the previous rejected state and reason in the Admin audit before-state; write a distinct `deposit_reconsidered_approved` audit action.
+- [x] Add defensive checks that refuse reconsideration if any deposit credit/bonus ledger row or turnover record already exists for that Deposit; this prevents duplicate credit and requires manual reconciliation if inconsistent historical financial rows exist.- [x] Clear the stale rejection reason on successful reconsideration while preserving the previous rejected state and reason in the Admin audit before-state; write a distinct `deposit_reconsidered_approved` audit action.
 - [x] Add Admin UI `Approve (Reconsider)` action for rejected rows with a payment-verification confirmation dialog.
 - [x] Verify the live RPC is SECURITY DEFINER, executable by service_role and not executable by authenticated directly; function source includes reconsideration logic.
 - [ ] Verify latest GitHub Pages build and deployment for the Admin UI.
@@ -1197,8 +1192,7 @@ This section is the required implementation contract whenever a future player pa
 - [ ] For every future implementation, update this roadmap in the same change sequence with files, cache keys, invalidation events, tests and deployment status. Do not mark browser tests complete until they are actually performed.
 
 ### Transactions page implementation — 2026-12-09
-- [x] Apply the shared cache utility to `components/wallet/TransactionsPage.tsx` using `casino:transactions-page-cache:v1`, scoped to the authenticated user.
-- [x] Cache the combined Deposit and Withdrawal transaction history so switching tabs does not trigger another request.
+- [x] Apply the shared cache utility to `components/wallet/TransactionsPage.tsx` using `casino:transactions-page-cache:v1`, scoped to the authenticated user.- [x] Cache the combined Deposit and Withdrawal transaction history so switching tabs does not trigger another request.
 - [x] First uncached visit shows only centered plain `Loading` for 2.9 seconds while `wallet-transactions-api` history is requested; removed the old spinner/loading animation.
 - [x] Same-session return/refresh restores the transaction snapshot without repeating the history request when it is fresh.
 - [x] Manual refresh fetches current history without hiding the existing transaction list behind a full-page loader.
@@ -1397,8 +1391,7 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Updated and deployed `auth-mobile-signup` (ACTIVE, version 7) to validate signup referral codes, pass them only at account creation and verify the immutable attribution result. Existing phone normalization, Game ID generation and session response remain intact.
 - [x] Referral commission stays separate from Main Wallet until user requests a transfer.
 - [x] Transfer atomically debits Referral Commission Balance, credits `wallet_accounts`, writes immutable referral and Main Wallet ledger entries, and creates a separate 1× referral transfer turnover record. Database idempotency and row locking prevent repeated/concurrent double transfers; the Player UI persists the pending operation key per user/tab, disables amount editing during retry and blocks rapid duplicate taps.
-- [x] Added the new `referral_transfer_credit` ledger entry type as an additive extension to the existing wallet ledger constraint; no existing wallet/deposit/withdrawal processing function was replaced.
-- [x] Added an isolated Withdrawal guard trigger. It blocks new requests and prevents previously pending requests from being approved/paid out while referral transfer turnover remains active. Existing Withdrawal RPC implementations were not modified.
+- [x] Added the new `referral_transfer_credit` ledger entry type as an additive extension to the existing wallet ledger constraint; no existing wallet/deposit/withdrawal processing function was replaced.- [x] Added an isolated Withdrawal guard trigger. It blocks new requests and prevents previously pending requests from being approved/paid out while referral transfer turnover remains active. Existing Withdrawal RPC implementations were not modified.
 - [x] All Referral tables have RLS enabled; direct anon/authenticated table access is revoked. Privileged Referral RPC execution is restricted to service_role and called only after Edge Function JWT verification.
 - [ ] Earlier SQL rollback test attempts for signup, commission, transfer, withdrawal guard and Admin authorization returned no explicit assertion/pass result; do not treat those attempts as proven end-to-end passes. The separate post-test read confirmed no test user/profile, attribution, commission, transfer or nonzero referral balance remained.
 - [x] Verified every existing profile has a referral code; player data and Admin summary RPCs return the expected initial empty state.
@@ -1597,8 +1590,7 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Rollback-only SQL assertion passed for auto-rejection status, zero reserved amount, unchanged wallet balance and notification deep link.
 - [x] Read-only turnover details RPC check returned each user's deposit-specific snapshots and FIFO states.
 - [ ] Verify the new Withdrawal submit flow, Notification link and Turnover Details page in a real browser after GitHub Pages deployment.
-- [ ] Browser-test the normal Pending path after all deposit and referral turnover requirements are complete, then verify Admin approval/debit and payout.
-- [ ] Browser-test auto-Rejected path with incomplete turnover and confirm Wallet Balance/Available Balance remain unchanged.
+- [ ] Browser-test the normal Pending path after all deposit and referral turnover requirements are complete, then verify Admin approval/debit and payout.- [ ] Browser-test auto-Rejected path with incomplete turnover and confirm Wallet Balance/Available Balance remain unchanged.
 - [ ] Confirm the Pages workflow for the latest `main` commit completes successfully before declaring the new route live.
 ## Withdrawal — 3-Minute Hold & Verification Flow (2026-12-10)
 
@@ -1797,8 +1789,7 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 
 ## Obsidian Royale — Deep Player Color Audit & Palette Application (2026-12-10)
 - [x] Re-read the complete main branch recursive repository tree: 178 tracked files; GitHub reported truncated=false.
-- [x] Reviewed all 28 tracked CSS stylesheets, including shared/global styles, Player Profile, Deposit, Withdrawal, Transactions, Turnover, Referral, Notifications, payment-method cards and Admin styles.
-- [x] Inspected the root layout and DisplayModeProvider; confirmed Player/Admin display-mode preferences are stored separately and the theme scope is applied to the document root.
+- [x] Reviewed all 28 tracked CSS stylesheets, including shared/global styles, Player Profile, Deposit, Withdrawal, Transactions, Turnover, Referral, Notifications, payment-method cards and Admin styles.- [x] Inspected the root layout and DisplayModeProvider; confirmed Player/Admin display-mode preferences are stored separately and the theme scope is applied to the document root.
 - [x] Scanned App Router page wrappers and the visual React component files inspected during this pass for inline CSS color declarations; inspected UI components contain no inline hex/RGB color declarations. Existing dynamic inline widths remain layout-only.
 - [x] Identified the main source of palette drift: styles/global.css contained multiple accumulated, contradictory player theme override layers, while individual component stylesheets still carried older navy/cyan/teal and mixed legacy color values.
 - [x] Applied a final, centralized Player-only Obsidian Royale token layer in styles/global.css; it establishes coordinated Dark and Light palettes and overrides shared Player page surfaces, cards, text, inputs, primary actions, selected method tiles, focus states and semantic status colors.
@@ -1887,3 +1878,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Preserve authentication/session handling, profile reads, one-time submission lock, personal data privacy, validation, form submission and all existing API behavior. No TSX, Supabase, SQL, Edge Function or financial logic was changed.
 - [x] Re-fetch the committed stylesheet and verify all seven approved palette values are present.
 - [ ] Run production build/static export and verify Submit Details on Android Chrome in Dark and Light modes; then confirm the latest GitHub Pages deployment.
+
+## Player Profile — Midnight Royale Palette Alignment (2026-12-10)
+- [x] Update the remaining Player Profile component stylesheets with the approved palette: background `#080D18`, card surface `#151F31`, primary blue `#3563EB`, text/icons `#F5F7FC`, active/focus border `#64748B`, normal border `#29364B`, and secondary text `#AAB5C7`.
+- [x] Align Profile page/loading state, Player identity/avatar, Account Level card, Wallet overview, Wallet action buttons, Account shortcuts, Profile top bar, Settings rows/groups, Display Mode controls, and Password/Logout dialogs.
+- [x] Scope the additions to `html[data-theme="dark"][data-theme-scope="player"]`; Player Light Mode and the independent Admin theme remain unchanged.
+- [x] Preserve all Profile component markup and behavior: AccountState reads, auth/session redirect, profile navigation, shortcuts, password update, logout, language/display-mode selection and intentionally disabled settings actions are unchanged.
+- [x] Keep the update CSS-only across the nine Profile stylesheets: `ProfilePage.css`, `PlayerCard.css`, `AccountShortcuts.css`, `LevelCard.css`, `ProfileTopBar.css`, `SettingsRow.css`, `SettingsSection.css`, `WalletActions.css`, and `WalletOverview.css`.
+- [x] No Supabase SQL, schema, RLS, Auth/Edge Functions, wallet, deposit, withdrawal, referral, turnover or financial logic was changed.
+- [ ] Run production build/static export and verify the full Profile page on Android Chrome in Dark and Light modes, including settings/password/logout dialogs and mobile widths; then confirm GitHub Pages deployment.
