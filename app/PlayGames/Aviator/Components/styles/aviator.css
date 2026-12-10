@@ -108,3 +108,61 @@
   .slot-action{min-height:68px}
   .history-chip{padding:4px 5px}
 }
+
+/* True mobile viewport fit — owner screenshot comparison, 2026-12-10 */
+@media(max-width:520px){
+  .aviator-layout{padding:5px;gap:5px}
+  .aviator-main{gap:5px}
+  .aviator-recent{height:30px;padding:0 6px;gap:5px}
+  .aviator-recent-label{font-size:7px}
+  .history-chip{font-size:8px;padding:3px 5px}
+  .aviator-history-list{gap:4px}
+  .aviator-stage{height:clamp(112px,30vw,132px);min-height:112px;border-radius:8px}
+  .stage-live{top:6px;right:7px;font-size:6px}
+  .stage-multiplier{top:25%;font-size:clamp(36px,10vw,44px)}
+  .stage-plane{width:clamp(58px,16vw,76px)}
+  .stage-flight-caption{bottom:5px;left:7px;font-size:6px}
+  .stage-waiting{gap:4px}
+  .waiting-plane-image{width:min(78px,20vw)}
+  .stage-waiting strong{font-size:10px;letter-spacing:.7px}
+  .stage-waiting small{font-size:8px}
+  .waiting-track{width:36%;height:3px}
+  .stage-result{gap:3px}
+  .stage-result strong{font-size:11px;letter-spacing:1.5px}
+  .stage-result b{font-size:clamp(40px,11vw,52px)}
+  .betting-panel{gap:5px}
+  .bet-slot{padding:6px;border-radius:7px}
+  .slot-top{margin-bottom:4px}
+  .slot-tabs{padding:2px;gap:2px}
+  .slot-tabs button{padding:3px 8px;font-size:7px}
+  .slot-top>span{font-size:6px}
+  .slot-controls{grid-template-columns:minmax(0,1fr) minmax(90px,.7fr);gap:5px}
+  .slot-amount{height:34px;padding:0 4px;gap:2px}
+  .slot-amount>button{width:22px;height:22px;flex-basis:22px;font-size:13px}
+  .slot-amount small{font-size:6px;letter-spacing:.3px}
+  .slot-amount strong{font-size:11px}
+  .slot-amount strong span{font-size:7px}
+  .slot-presets{margin-top:3px;gap:3px}
+  .slot-presets button{height:18px;font-size:8px}
+  .slot-action{min-height:54px;padding:4px;border-radius:6px;font-size:10px;gap:3px}
+  .slot-action small{font-size:8px}
+  .slot-state{min-height:10px;margin-top:2px;font-size:7px}
+  .auto-note{margin-top:3px;font-size:7px}
+  .bets-feed{padding:6px;border-radius:7px}
+  .feed-tabs{gap:2px;padding:2px}
+  .feed-tabs button{padding:5px 2px;font-size:7px}
+  .feed-heading{margin:6px 0 4px;font-size:8px}
+  .feed-columns{padding:4px 0;font-size:6px}
+  .feed-row{min-height:25px;font-size:7px}
+  .feed-player{gap:4px}
+  .feed-player i{width:15px;height:15px}
+  .feed-foot{padding-top:5px;font-size:6px}
+  .aviator-footer{font-size:6px}
+}
+@media(max-width:360px){
+  .slot-controls{grid-template-columns:minmax(0,1fr) 82px;gap:4px}
+  .slot-amount>button{width:19px;height:19px;flex-basis:19px}
+  .slot-amount strong{font-size:10px}
+  .slot-action{min-height:50px}
+  .aviator-stage{height:108px;min-height:108px}
+}
