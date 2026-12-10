@@ -2472,5 +2472,41 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 
 **Bridge trust boundary:** player identity/session tokens may be verified against Project 1 Auth using its public/anon credential only; game-to-Bridge calls use per-game server credentials/signatures stored/verified server-side. Never copy Project 1 service-role credentials into Project 2. Real-money operations remain fail-closed with a stable `WALLET_INTERFACE_UNAVAILABLE` response until a pre-existing approved Project 1 atomic debit/credit API is identified. The Bridge must not write Project 1 tables directly or repurpose admin/referral functions.
 
-- [ ] Owner approval of this exact three-table proposal and trust boundary before Project 2 SQL/migration/table creation.
+- [x] Owner explicitly authorized the Universal Bridge implementation and Project 2 schema/table creation on 2026-12-10; Project 1 remains excluded.
 - [ ] After approval, implement and test the Project 2-only Bridge function and core tables; initially expose only safe registration/session/validation/idempotency capabilities and fail closed on money movement.
+
+## Universal Gaming Bridge Core v1 — Project 2 Implemented (2026-12-10)
+
+**Owner authorization:** The owner explicitly authorized starting and completing the Universal Bridge work, reiterated that one reusable Bridge must serve every future game, and asked for a further Project 1 verification. The latest `main` roadmap was read before work. Scope was kept to Project 2; Project 1 was not modified.
+
+### Project 2 implementation
+
+- [x] Applied migration `20261210064132_universal_gaming_bridge_core_v1` to `CasinProject-Gaming` (`tvmzoquucfxtqddmftid`).
+- [x] Created the three shared tables: `bridge_games`, `bridge_sessions`, and `bridge_operations`.
+- [x] Enabled RLS on all three tables; revoked direct table privileges from `anon` and `authenticated`; granted server-side `service_role` access only; no public RLS policies were created.
+- [x] Added unique per-game idempotency keys and unique per-game external event IDs, BDT-only amount validation, session/game relationships, operation status constraints and query indexes.
+- [x] Deployed one reusable Edge Function: `universal-gaming-bridge`, active version 4, contract version `1.0.0`, with function JWT gateway verification disabled because the function enforces its own game-key and Project 1 player-token authentication.
+- [x] Implemented health, Project 1 Auth token verification for session creation, game-scoped session creation/closure, per-game API-key hash validation, session-token hash validation, operation status lookup, input validation, request-payload hashing, duplicate/idempotency handling and fail-closed money-operation handling.
+- [x] Removed permissive browser CORS origin and per-request last-seen writes to keep the API server-to-server and reduce unnecessary database writes.
+- [x] Added the function source, applied migration SQL and onboarding/contract documentation to the GitHub `main` branch:
+  - `supabase/functions/universal-gaming-bridge/index.ts`
+  - `supabase/migrations/20261210064132_universal_gaming_bridge_core_v1.sql`
+  - `supabase/UNIVERSAL_GAMING_BRIDGE.md`
+- [x] Verified Project 2 reports exactly the three Bridge tables with RLS enabled, one applied migration, and one active Edge Function at version 4.
+- [x] Verified there are no public RLS policies for the Bridge tables. No log queries or financial test transactions were run.
+
+### One-Bridge-for-all-future-games guarantee
+
+- [x] All games use the same `universal-gaming-bridge` endpoint and shared schema. Future onboarding is a new `bridge_games` registry row plus a unique server-side game credential and approved scopes; it does not require another Bridge function, another Bridge schema, or per-game Bridge code.
+- [x] No game has been pre-registered because the owner has not yet confirmed a specific game name. No arbitrary game names or credentials were invented.
+- [x] The Bridge source and schema are version-controlled in the existing repository on `main`.
+
+### Remaining hard financial gate — do not misrepresent as complete
+
+- [x] The additional read-only Project 1 audit reconfirmed that `wallet_ledger` permits `game_debit` and `game_credit`, has a unique idempotency key and is append-only; these are schema capabilities only.
+- [x] No approved generic atomic Project 1 game bet-debit / payout-credit API or RPC was found. The existing admin adjustment function is privileged admin-only and must not be reused; the deposit turnover event function does not move wallet funds.
+- [x] Accordingly, `bet_debit`, `settlement_credit` and `refund` currently fail closed with `WALLET_INTERFACE_UNAVAILABLE`, return HTTP 503 and record the blocked idempotent operation. They do not alter Project 1 or Project 2 wallet balances and must never be treated by a game as an accepted bet or paid win.
+- [ ] End-to-end real-money bet debit, win credit, refund, Project 1 turnover event delivery and financial reconciliation remain blocked until an already-approved Project 1 atomic wallet API is identified or the owner separately changes the Project 1 no-modification rule. No workaround through direct Project 1 database access, service-role credential sharing, admin/referral routines or a Project 2 shadow wallet is permitted.
+- [ ] Runtime HTTP/conformance tests against a registered game and the real-money wallet lifecycle have not been completed. No game has been registered; do not label the financial Bridge production-ready.
+
+**Accurate status:** The single reusable Project 2 Universal Bridge core is deployed and version-controlled. It is ready for future game registration/session integration and safely rejects money movement until the protected Project 1 central-wallet interface exists. Full real-money settlement is not complete, and Project 1 remains untouched.
