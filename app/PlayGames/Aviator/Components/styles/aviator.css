@@ -420,3 +420,315 @@
   .bet-slot{background:#1b1d1f!important}
   .slot-action{border-radius:22px!important}
 }
+
+/* Exact prompt-led reference composition — 2026-12-10 */
+.aviator-page{
+  background:#101112!important;
+  color:#f4f4f4;
+  font-family:Arial,Helvetica,sans-serif;
+}
+.aviator-header{
+  height:58px;
+  padding:0 14px;
+  background:#1b1c1e!important;
+  border-bottom:1px solid #2a2b2d!important;
+  box-shadow:none!important;
+}
+.aviator-brand{
+  color:#e91e48!important;
+  font-family:Georgia,serif!important;
+  font-size:23px!important;
+  font-style:italic;
+  font-weight:900!important;
+  letter-spacing:-1.2px!important;
+}
+.aviator-brand i{display:none}
+.aviator-header-chevron{
+  position:absolute;
+  left:50%;
+  top:0;
+  transform:translateX(-50%);
+  width:48px;
+  height:22px;
+  display:grid;
+  place-items:center;
+  color:#aeb2b8;
+  background:#080a18;
+  border-radius:0 0 9px 9px;
+  font-size:13px;
+}
+.aviator-header-right{gap:12px}
+.aviator-balance small{display:none}
+.aviator-balance strong{
+  color:#21b51b!important;
+  font-size:16px!important;
+  font-weight:800;
+}
+.aviator-balance strong span{color:#b9bdc3!important;font-size:12px}
+.aviator-icon-button{
+  width:28px;height:30px;padding:0;
+  color:#92969b!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  font-size:20px;
+}
+.aviator-chat-icon{color:#a7abb0;font-size:22px;line-height:1}
+.aviator-layout{
+  grid-template-columns:minmax(0,1fr);
+  max-width:760px;
+  padding:0 7px 10px;
+  gap:7px;
+}
+.aviator-layout>.bets-feed{display:none}
+.aviator-main{gap:7px}
+.aviator-recent{
+  height:38px;
+  padding:0 8px;
+  gap:9px;
+  background:#111213!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+.aviator-recent-label{font-size:9px;color:#aeb2b8}
+.aviator-history-list{gap:12px}
+.history-chip{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  font-size:12px!important;
+  font-weight:500!important;
+  color:#28b9ef!important;
+}
+.history-chip:nth-child(3n+2){color:#a94de0!important}
+.history-chip:nth-child(3n){color:#d64bb9!important}
+.history-chip-high{background:transparent!important}
+.aviator-history-more{font-size:16px;letter-spacing:2px}
+.aviator-stage{
+  height:clamp(220px,64vw,300px);
+  min-height:220px;
+  border:1px solid #343638!important;
+  border-radius:24px!important;
+  background:
+    radial-gradient(ellipse at 50% 45%,#18191b 0%,#090a0b 72%),
+    #080808!important;
+  box-shadow:none!important;
+  isolation:isolate;
+}
+.aviator-stage:before{
+  content:"";
+  position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse at 50% 50%,transparent 0%,#0005 76%),
+    repeating-conic-gradient(from 0deg at 0% 100%,#1c1d1f 0deg 8deg,#080909 8deg 16deg);
+  opacity:.9;
+  pointer-events:none;
+}
+.stage-grid{opacity:0!important}
+.stage-stars{opacity:.3}
+.stage-live{z-index:4;top:12px;right:14px;font-size:8px;color:#b9bdc2}
+.stage-multiplier{
+  top:26%;
+  z-index:3;
+  color:#fff!important;
+  font-size:clamp(54px,15vw,84px);
+  text-shadow:none!important;
+  filter:none!important;
+  animation:none!important;
+}
+.stage-plane{z-index:3}
+.stage-flight-caption{z-index:3;color:#c5c7ca;font-size:9px}
+.stage-result b{color:#e51f35!important;text-shadow:none!important}
+.stage-players{
+  position:absolute;z-index:5;right:12px;bottom:12px;
+  display:flex;align-items:center;gap:9px;
+  padding:5px 10px 5px 5px;
+  border-radius:22px;background:#202124e8;
+  color:#fff;font-size:12px;
+}
+.stage-avatars{display:flex;align-items:center;padding-left:2px}
+.stage-avatars i{
+  width:25px;height:25px;margin-left:-4px;
+  display:grid;place-items:center;border-radius:50%;
+  border:1px solid #62d56c;background:#334d39;
+  color:#f5f5f5;font-size:9px;font-style:normal;font-weight:800;
+}
+.stage-avatars i:nth-child(2){background:#31515a}
+.stage-avatars i:nth-child(3){background:#54364f}
+.betting-panel{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:8px;
+}
+.bet-slot{
+  padding:10px;
+  border:0!important;
+  border-radius:25px!important;
+  background:#1b1d1f!important;
+  box-shadow:none!important;
+}
+.slot-top{margin:0 0 10px}
+.slot-tabs{
+  padding:4px;
+  gap:4px;
+  border-radius:24px!important;
+  background:#131517!important;
+  box-shadow:none!important;
+}
+.slot-tabs button{
+  min-width:82px;
+  padding:7px 12px;
+  border-radius:22px!important;
+  color:#aeb2b8;
+  font-size:11px;
+  font-weight:500;
+}
+.slot-tabs button.selected{
+  color:#fff!important;
+  background:#34363a!important;
+  box-shadow:none!important;
+}
+.slot-top>span{font-size:9px;color:#aeb2b8}
+.slot-controls{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(132px,.9fr);
+  align-items:stretch;
+  gap:10px;
+}
+.slot-controls-left{min-width:0}
+.slot-amount{
+  height:48px;
+  padding:0 8px;
+  border:0!important;
+  border-radius:24px!important;
+  background:#292b2e!important;
+  box-shadow:none!important;
+}
+.slot-amount>button{
+  width:28px;height:28px;flex-basis:28px;
+  border:0!important;border-radius:50%!important;
+  background:#3b3e42!important;
+  color:#e7e9ec!important;
+  box-shadow:none!important;
+  font-size:17px;
+}
+.slot-amount small{display:none}
+.slot-amount strong{font-size:20px!important;color:#f3f4f5}
+.slot-amount strong span{font-size:12px;color:#c4c7ca}
+.slot-presets{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:5px;
+  margin:7px 0 0;
+}
+.slot-presets button{
+  height:34px;
+  border:0!important;
+  border-radius:22px!important;
+  background:#131517!important;
+  color:#aeb2b8!important;
+  font-size:13px;
+  box-shadow:none!important;
+}
+.slot-action{
+  min-height:88px;
+  height:100%;
+  border:1px solid #b9ff9c!important;
+  border-radius:22px!important;
+  background:#28a809!important;
+  color:#fff!important;
+  box-shadow:0 2px 5px #0008!important;
+  text-shadow:none!important;
+  font-size:21px!important;
+  font-weight:500!important;
+}
+.action-bet,.action-cashout,.action-cancel{background:#28a809!important}
+.slot-action small{font-size:17px!important;font-weight:400!important}
+.slot-state{font-size:9px}
+.auto-settings{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:9px 16px;
+  margin:9px 4px 0;
+  padding-top:9px;
+  border-top:1px solid #343638;
+}
+.auto-toggle{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  color:#c7c9cc;
+  font-size:10px;
+}
+.auto-toggle input{
+  width:15px;height:15px;
+  accent-color:#27a90b;
+}
+.auto-toggle b{
+  padding:3px 7px;
+  border-radius:12px;
+  background:#121416;
+  color:#f1f1f1;
+  font-size:10px;
+}
+.auto-settings>small{
+  flex-basis:100%;
+  color:#888d92;
+  font-size:7px;
+  letter-spacing:.6px;
+}
+.bets-feed{
+  padding:10px;
+  border:0!important;
+  border-radius:25px!important;
+  background:#1b1d1f!important;
+  box-shadow:none!important;
+}
+.feed-tabs{
+  padding:4px;
+  border-radius:24px!important;
+  background:#131517!important;
+  box-shadow:none!important;
+}
+.feed-tabs button{padding:9px 4px;font-size:11px;color:#aeb2b8}
+.feed-tabs button.active{background:#34363a!important;box-shadow:none!important}
+.feed-heading{font-size:11px}
+.feed-columns{color:#969ba1}
+.feed-row{border-bottom-color:#343638!important}
+.feed-win{color:#43d34b!important;text-shadow:none!important}
+@media(max-width:520px){
+  .aviator-header{height:54px;padding:0 11px}
+  .aviator-brand{font-size:24px!important}
+  .aviator-header-right{gap:9px}
+  .aviator-balance strong{font-size:15px!important}
+  .aviator-layout{padding:0 6px 8px;gap:5px}
+  .aviator-main{gap:5px}
+  .aviator-recent{height:34px;padding:0 7px;gap:8px}
+  .aviator-recent-label{font-size:8px}
+  .aviator-history-list{gap:10px}
+  .history-chip{font-size:11px!important}
+  .aviator-stage{height:clamp(230px,68vw,285px);min-height:230px;border-radius:22px!important}
+  .stage-multiplier{top:25%;font-size:clamp(54px,15vw,72px)}
+  .stage-plane{width:clamp(78px,22vw,112px)}
+  .stage-players{right:9px;bottom:9px}
+  .betting-panel{gap:7px}
+  .bet-slot{padding:9px;border-radius:23px!important}
+  .slot-top{margin-bottom:8px}
+  .slot-controls{grid-template-columns:minmax(0,1fr) minmax(120px,.88fr);gap:8px}
+  .slot-amount{height:46px}
+  .slot-amount strong{font-size:19px!important}
+  .slot-presets button{height:32px;font-size:12px}
+  .slot-action{min-height:86px;font-size:20px!important}
+  .slot-action small{font-size:15px!important}
+  .bets-feed{padding:9px;border-radius:23px!important}
+}
+@media(max-width:360px){
+  .slot-controls{grid-template-columns:minmax(0,1fr) 112px;gap:6px}
+  .slot-amount strong{font-size:17px!important}
+  .slot-presets button{font-size:11px}
+  .slot-action{min-height:80px}
+}
