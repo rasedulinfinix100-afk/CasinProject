@@ -2142,3 +2142,11 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Replace the disabled Game History tile in `components/profile/AccountShortcuts.tsx` with a working Bonus shortcut linking to `/User/Bonus/`; preserve Transactions, Bet History and Referral tiles.
 - [ ] Verify the 3.5-second animation and reward reveal on Android Chrome, including slow network, invalid code, duplicate claim and reduced-motion behavior.
 - [ ] Verify the Profile Bonus shortcut route and live Pages deployment.
+
+
+## Promo Bonus Duplicate Claim Feedback Modal (2026-12-10)
+- [x] Replace the inline duplicate-claim error with a centered, smooth animated modal.
+- [x] Clearly explain that the Promo Code has already been claimed and each code is limited to one claim per account.
+- [x] Keep duplicate claims as backend-rejected outcomes; do not display a bonus amount or success celebration.
+- [x] Allow dismissal by tapping outside the modal or the “Got it” button; support reduced-motion preferences.
+- [ ] Verify duplicate-claim modal on Android Chrome after Pages deployment.
