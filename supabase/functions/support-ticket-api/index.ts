@@ -144,7 +144,7 @@ Deno.serve(async (req: Request) => {
         if (!message || message.length > 5000) return reply({ error: "Message must be between 1 and 5000 characters." }, 400, origin);
         const { error } = await db.from("support_messages").insert({ ticket_id: ticket.id, sender_user_id: user.id, sender_role: "admin", message });
         if (error) throw error;
-        const { error: updateError } = await db.from("support_tickets").update({ status: "waiting_for_user", last_message_at: new Date().toISOString(), updated_at: new Date().toISOString() }).eq("id", ticket.id);
+        const { error: updateError } = await db.from("support_tickets").update({ status: "waiting_for_user", resolved_at: null, last_message_at: new Date().toISOString(), updated_at: new Date().toISOString() }).eq("id", ticket.id);
         if (updateError) throw updateError;
         await db.from("support_ticket_events").insert({ ticket_id: ticket.id, actor_user_id: user.id, actor_role: "admin", event_type: "admin_reply", old_value: ticket.status, new_value: "waiting_for_user" });
         await notify(ticket.user_id, "Support replied to your ticket", `${ticket.ticket_id} · Please open your Support Ticket conversation.`, `support:admin-reply:${ticket.id}:${Date.now()}`);
@@ -169,6 +169,13 @@ Deno.serve(async (req: Request) => {
         if (body.assigned_admin !== undefined) {
           const assigned = body.assigned_admin === null || body.assigned_admin === "" ? null : String(body.assigned_admin);
           if (assigned !== null && !uuid.test(assigned)) return reply({ error: "Invalid assigned admin" }, 400, origin);
+          if (assigned !== null) {
+            const [{ data: depositAdmin }, { data: withdrawalAdmin }] = await Promise.all([
+              db.from("deposit_admin_roles").select("user_id").eq("user_id", assigned).eq("role", "main_admin").eq("is_active", true).maybeSingle(),
+              db.from("withdrawal_admin_roles").select("user_id").eq("user_id", assigned).eq("role", "main_admin").eq("is_active", true).maybeSingle(),
+            ]);
+            if (!depositAdmin || !withdrawalAdmin) return reply({ error: "Only an active Main Admin can be assigned." }, 400, origin);
+          }
           patch.assigned_admin = assigned; changes.push({ key: "assigned_admin", old: ticket.assigned_admin, value: assigned });
         }
         const { error } = await db.from("support_tickets").update(patch).eq("id", ticket.id);
