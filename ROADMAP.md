@@ -1929,3 +1929,13 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] No Supabase project, SQL, schema, RLS, Edge Function, wallet, withdrawal, turnover, balance or financial logic was changed.
 - [x] Re-fetch the committed Withdrawal stylesheet and roadmap from `main` to verify the source updates.
 - [ ] Run production build/static export and verify Withdrawal on Android Chrome in Player Dark and Light modes, including method selection/logo plates, amount presets, validation, blocked/turnover notices, request states and mobile widths; then confirm GitHub Pages deployment.
+
+
+## Player Deposit — Palette Mapping Correction (2026-12-10)
+- [x] Correct the Deposit Player Dark Mode element-level mapping after screenshot review: selected/focused payment-method card border is `#64748B` with no competing cyan/blue glow; ordinary method borders remain `#29364B`.
+- [x] Remove the Primary Blue fill from the secondary “View Bonus Details” action; it now uses a transparent surface and secondary text `#AAB5C7`.
+- [x] Keep Primary Blue `#3563EB` for primary actions and compact bonus indicators; keep selected amount presets on Card Surface `#151F31` with Active Border `#64748B`.
+- [x] Explicitly map method grid, method cards, logo plates, amount controls, presets, primary buttons, helper text and focus states using the approved seven-color palette.
+- [x] CSS-only correction in `components/wallet/DepositPage.css`; no TSX, shared Withdrawal styling, Player Light Mode, Admin theme, payment logo assets, Supabase, SQL, Edge Functions or financial logic changed.
+- [x] Re-fetch Deposit CSS and roadmap from `main` to verify the committed correction.
+- [ ] Verify the corrected rendered result on Android Chrome and confirm the live GitHub Pages deployment; source-level verification alone does not prove the live screenshot has refreshed.
