@@ -161,7 +161,7 @@ Deno.serve(async (req: Request) => {
   const idempotencyKey = String(body.idempotency_key ?? "");
   const externalEventId = String(body.external_event_id ?? "");
   const amountText = String(body.amount ?? "");
-  const validAmountText = /^(?:0|[1-9][0-9]{0,11})(?:\\.[0-9]{1,2})?$/.test(amountText);
+  const validAmountText = /^(?:0|[1-9][0-9]{0,11})(?:\.[0-9]{1,2})?$/.test(amountText);
   const amount = validAmountText ? Number(amountText) : NaN;
   const relatedId = body.related_operation_id == null ? null : String(body.related_operation_id);
   if (idempotencyKey.length < 8 || idempotencyKey.length > 128 ||
