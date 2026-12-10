@@ -15,11 +15,12 @@ export default function BonusClaimPage() {
   const [amount, setAmount] = useState<number | null>(null);
   const [showClaimModal, setShowClaimModal] = useState(false);
   const [claimComplete, setClaimComplete] = useState(false);
+  const [showDuplicateModal, setShowDuplicateModal] = useState(false);
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (busy || !code.trim()) return;
-    setBusy(true); setError(''); setMessage(''); setAmount(null); setClaimComplete(false); setShowClaimModal(true);
+    setBusy(true); setError(''); setMessage(''); setAmount(null); setClaimComplete(false); setShowDuplicateModal(false); setShowClaimModal(true);
     const startedAt = Date.now();
     const { data, error: invokeError } = await supabase.functions.invoke('promo-bonus-api', {
       body: { action: 'claim', code: code.trim().toUpperCase(), idempotency_key: crypto.randomUUID() },
@@ -29,7 +30,7 @@ export default function BonusClaimPage() {
       setError(data?.error ?? invokeError?.message ?? 'Promo Code claim failed.');
     } else if (data?.already_claimed) {
       setShowClaimModal(false);
-      setError('You have already claimed this Promo Code.');
+      setShowDuplicateModal(true);
     } else {
       const remaining = Math.max(0, 3500 - (Date.now() - startedAt));
       await new Promise(resolve => window.setTimeout(resolve, remaining));
@@ -76,6 +77,16 @@ export default function BonusClaimPage() {
             <div className="promo-win-wallet"><span>✦</span> Added to your Main Wallet</div>
             <button type="button" className="promo-win-close" onClick={() => { setShowClaimModal(false); setClaimComplete(false); }}>Awesome! <span>✦</span></button>
           </>}
+        </section>
+      </div>}
+      {showDuplicateModal && <div className="promo-duplicate-overlay" role="presentation" onClick={() => setShowDuplicateModal(false)}>
+        <section className="promo-duplicate-modal" role="alertdialog" aria-modal="true" aria-labelledby="promo-duplicate-title" onClick={event => event.stopPropagation()}>
+          <div className="promo-duplicate-icon" aria-hidden="true"><span>✓</span></div>
+          <p className="promo-duplicate-eyebrow">PROMO CODE NOTICE</p>
+          <h2 id="promo-duplicate-title">Already Claimed</h2>
+          <p className="promo-duplicate-message">You have already claimed this Promo Code.</p>
+          <p className="promo-duplicate-hint">Each Promo Code can only be claimed once per account.</p>
+          <button type="button" onClick={() => setShowDuplicateModal(false)}>Got it</button>
         </section>
       </div>}
       </section>
