@@ -2688,3 +2688,10 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Added flight-progress-driven monochrome radial color interpolation while preserving original radial opacity and ray geometry; no extra blur/glow or opacity boost.
 - [ ] Verify GitHub Actions Build and Deploy and owner Android review.
 - **Scope:** Aviator frontend only; no Supabase, SQL, Edge Functions, Bridge, wallet or settlement logic changed.
+
+
+## Aviator radial inversion direction — 2026-12-10
+
+- [x] Corrected flight interpolation so the original lighter ray band transitions toward black and the original darker ray band transitions toward white.
+- [x] Waiting appearance, ray geometry and opacity remain unchanged; no extra glow or blur.
+- [ ] Verify Build/Deploy and owner Android review.
