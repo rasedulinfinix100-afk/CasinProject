@@ -1,0 +1,1 @@
+import SupportManagement from '../../../../../components/admin/SupportManagement';\n\nexport default function SupportManagementRoute(){ return <SupportManagement />; }\n
