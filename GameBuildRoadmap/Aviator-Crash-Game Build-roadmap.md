@@ -878,3 +878,14 @@ Copy this block into the Work Log for each meaningful work batch:
 - [ ] Verify GitHub Actions Build and Deploy.
 - [ ] Owner Android visual review pending for the exact brightness/sequence effect.
 - **Scope:** CSS presentation only; no round/crash/bet/cashout logic or Supabase/SQL/Edge Function/Bridge/wallet changes.
+
+
+## Owner refinement — subtle radial color and smooth phase fade (2026-12-10)
+
+- [x] Reduce the colored radial-ray layer to 10% opacity so it remains a light tint rather than a strong/dark color cast.
+- [x] Add a smooth 1.8-second opacity/filter transition when flight begins and when the round crashes, avoiding abrupt color pop-in/pop-out.
+- [x] Slow the continuous hue cycle to 12 seconds with eased motion.
+- [x] Preserve the original monochrome radial rays during waiting and restore them smoothly after crash.
+- [ ] Verify GitHub Actions Build and Deploy.
+- [ ] Owner Android visual review pending to confirm the 10% tint and transition feel.
+- **Scope:** CSS presentation only; game logic, round timing, crash, bets/cashout, Supabase, SQL, Edge Functions, Bridge and wallet are unchanged.
