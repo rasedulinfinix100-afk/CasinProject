@@ -846,3 +846,13 @@ Copy this block into the Work Log for each meaningful work batch:
 - [ ] Verify Build and Deploy.
 - [ ] Owner Android recording review required to confirm the progress bar is continuous and aircraft speed looks even from take-off to crash. Browser scheduling can still throttle background tabs/mobile devices.
 - **Safety boundary:** frontend local demo only. No Supabase, SQL, Edge Functions, Bridge, wallet or real-money code changed.
+
+## Owner-authorized flight-box radial ray color cycle (2026-12-10)
+
+- [x] Activate a dedicated `stage-flying` state class only while the round phase is flying.
+- [x] Animate the existing radial background rays through a continuous hue cycle while flying, with gentle saturation/brightness variation so the dark and light rays visibly shift color without changing the ray geometry.
+- [x] On crash, stop the animation immediately and restore the original monochrome dark/light rays; waiting state also remains monochrome until the next round starts.
+- [x] Keep aircraft, trail, multiplier, countdown, crash, bet and cashout behavior unchanged.
+- [ ] Verify GitHub Pages Build and Deploy.
+- [ ] Owner Android visual review pending to confirm color cycle appearance and immediate monochrome reset at crash.
+- **Scope:** CSS/state-class presentation only; no Supabase, SQL, Edge Functions, Bridge, wallet or real-money logic changed.
