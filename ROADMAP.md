@@ -2569,3 +2569,10 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - Updated the demo flight trail to a shallow-start, progressively rising curved arc matching the owner's latest reference; retained synchronized aircraft endpoint and restrained smooth late-flight wave.
 - Detailed implementation and pending visual verification are recorded in GameBuildRoadmap/Aviator-Crash-Game Build-roadmap.md.
 - No wallet, financial, Supabase, SQL, Edge Function or Bridge behavior changed.
+
+## Aviator flight smoothness and speed root-cause correction (2026-12-10)
+
+- Diagnosed 250 ms position updates plus a separate CSS plane-bobbing animation and overlapping position transition as the likely source of visible stepped/jolting motion.
+- Updated the local demo flight loop to a 16 ms cadence with 2x multiplier growth, removed the conflicting plane bob/transition, and thinned the red trail stroke while keeping the curved trajectory.
+- Detailed evidence, exact code changes and pending owner device verification are recorded in `GameBuildRoadmap/Aviator-Crash-Game Build-roadmap.md`.
+- No Supabase, SQL, Edge Function, Bridge, wallet or real-money logic changed.
