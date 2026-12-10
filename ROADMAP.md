@@ -1918,3 +1918,14 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] No Supabase project, SQL, schema, RLS, Edge Function, wallet balance, deposit processing, withdrawal, bonus, turnover or financial logic was changed.
 - [x] Re-fetch the committed Deposit stylesheet and roadmap from `main` to verify the source updates.
 - [ ] Run production build/static export and verify Deposit on Android Chrome in Player Dark and Light modes, including payment-method selection/logo plates, amount presets, bonus modal, secure-payment modal, validation/error/success states and mobile widths; then confirm GitHub Pages deployment.
+
+
+## Player Withdrawal — Midnight Royale Palette Alignment (2026-12-10)
+- [x] Update only `components/wallet/WithdrawalPage.css` with the approved Player Dark Mode palette: background `#080D18`, card surface `#151F31`, primary blue `#3563EB`, text/icons `#F5F7FC`, active/focus border `#64748B`, normal border `#29364B`, and secondary text `#AAB5C7`.
+- [x] Align Withdrawal page background/top bar, wallet balance, method grid and selected cards, amount input/presets, registered mobile-number field, submit button, notices, withdrawal history/statuses, loading/skeleton and turnover information.
+- [x] Preserve official payment-method logo white backgrounds and the existing compact Deposit-matched method-card geometry.
+- [x] Scope all new rules to `html[data-theme="dark"][data-theme-scope="player"]`; preserve Player Light Mode and the independent Admin theme.
+- [x] Preserve `WithdrawalPage.tsx` and all existing behavior: authentication/session handling, cached balance refresh, withdrawal policy/config and history reads, method selection, amount/account validation, request idempotency, three-minute verification messaging, transaction status handling and post-submit history refresh.
+- [x] No Supabase project, SQL, schema, RLS, Edge Function, wallet, withdrawal, turnover, balance or financial logic was changed.
+- [x] Re-fetch the committed Withdrawal stylesheet and roadmap from `main` to verify the source updates.
+- [ ] Run production build/static export and verify Withdrawal on Android Chrome in Player Dark and Light modes, including method selection/logo plates, amount presets, validation, blocked/turnover notices, request states and mobile widths; then confirm GitHub Pages deployment.
