@@ -632,3 +632,13 @@ Copy this block into the Work Log for each meaningful work batch:
 - Financial/backend boundary: All recorded balances, stakes, payouts and outcomes are explicitly labelled demo/local simulation. This does not prove server-authoritative game results, real-money wallet operations, fairness, Bridge registration or production readiness.
 - Supabase changes: None for this video review. No SQL, migrations, Edge Functions, Bridge requests, game registration, wallet operations, Supabase queries or log scans were performed.
 - Next exact step: Implement a distinct aircraft propeller layer and verify its independent rotation, then separately plan server-authoritative game integration and Bridge conformance only with the required owner authorization and safety gates.
+
+
+## Aircraft artwork replacement — 2026-12-10
+
+- [x] Replace the Unicode airplane glyph in both waiting and flying states with a dedicated red aircraft artwork asset based on the owner's supplied visual reference.
+- [x] Add `public/images/aviator-plane.svg`; the propeller is an independent SVG group with continuous rotation, while the aircraft body follows the existing multiplier-driven flight coordinates.
+- [x] Update `GameStage.tsx` and the Aviator stylesheet for responsive sizing, image rendering and reduced-motion handling.
+- [ ] Verify the aircraft and propeller visually on the deployed Android/mobile and desktop layouts. The source change alone is not visual QA.
+- [ ] Revisit a raster PNG export if the owner requires PNG specifically; the current in-game asset is SVG so the propeller can rotate independently without a second raster layer.
+- **Safety boundary:** this is still the local demo simulation. No Supabase project, SQL, Edge Function, wallet, Bridge, game registration or real-money operation was touched.
