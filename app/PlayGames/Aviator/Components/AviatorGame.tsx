@@ -29,6 +29,7 @@ export default function AviatorGame() {
   const roundNumber=useMemo(()=>history.length+1,[history.length]);
 
   useEffect(()=>{
+    const intervalMs = phase === 'waiting' ? 1000 : phase === 'crashed' ? 1500 : 250;
     const timer=window.setInterval(()=>{
       if(phase==='waiting'){
         setCountdown(value=>{
@@ -37,7 +38,7 @@ export default function AviatorGame() {
         });
       } else if(phase==='flying'){
         setMultiplier(value=>{
-          const next=Number((value*Math.pow(1.0009,4)).toFixed(2));
+          const next=value*Math.pow(1.0009,24);
           if(next>=crashAt){
             setPhase('crashed');
             setSlots(current=>current.map(slot=>slot.status==='active'?{...slot,status:'lost'}:slot));
@@ -50,7 +51,7 @@ export default function AviatorGame() {
         setPhase('waiting');setCountdown(8);
         setSlots(current=>current.map(slot=>slot.status==='lost'||slot.status==='cashed'?{...slot,status:'ready',cashoutAt:null,payout:0}:slot));
       }
-    },250);
+    },intervalMs);
     return ()=>window.clearInterval(timer);
   },[phase,crashAt]);
 
