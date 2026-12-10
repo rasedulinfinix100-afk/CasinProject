@@ -1010,3 +1010,20 @@ Copy this block into the Work Log for each meaningful work batch:
 - **Commits:** `77be8bf6c7008e2cf9a76504e0aae78e17c8a050`, `cb48addcec1a95948ed6a689f6c9e3d35818aa67`, `0bf9669c46d754d060c90c848b20f1c21281fa0a`.
 - **Scope:** Aviator frontend visual refinement only. No Supabase queries, SQL, Edge Functions, Bridge, wallet, financial logic, game outcome logic or aircraft artwork redesign was performed.
 - **Next exact step:** Verify the GitHub Pages workflow and inspect the deployed Android game stage; do not mark visual QA complete until the owner confirms the result.
+
+
+
+## Owner screenshot correction — curved downward hanging flight trail and complete aircraft glow removal — 2026-12-10
+
+- **Owner feedback:** The prior implementation added only a straight vertical red edge from the aircraft endpoint to the stage bottom. The owner’s latest Android screenshot confirmed this did not satisfy the requested downward-bending/hanging appearance.
+- [x] Replace the straight vertical edge with a smooth cubic Bézier hanging edge that starts at the current aircraft/trail endpoint and curves backward/downward toward the bottom of the stage.
+- [x] Use the same curved hanging edge as the right boundary of the translucent red flight-area fill, so the fill no longer ends in a rigid vertical line.
+- [x] Preserve the sampled rising flight trajectory, aircraft coordinates, multiplier progression, crash logic, betting and cashout behavior.
+- [x] Remove the remaining red `drop-shadow(0 0 12px #f04452)` from the aircraft container. The prior pass had removed the SVG Gaussian filter and image-level filter, but this parent CSS shadow was still active.
+- [x] Keep the red aircraft artwork and propeller SVG unchanged.
+- [ ] Verify GitHub Actions Build and Deploy for these corrective commits.
+- [ ] Owner Android screenshot/recording review required to confirm the downward curve and absence of aircraft red glow.
+- **Files changed:** `app/PlayGames/Aviator/Components/GameStage.tsx`, `app/PlayGames/Aviator/Components/styles/aviator.css`, and this roadmap.
+- **Commits:** `8b532ca790bad66d400035d1b7521999f4846d51` (curved trail); `a84f64cbe7b8a512d9d8e96bd2bc24fbcd4bf385` (remove remaining aircraft shadow).
+- **Scope:** Frontend visual correction only. No Supabase queries, SQL, Edge Functions, Bridge, wallet, financial logic, multiplier/crash outcome logic or aircraft artwork redesign.
+- **Next exact step:** Confirm the new GitHub Pages workflow result, then inspect a fresh Android recording before marking visual QA complete.
