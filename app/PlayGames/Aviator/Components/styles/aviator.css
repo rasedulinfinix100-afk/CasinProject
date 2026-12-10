@@ -969,3 +969,8 @@
 @media(prefers-reduced-motion:reduce){
   .stage-plane{animation:none!important;transition:none!important}
 }
+
+/* Countdown progress: retain whole-second label but animate each one-second segment continuously */
+.waiting-track i{
+  transition:width 1s linear!important;
+}
