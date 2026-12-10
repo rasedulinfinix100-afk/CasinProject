@@ -308,23 +308,24 @@ The exact state names may be adjusted during implementation, but transitions, de
 - [ ] Compare implementation against reference screenshots at matching viewport sizes and iterate until approved.
 - [ ] Respect reduced-motion preferences without changing game outcome or timing.
 
-## 5. Suggested implementation layout (provisional; confirm against repository conventions)
+## 5. Owner-confirmed implementation layout
 
-No game source files have been created yet. Proposed paths are planning placeholders, not existing files.
+No game source files have been created yet. The owner has explicitly confirmed that the route and all Aviator-specific components must be organized as follows:
 
-- `app/PlayGames/Aviator/page.tsx` — owner-confirmed game route and page composition.
-- `components/games/aviator/AviatorGame.tsx` — top-level composition only; keep feature logic in focused child components.
-- `components/games/aviator/AviatorHeader.tsx` — game header, balance display and menu entry points.
-- `components/games/aviator/RecentRounds.tsx` — horizontal recent-round history.
-- `components/games/aviator/GameStage.tsx` — stage, aircraft, flight path, multiplier and crash presentation.
-- `components/games/aviator/BettingPanel.tsx` — responsive betting area composition.
-- `components/games/aviator/BetSlot.tsx` — reusable, independently stateful betting slot UI (rendered twice).
-- `components/games/aviator/BetsFeed.tsx` — desktop left-side All Bets / My Bets / Top feed and mobile lower feed.
-- `components/games/aviator/GameTutorial.tsx` — optional tutorial overlay, separate from normal gameplay.
-- `components/games/aviator/aviator.types.ts` — shared UI/domain types.
-- `components/games/aviator/*.module.css` — isolated styles per component; avoid one monolithic stylesheet.
+- `app/PlayGames/Aviator/page.tsx` — game route and page entry point.
+- `app/PlayGames/Aviator/Components/AviatorGame.tsx` — top-level composition only.
+- `app/PlayGames/Aviator/Components/AviatorHeader.tsx` — game header, balance display and menu entry points.
+- `app/PlayGames/Aviator/Components/RecentRounds.tsx` — horizontal recent-round history.
+- `app/PlayGames/Aviator/Components/GameStage.tsx` — stage, aircraft, flight path, multiplier and crash presentation.
+- `app/PlayGames/Aviator/Components/BettingPanel.tsx` — responsive betting area composition.
+- `app/PlayGames/Aviator/Components/BetSlot.tsx` — reusable, independently stateful betting slot UI (rendered twice).
+- `app/PlayGames/Aviator/Components/BetsFeed.tsx` — desktop left-side All Bets / My Bets / Top feed and mobile lower feed.
+- `app/PlayGames/Aviator/Components/GameTutorial.tsx` — optional tutorial overlay, separate from normal gameplay.
+- `app/PlayGames/Aviator/Components/aviator.types.ts` — shared UI/domain types.
+- `app/PlayGames/Aviator/Components/styles/` — separate component-scoped CSS Module files, organized in this feature folder.
 
-The route folder is `app/PlayGames/Aviator/`; reusable game components must stay outside `app/` in the dedicated `components/games/aviator/` folder. Keep components in separate files and extract further components only when they have a clear responsibility. These are the owner-confirmed planned paths; verify naming against the repository's current conventions before creating files.
+**Folder rule:** All game-specific components, shared types and Aviator styles belong inside `app/PlayGames/Aviator/Components/`. Do not create or use `components/games/aviator/`. Keep each component in a separate file; `AviatorGame.tsx` composes focused components and must not become a monolithic implementation.
+
 - `supabase/functions/aviator-game-server/index.ts` — provisional only; decide whether a dedicated game server function is needed after reviewing current backend structure. It must call the shared Bridge and must not duplicate wallet authority.
 - Project 2 game-specific tables/functions — design only after reviewing existing schema and receiving explicit authorization; avoid unnecessary tables or functions.
 
@@ -500,3 +501,13 @@ Copy this block into the Work Log for each meaningful work batch:
 - Files changed: `GameBuildRoadmap/Aviator-Crash-Game Build-roadmap.md` only.
 - Supabase changes: None. No Supabase queries, log searches, SQL, Storage writes, functions, telemetry or deployments.
 - Next exact step: Create the route shell and focused UI components under the owner-confirmed paths in demo mode, after checking shared CSS and existing page conventions. Do not connect real-money Bridge operations or write to Supabase during the first visual build.
+
+
+### 2026-12-10 — Owner clarified Aviator component folder location
+- Status: Completed (architecture decision corrected and recorded; no game source created)
+- Owner decision: The exact structure is `app/PlayGames/Aviator/` with all separate game components inside `app/PlayGames/Aviator/Components/`.
+- Correction: Replaced the earlier provisional `components/games/aviator/` plan. That external component directory must not be created or used for Aviator.
+- Planned files: `page.tsx` at the route root; separate `AviatorGame.tsx`, `AviatorHeader.tsx`, `RecentRounds.tsx`, `GameStage.tsx`, `BettingPanel.tsx`, `BetSlot.tsx`, `BetsFeed.tsx`, `GameTutorial.tsx`, shared types and scoped CSS modules under `Components/`.
+- Files changed: `GameBuildRoadmap/Aviator-Crash-Game Build-roadmap.md` only.
+- Supabase changes: None. No Supabase queries, logs, SQL, Storage writes, functions, telemetry or deployments.
+- Next exact step: Before creating the demo-mode UI, inspect shared CSS and existing route/page conventions, then create the route and separate components strictly under the owner-confirmed paths. Do not connect real-money Bridge operations or write to Supabase during the first visual build.
