@@ -760,3 +760,32 @@ html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-preset
 html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-method-card .deposit-method-mark{
   background:#FFFFFF !important;
 }
+
+
+/* Final Deposit payment-logo sizing: preserve each logo's intrinsic aspect ratio. */
+.deposit-page .deposit-method-card .deposit-method-mark{
+  height:38px!important;
+  min-height:38px!important;
+  padding:3px 6px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:hidden!important;
+  background:#fff!important;
+}
+.deposit-page .deposit-method-card .deposit-method-mark img{
+  display:block!important;
+  width:auto!important;
+  height:auto!important;
+  max-width:88%!important;
+  max-height:32px!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  flex:0 1 auto!important;
+  border-radius:0!important;
+  padding:0!important;
+}
+@media(max-width:390px){
+  .deposit-page .deposit-method-card .deposit-method-mark{height:38px!important;min-height:38px!important}
+  .deposit-page .deposit-method-card .deposit-method-mark img{max-width:88%!important;max-height:32px!important}
+}
