@@ -2583,3 +2583,9 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - Increased flight rate a further 25%, based on measured elapsed time, and mapped aircraft/trail progress logarithmically to the exponential multiplier so apparent horizontal flight speed remains consistent from take-off to crash.
 - Detailed changes and pending Android verification are in `GameBuildRoadmap/Aviator-Crash-Game Build-roadmap.md`.
 - No Supabase, SQL, Edge Function, Bridge, wallet or real-money behavior changed.
+
+## Aviator flight-box radial ray color animation (2026-12-10)
+
+- Added a hue-cycling animation to the flight-box radial background rays only during the flying phase; crash and waiting restore the original monochrome rays.
+- Detailed behavior, scope and pending visual verification are recorded in `GameBuildRoadmap/Aviator-Crash-Game Build-roadmap.md`.
+- No gameplay, wallet, Supabase, SQL, Edge Function or Bridge behavior changed.
