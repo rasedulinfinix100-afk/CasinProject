@@ -856,3 +856,14 @@ Copy this block into the Work Log for each meaningful work batch:
 - [ ] Verify GitHub Pages Build and Deploy.
 - [ ] Owner Android visual review pending to confirm color cycle appearance and immediate monochrome reset at crash.
 - **Scope:** CSS/state-class presentation only; no Supabase, SQL, Edge Functions, Bridge, wallet or real-money logic changed.
+
+
+## Correction — flight-box radial ray color animation (2026-12-10)
+
+- [x] Remove the ineffective whole-layer hue-rotation on `.stage-grid`; legacy responsive CSS set that layer to `opacity:0!important` in the flight box.
+- [x] Add a separate masked multicolor conic-gradient overlay on the flight box, so the individual radial ray bands visibly carry changing colors while the aircraft is flying.
+- [x] Rotate the color-wave layer continuously only while `.stage-flying` is active.
+- [x] Hide the color overlay immediately outside flight; waiting and crashed phases retain the underlying monochrome radial rays.
+- [ ] Verify GitHub Actions Build and Deploy.
+- [ ] Owner Android visual review pending.
+- **Scope:** CSS presentation only; no game round, crash, bet, cashout, Supabase, SQL, Edge Function, Bridge or wallet logic changed.
