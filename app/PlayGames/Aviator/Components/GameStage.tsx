@@ -25,7 +25,7 @@ export default function GameStage({ phase, multiplier, countdown, crashAt }: Pro
   const trailPath = points.map((point, index) => `${index === 0 ? 'M' : 'L'} ${point.x.toFixed(1)} ${point.y.toFixed(1)}`).join(' ');
 
   return (
-    <section className={`aviator-stage ${phase === 'crashed' ? 'stage-crashed' : ''}`}>
+    <section className={`aviator-stage ${phase === 'flying' ? 'stage-flying' : ''} ${phase === 'crashed' ? 'stage-crashed' : ''}`}>
       <div className="stage-grid" />
       <div className="stage-stars" />
       {phase === 'waiting' && <div className="stage-waiting"><img className="waiting-plane-image" src={planeSrc} alt="" aria-hidden="true"/><strong>WAITING FOR NEXT ROUND</strong><div className="waiting-track"><i style={{ width: `${((8-countdown)/8)*100}%` }} /></div><small>Next round in <b>{countdown}s</b></small></div>}
