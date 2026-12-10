@@ -2705,3 +2705,10 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Slowed and separated the multiplier animation to match the video rather than forcing it to move at the aircraft's speed.
 - [ ] Verify GitHub Actions Build and Deploy and owner Android review.
 - **Scope:** Frontend animation only; no gameplay outcome, wallet, Supabase, SQL, Edge Functions or Bridge logic changed.
+
+
+## Aviator radial video correction — fixed monochrome fan with animated blue center (2026-12-10)
+
+- [x] Corrected the earlier interpretation of the uploaded video: rays remain fixed and monochrome; only the blue radial light behind the multiplier builds during flight.
+- [x] Removed the progress-driven black/white ray inversion and positioned the fan origin at the lower-left as in the reference.
+- [ ] Verify Build/Deploy and owner Android review.
