@@ -1731,3 +1731,14 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Respect reduced-motion preferences by disabling the wave animation when requested.
 - [x] Keep loading duration, authentication, profile reads, submission and data-lock behavior unchanged.
 - [ ] Verify the loader and all five badges on Android Chrome after Pages deployment.
+
+
+## Independent Player & Admin Display Mode — 2026-12-10
+- [x] Audit the App Router root layout, Player Profile Settings, Admin shell/sidebar and all 28 CSS files in the repository to identify page-level hard-coded dark surfaces and shared theme entry points.
+- [x] Add a root DisplayModeProvider with independent Player and Admin preferences; both default to Dark and are stored separately in localStorage (`casino:display-mode:player:v1` and `casino:display-mode:admin:v1`).
+- [x] Add Dark/Light controls to Player Profile > Settings and to the Admin sidebar, including the mobile Admin navigation layout.
+- [x] Add scoped Light theme tokens and presentation overrides for shared Player and Admin shells, cards, fields, tables, navigation, dialogs and profile/wallet/admin components; preserve the existing Dark styles as the default.
+- [x] Keep theme preference client-side and independent: changing Player appearance does not change Admin appearance, and vice versa. No Supabase table, auth/role policy, API, SQL, wallet, deposit, withdrawal or financial behavior changed.
+- [ ] Production build and static export verification.
+- [ ] Visual test every Player and Admin route in Android Chrome at mobile widths; refine any remaining hard-coded component styles that do not switch cleanly.
+- [ ] Verify persistence after refresh and independent preference behavior across Player/Admin routes.
