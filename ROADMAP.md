@@ -2097,7 +2097,7 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Adds isolated service-role-only RPCs for Main Admin create/update/list/claim-history/audit, player claim/status, and game-settlement net-loss turnover processing.
 - [x] Adds `private.promo_bonus_withdrawal_guard()` and trigger `promo_bonus_withdrawal_turnover_guard` on `withdrawal_requests`; active/queued Promo Bonus turnover blocks new withdrawals and approval transitions. Existing withdrawal functions were not edited.
 - [x] `supabase/migrations/20261210041506_lock_down_promo_bonus_trigger.sql`: explicitly revokes direct anon/authenticated execution of the new trigger function.
-- [x] Both additive migrations successfully applied to Supabase Project `fvoufgrczbtjryguyekk`.
+- [x] Additive Promo Bonus migrations successfully applied to Supabase Project `fvoufgrczbtjryguyekk`: `20261210041314_create_promo_bonus_system.sql`, `20261210041506_lock_down_promo_bonus_trigger.sql`, `20261210041700_fix_promo_bonus_notification_url.sql`, and `20261210041800_correct_promo_bonus_claim.sql`.
 
 ### New Edge Function
 - [x] `supabase/functions/promo-bonus-api/index.ts`: separate Edge Function; verifies user sessions, verifies Main Admin role for all admin actions, handles player claim/status and Admin create/update/list/claims/audit.
@@ -2116,3 +2116,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Complete GitHub Pages build/deployment and browser test of Player Bonus and Admin Promo Bonus pages.
 - [ ] Test valid/invalid/expired/disabled code, per-user duplicate claim, global claim limit concurrency, Main Wallet ledger credit, notification, admin role denial, turnover queue progression, and withdrawal lock/release.
 - [ ] Verify Supabase security issues after the new trigger function permission lockdown; no existing financial/auth function is to be edited as part of this feature.
+
+
+### Follow-up verification and SQL correction
+- [x] Confirmed all five new Promo Bonus tables exist with RLS enabled.
+- [x] Confirmed all new RPCs are executable only by `service_role`; anon/authenticated cannot execute them.
+- [x] Confirmed the new Withdrawal trigger is installed and its trigger function cannot be directly executed by anon/authenticated.
+- [x] Supabase security issue scan found no new Promo Bonus SECURITY DEFINER privilege or mutable-search-path warnings. Remaining warnings are pre-existing: `public.rls_auto_enable()`, `public.deposit_prevent_ledger_mutation()`, and Auth leaked-password protection setting.
+- [x] Corrected Promo Bonus claim notification to use a null `action_url`, because the existing notifications table accepts HTTPS URLs only. The latest `promo_bonus_claim` definition preserves the wallet-ledger description and uses the existing `bonus_credit` entry type.
+- [x] GitHub Actions run #912 built and deployed the Player/Admin frontend successfully; latest migration/roadmap-only commits are queued for a final Pages build.
