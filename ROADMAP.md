@@ -2459,3 +2459,18 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Preserve Project 1 as read-only and unchanged. Any missing Project 1 capability remains a hard blocker; no workaround via direct table access, shared service-role credentials, admin adjustment or referral transfer.
 
 **Follow-up audit conclusion:** Project 1's ledger schema anticipates `game_debit`/`game_credit` entry types and already has append-only/idempotency safeguards, but the required trusted atomic game debit and payout-credit API was not found. The Bridge can proceed with Project 2-only core design; production real-money settlement remains blocked by the missing approved Project 1 operation interface. No Project 1 changes were made.
+
+### Proposed compact Project 2 Bridge schema — presented for owner approval (2026-12-10)
+
+**Status:** Proposal only; not yet approved. No tables, SQL, migrations, Edge Functions or secrets have been created/changed in Project 2 by this proposal.
+
+1. `bridge_games` — one registry row per game/service: stable `game_key`, enabled state, contract version, allowed operation scopes, credential hash/rotation metadata, validated configuration JSONB and timestamps.
+2. `bridge_sessions` — shared player/game session binding: game key, opaque Project 1 user UUID, session status, issued/expiry timestamps, last activity and minimal metadata. No Project 1 profile or wallet data is copied.
+3. `bridge_operations` — shared idempotent operation journal for bet debit, settlement credit, refund/cancel and turnover-event intents: game/session references, opaque user UUID, operation type, unique scoped idempotency key, unique game event reference where applicable, positive BDT amount, request hash, lifecycle status, Project 1 ledger reference (nullable), safe result metadata and timestamps. It must never claim a wallet operation succeeded without authoritative Project 1 confirmation.
+
+**Shared constraints:** unique game key; unique scoped idempotency key; validated operation scopes; foreign keys within Project 2 only; no foreign key or direct database connection to Project 1; no Project 2 balance/shadow wallet; service-side access only with RLS enabled and no browser write access. Per-game custom data stays in validated JSONB only when appropriate; distinct game-specific tables are added later only if justified.
+
+**Bridge trust boundary:** player identity/session tokens may be verified against Project 1 Auth using its public/anon credential only; game-to-Bridge calls use per-game server credentials/signatures stored/verified server-side. Never copy Project 1 service-role credentials into Project 2. Real-money operations remain fail-closed with a stable `WALLET_INTERFACE_UNAVAILABLE` response until a pre-existing approved Project 1 atomic debit/credit API is identified. The Bridge must not write Project 1 tables directly or repurpose admin/referral functions.
+
+- [ ] Owner approval of this exact three-table proposal and trust boundary before Project 2 SQL/migration/table creation.
+- [ ] After approval, implement and test the Project 2-only Bridge function and core tables; initially expose only safe registration/session/validation/idempotency capabilities and fail closed on money movement.
