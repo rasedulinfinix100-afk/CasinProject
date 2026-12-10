@@ -1992,3 +1992,13 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Scope the correction to Player Dark Mode Transactions only; do not change Player Light Mode, Admin theme, Deposit/Withdrawal styles, or any application/financial behavior.
 - [x] CSS-only change; no TSX, Supabase, SQL, Edge Functions, wallet records, transaction logic or turnover logic changed.
 - [ ] Run/verify the production GitHub Pages build and inspect the deployed result on Android Chrome. A source-level CSS check is not proof of live rendering.
+
+
+## Player Referral — Semantic Palette & Compact Layout Correction (2026-12-10)
+- [x] Re-audit Referral against the approved Midnight Royale role mapping, including the legacy global theme cascade that can override component colors with `!important`.
+- [x] Add final, higher-specificity Player Dark Mode rules in `components/referral/ReferralPage.css` so supporting labels, referral count, timestamps, helper copy, blocked-state reason and turnover/status metadata use Secondary Text `#AAB5C7`; important commission amounts and balance remain Main Text `#F5F7FC`.
+- [x] Keep primary Copy, Share and Transfer actions on Primary Blue `#3563EB`; use Active Border `#64748B`, Normal Border `#29364B`, Card Surface `#151F31` and page Background `#080D18`.
+- [x] Tighten the Referral header, cards, history rows and controls for compact mobile sizing, including narrow-screen link and transfer controls.
+- [x] Scope the correction to Player Dark Mode. Player Light Mode and the independent Admin Referral Control theme remain unchanged.
+- [x] CSS-only: preserve `ReferralPage.tsx`, authentication, referral API, copy/share, transfer validation/idempotency/session recovery, commission/rate data and turnover/history behavior. No Supabase, SQL, schema, RLS, Edge Function, wallet, referral financial or turnover logic changed.
+- [ ] Run production build/static export and verify Referral on Android Chrome in Player Dark and Light modes, including blocked/error/notice states, link actions, transfer controls, history and narrow mobile widths; then confirm GitHub Pages deployment.
