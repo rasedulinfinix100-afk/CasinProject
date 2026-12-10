@@ -30,7 +30,7 @@ export default function GameStage({ phase, multiplier, countdown, crashAt, fligh
       <div className="stage-flight-aura" style={{ opacity: phase === 'flying' ? 0.08 + radialEnergy * 0.48 : 0 }} />
       <div className="stage-grid" />
       <div className="stage-stars" />
-      {phase === 'waiting' && <div className="stage-waiting"><img className="waiting-plane-image" src={planeSrc} alt="" aria-hidden="true"/><strong>WAITING FOR NEXT ROUND</strong><div className="waiting-track"><i style={{ width: `${((8-countdown)/8)*100}%` }} /></div><small>Next round in <b>{countdown}s</b></small></div>}
+      {phase === 'waiting' && <div className="stage-waiting"><strong>WAITING FOR NEXT ROUND</strong><div className="waiting-track"><i style={{ width: `${((8-countdown)/8)*100}%` }} /></div><small>Next round in <b>{countdown}s</b></small></div>}
       {phase !== 'waiting' && <>
         {phase === 'flying' && <div className="stage-multiplier">{multiplier.toFixed(2)}<span>x</span></div>}
         <svg className={`flight-svg ${phase === 'crashed' ? 'flight-svg-crashed' : ''}`} viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
@@ -44,9 +44,10 @@ export default function GameStage({ phase, multiplier, countdown, crashAt, fligh
           <path d={trailPath} fill="none" stroke="#ff2945" strokeWidth="3.6" strokeOpacity=".98" strokeLinecap="round" strokeLinejoin="round"/>
           {phase === 'crashed' && <path className="crash-hanging-line" d={`M ${last.x.toFixed(1)} ${last.y.toFixed(1)} C ${(last.x + 8).toFixed(1)} ${(last.y + 70).toFixed(1)}, ${(last.x - 16).toFixed(1)} 438, ${last.x.toFixed(1)} 500`} fill="none" stroke="#ff2945" strokeWidth="3" strokeOpacity=".9" strokeLinecap="round"/>}
         </svg>
-        <div className={`stage-plane ${phase === 'crashed' ? 'stage-plane-falling' : ''}`} style={{ left: `${last.x / 10 - 7}%`, bottom: `${(500 - last.y) / 5 - 4.5}%` }}><img src={planeSrc} alt="Aviator aircraft" draggable="false"/></div>
+
         {phase === 'flying' && <div className="stage-flight-caption">THE FLIGHT IS LIVE</div>}
       </>}
+      <div className={`stage-plane ${phase === 'waiting' ? 'stage-plane-idle' : ''} ${phase === 'crashed' ? 'stage-plane-falling' : ''}`} style={{ left: `${(phase === 'waiting' ? 60 : last.x) / 10 - 7}%`, bottom: `${(500 - (phase === 'waiting' ? 478 : last.y)) / 5 - 0.1}%` }}><img src={planeSrc} alt="Aviator aircraft" draggable="false"/></div>
       {phase === 'crashed' && <div className="stage-result"><strong>FLEW AWAY!</strong><b>{crashAt.toFixed(2)}x</b><span>Round finished</span></div>}
       <div className="stage-live"><i /> DEMO ROUND</div>
       <div className="stage-players"><span className="stage-avatars"><i>A</i><i>R</i><i>M</i></span><b>1,333</b></div>
