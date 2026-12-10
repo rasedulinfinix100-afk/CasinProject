@@ -1041,3 +1041,17 @@ Copy this block into the Work Log for each meaningful work batch:
 - **Commits:** `5f6a3fd1a34aacb0789ff8b204e9383b1f15ab8d` (crash-only hanging line/render); `e9a1860baac74e6e81114faedcb27a28a28fa04b` (hanging-line draw and aircraft fall animation).
 - **Scope:** Visual crash transition only. No Supabase, SQL, Edge Functions, Bridge, wallet, financial logic, multiplier progression or crash outcome logic changed.
 - **Next exact step:** Verify the latest deployment, then inspect the crash transition on Android before marking visual QA complete.
+
+
+## Owner-requested smooth takeoff and no-scroll menu fit — 2026-12-10
+
+- [x] Keep the waiting aircraft at the exact lower-left launch anchor used by the live flight plane instead of floating in the center of the stage.
+- [x] Match waiting/live aircraft sizing, rotation, left and bottom anchor to prevent a position/size jump at takeoff.
+- [x] Replace the takeoff path's non-zero initial slope with smoothstep easing (`p*p*(3-2*p)`) so aircraft starts at zero velocity and accelerates smoothly from the launch point.
+- [x] Compact the menu profile, setting rows, switches and navigation rows so the full main menu is visible without an inner scrollbar on mobile.
+- [x] Center the menu and remove its restrictive max-height/overflow scrolling; preserve all existing menu actions and subpages.
+- [ ] Verify GitHub Actions Build/Deploy and owner Android visual review for smooth takeoff and full menu visibility.
+- **Files changed:** `app/PlayGames/Aviator/Components/GameStage.tsx`, `app/PlayGames/Aviator/Components/styles/aviator.css`, and this roadmap.
+- **Commits:** `16f81b58b986e6e144d38e548c7996ba80b12e9a` (smooth takeoff and launch anchor); `6c1f483c538402d6e01b5e49b285234bbff752f8` (no-scroll compact menu).
+- **Scope:** Aviator frontend animation and menu layout only. No game timing/outcome, bet, cashout, Supabase, SQL, Edge Function, Bridge, wallet or financial logic changed.
+- **Next exact step:** Confirm latest GitHub Pages deployment, then owner verifies that the plane stays at the lower-left launch point until countdown ends, takes off smoothly, and all menu controls are visible at once on Android.
