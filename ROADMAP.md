@@ -1,6 +1,6 @@
 # CasinProject — Master Roadmap
 
-Last reviewed: 2026-12-10 (Support Ticket system implemented; backend security verified; final Pages build and browser QA pending)
+Last reviewed: 2026-12-10 (Universal Gaming Bridge architecture owner-confirmed; Project 1 protection is mandatory; Project 2 creation and bridge implementation have not started)
 Repository: https://github.com/rasedulinfinix100-afk/CasinProject
 Primary branch: `main`
 
@@ -14,8 +14,13 @@ Primary branch: `main`
 - There is **no Lottery Project** in this CasinProject architecture. Do not refer to or assume a separate Lottery project exists.
 - The only currently identified Supabase project is the owner's existing Central User System: `fvoufgrczbtjryguyekk`.
 - Current priority: complete and verify User Profile, identity, Game ID, signup/login, session and account-management functions using the existing Supabase project and its existing approved functions.
-- A separate Gaming/Financial Supabase Project 2 is a future possibility for the game/financial phase; it is **not to be created, connected, configured or worked on now**. Revisit it only after the current User Profile/Identity and existing user/account-function work is complete and the owner explicitly starts the game-build phase.
-- Do not start a Bridge now. Any future cross-project Bridge must be separately designed and explicitly authorized after Project 2 exists.
+- Supabase Project 2 is the separate Gaming System. The owner intends to create it shortly; it does not exist as a connected/verified project in the current repository context as of this roadmap update.
+- Project 1 (`fvoufgrczbtjryguyekk`) is the protected Central User System and remains the authoritative owner of user identity/profile/authentication and the existing central-user data. **Do not modify Project 1** for Project 2 or Bridge work under the current owner instruction.
+- Project 2 will own gaming infrastructure and game-specific data. Every current and future game must use one shared, game-agnostic Universal Gaming Bridge contract/service; do not create a separate bridge implementation per game.
+- The Universal Gaming Bridge is a required shared integration layer between Project 2 games and Project 1's approved server-side capabilities. Project 2 games must never directly access or mutate Project 1 tables, wallet records or ledger.
+- The owner explicitly requested a reusable architecture that can support many future games (including dozens or hundreds) without redesigning or rewriting the Bridge for each game. New games must integrate through a versioned, documented standard contract and game registration/configuration, not custom wallet/auth logic.
+- **Project 1 protection is absolute under the current instruction:** no SQL, migration, schema/RLS/policy, table, trigger, RPC, Edge Function, secret, configuration, deployment, data or financial-logic changes in Project 1. If read-only audit finds no suitable existing Project 1 server-side API for a required operation, stop and explain the limitation; request a separate explicit, narrowly scoped exception before proposing any Project 1 change. Never silently work around this rule.
+- Project 2 creation, connection, configuration, migrations, functions and Bridge implementation each require the owner's explicit authorization. The current architecture decision does not itself authorize execution.
 - Existing financial/deposit objects and functions currently observed in Project 1 are legacy/current-state artifacts. Their presence does not make Project 1 the intended owner of future Gaming/Financial functionality. Do not modify, migrate, delete, redeploy or extend them as part of the current Profile work.
 - Never expose Supabase secret/service-role keys in browser code or client-side environment variables.
 - All GitHub changes go directly to `main`; do not create branches.
@@ -371,20 +376,33 @@ Function boundaries must remain separate; do not combine unrelated responsibilit
 
 ## Phase 03 — Universal Gaming Bridge
 
-- [ ] Define trusted service-to-service authentication and request signing.
-- [ ] Define idempotency keys and duplicate-request protection.
-- [ ] Define atomic debit/credit workflow, transaction ledger and reconciliation.
-- [ ] Define retry, timeout, rollback/compensation and recovery behavior.
-- [ ] Ensure gaming project cannot directly update central wallet tables.
-- [ ] Security review and integration tests.
+- [ ] Read-only inventory of Project 1's already-existing, owner-approved server-side APIs/functions relevant to identity/session verification, wallet read, debit, credit, settlement reference and turnover events; do not modify Project 1.
+- [ ] Define the Project 1/Project 2 trust boundary and a documented threat model.
+- [ ] Define trusted service-to-service authentication, per-game identity, request signing, timestamp/nonce validation, key rotation and replay protection.
+- [ ] Define one versioned, game-agnostic Bridge API contract shared by every game; specify request/response schemas, error codes, status transitions and compatibility rules.
+- [ ] Define game registration and per-game permissions/configuration so a new game can be onboarded without changing Bridge core code.
+- [ ] Define user/session binding using Project 1-issued/verified identity; never trust a client-supplied Game ID or user ID by itself.
+- [ ] Define idempotency keys and duplicate-request protection for every money-affecting operation.
+- [ ] Define atomic bet debit and settlement credit workflow, authoritative ledger references, reconciliation and exactly-once business effects over at-least-once network delivery.
+- [ ] Define retry, timeout, unknown-outcome, compensation, cancellation, refund and recovery behavior; never blindly retry a money mutation.
+- [ ] Define authoritative game-result validation and server-side settlement; client/browser must never choose a winning result or wallet amount.
+- [ ] Ensure Project 2 games cannot directly update Project 1 tables, wallet records or ledger; all central-user/wallet actions must go through the Bridge and an already-approved Project 1 server-side interface.
+- [ ] Determine whether existing Project 1 functions can support the complete contract without modification. If not, stop at the boundary and request explicit owner authorization for any exception; do not change Project 1.
+- [ ] Define audit correlation IDs across game, Bridge and Project 1 responses without logging credentials, tokens, secrets or sensitive personal data.
+- [ ] Define rate limits, per-game quotas, abuse controls, circuit breakers, observability and operational alerts.
+- [ ] Define contract, security, cross-game isolation, concurrency, idempotency, failure-injection and reconciliation tests before production use.
+- [ ] Security review and owner approval before implementation/deployment.
 
 ## Phase 04 — Central Gaming System (Project 2)
 
-- [ ] Connect and audit the separate Gaming Supabase project.
-- [ ] Design game registry/configuration, sessions, rounds, bets, results and history.
-- [ ] Apply migrations with RLS and least-privilege policies.
-- [ ] Add gaming Edge Functions with `index.ts` entrypoints.
-- [ ] Integrate Universal Gaming Bridge.
+- [ ] Create Project 2 only after explicit owner authorization; record its project reference, region and purpose without exposing secrets.
+- [ ] Perform a read-only initial audit of Project 2 settings and existing objects before any migration.
+- [ ] Design isolated game registry/configuration, game identities, sessions, rounds, bets, results, settlement events and game history.
+- [ ] Define which data is authoritative in Project 1 versus Project 2; do not duplicate or become authoritative for Project 1 user identity/profile/wallet.
+- [ ] Apply reviewed Project 2-only migrations with RLS, least privilege, backups and rollback plans after explicit approval.
+- [ ] Add Project 2 gaming Edge Functions with `index.ts` entrypoints; keep all privileged secrets server-side.
+- [ ] Integrate every game through the same versioned Universal Gaming Bridge contract.
+- [ ] Verify one game's integration as the reference implementation before onboarding additional games.
 
 ## Phase 05 — First Game Development
 
@@ -2203,3 +2221,108 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Update the detail text to “Create and track support tickets”.
 - [x] Frontend-only change in `components/profile/SettingsSection.tsx`; no SQL, Supabase tables, Edge Functions, auth, wallet or financial logic changed.
 - [ ] Verify the Profile Help & Support button and Support route on Android Chrome after a successful Pages deployment.
+
+
+## Owner-Confirmed Universal Gaming Architecture & Project 1 Protection (2026-12-10)
+
+**Status:** Architecture decision recorded only. Project 2 has not yet been created/connected in this work; the Universal Gaming Bridge has not been implemented. No Project 1 or Project 2 backend changes were made by this roadmap update.
+
+### 1. Non-negotiable project separation
+
+- [x] Owner confirms Project 1 is the Central User System and remains the authoritative home for user identity, account/profile information, authentication and existing central-user data.
+- [x] Owner confirms Project 2 is the separate Gaming System for gaming infrastructure and game-specific data.
+- [x] Owner confirms Project 1 must not be touched/modified for this architecture under the current instruction.
+- [x] Owner confirms one Universal Gaming Bridge must serve every game now and in the future; each new game must not require a newly designed bridge.
+- [x] Owner confirms the purpose is to onboard an expanding number of games through one shared integration contract/service.
+- [ ] Create/connect Project 2. This is a future owner-authorized action; not performed by recording this decision.
+- [ ] Implement the Universal Gaming Bridge. This is future work; not performed by recording this decision.
+
+### 2. Project ownership boundaries
+
+**Project 1 — Central User System (protected):**
+- Owns the canonical user account, authentication identity, Game ID mapping and profile/personal information.
+- Retains ownership of its existing user data and any existing central wallet/ledger records and approved financial rules.
+- Remains the source of truth for user identity and any central balance/ledger data that already exists there.
+- No Project 2 game or Bridge component may directly query or mutate Project 1 tables, ledger or database.
+- No Project 1 SQL, schema, RLS, trigger, RPC, Edge Function, secret, configuration, deployment, data or financial rule may be changed under the current instruction.
+- Any requirement that cannot be met using an already-existing, approved Project 1 server-side interface is a hard stop requiring a separate, explicit, narrowly scoped owner authorization. Do not assume permission from the general Bridge approval.
+
+**Project 2 — Gaming System:**
+- Owns game registry, per-game configuration, game sessions, rounds, bets, game outcomes, settlement event records and game-specific history/audit.
+- Owns gaming-specific processing and authoritative game result calculation.
+- Does not become the canonical owner of Project 1 user identity/profile or central wallet balance.
+- Games must not store privileged Project 1 credentials or call Project 1 database directly.
+
+**Universal Gaming Bridge — shared integration boundary:**
+- One reusable, game-agnostic service/API contract between Project 2 game services and permitted Project 1 server-side capabilities.
+- The Bridge validates the calling game/service, authenticates and binds the player session, validates operation permissions and schemas, applies idempotency/replay protection, and routes approved operations.
+- The Bridge does not independently invent, cache as authoritative, or directly overwrite Project 1 wallet balances.
+- The Bridge may call only existing, approved Project 1 server-side APIs/functions discovered during a read-only audit. It must not bypass Project 1 security using a shared service-role key or direct database access.
+- A future Project 1 API gap must be documented and brought to the owner; no workaround or Project 1 modification without explicit authorization.
+
+### 3. Universal, versioned contract — design requirements
+
+- [ ] Define a stable versioned contract (for example, `bridge/v1`) used by all games.
+- [ ] Define game registration: immutable game identifier, enabled/disabled state, permitted operations, environment, configuration version and server identity.
+- [ ] Define a standard authenticated player/game session handshake, with Project 1 identity verification through an already-approved interface.
+- [ ] Define standard request envelope: contract version, game ID, operation, request ID, idempotency key, timestamp/nonce, session reference, correlation ID and validated payload.
+- [ ] Define standard response envelope: success/failure, stable error code, operation state, reference IDs and safe retry guidance.
+- [ ] Define canonical operations only after checking existing Project 1 capabilities: session validation, permitted balance read, bet authorization/debit, finalized settlement/credit, cancellation/refund and turnover event notification.
+- [ ] Keep game-specific rules/results in Project 2; Bridge accepts only authenticated server-to-server requests and validated game settlement payloads.
+- [ ] Use backward-compatible contract versioning so adding a new game does not require changing the shared contract/core for ordinary onboarding.
+- [ ] Define an extension mechanism for game-specific metadata that cannot override identity, amount, ledger, result or authorization fields.
+- [ ] Require each new game to pass the same integration conformance test suite before activation.
+
+### 4. Money movement, correctness and recovery requirements
+
+- [ ] Establish the authoritative Project 1 wallet/ledger operation path by read-only audit; do not assume an API exists or fabricate an RPC name.
+- [ ] Require server-authoritative bet amount, game result and settlement amount; never trust client-provided balance, payout or winning result.
+- [ ] Require an idempotency key scoped to the game, player, operation and unique business event; duplicate delivery must not duplicate debit/credit.
+- [ ] Require atomicity at the authoritative wallet/ledger owner; if Project 1 exposes no suitable atomic operation, stop and seek owner direction rather than splitting a financial mutation across unsafe calls.
+- [ ] Define bet lifecycle states and allowed transitions; define settlement/refund/cancel as mutually controlled terminal transitions.
+- [ ] Define timeout/unknown outcome handling, safe status lookup, bounded retry, compensation and manual reconciliation; never retry a debit/credit blindly.
+- [ ] Preserve immutable references linking game, round, bet, Bridge request, Project 1 ledger entry and turnover event where supported.
+- [ ] Define concurrency controls for simultaneous bets, duplicate callbacks, repeated settlement and multi-game sessions.
+- [ ] Ensure only finalized, verified game settlement events can be forwarded to an existing approved turnover processor; do not fabricate game events.
+- [ ] Define reconciliation for orphaned bets, missing responses, mismatched amounts, duplicate callbacks and delayed settlements.
+
+### 5. Security and operational requirements
+
+- [ ] Use separate game/service credentials; do not share Project 1 service-role credentials with Project 2 or any game.
+- [ ] Authenticate service-to-service calls and verify signatures, timestamp/nonce, audience, game identity and request integrity.
+- [ ] Plan credential rotation/revocation and per-game least-privilege scopes.
+- [ ] Apply schema validation, amount bounds, rate limits, replay protection, abuse controls and circuit breakers.
+- [ ] Keep secrets and privileged operations server-side; never embed them in browser code, static exports or game clients.
+- [ ] Use correlation IDs and security/financial audit events while excluding passwords, tokens, keys and unnecessary personal data from logs.
+- [ ] Test cross-game isolation so one game cannot impersonate another or access another game's private records.
+- [ ] Define monitoring for Bridge health, latency, error rates, retry queues, unresolved financial operations and reconciliation exceptions.
+
+### 6. New-game onboarding — intended future workflow
+
+- [ ] Create game-specific logic and data in Project 2.
+- [ ] Register the game and grant only its approved Bridge scopes.
+- [ ] Integrate the game with the existing versioned Bridge contract; do not implement a separate wallet/auth bridge.
+- [ ] Run authentication, bet, settlement, duplicate-event, timeout/recovery, isolation and reconciliation conformance tests.
+- [ ] Enable the game only after owner approval and successful tests.
+- [ ] Do not change Project 1 or Bridge core for ordinary new-game onboarding; if a genuinely new shared capability is required, design/version it and obtain approval before implementation.
+
+### 7. Explicitly prohibited without separate owner authorization
+
+- [ ] No changes to Project 1 schema, SQL, migrations, RLS, policies, triggers, RPCs, Edge Functions, secrets, configuration, deployments, stored data or financial logic.
+- [ ] No direct Project 2/game access to Project 1 database or wallet tables.
+- [ ] No copying Project 1 service-role keys into Project 2, game functions or frontend.
+- [ ] No per-game custom wallet, identity or bridge implementation that bypasses the universal contract.
+- [ ] No Project 2 creation, migration, deployment or connection merely because this architecture is documented.
+- [ ] No implementation, commit or deployment beyond the exact scope explicitly authorized by the owner.
+
+### 8. Required discovery and acceptance gates before implementation
+
+- [ ] Owner explicitly authorizes Project 2 creation and supplies/identifies the intended new project.
+- [ ] Read-only audit confirms what Project 1 already exposes for identity/session, wallet read, atomic debit/credit and turnover events; no writes or test mutations.
+- [ ] Confirm whether those existing Project 1 interfaces are sufficient without modification. If not, stop and explain the exact gap; Project 1 remains untouched unless a separate exception is granted.
+- [ ] Approve the Bridge threat model, contract, data ownership matrix, money lifecycle, idempotency/recovery design and test plan before writing code.
+- [ ] Implement and test the Bridge in the explicitly authorized project/scope only.
+- [ ] Complete one reference-game integration and full failure/concurrency/security tests before declaring the Bridge production-ready.
+- [ ] Record every created file, function, migration, configuration, test, deployment and known limitation in this roadmap with date and evidence; never mark a test complete without observed results.
+
+**Current status correction:** This section supersedes any older wording that treated Project 2 as merely an optional future possibility or implied that Project 1 could be modified as part of ordinary Bridge implementation. Project 1 is protected; Project 2 plus one universal shared Bridge is the owner-confirmed target architecture. This roadmap entry records requirements only and does not authorize implementation.
