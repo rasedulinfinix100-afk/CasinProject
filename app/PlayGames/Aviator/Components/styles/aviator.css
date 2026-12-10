@@ -975,50 +975,34 @@
   transition:width 1s linear!important;
 }
 
-/* Flight-box radial ray color wave.
-   A separate masked conic layer sits above the monochrome rays; the old
-   stage-grid is intentionally hidden by legacy layout CSS on some screens. */
-.aviator-stage:after{
-  content:"";
-  position:absolute;
-  inset:-2%;
-  z-index:1;
-  pointer-events:none;
-  opacity:0;
-  transform-origin:0% 100%;
+/* Direct radial-ray recoloring: recolor the actual alternating ray bands.
+   No extra halo/light overlay is used. */
+.stage-flying.aviator-stage:before{
   background:repeating-conic-gradient(
     from 0deg at 0% 100%,
-    #ff405d 0deg 7deg,
-    #ff9f43 7deg 14deg,
-    #f5df4d 14deg 21deg,
-    #55d889 21deg 28deg,
-    #35c9ed 28deg 35deg,
-    #5578ff 35deg 42deg,
-    #b65cff 42deg 49deg,
-    #ed55b8 49deg 56deg
-  );
-  -webkit-mask-image:radial-gradient(ellipse at 0% 100%,#000 0%,#000 48%,transparent 88%);
-  mask-image:radial-gradient(ellipse at 0% 100%,#000 0%,#000 48%,transparent 88%);
-  mix-blend-mode:screen;
+    #ff4b69 0deg 7deg,
+    #172b4a 7deg 14deg
+  )!important;
+  opacity:.94!important;
+  filter:hue-rotate(0deg) saturate(1.55) brightness(1.12);
+  animation:aviator-direct-ray-recolor 5.8s linear infinite;
+  will-change:filter;
 }
-.stage-flying.aviator-stage:after{
-  opacity:.58;
-  animation:aviator-ray-color-wave 7s linear infinite;
-  will-change:transform,opacity;
+@keyframes aviator-direct-ray-recolor{
+  0%{filter:hue-rotate(0deg) saturate(1.55) brightness(1.12)}
+  25%{filter:hue-rotate(90deg) saturate(1.55) brightness(1.12)}
+  50%{filter:hue-rotate(180deg) saturate(1.55) brightness(1.12)}
+  75%{filter:hue-rotate(270deg) saturate(1.55) brightness(1.12)}
+  100%{filter:hue-rotate(360deg) saturate(1.55) brightness(1.12)}
 }
-@keyframes aviator-ray-color-wave{
-  from{transform:rotate(0deg);opacity:.48}
-  to{transform:rotate(360deg);opacity:.66}
-}
-/* The overlay is absent outside flight, so crash and waiting stay monochrome. */
-.aviator-stage:not(.stage-flying):after{
+/* Keep the original monochrome radial pattern outside the flying phase. */
+.aviator-stage:not(.stage-flying):before{
   animation:none!important;
-  opacity:0!important;
-  transform:none!important;
+  filter:none!important;
 }
 @media(prefers-reduced-motion:reduce){
-  .stage-flying.aviator-stage:after{
+  .stage-flying.aviator-stage:before{
     animation:none!important;
-    opacity:0!important;
+    filter:none!important;
   }
 }
