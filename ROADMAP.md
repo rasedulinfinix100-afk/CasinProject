@@ -1,6 +1,6 @@
 # CasinProject — Master Roadmap
 
-Last reviewed: 2026-12-10 (Universal Gaming Bridge architecture owner-confirmed; Project 1 protection is mandatory; Project 2 creation and bridge implementation have not started)
+Last reviewed: 2026-12-10 (Universal Gaming Bridge architecture and Project 2 shared-core/table-minimization principles owner-confirmed; implementation not started)
 Repository: https://github.com/rasedulinfinix100-afk/CasinProject
 Primary branch: `main`
 
@@ -2326,3 +2326,39 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Record every created file, function, migration, configuration, test, deployment and known limitation in this roadmap with date and evidence; never mark a test complete without observed results.
 
 **Current status correction:** This section supersedes any older wording that treated Project 2 as merely an optional future possibility or implied that Project 1 could be modified as part of ordinary Bridge implementation. Project 1 is protected; Project 2 plus one universal shared Bridge is the owner-confirmed target architecture. This roadmap entry records requirements only and does not authorize implementation.
+
+
+## Project 2 Database Architecture — Shared Core & Table-Minimization Principles (2026-12-10)
+
+**Status:** Owner-confirmed database design preference and architectural constraints recorded. This section is planning only. No Project 2 tables, columns, migrations, SQL, functions or database objects have been created by this update.
+
+### Owner-confirmed design goals
+
+- [x] Avoid unnecessary table proliferation in Project 2. The owner raised the concern that a separate table for every small group of four or five fields would make the database unnecessarily fragmented and harder to maintain as more games are added.
+- [x] Design for multiple future games without creating a separate set of Bridge tables or a separate Bridge implementation for every game.
+- [x] Prefer a shared Universal Gaming Bridge core plus game-specific data only where the game genuinely requires distinct structures.
+- [x] Keep Project 1 unchanged and preserve the previously confirmed project ownership and security boundaries.
+
+### Required architecture direction
+
+- [ ] Design a compact shared Project 2 core that can support all games through common game registration/configuration, session, transaction/settlement and operational tracking capabilities.
+- [ ] Evaluate whether related low-volume operational metadata (for example, request correlation and non-financial diagnostic details) can safely live in structured JSONB metadata on an appropriate existing record rather than creating a table solely for a handful of fields.
+- [ ] Keep financial/game transaction records, authoritative result/settlement records and security/audit evidence sufficiently distinct where their lifecycle, access control, retention, query patterns or integrity requirements differ. Do not merge critical records merely to reduce the table count.
+- [ ] Add game-specific tables only when a game's data model, volume, lifecycle, constraints or query requirements materially justify separate storage.
+- [ ] Reuse shared tables for common game concepts where a stable schema and clear game scoping are possible; enforce game ownership/isolation using explicit game identifiers, constraints and appropriate RLS/server-side authorization.
+- [ ] Do not impose an arbitrary fixed maximum number of columns or tables. Choose normalization, constraints, indexes and JSONB usage based on data semantics, integrity, security, query performance and maintainability—not a target table count.
+- [ ] Avoid one oversized universal table that mixes unrelated entities or creates nullable columns for every possible game-specific field. A 25–35-column table can be reasonable when its columns describe one coherent entity; column count alone is not the design criterion.
+- [ ] Document the data ownership matrix and an entity-relationship diagram before any Project 2 migration is written.
+- [ ] Estimate expected game count, transaction volume, retention, reporting and operational queries before finalizing the schema.
+- [ ] Ensure future game onboarding normally requires game registration/configuration and game-specific implementation only, not a redesign of the shared Bridge database core.
+
+### Schema review and approval gates
+
+- [ ] Produce a proposed table inventory with each table's purpose, owner, key columns, relationships, indexes, uniqueness/idempotency constraints, RLS/access model and retention policy.
+- [ ] Explain why each proposed table is necessary and why its records should not safely belong in an existing shared table.
+- [ ] Identify which fields belong in typed columns and which optional/extensible attributes may use validated JSONB.
+- [ ] Review transaction atomicity, duplicate-event protection, settlement/reconciliation and auditability before approving any consolidation.
+- [ ] Obtain owner approval of the complete Project 2 schema before creating tables or running SQL.
+- [ ] Keep Project 1 entirely out of Project 2 schema migrations and implementation unless a separate, explicit and narrowly scoped owner authorization is granted.
+
+**Current status:** The shared-core/table-minimization direction is confirmed; the actual table count, column definitions, relationships and final schema remain undecided and must be designed and reviewed before implementation. No SQL or database changes are authorized by this roadmap entry.
