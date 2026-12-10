@@ -2389,3 +2389,37 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Keep application/database audit records distinct from Supabase platform diagnostic logs; verify actual retention and storage behavior before changing settings.
 - [ ] Query logs only for a defined issue and narrow time window; do not poll logs in a loop or use log queries as routine health checks.
 - **Status:** This policy is a design and operating requirement. No log settings, retention configuration, database objects or stored log records were changed by recording it.
+
+
+## Universal Gaming Bridge — Read-only Project 1 Capability Audit (2026-12-10)
+
+**Scope:** Metadata/source-only audit to determine whether a complete game-to-central-wallet Bridge can operate while Project 1 remains strictly unchanged. No Project 1 writes, migrations, DDL, DML, deployments, configuration changes or log queries were performed.
+
+### Project 2 (CasinProject-Gaming, ref tvmzoquucfxtqddmftid)
+
+- [x] Confirm project status remains ACTIVE_HEALTHY.
+- [x] List the public schema tables in compact metadata mode: no public tables currently exist.
+- [x] List deployed Edge Functions: none currently exist.
+- [ ] Design and approve the Project 2-only Bridge schema and Edge Function implementation before any creation/deployment.
+
+### Project 1 protection and existing capability findings
+
+- [x] List existing Project 1 public table names/metadata only; no table rows were read or changed. Existing central wallet records are present in wallet_accounts and wallet_ledger; Project 1 remains authoritative for the existing central wallet/ledger.
+- [x] Inventory active Project 1 Edge Functions and inspect source read-only for the relevant authentication, deposit, withdrawal and transaction-history functions.
+- [x] Confirm existing authentication functions support account/Game ID sign-in; they are not a server-to-server gaming wallet debit/credit/settlement interface.
+- [x] Confirm deposit-player-api supports deposit configuration/request/history and withdrawal-lock status; it does not expose a generic game wager debit or game payout credit operation.
+- [x] Confirm withdrawal-api handles withdrawal operations and player turnover/history; it does not expose a generic game wager debit or game payout credit operation.
+- [x] Confirm wallet-transactions-api is read-only transaction history; it does not expose wallet mutation.
+- [x] Run one read-only information_schema.routines metadata query limited to wallet/bet/settlement/game/turnover-related routine names. Matching routines included admin adjustment, deposit/promo turnover processing, referral transfer and withdrawal turnover details; no dedicated generic gaming bet-debit and game-settlement-credit RPC was identified.
+- [ ] If a later audit discovers a pre-existing, approved Project 1 server-side gaming debit/credit API, document its exact contract and verify its authorization/atomicity without invoking a financial mutation.
+
+### Architecture decision and hard blocker
+
+- [x] Record that a Project 2-only Universal Bridge core (game registration, game sessions, request validation, idempotency, game records and operational state) can be designed/implemented without changing Project 1.
+- [x] Record that end-to-end real-money gaming against the existing Project 1 central wallet is not currently verified as possible without a Project 1 interface: the read-only audit did not identify an approved generic atomic game debit/credit/settlement endpoint.
+- [x] Under the owner's final decision, Project 1 must remain completely unchanged. Do not add or alter any Project 1 SQL, table, column, RPC, Edge Function, policy, secret, configuration or data.
+- [ ] Do not implement a workaround using direct Project 1 table access, shared service-role credentials, admin-adjustment/referral functions, or a Project 2 shadow balance as if it were the authoritative Project 1 wallet.
+- [ ] Pause central-wallet wagering/settlement integration until an already-existing approved Project 1 interface is identified or the owner changes the no-Project-1-changes decision through a separate explicit authorization.
+- [ ] The owner may authorize a Project 2-only Bridge foundation independently; its completion must be described accurately as core Bridge readiness, not production-ready central-wallet settlement.
+
+**Audit safety:** Only metadata listing, function-source reads and one read-only SQL SELECT against Project 1 routine metadata were used. No SQL changes, table/column changes, financial transactions, log queries or Project 1 function deployments occurred. No Project 1 data was modified.
