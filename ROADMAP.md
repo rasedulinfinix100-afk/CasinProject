@@ -1767,3 +1767,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Keep Player and Admin display-mode preferences independent.
 - [ ] Verify all pages visually at Android mobile widths and correct any remaining component-specific contrast exceptions.
 - [ ] Confirm production build and GitHub Pages deployment for this palette rebuild.
+
+
+## Complete User Frontend Display Mode Coverage — 2026-12-10
+- [x] Audited all tracked Player-facing routes and shared UI components in `app/User`, `app/Notification`, and the shared user components.
+- [x] Extended the independent Light Mode palette to Login and Signup forms, shared Site Header, bottom navigation, Notifications, Turnover Details, deposit verification/payment modals, transaction empty/error/loading states, profile loading states, referral warning/blocked states, and 404 fallback.
+- [x] Kept the implementation centralized in `styles/global.css` with `html[data-theme="light"]` gating so individual dark-mode component styles and the default Dark palette remain unchanged.
+- [x] Preserved existing `DisplayModeProvider` player/admin preference separation and local persistence; no auth, navigation, wallet, deposit, withdrawal, referral, turnover, API, SQL, or Supabase logic changed.
+- [ ] Confirm production build and GitHub Pages deployment for full Player Frontend theme coverage.
+- [ ] Complete Android visual review of every Player route in Light Mode; fix any remaining contrast exceptions discovered during testing.
