@@ -20,7 +20,7 @@
 <path d="M100 286 Q380 313 820 247" fill="none" stroke="#ff2947" stroke-width="18" stroke-linecap="round"/>
 <path d="M790 180 L829 172 L857 184 L832 196 L802 196 Z" fill="#080d18"/>
 <g class="propeller" transform="translate(884 201)">
- <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur=".22s" repeatCount="indefinite"/>
+ <animateTransform attributeName="transform" type="rotate" additive="sum" from="0 0 0" to="360 0 0" dur=".22s" repeatCount="indefinite"/>
  <path d="M-8 -12 C-27 -65 -16 -111 0 -128 C17 -111 28 -65 8 -12 Z" fill="#ff3151"/>
  <path d="M8 12 C27 65 16 111 0 128 C-17 111 -28 65 -8 12 Z" fill="#ff3151"/>
  <path d="M-12 -7 C-65 -27 -111 -16 -128 0 C-111 17 -65 28 -12 8 Z" fill="#e90035" opacity=".9"/>
