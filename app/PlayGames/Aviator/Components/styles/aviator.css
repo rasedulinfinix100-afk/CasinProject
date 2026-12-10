@@ -1166,3 +1166,23 @@
 @media(prefers-reduced-motion:reduce){
   .stage-plane img{animation:none!important}
 }
+
+
+/* Owner correction: visible, gentle idle bob on the aircraft wrapper; preserve its rotation and keep motion continuous at takeoff. */
+.aviator-page:not(.animations-off) .stage-plane:not(.stage-plane-falling){
+  animation:aviator-plane-idle-bob 1.8s ease-in-out infinite!important;
+  will-change:translate;
+}
+@keyframes aviator-plane-idle-bob{
+  0%,100%{translate:0 0}
+  50%{translate:0 -5px}
+}
+/* The owner explicitly requests this subtle idle motion, including devices that prefer reduced motion. */
+@media(prefers-reduced-motion:reduce){
+  .aviator-page:not(.animations-off) .stage-plane:not(.stage-plane-falling){
+    animation:aviator-plane-idle-bob 1.8s ease-in-out infinite!important;
+  }
+}
+
+/* The trajectory begins at SVG coordinate (0,500), the precise lower-left corner. */
+.flight-svg{overflow:visible}
