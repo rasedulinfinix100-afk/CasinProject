@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useDisplayMode } from '../DisplayModeProvider';
 import './AdminSidebar.css';
 
 const root = '/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/';
@@ -27,6 +28,7 @@ function Icon({ name }: { name: string }) {
 
 export default function AdminSidebar() {
   const pathname = usePathname() ?? '';
+  const {adminMode,setAdminMode}=useDisplayMode();
   return (
     <aside className="admin-sidebar">
       <Link className="admin-brand" href={root}>
@@ -34,6 +36,7 @@ export default function AdminSidebar() {
         <span><strong>CASINO</strong><small>CONTROL CENTER</small></span>
       </Link>
       <div className="admin-side-label">ADMIN MENU</div>
+      <section className="admin-display-mode" aria-label="Admin display mode"><div><strong>Display mode</strong><small>Admin preference</small></div><div className="admin-display-mode-options" role="group" aria-label="Admin display mode"><button type="button" className={adminMode==="dark"?"active":""} aria-pressed={adminMode==="dark"} onClick={()=>setAdminMode("dark")}>☾ Dark</button><button type="button" className={adminMode==="light"?"active":""} aria-pressed={adminMode==="light"} onClick={()=>setAdminMode("light")}>☼ Light</button></div></section>
       <nav className="admin-side-nav" aria-label="Admin navigation">
         {items.map(item => {
           const active = item.href === root ? pathname === root || pathname.endsWith('/Panel') : pathname.startsWith(item.href);
