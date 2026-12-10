@@ -17,3 +17,13 @@
 }
 .player-card-link .player-identity span { color: #9AABC0; }
 .player-card-link .player-chevron { color: #8FA3BA; }
+
+/* Midnight Royale — Player identity card, Dark Mode only. */
+html[data-theme="dark"][data-theme-scope="player"] .player-avatar{background:#151F31;border-color:#64748B}
+html[data-theme="dark"][data-theme-scope="player"] .player-avatar svg{stroke:#F5F7FC}
+html[data-theme="dark"][data-theme-scope="player"] .player-identity strong{color:#F5F7FC}
+html[data-theme="dark"][data-theme-scope="player"] .player-identity span,
+html[data-theme="dark"][data-theme-scope="player"] .player-card-link .player-identity span{color:#AAB5C7}
+html[data-theme="dark"][data-theme-scope="player"] .player-chevron,
+html[data-theme="dark"][data-theme-scope="player"] .player-card-link .player-chevron{color:#F5F7FC}
+html[data-theme="dark"][data-theme-scope="player"] .player-card-link:focus-visible{outline:2px solid #64748B;outline-offset:3px;border-radius:10px}
