@@ -5,11 +5,13 @@ import {supabase} from '../../lib/supabase';
 import { clearWalletSessionCache } from '../wallet/WalletSessionCache';
 import SettingsRow from './SettingsRow';
 import { useLanguage } from '../LanguageProvider';
+import { useDisplayMode } from '../DisplayModeProvider';
 import './SettingsSection.css';
 
 export default function SettingsSection(){
 const router=useRouter();
 const {language,setLanguage,t}=useLanguage();
+const {playerMode,setPlayerMode}=useDisplayMode();
 const [languageOpen,setLanguageOpen]=useState(false);
 const [confirmOpen,setConfirmOpen]=useState(false);
 const [passwordOpen,setPasswordOpen]=useState(false);
@@ -57,7 +59,7 @@ router.refresh();
 return <div className="profile-settings">
 <section className="settings-group" aria-label="Account settings"><SettingsRow icon="moon" title={t("Do Not Disturb")} detail={t("Coming soon")}/></section>
 <section className="settings-group" aria-label="Security settings"><SettingsRow icon="shield" title={t("Security")} detail={t("Password and sessions")}/><SettingsRow icon="key" title={t("Change Password")} detail={t("Update your account password")} disabled={false} onClick={()=>{setError('');setSuccess('');setPasswordOpen(true);}}/></section>
-<section className="settings-group" aria-label="Preferences"><SettingsRow icon="globe" title={t("Language")} detail={language==="bn"?"বাংলা":"English"} disabled={false} onClick={()=>setLanguageOpen(true)}/><SettingsRow icon="volume" title={t("Sound")} detail={t("Coming soon")}/></section>
+<section className="settings-group" aria-label="Preferences"><div className="display-mode-setting"><div className="display-mode-setting-copy"><span className="display-mode-setting-icon">◐</span><span><strong>{t("Display mode")}</strong><small>{t("Choose your preferred appearance")}</small></span></div><div className="display-mode-options" role="group" aria-label="Display mode"><button type="button" className={playerMode==="dark"?"active":""} aria-pressed={playerMode==="dark"} onClick={()=>setPlayerMode("dark")}><span aria-hidden="true">☾</span>{t("Dark")}</button><button type="button" className={playerMode==="light"?"active":""} aria-pressed={playerMode==="light"} onClick={()=>setPlayerMode("light")}><span aria-hidden="true">☼</span>{t("Light")}</button></div></div><SettingsRow icon="globe" title={t("Language")} detail={language==="bn"?"বাংলা":"English"} disabled={false} onClick={()=>setLanguageOpen(true)}/><SettingsRow icon="volume" title={t("Sound")} detail={t("Coming soon")}/></section>
 <section className="settings-group" aria-label="Account"><SettingsRow icon="help" title={t("Help & Support")} detail={t("Coming soon")}/><SettingsRow icon="logout" title={t("Log out")} detail={t("Sign out of your account")} danger disabled={busy} onClick={()=>{setError('');setConfirmOpen(true);}}/></section>
 {success&&<p className="password-success" role="status">{success}</p>}
 {error&&!confirmOpen&&!passwordOpen&&<p className="logout-error" role="alert">{error}</p>}
