@@ -2589,3 +2589,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - Added a hue-cycling animation to the flight-box radial background rays only during the flying phase; crash and waiting restore the original monochrome rays.
 - Detailed behavior, scope and pending visual verification are recorded in `GameBuildRoadmap/Aviator-Crash-Game Build-roadmap.md`.
 - No gameplay, wallet, Supabase, SQL, Edge Function or Bridge behavior changed.
+
+
+## Aviator flight-box radial ray animation correction — 2026-12-10
+
+- [x] Correct the prior ineffective `.stage-grid` hue filter: responsive CSS hid that layer with `opacity:0!important`.
+- [x] Add a separate masked multicolor radial-ray overlay that animates only during the flying phase.
+- [x] Hide the overlay immediately on crash and throughout waiting, preserving the monochrome ray background.
+- [ ] Verify latest GitHub Actions Build and Deploy and review the live Android rendering.
+- **Scope:** frontend CSS presentation only; no game logic, Supabase, SQL, Edge Functions, Bridge or wallet changes.
