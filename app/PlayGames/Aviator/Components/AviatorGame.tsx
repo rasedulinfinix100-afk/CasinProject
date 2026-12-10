@@ -30,6 +30,7 @@ export default function AviatorGame() {
 
   useEffect(()=>{
     const intervalMs = phase === 'waiting' ? 1000 : phase === 'crashed' ? 1500 : 16;
+    let previousFlightTick = performance.now();
     const timer=window.setInterval(()=>{
       if(phase==='waiting'){
         setCountdown(value=>{
@@ -37,8 +38,11 @@ export default function AviatorGame() {
           return value-1;
         });
       } else if(phase==='flying'){
+        const now = performance.now();
+        const elapsedMs = Math.max(0, Math.min(100, now - previousFlightTick));
+        previousFlightTick = now;
         setMultiplier(value=>{
-          const next=value*Math.pow(1.0009,3.072);
+          const next=value*Math.pow(1.0009,(elapsedMs/16)*3.84);
           if(next>=crashAt){
             setPhase('crashed');
             setSlots(current=>current.map(slot=>slot.status==='active'?{...slot,status:'lost'}:slot));
