@@ -1939,3 +1939,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] CSS-only correction in `components/wallet/DepositPage.css`; no TSX, shared Withdrawal styling, Player Light Mode, Admin theme, payment logo assets, Supabase, SQL, Edge Functions or financial logic changed.
 - [x] Re-fetch Deposit CSS and roadmap from `main` to verify the committed correction.
 - [ ] Verify the corrected rendered result on Android Chrome and confirm the live GitHub Pages deployment; source-level verification alone does not prove the live screenshot has refreshed.
+
+
+## Player Deposit — Screenshot Palette Corrections (2026-12-10)
+- [x] Correct the remaining visible mismatches from the latest Android Chrome screenshot: Deposit back-arrow control now uses Card Surface `#151F31`, Normal Border `#29364B`, and Text/Icon `#F5F7FC` instead of the old gold/cyan treatment.
+- [x] Change the wallet balance currency icon from teal to Primary Blue `#3563EB` with `#F5F7FC` symbol; balance pill uses Background `#080D18` and Normal Border `#29364B`.
+- [x] Force selected payment-method cards and active amount/No Bonus tiles to use Active Border `#64748B`; normal unselected cards use `#29364B`. Remove competing blue/cyan focus glow while retaining a clear `#64748B` keyboard focus outline.
+- [x] Scope the targeted cascade corrections to Player Dark Mode Deposit only; preserve logos' white plates, Player Light Mode, Admin theme and all transaction/financial behavior.
+- [x] Re-fetch CSS and roadmap from `main` after commit to verify the final selectors and palette values.
+- [ ] Confirm Android Chrome rendering after the GitHub Pages deployment; this screenshot-driven CSS update has not yet been visually re-tested on the live site.
