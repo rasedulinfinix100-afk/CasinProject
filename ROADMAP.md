@@ -2059,3 +2059,11 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Preserve the three-column payment grid, white logo plates, method names, selection state, logo sources, and all Deposit behavior.
 - [x] CSS-only update to `components/wallet/DepositPage.css`; no Supabase, SQL, Edge Functions, wallet or financial logic changed.
 - [ ] Verify the final logo scale on Android Chrome after the GitHub Pages deployment.
+
+
+## Player Deposit — Logo Plate Inset on All Four Sides (2026-12-10)
+- [x] Correct the previous reduction, which constrained only the image element while leaving the white logo plate full width; this is why the surrounding white area still looked oversized in the owner's screenshot.
+- [x] Reduce the white logo plate itself to 88% of the method-card width and 32px height, centered horizontally.
+- [x] Set the logo image to max 58% width and 20px height, preserving intrinsic proportions with `object-fit: contain`; apply the same compact sizing on narrow mobile screens.
+- [x] Preserve the three-column grid, method-card size, names, selection state, logo URLs and Deposit behavior. CSS-only; no backend or financial logic changed.
+- [ ] Verify the updated logo and plate proportions in Android Chrome after deployment.
