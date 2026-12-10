@@ -974,3 +974,28 @@
 .waiting-track i{
   transition:width 1s linear!important;
 }
+
+/* Flight-box radial rays cycle through hues only while the round is flying */
+.stage-flying .stage-grid{
+  opacity:.38;
+  filter:hue-rotate(0deg) saturate(1.35) brightness(1.12);
+  animation:aviator-flight-ray-colors 5.6s linear infinite;
+  will-change:filter,opacity;
+}
+@keyframes aviator-flight-ray-colors{
+  0%{filter:hue-rotate(0deg) saturate(1.35) brightness(1.12);opacity:.34}
+  25%{filter:hue-rotate(90deg) saturate(1.5) brightness(1.18);opacity:.42}
+  50%{filter:hue-rotate(180deg) saturate(1.4) brightness(1.14);opacity:.38}
+  75%{filter:hue-rotate(270deg) saturate(1.5) brightness(1.18);opacity:.42}
+  100%{filter:hue-rotate(360deg) saturate(1.35) brightness(1.12);opacity:.34}
+}
+/* Crash and waiting restore the original monochrome rays immediately */
+.stage-crashed .stage-grid,
+.aviator-stage:not(.stage-flying) .stage-grid{
+  animation:none!important;
+  filter:none!important;
+  opacity:.25;
+}
+@media(prefers-reduced-motion:reduce){
+  .stage-flying .stage-grid{animation:none!important;filter:hue-rotate(0deg)!important}
+}
