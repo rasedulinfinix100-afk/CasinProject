@@ -6,11 +6,13 @@ const planeSrc = '/CasinProject/images/aviator-plane.svg';
 function flightPoint(progress: number) {
   const p = Math.max(0, Math.min(1, progress));
   const x = 60 + p * 850;
-  const risingY = 430 - p * 245;
-  const oscillationStart = 0.7;
-  const amplitudeProgress = Math.max(0, Math.min(1, (p - oscillationStart) / 0.09));
+  // Reference-style flight arc: shallow take-off, then a smooth accelerating climb.
+  const risingY = 462 - 390 * Math.pow(p, 1.72);
+  // A restrained, gradual wave begins only near the right side; it never snaps.
+  const oscillationStart = 0.76;
+  const amplitudeProgress = Math.max(0, Math.min(1, (p - oscillationStart) / 0.14));
   const smoothAmplitude = amplitudeProgress * amplitudeProgress * (3 - 2 * amplitudeProgress);
-  const oscillation = Math.sin(((p - oscillationStart) / 0.3) * Math.PI * 4) * 43 * smoothAmplitude;
+  const oscillation = Math.sin(((p - oscillationStart) / 0.24) * Math.PI * 2) * 13 * smoothAmplitude;
   return { x, y: risingY + oscillation };
 }
 
