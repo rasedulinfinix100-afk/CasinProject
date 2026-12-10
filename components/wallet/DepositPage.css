@@ -777,8 +777,8 @@ html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-method
   display:block!important;
   width:auto!important;
   height:auto!important;
-  max-width:72%!important;
-  max-height:32px!important;
+  max-width:58%!important;
+  max-height:26px!important;
   object-fit:contain!important;
   object-position:center!important;
   flex:0 1 auto!important;
@@ -787,5 +787,5 @@ html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-method
 }
 @media(max-width:390px){
   .deposit-page .deposit-method-card .deposit-method-mark{height:38px!important;min-height:38px!important}
-  .deposit-page .deposit-method-card .deposit-method-mark img{max-width:88%!important;max-height:32px!important}
+  .deposit-page .deposit-method-card .deposit-method-mark img{max-width:70%!important;max-height:26px!important}
 }
