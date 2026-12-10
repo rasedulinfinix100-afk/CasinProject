@@ -974,3 +974,119 @@
 .waiting-track i{
   transition:width 1s linear!important;
 }
+
+
+/* Owner video implementation: reference-matched Aviator menu and radial color-only inversion. */
+.aviator-menu-backdrop{
+  position:fixed;inset:0;z-index:50;background:#0009;
+  display:flex;justify-content:center;align-items:flex-start;
+  padding:64px 10px 92px;
+  animation:aviator-menu-fade .16s ease-out both;
+}
+.aviator-menu-panel{
+  position:relative;width:min(100%,360px);max-height:calc(100dvh - 156px);
+  overflow-y:auto;overscroll-behavior:contain;
+  background:#1a1c1e;border:1px solid #303236;border-radius:10px;
+  color:#f5f5f5;box-shadow:0 16px 40px #0009;
+  animation:aviator-menu-enter .2s ease-out both;
+}
+.aviator-menu-profile{
+  min-height:86px;padding:14px 15px;display:flex;align-items:center;gap:12px;
+  background:#292b2e;border-bottom:1px solid #36383b;
+}
+.aviator-menu-avatar{
+  width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;
+  border-radius:50%;background:#34373b;font-size:30px;
+}
+.aviator-menu-player{min-width:0;display:flex;flex:1;flex-direction:column;gap:4px}
+.aviator-menu-player strong{font-size:15px;overflow:hidden;text-overflow:ellipsis}
+.aviator-menu-player small{font-size:10px;color:#aeb2b8}
+.aviator-menu-change-avatar{
+  border:1px solid #4a4d52;border-radius:28px;background:transparent;color:#c5c8cd;
+  padding:7px 10px;font-size:10px;line-height:1.3;white-space:nowrap;
+}
+.aviator-menu-change-avatar span{font-size:17px;vertical-align:middle;margin-right:4px}
+.aviator-menu-settings{padding:4px 0;background:#1a1c1e;border-bottom:13px solid #292b2e}
+.aviator-menu-setting{
+  min-height:52px;padding:0 16px;display:flex;align-items:center;gap:12px;
+  border-bottom:1px solid #343639;font-size:14px;
+}
+.aviator-menu-symbol{width:18px;color:#92979f;font-size:19px;text-align:center}
+.aviator-switch{
+  margin-left:auto;width:43px;height:24px;padding:3px;border:0;border-radius:20px;
+  background:#101214;display:flex;align-items:center;justify-content:flex-start;
+}
+.aviator-switch i{width:18px;height:18px;border-radius:50%;background:#777d84;transition:transform .16s ease,background .16s ease}
+.aviator-switch.is-on i{transform:translateX(19px);background:#d5d7da}
+.aviator-menu-links{display:flex;flex-direction:column}
+.aviator-menu-links button{
+  min-height:52px;display:flex;align-items:center;gap:13px;padding:0 16px;
+  border:0;border-bottom:1px solid #343639;background:#1a1c1e;color:#f1f2f3;
+  text-align:left;font-size:14px;
+}
+.aviator-menu-links button:active{background:#292c30}
+.aviator-menu-links button span{width:18px;color:#92979f;font-size:20px;text-align:center}
+.aviator-menu-close{
+  position:absolute;top:7px;right:8px;width:26px;height:26px;border:0;
+  border-radius:50%;background:#34373b;color:#d7d9dc;font-size:19px;line-height:1;
+}
+.aviator-menu-subhead{
+  min-height:60px;padding:10px 44px 10px 12px;display:flex;align-items:center;gap:12px;
+  background:#292b2e;border-bottom:1px solid #3a3c40;
+}
+.aviator-menu-subhead>button{border:0;background:none;color:#f5f5f5;font-size:28px}
+.aviator-menu-subhead strong{font-size:15px}
+.aviator-menu-info{padding:20px 17px;color:#c6c9ce;font-size:13px;line-height:1.6}
+.aviator-menu-info strong{color:#fff;font-size:14px}
+.aviator-menu-info p{margin:9px 0}
+.aviator-menu-history{padding:8px 16px}
+.aviator-menu-history>div{min-height:42px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #343639;font-size:12px;color:#c5c8cd}
+.aviator-menu-history strong{color:#7ee0a7}
+.aviator-avatar-picker{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:18px}
+.aviator-avatar-picker button{height:54px;border:1px solid #414449;border-radius:12px;background:#242629;font-size:27px}
+.aviator-avatar-picker button.selected{border-color:#f5f5f5;background:#34373b}
+@keyframes aviator-menu-fade{from{opacity:0}to{opacity:1}}
+@keyframes aviator-menu-enter{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.animations-off *, .animations-off *:before, .animations-off *:after{animation:none!important;transition:none!important}
+@media(max-width:520px){
+  .aviator-menu-backdrop{padding:64px 10px 92px}
+  .aviator-menu-panel{width:100%;max-height:calc(100dvh - 156px);border-radius:10px}
+  .aviator-menu-profile{min-height:84px}
+  .aviator-menu-setting,.aviator-menu-links button{min-height:52px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .aviator-menu-backdrop,.aviator-menu-panel{animation:none!important}
+  .aviator-switch i{transition:none!important}
+}
+
+/* Preserve original radial opacity and ray geometry; blend only the ray colors with flight progress. */
+@property --ray-progress{
+  syntax:"<number>";
+  inherits:false;
+  initial-value:0;
+}
+.aviator-stage:before{
+  background:
+    radial-gradient(ellipse at 50% 50%,transparent 0%,#0005 76%),
+    repeating-conic-gradient(
+      from 0deg at 0% 100%,
+      color-mix(in srgb,#1c1d1f calc((1 - var(--ray-progress,0))*100%),#f5f5f5 calc(var(--ray-progress,0)*100%)) 0deg 8deg,
+      color-mix(in srgb,#080909 calc((1 - var(--ray-progress,0))*100%),#000000 calc(var(--ray-progress,0)*100%)) 8deg 16deg
+    )!important;
+  opacity:.9!important;
+  transition:none!important;
+}
+@media(max-width:520px){
+  .aviator-stage:before{
+    background:
+      radial-gradient(ellipse at 50% 50%,transparent 0%,#0005 76%),
+      repeating-conic-gradient(
+        from 0deg at 0% 100%,
+        color-mix(in srgb,#171819 calc((1 - var(--ray-progress,0))*100%),#f5f5f5 calc(var(--ray-progress,0)*100%)) 0deg 7deg,
+        color-mix(in srgb,#050606 calc((1 - var(--ray-progress,0))*100%),#000000 calc(var(--ray-progress,0)*100%)) 7deg 14deg
+      )!important;
+    opacity:.78!important;
+  }
+}
+.stage-flying.aviator-stage{transition:--ray-progress 50ms linear!important}
+@media(prefers-reduced-motion:reduce){.stage-flying.aviator-stage{transition:none!important}}
