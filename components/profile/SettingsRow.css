@@ -1,2 +1,13 @@
 .settings-row{width:100%;min-height:54px;display:flex;align-items:center;gap:11px;padding:0 13px;border:0;border-bottom:1px solid rgba(186,205,229,.09);background:transparent;color:#E5EDF6;text-align:left}.settings-group .settings-row:last-child{border-bottom:0}.settings-row-icon{width:22px;height:22px;flex:0 0 22px;display:grid;place-items:center;color:#9EB2C8}.settings-row-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.settings-row-title{flex:1;min-width:0;font-size:13px;font-weight:600}.settings-row-detail{font-size:10px;color:#8296AD;white-space:nowrap}.settings-row-chevron{font-size:25px;line-height:1;color:#71869D}.settings-row-danger .settings-row-title,.settings-row-danger .settings-row-icon{color:#F28B93}.settings-row:disabled{opacity:1;cursor:default}@media(min-width:520px){.settings-row{min-height:60px;padding:0 16px}.settings-row-title{font-size:14px}.settings-row-detail{font-size:11px}}
 .settings-row:not(:disabled){cursor:pointer}.settings-row:not(:disabled):active{background:rgba(90,186,216,.06)}.settings-row:focus-visible{outline:2px solid #5ABAD8;outline-offset:-2px}.settings-row-danger:not(:disabled) .settings-row-detail{color:#F28B93}
+
+/* Midnight Royale — Profile settings rows, Dark Mode only. */
+html[data-theme="dark"][data-theme-scope="player"] .settings-row{border-bottom-color:#29364B;background:transparent;color:#F5F7FC}
+html[data-theme="dark"][data-theme-scope="player"] .settings-row-icon,
+html[data-theme="dark"][data-theme-scope="player"] .settings-row-chevron{color:#F5F7FC}
+html[data-theme="dark"][data-theme-scope="player"] .settings-row-title{color:#F5F7FC}
+html[data-theme="dark"][data-theme-scope="player"] .settings-row-detail{color:#AAB5C7}
+html[data-theme="dark"][data-theme-scope="player"] .settings-row:not(:disabled):active{background:#151F31}
+html[data-theme="dark"][data-theme-scope="player"] .settings-row:focus-visible{outline:2px solid #64748B;outline-offset:-2px}
+html[data-theme="dark"][data-theme-scope="player"] .settings-row-danger .settings-row-title,
+html[data-theme="dark"][data-theme-scope="player"] .settings-row-danger .settings-row-icon{color:#F5F7FC}
