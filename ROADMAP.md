@@ -1776,3 +1776,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Preserved existing `DisplayModeProvider` player/admin preference separation and local persistence; no auth, navigation, wallet, deposit, withdrawal, referral, turnover, API, SQL, or Supabase logic changed.
 - [ ] Confirm production build and GitHub Pages deployment for full Player Frontend theme coverage.
 - [ ] Complete Android visual review of every Player route in Light Mode; fix any remaining contrast exceptions discovered during testing.
+
+
+## Player Light Mode Contrast & Readability — 2026-12-10
+- [x] Strengthened player Light Mode foreground palette: primary text `#101D2B`, secondary text `#263B50`, muted text `#435A70`, accessible deep-blue accent `#075D7A`.
+- [x] Applied explicit high-contrast typography to headings, labels, body copy, metadata, notices, forms, auth pages, navigation, transaction/turnover states, and fallback pages.
+- [x] Increased input border visibility and placeholder contrast; added visible focus ring.
+- [x] Kept white text on solid primary buttons and preserved distinct readable semantic colors for approved, pending, rejected, warning, and active states.
+- [x] Scoped the contrast pass to Player Light Mode only; Admin Mode and Dark Mode are unchanged. No application logic or Supabase behavior changed.
+- [ ] Confirm production build and GitHub Pages deployment, then visually verify all player routes on Android Chrome.
