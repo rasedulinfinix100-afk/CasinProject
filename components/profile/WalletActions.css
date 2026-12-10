@@ -1,1 +1,7 @@
 .wallet-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px;border:1px solid rgba(186,205,229,.09);border-radius:13px;background:#101A2A}.wallet-action{min-height:45px;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:9px;font-size:13px;font-weight:700;text-decoration:none}.wallet-action span{font-size:18px}.wallet-action-primary{background:linear-gradient(135deg,#79CBE4,#267E9E);color:#061522}.wallet-action-secondary{background:#263B53;color:#E5EDF6}.wallet-action:disabled{opacity:1;cursor:not-allowed;filter:saturate(.75)}
+
+/* Midnight Royale — Wallet action tiles, Dark Mode only. */
+html[data-theme="dark"][data-theme-scope="player"] .wallet-actions{background:#151F31;border-color:#29364B}
+html[data-theme="dark"][data-theme-scope="player"] .wallet-action-primary{background:#3563EB;color:#F5F7FC}
+html[data-theme="dark"][data-theme-scope="player"] .wallet-action-secondary{background:#151F31;border:1px solid #29364B;color:#F5F7FC}
+html[data-theme="dark"][data-theme-scope="player"] .wallet-action:focus-visible{outline:2px solid #64748B;outline-offset:3px}
