@@ -654,3 +654,10 @@ Copy this block into the Work Log for each meaningful work batch:
 - [ ] Recheck the corrected propeller in a fresh deployed recording. The supplied recording predates this correction.
 - [ ] Obtain a true desktop-computer browser capture separately; this supplied clip is a phone recording using Chrome desktop-site mode, not a physical desktop monitor.
 - [ ] Review the large unused lower viewport area in desktop-site mode on the phone; do not infer a desktop-PC layout defect from this scaled mobile capture.
+
+## Owner decision — aircraft work paused (2026-12-10)
+
+- **Status: PAUSED by owner.** Do not continue aircraft artwork, propeller animation, aircraft positioning or aircraft-specific visual QA until the owner explicitly asks to resume.
+- The existing aircraft SVG and propeller correction remain in the deployed code; this pause does not remove or revert them.
+- Latest related GitHub Pages workflow Run #1047 (commit `c12c9ae07e68283be680ad7128cd07668797fe8c`): Build SUCCESS and Deploy SUCCESS.
+- The next project work should focus on non-aircraft items in the master `ROADMAP.md`; this game's separate real-money/Bridge integration and conformance gates remain pending and must not be represented as production-ready.
