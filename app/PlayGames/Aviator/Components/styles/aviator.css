@@ -1059,39 +1059,6 @@
   .aviator-switch i{transition:none!important}
 }
 
-/* Preserve original radial opacity and ray geometry; blend only the ray colors with flight progress. */
-@property --ray-progress{
-  syntax:"<number>";
-  inherits:false;
-  initial-value:0;
-}
-.aviator-stage:before{
-  background:
-    radial-gradient(ellipse at 50% 50%,transparent 0%,#0005 76%),
-    repeating-conic-gradient(
-      from 0deg at 0% 100%,
-      color-mix(in srgb,#1c1d1f calc((1 - var(--ray-progress,0))*100%),#000000 calc(var(--ray-progress,0)*100%)) 0deg 8deg,
-      color-mix(in srgb,#080909 calc((1 - var(--ray-progress,0))*100%),#f5f5f5 calc(var(--ray-progress,0)*100%)) 8deg 16deg
-    )!important;
-  opacity:.9!important;
-  transition:none!important;
-}
-@media(max-width:520px){
-  .aviator-stage:before{
-    background:
-      radial-gradient(ellipse at 50% 50%,transparent 0%,#0005 76%),
-      repeating-conic-gradient(
-        from 0deg at 0% 100%,
-        color-mix(in srgb,#171819 calc((1 - var(--ray-progress,0))*100%),#000000 calc(var(--ray-progress,0)*100%)) 0deg 7deg,
-        color-mix(in srgb,#050606 calc((1 - var(--ray-progress,0))*100%),#f5f5f5 calc(var(--ray-progress,0)*100%)) 7deg 14deg
-      )!important;
-    opacity:.78!important;
-  }
-}
-.stage-flying.aviator-stage{transition:--ray-progress 50ms linear!important}
-@media(prefers-reduced-motion:reduce){.stage-flying.aviator-stage{transition:none!important}}
-
-
 /* Reference video: a cool blue radial bloom builds softly behind the multiplier during flight. */
 .stage-flight-aura{
   position:absolute;z-index:1;pointer-events:none;
@@ -1106,3 +1073,15 @@
 .stage-plane{z-index:4}
 .stage-flight-caption{z-index:4}
 @media(prefers-reduced-motion:reduce){.stage-flight-aura{transition:none}}
+
+/* Video-accurate radial fan: fixed monochrome rays from lower-left, with blue flight-center bloom layered separately. */
+.aviator-stage .stage-grid{
+  inset:0;
+  opacity:.88;
+  background:repeating-conic-gradient(
+    from 0deg at 0% 100%,
+    #030507 0deg 7deg,
+    #182231 7deg 14deg
+  );
+  mask-image:none;
+}
