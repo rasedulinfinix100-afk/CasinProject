@@ -974,3 +974,14 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Set the color interpolation direction to true inversion: the original lighter ray band transitions toward black, while the original darker ray band transitions toward white as flight progress increases.
 - [x] Waiting colors, radial geometry and opacity remain unchanged; no additional glow/blur layer or opacity animation.
 - [ ] Verify Build/Deploy and owner Android review.
+
+
+## Owner video-motion correction — radial lighting, aircraft trajectory, trail and multiplier (2026-12-10)
+
+- [x] Reviewed the newly supplied 21.55-second reference video frame by frame.
+- [x] Replaced the previous multiplier-coupled aircraft position with an independent elapsed-flight-time path: low takeoff, smooth rising arc, then a restrained bob/settle near the upper-right flight envelope.
+- [x] Kept the red trail attached to the aircraft path and progressively draw the curved trail/fill behind the plane.
+- [x] Decoupled multiplier progression from aircraft travel and tuned the demo curve to a slower exponential rise (about 1.6x around six seconds), matching the supplied clip's observed pace.
+- [x] Added the reference's soft blue radial center light, building gradually during flight; kept the existing monochrome ray pattern and its opacity unchanged (no inversion or white-ray opacity boost).
+- [ ] Verify GitHub Actions Build and Deploy; review the resulting motion on Android.
+- **Scope:** Aviator demo frontend animation only. No game outcome source, Supabase, SQL, Edge Functions, Bridge, wallet or financial logic changed.
