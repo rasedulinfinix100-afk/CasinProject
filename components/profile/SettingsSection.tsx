@@ -1,5 +1,5 @@
 'use client';
-import {useState} from 'react';
+import {useEffect,useState} from 'react';
 import {useRouter} from 'next/navigation';
 import {supabase} from '../../lib/supabase';
 import { clearWalletSessionCache } from '../wallet/WalletSessionCache';
@@ -20,6 +20,7 @@ const [error,setError]=useState('');
 const [success,setSuccess]=useState('');
 const [newPassword,setNewPassword]=useState('');
 const [confirmPassword,setConfirmPassword]=useState('');
+useEffect(()=>{const dialogOpen=languageOpen||confirmOpen||passwordOpen;if(!dialogOpen)return;const previousOverflow=document.body.style.overflow;const previousOverscroll=document.body.style.overscrollBehavior;document.body.style.overflow='hidden';document.body.style.overscrollBehavior='none';return()=>{document.body.style.overflow=previousOverflow;document.body.style.overscrollBehavior=previousOverscroll;};},[languageOpen,confirmOpen,passwordOpen]);
 
 function closePasswordDialog(){
 if(busy)return;
