@@ -3,21 +3,21 @@ import type { RoundPhase } from './aviator.types';
 type Props = { phase: RoundPhase; multiplier: number; countdown: number; crashAt: number; flightElapsedMs: number };
 const planeSrc = '/CasinProject/images/aviator-plane.svg';
 
-function flightPoint(progress: number) {
+function flightPoint(progress: number, flightElapsedMs: number) {
   const p = Math.max(0, Math.min(1, progress));
   const eased = 1 - Math.pow(1 - p, 1.18);
   const x = 60 + eased * 760;
   const y = 478 - 418 * Math.pow(eased, 0.78);
   // Near the upper-right flight envelope the aircraft settles into a restrained bob.
   const settle = Math.max(0, (p - 0.78) / 0.22);
-  const bob = Math.sin(p * Math.PI * 10) * 5 * settle;
+  const bob = Math.sin(flightElapsedMs / 360) * 5 * settle;
   return { x, y: y + bob };
 }
 
 export default function GameStage({ phase, multiplier, countdown, crashAt, flightElapsedMs }: Props) {
   const flightProgress = Math.max(0, Math.min(1, flightElapsedMs / 6200));
   const pointCount = Math.max(2, Math.ceil(flightProgress * 100));
-  const points = Array.from({ length: pointCount + 1 }, (_, index) => flightPoint(flightProgress * index / pointCount));
+  const points = Array.from({ length: pointCount + 1 }, (_, index) => flightPoint(flightProgress * index / pointCount, flightElapsedMs));
   const first = points[0];
   const last = points[points.length - 1];
   const trailPath = points.map((point, index) => `${index === 0 ? 'M' : 'L'} ${point.x.toFixed(1)} ${point.y.toFixed(1)}`).join(' ');
@@ -25,7 +25,6 @@ export default function GameStage({ phase, multiplier, countdown, crashAt, fligh
   return (
     <section
       className={`aviator-stage ${phase === 'flying' ? 'stage-flying' : ''} ${phase === 'crashed' ? 'stage-crashed' : ''}`}
-      style={{ ['--ray-progress' as string]: phase === 'flying' ? radialEnergy : 0 }}
     >
       <div className="stage-flight-aura" style={{ opacity: phase === 'flying' ? 0.08 + radialEnergy * 0.48 : 0 }} />
       <div className="stage-grid" />
