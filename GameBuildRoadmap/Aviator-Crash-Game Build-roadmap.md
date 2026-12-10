@@ -4,7 +4,7 @@
 - Branch: `main` only
 - Roadmap path: `GameBuildRoadmap/Aviator-Crash-Game Build-roadmap.md`
 - Created: 2026-12-10
-- Status: Demo UI and timing/multiplier progression fix deployed successfully on 2026-12-10; post-fix mobile browser smoke test, aircraft propeller animation and full bet/cash-out interaction check remain pending
+- Status: Timing/multiplier fix deployed successfully and owner-confirmed mobile browser smoke test passed on 2026-12-10; separate propeller-spin implementation/verification and real-money integration gates remain pending
 - Product target: a high-fidelity Aviator-style crash game, matching the reference game's visual presentation, animation, controls, round flow and player experience as closely as practical, integrated into CasinProject.
 
 > This file is the authoritative, detailed progress record for the Aviator game build. Update it whenever a task is started, changed, tested, blocked or completed. Do not mark a task complete without implementation evidence and a recorded test result.
@@ -608,3 +608,27 @@ Copy this block into the Work Log for each meaningful work batch:
 - Outstanding: Independent propeller rotation is not implemented; the current plane is still a glyph. Bet, queued Cancel and independent two-slot Cash Out behavior were not exercised in the supplied recording and remain to be browser-tested.
 - Supabase changes: None. No SQL, migrations, Edge Functions, game registration, Bridge requests, wallet transactions, Supabase queries or log scans were performed for this frontend fix.
 - Next exact step: Re-open the live Aviator route on Android and verify the 8-second waiting countdown, rising multiplier, aircraft movement along the red path and visible crash result; then test each betting slot independently.
+
+### 2026-12-10 — Post-deployment Android browser recording confirms Aviator flight, crash and independent demo cash-outs
+- Status: Completed (owner-provided post-deployment mobile browser smoke test reviewed; demo UI flight and independent two-slot cash-out behavior visibly confirmed).
+- Source reviewed: Owner-uploaded `SVID_20261210_144152_1.mp4` (17.01 seconds; 590 × 1280 portrait Android Chrome recording).
+- Round flow observed:
+  - Initial waiting state showed a 3-second countdown in the captured moment; the next round began and the multiplier advanced from 1.00x.
+  - The next waiting state after the crash showed an 8-second countdown.
+  - The multiplier progressed visibly through 1.00x, 1.07x, 1.16x, 1.21x, 1.32x, 1.41x, 1.51x, 1.54x, 1.68x, 1.79x, 1.95x, 2.00x, 2.13x, 2.32x and 2.48x.
+  - The aircraft moved upward/right along the red flight trajectory and filled curve as the multiplier increased.
+  - The round ended at 2.59x and displayed `FLEW AWAY!`; recent-round history updated with 2.59x.
+- Betting test observed:
+  - Two slots were queued for the round: first stake 100 BDT and second stake 200 BDT.
+  - Demo Credits visibly decreased from 10,000 BDT to 9,700 BDT after both stakes were queued.
+  - Slot 1 cashed out independently at 1.79x; the green confirmation toast displayed `Win 179.13 BDT (demo)`. Slot 1 returned to its green Bet state while Slot 2 remained active.
+  - Slot 2 later returned to its green Bet state and showed `Cashed out · 2.22x`. At the final result state Demo Credits showed 10,323.72 BDT, consistent with the two displayed demo payouts.
+  - The two cash-outs happened separately; the first slot's cash-out did not end the second slot's active bet.
+- Browser test result: PASS for the observed waiting/countdown, multiplier progression, aircraft/trajectory movement, crash/result/history update, queued bets, demo-credit debit, independent two-slot cash-outs and return to the ready state. This is owner-recorded browser evidence; it is not an automated test performed by the development runtime.
+- Propeller: The aircraft is visible as the small plane glyph, but the recording does not establish a separately rotating front propeller. Do not mark propeller spin complete.
+- UI note: The user scrolls the mobile page to access the second slot/feed; the recording confirms the second slot is present and its independent behavior, but does not verify desktop layout.
+- Deployment: Source fix deployed in GitHub Actions run #1040, ID `48506326636`, overall SUCCESS (Build SUCCESS, Deploy SUCCESS). This roadmap-only update was deployed by run #1041, ID `48506573820`, overall SUCCESS (Build SUCCESS, Deploy SUCCESS).
+- Target route: `https://rasedulinfinix100-afk.github.io/CasinProject/PlayGames/Aviator/`.
+- Financial/backend boundary: All recorded balances, stakes, payouts and outcomes are explicitly labelled demo/local simulation. This does not prove server-authoritative game results, real-money wallet operations, fairness, Bridge registration or production readiness.
+- Supabase changes: None for this video review. No SQL, migrations, Edge Functions, Bridge requests, game registration, wallet operations, Supabase queries or log scans were performed.
+- Next exact step: Implement a distinct aircraft propeller layer and verify its independent rotation, then separately plan server-authoritative game integration and Bridge conformance only with the required owner authorization and safety gates.
