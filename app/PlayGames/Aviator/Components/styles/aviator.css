@@ -1149,3 +1149,20 @@
   .aviator-menu-setting,.aviator-menu-links button{min-height:36px;font-size:12px}
   .aviator-menu-close{top:5px;right:6px}
 }
+
+
+/* One persistent plane node: gentle idle bob continues seamlessly into takeoff. */
+.waiting-plane-image{display:none!important}
+.stage-plane-idle img,
+.stage-plane:not(.stage-plane-falling) img{
+  animation:aviator-plane-gentle-bob 1.65s ease-in-out infinite;
+  transform-origin:50% 50%;
+}
+@keyframes aviator-plane-gentle-bob{
+  0%,100%{transform:translate3d(0,0,0)}
+  50%{transform:translate3d(0,-3px,0)}
+}
+.stage-plane-falling img{animation:none!important}
+@media(prefers-reduced-motion:reduce){
+  .stage-plane img{animation:none!important}
+}
