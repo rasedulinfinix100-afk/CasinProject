@@ -1,1 +1,8 @@
 .level-card{padding:14px 15px;border:1px solid rgba(186,205,229,.10);border-radius:13px;background:linear-gradient(120deg,#1A2A40,#172437 65%,#1D3147)}.level-heading{display:flex;align-items:center;justify-content:space-between}.level-heading strong{font-size:14px;letter-spacing:.5px}.level-heading span{font-size:9px;letter-spacing:1.3px;color:#8FA5BD}.level-progress-row{display:flex;align-items:center;gap:12px;margin-top:14px}.level-track{height:7px;flex:1;overflow:hidden;border-radius:99px;background:#0A1525}.level-track span{display:block;width:0;height:100%;border-radius:99px;background:#5ABAD8}.level-progress-label{white-space:nowrap;font-size:11px;color:#A7B8CC}
+/* Midnight Royale — Account level card, Dark Mode only. */
+html[data-theme="dark"][data-theme-scope="player"] .level-card{background:#151F31;border-color:#29364B;color:#F5F7FC}
+html[data-theme="dark"][data-theme-scope="player"] .level-heading strong{color:#F5F7FC}
+html[data-theme="dark"][data-theme-scope="player"] .level-heading span,
+html[data-theme="dark"][data-theme-scope="player"] .level-progress-label{color:#AAB5C7}
+html[data-theme="dark"][data-theme-scope="player"] .level-track{background:#080D18}
+html[data-theme="dark"][data-theme-scope="player"] .level-track span{background:#3563EB}
