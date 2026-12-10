@@ -769,3 +769,13 @@ Copy this block into the Work Log for each meaningful work batch:
 - [ ] Verify the latest Build and Deploy run.
 - [ ] Owner final screenshot approval pending.
 - **Roadmap discipline:** update this file after each material Aviator implementation, test, deployment, or blocker. This review and refinement are recorded here; do not mark final UI approval until the owner confirms the new screenshot.
+
+## Owner correction from latest Android screenshot — button thickness and stage size (2026-12-10)
+
+- Owner explicitly repeated that the green Bet action buttons remain too thick vertically; their current width is acceptable and must not be reduced.
+- [x] Set a fixed, visibly slimmer 82 CSS-pixel action-button height on narrow mobile while preserving its existing grid-column width.
+- [x] Set the equivalent compact 108 CSS-pixel action-button height for Android Chrome Desktop-site/tablet-width viewport.
+- [x] Increase the flight/game stage height by approximately 10% from the immediately preceding narrow-mobile sizing; apply the corresponding 10% increase to the 521–820 CSS-pixel viewport range.
+- [ ] Verify the new screenshot after the Build and Deploy run completes.
+- [ ] Owner confirmation of final UI dimensions remains pending.
+- **Scope:** CSS-only visual refinement; no aircraft artwork, gameplay behavior, wallet, Supabase, SQL or Edge Function changes.
