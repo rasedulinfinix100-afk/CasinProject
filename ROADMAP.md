@@ -1960,3 +1960,15 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] CSS-only update to `components/wallet/WithdrawalPage.css`; preserve `WithdrawalPage.tsx`, method/account validation, withdrawal request submission, idempotency, policy/turnover checks, history refresh, all financial behavior, Player Light Mode, Admin theme, Supabase and Edge Functions.
 - [x] Re-fetch Withdrawal CSS and roadmap from `main` and verify all role-specific selectors and colors.
 - [ ] Verify actual Android Chrome rendering after GitHub Pages deployment, including selected method border, selected preset border, header/back icon, balance currency icon, disabled/blocked states and mobile layout.
+
+
+## Player Transactions — Compact Wallet Spacing & Midnight Royale Palette (2026-12-10)
+- [x] Match the Transactions mobile content inset to the Deposit and Withdrawal compact wallet layout: `padding: 9px 8px 14px`.
+- [x] Reduce excess heading/tab gaps and set transaction tabs to the same 38px control height used by Withdrawal compact amount presets.
+- [x] Match compact wallet history row rhythm using 7px vertical row padding and a 36px list header; preserve transaction content, ordering and all history data.
+- [x] Replace the oversized empty/error state block (`min-height: 170px; padding: 24px 15px`) with a compact intrinsic-height state using `min-height: 0; padding: 15px 9px`, matching the 15px vertical state spacing used by Deposit.
+- [x] Map Player Dark Mode Transactions elements by role: page `#080D18`, cards `#151F31`, primary icons/amount `#3563EB`, main text `#F5F7FC`, active/focus border `#64748B`, normal border `#29364B`, secondary/helper text `#AAB5C7`.
+- [x] Apply secondary text `#AAB5C7` only to supporting labels, descriptions, timestamps, helper notes, empty/error copy and turnover metric labels; retain main headings and transaction names in `#F5F7FC`.
+- [x] Preserve meaningful transaction status distinctions, payment logo white plates, Player Light Mode, Admin theme, TransactionPage.tsx, tab/data loading behavior, filters, transaction history and turnover display. CSS-only; no Supabase, SQL, Edge Functions or financial logic changed.
+- [x] Re-fetch Transactions CSS and roadmap from `main` to verify the committed spacing and role-specific palette rules.
+- [ ] Verify actual mobile rendering on Android Chrome after deployment, including empty history, populated history, pending/processing/approved/rejected statuses, turnover summary and safe-area/footer spacing.
