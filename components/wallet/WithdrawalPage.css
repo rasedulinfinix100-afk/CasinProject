@@ -121,3 +121,155 @@
 @media(min-width:560px){.withdraw-page .deposit-method-card{min-height:82px}.withdraw-page .deposit-method-mark{height:31px}}
 @media(max-width:390px){.withdraw-page .deposit-method-card{min-height:64px;gap:5px;padding:5px 3px}.withdraw-page .deposit-method-mark{height:24px}.withdraw-page .deposit-method-name{font-size:9px}}
 @media(max-width:320px){.withdraw-page .deposit-method-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.withdraw-page .deposit-method-card{min-height:68px}}
+
+
+/* Player Dark Mode — Midnight Royale palette alignment.
+   Keep Player Light Mode and the independent Admin theme unchanged. */
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page{
+  background:#080D18;
+  color:#F5F7FC;
+}
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .deposit-topbar{
+  background:rgba(8,13,24,.97);
+  border-bottom:1px solid #29364B;
+}
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .deposit-topbar h1,
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .deposit-currency,
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .deposit-currency strong,
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .deposit-method-name,
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .deposit-amount-field input,
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .deposit-extra-field input,
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .deposit-history h2,
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .deposit-history article b{
+  color:#F5F7FC;
+}
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .deposit-back{
+  border-color:#29364B;
+  background:#151F31;
+  color:#F5F7FC;
+}
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .deposit-panel,
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .deposit-history{
+  border-color:#29364B;
+  background:#151F31;
+}
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .deposit-currency,
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .deposit-amount-field,
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .deposit-extra-field input,
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .withdraw-balance-skeleton{
+  border-color:#29364B;
+  background:#080D18;
+}
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .deposit-currency-row,
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .deposit-section-label,
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .deposit-amount-heading,
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .deposit-extra-field,
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .deposit-history>p{
+  color:#AAB5C7;
+}
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .deposit-amount-heading label span,
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .deposit-amount-help,
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .deposit-extra-field small,
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .deposit-history article small,
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .withdraw-loading,
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .wallet-page-loading{
+  color:#AAB5C7;
+}
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .deposit-method-grid{
+  border-color:#29364B;
+  background:#080D18;
+}
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .deposit-method-card,
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .withdraw-presets button{
+  border-color:#29364B;
+  background:#151F31;
+  color:#F5F7FC;
+}
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .deposit-method-card:hover,
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .withdraw-presets button:hover{
+  border-color:#64748B;
+  background:#151F31;
+}
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .deposit-method-card.selected,
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .withdraw-presets button.active{
+  border:1.5px solid #64748B;
+  background:#151F31;
+  box-shadow:inset 0 0 0 1px rgba(100,116,139,.22),0 0 0 1px rgba(100,116,139,.12);
+}
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .deposit-method-card:focus-visible,
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .deposit-extra-field input:focus,
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .deposit-amount-field:focus-within{
+  outline:2px solid #64748B;
+  outline-offset:2px;
+  border-color:#64748B;
+}
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .deposit-method-check{
+  background:#3563EB;
+  color:#F5F7FC;
+}
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .currency-symbol{
+  background:#3563EB;
+  color:#F5F7FC;
+}
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .deposit-amount-field strong,
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .withdraw-available-row strong,
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .withdraw-history-id{
+  color:#F5F7FC!important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .withdraw-available-row{
+  border-color:#29364B;
+  background:#151F31;
+  color:#AAB5C7;
+}
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .withdraw-reserved{
+  color:#AAB5C7;
+}
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .deposit-submit{
+  border-color:#3563EB;
+  background:#3563EB;
+  color:#F5F7FC;
+}
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .deposit-submit:disabled{
+  border-color:#29364B;
+  background:#151F31;
+  color:#AAB5C7;
+  opacity:.65;
+}
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .deposit-notice{
+  border-color:#64748B;
+  background:#151F31;
+  color:#F5F7FC;
+}
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .deposit-history article{
+  border-top-color:#29364B;
+}
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .deposit-history-status{
+  border:1px solid #29364B;
+  background:#151F31;
+  color:#AAB5C7;
+}
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .deposit-history-status.approved,
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .deposit-history-status.paid_out{
+  border-color:#64748B;
+  background:#151F31;
+  color:#F5F7FC;
+}
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .withdraw-balance-skeleton{
+  background:linear-gradient(90deg,#151F31 0%,#29364B 45%,#151F31 90%);
+  background-size:220% 100%;
+}
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-policy-alert.turnover-submit-info{
+  border-color:#29364B;
+  background:#151F31;
+}
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-policy-alert.turnover-submit-info strong,
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-policy-alert.turnover-submit-info p,
+html[data-theme="dark"][data-theme-scope="player"] .withdraw-policy-alert.turnover-submit-info a{
+  color:#F5F7FC;
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .withdraw-balance-skeleton{
+    animation:none;
+    background:#29364B;
+  }
+}
