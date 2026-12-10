@@ -1298,3 +1298,38 @@ html:not([data-theme="light"])[data-theme-scope="player"] :is(input,textarea,sel
 html:not([data-theme="light"])[data-theme-scope="player"] :is(
  .deposit-page .deposit-method-card.selected,.withdraw-page .deposit-method-card.selected
 ){background:rgba(31,81,255,.15)!important;box-shadow:inset 0 0 0 1px rgba(31,81,255,.18)!important}
+
+
+/* Complete Light Mode parity for all player primary actions and utility controls. */
+html[data-theme="light"][data-theme-scope="player"] :is(
+ .button-primary,.button-submit,.button-small,.deposit-submit,
+ .deposit-page .deposit-submit,.withdraw-page .deposit-submit,
+ .referral-primary,.referral-link-field button,.details-submit,
+ .turnover-state button,.turnover-back,.transactions-error button,
+ .not-found-home,.logout-confirm,.password-save,.wallet-action-primary,
+ .bonus-modal-done,.deposit-page .bonus-modal-done
+){background:#1F51FF!important;color:#FFFFFF!important;border-color:#1F51FF!important;box-shadow:none!important}
+html[data-theme="light"][data-theme-scope="player"] :is(
+ .button-primary,.button-submit,.button-small,.deposit-submit,
+ .deposit-page .deposit-submit,.withdraw-page .deposit-submit,
+ .referral-primary,.referral-link-field button,.details-submit,
+ .turnover-state button,.turnover-back,.transactions-error button,
+ .not-found-home,.logout-confirm,.password-save,.wallet-action-primary,
+ .bonus-modal-done,.deposit-page .bonus-modal-done
+):is(:hover,:focus-visible){background:#1743E8!important;color:#FFFFFF!important;border-color:#1743E8!important}
+html[data-theme="light"][data-theme-scope="player"] :is(
+ .transaction-reference-id,.withdraw-history-id,.deposit-history article b,
+ .deposit-instructions b,.transaction-amount,.referral-balance-card strong
+){color:#2A3439!important}
+html[data-theme="light"][data-theme-scope="player"] :is(
+ .transactions-tabs button.active,.deposit-presets button.active,
+ .withdraw-presets button.active,.deposit-page .deposit-method-card.selected,
+ .withdraw-page .deposit-method-card.selected
+){border-color:#1F51FF!important;color:#000000!important}
+html[data-theme="light"][data-theme-scope="player"] :is(
+ .deposit-page .deposit-method-card.selected,.withdraw-page .deposit-method-card.selected
+){background:#EEF2FF!important;box-shadow:inset 0 0 0 1px rgba(31,81,255,.12)!important}
+html[data-theme="light"][data-theme-scope="player"] :is(
+ .deposit-page .deposit-method-check,.withdraw-page .deposit-method-check,
+ .deposit-method-card.selected .deposit-method-check
+){background:#1F51FF!important;color:#FFFFFF!important}
