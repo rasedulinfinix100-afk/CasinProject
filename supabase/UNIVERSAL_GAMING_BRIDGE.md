@@ -32,3 +32,24 @@ POST JSON to the Project 2 Edge Function URL with `x-game-key`.
 Project 1 remains unchanged. Its wallet ledger allows `game_debit` and `game_credit` entry types, but the read-only audit found no approved atomic game debit / payout-credit RPC or Edge Function. The current Bridge therefore records money-operation attempts as `blocked_wallet_unavailable` and returns HTTP 503 with `WALLET_INTERFACE_UNAVAILABLE`. No funds are moved and no game must treat a blocked operation as a successful bet or win.
 
 Do not bypass this gate with direct Project 1 table access, a Project 1 service-role key, admin-adjustment/referral routines, or a Project 2 shadow balance. Real-money bet debit, win credit, refunds and Project 1 turnover event delivery are not production-enabled until an approved Project 1 wallet interface exists. This is an explicit fail-closed safety boundary, not a completed financial settlement integration.
+
+
+## Project 1 isolated game wallet adapter (2026-12-10)
+
+A separate Project 1 Edge Function, `game-wallet-api`, is deployed. It is the only new Project 1 Edge Function for gaming; existing Auth, Profile, Deposit, Withdrawal, Admin, Referral and Support functions are not replaced or edited.
+
+- Project 1 endpoint: `https://fvoufgrczbtjryguyekk.supabase.co/functions/v1/game-wallet-api`.
+- Project 1 additive migration: `20261210150000_game_wallet_api_atomic_v1`.
+- New objects only: `game_wallet_clients`, `game_wallet_operations`, and `game_wallet_apply_operation`. Existing wallet tables and existing RPCs are used without changing their definitions.
+- The RPC serializes operations with a row lock on `wallet_accounts`, prevents spending pending-withdrawal-reserved funds, writes immutable `game_debit`/`game_credit` ledger entries, and uses per-game idempotency plus external-event uniqueness.
+- A settlement validates the originating successful bet debit and processes both existing Deposit Turnover and Promo Bonus Turnover event functions in the same database transaction. Refunds must reverse the full original stake and cannot follow an already-settled/refunded bet.
+- The API checks a SHA-256 game credential allowlist in Project 1 and asks the Project 2 Universal Bridge to validate the active game session before using the authoritative player UUID. No Project 1 service-role key is shared with Project 2.
+- The Project 2 Universal Bridge is updated to call this API and now has a session-authorization callback used by the Project 1 API. All games continue using the same Bridge endpoint.
+
+### Game registration requirement
+
+No game is currently registered. Before a game can move real money, its same high-entropy game key must be registered by hash against the same Project 2 `bridge_games.id` in both Project 2 `bridge_games` and Project 1 `game_wallet_clients`; enable matching scopes only after conformance checks. Never store or commit the plaintext key. The existing Project 2 default scope list must include `refund` when refunds are enabled.
+
+### Verification boundary
+
+The new migration is applied and the new API and updated Universal Bridge are deployed. Schema, RLS, grants, migration history and function versions are verified. No game is registered and no live wallet transaction/test bet was run, so real-money game settlement must not yet be described as end-to-end tested or production-ready. The previous fail-closed Bridge core is now wired to the central API, but it will reject unknown/unregistered game keys.
