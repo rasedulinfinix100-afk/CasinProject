@@ -2531,7 +2531,7 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Run HTTP conformance tests with a registered test game and dedicated test account, including insufficient funds, replay/idempotency, duplicate event, bet debit, payout, refund and turnover completion. No live transaction was run in this implementation.
 - [ ] Verify game lifecycle end-to-end before marking real-money game play production-ready.
 
-**Verified status:** The isolated Project 1 API and additive migration are deployed/applied; the same Project 2 Universal Bridge is updated to call it. Existing Project 1 Edge Functions were not modified. No game is registered yet, so no live game wallet transaction can be tested and production readiness is not claimed.
+**Verified status:** The isolated Project 1 API and additive migrations are deployed/applied; the Project 2 Universal Bridge v7 is updated to call it. The zero-payout validation fix is committed to main but not yet deployed. Existing Project 1 Edge Functions were not modified. No game is registered yet, so no live game wallet transaction can be tested and production readiness is not claimed.
 
 
 ### Follow-up hardening — terminal settlement and zero-payout outcomes (2026-12-10)
@@ -2539,5 +2539,6 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Add Project 1 unique partial index `game_wallet_one_terminal_operation_per_bet_idx` so each bet is settled or refunded at most once, including a zero-payout result.
 - [x] Add Project 2 migration `allow_zero_payout_game_settlements` so the shared operation journal can store a zero-payout settlement without allowing zero-value bets/refunds.
 - [x] Commit both applied migrations to `main` with filenames matching their recorded migration versions.
-- [ ] Update and deploy the Project 2 Universal Bridge request validator to allow amount 0 only for `settlement_credit`. The current deployed version still rejects zero; do not claim losing-bet settlement is end-to-end enabled until fixed.
+- [x] Commit the Project 2 Universal Bridge source update to allow amount 0 only for `settlement_credit` (main branch source).
+- [ ] Deploy that source update; current live Bridge is still version 7 and rejects zero. Do not claim losing-bet settlement is end-to-end enabled until deployed.
 - [ ] Register an actual game in both projects and run conformance tests. No game or live wallet transaction exists yet.
