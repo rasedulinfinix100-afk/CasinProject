@@ -975,31 +975,64 @@
   transition:width 1s linear!important;
 }
 
-/* Owner correction: fixed 6% ray opacity; invert original monochrome rays progressively with flight progress. */
-.aviator-stage:before{
-  transition:none!important;
+/* Owner refinement: fixed 8% radial rays, smoothly interpolated inversion, and a soft glow on the light rays. */
+@property --ray-invert{
+  syntax:"<number>";
+  inherits:false;
+  initial-value:0;
 }
-.stage-flying.aviator-stage:before{
+.aviator-stage:before,
+.aviator-stage:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+.aviator-stage:before{
+  z-index:0;
   background:repeating-conic-gradient(
     from 0deg at 0% 100%,
     #050606 0deg 7deg,
     #f5f5f5 7deg 14deg
   )!important;
-  opacity:.06!important;
+  opacity:.78!important;
+  filter:none;
+}
+.stage-flying.aviator-stage:before{
+  opacity:.08!important;
   filter:invert(var(--ray-invert, 0));
-  animation:none!important;
-  transition:none!important;
+  transition:filter 140ms linear!important;
   will-change:filter;
 }
-/* Outside flight, preserve the existing monochrome radial rays. */
+/* A restrained blurred copy makes whichever rays are currently light softly glow. */
+.aviator-stage:after{
+  z-index:1;
+  background:repeating-conic-gradient(
+    from 0deg at 0% 100%,
+    #050606 0deg 7deg,
+    #ffffff 7deg 14deg
+  );
+  opacity:0;
+  filter:invert(var(--ray-invert, 0)) blur(5px);
+  mix-blend-mode:screen;
+  transition:opacity 140ms linear,filter 140ms linear;
+}
+.stage-flying.aviator-stage:after{
+  opacity:.22;
+  will-change:filter,opacity;
+}
 .aviator-stage:not(.stage-flying):before{
-  animation:none!important;
   filter:none!important;
   opacity:.78!important;
   transition:none!important;
 }
+.aviator-stage:not(.stage-flying):after{
+  opacity:0!important;
+  transition:none!important;
+}
 @media(prefers-reduced-motion:reduce){
-  .stage-flying.aviator-stage:before{
-    filter:invert(var(--ray-invert, 0));
+  .stage-flying.aviator-stage:before,
+  .stage-flying.aviator-stage:after{
+    transition:none!important;
   }
 }
