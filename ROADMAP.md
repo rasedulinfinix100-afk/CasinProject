@@ -1749,3 +1749,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Remove hyperlink underlines from the Transactions and Referral shortcut tiles while preserving their navigation targets and click behavior.
 - [ ] Verify production build and Android Chrome rendering after deployment.
 - [x] Presentation-only update; authentication, wallet, transaction, referral and financial behavior unchanged.
+
+
+## Light Mode Contrast & Consistency Audit — 2026-12-10
+- [x] Reviewed Android screenshots for Profile, Transactions, Referral, Submit Details, Deposit and Withdrawal in Light Mode.
+- [x] Identified legacy hard-coded dark-mode text/background colors causing low contrast, washed-out labels, and inconsistent dark/light page surfaces.
+- [x] Added explicit Light Mode colors for Profile identity/balance/shortcuts, Transactions headings/rows/statuses, Referral panels/links, Deposit/Withdrawal panels/method tiles/inputs, Submit Details badges, and Settings controls.
+- [x] Removed shortcut link underlines in both normal and visited/interaction states; preserve navigation.
+- [ ] Verify every page visually in Android Chrome and refine any remaining component-specific exceptions.
+- [ ] Confirm production build and GitHub Pages deployment for this contrast pass.
