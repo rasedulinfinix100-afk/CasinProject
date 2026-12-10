@@ -661,3 +661,29 @@ Copy this block into the Work Log for each meaningful work batch:
 - The existing aircraft SVG and propeller correction remain in the deployed code; this pause does not remove or revert them.
 - Latest related GitHub Pages workflow Run #1047 (commit `c12c9ae07e68283be680ad7128cd07668797fe8c`): Build SUCCESS and Deploy SUCCESS.
 - The next project work should focus on non-aircraft items in the master `ROADMAP.md`; this game's separate real-money/Bridge integration and conformance gates remain pending and must not be represented as production-ready.
+
+## Owner-authorized reference-led responsive UI redesign — 2026-12-10
+
+**Status:** Implemented in source; GitHub Actions build/deploy and post-deployment browser QA pending.
+
+**Reference source:** Owner-uploaded `VID_20261210_134447.mp4` (portrait mobile capture, 590×1280, 22.343 seconds, approximately 36.43 fps). The recording shows a prior-round result at the beginning, a transition into the next flight, multiplier progression from approximately 1.05x through 2.43x, and a crash result at 2.50x. Browser chrome and Android navigation are not game UI. A third-party promotional overlay appears during part of the recording; it is not being copied into this project.
+
+**Observed layout requirements recorded from the supplied reference:**
+- Compact top game header and a single-line recent-round ticker.
+- A compact game stage with centered multiplier, flight path and aircraft; the crash state uses a prominent result label and multiplier.
+- Two independent betting slots stacked vertically on mobile.
+- Within each slot, amount controls and a two-row preset grid sit beside a large primary Bet/Cash Out action, rather than placing the action beneath every control.
+- Bets Feed follows the two slots and presents All Bets / Previous / Top navigation with clearly labelled demo-only data.
+- Do not fabricate a real player count, real player avatars, multiplayer activity or server-backed totals. The current feed remains demo data.
+
+**Owner authorization and implementation:**
+- [x] Owner explicitly authorized the reference-led visual redesign.
+- [x] Reworked `BetSlot.tsx` into a compact horizontal control composition: amount and presets on the left, primary action on the right; kept the two slots independent and retained existing demo callbacks/state transitions.
+- [x] Updated the Aviator stylesheet for compact mobile header/history, a shorter responsive stage, horizontally arranged slot controls, two-row amount presets, and a more compact feed.
+- [x] Preserved the existing navy/blue site palette and the red aircraft/flight-path visual language.
+- [x] Kept aircraft artwork/propeller work paused as separately instructed; no aircraft asset, animation or positioning code was changed in this UI pass.
+- [x] No Supabase queries, SQL, migrations, Edge Function changes, wallet operations, Bridge calls or real-money features were performed.
+- [ ] Run the GitHub Actions build and verify static export.
+- [ ] Verify the deployed page on 320px, 360px, 390px and a wider mobile/tablet viewport; check no horizontal overflow and that both slots and feed remain usable.
+- [ ] Test waiting, flying, queued bet, independent slot action, cash-out, cancel and crash/result UI states after deployment. These remain local demo behaviors only.
+- [ ] Review true desktop browser layout separately; do not infer desktop-PC behavior from a phone capture.
