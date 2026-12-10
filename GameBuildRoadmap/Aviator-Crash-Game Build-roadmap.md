@@ -312,14 +312,19 @@ The exact state names may be adjusted during implementation, but transitions, de
 
 No game source files have been created yet. Proposed paths are planning placeholders, not existing files.
 
-- `app/Games/Aviator/page.tsx` — game route and page composition.
-- `components/games/aviator/AviatorGame.tsx` — top-level game UI.
-- `components/games/aviator/GameStage.tsx` — stage, plane, multiplier and crash presentation.
-- `components/games/aviator/BettingPanel.tsx` — bet controls and action states.
-- `components/games/aviator/BetSlot.tsx` — reusable bet slot.
-- `components/games/aviator/RecentRounds.tsx` — completed-round history.
-- `components/games/aviator/LiveFeed.tsx` — optional live player feed, if approved.
-- `components/games/aviator/*.css` — isolated component styles following repository convention.
+- `app/PlayGames/Aviator/page.tsx` — owner-confirmed game route and page composition.
+- `components/games/aviator/AviatorGame.tsx` — top-level composition only; keep feature logic in focused child components.
+- `components/games/aviator/AviatorHeader.tsx` — game header, balance display and menu entry points.
+- `components/games/aviator/RecentRounds.tsx` — horizontal recent-round history.
+- `components/games/aviator/GameStage.tsx` — stage, aircraft, flight path, multiplier and crash presentation.
+- `components/games/aviator/BettingPanel.tsx` — responsive betting area composition.
+- `components/games/aviator/BetSlot.tsx` — reusable, independently stateful betting slot UI (rendered twice).
+- `components/games/aviator/BetsFeed.tsx` — desktop left-side All Bets / My Bets / Top feed and mobile lower feed.
+- `components/games/aviator/GameTutorial.tsx` — optional tutorial overlay, separate from normal gameplay.
+- `components/games/aviator/aviator.types.ts` — shared UI/domain types.
+- `components/games/aviator/*.module.css` — isolated styles per component; avoid one monolithic stylesheet.
+
+The route folder is `app/PlayGames/Aviator/`; reusable game components must stay outside `app/` in the dedicated `components/games/aviator/` folder. Keep components in separate files and extract further components only when they have a clear responsibility. These are the owner-confirmed planned paths; verify naming against the repository's current conventions before creating files.
 - `supabase/functions/aviator-game-server/index.ts` — provisional only; decide whether a dedicated game server function is needed after reviewing current backend structure. It must call the shared Bridge and must not duplicate wallet authority.
 - Project 2 game-specific tables/functions — design only after reviewing existing schema and receiving explicit authorization; avoid unnecessary tables or functions.
 
@@ -484,3 +489,14 @@ Copy this block into the Work Log for each meaningful work batch:
 - Known issues / blockers: Recorded viewport is 1280 × 720 only; additional desktop aspect ratios and exact responsive breakpoints are not shown. Blue help bubbles/hand pointers are tutorial overlays and should not be assumed to be permanent UI.
 - Remaining work: Read-only audit of existing repository game routes/components and build conventions, then a demo-mode UI implementation plan. Auto behavior and countdown may be captured later if needed.
 - Next exact step: Inspect current game-related source files and the static-export/basePath conventions before creating the desktop/mobile responsive Aviator components.
+
+
+### 2026-12-10 — Owner-confirmed Aviator source layout
+- Status: Completed (architecture decision recorded; no game source created yet)
+- Owner decision: Game route must be `app/PlayGames/Aviator/`; UI components must be separate files, not combined into one large page/component.
+- Planned component directory: `components/games/aviator/`, separate from the route folder.
+- Initial component responsibilities: header, recent-round history, game stage, aircraft/flight visualization, betting panel, two independent BetSlot instances, bets feed and optional tutorial overlay; shared types and component-scoped CSS modules.
+- Repository audit: `app/PlayGames/` and `components/games/` do not currently exist on main. Existing `components/` already uses separate feature folders (e.g. admin, bonus, notification, profile, referral, support, wallet). App is Next.js 15.5.9 with static export, `basePath: '/CasinProject'`, `trailingSlash: true`; new route must work with this GitHub Pages path.
+- Files changed: `GameBuildRoadmap/Aviator-Crash-Game Build-roadmap.md` only.
+- Supabase changes: None. No Supabase queries, log searches, SQL, Storage writes, functions, telemetry or deployments.
+- Next exact step: Create the route shell and focused UI components under the owner-confirmed paths in demo mode, after checking shared CSS and existing page conventions. Do not connect real-money Bridge operations or write to Supabase during the first visual build.
