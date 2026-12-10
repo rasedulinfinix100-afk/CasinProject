@@ -56,6 +56,7 @@ export default function AviatorGame() {
 
   const changeAmount=(id:1|2,amount:number)=>setSlots(current=>current.map(slot=>slot.id===id?{...slot,amount}:slot));
   const placeBet=(id:1|2)=>{
+    if(phase==='crashed')return;
     const selected=slots.find(slot=>slot.id===id);
     if(!selected||selected.status==='active'||selected.status==='queued'||selected.amount>demoCredits)return;
     setDemoCredits(value=>value-selected.amount);
