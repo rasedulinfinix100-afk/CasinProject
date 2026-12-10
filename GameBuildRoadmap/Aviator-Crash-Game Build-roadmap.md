@@ -4,7 +4,7 @@
 - Branch: `main` only
 - Roadmap path: `GameBuildRoadmap/Aviator-Crash-Game Build-roadmap.md`
 - Created: 2026-12-10
-- Status: Demo UI implemented; premium visual refinement deployed successfully on 2026-12-10; independent live browser smoke test pending
+- Status: Demo UI and timing/multiplier progression fix deployed successfully on 2026-12-10; post-fix mobile browser smoke test, aircraft propeller animation and full bet/cash-out interaction check remain pending
 - Product target: a high-fidelity Aviator-style crash game, matching the reference game's visual presentation, animation, controls, round flow and player experience as closely as practical, integrated into CasinProject.
 
 > This file is the authoritative, detailed progress record for the Aviator game build. Update it whenever a task is started, changed, tested, blocked or completed. Do not mark a task complete without implementation evidence and a recorded test result.
@@ -589,3 +589,22 @@ Copy this block into the Work Log for each meaningful work batch:
 - Supabase changes: None for this Aviator UI/build-fix batch. No Supabase SQL, queries, log scans, tables, functions, Bridge calls, game registration or wallet transactions were run.
 - Real-money status: Still demo-only and not production-ready. Game registration, zero-payout Bridge deployment verification and wallet conformance/E2E testing remain separate gates as documented above.
 - Next exact step: Open the deployed Aviator route on mobile and desktop, verify the rendered page and core demo interactions, then record the observed result. Do not claim browser testing passed until confirmed.
+
+
+### 2026-12-10 — Owner mobile test recording reviewed; Aviator timing and multiplier progression fix deployed
+- Status: Source fix implemented and GitHub Pages deployment verified; independent post-fix browser smoke test remains pending.
+- Source reviewed: Owner-uploaded `SVID_20261210_143428_1.mp4` (11.648 seconds, 590 × 1280 portrait capture).
+- Direct video observations: The stage showed the live multiplier remaining at `1.00x` throughout the sampled active-flight frames, with the aircraft/trajectory still near the lower-left starting area. The waiting screen displayed a countdown. The recording also scrolled to show the second betting slot and Bets Feed. Demo Credits remained at `10,000 BDT`; no Bet, Cancel or Cash Out action was completed in the clip.
+- Source-level root causes confirmed:
+  1. Waiting countdown was decremented on a 250 ms interval, so each displayed second elapsed about four times too quickly.
+  2. Each flight tick rounded the multiplier to two decimal places before storing it in state. The calculated increment was rounded back to `1.00`, preventing subsequent growth and therefore preventing aircraft/curve progress.
+  3. The aircraft remains a `✈` glyph; this implementation does not include an independently rotating front propeller.
+- Files changed: `app/PlayGames/Aviator/Components/AviatorGame.tsx`.
+- Fix applied on `main`: Waiting phase now ticks once per second; flying phase retains 250 ms updates; crash result remains visible for 1.5 seconds; multiplier state retains full numeric precision and is formatted to two decimals only in the UI. The demo multiplier growth step was adjusted to use `Math.pow(1.0009, 24)` per 250 ms tick so the aircraft and red flight path visibly progress at a rate closer to the recorded reference.
+- Commit: `7247b518838e9bad7114559515c649ad43d8328b`.
+- GitHub Actions workflow: `Deploy Casino to GitHub Pages`, run #1040, ID `48506326636`. Overall result: SUCCESS. Build job SUCCESS (dependency install, Next.js static export, static artifact verification and artifact upload); Deploy job SUCCESS.
+- Target route: `https://rasedulinfinix100-afk.github.io/CasinProject/PlayGames/Aviator/`.
+- Live browser verification boundary: The current runtime could not independently open the public Pages URL after deployment. A post-fix Android browser smoke test is still required; do not treat CI success alone as proof that the animation is correct in the live browser.
+- Outstanding: Independent propeller rotation is not implemented; the current plane is still a glyph. Bet, queued Cancel and independent two-slot Cash Out behavior were not exercised in the supplied recording and remain to be browser-tested.
+- Supabase changes: None. No SQL, migrations, Edge Functions, game registration, Bridge requests, wallet transactions, Supabase queries or log scans were performed for this frontend fix.
+- Next exact step: Re-open the live Aviator route on Android and verify the 8-second waiting countdown, rising multiplier, aircraft movement along the red path and visible crash result; then test each betting slot independently.
