@@ -66,7 +66,7 @@ Deno.serve(async (req: Request) => {
       return data;
     };
 
-    if (action === "player_list") {
+    if (action === "player_profile") {\n      const { data: profile, error } = await db.from("profiles").select("game_id,phone,email").eq("id", user.id).maybeSingle();\n      if (error || !profile) throw new Error("Your account profile could not be verified");\n      return reply({ profile: { game_id: profile.game_id, phone: profile.phone, email: profile.email || user.email || null } }, 200, origin);\n    }\n    if (action === "player_list") {
       const { data, error } = await ticketQuery().eq("user_id", user.id).order("updated_at", { ascending: false }).limit(100);
       if (error) throw error;
       return reply({ tickets: data ?? [] }, 200, origin);
