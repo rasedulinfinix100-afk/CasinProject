@@ -1887,3 +1887,13 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Keep the update CSS-only across the nine Profile stylesheets: `ProfilePage.css`, `PlayerCard.css`, `AccountShortcuts.css`, `LevelCard.css`, `ProfileTopBar.css`, `SettingsRow.css`, `SettingsSection.css`, `WalletActions.css`, and `WalletOverview.css`.
 - [x] No Supabase SQL, schema, RLS, Auth/Edge Functions, wallet, deposit, withdrawal, referral, turnover or financial logic was changed.
 - [ ] Run production build/static export and verify the full Profile page on Android Chrome in Dark and Light modes, including settings/password/logout dialogs and mobile widths; then confirm GitHub Pages deployment.
+
+
+## Player Transactions — Midnight Royale Palette Alignment (2026-12-10)
+- [x] Update only `components/wallet/TransactionsPage.css` with the approved Player Dark Mode palette: background `#080D18`, card surface `#151F31`, primary blue `#3563EB`, text/icons `#F5F7FC`, active/focus border `#64748B`, normal border `#29364B`, and secondary text `#AAB5C7`.
+- [x] Align the Transactions page background/top bar, Deposit and Withdrawal tabs, transaction list/cards, method and type icons, amounts, status labels, turnover summary surfaces, loading/empty/error states and keyboard focus.
+- [x] Scope all new rules to `html[data-theme="dark"][data-theme-scope="player"]`; preserve Player Light Mode and the independent Admin theme.
+- [x] Preserve `TransactionsPage.tsx` and all existing behavior: session authentication/redirect, first-visit loading intro, shared session cache, refresh behavior, Deposit/Withdrawal tab selection, transaction history API, payment logos and displayed transaction data.
+- [x] No Supabase project, SQL, schema, RLS, Edge Function, wallet, deposit, withdrawal, turnover, balance or financial logic was changed.
+- [x] Re-fetch the committed Transactions stylesheet and roadmap from `main` to verify the source updates.
+- [ ] Run production build/static export and verify Transactions on Android Chrome in Player Dark and Light modes, including Deposit/Withdrawal tabs, status states, empty/error/loading states and mobile widths; then confirm GitHub Pages deployment.
