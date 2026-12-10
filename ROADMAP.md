@@ -2027,3 +2027,10 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Remove the Profile WalletOverview placeholder component from the page composition, including both “Total Balance” and “৳ —”; no balance source or financial behavior is added.
 - [x] Preserve logout, Supabase Auth password update, language selection, error handling, and all backend/session behavior. Frontend-only; no Supabase, SQL, schema, RLS, Edge Function or financial logic changed.
 - [ ] Verify both dialogs on Android Chrome at short and standard viewport heights, including open/close scroll restoration and keyboard interaction for Change Password.
+
+
+## Player Deposit — Three-Column Payment Method Grid (2026-12-10)
+- [x] Change the final Player Deposit payment-method grid from four columns to three columns per row, matching the requested mobile layout.
+- [x] Keep three columns even at very narrow widths (320px and below); retain existing card styling, gaps, logos, selection state and method ordering.
+- [x] CSS-only update to `components/wallet/DepositPage.css`; preserve DepositPage.tsx, method configuration, selection, amount/bonus validation, payment instructions, request submission, wallet balance, Supabase, Edge Functions and all financial behavior.
+- [ ] Verify the three-column layout in Android Chrome at the deployed site, including all four methods (third method on row two).
