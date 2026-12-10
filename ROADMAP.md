@@ -2131,3 +2131,14 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Updated `components/wallet/WithdrawalPage.tsx` to read the new Promo Bonus player turnover status alongside the existing Withdrawal history/config requests.
 - [x] Disable the Withdrawal submit action while any Deposit, Referral or Promo Bonus turnover is active/queued and show a clear turnover requirement notice; server-side new trigger remains the final enforcement.
 - [x] Keep existing Withdrawal Edge Function, withdrawal RPCs, deposit/referral turnover functions, amount calculations, hold and payout logic unchanged.
+
+
+## Promo Bonus UX Updates — Claim Celebration & Profile Shortcut (2026-12-10)
+
+- [x] Replace the inline success result with a full-screen centered reward modal after successful Promo Code claim.
+- [x] Show a premium gift animation and secure-verification progress for a minimum of 3.5 seconds from the user's Claim click; reveal the exact credited bonus amount only after successful backend response and the 3.5-second minimum.
+- [x] Show a celebratory completion state with confetti, bonus amount, Main Wallet credit confirmation and an explicit close/continue button.
+- [x] Keep validation/API errors outside the success state; failed or duplicate claims close the loading modal and show the error without displaying a fake reward.
+- [x] Replace the disabled Game History tile in `components/profile/AccountShortcuts.tsx` with a working Bonus shortcut linking to `/User/Bonus/`; preserve Transactions, Bet History and Referral tiles.
+- [ ] Verify the 3.5-second animation and reward reveal on Android Chrome, including slow network, invalid code, duplicate claim and reduced-motion behavior.
+- [ ] Verify the Profile Bonus shortcut route and live Pages deployment.
