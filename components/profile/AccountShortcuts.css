@@ -1,3 +1,10 @@
 .account-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:13px 8px;border:1px solid rgba(186,205,229,.09);border-radius:13px;background:#101A2A}.account-shortcut{min-width:0;min-height:65px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border:0;background:transparent;color:#C7D4E3;font-size:10px;font-weight:600}.shortcut-icon{font-size:21px;line-height:1;color:#91A9C1}.account-shortcut:disabled{opacity:1;cursor:not-allowed}@media(min-width:520px){.account-shortcut{font-size:12px;min-height:72px}}
 /* Shortcut links should look like consistent icon tiles, not browser hyperlinks. */
 .account-shortcut,.account-shortcut:visited,.account-shortcut:hover,.account-shortcut:active{text-decoration:none}
+
+/* Midnight Royale — Profile shortcuts, Dark Mode only. */
+html[data-theme="dark"][data-theme-scope="player"] .account-shortcuts{background:#151F31;border-color:#29364B}
+html[data-theme="dark"][data-theme-scope="player"] .account-shortcut{color:#F5F7FC}
+html[data-theme="dark"][data-theme-scope="player"] .shortcut-icon{color:#F5F7FC}
+html[data-theme="dark"][data-theme-scope="player"] .account-shortcut:focus-visible{outline:2px solid #64748B;outline-offset:2px;border-radius:8px}
+html[data-theme="dark"][data-theme-scope="player"] .account-shortcut:disabled{color:#AAB5C7}
