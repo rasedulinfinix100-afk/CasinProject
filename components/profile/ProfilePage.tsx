@@ -7,7 +7,6 @@ import SiteFooter from '../SiteFooter';
 import ProfileTopBar from './ProfileTopBar';
 import PlayerCard from './PlayerCard';
 import LevelCard from './LevelCard';
-import WalletOverview from './WalletOverview';
 import WalletActions from './WalletActions';
 import AccountShortcuts from './AccountShortcuts';
 import SettingsSection from './SettingsSection';
@@ -33,7 +32,6 @@ export default function ProfilePage() {
       <div className="profile-content">
         <PlayerCard />
         <LevelCard />
-        <WalletOverview />
         <WalletActions />
         <AccountShortcuts />
         <SettingsSection />
