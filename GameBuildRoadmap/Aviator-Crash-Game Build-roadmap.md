@@ -386,8 +386,8 @@ The game is not production-ready until visual/functional acceptance, registered-
 | Owner's high-fidelity Aviator target | Confirmed | User confirmed on 2026-12-10 |
 | Dedicated roadmap | Created | This file |
 | Reference capture/specification | In progress | Two mobile clips and one 34.67s desktop guide reviewed; desktop layout and tutorial flow recorded; exact countdown and Auto configuration remain pending |
-| Game UI implementation | Not started | No game source files created |
-| Animation implementation | Not started | No game source files created |
+| Game UI implementation | Initial demo UI implemented | Route and separate components created under the owner-confirmed `app/PlayGames/Aviator/Components/` folder; browser/build verification pending |
+| Animation implementation | Initial demo animation implemented | Local simulated multiplier and SVG flight path; not server-authoritative and not production gameplay |
 | Game engine | Not started | No Aviator round engine created |
 | Aviator game registration | Pending | No game registered in either project |
 | Wallet conformance | Pending | No Aviator test transaction |
@@ -511,3 +511,27 @@ Copy this block into the Work Log for each meaningful work batch:
 - Files changed: `GameBuildRoadmap/Aviator-Crash-Game Build-roadmap.md` only.
 - Supabase changes: None. No Supabase queries, logs, SQL, Storage writes, functions, telemetry or deployments.
 - Next exact step: Before creating the demo-mode UI, inspect shared CSS and existing route/page conventions, then create the route and separate components strictly under the owner-confirmed paths. Do not connect real-money Bridge operations or write to Supabase during the first visual build.
+
+
+### 2026-12-10 — First Aviator Demo Mode UI implementation
+- Status: Implemented; verification pending
+- Scope authorized: Owner explicitly approved starting the Aviator build. Initial scope is the visual/demo frontend only; no real-money Bridge or Supabase integration.
+- Files created:
+  - `app/PlayGames/Aviator/page.tsx`
+  - `app/PlayGames/Aviator/Components/AviatorGame.tsx`
+  - `app/PlayGames/Aviator/Components/AviatorHeader.tsx`
+  - `app/PlayGames/Aviator/Components/RecentRounds.tsx`
+  - `app/PlayGames/Aviator/Components/GameStage.tsx`
+  - `app/PlayGames/Aviator/Components/BettingPanel.tsx`
+  - `app/PlayGames/Aviator/Components/BetSlot.tsx`
+  - `app/PlayGames/Aviator/Components/BetsFeed.tsx`
+  - `app/PlayGames/Aviator/Components/GameTutorial.tsx`
+  - `app/PlayGames/Aviator/Components/aviator.types.ts`
+  - `app/PlayGames/Aviator/Components/styles/aviator.css`
+- Removed: The mistakenly created `aviator.module.css` was removed because the implementation uses the existing class-name based styling approach; feature styles are loaded from `aviator.css`.
+- Implementation summary: Added responsive desktop/mobile shell; dark stage with radial-ray styling, SVG flight curve, red aircraft and multiplier/crash states; recent-round chips; two independent betting slots with demo Bet/Cancel/Cash Out interactions; demo feed; help/tutorial overlay; local-only demo credits. Slot amount editing is separate from the Bet action. Queued bets are debited from demo credits and refunded on cancellation; live cashout credits a simulated return. These values and outcomes are entirely local demo state.
+- Important limitations: The current round timer, crash point, player feed, round history and demo credits are simulated in the browser. They are not fair/authoritative game outcomes, not persistent, not multi-player and not connected to the actual wallet. Auto mode is a visual placeholder only.
+- Tests executed: GitHub push triggered the Pages workflow (run #1031, ID `48501263696`). At the time of this roadmap update the workflow was pending and no jobs were yet returned. No successful build or deployment is claimed.
+- Supabase changes: None. No Supabase requests, SQL, logs, tables, functions, Storage writes, credentials, game registration or wallet transactions were used or changed.
+- Commit sequence: UI component commits were made directly to `main`; latest implementation commit at this point is `38e2b75b3087394a6ec075963168579631230d66`.
+- Next exact step: Verify the GitHub Actions build/deployment result, fix any TypeScript/build errors, then smoke-test the exported route at `/CasinProject/PlayGames/Aviator/`.
