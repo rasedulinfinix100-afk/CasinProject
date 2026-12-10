@@ -2598,3 +2598,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Hide the overlay immediately on crash and throughout waiting, preserving the monochrome ray background.
 - [ ] Verify latest GitHub Actions Build and Deploy and review the live Android rendering.
 - **Scope:** frontend CSS presentation only; no game logic, Supabase, SQL, Edge Functions, Bridge or wallet changes.
+
+
+## Aviator radial ray visual correction — 2026-12-10
+
+- [x] Remove the unwanted multicolor halo overlay.
+- [x] Apply two contrasting colors directly to the existing alternating radial rays and animate the ray layer's hue only during flight.
+- [x] Keep the original monochrome radial appearance during waiting and after crash.
+- [ ] Verify GitHub Actions Build and Deploy and owner Android visual review.
+- **Scope:** frontend CSS only; no game logic, Supabase, SQL, Edge Functions, Bridge or wallet changes.
