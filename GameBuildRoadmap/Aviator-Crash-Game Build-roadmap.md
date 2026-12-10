@@ -948,3 +948,12 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Flight now applies only a smooth progress-driven monochrome inversion to the existing radial layer: dark rays transition toward light and light rays toward dark, with no extra haze or geometry change.
 - [ ] Verify GitHub Actions Build and Deploy and owner Android review.
 - **Scope:** CSS presentation only; no gameplay or backend/financial logic changed.
+
+
+## Owner-requested radial rollback — 2026-12-10
+
+- [x] Removed all experimental radial inversion, opacity, glow and blur overrides.
+- [x] Restored the exact Aviator CSS file from commit `f1041f030fd382f3c46b2b92f7ec8280737f0834`, before the radial-animation experiments began.
+- [x] No further radial animation updates are requested; retain the restored prior radial appearance unless the owner explicitly asks otherwise.
+- [ ] Verify GitHub Actions Build and Deploy.
+- **Scope:** CSS rollback only; no gameplay, Supabase, SQL, Edge Functions, Bridge or wallet logic changed.
