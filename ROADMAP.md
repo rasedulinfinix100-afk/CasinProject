@@ -197,8 +197,7 @@ Primary branch: `main`
 - [x] Record before/after balance snapshots, immutable ledger references, actor and reason atomically with idempotency protection.
 - [ ] Keep deposit and withdrawal request state transitions separate from manual balance adjustments. Approving/rejecting a request must follow a defined state machine and must not double-credit/double-debit.
 - [x] Apply JWT validation and per-action server-side role checks to User Dashboard read, profile correction, role management and financial adjustment APIs.
-- [ ] Add search/query rate limits, pagination limits and input validation; avoid bulk exposure of sensitive personal data.- [ ] Complete authenticated multi-user isolation, concurrent adjustment, duplicate retry and browser tests before enabling operational use; read-only RPC permission checks passed.
-### Admin implementation order and dependencies
+- [ ] Add search/query rate limits, pagination limits and input validation; avoid bulk exposure of sensitive personal data.- [ ] Complete authenticated multi-user isolation, concurrent adjustment, duplicate retry and browser tests before enabling operational use; read-only RPC permission checks passed.### Admin implementation order and dependencies
 - [ ] First inspect and document the live Central User System schema, current Auth users, profiles RLS, existing admin/role objects, and any wallet/deposit/withdrawal tables or Edge Functions. Read-only inspection first.
 - [ ] Confirm the exact existing Auth account that the owner intends to promote to Main Admin; do not grant a role until identity is verified and the reviewed plan is approved.
 - [ ] Design and review the role/permission model and audit schema; prepare SQL migration and a verified backup before any database change.
@@ -397,8 +396,7 @@ Function boundaries must remain separate; do not combine unrelated responsibilit
 - [ ] End-to-end game tests.
 ## Phase 06 — Security & Release Testing
 - [ ] Authentication and authorization tests.
-- [ ] RLS and cross-user isolation tests.
-- [ ] Wallet concurrency, idempotency and reconciliation tests.
+- [ ] RLS and cross-user isolation tests.- [ ] Wallet concurrency, idempotency and reconciliation tests.
 - [ ] Abuse/rate-limit and input validation tests.
 - [ ] Error handling, recovery and audit review.
 - [ ] Production smoke tests and release checklist.
@@ -597,8 +595,7 @@ This section is the authoritative status correction for the earlier Deposit Admi
 ### Verified real deposit
 - [x] Verify the owner's submitted bKash deposit directly in Central User System database.- [x] Confirm one request is `approved`: principal ৳500, bonus ৳625.
 - [x] Confirm exactly two wallet ledger credits exist for the request: ৳500 `deposit_credit` and ৳625 `bonus_credit`; resulting recorded balance after credits ৳1,125.
-- [x] Confirm exactly one per-deposit turnover record exists: required ৳1,125, status `active`, remaining ৳1,125.
-- [x] Confirm the approval produced no duplicate ledger/turnover rows.
+- [x] Confirm exactly one per-deposit turnover record exists: required ৳1,125, status `active`, remaining ৳1,125.- [x] Confirm the approval produced no duplicate ledger/turnover rows.
 
 ### Player submit confirmation sequence
 - [x] On Submit Deposit Request, immediately change the button label to `Processing` and prevent repeat submission.
@@ -796,7 +793,6 @@ This owner-confirmed requirement list supersedes any earlier narrower Withdrawal
 - Continue using only the authorized Central Supabase project `fvoufgrczbtjryguyekk` for this current Withdrawal scope, per the owner's later explicit direction. Do not create Project 2 or a Bridge.
 - Preserve existing Deposit/Auth/Profile functions and unrelated database objects. New additive Withdrawal-specific tables/functions/configuration are the only permitted backend scope.- Before any additional SQL migration, review the exact SQL and save a verified backup first. Never alter existing financial records to simulate tests.
 - All GitHub edits go directly to `main`; no branch creation.
-
 
 ## Owner UI / Method Confirmation — 2026-12-09
 
@@ -997,8 +993,7 @@ This owner-approved implementation supersedes the earlier Withdrawal preview-onl
 
 ## Rejected Deposit Reconsideration — 2026-12-09
 
-- [x] Preserve the original Deposit request ID, transaction code, payment reference and original amount; no replacement request is created.
-- [x] Save the exact pre-change live `deposit_review_request` function source at `supabase/backups/20261209184000_pre_reconsider_deposit_review.backup.sql` (source-level function backup, not a full database backup).
+- [x] Preserve the original Deposit request ID, transaction code, payment reference and original amount; no replacement request is created.- [x] Save the exact pre-change live `deposit_review_request` function source at `supabase/backups/20261209184000_pre_reconsider_deposit_review.backup.sql` (source-level function backup, not a full database backup).
 - [x] Add migration `20261209184000_allow_reconsider_rejected_deposit.sql` and apply it to Central Supabase `fvoufgrczbtjryguyekk`.
 - [x] Permit Deposit Main Admin to approve a previously rejected request after re-verifying payment; rejected requests cannot be rejected repeatedly.
 - [x] Keep approval atomic: same wallet principal/bonus ledger entries and same per-deposit turnover creation logic.
@@ -1197,8 +1192,7 @@ This section is the required implementation contract whenever a future player pa
 - [x] Cache only data needed to render the page. Never persist passwords, access tokens, payment sender/account numbers, transaction reference inputs, or other sensitive form fields.
 - [x] Server/API responses remain authoritative. A cached balance, status, policy, turnover or transaction list is presentation data only and must never authorize or execute a financial action.
 - [x] Prevent duplicate requests, stale asynchronous state updates and post-unmount state writes. Keep loading/error/empty states explicit and accessible.
-- [x] Keep page CSS separate and use the approved compact navy/cyan theme. The first-visit loading state is plain text only, centered in the usable viewport.
-- [x] Keep the work frontend-only unless a separate backend change is explicitly requested and authorized. Do not alter SQL, RLS, Edge Functions, ledger, wallet, deposit, withdrawal or turnover rules as part of a UI/cache task.
+- [x] Keep page CSS separate and use the approved compact navy/cyan theme. The first-visit loading state is plain text only, centered in the usable viewport.- [x] Keep the work frontend-only unless a separate backend change is explicitly requested and authorized. Do not alter SQL, RLS, Edge Functions, ledger, wallet, deposit, withdrawal or turnover rules as part of a UI/cache task.
 - [ ] Before applying this behavior to any additional page, inspect its current API/data dependencies and decide which events invalidate its cache; record that dependency in this roadmap.
 - [ ] For every future implementation, update this roadmap in the same change sequence with files, cache keys, invalidation events, tests and deployment status. Do not mark browser tests complete until they are actually performed.
 
@@ -1397,8 +1391,7 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Per-৳100 commission calculation is proportional: `round(transaction_amount × rate / 100, 2)`, using PostgreSQL numeric rounding to 2 decimal BDT places. Signup commission is a fixed amount.
 - [x] Commission rates are read from server-side settings at the qualifying event; client-supplied amounts/rates are not accepted.
 - [x] Added authenticated player API and Main Admin-only API. Admin access requires active `main_admin` records in both existing Deposit and Withdrawal admin-role tables.
-- [x] Added player route `app/User/Account/Referral/`, Referral link copy/share, referred count, rate display, earned totals, commission history, separate balance and transfer interface.
-- [x] Enabled the Profile Referral shortcut.
+- [x] Added player route `app/User/Account/Referral/`, Referral link copy/share, referred count, rate display, earned totals, commission history, separate balance and transfer interface.- [x] Enabled the Profile Referral shortcut.
 - [x] Added Admin route `app/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Referral-Control/`, navigation item, independently configurable enable/rate controls and referral/commission/transfer reports.
 - [x] Deployed new `referral-system` Edge Function to Project 1 (ACTIVE, version 2, JWT verification enabled; includes lightweight Main Admin authorization check).
 - [x] Updated and deployed `auth-mobile-signup` (ACTIVE, version 7) to validate signup referral codes, pass them only at account creation and verify the immutable attribution result. Existing phone normalization, Game ID generation and session response remain intact.
@@ -1597,8 +1590,7 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Automatically rejected requests are inserted as `Rejected` with an explanatory reason; no pending reservation or wallet debit is created.
 - [x] Preserve idempotency and the existing Admin review flow. Admin approval continues to re-check deposit turnover and referral-turnover trigger protection before debit.
 - [x] Add a distinct `withdrawal_auto_rejected` notification type with a same-site **See Turnover** deep link; retain existing notifications for Admin-reviewed status changes.
-- [x] Add authenticated `withdrawal_player_turnover_details` RPC and `turnover_details` action to `withdrawal-api`; records are scoped to the authenticated user on the server.
-- [x] Add `/User/Wallets/Turnover/` page showing per-deposit Required, Completed, Remaining, multiplier, status and FIFO order, plus aggregate totals.
+- [x] Add authenticated `withdrawal_player_turnover_details` RPC and `turnover_details` action to `withdrawal-api`; records are scoped to the authenticated user on the server.- [x] Add `/User/Wallets/Turnover/` page showing per-deposit Required, Completed, Remaining, multiplier, status and FIFO order, plus aggregate totals.
 - [x] Preserve Sequential FIFO: oldest Active turnover is processed first; next Queued turnover activates only after the previous record completes or is cleared. No carry-forward of excess net loss was introduced.
 - [x] Serialize withdrawal decisions with deposit approval and turnover event processing using the same per-user wallet row lock.
 - [x] Apply database changes only to Central User System project `fvoufgrczbtjryguyekk`; protected project `vdmvgafybznsdyfartfo` and Gaming project `gnmvuqanexrsrppiyuu` were not modified.
@@ -1797,8 +1789,7 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 ## Full Player Frontend Color Audit
 - Audited the repository file tree (178 tracked files), all player-facing CSS files, theme provider and root layout; verified Player Dark Mode remains the default and Player/Admin preferences remain separately stored.
 - Standardized Player Dark Mode text: primary `#FFFFFF`, secondary `#F2F3F4`; primary actions `#1F51FF` with hover `#1743E8`.
-- Standardized Player Light Mode text: primary `#000000`, secondary `#2A3439`; primary actions `#1F51FF` with hover `#1743E8`.
-- Added a final scoped theme layer in `styles/global.css) to cover shared and route-specific component styles across Profile, account settings, Submit Details, Deposit, Withdrawal, Transactions, Turnover, Referral, Notifications, authentication, landing/navigation and fallback pages.
+- Standardized Player Light Mode text: primary `#000000`, secondary `#2A3439`; primary actions `#1F51FF` with hover `#1743E8`.- Added a final scoped theme layer in `styles/global.css) to cover shared and route-specific component styles across Profile, account settings, Submit Details, Deposit, Withdrawal, Transactions, Turnover, Referral, Notifications, authentication, landing/navigation and fallback pages.
 - Updated primary wallet actions, form submissions, referral controls, password controls, active tabs, selected payment-method tiles, transaction identifiers and input focus/placeholder colors.
 - Admin theme, payment-method logo artwork, semantic success/warning/error status colors, app logic, SQL, Edge Functions, Supabase projects and wallet/turnover rules were not changed.
 - Production build/deployment verification and visual confirmation on actual mobile pages remain required.
@@ -1888,3 +1879,11 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Preserve NotificationPage component behavior: session/cache handling, first-load intro, list/realtime refresh, mark-read/mark-all-read, action URLs, authentication redirect and notification API calls were not modified.
 - [x] Re-fetch the committed notification stylesheet and verify all seven approved palette values are present. No Supabase function, SQL, migration, notification data or financial logic was changed.
 - [ ] Run production build/static export and verify notification page on Android Chrome in Dark and Light modes; then confirm the latest GitHub Pages deployment.
+
+## Submit Details — Midnight Royale Palette Alignment (2026-12-10)
+- [x] Update only `components/profile/SubmitDetailsPage.css` with the approved Player Dark Mode palette: background `#080D18`, card surface `#151F31`, primary blue `#3563EB`, text/icons `#F5F7FC`, active/focus border `#64748B`, normal border `#29364B`, and secondary text `#AAB5C7`.
+- [x] Align the page background, personal-details card, labels, inputs, textarea, read-only saved-detail rows, verified badges, submit button and loading dots.
+- [x] Scope the override to `html[data-theme="dark"][data-theme-scope="player"]`; preserve Player Light Mode and the separate Admin theme.
+- [x] Preserve authentication/session handling, profile reads, one-time submission lock, personal data privacy, validation, form submission and all existing API behavior. No TSX, Supabase, SQL, Edge Function or financial logic was changed.
+- [x] Re-fetch the committed stylesheet and verify all seven approved palette values are present.
+- [ ] Run production build/static export and verify Submit Details on Android Chrome in Dark and Light modes; then confirm the latest GitHub Pages deployment.
