@@ -175,3 +175,167 @@ html[data-theme="dark"][data-theme-scope="player"] .transactions-error button:fo
  outline:2px solid #64748B;
  outline-offset:2px;
 }
+
+
+/* Player Dark Mode — match Deposit/Withdrawal compact wallet spacing and Midnight Royale roles. */
+html[data-theme="dark"][data-theme-scope="player"] .transactions-page{
+  background:#080D18 !important;
+  color:#F5F7FC !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .transactions-topbar{
+  background:#080D18 !important;
+  border-bottom:1px solid #29364B !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .transactions-topbar h1{
+  color:#F5F7FC !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .transactions-back,
+html[data-theme="dark"][data-theme-scope="player"] .transactions-refresh{
+  background:#151F31 !important;
+  color:#F5F7FC !important;
+  border:1px solid #29364B !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .transactions-content{
+  width:min(100%,560px);
+  padding:9px 8px 14px !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .transactions-heading{
+  margin:0 2px 10px !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .transactions-kicker{
+  color:#AAB5C7 !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .transactions-heading h2{
+  color:#F5F7FC !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .transactions-heading p,
+html[data-theme="dark"][data-theme-scope="player"] .transactions-list-head>span,
+html[data-theme="dark"][data-theme-scope="player"] .transactions-note,
+html[data-theme="dark"][data-theme-scope="player"] .transaction-main p,
+html[data-theme="dark"][data-theme-scope="player"] .transaction-main time,
+html[data-theme="dark"][data-theme-scope="player"] .transaction-reference,
+html[data-theme="dark"][data-theme-scope="player"] .transaction-reason,
+html[data-theme="dark"][data-theme-scope="player"] .transaction-bonus,
+html[data-theme="dark"][data-theme-scope="player"] .transactions-empty p,
+html[data-theme="dark"][data-theme-scope="player"] .transactions-error p{
+  color:#AAB5C7 !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .transactions-tabs{
+  gap:6px !important;
+  margin-bottom:10px !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .transactions-tabs button{
+  min-height:38px !important;
+  padding:6px 8px;
+  background:#151F31 !important;
+  color:#AAB5C7 !important;
+  border:1px solid #29364B !important;
+  box-shadow:none !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .transactions-tabs button.active{
+  background:#151F31 !important;
+  color:#F5F7FC !important;
+  border:1.5px solid #64748B !important;
+  box-shadow:none !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .transactions-tab-icon,
+html[data-theme="dark"][data-theme-scope="player"] .transactions-empty-icon,
+html[data-theme="dark"][data-theme-scope="player"] .transaction-type-icon,
+html[data-theme="dark"][data-theme-scope="player"] .transaction-method-fallback{
+  background:#080D18 !important;
+  color:#3563EB !important;
+  border:1px solid #29364B !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .transactions-list{
+  background:#151F31 !important;
+  color:#F5F7FC !important;
+  border:1px solid #29364B !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .transactions-list-head{
+  min-height:36px !important;
+  padding:0 9px !important;
+  border-bottom:1px solid #29364B !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .transactions-list-head h3,
+html[data-theme="dark"][data-theme-scope="player"] .transaction-title-row>strong,
+html[data-theme="dark"][data-theme-scope="player"] .transactions-error strong,
+html[data-theme="dark"][data-theme-scope="player"] .transactions-empty strong{
+  color:#F5F7FC !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .transaction-item{
+  padding:7px 9px !important;
+  border-bottom:1px solid #29364B !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .transaction-amount{
+  color:#3563EB !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .transactions-state,
+html[data-theme="dark"][data-theme-scope="player"] .transactions-empty{
+  min-height:0 !important;
+  padding:15px 9px !important;
+  gap:7px !important;
+  color:#AAB5C7 !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .transactions-empty-icon{
+  width:32px !important;
+  height:32px !important;
+  border-radius:9px !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .transactions-empty-icon svg{
+  width:19px !important;
+  height:19px !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .transactions-error button{
+  min-height:32px;
+  background:#151F31 !important;
+  color:#F5F7FC !important;
+  border:1px solid #64748B !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .transactions-back:focus-visible,
+html[data-theme="dark"][data-theme-scope="player"] .transactions-refresh:focus-visible,
+html[data-theme="dark"][data-theme-scope="player"] .transactions-tabs button:focus-visible,
+html[data-theme="dark"][data-theme-scope="player"] .transactions-error button:focus-visible{
+  outline:2px solid #64748B !important;
+  outline-offset:2px;
+}
+html[data-theme="dark"][data-theme-scope="player"] .transaction-turnover{
+  background:#151F31 !important;
+  border:1px solid #29364B !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .transaction-turnover-head>b,
+html[data-theme="dark"][data-theme-scope="player"] .transaction-turnover-grid strong{
+  color:#F5F7FC !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .transaction-turnover-grid small{
+  color:#AAB5C7 !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .transaction-turnover-status{
+  background:#151F31 !important;
+  color:#AAB5C7 !important;
+  border:1px solid #64748B !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .transaction-status{
+  background:#151F31;
+  color:#AAB5C7;
+  border:1px solid #29364B;
+}
+/* Keep meaningful workflow signals distinct while using the approved palette for the UI chrome. */
+html[data-theme="dark"][data-theme-scope="player"] .transaction-status.approved,
+html[data-theme="dark"][data-theme-scope="player"] .transaction-status.paid_out{
+  background:#151F31;
+  color:#F5F7FC;
+  border-color:#64748B;
+}
+html[data-theme="dark"][data-theme-scope="player"] .transaction-status.pending{
+  background:#151F31;
+  color:#AAB5C7;
+  border-color:#64748B;
+}
+html[data-theme="dark"][data-theme-scope="player"] .transaction-status.processing{
+  background:#151F31;
+  color:#AAB5C7;
+  border-color:#29364B;
+}
+html[data-theme="dark"][data-theme-scope="player"] .transactions-page-loading{
+  color:#AAB5C7 !important;
+}
