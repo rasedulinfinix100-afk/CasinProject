@@ -184,7 +184,7 @@ Deno.serve(async (req: Request) => {
   const relatedId = body.related_operation_id == null ? null : String(body.related_operation_id);
   if (idempotencyKey.length < 8 || idempotencyKey.length > 128 ||
       externalEventId.length < 1 || externalEventId.length > 160 ||
-      !validAmountText || !Number.isFinite(amount) || amount <= 0) {
+      !validAmountText || !Number.isFinite(amount) || (amount <= 0 && opType !== "settlement_credit")) {
     return json({ error: "INVALID_OPERATION_INPUT" }, 400);
   }
   if ((opType === "settlement_credit" || opType === "refund") && !relatedId) {
