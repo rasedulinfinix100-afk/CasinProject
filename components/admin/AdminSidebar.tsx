@@ -14,7 +14,7 @@ const items = [
   { label: 'Withdrawal Management', href: root + 'Withdrawal-management/', icon: 'down' },
   { label: 'Notifications', href: root + 'Notifications/', icon: 'grid' },
   { label: 'Referral Control', href: root + 'Referral-Control/', icon: 'users' },
-  { label: 'Promo Bonus', href: root + 'Promo-Bonus/', icon: 'shield' },
+  { label: 'Promo Bonus', href: root + 'Promo-Bonus/', icon: 'shield' },\n  { label: 'Support Management', href: root + 'Support-management/', icon: 'users' },
 ];
 
 function Icon({ name }: { name: string }) {
