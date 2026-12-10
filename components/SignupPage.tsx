@@ -60,7 +60,7 @@ export default function SignupPage() {
   }
 
   return <AuthLayout>
-    <form className="auth-form" onSubmit={submit}>
+    <form className="auth-form signup-form" onSubmit={submit}>
       <label htmlFor="signup-mobile">{t('Mobile Number')}</label>
       <div className="phone-field"><span className="phone-prefix">+88</span><input id="signup-mobile" type="tel" inputMode="numeric" autoComplete="tel-national" value={mobile} onChange={(e) => setMobile(e.target.value)} placeholder="01XXXXXXXXX" required /></div>
       <label htmlFor="signup-password">{t('Password')}</label>
@@ -72,5 +72,52 @@ export default function SignupPage() {
       {gameId && <div className="game-id-result"><span>{t('Your Game ID')}</span><strong>{gameId}</strong></div>}
       <p className="auth-switch">{t('Already registered?')} <a href="/CasinProject/User/Account/login/"> {t('Log in')}</a></p>
     </form>
+
+    <style jsx global>{`
+      /* Signup-only palette alignment; registration behavior remains unchanged. */
+      html[data-theme-scope="player"] .auth-page:has(.signup-form) {
+        background: #080D18 !important;
+        color: #F5F7FC !important;
+      }
+      html[data-theme-scope="player"] .auth-page:has(.signup-form) .auth-card {
+        background: #151F31 !important;
+        border-color: #29364B !important;
+      }
+      html[data-theme-scope="player"] .signup-form label,
+      html[data-theme-scope="player"] .signup-form input,
+      html[data-theme-scope="player"] .signup-form .phone-prefix,
+      html[data-theme-scope="player"] .signup-form svg {
+        color: #F5F7FC !important;
+      }
+      html[data-theme-scope="player"] .signup-form input,
+      html[data-theme-scope="player"] .signup-form .phone-field {
+        border-color: #29364B !important;
+      }
+      html[data-theme-scope="player"] .signup-form input:focus,
+      html[data-theme-scope="player"] .signup-form .phone-field:focus-within {
+        border-color: #64748B !important;
+        box-shadow: 0 0 0 2px rgba(100,116,139,.12) !important;
+      }
+      html[data-theme-scope="player"] .signup-form .button-submit {
+        background: #3563EB !important;
+        border-color: #3563EB !important;
+        color: #F5F7FC !important;
+      }
+      html[data-theme-scope="player"] .signup-form .auth-switch {
+        color: #AAB5C7 !important;
+      }
+      html[data-theme-scope="player"] .signup-form .auth-switch a,
+      html[data-theme-scope="player"] .signup-form .game-id-result strong {
+        color: #F5F7FC !important;
+      }
+      html[data-theme-scope="player"] .signup-form .form-notice,
+      html[data-theme-scope="player"] .signup-form .game-id-result span {
+        color: #AAB5C7 !important;
+      }
+      html[data-theme-scope="player"] .signup-form .game-id-result {
+        background: #151F31 !important;
+        border-color: #29364B !important;
+      }
+    `}</style>
   </AuthLayout>;
 }
