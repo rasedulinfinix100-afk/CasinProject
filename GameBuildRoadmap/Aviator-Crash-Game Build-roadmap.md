@@ -993,3 +993,20 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Removed the flight-progress ray color inversion and restored a fixed dark/blue-grey radial fan from the lower-left origin.
 - [x] Kept the separate blue center bloom gradual and flight-only; the existing fan-ray opacity is not animated.
 - [ ] Verify Build/Deploy and owner Android review.
+
+
+
+## Owner-requested flight trail hang and aircraft red-glow removal — 2026-12-10
+
+- **Source reviewed:** Owner-uploaded `SVID_20261210_215242_1.mp4` (27.97 seconds, portrait Android Chrome recording) and reference screenshot `Screenshot_20261210_154028.jpg`.
+- **Owner requirements:** Keep the red flight trace/area hanging downward from the current aircraft position, matching the reference screenshot; remove the red glow around the aircraft.
+- [x] Preserve the sampled curved flight trajectory and translucent red area below it.
+- [x] Add a subtle vertical red hanging edge from the current end of the flight path to the bottom of the game stage, so the filled trail visibly drops downward at the aircraft's current horizontal position.
+- [x] Remove the red drop-shadow filter from the live aircraft image and waiting aircraft image.
+- [x] Remove the SVG Gaussian red glow filter while retaining the aircraft's red artwork, outline and propeller artwork.
+- [ ] Verify GitHub Actions Build and Deploy after these commits.
+- [ ] Owner Android visual review pending for the hanging-edge appearance and absence of red aircraft glow.
+- **Files changed:** `app/PlayGames/Aviator/Components/GameStage.tsx`, `app/PlayGames/Aviator/Components/styles/aviator.css`, `public/images/aviator-plane.svg`, and this roadmap.
+- **Commits:** `77be8bf6c7008e2cf9a76504e0aae78e17c8a050`, `cb48addcec1a95948ed6a689f6c9e3d35818aa67`, `0bf9669c46d754d060c90c848b20f1c21281fa0a`.
+- **Scope:** Aviator frontend visual refinement only. No Supabase queries, SQL, Edge Functions, Bridge, wallet, financial logic, game outcome logic or aircraft artwork redesign was performed.
+- **Next exact step:** Verify the GitHub Pages workflow and inspect the deployed Android game stage; do not mark visual QA complete until the owner confirms the result.
