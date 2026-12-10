@@ -2051,3 +2051,11 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Keep the footer on other routes; DepositPage.tsx has no SiteFooter import or render in either loading or loaded state.
 - [x] Frontend-only presentation change; preserve Deposit method selection, logos/URLs, payment submission, balance, Supabase, Edge Functions and financial rules.
 - [ ] Verify successful deployment and inspect Android Chrome: logo scale, no Deposit bottom navigation, safe-area spacing and other routes' footer unchanged.
+
+
+## Player Deposit — Payment Logo Additional 20% Inset (2026-12-10)
+- [x] Reduce logo maximum width by a further 20% relative to the immediately previous responsive values: desktop/tablet 72% → 58%, mobile 88% → 70%.
+- [x] Reduce the logo maximum height from 32px to 26px, keeping the image centered with `object-fit: contain` and automatic width/height so all four sides gain breathing room without distortion.
+- [x] Preserve the three-column payment grid, white logo plates, method names, selection state, logo sources, and all Deposit behavior.
+- [x] CSS-only update to `components/wallet/DepositPage.css`; no Supabase, SQL, Edge Functions, wallet or financial logic changed.
+- [ ] Verify the final logo scale on Android Chrome after the GitHub Pages deployment.
