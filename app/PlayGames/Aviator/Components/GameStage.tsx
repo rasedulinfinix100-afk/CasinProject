@@ -30,21 +30,21 @@ export default function GameStage({ phase, multiplier, countdown, crashAt, fligh
       <div className="stage-grid" />
       <div className="stage-stars" />
       {phase === 'waiting' && <div className="stage-waiting"><img className="waiting-plane-image" src={planeSrc} alt="" aria-hidden="true"/><strong>WAITING FOR NEXT ROUND</strong><div className="waiting-track"><i style={{ width: `${((8-countdown)/8)*100}%` }} /></div><small>Next round in <b>{countdown}s</b></small></div>}
-      {phase === 'flying' && <>
-        <div className="stage-multiplier">{multiplier.toFixed(2)}<span>x</span></div>
-        <svg className="flight-svg" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
+      {phase !== 'waiting' && <>
+        {phase === 'flying' && <div className="stage-multiplier">{multiplier.toFixed(2)}<span>x</span></div>}
+        <svg className={`flight-svg ${phase === 'crashed' ? 'flight-svg-crashed' : ''}`} viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <linearGradient id="flightFill" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="#ff243f" stopOpacity=".62"/>
               <stop offset="100%" stopColor="#c8102e" stopOpacity=".16"/>
             </linearGradient>
           </defs>
-          <path d={`${trailPath} C ${(last.x - 2).toFixed(1)} ${(last.y + 38).toFixed(1)}, ${(last.x - 26).toFixed(1)} 470, ${(last.x - 48).toFixed(1)} 500 L ${first.x.toFixed(1)} 500 Z`} fill="url(#flightFill)"/>
+          <path d={`${trailPath} L ${last.x.toFixed(1)} 500 L ${first.x.toFixed(1)} 500 Z`} fill="url(#flightFill)"/>
           <path d={trailPath} fill="none" stroke="#ff2945" strokeWidth="3.6" strokeOpacity=".98" strokeLinecap="round" strokeLinejoin="round"/>
-          <path d={`M ${last.x.toFixed(1)} ${last.y.toFixed(1)} C ${(last.x - 2).toFixed(1)} ${(last.y + 38).toFixed(1)}, ${(last.x - 26).toFixed(1)} 470, ${(last.x - 48).toFixed(1)} 500`} fill="none" stroke="#ff2945" strokeWidth="2.4" strokeOpacity=".62" strokeLinecap="round"/>
+          {phase === 'crashed' && <path className="crash-hanging-line" d={`M ${last.x.toFixed(1)} ${last.y.toFixed(1)} C ${(last.x + 8).toFixed(1)} ${(last.y + 70).toFixed(1)}, ${(last.x - 16).toFixed(1)} 438, ${last.x.toFixed(1)} 500`} fill="none" stroke="#ff2945" strokeWidth="3" strokeOpacity=".9" strokeLinecap="round"/>}
         </svg>
-        <div className="stage-plane" style={{ left: `${last.x / 10 - 7}%`, bottom: `${(500 - last.y) / 5 - 4.5}%` }}><img src={planeSrc} alt="Aviator aircraft" draggable="false"/></div>
-        <div className="stage-flight-caption">THE FLIGHT IS LIVE</div>
+        <div className={`stage-plane ${phase === 'crashed' ? 'stage-plane-falling' : ''}`} style={{ left: `${last.x / 10 - 7}%`, bottom: `${(500 - last.y) / 5 - 4.5}%` }}><img src={planeSrc} alt="Aviator aircraft" draggable="false"/></div>
+        {phase === 'flying' && <div className="stage-flight-caption">THE FLIGHT IS LIVE</div>}
       </>}
       {phase === 'crashed' && <div className="stage-result"><strong>FLEW AWAY!</strong><b>{crashAt.toFixed(2)}x</b><span>Round finished</span></div>}
       <div className="stage-live"><i /> DEMO ROUND</div>
