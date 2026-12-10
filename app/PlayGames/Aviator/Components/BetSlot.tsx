@@ -7,17 +7,31 @@ type Props = { slot: BetSlotState; phase: RoundPhase; multiplier: number; onAmou
 export default function BetSlot({ slot, phase, multiplier, onAmountChange, onBet, onCashout, onCancel }: Props) {
   const [auto, setAuto] = useState(false);
   const liveReturn = slot.status === 'active' ? slot.amount * multiplier : slot.payout;
-  const action = slot.status === 'queued' ? 'CANCEL' : slot.status === 'active' ? `CASH OUT  ${liveReturn.toLocaleString('en-US',{maximumFractionDigits:2})} BDT` : `BET  ${slot.amount.toLocaleString('en-US',{maximumFractionDigits:2})} BDT`;
+  const action = slot.status === 'queued' ? 'CANCEL' : slot.status === 'active' ? `CASH OUT · ${liveReturn.toLocaleString('en-US',{maximumFractionDigits:2})} BDT` : `BET · ${slot.amount.toLocaleString('en-US',{maximumFractionDigits:2})} BDT`;
   const locked = slot.status === 'active' || slot.status === 'queued';
   return (
     <section className="bet-slot">
-      <div className="slot-top"><div className="slot-tabs"><button className={!auto?'selected':''} onClick={()=>setAuto(false)} type="button">BET</button><button className={auto?'selected':''} onClick={()=>setAuto(true)} type="button">AUTO</button></div><span>BET {slot.id}</span></div>
-      <div className="slot-amount"><button type="button" aria-label="Decrease stake" onClick={()=>onAmountChange(slot.id,Math.max(10,slot.amount-10))} disabled={locked}>−</button><div><small>BET AMOUNT</small><strong>{slot.amount.toLocaleString('en-US')} <span>BDT</span></strong></div><button type="button" aria-label="Increase stake" onClick={()=>onAmountChange(slot.id,slot.amount+10)} disabled={locked}>＋</button></div>
-      <div className="slot-presets">{[100,200,500,1000].map(v=><button key={v} type="button" disabled={locked} onClick={()=>onAmountChange(slot.id,v)}>{v.toLocaleString('en-US')}</button>)}</div>
-      {slot.status==='queued' && <small className="slot-state">Waiting for next round</small>}
-      {slot.status==='cashed' && <small className="slot-state slot-win">Cashed out · {slot.cashoutAt?.toFixed(2)}x</small>}
-      {slot.status==='lost' && <small className="slot-state slot-loss">Round lost</small>}
-      <button className={`slot-action ${slot.status==='active'?'action-cashout':slot.status==='queued'?'action-cancel':'action-bet'}`} type="button" onClick={()=>slot.status==='active'?onCashout(slot.id):slot.status==='queued'?onCancel(slot.id):onBet(slot.id)} disabled={phase==='crashed'&&slot.status==='ready'}>{action}</button>
+      <div className="slot-top">
+        <div className="slot-tabs"><button className={!auto?'selected':''} onClick={()=>setAuto(false)} type="button">BET</button><button className={auto?'selected':''} onClick={()=>setAuto(true)} type="button">AUTO</button></div>
+        <span>BET {slot.id}</span>
+      </div>
+      <div className="slot-controls">
+        <div className="slot-controls-left">
+          <div className="slot-amount">
+            <button type="button" aria-label="Decrease stake" onClick={()=>onAmountChange(slot.id,Math.max(10,slot.amount-10))} disabled={locked}>−</button>
+            <div><small>BET AMOUNT</small><strong>{slot.amount.toLocaleString('en-US')} <span>BDT</span></strong></div>
+            <button type="button" aria-label="Increase stake" onClick={()=>onAmountChange(slot.id,slot.amount+10)} disabled={locked}>＋</button>
+          </div>
+          <div className="slot-presets">{[100,200,500,1000].map(v=><button key={v} type="button" disabled={locked} onClick={()=>onAmountChange(slot.id,v)}>{v.toLocaleString('en-US')}</button>)}</div>
+          {slot.status==='queued' && <small className="slot-state">Waiting for next round</small>}
+          {slot.status==='cashed' && <small className="slot-state slot-win">Cashed out · {slot.cashoutAt?.toFixed(2)}x</small>}
+          {slot.status==='lost' && <small className="slot-state slot-loss">Round lost</small>}
+        </div>
+        <button className={`slot-action ${slot.status==='active'?'action-cashout':slot.status==='queued'?'action-cancel':'action-bet'}`} type="button" onClick={()=>slot.status==='active'?onCashout(slot.id):slot.status==='queued'?onCancel(slot.id):onBet(slot.id)} disabled={phase==='crashed'&&slot.status==='ready'}>
+          <span>{slot.status==='active'?'CASH OUT':slot.status==='queued'?'CANCEL':'BET'}</span>
+          {slot.status!=='queued' && <small>{slot.status==='active'?liveReturn.toLocaleString('en-US',{maximumFractionDigits:2}):slot.amount.toLocaleString('en-US',{maximumFractionDigits:2})} BDT</small>}
+        </button>
+      </div>
       {auto && <div className="auto-note">Auto controls are a visual demo only.</div>}
     </section>
   );
