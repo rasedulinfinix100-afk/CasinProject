@@ -426,3 +426,48 @@ html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .withdraw-poli
 html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .withdraw-policy-alert a{
   color:#F5F7FC !important;
 }
+
+
+/* Match the final Deposit payment-method grid and inset logo geometry exactly. */
+.withdraw-page .deposit-method-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:6px!important;
+  padding:5px!important;
+}
+.withdraw-page .deposit-method-card{
+  min-height:68px!important;
+  padding:6px 5px!important;
+  gap:6px!important;
+}
+.withdraw-page .deposit-method-card .deposit-method-mark{
+  width:88%!important;
+  height:32px!important;
+  min-height:32px!important;
+  margin-inline:auto!important;
+  padding:3px 6px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:hidden!important;
+  background:#fff!important;
+}
+.withdraw-page .deposit-method-card .deposit-method-mark img{
+  display:block!important;
+  width:auto!important;
+  height:auto!important;
+  max-width:58%!important;
+  max-height:20px!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  flex:0 1 auto!important;
+  border-radius:0!important;
+  padding:0!important;
+}
+@media(max-width:390px){
+  .withdraw-page .deposit-method-card{min-height:64px!important;gap:5px!important;padding:5px 3px!important}
+  .withdraw-page .deposit-method-card .deposit-method-mark{width:88%!important;height:32px!important;min-height:32px!important}
+  .withdraw-page .deposit-method-card .deposit-method-mark img{max-width:58%!important;max-height:20px!important}
+}
+@media(max-width:320px){
+  .withdraw-page .deposit-method-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
