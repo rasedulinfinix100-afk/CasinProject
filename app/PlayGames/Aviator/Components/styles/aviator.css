@@ -1010,7 +1010,7 @@
   filter:invert(var(--ray-invert, 0));
   will-change:filter;
 }
-/* A restrained blurred copy makes whichever rays are currently light softly glow. */
+/* Minimal glow only on the currently light ray bands; keep the ray edges crisp. */
 .aviator-stage:after{
   z-index:1;
   background:repeating-conic-gradient(
@@ -1019,12 +1019,12 @@
     #ffffff 7deg 14deg
   );
   opacity:0;
-  filter:invert(var(--ray-invert, 0)) blur(5px);
+  filter:invert(var(--ray-invert, 0)) blur(1.25px);
   mix-blend-mode:screen;
-  transition:opacity 140ms linear,filter 140ms linear;
+  transition:opacity 100ms linear,filter 100ms linear;
 }
 .stage-flying.aviator-stage:after{
-  opacity:.22;
+  opacity:.07;
   will-change:filter,opacity;
 }
 .stage-flying.aviator-stage{
