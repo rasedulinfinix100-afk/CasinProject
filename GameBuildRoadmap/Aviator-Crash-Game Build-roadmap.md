@@ -957,3 +957,13 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] No further radial animation updates are requested; retain the restored prior radial appearance unless the owner explicitly asks otherwise.
 - [ ] Verify GitHub Actions Build and Deploy.
 - **Scope:** CSS rollback only; no gameplay, Supabase, SQL, Edge Functions, Bridge or wallet logic changed.
+
+
+## Owner-authorized video implementation — Menu and radial behavior (2026-12-10)
+
+- [x] Replaced the placeholder menu with a reference-led overlay panel: demo profile/avatar, avatar picker, Sound/Music/Animation switches, Free Bets, My Bet History, Game Limits, How To Play, Game Rules and Provably Fair Settings.
+- [x] Added outside-click and Escape dismissal, accessible dialog/switch labels, and an Animation switch that disables UI animations.
+- [x] Added live demo round-history display and clear demo-only disclosures for unavailable Free Bets and cryptographic fairness verification; no live wallet/account or server-backed fairness behavior is claimed.
+- [x] Reworked radial behavior to interpolate only the original alternating ray colors from dark toward white and near-black as flight progress advances. Original radial opacity and geometry are retained; no extra glow/blur layer or flight-only opacity increase.
+- [ ] Verify GitHub Actions Build and Deploy and owner Android review of the menu and radial transition.
+- **Scope:** Aviator frontend only. No Supabase, SQL, Edge Functions, Bridge, wallet or game-settlement logic changed.
