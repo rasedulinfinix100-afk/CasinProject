@@ -950,3 +950,22 @@
 @media(prefers-reduced-motion:reduce){
   .stage-plane{transition:none!important}
 }
+
+/* Flight flow correction: remove conflicting bob/transition; drive motion from high-frequency game ticks */
+.stage-plane{
+  animation:none!important;
+  transition:none!important;
+  will-change:left,bottom;
+}
+.flight-svg{
+  transform:translateZ(0);
+  backface-visibility:hidden;
+}
+.flight-svg path{
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  shape-rendering:geometricPrecision;
+}
+@media(prefers-reduced-motion:reduce){
+  .stage-plane{animation:none!important;transition:none!important}
+}
