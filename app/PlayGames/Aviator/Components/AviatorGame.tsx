@@ -25,8 +25,20 @@ export default function AviatorGame() {
   const [demoCredits,setDemoCredits]=useState(10000);
   const [tutorial,setTutorial]=useState(false);
   const [menu,setMenu]=useState(false);
+  const [menuPage,setMenuPage]=useState<'free-bets'|'history'|'limits'|'rules'|'fair'|'avatar'|null>(null);
+  const [soundEnabled,setSoundEnabled]=useState(true);
+  const [musicEnabled,setMusicEnabled]=useState(true);
+  const [animationsEnabled,setAnimationsEnabled]=useState(true);
+  const [avatar,setAvatar]=useState('🐯');
   const [toast,setToast]=useState('');
   const roundNumber=useMemo(()=>history.length+1,[history.length]);
+
+  useEffect(()=>{
+    if(!menu)return;
+    const closeOnEscape=(event:KeyboardEvent)=>{if(event.key==='Escape'){setMenu(false);setMenuPage(null);}};
+    window.addEventListener('keydown',closeOnEscape);
+    return ()=>window.removeEventListener('keydown',closeOnEscape);
+  },[menu]);
 
   useEffect(()=>{
     const intervalMs = phase === 'waiting' ? 1000 : phase === 'crashed' ? 1500 : 16;
@@ -87,9 +99,41 @@ export default function AviatorGame() {
     setSlots(current=>current.map(slot=>slot.status==='queued'?{...slot,status:'active'}:slot));
   },[phase]);
 
-  return <main className="aviator-page">
-    <AviatorHeader demoCredits={demoCredits} onMenu={()=>setMenu(value=>!value)}/>
-    {menu&&<div className="aviator-menu"><button onClick={()=>setTutorial(true)}>How to play</button><button onClick={()=>setMenu(false)}>Close menu</button></div>}
+  return <main className={`aviator-page ${animationsEnabled?'':'animations-off'}`}>
+    <AviatorHeader demoCredits={demoCredits} menuOpen={menu} onMenu={()=>{setMenu(value=>!value);setMenuPage(null);}}/>
+    {menu&&<div className="aviator-menu-backdrop" onMouseDown={()=>{setMenu(false);setMenuPage(null);}}>
+      <section id="aviator-game-menu" className="aviator-menu-panel" role="dialog" aria-modal="true" aria-label="Game menu" onMouseDown={event=>event.stopPropagation()}>
+        {menuPage===null ? <>
+          <div className="aviator-menu-profile">
+            <div className="aviator-menu-avatar">{avatar}</div>
+            <div className="aviator-menu-player"><strong>Demo Player</strong><small>Guest account</small></div>
+            <button className="aviator-menu-change-avatar" onClick={()=>setMenuPage('avatar')}><span>◎</span> Change<br/>Avatar</button>
+          </div>
+          <div className="aviator-menu-settings">
+            <div className="aviator-menu-setting"><span className="aviator-menu-symbol">♧</span><span>Sound</span><button className={soundEnabled?'aviator-switch is-on':'aviator-switch'} role="switch" aria-checked={soundEnabled} aria-label="Sound" onClick={()=>setSoundEnabled(v=>!v)}><i/></button></div>
+            <div className="aviator-menu-setting"><span className="aviator-menu-symbol">♫</span><span>Music</span><button className={musicEnabled?'aviator-switch is-on':'aviator-switch'} role="switch" aria-checked={musicEnabled} aria-label="Music" onClick={()=>setMusicEnabled(v=>!v)}><i/></button></div>
+            <div className="aviator-menu-setting"><span className="aviator-menu-symbol">♧</span><span>Animation</span><button className={animationsEnabled?'aviator-switch is-on':'aviator-switch'} role="switch" aria-checked={animationsEnabled} aria-label="Animation" onClick={()=>setAnimationsEnabled(v=>!v)}><i/></button></div>
+          </div>
+          <nav className="aviator-menu-links" aria-label="Game options">
+            <button onClick={()=>setMenuPage('free-bets')}><span>☆</span>Free Bets</button>
+            <button onClick={()=>setMenuPage('history')}><span>◴</span>My Bet History</button>
+            <button onClick={()=>setMenuPage('limits')}><span>▣</span>Game Limits</button>
+            <button onClick={()=>{setMenu(false);setTutorial(true);}}><span>?</span>How To Play</button>
+            <button onClick={()=>setMenuPage('rules')}><span>▤</span>Game Rules</button>
+            <button onClick={()=>setMenuPage('fair')}><span>♢</span>Provably Fair Settings</button>
+          </nav>
+        </> : <>
+          <div className="aviator-menu-subhead"><button onClick={()=>setMenuPage(null)} aria-label="Back to menu">‹</button><strong>{menuPage==='free-bets'?'Free Bets':menuPage==='history'?'My Bet History':menuPage==='limits'?'Game Limits':menuPage==='avatar'?'Change Avatar':menuPage==='rules'?'Game Rules':'Provably Fair Settings'}</strong></div>
+          {menuPage==='avatar'&&<div className="aviator-avatar-picker">{['🐯','🦊','🐼','🦁','🐸','🐺','🐵','🐻'].map(item=><button key={item} className={avatar===item?'selected':''} onClick={()=>{setAvatar(item);setMenuPage(null);}}>{item}</button>)}</div>}
+          {menuPage==='free-bets'&&<div className="aviator-menu-info"><strong>No Free Bets Available</strong><p>This demo game does not issue promotional or free bets.</p></div>}
+          {menuPage==='history'&&<div className="aviator-menu-history">{history.map((item,index)=><div key={item.id}><span>Round {history.length-index}</span><strong>{item.multiplier.toFixed(2)}x</strong></div>)}</div>}
+          {menuPage==='limits'&&<div className="aviator-menu-info"><strong>Demo Game Limits</strong><p>Demo credits: {demoCredits.toLocaleString('en-US')} BDT</p><p>Bet controls are limited to the amounts shown on the game screen. No real-money deposits or withdrawals are available in this demo.</p></div>}
+          {menuPage==='rules'&&<div className="aviator-menu-info"><strong>Game Rules</strong><p>Place a bet before the round starts. When the aircraft takes off, the multiplier rises. Cash out before the aircraft flies away to receive the displayed demo payout. If the round ends first, an active demo bet is lost.</p><p>Each betting slot operates independently. This page is a local demo simulation.</p></div>}
+          {menuPage==='fair'&&<div className="aviator-menu-info"><strong>Fairness Information</strong><p>Provably Fair verification is not available in this local demo. Round outcomes are simulated in the browser and are not backed by a server seed or cryptographic verification.</p></div>}
+        </>}
+        <button className="aviator-menu-close" onClick={()=>{setMenu(false);setMenuPage(null);}}>×</button>
+      </section>
+    </div>}
     <div className="aviator-layout">
       <BetsFeed phase={phase} multiplier={multiplier}/>
       <div className="aviator-main">
