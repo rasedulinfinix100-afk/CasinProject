@@ -985,3 +985,11 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Added the reference's soft blue radial center light, building gradually during flight; kept the existing monochrome ray pattern and its opacity unchanged (no inversion or white-ray opacity boost).
 - [ ] Verify GitHub Actions Build and Deploy; review the resulting motion on Android.
 - **Scope:** Aviator demo frontend animation only. No game outcome source, Supabase, SQL, Edge Functions, Bridge, wallet or financial logic changed.
+
+
+## Radial reference correction — keep rays fixed, animate center light only (2026-12-10)
+
+- [x] Rechecked the uploaded video: the fan rays stay monochrome and fixed in orientation; the changing flight effect is a soft blue center bloom behind the multiplier, not a black/white ray inversion.
+- [x] Removed the flight-progress ray color inversion and restored a fixed dark/blue-grey radial fan from the lower-left origin.
+- [x] Kept the separate blue center bloom gradual and flight-only; the existing fan-ray opacity is not animated.
+- [ ] Verify Build/Deploy and owner Android review.
