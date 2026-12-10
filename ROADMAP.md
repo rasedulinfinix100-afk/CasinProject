@@ -2097,7 +2097,7 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Adds isolated service-role-only RPCs for Main Admin create/update/list/claim-history/audit, player claim/status, and game-settlement net-loss turnover processing.
 - [x] Adds `private.promo_bonus_withdrawal_guard()` and trigger `promo_bonus_withdrawal_turnover_guard` on `withdrawal_requests`; active/queued Promo Bonus turnover blocks new withdrawals and approval transitions. Existing withdrawal functions were not edited.
 - [x] `supabase/migrations/20261210041506_lock_down_promo_bonus_trigger.sql`: explicitly revokes direct anon/authenticated execution of the new trigger function.
-- [x] Additive Promo Bonus migrations successfully applied to Supabase Project `fvoufgrczbtjryguyekk`: `20261210041314_create_promo_bonus_system.sql`, `20261210041506_lock_down_promo_bonus_trigger.sql`, `20261210041700_fix_promo_bonus_notification_url.sql`, and `20261210041800_correct_promo_bonus_claim.sql`.
+- [x] Additive Promo Bonus migrations successfully applied to Supabase Project `fvoufgrczbtjryguyekk`: `20261210041314_create_promo_bonus_system.sql`, `20261210041506_lock_down_promo_bonus_trigger.sql`, `20261210041650_fix_promo_bonus_notification_url.sql`, and `20261210041703_correct_promo_bonus_claim.sql`.
 
 ### New Edge Function
 - [x] `supabase/functions/promo-bonus-api/index.ts`: separate Edge Function; verifies user sessions, verifies Main Admin role for all admin actions, handles player claim/status and Admin create/update/list/claims/audit.
