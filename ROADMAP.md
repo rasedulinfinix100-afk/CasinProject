@@ -198,7 +198,6 @@ Primary branch: `main`
 - [ ] Keep deposit and withdrawal request state transitions separate from manual balance adjustments. Approving/rejecting a request must follow a defined state machine and must not double-credit/double-debit.
 - [x] Apply JWT validation and per-action server-side role checks to User Dashboard read, profile correction, role management and financial adjustment APIs.
 - [ ] Add search/query rate limits, pagination limits and input validation; avoid bulk exposure of sensitive personal data.- [ ] Complete authenticated multi-user isolation, concurrent adjustment, duplicate retry and browser tests before enabling operational use; read-only RPC permission checks passed.
-
 ### Admin implementation order and dependencies
 - [ ] First inspect and document the live Central User System schema, current Auth users, profiles RLS, existing admin/role objects, and any wallet/deposit/withdrawal tables or Edge Functions. Read-only inspection first.
 - [ ] Confirm the exact existing Auth account that the owner intends to promote to Main Admin; do not grant a role until identity is verified and the reviewed plan is approved.
@@ -397,7 +396,6 @@ Function boundaries must remain separate; do not combine unrelated responsibilit
 - [ ] Integrate bets, history and central wallet through the bridge.
 - [ ] End-to-end game tests.
 ## Phase 06 — Security & Release Testing
-
 - [ ] Authentication and authorization tests.
 - [ ] RLS and cross-user isolation tests.
 - [ ] Wallet concurrency, idempotency and reconciliation tests.
@@ -597,8 +595,7 @@ This section is the authoritative status correction for the earlier Deposit Admi
 
 ## Deposit Submit Confirmation Flow & Payment Logos — 2026-12-09
 ### Verified real deposit
-- [x] Verify the owner's submitted bKash deposit directly in Central User System database.
-- [x] Confirm one request is `approved`: principal ৳500, bonus ৳625.
+- [x] Verify the owner's submitted bKash deposit directly in Central User System database.- [x] Confirm one request is `approved`: principal ৳500, bonus ৳625.
 - [x] Confirm exactly two wallet ledger credits exist for the request: ৳500 `deposit_credit` and ৳625 `bonus_credit`; resulting recorded balance after credits ৳1,125.
 - [x] Confirm exactly one per-deposit turnover record exists: required ৳1,125, status `active`, remaining ৳1,125.
 - [x] Confirm the approval produced no duplicate ledger/turnover rows.
@@ -797,8 +794,7 @@ This owner-confirmed requirement list supersedes any earlier narrower Withdrawal
 - [ ] Perform a controlled non-financial smoke test first; real wallet lifecycle testing must use an owner-approved test account and explicit test plan, never fabricated ledger/balance rows.
 ### Safety / scope
 - Continue using only the authorized Central Supabase project `fvoufgrczbtjryguyekk` for this current Withdrawal scope, per the owner's later explicit direction. Do not create Project 2 or a Bridge.
-- Preserve existing Deposit/Auth/Profile functions and unrelated database objects. New additive Withdrawal-specific tables/functions/configuration are the only permitted backend scope.
-- Before any additional SQL migration, review the exact SQL and save a verified backup first. Never alter existing financial records to simulate tests.
+- Preserve existing Deposit/Auth/Profile functions and unrelated database objects. New additive Withdrawal-specific tables/functions/configuration are the only permitted backend scope.- Before any additional SQL migration, review the exact SQL and save a verified backup first. Never alter existing financial records to simulate tests.
 - All GitHub edits go directly to `main`; no branch creation.
 
 
@@ -997,7 +993,6 @@ This owner-approved implementation supersedes the earlier Withdrawal preview-onl
 - [ ] Verify visual behavior on real mobile and desktop browser.
 
 **Live database status:** Notification table exists with RLS enabled. Automatic triggers are installed for Deposit, Withdrawal, Withdrawal block/unblock and profile updates. Notification Edge Function is ACTIVE v2 with JWT verification. No wallet balance, ledger, turnover calculation or existing authentication function was changed by this feature.
-
 **Latest frontend workflow:** Run #412 for commit `15ef199b0745222b792fd09d8c6521414aa1cc82` is pending at the latest check. Do not claim Pages deployment or browser verification until confirmed.
 
 ## Rejected Deposit Reconsideration — 2026-12-09
@@ -1197,8 +1192,7 @@ This section is the required implementation contract whenever a future player pa
 - [x] Validate the current Auth session and match its user ID before using a page snapshot. Never render a cached snapshot belonging to another account.
 - [x] On the first uncached page visit in the current login session, show plain centered `Loading` text for 2.9 seconds while the initial data request runs; no spinner, progress indicator or loading animation. If the API is slower, wait until the required data is ready before revealing the page.
 - [x] On same-session return/refresh with a valid, fresh snapshot, restore it without the first-visit Loading state and do not repeat the same API request.
-- [x] If a relevant mutation makes a cached page stale, keep the existing snapshot visible and revalidate in the background; replace it only after a successful server response. Clear the stale marker after success.
-- [x] Provide an explicit user refresh action where useful; it must refresh from the server without replacing an already visible page with a full-screen loader.
+- [x] If a relevant mutation makes a cached page stale, keep the existing snapshot visible and revalidate in the background; replace it only after a successful server response. Clear the stale marker after success.- [x] Provide an explicit user refresh action where useful; it must refresh from the server without replacing an already visible page with a full-screen loader.
 - [x] Clear page snapshots, first-visit markers and stale markers on logout, missing/expired Auth session or account switch.
 - [x] Cache only data needed to render the page. Never persist passwords, access tokens, payment sender/account numbers, transaction reference inputs, or other sensitive form fields.
 - [x] Server/API responses remain authoritative. A cached balance, status, policy, turnover or transaction list is presentation data only and must never authorize or execute a financial action.
@@ -1397,8 +1391,7 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Confirmed Project 1 is the only backend used for Referral. Project 2 was not created, connected or modified.
 - [x] Created isolated Referral data structures: referral codes, immutable referral attribution, commission settings, commission ledger, separate Referral Commission Balance and ledger, transfer records, transfer-linked turnover records and Admin audit records.
 - [x] Generated a unique 10-character hexadecimal referral code for every existing profile and automatically generate a code for each newly created profile.
-- [x] Added signup URL capture using `?ref=CODE`; the signup Edge Function validates the code before account creation; an isolated after-profile-insert database trigger records attribution and signup commission atomically during account creation. The signup response verifies the stored attribution and reports if an already-existing account cannot be attributed. Attribution is immutable, unique per referred account and rejects self-referral.
-- [x] Signup commission is a fixed Admin-configured BDT amount and is credited only when enabled.
+- [x] Added signup URL capture using `?ref=CODE`; the signup Edge Function validates the code before account creation; an isolated after-profile-insert database trigger records attribution and signup commission atomically during account creation. The signup response verifies the stored attribution and reports if an already-existing account cannot be attributed. Attribution is immutable, unique per referred account and rejects self-referral.- [x] Signup commission is a fixed Admin-configured BDT amount and is credited only when enabled.
 - [x] Deposit commission is triggered only on a Deposit transition to `approved`; pending/rejected requests do not earn commission.
 - [x] Withdrawal commission is triggered only on transition to `paid_out` with `paid_out_at` present; merely approved withdrawals do not earn commission.
 - [x] Per-৳100 commission calculation is proportional: `round(transaction_amount × rate / 100, 2)`, using PostgreSQL numeric rounding to 2 decimal BDT places. Signup commission is a fixed amount.
@@ -1598,7 +1591,6 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 
 
 ## Withdrawal Auto-Rejection & Deposit-wise Turnover Details — 2026-12-10
-
 - [x] Remove the frontend-only turnover lock from Withdrawal submit validation; users can enter and submit a valid amount while turnover is incomplete.
 - [x] Keep method availability, account-number validation, configured min/max, user withdrawal block and available-balance checks enforced.
 - [x] Update the authoritative `withdrawal_create_request` RPC: lock the user's wallet row, re-read active/queued deposit turnover and active referral-transfer turnover, then create either `Pending` or `Rejected` in one transaction.
@@ -1797,8 +1789,7 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 
 ## Permanent Player Theme Color Palette
 - Player Dark Mode (default): primary text `#FFFFFF`, secondary text `#F2F3F4`, primary buttons `#1F51FF` (hover `#1743E8`).
-- Player Light Mode remains enabled: primary text `#000000`, secondary text `#2A3439`, primary buttons `#1F51FF`.
-- Previous cyan/teal player text and primary button palette is superseded by these values.
+- Player Light Mode remains enabled: primary text `#000000`, secondary text `#2A3439`, primary buttons `#1F51FF`.- Previous cyan/teal player text and primary button palette is superseded by these values.
 - Changes are scoped to player themes; Admin Mode and application/business logic remain unchanged.
 - Validate production build/deployment and review the user's page-by-page screenshots for any component-specific exceptions.
 
@@ -1889,3 +1880,11 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Preserve header notification/balance loading and refresh behavior, auth-aware Signup visibility, footer Home/Games/Jackpot/Profile/Login destinations, active Profile detection, and mobile safe-area layout.
 - [x] Re-fetch both components from `main` after the changes. No Supabase, SQL, Edge Function, wallet, deposit, withdrawal, or financial logic was changed.
 - [ ] Run production build/static export and verify Header/Footer on Android Chrome at narrow mobile and desktop widths; then confirm the latest GitHub Pages deployment.
+
+## Player Notifications — Midnight Royale Palette Alignment (2026-12-10)
+- [x] Update only `components/notification/NotificationPage.css` with the approved Player Dark Mode palette: background `#080D18`, card surface `#151F31`, primary blue `#3563EB`, text/icons `#F5F7FC`, active/unread border `#64748B`, normal border `#29364B`, and secondary text `#AAB5C7`.
+- [x] Align notification page header, unread toolbar, read/unread cards, type icons, NEW label, timestamps, action links, empty/loading/error states and keyboard focus.
+- [x] Scope the new rules to `html[data-theme="dark"][data-theme-scope="player"]`; existing Player Light Mode and Admin notification styling remain unchanged.
+- [x] Preserve NotificationPage component behavior: session/cache handling, first-load intro, list/realtime refresh, mark-read/mark-all-read, action URLs, authentication redirect and notification API calls were not modified.
+- [x] Re-fetch the committed notification stylesheet and verify all seven approved palette values are present. No Supabase function, SQL, migration, notification data or financial logic was changed.
+- [ ] Run production build/static export and verify notification page on Android Chrome in Dark and Light modes; then confirm the latest GitHub Pages deployment.
