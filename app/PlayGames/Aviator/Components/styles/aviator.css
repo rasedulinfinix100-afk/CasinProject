@@ -1070,8 +1070,8 @@
     radial-gradient(ellipse at 50% 50%,transparent 0%,#0005 76%),
     repeating-conic-gradient(
       from 0deg at 0% 100%,
-      color-mix(in srgb,#1c1d1f calc((1 - var(--ray-progress,0))*100%),#f5f5f5 calc(var(--ray-progress,0)*100%)) 0deg 8deg,
-      color-mix(in srgb,#080909 calc((1 - var(--ray-progress,0))*100%),#000000 calc(var(--ray-progress,0)*100%)) 8deg 16deg
+      color-mix(in srgb,#1c1d1f calc((1 - var(--ray-progress,0))*100%),#000000 calc(var(--ray-progress,0)*100%)) 0deg 8deg,
+      color-mix(in srgb,#080909 calc((1 - var(--ray-progress,0))*100%),#f5f5f5 calc(var(--ray-progress,0)*100%)) 8deg 16deg
     )!important;
   opacity:.9!important;
   transition:none!important;
@@ -1082,8 +1082,8 @@
       radial-gradient(ellipse at 50% 50%,transparent 0%,#0005 76%),
       repeating-conic-gradient(
         from 0deg at 0% 100%,
-        color-mix(in srgb,#171819 calc((1 - var(--ray-progress,0))*100%),#f5f5f5 calc(var(--ray-progress,0)*100%)) 0deg 7deg,
-        color-mix(in srgb,#050606 calc((1 - var(--ray-progress,0))*100%),#000000 calc(var(--ray-progress,0)*100%)) 7deg 14deg
+        color-mix(in srgb,#171819 calc((1 - var(--ray-progress,0))*100%),#000000 calc(var(--ray-progress,0)*100%)) 0deg 7deg,
+        color-mix(in srgb,#050606 calc((1 - var(--ray-progress,0))*100%),#f5f5f5 calc(var(--ray-progress,0)*100%)) 7deg 14deg
       )!important;
     opacity:.78!important;
   }
