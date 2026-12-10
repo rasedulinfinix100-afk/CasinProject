@@ -921,3 +921,12 @@ Copy this block into the Work Log for each meaningful work batch:
 - [ ] Verify GitHub Actions Build and Deploy.
 - [ ] Owner Android visual review pending for the 8% opacity, glow strength and smooth take-off-to-crash flow.
 - **Scope:** Aviator presentation only; no game outcome, multiplier, bet/cashout, Supabase, SQL, Edge Functions, Bridge, wallet or financial logic changed.
+
+
+## Owner screenshot correction — restore waiting-state radial treatment (2026-12-10)
+
+- [x] The owner screenshot showed that the previous CSS override had unintentionally made waiting rays high-contrast white/black. Restored the subdued dark monochrome radial background for waiting and crash.
+- [x] Restricted the contrasting black/white rays, 8% opacity, inversion and soft white-ray glow to the flying phase only.
+- [x] Added interpolation on the registered progress property itself (100ms linear) to smooth progress-driven inversion.
+- [ ] Verify GitHub Actions Build and Deploy; owner Android review pending.
+- **Scope:** CSS presentation only; no gameplay or backend/financial logic changed.
