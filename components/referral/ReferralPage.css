@@ -92,3 +92,122 @@ html[data-theme="dark"][data-theme-scope="player"] .referral-transfer-row input:
  outline-offset:2px;
  border-color:#64748B;
 }
+
+
+/* Referral — final semantic palette + compact mobile pass (2026-12-10).
+   Dark Player only: defeats legacy global !important accent rules without
+   changing Player Light Mode or the separate Admin Referral Control. */
+html[data-theme="dark"][data-theme-scope="player"] .referral-page{
+  padding:9px 8px 90px !important;
+  background:#080D18 !important;
+  color:#F5F7FC !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .referral-header{
+  gap:9px !important;
+  margin-bottom:11px !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .referral-header>button{
+  width:34px !important;height:34px !important;
+  background:#151F31 !important;color:#F5F7FC !important;
+  border:1px solid #29364B !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .referral-header h1{
+  color:#F5F7FC !important;font-size:17px !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .referral-header p{
+  color:#AAB5C7 !important;font-size:10px !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .referral-balance-card,
+html[data-theme="dark"][data-theme-scope="player"] .referral-panel{
+  margin-bottom:9px !important;
+  padding:11px 9px 12px !important;
+  background:#151F31 !important;
+  border:1px solid #29364B !important;
+  border-radius:11px !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .referral-balance-card{
+  gap:4px !important;
+  background:linear-gradient(135deg,#151F31,#080D18) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .referral-balance-card span,
+html[data-theme="dark"][data-theme-scope="player"] .referral-balance-card small,
+html[data-theme="dark"][data-theme-scope="player"] .referral-muted,
+html[data-theme="dark"][data-theme-scope="player"] .referral-header p,
+html[data-theme="dark"][data-theme-scope="player"] .referral-loading,
+html[data-theme="dark"][data-theme-scope="player"] .referral-rate-row span,
+html[data-theme="dark"][data-theme-scope="player"] .referral-history-row small,
+html[data-theme="dark"][data-theme-scope="player"] .referral-section-title span,
+html[data-theme="dark"][data-theme-scope="player"] .referral-lock,
+html[data-theme="dark"][data-theme-scope="player"] .referral-warning,
+html[data-theme="dark"][data-theme-scope="player"] .referral-blocked span{
+  color:#AAB5C7 !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .referral-balance-card strong,
+html[data-theme="dark"][data-theme-scope="player"] .referral-header h1,
+html[data-theme="dark"][data-theme-scope="player"] .referral-panel h2,
+html[data-theme="dark"][data-theme-scope="player"] .referral-rate-row b,
+html[data-theme="dark"][data-theme-scope="player"] .referral-history-row b,
+html[data-theme="dark"][data-theme-scope="player"] .referral-history-row strong{
+  color:#F5F7FC !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .referral-balance-card strong{
+  font-size:24px !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .referral-panel h2{
+  margin-bottom:9px !important;font-size:12px !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .referral-link-field,
+html[data-theme="dark"][data-theme-scope="player"] .referral-transfer-row input{
+  background:#080D18 !important;
+  color:#F5F7FC !important;
+  border:1px solid #29364B !important;
+  border-radius:8px !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .referral-link-field span,
+html[data-theme="dark"][data-theme-scope="player"] .referral-transfer-row input::placeholder{
+  color:#AAB5C7 !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .referral-link-field button,
+html[data-theme="dark"][data-theme-scope="player"] .referral-primary{
+  min-height:34px !important;
+  background:#3563EB !important;
+  color:#F5F7FC !important;
+  border:1px solid #3563EB !important;
+  box-shadow:none !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .referral-link-field button:disabled,
+html[data-theme="dark"][data-theme-scope="player"] .referral-primary:disabled{
+  background:#151F31 !important;
+  color:#AAB5C7 !important;
+  border-color:#29364B !important;
+  opacity:.65 !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .referral-rate-row,
+html[data-theme="dark"][data-theme-scope="player"] .referral-history-row{
+  padding:8px 0 !important;
+  border-top:1px solid #29364B !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .referral-notice,
+html[data-theme="dark"][data-theme-scope="player"] .referral-error,
+html[data-theme="dark"][data-theme-scope="player"] .referral-blocked{
+  background:#151F31 !important;
+  color:#F5F7FC !important;
+  border:1px solid #64748B !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .referral-blocked span{
+  color:#AAB5C7 !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .referral-header>button:focus-visible,
+html[data-theme="dark"][data-theme-scope="player"] .referral-link-field button:focus-visible,
+html[data-theme="dark"][data-theme-scope="player"] .referral-primary:focus-visible,
+html[data-theme="dark"][data-theme-scope="player"] .referral-transfer-row input:focus-visible{
+  outline:2px solid #64748B !important;
+  outline-offset:2px !important;
+  border-color:#64748B !important;
+}
+@media(max-width:380px){
+  html[data-theme="dark"][data-theme-scope="player"] .referral-link-field{gap:5px !important;padding:6px !important;}
+  html[data-theme="dark"][data-theme-scope="player"] .referral-link-field button{padding:0 9px !important;}
+  html[data-theme="dark"][data-theme-scope="player"] .referral-transfer-row{gap:6px !important;}
+  html[data-theme="dark"][data-theme-scope="player"] .referral-transfer-row input{font-size:10px !important;}
+}
