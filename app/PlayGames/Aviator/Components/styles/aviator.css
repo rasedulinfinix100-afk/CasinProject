@@ -217,3 +217,130 @@
   .slot-amount>button{width:22px;height:22px;flex-basis:22px}
   .slot-action{min-height:68px}
 }
+
+/* Casino contrast, depth and color hierarchy refinement — 2026-12-10 */
+.aviator-page{
+  background:radial-gradient(ellipse at 50% -12%,#172844 0%,#0b1424 36%,#080d18 76%);
+}
+.aviator-header{
+  background:linear-gradient(180deg,#111d31 0%,#0b1423 100%);
+  border-bottom-color:#34445f;
+  box-shadow:0 5px 18px #0005,inset 0 1px 0 #ffffff0a;
+}
+.aviator-brand-mark{
+  background:linear-gradient(145deg,#ff5365 0%,#d92f48 100%);
+  box-shadow:0 3px 12px #e33d4d44,inset 0 1px 0 #ffffff45;
+}
+.aviator-icon-button{
+  background:linear-gradient(145deg,#1b2b43,#111b2c);
+  border-color:#3b4d68;
+  box-shadow:0 3px 10px #0004,inset 0 1px 0 #ffffff14;
+}
+.aviator-recent{
+  background:linear-gradient(180deg,#17243a 0%,#101a2b 100%);
+  border-color:#34445e;
+  box-shadow:0 4px 14px #0004,inset 0 1px 0 #ffffff0b;
+}
+.history-chip{
+  box-shadow:0 2px 8px #0004,inset 0 1px 0 #ffffff18;
+}
+.history-chip-high{
+  background:linear-gradient(180deg,#1b5949 0%,#123a32 100%);
+  color:#73f0bb;
+}
+.history-chip:not(.history-chip-high){
+  background:linear-gradient(180deg,#56313b 0%,#38232d 100%);
+  color:#ff8d9a;
+}
+.aviator-stage{
+  background:
+    radial-gradient(ellipse at 50% 55%,#1c3150 0%,#101d32 38%,#080e19 78%),
+    #080d18;
+  border-color:#3b4c67;
+  box-shadow:0 9px 26px #0006,inset 0 1px 0 #ffffff13,inset 0 -22px 42px #02060d66;
+}
+.aviator-stage:before{
+  background:
+    radial-gradient(ellipse at 50% 50%,#41669b35,transparent 58%),
+    linear-gradient(135deg,#ffffff0a,transparent 34%,#3563eb0b 70%,transparent);
+}
+.stage-grid{opacity:.34}
+.stage-live i{box-shadow:0 0 10px #ff5265,0 0 20px #ff526555}
+.stage-multiplier{
+  color:#f7f9ff;
+  text-shadow:0 2px 2px #0008,0 0 22px #9bb9ff77;
+}
+.bet-slot{
+  background:linear-gradient(145deg,#1b2b43 0%,#142137 48%,#101a2b 100%);
+  border-color:#344862;
+  box-shadow:0 7px 20px #0005,inset 0 1px 0 #ffffff12,inset 0 -1px 0 #0004;
+}
+.slot-tabs{
+  background:linear-gradient(180deg,#08111f,#0c1728);
+  box-shadow:inset 0 1px 4px #0008;
+}
+.slot-tabs button.selected{
+  background:linear-gradient(180deg,#3c68ef 0%,#244bc1 100%);
+  color:#fff;
+  box-shadow:0 2px 8px #3563eb55,inset 0 1px 0 #ffffff3b;
+}
+.slot-amount{
+  background:linear-gradient(180deg,#091321 0%,#0d192a 100%);
+  border-color:#3a4d68;
+  box-shadow:inset 0 2px 7px #0008,inset 0 1px 0 #ffffff0a;
+}
+.slot-amount>button{
+  background:linear-gradient(145deg,#263b59,#17263b);
+  border-color:#4b6282;
+  box-shadow:0 2px 5px #0005,inset 0 1px 0 #ffffff1b;
+}
+.slot-presets button{
+  background:linear-gradient(180deg,#223650 0%,#18283e 100%);
+  border-color:#3a4e69;
+  color:#e2eaf6;
+  box-shadow:0 2px 5px #0004,inset 0 1px 0 #ffffff0c;
+}
+.slot-presets button:active{
+  background:linear-gradient(180deg,#31528b,#203b6b);
+  border-color:#6488d8;
+}
+.slot-action{
+  box-shadow:0 6px 16px #0004,inset 0 1px 0 #ffffff40,inset 0 -3px 6px #0002;
+  text-shadow:0 1px 1px #0002;
+}
+.action-bet{
+  background:linear-gradient(155deg,#27d995 0%,#10b978 42%,#078957 100%);
+  box-shadow:0 6px 18px #0bbd7950,inset 0 1px 0 #ffffff55,inset 0 -3px 7px #005b3d55;
+}
+.action-cashout{
+  background:linear-gradient(155deg,#ffc15d 0%,#f19a35 48%,#c96b1d 100%);
+  box-shadow:0 6px 18px #e88b2f3d,inset 0 1px 0 #ffffff55,inset 0 -3px 7px #7d3b0b44;
+}
+.action-cancel{
+  background:linear-gradient(155deg,#ff6878 0%,#e33e55 48%,#b9253e 100%);
+  box-shadow:0 6px 18px #e33e5540,inset 0 1px 0 #ffffff45,inset 0 -3px 7px #6f102755;
+}
+.bets-feed{
+  background:linear-gradient(145deg,#192941 0%,#121e30 58%,#0e1929 100%);
+  border-color:#344862;
+  box-shadow:0 7px 20px #0005,inset 0 1px 0 #ffffff12;
+}
+.feed-tabs{
+  background:linear-gradient(180deg,#081321,#0c1727);
+  box-shadow:inset 0 1px 4px #0008;
+}
+.feed-tabs button.active{
+  background:linear-gradient(180deg,#3b67ed,#2449bd);
+  box-shadow:0 2px 8px #3563eb44,inset 0 1px 0 #ffffff35;
+}
+.feed-row{border-bottom-color:#35455d88}
+.feed-win{color:#69edb0;text-shadow:0 0 10px #28d58b22}
+.feed-foot strong{color:#f3f7ff}
+@media(max-width:520px){
+  .aviator-stage{box-shadow:0 7px 20px #0006,inset 0 1px 0 #ffffff13,inset 0 -18px 32px #02060d66}
+  .bet-slot{box-shadow:0 5px 15px #0005,inset 0 1px 0 #ffffff12,inset 0 -1px 0 #0004}
+  .slot-action{letter-spacing:.25px}
+}
+@media(prefers-reduced-motion:reduce){
+  .slot-action,.slot-presets button,.slot-amount>button{transition:none}
+}
