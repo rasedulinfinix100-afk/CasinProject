@@ -2423,3 +2423,39 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] The owner may authorize a Project 2-only Bridge foundation independently; its completion must be described accurately as core Bridge readiness, not production-ready central-wallet settlement.
 
 **Audit safety:** Only metadata listing, function-source reads and one read-only SQL SELECT against Project 1 routine metadata were used. No SQL changes, table/column changes, financial transactions, log queries or Project 1 function deployments occurred. No Project 1 data was modified.
+
+## Universal Gaming Bridge — Follow-up Read-only Wallet Schema & Function Audit (2026-12-10)
+
+**Scope:** Owner asked for a further Project 1 read-only audit and to begin Universal Bridge work. Re-read this roadmap on `main` first. Project 1 was inspected using metadata-only SQL and existing Edge Function source retrieval. No Project 1 rows were changed, no financial mutation was invoked, no logs were queried, and no Project 1 function/configuration/deployment was modified.
+
+### Project 1 wallet schema findings
+
+- [x] `public.wallet_accounts` has `user_id uuid` primary key/FK to `profiles.id`, `balance numeric` default 0 with non-negative check, and `updated_at timestamptz`; RLS is enabled.
+- [x] `public.wallet_ledger` has `id uuid`, `user_id uuid`, `entry_type text`, positive `amount numeric`, non-negative `balance_after numeric`, `reference_type text`, `reference_id uuid`, `idempotency_key text`, `description text`, `created_at timestamptz`, and nullable `created_by uuid`; RLS is enabled.
+- [x] Ledger entry-type constraint already permits `game_debit` and `game_credit` in addition to deposit/withdrawal/admin/referral types. This is a data-model allowance only; it is not proof that a safe gaming mutation API exists.
+- [x] `wallet_ledger.idempotency_key` has a UNIQUE constraint.
+- [x] A `wallet_ledger_immutable` trigger blocks UPDATE and DELETE; the ledger is intended to be append-only.
+- [x] Wallet account balance has a non-negative constraint.
+- [x] Relevant foreign keys bind wallet account and ledger user IDs to the central `profiles` identity.
+
+### Project 1 routine and Edge Function findings
+
+- [x] Read-only routine inventory found no dedicated generic gaming bet-debit or game-settlement-credit routine.
+- [x] `admin_user_wallet_adjustment` performs a row lock, balance check, idempotency check, wallet update, ledger insert and admin audit, but it is explicitly permission-gated for admin financial adjustment. It is not a game API and must not be repurposed for wagering.
+- [x] `deposit_process_turnover_event` accepts a finalized `settled_bet` event, locks the wallet row, applies idempotent net-loss turnover contribution and updates deposit turnover records. It does not debit a bet or credit a game payout.
+- [x] `wallet-transactions-api` remains read-only transaction-history functionality.
+- [x] Existing `deposit-player-api`, `withdrawal-api` and `auth-gid-login` sources were rechecked read-only; they do not expose a generic server-to-server gaming wallet debit/credit operation.
+- [x] Existing deposit/withdrawal financial RPCs are purpose-specific and must not be repurposed for game settlement.
+- [x] No Project 1 data rows, balances or ledger entries were read as part of this follow-up audit; no financial test transaction was attempted.
+
+### Project 2 readiness and implementation gate
+
+- [x] Reconfirmed `CasinProject-Gaming` (`tvmzoquucfxtqddmftid`) is `ACTIVE_HEALTHY`.
+- [x] Reconfirmed Project 2 currently has no public/private application tables and no deployed Edge Functions.
+- [ ] Begin Project 2-only Universal Bridge implementation after finalizing and presenting the compact shared schema, trust boundary, authentication method, operation lifecycle and idempotency design.
+- [ ] Obtain owner approval of the concrete Project 2 schema before running migrations/SQL or creating tables, as required by the existing table-minimization approval gate.
+- [ ] Implement the Project 2 Bridge core only; do not claim real-money central-wallet wagering/settlement works until an approved Project 1 debit/credit interface exists.
+- [ ] Do not create a Project 2 shadow balance or mark a bet/settlement successful unless the authoritative Project 1 wallet operation has actually succeeded.
+- [ ] Preserve Project 1 as read-only and unchanged. Any missing Project 1 capability remains a hard blocker; no workaround via direct table access, shared service-role credentials, admin adjustment or referral transfer.
+
+**Follow-up audit conclusion:** Project 1's ledger schema anticipates `game_debit`/`game_credit` entry types and already has append-only/idempotency safeguards, but the required trusted atomic game debit and payout-credit API was not found. The Bridge can proceed with Project 2-only core design; production real-money settlement remains blocked by the missing approved Project 1 operation interface. No Project 1 changes were made.
