@@ -1071,3 +1071,19 @@ Copy this block into the Work Log for each meaningful work batch:
 - **Commits:** `6ef51b0d2af41e5d8144043b0e2728089491ce44` (single persistent aircraft node); `960dcf62f1588825b29e228312b65dc4400dc6d3` (gentle continuous bob).
 - **Scope:** Visual aircraft continuity only. No multiplier, crash outcome, bet/cashout, Supabase, SQL, Edge Function, Bridge, wallet or financial logic changed.
 - **Next exact step:** Confirm Build/Deploy, then owner checks the aircraft gently bobbing at the lower-left launch point and taking off from the same live position without a bump or scale change.
+
+
+## Owner correction — visible idle bob and exact lower-left red trail origin — 2026-12-10
+
+- **Owner feedback:** The previous 3px bob applied to the aircraft image was not visibly noticeable in the Android waiting screen. The red trail also began at x=60/y=478, leaving a gap from the true lower-left corner.
+- [x] Move the subtle idle motion to the aircraft wrapper using CSS individual `translate`, preserving the wrapper's existing -20deg aircraft rotation.
+- [x] Increase the visible idle bob to a gentle 5px vertical movement over a 1.8-second ease-in-out cycle.
+- [x] Keep the same wrapper animation active through waiting and flying phases, avoiding animation reset at takeoff.
+- [x] Honor the explicit request for this subtle motion even when the device reports reduced-motion preference; the in-game Animation switch still controls it.
+- [x] Change the trajectory origin from (60,478) to exactly (0,500), the bottom-left coordinate of the SVG stage. Preserve the upper flight endpoint at the same approximate location.
+- [x] Keep smoothstep takeoff progression and existing aircraft/game behavior.
+- [ ] Verify GitHub Actions Build/Deploy and owner Android review that idle bob is visible and the red line starts precisely at the lower-left corner.
+- **Files changed:** `app/PlayGames/Aviator/Components/GameStage.tsx`, `app/PlayGames/Aviator/Components/styles/aviator.css`, and this roadmap.
+- **Commits:** `539377d3b08c8d5faf05475f7166eea431dd8a38` (exact lower-left trajectory origin); `8d64d13f09184554e0500067672d51ab0cca47d7` (visible idle bob and continuous handoff).
+- **Scope:** Visual aircraft idle animation and trail origin only. No multiplier, crash outcome, bet/cashout, Supabase, SQL, Edge Function, Bridge, wallet or financial logic changed.
+- **Next exact step:** Verify the latest Actions deployment, then owner reviews a fresh Android screen recording of the waiting bob and the trail beginning at the bottom-left corner.
