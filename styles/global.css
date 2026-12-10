@@ -1058,3 +1058,67 @@ html[data-theme="light"][data-theme-scope="player"] :is(
 html[data-theme="light"][data-theme-scope="player"] .referral-error{color:#982638!important}
 html[data-theme="light"][data-theme-scope="player"] .withdraw-policy-alert:not(.turnover-submit-info) strong{color:#982638!important}
 html[data-theme="light"][data-theme-scope="player"] .deposit-secure-warning{color:#704900!important}
+
+
+/* Player Light Mode — clean white / black / charcoal palette */
+html[data-theme="light"][data-theme-scope="player"]{
+ --lm-page:#FFFFFF; --lm-surface:#FFFFFF; --lm-card:#FFFFFF;
+ --lm-text:#000000; --lm-text-secondary:#2A3439; --lm-muted:#2A3439;
+ --lm-subtle:#2A3439; --lm-accent:#2A3439; --lm-accent-soft:#F1F3F4;
+ --lm-border:#D6DADD; --lm-border-strong:#AEB7BC;
+ --lm-button:#2A3439; --lm-button-hover:#1D2529;
+}
+html[data-theme="light"][data-theme-scope="player"] body,
+html[data-theme="light"][data-theme-scope="player"] :is(
+ .profile-page,.profile-content,.transactions-page,.transactions-content,
+ .referral-page,.notice-page,.submit-details-page,.details-form,
+ .deposit-page,.withdraw-page,.turnover-page,.turnover-content,
+ .landing-page,.auth-page,.not-found-page
+){background:#FFFFFF!important;color:#000000!important}
+html[data-theme="light"][data-theme-scope="player"] :is(
+ .profile-card,.profile-panel,.wallet-overview,.account-shortcuts,
+ .transactions-card,.transactions-list,.transaction-row,
+ .referral-panel,.referral-card,.referral-history,
+ .notice-card,.notice-item,.details-form,.details-card,
+ .deposit-panel,.deposit-method-card,.withdraw-panel,
+ .turnover-card,.auth-card,.not-found-card,
+ .settings-card,.password-dialog,.logout-dialog
+){background:#FFFFFF!important;color:#000000!important;border-color:#D6DADD!important}
+html[data-theme="light"][data-theme-scope="player"] :is(
+ h1,h2,h3,h4,h5,h6,p,label,legend,strong,b,
+ .player-identity strong,.wallet-overview>strong,.wallet-title,
+ .settings-row-title,.settings-row strong,.details-heading h2,
+ .transactions-heading h2,.transactions-list-head h3,
+ .transaction-title-row>strong,.transaction-amount,
+ .referral-header h1,.referral-panel h2,.referral-section-title h2,
+ .notice-title b,.notice-body p,.auth-form label,.not-found-card h1
+){color:#000000!important}
+html[data-theme="light"][data-theme-scope="player"] :is(
+ small,time,figcaption,.player-identity span,.settings-row-detail,
+ .details-value-label,.details-privacy-note,.transactions-heading p,
+ .transactions-list-head>span,.transaction-main p,.transaction-main time,
+ .transaction-reference,.transaction-reason,.referral-header p,
+ .referral-muted,.notice-body time,.turnover-intro p,
+ .turnover-summary span,.turnover-numbers span,.turnover-meta,
+ .turnover-progress-label,.profile-loading,.profile-loading__text,
+ .transactions-state,.transactions-empty,.transactions-error p,
+ .withdraw-loading,.deposit-amount-help
+){color:#2A3439!important}
+html[data-theme="light"][data-theme-scope="player"] :is(
+ input,textarea,select,.phone-field,.phone-field input,
+ .referral-transfer-row input,.deposit-panel input,
+ .deposit-panel textarea,.deposit-panel select,.password-dialog-input
+){background:#FFFFFF!important;color:#000000!important;border-color:#AEB7BC!important}
+html[data-theme="light"][data-theme-scope="player"] :is(input,textarea,select)::placeholder{color:#2A3439!important;opacity:1!important}
+html[data-theme="light"][data-theme-scope="player"] :is(
+ .button-primary,.button-submit,.button-small,.deposit-submit,
+ .withdraw-page .deposit-submit,.referral-primary,.details-submit,
+ .turnover-state button,.turnover-back,.transactions-error button,
+ .not-found-home,.logout-confirm
+){background:#2A3439!important;color:#FFFFFF!important;border-color:#2A3439!important}
+html[data-theme="light"][data-theme-scope="player"] :is(
+ .transactions-tabs button,.deposit-presets button,.withdraw-presets button,
+ .notice-toolbar button,.notice-state button,.settings-row,
+ .logout-cancel,.turnover-top>a,.turnover-top>button,
+ .transactions-back,.transactions-refresh,.deposit-back
+){color:#2A3439!important}
