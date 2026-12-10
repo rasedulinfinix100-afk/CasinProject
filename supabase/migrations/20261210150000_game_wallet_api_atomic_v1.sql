@@ -59,7 +59,7 @@ declare
   v_ledger_key text;
   v_result jsonb;
 begin
-  if p_game_id is null or p_user_id is null
+  if p_game_id is null or p_user_id is null or p_operation_type is null
      or p_operation_type not in ('bet_debit','settlement_credit','refund')
      or p_amount is null or p_amount < 0 or p_amount <> round(p_amount,2)
      or (p_operation_type='bet_debit' and p_amount<=0)
