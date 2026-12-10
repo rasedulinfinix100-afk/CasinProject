@@ -921,3 +921,17 @@
     padding:5px!important;
   }
 }
+
+/* Owner request: increase each Bet 1 / Bet 2 card body height by ~10%, without widening */
+@media(max-width:520px){
+  .bet-slot{
+    padding-top:18px!important;
+    padding-bottom:18px!important;
+  }
+}
+@media(min-width:521px) and (max-width:820px){
+  .bet-slot{
+    padding-top:22px!important;
+    padding-bottom:22px!important;
+  }
+}
