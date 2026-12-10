@@ -6,3 +6,9 @@
 @keyframes profile-loading-spin{to{transform:rotate(360deg)}}
 @keyframes profile-loading-appear{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.profile-loading__spinner{animation-duration:2.4s;animation-delay:0s}.profile-loading__text{animation:none;opacity:1}}
+
+/* Midnight Royale — Player Profile page, Dark Mode only. */
+html[data-theme="dark"][data-theme-scope="player"] .profile-page{background:#080D18;color:#F5F7FC}
+html[data-theme="dark"][data-theme-scope="player"] .profile-loading{color:#AAB5C7}
+html[data-theme="dark"][data-theme-scope="player"] .profile-loading__spinner{border-color:#29364B;border-top-color:#3563EB;border-right-color:#64748B;filter:none}
+html[data-theme="dark"][data-theme-scope="player"] .profile-loading__text{color:#F5F7FC}
