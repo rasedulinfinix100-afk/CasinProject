@@ -1794,3 +1794,11 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Keep changes scoped to Player Light Mode; Dark Mode, Admin Mode, and all application/financial logic remain unchanged.
 - [ ] Verify production build and GitHub Pages deployment.
 - [ ] Visually review the supplied page screenshots and adjust any component-specific contrast issues.
+
+
+## Player Light Mode palette update
+- Set player Light Mode page and card surfaces to pure white `#FFFFFF`.
+- Set primary text to `#000000` and secondary/muted text to `#2A3439` for stronger readability.
+- Set primary action buttons to blue `#1F51FF` with white text and hover blue `#1743E8`.
+- Scope remains limited to player Light Mode; Dark Mode and Admin Mode are unchanged.
+- Verify production build/deployment and inspect the supplied page screenshots for any remaining component-specific contrast issues.
