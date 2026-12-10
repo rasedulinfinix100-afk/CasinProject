@@ -1,0 +1,91 @@
+'use client';
+
+import { useEffect, useMemo, useState } from 'react';
+import AviatorHeader from './AviatorHeader';
+import RecentRounds from './RecentRounds';
+import GameStage from './GameStage';
+import BettingPanel from './BettingPanel';
+import BetsFeed from './BetsFeed';
+import GameTutorial from './GameTutorial';
+import type { BetSlotState, RoundHistoryItem, RoundPhase } from './aviator.types';
+import './styles/aviator.module.css';
+
+const initialSlots: BetSlotState[] = [
+  {id:1,amount:100,status:'ready',cashoutAt:null,payout:0},
+  {id:2,amount:200,status:'ready',cashoutAt:null,payout:0},
+];
+
+export default function AviatorGame() {
+  const [phase,setPhase]=useState<RoundPhase>('waiting');
+  const [countdown,setCountdown]=useState(8);
+  const [multiplier,setMultiplier]=useState(1);
+  const [crashAt,setCrashAt]=useState(2.5);
+  const [slots,setSlots]=useState<BetSlotState[]>(initialSlots);
+  const [history,setHistory]=useState<RoundHistoryItem[]>([{id:1,multiplier:1.42},{id:2,multiplier:2.18},{id:3,multiplier:1.09},{id:4,multiplier:4.72},{id:5,multiplier:1.67},{id:6,multiplier:8.23}]);
+  const [demoCredits,setDemoCredits]=useState(10000);
+  const [tutorial,setTutorial]=useState(false);
+  const [menu,setMenu]=useState(false);
+  const [toast,setToast]=useState('');
+  const roundNumber=useMemo(()=>history.length+1,[history.length]);
+
+  useEffect(()=>{
+    const timer=window.setInterval(()=>{
+      if(phase==='waiting'){
+        setCountdown(value=>{
+          if(value<=1){setPhase('flying');setMultiplier(1);setCrashAt(Number((1.25+Math.random()*5.5).toFixed(2)));return 8;}
+          return value-1;
+        });
+      } else if(phase==='flying'){
+        setMultiplier(value=>{
+          const next=Number((value*Math.pow(1.0009,4)).toFixed(2));
+          if(next>=crashAt){
+            setPhase('crashed');
+            setSlots(current=>current.map(slot=>slot.status==='active'?{...slot,status:'lost'}:slot));
+            setHistory(current=>[{id:Date.now(),multiplier:crashAt},...current].slice(0,12));
+            return crashAt;
+          }
+          return next;
+        });
+      } else {
+        setPhase('waiting');setCountdown(8);setSlots(current=>current.map(slot=>slot.status==='lost'?{...slot,status:'ready'}:slot));
+      }
+    },250);
+    return ()=>window.clearInterval(timer);
+  },[phase,crashAt]);
+
+  const placeBet=(id:1|2,amount:number)=>{
+    setSlots(current=>current.map(slot=>slot.id===id?{...slot,amount,status:phase==='waiting'?'queued':phase==='flying'?'queued':'ready'}:slot));
+  };
+  const cashout=(id:1|2)=>{
+    const payout=slots.find(s=>s.id===id);
+    if(!payout||payout.status!=='active'||phase!=='flying')return;
+    const win=Number((payout.amount*multiplier).toFixed(2));
+    setSlots(current=>current.map(s=>s.id===id?{...s,status:'cashed',cashoutAt:multiplier,payout:win}:s));
+    setDemoCredits(v=>v+win);
+    setToast(`Cashed out at ${multiplier.toFixed(2)}x · Win ${win.toLocaleString('en-US')} BDT (demo)`);
+    window.setTimeout(()=>setToast(''),2600);
+  };
+  const cancel=(id:1|2)=>setSlots(current=>current.map(s=>s.id===id?{...s,status:'ready'}:s));
+
+  useEffect(()=>{
+    if(phase!=='flying')return;
+    setSlots(current=>current.map(s=>s.status==='queued'?{...s,status:'active'}:s));
+  },[phase]);
+
+  return <main className="aviator-page">
+    <AviatorHeader demoCredits={demoCredits} onMenu={()=>setMenu(v=>!v)}/>
+    {menu&&<div className="aviator-menu"><button onClick={()=>setTutorial(true)}>How to play</button><button onClick={()=>setMenu(false)}>Close menu</button></div>}
+    <div className="aviator-layout">
+      <BetsFeed phase={phase} multiplier={multiplier}/>
+      <div className="aviator-main">
+        <RecentRounds items={history}/>
+        <GameStage phase={phase} multiplier={multiplier} countdown={countdown} crashAt={crashAt}/>
+        <BettingPanel slots={slots} phase={phase} multiplier={multiplier} onBet={placeBet} onCashout={cashout} onCancel={cancel}/>
+        <div className="aviator-mobile-feed"><BetsFeed phase={phase} multiplier={multiplier}/></div>
+        <div className="aviator-footer"><span>ROUND #{roundNumber}</span><span>DEMO MODE · NO REAL MONEY</span><button onClick={()=>setTutorial(true)}>HOW TO PLAY ?</button></div>
+      </div>
+    </div>
+    {toast&&<div className="aviator-toast">✓ {toast}</div>}
+    <GameTutorial open={tutorial} onClose={()=>setTutorial(false)}/>
+  </main>;
+}
