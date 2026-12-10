@@ -38,7 +38,7 @@ export default function WithdrawalPage(){
   const userId=session.user.id;userIdRef.current=userId;
   if(!forceRefresh){
    const cached=readWalletPageCache<WithdrawalSnapshot>(WITHDRAWAL_CACHE_KEY,userId);
-   if(cached){applySnapshot(cached);setLoading(false);setBalanceLoading(true);const {data:latest,error:latestError}=await supabase.functions.invoke('withdrawal-api',{body:{action:'history'}});if(!latestError&&latest){const refreshed:WithdrawalSnapshot={...cached,balance:Number(latest.balance||0),available:Number(latest.available_balance||0),reserved:Number(latest.reserved_amount||0),locked:Boolean(latest.turnover_blocked)};applySnapshot(refreshed);writeWalletPageCache(WITHDRAWAL_CACHE_KEY,userId,refreshed);}else if(latestError){setError(latestError.message||'Could not refresh wallet balance.');}setBalanceLoading(false);return;}
+   if(cached){applySnapshot(cached);setLoading(false);setBalanceLoading(true);const [{data:latest,error:latestError},{data:promoStatus,error:promoError}]=await Promise.all([supabase.functions.invoke('withdrawal-api',{body:{action:'history'}}),supabase.functions.invoke('promo-bonus-api',{body:{action:'player_status'}})]);if(!latestError&&latest){const promoLocked=(promoStatus?.turnovers??[]).some((item:any)=>item.status==='active'||item.status==='queued');const refreshed:WithdrawalSnapshot={...cached,balance:Number(latest.balance||0),available:Number(latest.available_balance||0),reserved:Number(latest.reserved_amount||0),locked:Boolean(latest.turnover_blocked)||promoLocked};applySnapshot(refreshed);writeWalletPageCache(WITHDRAWAL_CACHE_KEY,userId,refreshed);}else if(latestError||promoError){setError(latestError?.message||promoError?.message||'Could not refresh wallet balance.');}setBalanceLoading(false);return;}
    setLoading(true);
   }
   setError('');
@@ -46,18 +46,19 @@ export default function WithdrawalPage(){
   let introDelay:Promise<void>=Promise.resolve();
   let introTimer:number|undefined;
   if(showIntro){markWalletIntroShown('withdrawal',userId);introDelay=new Promise(resolve=>{introTimer=window.setTimeout(resolve,2900);});}
-  const [{data:history,error:he},{data:policy,error:pe}]=await Promise.all([
+  const [{data:history,error:he},{data:policy,error:pe},{data:promoStatus,error:promoError}]=await Promise.all([
    supabase.functions.invoke('withdrawal-api',{body:{action:'history'}}),
-   supabase.functions.invoke('withdrawal-api',{body:{action:'config'}})
+   supabase.functions.invoke('withdrawal-api',{body:{action:'config'}}),
+   supabase.functions.invoke('promo-bonus-api',{body:{action:'player_status'}})
   ]);
   await introDelay;
-  if(he||pe){setError(he?.message||pe?.message||'Could not load Withdrawal settings.');setLoading(false);setBalanceLoading(false);return;}
+  if(he||pe||promoError){setError(he?.message||pe?.message||promoError?.message||'Could not load Withdrawal settings.');setLoading(false);setBalanceLoading(false);return;}
   const next=policy as Config;
   const first=next?.methods?.find(m=>m.enabled);
   const snapshot:WithdrawalSnapshot={
    config:next,method:first?.code??methodRef.current,amount:amountRef.current,balance:Number(history?.balance||0),
    available:Number(history?.available_balance||0),reserved:Number(history?.reserved_amount||0),
-   locked:Boolean(history?.turnover_blocked)
+   locked:Boolean(history?.turnover_blocked)||(promoStatus?.turnovers??[]).some((item:any)=>item.status==='active'||item.status==='queued')
   };
   applySnapshot(snapshot);
   writeWalletPageCache(WITHDRAWAL_CACHE_KEY,userId,snapshot);
@@ -67,7 +68,7 @@ export default function WithdrawalPage(){
  useEffect(()=>{void load();const {data:sub}=supabase.auth.onAuthStateChange((_e,s)=>{if(!s){clearWalletSessionCache();userIdRef.current=null;router.replace('/User/Account/login/');}});return()=>sub.subscription.unsubscribe();},[load,router]);
  const enabledMethods=useMemo(()=>config?.methods?.filter(m=>m.enabled)||[],[config]);
  const amountN=Number(amount),mobileOk=/^01[3-9]\d{8}$/.test(account.replace(/[\s-]/g,''));
- const valid=!!config?.enabled&&!config.user_blocked&&enabledMethods.some(m=>m.code===method)&&Number.isFinite(amountN)&&amountN>=Number(config?.min_amount)&&amountN<=Number(config?.max_amount)&&amountN<=available&&mobileOk;
+ const valid=!!config?.enabled&&!config.user_blocked&&enabledMethods.some(m=>m.code===method)&&Number.isFinite(amountN)&&amountN>=Number(config?.min_amount)&&amountN<=Number(config?.max_amount)&&amountN<=available&&mobileOk&&!locked;
  const choose=(id:string)=>{setMethod(id as Method);setError('');setNotice('');};
  const submit=async(e:React.FormEvent)=>{e.preventDefault();if(!valid||busy)return;setBusy(true);setError('');setNotice('');
   const {data,error:apiError}=await supabase.functions.invoke('withdrawal-api',{body:{action:'create',method,account:account.replace(/[\s-]/g,''),amount:amountN,idempotency_key:crypto.randomUUID()}});
@@ -76,18 +77,18 @@ export default function WithdrawalPage(){
   // A successful withdrawal changes history/balance, not the admin policy.
   // Refresh only history and retain the already-loaded config to avoid a redundant config request.
   setBalanceLoading(true);
-  const {data:history,error:historyError}=await supabase.functions.invoke('withdrawal-api',{body:{action:'history'}});
+  const [{data:history,error:historyError},{data:promoStatus,error:promoError}]=await Promise.all([supabase.functions.invoke('withdrawal-api',{body:{action:'history'}}),supabase.functions.invoke('promo-bonus-api',{body:{action:'player_status'}})]);
   const currentUserId=userIdRef.current;
-  if(!historyError&&history&&currentUserId&&config){
+  if(!historyError&&!promoError&&history&&currentUserId&&config){
    const snapshot:WithdrawalSnapshot={
     config,method,amount:'',balance:Number(history.balance||0),
     available:Number(history.available_balance||0),reserved:Number(history.reserved_amount||0),
-    locked:Boolean(history.turnover_blocked)
+    locked:Boolean(history.turnover_blocked)||(promoStatus?.turnovers??[]).some((item:any)=>item.status==='active'||item.status==='queued')
    };
    applySnapshot(snapshot);
    writeWalletPageCache(WITHDRAWAL_CACHE_KEY,currentUserId,snapshot);
-  }else if(historyError){
-   setError(historyError.message||'Withdrawal was submitted, but history could not be refreshed.');
+  }else if(historyError||promoError){
+   setError(historyError?.message||promoError?.message||'Withdrawal was submitted, but history could not be refreshed.');
   }
   setBalanceLoading(false);
  };
@@ -100,6 +101,7 @@ export default function WithdrawalPage(){
     <div className="deposit-currency-row"><span>{t('Wallet Balance')}</span><div className="deposit-currency"><span className="currency-symbol">৳</span>{balanceLoading?<span className="withdraw-balance-skeleton" aria-label="Loading wallet balance"/>:<strong>{fmt(balance)}</strong>}</div></div>
     {config&&!config.enabled&&<div className="withdraw-policy-alert"><strong>{t('Withdrawal Temporarily Unavailable')}</strong><p>{config.disabled_reason||'Withdrawal is currently disabled. Please check again later.'}</p></div>}
     {config?.user_blocked&&<div className="withdraw-policy-alert"><strong>{t('Withdrawal Restricted')}</strong><p>{config.user_block_reason||'Your account is currently blocked from withdrawals. Please contact support.'}</p></div>}
+    {locked&&<div className="withdraw-policy-alert"><strong>Turnover Requirement Incomplete</strong><p>Complete your active Deposit, Referral or Promo Bonus turnover before requesting a withdrawal.</p></div>}
     {loading?<p className="deposit-state">{t('Loading…')}</p>:enabledMethods.length===0?<p className="deposit-state">{t('No withdrawal methods are currently available.')}</p>:<>
      <div className="deposit-section-label">{t('Select Withdrawal Method')}</div>
      <div className="deposit-method-grid withdraw-method-grid">{cards.map(m=><DepositMethodCard key={m.id} method={m} selected={method===m.id} onSelect={choose}/>)}</div>
