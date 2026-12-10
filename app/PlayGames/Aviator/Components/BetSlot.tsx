@@ -6,8 +6,9 @@ import type { BetSlotState, RoundPhase } from './aviator.types';
 type Props = { slot: BetSlotState; phase: RoundPhase; multiplier: number; onAmountChange: (id: 1|2, amount: number) => void; onBet: (id: 1|2) => void; onCashout: (id: 1|2) => void; onCancel: (id: 1|2) => void };
 export default function BetSlot({ slot, phase, multiplier, onAmountChange, onBet, onCashout, onCancel }: Props) {
   const [auto, setAuto] = useState(false);
+  const [autoBet, setAutoBet] = useState(false);
+  const [autoCashOut, setAutoCashOut] = useState(false);
   const liveReturn = slot.status === 'active' ? slot.amount * multiplier : slot.payout;
-  const action = slot.status === 'queued' ? 'CANCEL' : slot.status === 'active' ? `CASH OUT · ${liveReturn.toLocaleString('en-US',{maximumFractionDigits:2})} BDT` : `BET · ${slot.amount.toLocaleString('en-US',{maximumFractionDigits:2})} BDT`;
   const locked = slot.status === 'active' || slot.status === 'queued';
   return (
     <section className="bet-slot">
@@ -22,7 +23,7 @@ export default function BetSlot({ slot, phase, multiplier, onAmountChange, onBet
             <div><small>BET AMOUNT</small><strong>{slot.amount.toLocaleString('en-US')} <span>BDT</span></strong></div>
             <button type="button" aria-label="Increase stake" onClick={()=>onAmountChange(slot.id,slot.amount+10)} disabled={locked}>＋</button>
           </div>
-          <div className="slot-presets">{[100,200,500,1000].map(v=><button key={v} type="button" disabled={locked} onClick={()=>onAmountChange(slot.id,v)}>{v.toLocaleString('en-US')}</button>)}</div>
+          <div className="slot-presets">{[100,200,500,10000].map(v=><button key={v} type="button" disabled={locked} onClick={()=>onAmountChange(slot.id,v)}>{v.toLocaleString('en-US')}</button>)}</div>
           {slot.status==='queued' && <small className="slot-state">Waiting for next round</small>}
           {slot.status==='cashed' && <small className="slot-state slot-win">Cashed out · {slot.cashoutAt?.toFixed(2)}x</small>}
           {slot.status==='lost' && <small className="slot-state slot-loss">Round lost</small>}
@@ -32,7 +33,11 @@ export default function BetSlot({ slot, phase, multiplier, onAmountChange, onBet
           {slot.status!=='queued' && <small>{slot.status==='active'?liveReturn.toLocaleString('en-US',{maximumFractionDigits:2}):slot.amount.toLocaleString('en-US',{maximumFractionDigits:2})} BDT</small>}
         </button>
       </div>
-      {auto && <div className="auto-note">Auto controls are a visual demo only.</div>}
+      {auto && <div className="auto-settings">
+        <label className="auto-toggle"><input type="checkbox" checked={autoBet} onChange={e=>setAutoBet(e.target.checked)}/><span>Auto bet</span></label>
+        <label className="auto-toggle"><input type="checkbox" checked={autoCashOut} onChange={e=>setAutoCashOut(e.target.checked)}/><span>Auto Cash Out</span><b>1.10x</b></label>
+        <small>DEMO SETTINGS · AUTOMATION NOT CONNECTED</small>
+      </div>}
     </section>
   );
 }
