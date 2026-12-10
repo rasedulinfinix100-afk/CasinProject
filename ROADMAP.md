@@ -2002,3 +2002,13 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Scope the correction to Player Dark Mode. Player Light Mode and the independent Admin Referral Control theme remain unchanged.
 - [x] CSS-only: preserve `ReferralPage.tsx`, authentication, referral API, copy/share, transfer validation/idempotency/session recovery, commission/rate data and turnover/history behavior. No Supabase, SQL, schema, RLS, Edge Function, wallet, referral financial or turnover logic changed.
 - [ ] Run production build/static export and verify Referral on Android Chrome in Player Dark and Light modes, including blocked/error/notice states, link actions, transfer controls, history and narrow mobile widths; then confirm GitHub Pages deployment.
+
+
+## Player Profile — Final Semantic Palette Cascade Correction (2026-12-10)
+- [x] Re-audit Profile against the approved Midnight Royale palette roles and the legacy global Player theme rules using `!important`.
+- [x] Add a high-specificity Player Dark Mode correction in `components/profile/ProfilePage.css` for the shared Profile composition and child components: main identity/important values remain `#F5F7FC`; supporting identity details, level labels, settings details and explanatory dialog copy use readable Secondary Text `#AAB5C7`.
+- [x] Keep page background `#080D18`, cards `#151F31`, primary actions/progress `#3563EB`, active/focus border `#64748B`, and normal borders `#29364B`.
+- [x] Explicitly map wallet actions, shortcuts, level card, settings groups/rows, display-mode selector, password/logout dialogs and focus states without changing their component behavior.
+- [x] Scope the correction to Player Dark Mode; preserve Player Light Mode and the independent Admin theme.
+- [x] CSS-only. Preserve all Profile TSX, auth/session state, profile reads, password update, logout, navigation and disabled action behavior. No Supabase, SQL, schema, RLS, Edge Function, wallet, deposit, withdrawal, referral or financial logic changed.
+- [ ] Run production build/static export and verify Profile on Android Chrome in Player Dark and Light modes, including identity row, wallet actions, shortcuts, settings, display-mode and password/logout dialogs at narrow mobile widths; then confirm GitHub Pages deployment.
