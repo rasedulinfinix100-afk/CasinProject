@@ -2563,3 +2563,9 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - Implementation is recorded in GameBuildRoadmap/Aviator-Crash-Game Build-roadmap.md.
 - No gameplay crash/bet/cashout logic, Supabase, SQL, Edge Functions, Bridge, wallet or real-money functions are changed by this visual/demo task.
 - Build/deploy and owner Android visual verification remain pending.
+
+## Aviator reference-matched flight arc refinement (2026-12-10)
+
+- Updated the demo flight trail to a shallow-start, progressively rising curved arc matching the owner's latest reference; retained synchronized aircraft endpoint and restrained smooth late-flight wave.
+- Detailed implementation and pending visual verification are recorded in GameBuildRoadmap/Aviator-Crash-Game Build-roadmap.md.
+- No wallet, financial, Supabase, SQL, Edge Function or Bridge behavior changed.
