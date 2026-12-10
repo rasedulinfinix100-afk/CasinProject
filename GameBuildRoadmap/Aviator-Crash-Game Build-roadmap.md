@@ -4,7 +4,7 @@
 - Branch: `main` only
 - Roadmap path: `GameBuildRoadmap/Aviator-Crash-Game Build-roadmap.md`
 - Created: 2026-12-10
-- Status: Demo UI implemented; premium visual refinement committed on 2026-12-10; deployment verification pending
+- Status: Demo UI implemented; premium visual refinement deployed successfully on 2026-12-10; independent live browser smoke test pending
 - Product target: a high-fidelity Aviator-style crash game, matching the reference game's visual presentation, animation, controls, round flow and player experience as closely as practical, integrated into CasinProject.
 
 > This file is the authoritative, detailed progress record for the Aviator game build. Update it whenever a task is started, changed, tested, blocked or completed. Do not mark a task complete without implementation evidence and a recorded test result.
@@ -570,3 +570,22 @@ Copy this block into the Work Log for each meaningful work batch:
 - GitHub Actions build/deploy and public-page smoke test are pending for these refinement commits.
 - Visual animation quality and responsive behavior still require a fresh browser check on the deployed page.
 - These changes do not make Aviator a real-money or server-authoritative game.
+
+
+### 2026-12-10 — Premium visual refinement build fix and successful GitHub Pages deployment
+- Status: Completed (GitHub Actions build and deployment pipeline verified; browser smoke test remains pending)
+- Scope: Verify the latest Aviator visual-refinement deployment and keep this dedicated roadmap accurate.
+- Relevant commits:
+  - CSS visual refinement: `ecd4f684665a48e2d3a4b50ff20c4e33937f16b9`.
+  - Initial demo crash-phase guard: `6399aa7151705982e471a7dcf4fa6689b7d54b8e`.
+  - TypeScript build correction: `fb00f652f8e3ee4fe50eb81b2ca271754bf1843e` — removed an unreachable `phase === 'crashed'` condition after TypeScript had narrowed the phase to the waiting/flying states.
+- Earlier verification: GitHub Actions run #1036 failed at the TypeScript check in `AviatorGame.tsx`; the failure was a compile-time control-flow narrowing issue, not a Supabase or wallet error.
+- Fix verification: GitHub Actions workflow `Deploy Casino to GitHub Pages`, run #1037, ID `48504820250`, head commit `fb00f652f8e3ee4fe50eb81b2ca271754bf1843e`, completed with overall conclusion `success`.
+- Build job: SUCCESS — dependency installation, Next.js static export, static artifact verification, Pages configuration and artifact upload all passed.
+- Deploy job: SUCCESS — GitHub Pages deployment step completed successfully.
+- Target route: `https://rasedulinfinix100-afk.github.io/CasinProject/PlayGames/Aviator/`.
+- What this proves: the latest source passes the repository's production build/static-export workflow and the Pages deployment action reports success.
+- What this does not prove: an independent live browser smoke test on mobile/desktop has not yet been recorded. Confirm route rendering, animations, layout and interactions in a real browser before marking browser/E2E verification complete.
+- Supabase changes: None for this Aviator UI/build-fix batch. No Supabase SQL, queries, log scans, tables, functions, Bridge calls, game registration or wallet transactions were run.
+- Real-money status: Still demo-only and not production-ready. Game registration, zero-payout Bridge deployment verification and wallet conformance/E2E testing remain separate gates as documented above.
+- Next exact step: Open the deployed Aviator route on mobile and desktop, verify the rendered page and core demo interactions, then record the observed result. Do not claim browser testing passed until confirmed.
