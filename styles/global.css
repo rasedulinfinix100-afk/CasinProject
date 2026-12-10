@@ -1333,3 +1333,199 @@ html[data-theme="light"][data-theme-scope="player"] :is(
  .deposit-page .deposit-method-check,.withdraw-page .deposit-method-check,
  .deposit-method-card.selected .deposit-method-check
 ){background:#1F51FF!important;color:#FFFFFF!important}
+
+
+/* OBSIDIAN ROYALE — unified Player theme tokens (2026-12-10).
+   Scope is deliberately Player-only; Admin palette and payment logo artwork remain independent. */
+html[data-theme-scope="player"] {
+  --or-bg: #080D18;
+  --or-surface: #111B2B;
+  --or-raised: #1A2940;
+  --or-soft: #0D1726;
+  --or-border: rgba(184, 196, 214, .16);
+  --or-border-strong: rgba(214, 177, 94, .42);
+  --or-text: #F7F8FC;
+  --or-muted: #B8C2D2;
+  --or-subtle: #8996AA;
+  --or-gold: #D6B15E;
+  --or-blue: #426BFF;
+  --or-blue-hover: #3157E8;
+  --or-success: #22A879;
+  --or-danger: #E56B75;
+  --or-warning: #E4B85C;
+  color-scheme: dark;
+}
+html[data-theme="light"][data-theme-scope="player"] {
+  --or-bg: #F7F5EF;
+  --or-surface: #FFFFFF;
+  --or-raised: #F0EEE7;
+  --or-soft: #FAF9F5;
+  --or-border: rgba(38, 47, 61, .14);
+  --or-border-strong: rgba(154, 114, 42, .38);
+  --or-text: #171B24;
+  --or-muted: #48515D;
+  --or-subtle: #687383;
+  --or-gold: #9A722A;
+  --or-blue: #315BFF;
+  --or-blue-hover: #2449D8;
+  --or-success: #167A55;
+  --or-danger: #B83F4B;
+  --or-warning: #8A641C;
+  color-scheme: light;
+}
+html[data-theme-scope="player"] body,
+html[data-theme-scope="player"] .landing-page,
+html[data-theme-scope="player"] .profile-page,
+html[data-theme-scope="player"] .transactions-page,
+html[data-theme-scope="player"] .referral-page,
+html[data-theme-scope="player"] .notice-page,
+html[data-theme-scope="player"] .submit-details-page,
+html[data-theme-scope="player"] .deposit-page,
+html[data-theme-scope="player"] .withdraw-page,
+html[data-theme-scope="player"] .turnover-page {
+  background: var(--or-bg) !important;
+  color: var(--or-text) !important;
+}
+html[data-theme-scope="player"] :is(
+  .auth-card,.not-found-card,.header-inner,.notification-popover,
+  .profile-content .settings-group,.account-shortcuts,.level-card,
+  .wallet-actions,.deposit-panel,.deposit-instructions,.deposit-history,
+  .deposit-bonus-modal,.transactions-list,.transactions-tabs button,
+  .turnover-intro,.turnover-card,.notice-card,.notice-toolbar,
+  .referral-panel,.referral-balance-card,.details-card,.details-value-field,
+  .logout-dialog,.password-dialog,.user-modal
+) {
+  background-color: var(--or-surface) !important;
+  border-color: var(--or-border) !important;
+  color: var(--or-text) !important;
+}
+html[data-theme-scope="player"] :is(
+  .deposit-method-grid,.deposit-amount-field,.deposit-currency,
+  .deposit-extra-field input,.withdraw-page .deposit-extra-field input,
+  .transactions-tab-icon,.transaction-turnover,.turnover-numbers > div,
+  .referral-link-field,.referral-transfer-row input,.details-form input,
+  .details-form textarea,.password-dialog-input,.auth-form input,
+  .phone-field,.user-search-box,.user-modal input,.user-modal textarea,
+  .user-modal select
+) {
+  background-color: var(--or-soft) !important;
+  border-color: var(--or-border) !important;
+  color: var(--or-text) !important;
+}
+html[data-theme-scope="player"] :is(
+  .deposit-page .deposit-method-card,.withdraw-page .deposit-method-card,
+  .deposit-presets button,.withdraw-presets button,
+  .transactions-tabs button,.turnover-summary > div,
+  .user-filter-row button,.display-mode-options
+) {
+  background-color: var(--or-raised) !important;
+  border-color: var(--or-border) !important;
+  color: var(--or-text) !important;
+}
+html[data-theme-scope="player"] :is(
+  h1,h2,h3,h4,h5,h6,strong,b,label,legend,
+  .player-identity strong,.wallet-overview > strong,.wallet-title,
+  .settings-row-title,.details-heading h2,.transactions-heading h2,
+  .transactions-list-head h3,.transaction-title-row > strong,
+  .referral-header h1,.referral-panel h2,.notice-title b,
+  .deposit-topbar h1,.transactions-topbar h1,.profile-topbar h1,
+  .turnover-top h1,.deposit-history h2,.deposit-instructions b
+) { color: var(--or-text) !important; }
+html[data-theme-scope="player"] :is(
+  p,small,time,figcaption,.player-identity span,.player-chevron,
+  .settings-row-detail,.settings-row-icon,.settings-row-chevron,
+  .details-value-label,.details-privacy-note,.transactions-heading p,
+  .transactions-list-head > span,.transaction-main p,.transaction-main time,
+  .transaction-reference,.referral-header p,.referral-muted,
+  .notice-body p,.notice-body time,.turnover-intro p,
+  .turnover-summary span,.turnover-numbers span,.turnover-meta,
+  .turnover-progress-label,.profile-loading,.transactions-state,
+  .transactions-empty,.withdraw-loading,.deposit-amount-help,
+  .deposit-guidelines ol,.deposit-instructions p,.deposit-history > p
+) { color: var(--or-muted) !important; }
+html[data-theme-scope="player"] :is(
+  .brand-dot,.transactions-kicker,.transaction-reference-id,
+  .withdraw-history-id,.referral-section-title span,
+  .deposit-page .deposit-back,.transactions-back,.transactions-refresh,
+  .profile-back,.turnover-top > a,.turnover-top > button,
+  .auth-switch a,.notice-body a,.deposit-bonus-link,
+  .deposit-amount-field strong,.withdraw-page .deposit-amount-field strong,
+  .wallet-icon,.shortcut-icon
+) { color: var(--or-gold) !important; }
+html[data-theme-scope="player"] :is(
+  .button-primary,.button-submit,.button-small,.deposit-submit,
+  .deposit-page .deposit-submit,.withdraw-page .deposit-submit,
+  .referral-primary,.referral-link-field button,.details-submit,
+  .turnover-state button,.turnover-back,.transactions-error button,
+  .not-found-home,.logout-confirm,.password-save,.wallet-action-primary,
+  .bonus-modal-done,.deposit-page .bonus-modal-done
+) {
+  background: var(--or-blue) !important;
+  border-color: var(--or-blue) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 5px 16px rgba(49, 91, 255, .18) !important;
+}
+html[data-theme-scope="player"] :is(
+  .button-primary,.button-submit,.button-small,.deposit-submit,
+  .deposit-page .deposit-submit,.withdraw-page .deposit-submit,
+  .referral-primary,.referral-link-field button,.details-submit,
+  .turnover-state button,.turnover-back,.transactions-error button,
+  .not-found-home,.logout-confirm,.password-save,.wallet-action-primary,
+  .bonus-modal-done,.deposit-page .bonus-modal-done
+):is(:hover,:focus-visible) {
+  background: var(--or-blue-hover) !important;
+  border-color: var(--or-blue-hover) !important;
+  color: #FFFFFF !important;
+}
+html[data-theme-scope="player"] :is(
+  .deposit-page .deposit-method-card.selected,
+  .withdraw-page .deposit-method-card.selected,
+  .deposit-presets button.active,.withdraw-presets button.active,
+  .transactions-tabs button.active,.display-mode-options button.active
+) {
+  border-color: var(--or-gold) !important;
+  background: color-mix(in srgb, var(--or-gold) 13%, var(--or-surface)) !important;
+  color: var(--or-text) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--or-gold) 22%, transparent) !important;
+}
+html[data-theme-scope="player"] :is(
+  .deposit-page .deposit-method-check,.withdraw-page .deposit-method-check
+) { background: var(--or-gold) !important; color: #171B24 !important; }
+html[data-theme-scope="player"] :is(
+  input,textarea,select,.phone-field,.deposit-amount-field
+):focus,
+html[data-theme-scope="player"] :is(input,textarea,select):focus-visible {
+  border-color: var(--or-blue) !important;
+  outline-color: color-mix(in srgb, var(--or-blue) 45%, transparent) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--or-blue) 14%, transparent) !important;
+}
+html[data-theme-scope="player"] :is(input,textarea,select)::placeholder {
+  color: var(--or-subtle) !important;
+  opacity: 1 !important;
+}
+html[data-theme-scope="player"] :is(
+  .transaction-status.approved,.transaction-status.paid_out,
+  .deposit-history-status.approved,.deposit-history-status.completed,
+  .deposit-history-status.cleared,.turnover-status.completed,
+  .turnover-status.cleared,.user-alert.success
+) { color: var(--or-success) !important; }
+html[data-theme-scope="player"] :is(
+  .transaction-status.rejected,.deposit-history-status.rejected,
+  .deposit-notice.error,.withdraw-policy-alert,.details-error
+) { color: var(--or-danger) !important; }
+html[data-theme-scope="player"] :is(
+  .transaction-status.pending,.turnover-status.queued,.referral-warning,
+  .referral-lock,.user-warning
+) { color: var(--or-warning) !important; }
+html[data-theme-scope="player"] :is(
+  .deposit-method-mark,.deposit-method-mark img,
+  .withdraw-page .deposit-method-mark,.withdraw-page .deposit-method-mark img,
+  .transaction-method-logo,.withdraw-admin-logo-fields img
+) { background: #FFFFFF !important; }
+html[data-theme-scope="player"] :where(
+  .notification-button,.transactions-back,.transactions-refresh,
+  .deposit-back,.profile-back,.turnover-top > a,.turnover-top > button
+):focus-visible {
+  outline: 2px solid var(--or-gold) !important;
+  outline-offset: 3px;
+}
