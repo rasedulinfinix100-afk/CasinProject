@@ -27,7 +27,7 @@ export default function GameStage({ phase, multiplier, countdown, crashAt }: Pro
   return (
     <section
       className={`aviator-stage ${phase === 'flying' ? 'stage-flying' : ''} ${phase === 'crashed' ? 'stage-crashed' : ''}`}
-      style={{ ['--ray-invert' as string]: phase === 'flying' ? progress : 0 }}
+      style={{ ['--ray-progress' as string]: phase === 'flying' ? progress : 0 }}
     >
       <div className="stage-grid" />
       <div className="stage-stars" />
