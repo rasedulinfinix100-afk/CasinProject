@@ -2196,3 +2196,10 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Browser-test signed-out redirect, signed-in player profile identity, ticket creation, ticket list, repeated two-way messages, resolved-ticket reopening, closed-ticket lock, notification delivery and unauthorized Admin denial.
 - [ ] Browser-test Main Admin filters, assignment, priority/status changes and activity history.
 - [ ] Confirm live URLs on Android Chrome after Pages deployment. Do not treat source inspection or a successful build as proof of live browser behavior.
+
+## Profile Help & Support Shortcut — Connect to Support Tickets (2026-12-10)
+- [x] Replace the Profile Settings “Help & Support — Coming soon” disabled row with an active row.
+- [x] Route the existing Profile button directly to `/Support-trick/` using the existing Support Ticket page; preserve the current SettingsRow icon, layout, styling and Profile page structure.
+- [x] Update the detail text to “Create and track support tickets”.
+- [x] Frontend-only change in `components/profile/SettingsSection.tsx`; no SQL, Supabase tables, Edge Functions, auth, wallet or financial logic changed.
+- [ ] Verify the Profile Help & Support button and Support route on Android Chrome after a successful Pages deployment.
