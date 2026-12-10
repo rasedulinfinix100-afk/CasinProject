@@ -53,3 +53,10 @@ No game is currently registered. Before a game can move real money, its same hig
 ### Verification boundary
 
 The new migration is applied and the new API and updated Universal Bridge are deployed. Schema, RLS, grants, migration history and function versions are verified. No game is registered and no live wallet transaction/test bet was run, so real-money game settlement must not yet be described as end-to-end tested or production-ready. The previous fail-closed Bridge core is now wired to the central API, but it will reject unknown/unregistered game keys.
+
+
+### Additional settlement guard and zero-payout note
+
+- Project 1 migration `20261210065523_game_wallet_terminal_operation_guard` adds a unique guard so each successful bet can have only one terminal settlement or refund, including a zero-payout loss.
+- Project 2 migration `20261210065533_allow_zero_payout_game_settlements` changes the operation-journal constraint so a settlement may record a zero payout while debit/refund amounts remain positive.
+- The Project 1 API accepts zero-payout settlements and processes turnover. The currently deployed Project 2 Bridge request validator still rejects amount zero; its small input-validation update remains pending. Therefore, until that update is deployed, losing bets with a zero payout cannot complete through the Bridge. Positive-payout debit/settlement/refund paths are wired but still require a registered game and conformance tests.
