@@ -139,6 +139,64 @@ The stage retains the dark radial-ray background, blue/purple glow around the wh
 **Implementation implications:** Build each betting slot as an independent state machine. A slot must support ready → queued/cancel → active cash-out → cashed-out/ready independently of the other slot. Round state remains shared and server-authoritative. Cash-out acceptance, multiplier and payout must come from the game server; the displayed reference numbers are not trusted game inputs. A successful cash-out must not stop the other slot or the overall round.
 
 
+
+## Desktop / PC reference video observations — 2026-12-10
+
+**Source:** Owner-uploaded `Playing Aviator on PC_ Full Desktop Guide.mp4`.
+
+**Media facts:** 34.67 seconds; 1280 × 720 landscape capture; 30 fps. The clip is a guided `How to play` tutorial: the blue speech bubbles and animated yellow hand pointers are instructional overlays, not automatically part of the always-visible game interface.
+
+### Desktop layout specification from the video
+
+Approximate regions at the recorded 1280 × 720 viewport (measurements are visual estimates from the recording, not CSS source measurements):
+
+- **Global header:** a narrow, full-width dark header along the top. Red Aviator wordmark and yellow `How to play?` control at the left; balance with currency and hamburger menu at the far right.
+- **Left betting/activity feed:** a persistent vertical column approximately 28–29% of the viewport width. It has `All Bets`, `My Bets` and `Top` tabs; an `ALL BETS` count; a `Previous hand` control; and a scrollable user list.
+- **Feed columns:** masked user/avatar, `Bet USD`, a multiplier column (`x`) and `Cash out USD`. Winning/settled rows are highlighted green and display the relevant cash-out coefficient and return.
+- **Fairness/provider footer:** the bottom of the left column displays `This game is Provably Fair` and `Powered by SPRIBE` in the reference recording.
+- **Recent-round strip:** a horizontal sequence of colored multiplier chips above the main game stage, spanning most of the right-hand content area.
+- **Main game stage:** a large rounded rectangle occupying the upper-right content region. It has a black radial-ray background, central white live multiplier, blue-to-purple glow, red plane, red curved trajectory and a translucent red filled area under the curve. At the beginning/waiting state, a red plane and `WAITING FOR NEXT ROUND` status/progress bar are shown. At crash, `FLEW AWAY!` appears in white over a large red multiplier; the live plane/curve are no longer shown.
+- **Betting controls:** two independent betting cards arranged horizontally side-by-side directly below the game stage. Each card contains `Bet` / `Auto` tabs, minus/value/plus stake controls, quick amount chips (`1`, `2`, `5`, `10` in the visible USD example), and a large action button.
+- **Desktop has a different layout from the mobile reference:** the bet cards are side-by-side, and the All Bets / My Bets / Top feed occupies a full-height left column. Do not force the mobile vertical layout onto desktop.
+
+### Timestamped tutorial and gameplay observations
+
+| Timestamp | Directly observed content |
+|---|---|
+| 00:00 | Desktop waiting state: `WAITING FOR NEXT ROUND`; two side-by-side slots each show a green `BET 10.00 USD` button. Left All Bets panel is empty. |
+| 00:02 | Blue instruction bubble: `Place a bet or even two at the same time before the round starts.` First slot is queued and shows red `CANCEL`; second slot remains green `BET`. |
+| 00:04 | Both slots show red `CANCEL`, indicating two queued bets waiting for the next round. |
+| 00:06 | Round starts at approximately `1.05x`. Both slots show orange `CASH OUT 21.00 USD` for the visible `20.00 USD` stake. Tutorial explains that Cash Out must be pressed before the plane leaves the screen. |
+| 00:08 | Multiplier reads `1.25x`; both cash-out values read approximately `25.00 USD`. Left All Bets feed is populated. |
+| 00:10 | Multiplier reads `1.47x`; both cash-out values read approximately `29.40 USD`. |
+| 00:12 | Multiplier reads `1.74x`; both cash-out values read approximately `34.80 USD`. |
+| 00:14 | Multiplier reads `2.05x`; both cash-out values read approximately `41.00 USD`. Plane is moving up/right along the growing red curve and filled area. |
+| 00:16 | Multiplier reads `2.43x`. A green cash-out toast reports `You have cashed out!`, `2.14x`, `Win USD 42.80`. One slot has returned to green `BET 20.00 USD`; the other remains orange `CASH OUT 48.60 USD`. |
+| 00:18 | Multiplier reads `2.86x`; one slot is green Bet and the other remains orange Cash Out at about `57.20 USD`. |
+| 00:20 | Multiplier reads about `3.38x`. Another green toast reports `3.16x` and `Win USD 63.20`; both slots are green Bet afterward. |
+| 00:22 | Multiplier reads `3.99x`; both slots remain ready with green Bet buttons. |
+| 00:24 | Multiplier reads `4.72x`. Tutorial bubble explains that winnings equal the bet multiplied by the plane coefficient; the bet list displays that coefficient in its `x` column. |
+| 00:26 | Multiplier reads `5.57x`; the red curve and area continue to extend and the plane advances. |
+| 00:28 | Multiplier reads `6.58x`. Tutorial says to get the cash before the plane takes off and the money is yours. |
+| 00:30 | Multiplier reads `7.76x`; plane is near the upper-right end of the curve. |
+| 00:32 | Crash/result state: `FLEW AWAY!` and red `8.23x`. Tutorial says that if the player fails to press Cash Out before the plane takes off, the bet is lost. |
+| 00:34 | The same crash result `8.23x` and loss explanation remain visible. |
+
+### Desktop-specific interaction and design conclusions
+
+- A player may place one bet or two bets before the round starts; each slot has its own queued/cancel state.
+- During a live round, each slot has its own Cash Out button and live return amount.
+- Cashing out one slot returns that slot to green Bet while the other slot may remain active in orange Cash Out.
+- The multiplier and cash-out value rise together in the reference; the tutorial examples show a `20.00 USD` stake and amounts consistent with stake × current multiplier. These values are instructional examples only.
+- Cashing out before the plane disappears locks the displayed coefficient/payout for that slot. A bet not cashed out before the crash loses its stake, according to the tutorial text.
+- The left user feed can show other users' active bets and their cash-out coefficient/value while the game runs.
+- The tutorial callouts/hand pointer are an onboarding layer. Keep tutorial presentation separate from normal gameplay UI so it can be shown on demand rather than obscuring the stage during ordinary play.
+- The recording does not show the Auto tab being opened or configured. It does not establish Auto Bet / Auto Cash Out settings or exact countdown duration.
+- The `USD` currency, `20.00` stakes, sample balance, and example payouts belong to the tutorial/demo account and must not become project currency, financial settings, default bet limits or test-account financial data.
+
+**Implementation implications:** Add a responsive desktop layout variant with a left-side bets/feed column, a right-side recent-round strip and game stage, and two side-by-side betting slots below the stage. Keep the same authoritative shared round state and independent slot state machine used on mobile. Keep the tutorial overlays optional/separate. Do not treat tutorial sample money or displayed balances as live wallet data.
+
+
 ## 1. Scope and owner-confirmed decisions
 
 - [x] Owner selected a high-fidelity, as-close-as-possible recreation of Aviator's visual design and gameplay flow rather than a loosely inspired generic crash game.
@@ -236,8 +294,9 @@ The exact state names may be adjusted during implementation, but transitions, de
 
 - [x] Review the initial mobile reference video and record the visible game states.
 - [ ] Inspect remaining mobile states and desktop layout; capture the missing interactions before final visual acceptance.
-- [x] Review the first two owner-provided reference videos, record timestamps and translate visible states into this written visual/interaction specification.
-- [ ] Review any additional reference segment needed for countdown, Auto configuration or desktop layout.
+- [x] Review the first two owner-provided mobile reference videos and record timestamped states.
+- [x] Review the owner-provided PC guide, record the desktop composition, two-column betting controls and tutorial/gameplay sequence.
+- [ ] Review any additional reference segment needed for pre-round countdown and Auto configuration.
 - [ ] Create a visual specification: viewport dimensions, layout regions, spacing, typography, color samples, icon sizes and control dimensions.
 - [ ] Build the game page shell and responsive stage.
 - [ ] Build the plane and flight-path animation with stable frame timing.
@@ -320,7 +379,7 @@ The game is not production-ready until visual/functional acceptance, registered-
 |---|---|---|
 | Owner's high-fidelity Aviator target | Confirmed | User confirmed on 2026-12-10 |
 | Dedicated roadmap | Created | This file |
-| Reference capture/specification | In progress | Two mobile clips reviewed; independent slot Bet/Cash Out, queued bets and crash are documented; countdown, Auto configuration and desktop remain pending |
+| Reference capture/specification | In progress | Two mobile clips and one 34.67s desktop guide reviewed; desktop layout and tutorial flow recorded; exact countdown and Auto configuration remain pending |
 | Game UI implementation | Not started | No game source files created |
 | Animation implementation | Not started | No game source files created |
 | Game engine | Not started | No Aviator round engine created |
@@ -411,3 +470,17 @@ Copy this block into the Work Log for each meaningful work batch:
 - Known issues / blockers: The clips do not establish Auto behavior, full pre-round countdown, exact sponsor/interstitial timing, or desktop layout.
 - Remaining work: Inspect existing repository route/component conventions; prepare a component-level visual spec. Request another clip only if a specific missing state is necessary.
 - Next exact step: Audit existing game-related app/components and package/deployment conventions read-only, then build the mobile game-stage and two independent betting-slot UI in demo mode without any Supabase writes or real-money calls.
+
+
+### 2026-12-10 — Desktop / PC Aviator guide reviewed
+- Status: Completed (desktop reference review; complete specification remains in progress)
+- Scope authorized: Review the uploaded PC gameplay guide and preserve its layout, timestamps and tutorial observations.
+- Source reviewed: `Playing Aviator on PC_ Full Desktop Guide.mp4` (34.67s, 1280 × 720, 30 fps).
+- Files changed: `GameBuildRoadmap/Aviator-Crash-Game Build-roadmap.md`.
+- Implementation summary: Documented the desktop header, left All Bets/My Bets/Top feed, horizontal recent-round strip, large stage, two side-by-side betting cards, fairness/provider footer, and separate blue tutorial/hand-pointer overlay. Added timestamped sequence from waiting/queued bets through live multiplier and two independent cash-outs to 8.23x crash. Distinguished desktop arrangement from the mobile vertical arrangement.
+- Tests executed: Decoded and inspected representative frames throughout the full 34.67-second clip at desktop resolution.
+- Test results: Desktop composition and tutorial-covered betting/cash-out/crash states are documented. Exact pre-round countdown and Auto tab/configuration remain unverified.
+- Supabase changes: None. No Supabase query, log search, SQL, schema/function change, Storage write, telemetry or deployment was performed.
+- Known issues / blockers: Recorded viewport is 1280 × 720 only; additional desktop aspect ratios and exact responsive breakpoints are not shown. Blue help bubbles/hand pointers are tutorial overlays and should not be assumed to be permanent UI.
+- Remaining work: Read-only audit of existing repository game routes/components and build conventions, then a demo-mode UI implementation plan. Auto behavior and countdown may be captured later if needed.
+- Next exact step: Inspect current game-related source files and the static-export/basePath conventions before creating the desktop/mobile responsive Aviator components.
