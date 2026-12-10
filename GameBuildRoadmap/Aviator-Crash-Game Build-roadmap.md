@@ -910,3 +910,14 @@ Copy this block into the Work Log for each meaningful work batch:
 - [ ] Verify GitHub Actions Build and Deploy.
 - [ ] Owner Android visual review pending for the full take-off-to-crash inversion and absence of an initial dark flash.
 - **Scope:** Aviator presentation only; no game outcome, multiplier, bet/cashout, Supabase, SQL, Edge Functions, Bridge, wallet or financial logic changed.
+
+
+## Owner refinement — 8% radial opacity, smooth inversion and light-ray glow (2026-12-10)
+
+- [x] Increase the flight radial-ray layer to a fixed 8% opacity.
+- [x] Smooth progress-driven black/white inversion with a short linear filter transition and an interpolable registered CSS progress property, preventing step-like visual jumps between game ticks.
+- [x] Add a subtle blurred screen-blend companion layer so the currently light/white radial rays softly glow as the inversion progresses.
+- [x] Keep the hue cycle removed and preserve the existing monochrome rays outside flight.
+- [ ] Verify GitHub Actions Build and Deploy.
+- [ ] Owner Android visual review pending for the 8% opacity, glow strength and smooth take-off-to-crash flow.
+- **Scope:** Aviator presentation only; no game outcome, multiplier, bet/cashout, Supabase, SQL, Edge Functions, Bridge, wallet or financial logic changed.
