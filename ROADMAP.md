@@ -1948,3 +1948,15 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Scope the targeted cascade corrections to Player Dark Mode Deposit only; preserve logos' white plates, Player Light Mode, Admin theme and all transaction/financial behavior.
 - [x] Re-fetch CSS and roadmap from `main` after commit to verify the final selectors and palette values.
 - [ ] Confirm Android Chrome rendering after the GitHub Pages deployment; this screenshot-driven CSS update has not yet been visually re-tested on the live site.
+
+
+## Player Withdrawal — Screenshot-Rule Palette Mapping Correction (2026-12-10)
+- [x] Re-audit every visible Withdrawal UI element against the seven-color role mapping, not merely the presence of hex values.
+- [x] Explicitly correct the Player Dark header/back control: page/header background `#080D18`, back control surface `#151F31`, icon/text `#F5F7FC`, normal border `#29364B`; remove legacy gold/cyan styling.
+- [x] Explicitly correct wallet balance pill and currency icon: pill `#080D18` with `#29364B` border; currency icon `#3563EB` with `#F5F7FC` symbol.
+- [x] Explicitly map withdrawal method grid/cards: grid `#080D18`/normal border `#29364B`; unselected cards `#151F31`/border `#29364B`; selected card `#151F31`/active border `#64748B`; remove legacy cyan hover/selected glow; preserve white official logo plates.
+- [x] Explicitly map amount presets: normal surface `#151F31` and border `#29364B`; active preset surface `#151F31` and border `#64748B`; focus outlines `#64748B`.
+- [x] Explicitly map amount/account inputs, available-balance panel, primary submit action, disabled action, guidelines, notices, turnover/policy alerts, history cards/statuses and secondary helper text to their assigned palette roles.
+- [x] CSS-only update to `components/wallet/WithdrawalPage.css`; preserve `WithdrawalPage.tsx`, method/account validation, withdrawal request submission, idempotency, policy/turnover checks, history refresh, all financial behavior, Player Light Mode, Admin theme, Supabase and Edge Functions.
+- [x] Re-fetch Withdrawal CSS and roadmap from `main` and verify all role-specific selectors and colors.
+- [ ] Verify actual Android Chrome rendering after GitHub Pages deployment, including selected method border, selected preset border, header/back icon, balance currency icon, disabled/blocked states and mobile layout.
