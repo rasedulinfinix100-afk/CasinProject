@@ -28,3 +28,27 @@
 .display-mode-options button{min-width:58px;min-height:32px;padding:0 8px;border:1px solid transparent;border-radius:7px;background:transparent;color:#AAB8C8;font-size:10px;font-weight:700}
 .display-mode-options button.active{border-color:rgba(112,198,226,.35);background:rgba(112,198,226,.14);color:#70C6E2}
 @media(max-width:360px){.display-mode-setting{align-items:flex-start;flex-direction:column}.display-mode-options{width:100%}.display-mode-options button{flex:1}}
+
+/* Midnight Royale — Settings groups and dialogs, Dark Mode only. */
+html[data-theme="dark"][data-theme-scope="player"] .profile-settings .settings-group{background:#151F31;border-color:#29364B}
+html[data-theme="dark"][data-theme-scope="player"] .logout-dialog{background:#151F31;border-color:#29364B;color:#F5F7FC}
+html[data-theme="dark"][data-theme-scope="player"] .logout-dialog h2,
+html[data-theme="dark"][data-theme-scope="player"] .password-dialog h2{color:#F5F7FC}
+html[data-theme="dark"][data-theme-scope="player"] .logout-dialog>p{color:#AAB5C7}
+html[data-theme="dark"][data-theme-scope="player"] .logout-cancel{background:#151F31;border-color:#29364B;color:#F5F7FC}
+html[data-theme="dark"][data-theme-scope="player"] .logout-confirm,
+html[data-theme="dark"][data-theme-scope="player"] .password-save{background:#3563EB;border-color:#3563EB;color:#F5F7FC}
+html[data-theme="dark"][data-theme-scope="player"] .logout-confirm:hover:not(:disabled),
+html[data-theme="dark"][data-theme-scope="player"] .password-save:hover:not(:disabled){background:#2854D8;border-color:#2854D8}
+html[data-theme="dark"][data-theme-scope="player"] .password-dialog-input{background:#080D18;border-color:#29364B;color:#F5F7FC}
+html[data-theme="dark"][data-theme-scope="player"] .password-dialog-input::placeholder{color:#AAB5C7}
+html[data-theme="dark"][data-theme-scope="player"] .password-dialog-input:focus{border-color:#64748B;box-shadow:0 0 0 2px rgba(100,116,139,.16)}
+html[data-theme="dark"][data-theme-scope="player"] .password-field-label{color:#F5F7FC}
+html[data-theme="dark"][data-theme-scope="player"] .display-mode-setting{border-bottom-color:#29364B}
+html[data-theme="dark"][data-theme-scope="player"] .display-mode-setting-icon{background:#151F31;border-color:#29364B;color:#F5F7FC}
+html[data-theme="dark"][data-theme-scope="player"] .display-mode-setting-copy strong{color:#F5F7FC}
+html[data-theme="dark"][data-theme-scope="player"] .display-mode-setting-copy small{color:#AAB5C7}
+html[data-theme="dark"][data-theme-scope="player"] .display-mode-options{background:#080D18;border-color:#29364B}
+html[data-theme="dark"][data-theme-scope="player"] .display-mode-options button{color:#AAB5C7}
+html[data-theme="dark"][data-theme-scope="player"] .display-mode-options button.active{background:#3563EB;border-color:#64748B;color:#F5F7FC}
+html[data-theme="dark"][data-theme-scope="player"] .display-mode-options button:focus-visible{outline:2px solid #64748B;outline-offset:2px}
