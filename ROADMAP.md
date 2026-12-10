@@ -2362,3 +2362,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Keep Project 1 entirely out of Project 2 schema migrations and implementation unless a separate, explicit and narrowly scoped owner authorization is granted.
 
 **Current status:** The shared-core/table-minimization direction is confirmed; the actual table count, column definitions, relationships and final schema remain undecided and must be designed and reviewed before implementation. No SQL or database changes are authorized by this roadmap entry.
+
+
+## Project 2 Supabase Project Naming — Pending Owner Selection (2026-12-10)
+
+- [x] Confirm from the current roadmap review that Project 2 is described by its role as the separate **Gaming System**, but no exact Supabase dashboard project name, project reference or region has been selected/recorded.
+- [ ] Owner to select and confirm the exact Project 2 display name before project creation.
+- [ ] After creation, record the actual Supabase project reference and region in the appropriate protected project documentation; never record or expose secrets.
+- **Naming proposals only (not owner-approved names):** `CasinProject-Gaming`, `CasinProject-Gaming-System`, or `Casino-Gaming-Core`. Do not treat any proposal as the actual project name until the owner confirms it.
+- **Status:** No Supabase project was created, connected or configured as part of this naming review. No SQL, migration, table, function or database change was performed.
