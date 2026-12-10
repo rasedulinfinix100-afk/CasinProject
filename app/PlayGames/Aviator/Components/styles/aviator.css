@@ -344,3 +344,79 @@
 @media(prefers-reduced-motion:reduce){
   .slot-action,.slot-presets button,.slot-amount>button{transition:none}
 }
+
+/* Reference game skin — match supplied black/charcoal + vivid green UI */
+.aviator-page{background:#101214!important;color:#f5f5f5}
+.aviator-header{
+  background:#1a1c1e!important;border-bottom:1px solid #292b2e!important;
+  box-shadow:none!important
+}
+.aviator-brand-mark{background:#e51f4b!important;box-shadow:none!important}
+.aviator-icon-button{background:#202326!important;border:1px solid #303438!important;box-shadow:none!important}
+.aviator-recent{
+  background:#1a1c1e!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important
+}
+.history-chip{
+  box-shadow:none!important;border-radius:4px!important;
+  background:transparent!important;color:#d9dce1!important
+}
+.history-chip-high{color:#27aeea!important}
+.history-chip:not(.history-chip-high){color:#c15be8!important}
+.aviator-stage{
+  background:repeating-conic-gradient(from 0deg at 0% 100%,#090909 0deg 12deg,#171717 12deg 24deg)!important;
+  border:1px solid #343434!important;border-radius:28px!important;
+  box-shadow:none!important
+}
+.aviator-stage:before{background:none!important}
+.stage-grid{opacity:0!important}
+.stage-multiplier{text-shadow:none!important;color:#fff!important}
+.bet-slot{
+  background:#1b1d1f!important;border:0!important;border-radius:28px!important;
+  box-shadow:none!important
+}
+.slot-tabs{
+  background:#141618!important;border-radius:28px!important;box-shadow:none!important
+}
+.slot-tabs button.selected{
+  background:#34363a!important;color:#fff!important;border-radius:28px!important;
+  box-shadow:none!important
+}
+.slot-amount{
+  background:#242629!important;border:0!important;border-radius:28px!important;
+  box-shadow:none!important
+}
+.slot-amount>button{
+  background:#3a3d41!important;border:0!important;border-radius:50%!important;
+  box-shadow:none!important
+}
+.slot-presets button{
+  background:#141618!important;border:0!important;border-radius:22px!important;
+  color:#aeb2b8!important;box-shadow:none!important
+}
+.slot-presets button:active{background:#292c30!important;border:0!important}
+.slot-action{
+  border:1px solid #b9ff9c!important;border-radius:24px!important;
+  background:#28a809!important;color:#fff!important;
+  box-shadow:0 2px 5px #0008!important;text-shadow:none!important
+}
+.action-bet{background:#28a809!important}
+.action-cashout{background:#28a809!important}
+.action-cancel{background:#28a809!important}
+.bets-feed{
+  background:#1b1d1f!important;border:0!important;border-radius:28px!important;
+  box-shadow:none!important
+}
+.feed-tabs{
+  background:#141618!important;border-radius:28px!important;box-shadow:none!important
+}
+.feed-tabs button.active{
+  background:#34363a!important;border-radius:28px!important;box-shadow:none!important
+}
+.feed-row{border-bottom-color:#34373a!important}
+@media(max-width:520px){
+  .aviator-header{background:#1a1c1e!important}
+  .aviator-recent{background:#1a1c1e!important}
+  .bet-slot{background:#1b1d1f!important}
+  .slot-action{border-radius:22px!important}
+}
