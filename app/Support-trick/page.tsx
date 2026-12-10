@@ -1,0 +1,1 @@
+import SupportPage from '../../components/support/SupportPage';\n\nexport default function SupportRoute(){ return <SupportPage />; }\n
