@@ -2607,3 +2607,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Keep the original monochrome radial appearance during waiting and after crash.
 - [ ] Verify GitHub Actions Build and Deploy and owner Android visual review.
 - **Scope:** frontend CSS only; no game logic, Supabase, SQL, Edge Functions, Bridge or wallet changes.
+
+
+## Aviator radial ray subtlety refinement — 2026-12-10
+
+- [x] Reduce flight-only radial ray color intensity to 10% opacity.
+- [x] Add eased 1.8-second transitions into flight color and back to monochrome on crash.
+- [x] Slow the continuous hue cycle to 12 seconds for a gentler change.
+- [ ] Verify latest GitHub Actions Build and Deploy and owner Android visual review.
+- **Scope:** frontend CSS presentation only; no game or backend/financial logic changed.
