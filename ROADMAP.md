@@ -197,8 +197,7 @@ Primary branch: `main`
 - [x] Record before/after balance snapshots, immutable ledger references, actor and reason atomically with idempotency protection.
 - [ ] Keep deposit and withdrawal request state transitions separate from manual balance adjustments. Approving/rejecting a request must follow a defined state machine and must not double-credit/double-debit.
 - [x] Apply JWT validation and per-action server-side role checks to User Dashboard read, profile correction, role management and financial adjustment APIs.
-- [ ] Add search/query rate limits, pagination limits and input validation; avoid bulk exposure of sensitive personal data.
-- [ ] Complete authenticated multi-user isolation, concurrent adjustment, duplicate retry and browser tests before enabling operational use; read-only RPC permission checks passed.
+- [ ] Add search/query rate limits, pagination limits and input validation; avoid bulk exposure of sensitive personal data.- [ ] Complete authenticated multi-user isolation, concurrent adjustment, duplicate retry and browser tests before enabling operational use; read-only RPC permission checks passed.
 
 ### Admin implementation order and dependencies
 - [ ] First inspect and document the live Central User System schema, current Auth users, profiles RLS, existing admin/role objects, and any wallet/deposit/withdrawal tables or Edge Functions. Read-only inspection first.
@@ -397,7 +396,6 @@ Function boundaries must remain separate; do not combine unrelated responsibilit
 - [ ] Implement server-authoritative round lifecycle and result calculation.
 - [ ] Integrate bets, history and central wallet through the bridge.
 - [ ] End-to-end game tests.
-
 ## Phase 06 — Security & Release Testing
 
 - [ ] Authentication and authorization tests.
@@ -598,7 +596,6 @@ This section is the authoritative status correction for the earlier Deposit Admi
 
 
 ## Deposit Submit Confirmation Flow & Payment Logos — 2026-12-09
-
 ### Verified real deposit
 - [x] Verify the owner's submitted bKash deposit directly in Central User System database.
 - [x] Confirm one request is `approved`: principal ৳500, bonus ৳625.
@@ -798,7 +795,6 @@ This owner-confirmed requirement list supersedes any earlier narrower Withdrawal
 - [ ] Inspect and validate the exact wallet ledger constraints/triggers and idempotency uniqueness before any safe financial test.
 - [ ] Browser-test player and Admin routes after deploy, including session/role authorization, method logos, validation, policy/lock messages, responsive layout and error states.
 - [ ] Perform a controlled non-financial smoke test first; real wallet lifecycle testing must use an owner-approved test account and explicit test plan, never fabricated ledger/balance rows.
-
 ### Safety / scope
 - Continue using only the authorized Central Supabase project `fvoufgrczbtjryguyekk` for this current Withdrawal scope, per the owner's later explicit direction. Do not create Project 2 or a Bridge.
 - Preserve existing Deposit/Auth/Profile functions and unrelated database objects. New additive Withdrawal-specific tables/functions/configuration are the only permitted backend scope.
@@ -997,8 +993,7 @@ This owner-approved implementation supersedes the earlier Withdrawal preview-onl
 - [x] Add notifications table to Supabase Realtime publication.
 - [x] Deploy `notification-api` v2 with JWT verification enabled. It validates sessions server-side and checks active Deposit Main Admin or Withdrawal Admin roles before Admin operations.
 - [x] Enforce HTTPS URL validation, title/message length limits, manual-only edit/delete, recipient scoping, and duplicate event prevention for automatic notifications.
-- [ ] Run safe end-to-end authenticated tests for Player read, Admin targeted send, broadcast, edit/delete, URL navigation, and automatic triggers; do not create fake financial activity or mutate live wallet balances.
-- [ ] Verify final GitHub Actions build and Pages deployment for latest commit.
+- [ ] Run safe end-to-end authenticated tests for Player read, Admin targeted send, broadcast, edit/delete, URL navigation, and automatic triggers; do not create fake financial activity or mutate live wallet balances.- [ ] Verify final GitHub Actions build and Pages deployment for latest commit.
 - [ ] Verify visual behavior on real mobile and desktop browser.
 
 **Live database status:** Notification table exists with RLS enabled. Automatic triggers are installed for Deposit, Withdrawal, Withdrawal block/unblock and profile updates. Notification Edge Function is ACTIVE v2 with JWT verification. No wallet balance, ledger, turnover calculation or existing authentication function was changed by this feature.
@@ -1197,8 +1192,7 @@ This owner-approved implementation supersedes the earlier Withdrawal preview-onl
 This section is the required implementation contract whenever a future player page needs session caching, first-visit loading, or reduced repeat API calls. Read this section and inspect `components/wallet/WalletSessionCache.ts`, `components/AccountStateProvider.tsx`, and the closest existing page implementation before changing any page. Do not create a separate cache/timer architecture without documenting and approving the reason.
 
 ### Required behavior
-- [x] Use one shared cache utility where the data shape and lifecycle are reusable; page-specific components own only their typed snapshot and API mapping.
-- [x] Scope every snapshot to the authenticated Supabase user ID and the current browser tab/session using `sessionStorage`; use a versioned key: `casino:<page>-page-cache:v1`.
+- [x] Use one shared cache utility where the data shape and lifecycle are reusable; page-specific components own only their typed snapshot and API mapping.- [x] Scope every snapshot to the authenticated Supabase user ID and the current browser tab/session using `sessionStorage`; use a versioned key: `casino:<page>-page-cache:v1`.
 - [x] Use a separate per-user first-visit marker: `casino:<page>-intro:v1:<userId>`. Deposit, Withdrawal and Transactions each have independent markers.
 - [x] Validate the current Auth session and match its user ID before using a page snapshot. Never render a cached snapshot belonging to another account.
 - [x] On the first uncached page visit in the current login session, show plain centered `Loading` text for 2.9 seconds while the initial data request runs; no spinner, progress indicator or loading animation. If the API is slower, wait until the required data is ready before revealing the page.
@@ -1396,7 +1390,6 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] A transfer of ৳X creates exactly ৳X of 1× turnover target and remains non-withdrawable until qualifying game settlement events contribute net losses totaling the target.
 - [ ] Test partial losses, wins, void/refunded bets, round cancellation, multiple transfers, concurrent transfers, insufficient referral balance and withdrawal attempts before/after completion.
 - [ ] Verify all commission and transfer ledger entries are immutable, auditable, BDT-only and linked to their source event/transfer.
-
 
 ## Referral System Implementation — 2026-12-09
 
@@ -1597,8 +1590,7 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 
 ## Deposit Success Flow — Remove Intermediate Verify Screen (2026-12-10)
 - [x] Removed the full-screen **Verify Your Transaction..** spinner and supporting text that appeared between request submission and the success check.
-- [x] Kept the 3.3-second orbital preparation animation unchanged.
-- [x] Kept the Processing button state while the deposit request is being submitted to the server.
+- [x] Kept the 3.3-second orbital preparation animation unchanged.- [x] Kept the Processing button state while the deposit request is being submitted to the server.
 - [x] After the server confirms a successful request, transition directly to the existing hand-drawn success tick screen.
 - [x] Preserved the success screen's 3.6-second display duration and existing Transaction ID display.
 - [x] Removed unused intermediate verification spinner CSS.
@@ -1797,8 +1789,7 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 
 
 ## Player Light Mode palette update
-- Set player Light Mode page and card surfaces to pure white `#FFFFFF`.
-- Set primary text to `#000000` and secondary/muted text to `#2A3439` for stronger readability.
+- Set player Light Mode page and card surfaces to pure white `#FFFFFF`.- Set primary text to `#000000` and secondary/muted text to `#2A3439` for stronger readability.
 - Set primary action buttons to blue `#1F51FF` with white text and hover blue `#1743E8`.
 - Scope remains limited to player Light Mode; Dark Mode and Admin Mode are unchanged.
 - Verify production build/deployment and inspect the supplied page screenshots for any remaining component-specific contrast issues.
@@ -1889,3 +1880,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Scope the styling to the Signup form, including phone prefix, inputs, submit button, notices and Game ID result; Login styling and registration/authentication behavior remain unchanged.
 - [x] Re-fetch the committed Signup component and verify all seven palette values are present.
 - [ ] Run the production build and visually verify Signup on Android/mobile; deployment verification remains pending.
+
+## Shared Header & Footer — Midnight Royale Palette Alignment (2026-12-10)
+- [x] Align the shared Player header with the approved palette: background `#080D18`, card/button surface `#151F31`, primary action `#3563EB`, text/icons `#F5F7FC`, active/focus border `#64748B`, normal border `#29364B`, and secondary text `#AAB5C7`.
+- [x] Restyle the brand mark, notification control/unread dot, balance label/value, and signed-out Signup action without changing their existing rendering conditions or click destinations.
+- [x] Align the fixed bottom navigation background, separators, inactive labels/icons, active item surface/border, keyboard focus and hover states with the same Player palette.
+- [x] Keep the styles scoped to `html[data-theme-scope="player"]`; Admin theme and Player/Admin preference storage remain untouched.
+- [x] Preserve header notification/balance loading and refresh behavior, auth-aware Signup visibility, footer Home/Games/Jackpot/Profile/Login destinations, active Profile detection, and mobile safe-area layout.
+- [x] Re-fetch both components from `main` after the changes. No Supabase, SQL, Edge Function, wallet, deposit, withdrawal, or financial logic was changed.
+- [ ] Run production build/static export and verify Header/Footer on Android Chrome at narrow mobile and desktop widths; then confirm the latest GitHub Pages deployment.
