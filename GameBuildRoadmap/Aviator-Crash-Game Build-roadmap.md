@@ -939,3 +939,12 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Kept 8% primary ray opacity, progress-driven inversion and the original waiting/crash monochrome treatment.
 - [ ] Verify GitHub Actions Build and Deploy and owner Android visual review.
 - **Scope:** CSS presentation only; no gameplay or backend/financial logic changed.
+
+
+## Video-led correction — constant radial opacity, invert original rays only (2026-12-10)
+
+- [x] Video review confirmed the waiting-state radial appearance is correct and must be preserved exactly.
+- [x] Removed the flight-only opacity change and the separate blurred glow layer; the original ray layer stays at the same 78% opacity throughout waiting and flight.
+- [x] Flight now applies only a smooth progress-driven monochrome inversion to the existing radial layer: dark rays transition toward light and light rays toward dark, with no extra haze or geometry change.
+- [ ] Verify GitHub Actions Build and Deploy and owner Android review.
+- **Scope:** CSS presentation only; no gameplay or backend/financial logic changed.
