@@ -1122,3 +1122,70 @@ html[data-theme="light"][data-theme-scope="player"] :is(
  .logout-cancel,.turnover-top>a,.turnover-top>button,
  .transactions-back,.transactions-refresh,.deposit-back
 ){color:#2A3439!important}
+
+
+/* PLAYER DARK MODE — permanent monochrome text + blue primary actions.
+   Replaces the previous cyan/teal text and button palette in player Dark Mode only. */
+html:not([data-theme="light"])[data-theme-scope="player"]{
+ --cp-text:#FFFFFF;
+ --cp-muted:#F2F3F4;
+ --cp-subtle:#F2F3F4;
+ --cp-accent:#1F51FF;
+ --cp-accent-bright:#1F51FF;
+ --cp-accent-deep:#1743E8;
+ --cp-border:rgba(242,243,244,.16);
+}
+html:not([data-theme="light"])[data-theme-scope="player"] body,
+html:not([data-theme="light"])[data-theme-scope="player"] :is(
+ .profile-page,.profile-content,.transactions-page,.transactions-content,
+ .referral-page,.notice-page,.submit-details-page,.details-form,
+ .deposit-page,.withdraw-page,.turnover-page,.turnover-content,
+ .landing-page,.auth-page,.not-found-page
+){color:#FFFFFF}
+html:not([data-theme="light"])[data-theme-scope="player"] :is(
+ h1,h2,h3,h4,h5,h6,p,label,legend,
+ .player-identity strong,.wallet-overview>strong,.wallet-title,
+ .settings-row-title,.settings-row strong,.details-heading h2,
+ .transactions-heading h2,.transactions-list-head h3,
+ .transaction-title-row>strong,.transaction-amount,
+ .referral-header h1,.referral-panel h2,.referral-section-title h2,
+ .notice-title b,.notice-body p,.auth-form label,.not-found-card h1
+){color:#FFFFFF}
+html:not([data-theme="light"])[data-theme-scope="player"] :is(
+ small,time,figcaption,.player-identity span,.settings-row-detail,
+ .details-value-label,.details-privacy-note,.transactions-heading p,
+ .transactions-list-head>span,.transaction-main p,.transaction-main time,
+ .transaction-reference,.transaction-reason,.referral-header p,
+ .referral-muted,.notice-body time,.turnover-intro p,
+ .turnover-summary span,.turnover-numbers span,.turnover-meta,
+ .turnover-progress-label,.profile-loading,.profile-loading__text,
+ .transactions-state,.transactions-empty,.transactions-error p,
+ .withdraw-loading,.deposit-amount-help
+){color:#F2F3F4}
+html:not([data-theme="light"])[data-theme-scope="player"] :is(
+ .auth-switch a,.notice-body a,.referral-link-field span,
+ .deposit-bonus-link,.deposit-bonus-link span,.transaction-reference-id,
+ .referral-section-title span
+){color:#1F51FF}
+html:not([data-theme="light"])[data-theme-scope="player"] :is(
+ .button-primary,.button-submit,.button-small,.deposit-submit,
+ .withdraw-page .deposit-submit,.referral-primary,.details-submit,
+ .turnover-state button,.turnover-back,.transactions-error button,
+ .not-found-home,.logout-confirm
+){background:#1F51FF!important;color:#FFFFFF!important;border-color:#1F51FF!important}
+html:not([data-theme="light"])[data-theme-scope="player"] :is(
+ .button-primary,.button-submit,.button-small,.deposit-submit,
+ .withdraw-page .deposit-submit,.referral-primary,.details-submit,
+ .turnover-state button,.turnover-back,.transactions-error button,
+ .not-found-home,.logout-confirm
+):is(:hover,:focus-visible){background:#1743E8!important;color:#FFFFFF!important}
+html:not([data-theme="light"])[data-theme-scope="player"] :is(
+ .transactions-tabs button,.deposit-presets button,.withdraw-presets button,
+ .notice-toolbar button,.notice-state button,.settings-row,
+ .logout-cancel,.turnover-top>a,.turnover-top>button,
+ .transactions-back,.transactions-refresh,.deposit-back
+){color:#F2F3F4}
+html:not([data-theme="light"])[data-theme-scope="player"] :is(
+ .transactions-tabs button.active,.deposit-presets button.active,
+ .withdraw-presets button.active,.notice-toolbar button.active
+){color:#1F51FF}
