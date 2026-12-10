@@ -303,7 +303,7 @@
 .deposit-page .deposit-method-mark img{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain;object-position:center;border-radius:6px;background:#fff;padding:0}
 
 /* Match Deposit payment-method grid and logo sizing to the verified Withdrawal grid. */
-.deposit-page .deposit-method-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:5px;margin:0 0 14px;border:1px solid rgba(186,205,229,.08);border-radius:10px;background:#0B1525}
+.deposit-page .deposit-method-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:5px;margin:0 0 14px;border:1px solid rgba(186,205,229,.08);border-radius:10px;background:#0B1525}
 .deposit-page .deposit-method-card{position:relative;appearance:none;-webkit-appearance:none;min-width:0;min-height:68px;padding:5px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid rgba(186,205,229,.08);border-radius:10px;background:#17263B;color:#EDF2F7;font:600 10px 'Manrope',sans-serif;text-align:center;box-shadow:none;cursor:pointer}
 .deposit-page .deposit-method-card.selected{border:1.5px solid #5ABAD8;background:#142B40;box-shadow:0 0 0 1px rgba(90,186,216,.08)}
 .deposit-page .deposit-method-card:focus-visible{outline:2px solid #5ABAD8;outline-offset:2px}
@@ -313,7 +313,7 @@
 .deposit-page .deposit-method-check{position:absolute;top:3px;right:3px;width:15px;height:15px;border-radius:50%;display:grid;place-items:center;background:#5ABAD8;color:#061522;font-size:9px;font-weight:900}
 @media(min-width:560px){.deposit-page .deposit-method-card{min-height:82px}}
 @media(max-width:390px){.deposit-page .deposit-content{padding:9px 8px 14px}.deposit-page .deposit-panel{padding:11px 9px 12px}.deposit-page .deposit-method-grid{gap:5px;padding:5px}.deposit-page .deposit-method-card{min-height:64px}.deposit-page .deposit-method-mark{height:24px}.deposit-page .deposit-method-name{font-size:9px}}
-@media(max-width:320px){.deposit-page .deposit-method-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.deposit-page .deposit-method-card{min-height:68px}}
+@media(max-width:320px){.deposit-page .deposit-method-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.deposit-page .deposit-method-card{min-height:68px}}
 
 
 /* Explicit opt-in bonus selector: no bonus is the default. */
