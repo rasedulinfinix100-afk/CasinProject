@@ -1,0 +1,225 @@
+# Aviator Game Build Roadmap
+
+- Repository: `rasedulinfinix100-afk/CasinProject`
+- Branch: `main` only
+- Roadmap path: `GameBuildRoadmap/aviator-roadmap.md`
+- Created: 2026-12-10
+- Status: Planning / implementation not started
+- Product target: a high-fidelity Aviator-style crash game, matching the reference game's visual presentation, animation, controls, round flow and player experience as closely as practical, integrated into CasinProject.
+
+> This file is the authoritative, detailed progress record for the Aviator game build. Update it whenever a task is started, changed, tested, blocked or completed. Do not mark a task complete without implementation evidence and a recorded test result.
+
+## 1. Scope and owner-confirmed decisions
+
+- [x] Owner selected a high-fidelity, as-close-as-possible recreation of Aviator's visual design and gameplay flow rather than a loosely inspired generic crash game.
+- [x] Owner requested a dedicated game roadmap so a new ChatGPT conversation can resume work without relying on chat history.
+- [x] Dedicated roadmap location confirmed: `GameBuildRoadmap/aviator-roadmap.md`.
+- [x] The existing root `ROADMAP.md` is to be reserved for project structure, architecture, functions, integrations and technical documentation; day-to-day Aviator task progress belongs here.
+- [ ] Obtain/record reference screenshots or screen recording for exact measurements, responsive states, animations and control details before final visual implementation.
+- [ ] Confirm any game-specific details not yet stated by the owner (bet limits, currency display, round timings, autoplay limits, sound preferences and history depth) before treating them as fixed requirements.
+
+### Fidelity target
+
+The implementation target includes, subject to reference inspection:
+- Main game stage, background, flight path, plane appearance, multiplier presentation and crash effect.
+- Betting panel layout, two bet slots if present in the reference, amount controls, quick amount selection and action-button states.
+- Bet placement, betting countdown, round start, live multiplier, cash out, crash, settlement and next-round transition.
+- Recent-round history, live player/bet feed and responsive mobile/desktop layout where those elements are part of the selected reference.
+- Typography, spacing, colors, borders, icons, button states, micro-interactions and animation timing.
+
+Do not assume an unverified detail is an exact Aviator requirement. Capture it from the reference and record the evidence.
+
+## 2. Project architecture and integration constraints
+
+### Frontend
+- Existing application: Next.js App Router + TypeScript under `app/`.
+- Hosting target: GitHub Pages static export. Server-only Next.js features are unavailable in the deployed frontend; trusted game operations must run through backend services.
+- Shared UI components live in the repository's `components/` structure; keep new components modular and maintain separate files for independently reusable components and styles, following established repository conventions.
+- Existing player design tokens recorded in project documentation: background `#080D18`, card `#151F31`, primary blue `#3563EB`, text/icons `#F5F7FC`, active border `#64748B`, normal border `#29364B`, secondary text `#AAB5C7`. The game reference may require its own game-stage colors; record intentional exceptions rather than silently changing global tokens.
+
+### Supabase and Universal Gaming Bridge
+- Project 1 (Central User System): `fvoufgrczbtjryguyekk`; owns canonical user identity and central wallet/ledger.
+- Project 2 (Gaming): `tvmzoquucfxtqddmftid`; owns gaming infrastructure and game-specific records.
+- Shared Project 2 Bridge function: `universal-gaming-bridge`, contract `1.0.0`; every game must use this same Bridge, not a separate per-game Bridge.
+- Project 2 shared tables: `bridge_games`, `bridge_sessions`, `bridge_operations`.
+- Project 1 isolated game wallet function: `game-wallet-api`; additive support objects include `game_wallet_clients`, `game_wallet_operations`, and `game_wallet_apply_operation`.
+- Game API keys and session tokens must remain server-side; store hashes where specified. Never put game credentials, Bridge session tokens, Supabase service-role keys or other secrets in browser code or static frontend output.
+- The game must not directly access or mutate Project 1 wallet tables or ledger. No shadow wallet or client-side balance authority.
+- Wallet actions must use the approved Bridge/API path with idempotency and authoritative server responses.
+
+### Verified integration status at roadmap creation
+- [x] Shared Universal Gaming Bridge core and Project 1 isolated `game-wallet-api` have been documented as implemented/deployed in the current project records.
+- [x] Project 1 additive migration recorded in repository: `supabase/migrations/20261210065215_game_wallet_api_atomic_v1.sql`.
+- [x] Project 1 terminal-operation guard and Project 2 zero-payout journal migration are present in repository records.
+- [ ] No Aviator game is registered yet in Project 1 `game_wallet_clients` and Project 2 `bridge_games`.
+- [ ] No game-specific credential has been provisioned for Aviator.
+- [ ] No Aviator end-to-end wallet conformance test or live game wallet transaction has been completed.
+- [ ] The Project 2 Bridge source change allowing zero-amount `settlement_credit` is recorded on `main`, but the live Bridge was last recorded as version 7 and still rejects zero payout. Verify deployment status before relying on losing-round zero-payout settlement.
+- [ ] Register the same game UUID/key hash in both projects and enable required scopes only after conformance tests and explicit authorization.
+- [ ] Do not claim real-money readiness until the full registered-game lifecycle and financial reconciliation pass.
+
+## 3. Game lifecycle and functional requirements
+
+The intended round state machine must be explicit, server-authoritative and testable:
+
+1. `WAITING` — round announced; betting is not yet open unless the defined schedule says otherwise.
+2. `BETTING_OPEN` — bets may be submitted until the server deadline.
+3. `RUNNING` — accepted bets are locked; authoritative multiplier advances and eligible players may cash out.
+4. `CRASHED` — server-defined crash point is reached; cash-out is closed.
+5. `SETTLED` — every accepted bet has exactly one terminal outcome and wallet operation result.
+6. `NEXT_ROUND` — previous round is finalized and the next round is scheduled.
+
+The exact state names may be adjusted during implementation, but transitions, deadlines and terminal outcomes must be recorded and validated server-side.
+
+### Core gameplay
+- [ ] Define authoritative round state model and transition rules.
+- [ ] Define server-side crash-point generation and a verifiable fairness design; do not use browser randomness as the source of truth.
+- [ ] Define multiplier calculation, precision, display rounding and crash boundary behavior.
+- [ ] Define server clock/deadline behavior and reconnect/resynchronization rules.
+- [ ] Implement betting window/countdown and lock accepted bets at the server deadline.
+- [ ] Implement one or more bet slots to match the inspected reference; confirm exact count and behavior.
+- [ ] Implement stake entry, quick amount controls, min/max validation and insufficient-funds handling.
+- [ ] Implement manual cash out with server timestamp/order validation.
+- [ ] Implement optional auto cash out only if confirmed in the reference/owner requirements; execute the threshold check server-side.
+- [ ] Ensure a cash-out accepted before crash settles at the authoritative multiplier; reject late or duplicate cash-out.
+- [ ] Ensure a crashed bet loses exactly its stake and creates one terminal settlement record.
+- [ ] Ensure disconnect/reconnect does not duplicate bets, cash-outs or settlements.
+- [ ] Implement recent-round multiplier history from authoritative completed rounds.
+- [ ] Implement live player/bet feed only if included in the approved reference scope.
+- [ ] Implement sound/music controls only after owner confirms the desired behavior and assets.
+
+### Wallet lifecycle
+- [ ] A bet is not shown as accepted until authoritative Bridge debit succeeds.
+- [ ] Use a unique idempotency key and unique external event ID for each operation.
+- [ ] Cash-out/win settlement must reference the originating successful bet debit.
+- [ ] Losing bet must receive exactly one zero-payout terminal settlement, after the live Bridge zero-payout support is verified deployed.
+- [ ] Refund is allowed only for the full original stake and only when the bet is eligible for refund; never refund after settlement.
+- [ ] Handle insufficient funds, duplicate request, timeout, retry, stale session and Bridge/API failure without falsely accepting a bet or win.
+- [ ] Reconcile game round records, Bridge operation journal and Project 1 wallet ledger.
+- [ ] Preserve Deposit Turnover and Promo Bonus Turnover processing through the approved Project 1 API; do not bypass or rewrite existing financial logic.
+- [ ] Complete test-account conformance scenarios before any production enablement.
+
+## 4. Visual and interaction implementation
+
+- [ ] Inspect reference game on mobile and desktop; capture all meaningful UI states.
+- [ ] Create a visual specification: viewport dimensions, layout regions, spacing, typography, color samples, icon sizes and control dimensions.
+- [ ] Build the game page shell and responsive stage.
+- [ ] Build the plane and flight-path animation with stable frame timing.
+- [ ] Synchronize multiplier animation to server state/time rather than local timer authority.
+- [ ] Build crash animation and round transition.
+- [ ] Build betting panel and all button/input states.
+- [ ] Build history and optional live feed.
+- [ ] Add loading, reconnecting, suspended, rejected-bet, cash-out-success, crashed and settlement-pending states.
+- [ ] Compare implementation against reference screenshots at matching viewport sizes and iterate until approved.
+- [ ] Respect reduced-motion preferences without changing game outcome or timing.
+
+## 5. Suggested implementation layout (provisional; confirm against repository conventions)
+
+No game source files have been created yet. Proposed paths are planning placeholders, not existing files.
+
+- `app/Games/Aviator/page.tsx` — game route and page composition.
+- `components/games/aviator/AviatorGame.tsx` — top-level game UI.
+- `components/games/aviator/GameStage.tsx` — stage, plane, multiplier and crash presentation.
+- `components/games/aviator/BettingPanel.tsx` — bet controls and action states.
+- `components/games/aviator/BetSlot.tsx` — reusable bet slot.
+- `components/games/aviator/RecentRounds.tsx` — completed-round history.
+- `components/games/aviator/LiveFeed.tsx` — optional live player feed, if approved.
+- `components/games/aviator/*.css` — isolated component styles following repository convention.
+- `supabase/functions/aviator-game-server/index.ts` — provisional only; decide whether a dedicated game server function is needed after reviewing current backend structure. It must call the shared Bridge and must not duplicate wallet authority.
+- Project 2 game-specific tables/functions — design only after reviewing existing schema and receiving explicit authorization; avoid unnecessary tables or functions.
+
+## 6. Security, correctness and operational rules
+
+- Server is authoritative for round schedule, bet acceptance, crash point, cash-out eligibility, multiplier at cash-out and settlement.
+- Never accept a client-provided multiplier, crash result, wallet balance, payout amount or trusted timestamp as authoritative.
+- Use cryptographically secure server-side randomness and document the fairness/verification protocol before implementation.
+- Make bet debit and terminal settlement idempotent; enforce one terminal outcome per bet.
+- Validate game session, registered game credential, operation scope and player identity through the approved Bridge/API flow.
+- Never expose secret keys or store plaintext game credentials in Git.
+- Do not use direct Project 1 database writes, service-role sharing, admin-adjustment/referral functions or a Project 2 shadow balance.
+- Do not modify existing Project 1 SQL, functions, financial data or configuration outside the already authorized isolated game-wallet adapter scope. Any new Project 1 change requires separate explicit authorization.
+- Project 2 schema, migrations, functions, secrets, deployment and game registration require explicit owner authorization before execution.
+- Avoid unnecessary Supabase log queries and repeated polling. Use minimal, purposeful verification.
+- Do not fabricate financial transactions or claim tests/deployments succeeded without evidence.
+- Work directly on `main`; do not create branches unless the owner changes this instruction.
+- Before each new work session, read root `ROADMAP.md`, this file and the relevant current source files. Update this roadmap at the end of each authorized work batch.
+
+## 7. Testing and acceptance checklist
+
+### Unit and deterministic tests
+- [ ] Round state transition tests.
+- [ ] Multiplier progression and crash-boundary tests.
+- [ ] Bet validation and betting-deadline tests.
+- [ ] Manual/automatic cash-out ordering tests.
+- [ ] Duplicate request and idempotency tests.
+- [ ] Exactly-one-terminal-operation tests.
+- [ ] Fairness proof generation/verification tests.
+
+### Integration tests
+- [ ] Game session creation and closure through Universal Bridge.
+- [ ] Unregistered/disabled game credentials are rejected.
+- [ ] Bet debit succeeds only for a valid registered game/session and sufficient funds.
+- [ ] Cash-out settlement is linked to the correct debit.
+- [ ] Zero-payout losing settlement works against the deployed Bridge.
+- [ ] Full-stake refund works only in allowed states.
+- [ ] Retry, timeout and duplicate delivery do not double-debit or double-credit.
+- [ ] Project 1 ledger, Project 2 operation journal and game records reconcile.
+
+### Browser and deployment tests
+- [ ] Mobile layout and interactions.
+- [ ] Desktop layout and interactions.
+- [ ] Refresh/reconnect during each round state.
+- [ ] Two simultaneous bet slots if confirmed.
+- [ ] Multiple concurrent players and race-condition checks.
+- [ ] GitHub Actions build and static export.
+- [ ] Public game route loads from GitHub Pages nested path/basePath.
+- [ ] Production smoke test with non-financial/demo mode before enabling real-money operations.
+
+### Release gate
+The game is not production-ready until visual/functional acceptance, registered-game conformance, wallet reconciliation, security checks and deployment verification are all complete. A successful frontend build alone is not a release approval.
+
+## 8. Progress snapshot
+
+| Area | Status | Evidence / note |
+|---|---|---|
+| Owner's high-fidelity Aviator target | Confirmed | User confirmed on 2026-12-10 |
+| Dedicated roadmap | Created | This file |
+| Reference capture/specification | Pending | No reference assets captured in this work |
+| Game UI implementation | Not started | No game source files created |
+| Animation implementation | Not started | No game source files created |
+| Game engine | Not started | No Aviator round engine created |
+| Aviator game registration | Pending | No game registered in either project |
+| Wallet conformance | Pending | No Aviator test transaction |
+| Zero-payout Bridge live support | Needs verification/deployment | Main source update exists; live v7 previously lacked it |
+| Browser/E2E testing | Not started | No Aviator tests run |
+| Production release | Blocked / not ready | All implementation and conformance gates remain |
+
+## 9. Work log
+
+### 2026-12-10 — Initial roadmap created
+- Owner confirmed the goal is a high-fidelity, as-close-as-possible Aviator-style crash game.
+- Owner requested `GameBuildRoadmap/aviator-roadmap.md` as the persistent, game-specific progress record for continuity across chats.
+- Clarified that root `ROADMAP.md` is reserved for project structure, architecture, functions and technical documentation; game task progress belongs in this file.
+- Reviewed current root `ROADMAP.md` and `supabase/UNIVERSAL_GAMING_BRIDGE.md` before creating this file.
+- Recorded the existing two-project Bridge/wallet architecture and current game-registration, zero-payout deployment and conformance-test gates.
+- No game source code, SQL, Supabase objects, credentials or deployments were changed as part of roadmap creation.
+
+## 10. Update template for every future task
+
+Copy this block into the Work Log for each meaningful work batch:
+
+```md
+### YYYY-MM-DD — [Task / milestone]
+- Status: [Started / Completed / Blocked]
+- Scope authorized:
+- Files created/changed:
+- Implementation summary:
+- Tests executed:
+- Test results:
+- Commit:
+- Deployment status:
+- Supabase changes (if any; include exact project and migration/function):
+- Known issues / blockers:
+- Remaining work:
+- Next exact step:
+```
