@@ -113,3 +113,7 @@ html[data-theme="dark"][data-theme-scope="player"] .profile-page :is(
 ):focus-visible{
   outline:2px solid #64748B !important;outline-offset:2px !important;
 }
+
+/* Compact Player Profile mobile inset — match Deposit/Withdrawal content padding exactly. */
+.profile-page .profile-content{padding:9px 8px 14px}
+@media(min-width:700px){.profile-page .profile-content{padding:22px 24px 32px}}
