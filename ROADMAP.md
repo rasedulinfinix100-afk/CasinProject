@@ -2542,3 +2542,9 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Commit the Project 2 Universal Bridge source update to allow amount 0 only for `settlement_credit` (main branch source).
 - [ ] Deploy that source update; current live Bridge is still version 7 and rejects zero. Do not claim losing-bet settlement is end-to-end enabled until deployed.
 - [ ] Register an actual game in both projects and run conformance tests. No game or live wallet transaction exists yet.
+
+## Universal Bridge documentation consistency correction (2026-12-10)
+
+- [x] Correct `supabase/UNIVERSAL_GAMING_BRIDGE.md` to reference the actual Project 1 migration filename: `20261210065215_game_wallet_api_atomic_v1.sql`.
+- [x] Mark the pre-`game-wallet-api` Critical Wallet Settlement Gate as **Historical / Superseded**, retain its historical context, and state the current API integration status and remaining game-registration/conformance-test gate.
+- [x] Documentation-only change: no Supabase SQL, database objects, Edge Function source, secrets, or deployments were changed.
