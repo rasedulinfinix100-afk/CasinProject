@@ -3,6 +3,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 
 const BRIDGE_VERSION = "1.0.0";
 const PROJECT1_URL = "https://fvoufgrczbtjryguyekk.supabase.co";
+const PROJECT1_WALLET_API = "https://fvoufgrczbtjryguyekk.supabase.co/functions/v1/game-wallet-api";
 const PROJECT1_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ2b3VmZ3JjemJ0anJ5Z3V5ZWtrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3Mjg5MDIsImV4cCI6MjExMjMwNDkwMn0.OCiTdDtEmVpmDxiaadFCqxJCl_d6GR6jY7a46s76EGU";
 const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info, x-game-key, x-bridge-session",
@@ -96,6 +97,22 @@ Deno.serve(async (req: Request) => {
   const game = await authenticateGame(req);
   if (!game) return json({ error: "INVALID_GAME_CREDENTIAL" }, 401);
 
+  if (action === "wallet_authorize") {
+    const requiredScope = String(body.required_scope ?? "");
+    if (!["bet:debit", "settlement:credit", "refund"].includes(requiredScope) || !hasScope(game, requiredScope)) {
+      return json({ error: "WALLET_SCOPE_DENIED" }, 403);
+    }
+    const session = await authenticateSession(req, game.id);
+    if (!session) return json({ error: "INVALID_OR_EXPIRED_SESSION" }, 401);
+    return json({
+      authorized: true,
+      game_id: game.id,
+      player_user_id: session.player_user_id,
+      session_id: session.id,
+      scope: requiredScope,
+    });
+  }
+
   if (action === "create_session") {
     if (!hasScope(game, "session:create")) return json({ error: "SCOPE_DENIED" }, 403);
     const authHeader = req.headers.get("authorization") ?? "";
@@ -172,15 +189,18 @@ Deno.serve(async (req: Request) => {
   if ((opType === "settlement_credit" || opType === "refund") && !relatedId) {
     return json({ error: "RELATED_BET_OPERATION_REQUIRED" }, 400);
   }
+  let relatedOperation: any = null;
   if (relatedId) {
     const { data: related, error } = await db.from("bridge_operations")
-      .select("id,operation_type,status,game_id,session_id,player_user_id")
+      .select("id,operation_type,status,game_id,session_id,player_user_id,amount,wallet_ledger_reference")
       .eq("id", relatedId).maybeSingle();
     if (error || !related || related.game_id !== game.id || related.session_id !== session.id ||
         related.player_user_id !== session.player_user_id ||
         related.operation_type !== "bet_debit" || related.status !== "succeeded") {
       return json({ error: "RELATED_BET_NOT_SUCCESSFULLY_DEBITED" }, 409);
     }
+    relatedOperation = related;
+    if (!related.wallet_ledger_reference) return json({ error: "RELATED_BET_LEDGER_REFERENCE_MISSING" }, 409);
   }
   const request = {
     operation_type: opType,
@@ -198,35 +218,77 @@ Deno.serve(async (req: Request) => {
     .select("id,request_hash,status,result,created_at")
     .eq("game_id", game.id).eq("idempotency_key", idempotencyKey).maybeSingle();
   if (existingError) return json({ error: "IDEMPOTENCY_LOOKUP_FAILED" }, 500);
+  let operationId: string;
   if (existing) {
     if (!safeEqual(existing.request_hash, requestHash)) {
       return json({ error: "IDEMPOTENCY_KEY_REUSED_WITH_DIFFERENT_PAYLOAD" }, 409);
     }
-    return json({ operation_id: existing.id, status: existing.status, result: existing.result, replayed: true }, 503);
+    if (existing.status === "succeeded") {
+      return json({ operation_id: existing.id, status: existing.status, result: existing.result, replayed: true });
+    }
+    operationId = existing.id;
+    await db.from("bridge_operations").update({ status: "pending", updated_at: new Date().toISOString() })
+      .eq("id", existing.id);
+  } else {
+    const { data: operation, error: insertError } = await db.from("bridge_operations").insert({
+      ...request,
+      request_hash: requestHash,
+      status: "pending",
+      result: {},
+    }).select("id,status,created_at").single();
+    if (insertError) {
+      if (insertError.code === "23505") {
+        return json({ error: "DUPLICATE_EVENT_OR_IDEMPOTENCY_CONFLICT" }, 409);
+      }
+      return json({ error: "OPERATION_RECORD_FAILED" }, 500);
+    }
+    operationId = operation.id;
   }
 
-  const blockedResult = {
-    code: "WALLET_INTERFACE_UNAVAILABLE",
-    message: "The central Project 1 wallet has no approved atomic gaming debit/credit API. No funds were moved.",
-    retryable_after_adapter: true,
+  const gameKey = req.headers.get("x-game-key") ?? "";
+  const bridgeSession = req.headers.get("x-bridge-session") ?? "";
+  const walletRequest = {
+    action: "apply_operation",
+    game_id: game.id,
+    operation_type: opType,
+    amount: amount.toFixed(2),
+    idempotency_key: idempotencyKey,
+    external_event_id: externalEventId,
+    related_bet_ledger_id: relatedOperation?.wallet_ledger_reference ?? null,
   };
-  const { data: operation, error: insertError } = await db.from("bridge_operations").insert({
-    ...request,
-    request_hash: requestHash,
-    status: "blocked_wallet_unavailable",
-    result: blockedResult,
-  }).select("id,status,created_at").single();
-  if (insertError) {
-    if (insertError.code === "23505") {
-      const { data: raced } = await db.from("bridge_operations")
-        .select("id,request_hash,status,result").eq("game_id", game.id)
-        .eq("idempotency_key", idempotencyKey).maybeSingle();
-      if (raced && safeEqual(raced.request_hash, requestHash)) {
-        return json({ operation_id: raced.id, status: raced.status, result: raced.result, replayed: true }, 503);
-      }
-      return json({ error: "DUPLICATE_EVENT_OR_IDEMPOTENCY_CONFLICT" }, 409);
-    }
-    return json({ error: "OPERATION_RECORD_FAILED" }, 500);
+  let walletResponse: Response;
+  try {
+    walletResponse = await fetch(PROJECT1_WALLET_API, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": PROJECT1_ANON_KEY,
+        "x-game-key": gameKey,
+        "x-bridge-session": bridgeSession,
+      },
+      body: JSON.stringify(walletRequest),
+    });
+  } catch {
+    const unavailable = { code: "WALLET_API_UNAVAILABLE", message: "Central wallet API could not be reached; operation remains pending and no success is reported." };
+    await db.from("bridge_operations").update({ status: "pending", result: unavailable, updated_at: new Date().toISOString() }).eq("id", operationId);
+    return json({ operation_id: operationId, status: "pending", result: unavailable }, 503);
   }
-  return json({ operation_id: operation.id, status: operation.status, result: blockedResult, replayed: false }, 503);
+  const walletPayload = await walletResponse.json().catch(() => ({ error: "INVALID_WALLET_API_RESPONSE" }));
+  if (!walletResponse.ok || !walletPayload?.operation?.success) {
+    const failure = { code: walletPayload?.error ?? "WALLET_OPERATION_FAILED", details: walletPayload };
+    await db.from("bridge_operations").update({ status: "pending", result: failure, updated_at: new Date().toISOString() }).eq("id", operationId);
+    return json({ operation_id: operationId, status: "pending", result: failure }, walletResponse.status >= 400 ? walletResponse.status : 503);
+  }
+
+  const walletOperation = walletPayload.operation;
+  const { error: updateError } = await db.from("bridge_operations").update({
+    status: "succeeded",
+    wallet_ledger_reference: walletOperation.ledger_id ?? null,
+    result: walletOperation,
+    updated_at: new Date().toISOString(),
+  }).eq("id", operationId);
+  if (updateError) {
+    return json({ operation_id: operationId, status: "pending", error: "BRIDGE_OPERATION_FINALIZE_FAILED" }, 503);
+  }
+  return json({ operation_id: operationId, status: "succeeded", result: walletOperation, replayed: Boolean(existing) });
 });
