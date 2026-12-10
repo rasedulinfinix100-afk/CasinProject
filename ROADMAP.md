@@ -1742,3 +1742,10 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Production build and static export verification.
 - [ ] Visual test every Player and Admin route in Android Chrome at mobile widths; refine any remaining hard-coded component styles that do not switch cleanly.
 - [ ] Verify persistence after refresh and independent preference behavior across Player/Admin routes.
+
+
+## Profile Settings Layout Refinement — 2026-12-10
+- [x] Move the independent Player Display Mode control into its own settings card immediately below the Do Not Disturb card.
+- [x] Remove hyperlink underlines from the Transactions and Referral shortcut tiles while preserving their navigation targets and click behavior.
+- [ ] Verify production build and Android Chrome rendering after deployment.
+- [x] Presentation-only update; authentication, wallet, transaction, referral and financial behavior unchanged.
