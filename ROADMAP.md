@@ -2150,3 +2150,11 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Keep duplicate claims as backend-rejected outcomes; do not display a bonus amount or success celebration.
 - [x] Allow dismissal by tapping outside the modal or the “Got it” button; support reduced-motion preferences.
 - [ ] Verify duplicate-claim modal on Android Chrome after Pages deployment.
+
+
+## Promo Bonus Invalid-Code Validation UX (2026-12-10)
+- [x] Expected Promo Code validation failures are now returned by `promo-bonus-api` as structured HTTP 200 outcomes with stable `error_code` values, rather than exposing the generic Supabase non-2xx transport message.
+- [x] Unknown/malformed codes show a centered smooth “Invalid Promo Code” modal with clear guidance; duplicate, disabled, expired, not-yet-active and claim-limit outcomes use the same friendly notice-modal pattern with specific wording.
+- [x] Re-deployed only the isolated `promo-bonus-api` Edge Function as version 2. No existing Deposit, Withdrawal, Referral, Auth or wallet functions were redeployed or changed.
+- [ ] Verify invalid alphabetic code and numeric code on Android Chrome; confirm the modal appears and no wallet credit is created.
+- [ ] Verify valid, duplicate, expired and disabled Promo Code outcomes remain correct after deployment.
