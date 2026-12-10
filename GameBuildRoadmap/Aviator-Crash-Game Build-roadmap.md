@@ -746,3 +746,15 @@ Copy this block into the Work Log for each meaningful work batch:
 - [ ] Verify GitHub Actions Build and Deploy for the prompt implementation.
 - [ ] Owner Android screenshot review required for final pixel/spacing refinement; no claim of exact pixel identity before that comparison.
 - **Backend boundary:** no Supabase query, SQL, Edge Function, wallet, Bridge or financial logic changed.
+
+## Second owner screenshot comparison and mobile proportion refinement — 2026-12-10
+
+- Compared the newly deployed first screenshot against the supplied reference screenshot (second image).
+- Confirmed the first pass still had an oversized game stage, oversized vertical bet cards, an undersized action-button column, and header/history proportions that did not match the reference.
+- [x] Reduced mobile header, history and game-stage heights.
+- [x] Changed bet control proportions so the stake/preset column is narrower and the green action-button column is wider, matching the reference's right-dominant action layout.
+- [x] Tightened Bet/Auto tabs, amount control and two-by-two preset buttons.
+- [x] Reduced vertical padding and card gaps to bring both betting cards and the bets feed into the mobile viewport sooner.
+- [x] Strengthened the dark radial-ray stage background and retained the red flight path/aircraft.
+- [ ] Verify the new proportions in a fresh Android screenshot after successful deployment.
+- **Status:** CSS implementation committed; deployment and owner-side visual confirmation pending.
