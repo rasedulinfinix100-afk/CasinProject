@@ -1594,3 +1594,155 @@ html[data-theme-scope="player"] :is(
   .deposit-page .deposit-method-mark,.withdraw-page .deposit-method-mark,
   .deposit-page .deposit-method-mark img,.withdraw-page .deposit-method-mark img
 ) { background-color: #FFFFFF !important; }
+
+
+/* FINAL PLAYER PALETTE — Midnight Royale (approved 2026-12-10). */
+/* Central Player-only visual override. Admin scope is intentionally untouched. */
+html[data-theme-scope="player"] {
+  --or-bg: #080D18;
+  --or-surface: #151F31;
+  --or-raised: #151F31;
+  --or-soft: #0D1726;
+  --or-border: #29364B;
+  --or-border-strong: #64748B;
+  --or-text: #F5F7FC;
+  --or-muted: #AAB5C7;
+  --or-subtle: #AAB5C7;
+  --or-blue: #3563EB;
+  --or-blue-hover: #2854D8;
+  --or-success: #F5F7FC;
+  --or-danger: #F5F7FC;
+  --or-warning: #AAB5C7;
+
+  --bg: var(--or-bg);
+  --panel: var(--or-surface);
+  --panel2: var(--or-raised);
+  --panel3: var(--or-soft);
+  --surface: var(--or-surface);
+  --accent: var(--or-blue);
+  --accent2: var(--or-blue);
+  --accent-strong: var(--or-blue);
+  --accent-deep: var(--or-blue-hover);
+  --muted: var(--or-muted);
+  --text: var(--or-text);
+
+  --cp-bg: var(--or-bg);
+  --cp-surface: var(--or-surface);
+  --cp-surface-raised: var(--or-raised);
+  --cp-surface-soft: var(--or-soft);
+  --cp-border: var(--or-border);
+  --cp-border-strong: var(--or-border-strong);
+  --cp-text: var(--or-text);
+  --cp-muted: var(--or-muted);
+  --cp-subtle: var(--or-subtle);
+  --cp-accent: var(--or-blue);
+  --cp-accent-bright: var(--or-text);
+  --cp-accent-deep: var(--or-blue-hover);
+}
+html[data-theme-scope="player"] :is(
+  body,.landing-page,.profile-page,.transactions-page,.referral-page,
+  .notice-page,.submit-details-page,.deposit-page,.withdraw-page,
+  .turnover-page,.auth-page,.not-found-page
+) {
+  background: var(--or-bg) !important;
+  color: var(--or-text) !important;
+}
+html[data-theme-scope="player"] :is(
+  .auth-card,.not-found-card,.profile-card,.profile-panel,.wallet-card,
+  .deposit-card,.withdraw-card,.turnover-card,.transactions-list,
+  .notice-card,.notice-toolbar,.referral-panel,.referral-balance-card,
+  .details-card,.details-value-field,.settings-card,.account-card,
+  .deposit-panel,.deposit-instructions,.deposit-history,.turnover-intro,
+  .logout-dialog,.password-dialog,.user-modal,.level-card,.wallet-actions
+) {
+  background: var(--or-surface) !important;
+  border-color: var(--or-border) !important;
+  color: var(--or-text) !important;
+}
+html[data-theme-scope="player"] :is(
+  .deposit-method-grid,.deposit-method-card,.withdraw-page .deposit-method-card,
+  .deposit-presets button,.withdraw-presets button,.transactions-tabs button,
+  .turnover-summary > div,.user-filter-row button,.display-mode-options,
+  .deposit-amount-field,.deposit-extra-field input,.auth-form input,
+  .phone-field,.referral-link-field,.details-form input,.details-form textarea,
+  .password-dialog-input
+) {
+  background-color: var(--or-soft) !important;
+  border-color: var(--or-border) !important;
+  color: var(--or-text) !important;
+}
+html[data-theme-scope="player"] :is(
+  h1,h2,h3,h4,h5,h6,p,label,strong,b,legend,
+  .player-identity strong,.wallet-title,.settings-row-title,
+  .transactions-heading h2,.transactions-list-head h3,
+  .transaction-title-row > strong,.referral-header h1,
+  .referral-panel h2,.notice-title b,.deposit-topbar h1,
+  .transactions-topbar h1,.profile-topbar h1,.turnover-top h1
+) { color: var(--or-text) !important; }
+html[data-theme-scope="player"] :is(
+  small,time,figcaption,.player-identity span,.settings-row-detail,
+  .details-value-label,.details-privacy-note,.transactions-heading p,
+  .transaction-main p,.transaction-main time,.referral-header p,
+  .referral-muted,.notice-body time,.turnover-intro p,
+  .deposit-amount-help,.deposit-guidelines,.deposit-history > p
+) { color: var(--or-muted) !important; }
+
+/* All Player icons use Soft White; no blue/gold/cyan icon treatment. */
+html[data-theme-scope="player"] :is(svg,.icon,[class*="icon"],[class*="Icon"]) {
+  color: var(--or-text);
+}
+html[data-theme-scope="player"] :is(
+  .button-primary,.button-submit,.button-small,.deposit-submit,
+  .referral-primary,.details-submit,.turnover-state button,
+  .transactions-error button,.not-found-home,.logout-confirm,
+  .password-save,.wallet-action-primary,.bonus-modal-done,
+  .referral-link-field button
+) {
+  background: var(--or-blue) !important;
+  border-color: var(--or-blue) !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+html[data-theme-scope="player"] :is(
+  .button-primary,.button-submit,.button-small,.deposit-submit,
+  .referral-primary,.details-submit,.turnover-state button,
+  .transactions-error button,.not-found-home,.logout-confirm,
+  .password-save,.wallet-action-primary,.bonus-modal-done,
+  .referral-link-field button
+):is(:hover,:focus-visible) {
+  background: var(--or-blue-hover) !important;
+  border-color: var(--or-blue-hover) !important;
+  color: #FFFFFF !important;
+}
+
+/* Quiet selection state: slate border, not bright white or blue. */
+html[data-theme-scope="player"] :is(
+  .deposit-method-card.selected,.withdraw-page .deposit-method-card.selected,
+  .deposit-presets button.active,.withdraw-presets button.active,
+  .transactions-tabs button.active,.display-mode-options button.active,
+  .selectable-card.selected,[aria-pressed="true"]
+) {
+  border-color: #64748B !important;
+  box-shadow: none !important;
+}
+html[data-theme-scope="player"] :is(
+  .deposit-method-card.selected,.withdraw-page .deposit-method-card.selected,
+  .deposit-presets button.active,.withdraw-presets button.active,
+  .transactions-tabs button.active,.display-mode-options button.active
+) { color: var(--or-text) !important; }
+html[data-theme-scope="player"] :is(
+  input,textarea,select,.phone-field,.deposit-amount-field
+):focus,
+html[data-theme-scope="player"] :is(input,textarea,select):focus-visible {
+  border-color: #64748B !important;
+  outline-color: rgba(100,116,139,.35) !important;
+  box-shadow: 0 0 0 2px rgba(100,116,139,.12) !important;
+}
+html[data-theme-scope="player"] :is(input,textarea,select)::placeholder {
+  color: var(--or-muted) !important;
+}
+html[data-theme-scope="player"] :is(
+  .deposit-method-mark,.deposit-method-mark img,
+  .withdraw-page .deposit-method-mark,.withdraw-page .deposit-method-mark img,
+  .transaction-method-logo
+) { background: #FFFFFF !important; }
