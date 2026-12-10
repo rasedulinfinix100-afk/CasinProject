@@ -69,10 +69,6 @@ export default function SiteHeader() {
           <Link className="button button-primary button-small" href="/User/Account/signup/">{t('Sign up')}</Link>
         ) : <span className="header-loading" aria-hidden="true"/>}
       </div>
-    </header>
-  );
-}
-
       <style jsx global>{`
         html[data-theme-scope="player"] .site-header {
           background: rgba(8, 13, 24, .96) !important;
@@ -125,3 +121,6 @@ export default function SiteHeader() {
           html[data-theme-scope="player"] .site-header .header-balance strong { font-size: 14px; }
         }
       `}</style>
+    </header>
+  );
+}
