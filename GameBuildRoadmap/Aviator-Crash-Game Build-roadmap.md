@@ -803,3 +803,13 @@ Copy this block into the Work Log for each meaningful work batch:
 - [ ] Run static build/type checks and verify GitHub Pages Build + Deploy.
 - [ ] Owner must review a fresh live Android recording/screenshot to confirm trail-to-aircraft alignment and the smooth late-flight oscillation. Source implementation alone is not visual QA.
 - **Safety boundary:** visual/demo simulation only. No Supabase queries, SQL, Edge Functions, Bridge registration, real-money or wallet changes.
+
+## Owner reference screenshot — smooth curved flight trail refinement (2026-12-10)
+
+- [x] Refine the trajectory from a near-linear climb to a smooth concave-up arc: shallow near take-off, progressively steeper toward the upper-right, matching the latest owner reference screenshot.
+- [x] Keep the red trail generated from sampled points and anchored to the aircraft endpoint so it continuously follows behind the aircraft.
+- [x] Retain the stronger crimson trail and shaded red area fill.
+- [x] Keep only a restrained, gradually introduced vertical wave near the right side; avoid abrupt or jittery aircraft movement.
+- [x] Preserve multiplier, crash threshold/timing, bet, cashout and demo-credit logic.
+- [ ] Verify Build and Deploy and inspect a fresh owner Android recording for visual alignment and smoothness.
+- **Scope:** demo flight visualization only; no Supabase, SQL, Edge Function, Bridge, wallet or real-money changes.
