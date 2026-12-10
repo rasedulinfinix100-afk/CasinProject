@@ -1746,3 +1746,26 @@ html[data-theme-scope="player"] :is(
   .withdraw-page .deposit-method-mark,.withdraw-page .deposit-method-mark img,
   .transaction-method-logo
 ) { background: #FFFFFF !important; }
+
+
+/* Transactions — enforce approved Midnight Royale roles over legacy global theme rules.
+   Higher-specificity Player Dark selectors intentionally override the legacy !important theme map. */
+html[data-theme="dark"][data-theme-scope="player"] .transactions-page .transactions-heading .transactions-kicker{
+  color:#AAB5C7 !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .transactions-page .transactions-topbar .transactions-back{
+  color:#F5F7FC !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .transactions-page .transactions-tabs > button.active,
+html[data-theme="dark"][data-theme-scope="player"] .transactions-page .transactions-tabs > button[aria-selected="true"]{
+  background:#151F31 !important;
+  color:#F5F7FC !important;
+  border:1.5px solid #64748B !important;
+  box-shadow:none !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .transactions-page .transactions-tabs > button:not(.active):not([aria-selected="true"]){
+  background:#151F31 !important;
+  color:#AAB5C7 !important;
+  border:1px solid #29364B !important;
+  box-shadow:none !important;
+}
