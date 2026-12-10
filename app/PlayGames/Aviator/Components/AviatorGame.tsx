@@ -61,7 +61,6 @@ export default function AviatorGame() {
     if(!selected||selected.status==='active'||selected.status==='queued'||selected.amount>demoCredits)return;
     setDemoCredits(value=>value-selected.amount);
     setSlots(current=>current.map(slot=>slot.id===id?{...slot,status:phase==='waiting'?'queued':phase==='flying'?'active':'ready'}:slot));
-    if(phase==='crashed')setToast('Next round is starting soon. Your demo bet was not placed.');
   };
   const cashout=(id:1|2)=>{
     const selected=slots.find(slot=>slot.id===id);
