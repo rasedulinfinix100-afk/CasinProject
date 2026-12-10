@@ -13,15 +13,16 @@ export default function GameStage({ phase, multiplier, countdown, crashAt }: Pro
       {phase === 'flying' && <>
         <div className="stage-multiplier">{multiplier.toFixed(2)}<span>x</span></div>
         <svg className="flight-svg" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
-          <defs><linearGradient id="flightFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#f04452" stopOpacity=".34"/><stop offset="100%" stopColor="#f04452" stopOpacity="0"/></linearGradient></defs>
+          <defs><linearGradient id="flightFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#e51f35" stopOpacity=".42"/><stop offset="100%" stopColor="#e51f35" stopOpacity="0"/></linearGradient></defs>
           <path d={`M 25 475 Q 240 470 390 390 T ${Math.max(160, progress*8.1)} ${Math.max(55, 460-progress*3.5)} L ${Math.max(160, progress*8.1)} 500 L 25 500 Z`} fill="url(#flightFill)"/>
-          <path d={`M 25 475 Q 240 470 390 390 T ${Math.max(160, progress*8.1)} ${Math.max(55, 460-progress*3.5)}`} fill="none" stroke="#f04452" strokeWidth="5" strokeLinecap="round"/>
+          <path d={`M 25 475 Q 240 470 390 390 T ${Math.max(160, progress*8.1)} ${Math.max(55, 460-progress*3.5)}`} fill="none" stroke="#e51f35" strokeWidth="5" strokeLinecap="round"/>
         </svg>
         <div className="stage-plane" style={{ left: `${Math.min(83, 8+progress*.76)}%`, bottom: `${Math.min(78, 9+progress*.67)}%` }}><img src={planeSrc} alt="Aviator aircraft" draggable="false"/></div>
         <div className="stage-flight-caption">THE FLIGHT IS LIVE</div>
       </>}
       {phase === 'crashed' && <div className="stage-result"><strong>FLEW AWAY!</strong><b>{crashAt.toFixed(2)}x</b><span>Round finished</span></div>}
       <div className="stage-live"><i /> DEMO ROUND</div>
+      <div className="stage-players"><span className="stage-avatars"><i>A</i><i>R</i><i>M</i></span><b>1,333</b></div>
     </section>
   );
 }
