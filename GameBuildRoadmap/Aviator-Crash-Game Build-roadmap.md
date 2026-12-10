@@ -867,3 +867,14 @@ Copy this block into the Work Log for each meaningful work batch:
 - [ ] Verify GitHub Actions Build and Deploy.
 - [ ] Owner Android visual review pending.
 - **Scope:** CSS presentation only; no game round, crash, bet, cashout, Supabase, SQL, Edge Function, Bridge or wallet logic changed.
+
+
+## Owner feedback correction — recolor the original radial rays (2026-12-10)
+
+- [x] Remove the previous rotating multicolor halo overlay; it did not match the requested visual effect.
+- [x] Recolor the original alternating radial ray bands directly in the existing stage pseudo-element: the bright ray bands use a vivid color and the dark bands use a separate deep color.
+- [x] Animate the ray layer's hue while flying, preserving the radial geometry and alternating bright/dark contrast; no added halo layer or radial light bloom.
+- [x] Restore the original monochrome ray styling outside the flying phase (waiting and crashed).
+- [ ] Verify GitHub Actions Build and Deploy.
+- [ ] Owner Android visual review pending for the exact brightness/sequence effect.
+- **Scope:** CSS presentation only; no round/crash/bet/cashout logic or Supabase/SQL/Edge Function/Bridge/wallet changes.
