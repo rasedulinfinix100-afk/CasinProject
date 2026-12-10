@@ -386,7 +386,7 @@ The game is not production-ready until visual/functional acceptance, registered-
 | Owner's high-fidelity Aviator target | Confirmed | User confirmed on 2026-12-10 |
 | Dedicated roadmap | Created | This file |
 | Reference capture/specification | In progress | Two mobile clips and one 34.67s desktop guide reviewed; desktop layout and tutorial flow recorded; exact countdown and Auto configuration remain pending |
-| Game UI implementation | Initial demo UI implemented | Route and separate components created under the owner-confirmed `app/PlayGames/Aviator/Components/` folder; browser/build verification pending |
+| Game UI implementation | Initial demo UI implemented and deployed | Route and separate components created under the owner-confirmed `app/PlayGames/Aviator/Components/` folder; GitHub Actions build/deploy passed in run #1037; independent browser smoke test pending |
 | Animation implementation | Initial demo animation implemented | Local simulated multiplier and SVG flight path; not server-authoritative and not production gameplay |
 | Game engine | Not started | No Aviator round engine created |
 | Aviator game registration | Pending | No game registered in either project |
@@ -567,8 +567,8 @@ Copy this block into the Work Log for each meaningful work batch:
 ### Verification boundary
 
 - Source changes are committed to `main`.
-- GitHub Actions build/deploy and public-page smoke test are pending for these refinement commits.
-- Visual animation quality and responsive behavior still require a fresh browser check on the deployed page.
+- Historical note at the time of this refinement entry: GitHub Actions build/deploy and public-page smoke test were pending.
+- Superseded by the later run #1037 verification entry below: GitHub Actions build/deploy have now passed; visual animation quality and responsive behavior still require a fresh browser check on the deployed page.
 - These changes do not make Aviator a real-money or server-authoritative game.
 
 
