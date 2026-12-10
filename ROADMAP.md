@@ -2616,3 +2616,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Slow the continuous hue cycle to 12 seconds for a gentler change.
 - [ ] Verify latest GitHub Actions Build and Deploy and owner Android visual review.
 - **Scope:** frontend CSS presentation only; no game or backend/financial logic changed.
+
+
+## Aviator radial-ray opacity and brightness refinement (2026-12-10)
+
+- Fixed the flying radial-ray color opacity at 6% for all colors in the hue cycle.
+- Removed saturation/brightness filter animation; only hue changes, preventing intentional darkening/brightening during flight.
+- Retained the 1.8-second fade between flight color and monochrome waiting/crash appearance.
+- Detailed implementation and pending Android visual verification are recorded in `GameBuildRoadmap/Aviator-Crash-Game Build-roadmap.md`.
+- CSS-only change; no gameplay, Supabase, SQL, Edge Functions, Bridge, wallet or financial logic changed.
