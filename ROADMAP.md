@@ -1907,3 +1907,14 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] No Supabase project, SQL, schema, RLS, Edge Function, referral commission, transfer, wallet, turnover or financial logic was changed.
 - [x] Re-fetch the committed Referral stylesheet and roadmap from `main` to verify the source updates.
 - [ ] Run production build/static export and verify Referral on Android Chrome in Player Dark and Light modes, including blocked/error/notice states, transfer controls and mobile widths; then confirm GitHub Pages deployment.
+
+
+## Player Deposit — Midnight Royale Palette Alignment (2026-12-10)
+- [x] Update only `components/wallet/DepositPage.css` with the approved Player Dark Mode palette: background `#080D18`, card surface `#151F31`, primary blue `#3563EB`, text/icons `#F5F7FC`, active/focus border `#64748B`, normal border `#29364B`, and secondary text `#AAB5C7`.
+- [x] Align Deposit page background/top bar, wallet balance, payment-method grid and selected cards, amount field, presets/No Bonus selection, bonus details, submit action, guidelines, protection notice, secure-payment/full-screen modal, receiver details, language toggle, transaction-reference field, loading/preparing/success states and focus treatment.
+- [x] Preserve white backgrounds behind official payment-method logo artwork.
+- [x] Scope new rules to `html[data-theme="dark"][data-theme-scope="player"]`; preserve Player Light Mode and the separate Admin theme.
+- [x] Preserve `DepositPage.tsx` and all existing behavior: auth/session checks, wallet cache and balance/config reads, method selection, amount/bonus calculations, receiver copy, transaction-reference validation/duplicate check, deposit submission, idempotency, verification modal and navigation.
+- [x] No Supabase project, SQL, schema, RLS, Edge Function, wallet balance, deposit processing, withdrawal, bonus, turnover or financial logic was changed.
+- [x] Re-fetch the committed Deposit stylesheet and roadmap from `main` to verify the source updates.
+- [ ] Run production build/static export and verify Deposit on Android Chrome in Player Dark and Light modes, including payment-method selection/logo plates, amount presets, bonus modal, secure-payment modal, validation/error/success states and mobile widths; then confirm GitHub Pages deployment.
