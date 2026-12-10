@@ -813,3 +813,21 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Preserve multiplier, crash threshold/timing, bet, cashout and demo-credit logic.
 - [ ] Verify Build and Deploy and inspect a fresh owner Android recording for visual alignment and smoothness.
 - **Scope:** demo flight visualization only; no Supabase, SQL, Edge Function, Bridge, wallet or real-money changes.
+
+## Owner report — faster flight and continuous motion diagnosis/correction (2026-12-10)
+
+### Root cause found in the existing implementation
+- The game loop advanced the multiplier and aircraft position only once every 250 ms, so the visual path and plane were updated in visible steps rather than a continuous flow.
+- The plane also had a separate 1.15-second `aviator-plane-float` keyframe animation that changed `margin-bottom`, while React simultaneously changed its inline `bottom` position. This competing vertical motion could look like repeated bumps/jolts.
+- A 250 ms linear CSS position transition was layered over the same periodic position updates, creating a stop/start cadence instead of one continuous movement.
+
+### Changes applied
+- [x] Increase the flying update cadence from 250 ms to 16 ms (approximately 60 visual updates per second under normal foreground browser scheduling).
+- [x] Increase the multiplier growth rate by 2x while preserving the existing exponential growth model: exponent changed from 24 per 250 ms to 3.072 per 16 ms. This intentionally makes each round progress faster; crash threshold generation and crash comparison remain unchanged.
+- [x] Remove the aircraft's independent bobbing keyframe and CSS position transition so there is one authoritative position source: the sampled flight path and live game-loop progress.
+- [x] Keep the plane and trail endpoint calculated from the same flight coordinate on every update.
+- [x] Reduce the red trajectory outline stroke from 6 to 3.6 SVG units; preserve the existing curved path and red area fill.
+- [x] Preserve betting, cashout, demo credit accounting, crash threshold/history and waiting/crashed phase behavior.
+- [ ] Verify GitHub Actions Build and Deploy.
+- [ ] Owner must review a new Android recording to confirm speed, smoothness and aircraft/trail alignment under real device rendering. 60 updates/second is the intended foreground cadence, not a guarantee under mobile browser throttling.
+- **Safety boundary:** local demo visual/game loop only. No Supabase, SQL, Edge Function, Bridge, wallet or real-money operations changed.
