@@ -1866,3 +1866,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - Inspect Admin routes separately in Admin Dark and Light modes to confirm the Admin palette remains unchanged.
 - Specifically verify payment method tiles/logos, selected states, disabled states, modal surfaces, status colors, form contrast, and compact layout at mobile width.
 - Visual browser verification is not claimed by this source audit alone.
+
+
+## Final Player Palette Update — Midnight Royale (2026-12-10)
+- Approved Player palette: background `#080D18`, surface/card `#151F31`, primary action `#3563EB`, text and all icons `#F5F7FC`, selected/focus border `#64748B`, normal border `#29364B`, secondary text `#AAB5C7`.
+- Applied a final Player-scope cascade in `styles/global.css` so shared legacy tokens and common Player surfaces/actions/selections resolve to the approved palette.
+- Admin theme scope is intentionally excluded. Payment-method logo backgrounds remain white.
+- This is a centralized stylesheet override, not a claim that every individual component stylesheet or TSX file has been individually rewritten. The previous review covered 28 CSS stylesheets and representative TSX components; a complete repository-wide TSX audit still needs a reliable full file-tree inventory and per-file review.
+- No Supabase project, SQL, Edge Function, wallet, deposit, withdrawal, turnover, or financial logic was changed.
+- Build/deploy and live visual verification remain pending.
