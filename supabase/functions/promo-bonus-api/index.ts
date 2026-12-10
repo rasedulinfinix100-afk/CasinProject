@@ -88,9 +88,32 @@ Deno.serve(async (req: Request) => {
         p_idempotency_key: key,
       });
       if (error) {
-        const message = error.message || "Promo Code claim failed";
-        const status = error.code === "42501" ? 403 : error.code === "P0002" ? 404 : 400;
-        return reply({ error: message }, status, origin);
+        const rawMessage = error.message || "Promo Code claim failed";
+        const lowerMessage = rawMessage.toLowerCase();
+        // Expected Promo Code validation failures are normal claim outcomes, not transport/server errors.
+        // Return HTTP 200 with a stable error code so the Player UI can show a friendly modal.
+        let errorCode = "CLAIM_REJECTED";
+        let message = "We could not claim this Promo Code. Please try again.";
+        if (error.code === "P0002" || lowerMessage.includes("promo code is invalid")) {
+          errorCode = "INVALID_PROMO_CODE";
+          message = "Invalid Promo Code. Please check the code and try again.";
+        } else if (lowerMessage.includes("already") && lowerMessage.includes("claim")) {
+          errorCode = "ALREADY_CLAIMED";
+          message = "You have already claimed this Promo Code.";
+        } else if (lowerMessage.includes("disabled")) {
+          errorCode = "PROMO_CODE_DISABLED";
+          message = "This Promo Code is currently unavailable.";
+        } else if (lowerMessage.includes("expired")) {
+          errorCode = "PROMO_CODE_EXPIRED";
+          message = "This Promo Code has expired.";
+        } else if (lowerMessage.includes("not active yet")) {
+          errorCode = "PROMO_CODE_NOT_STARTED";
+          message = "This Promo Code is not active yet.";
+        } else if (lowerMessage.includes("claim limit")) {
+          errorCode = "PROMO_CODE_LIMIT_REACHED";
+          message = "This Promo Code has reached its claim limit.";
+        }
+        return reply({ error_code: errorCode, error: message, claimed: false }, 200, origin);
       }
       return reply(data, 200, origin);
     }
