@@ -455,3 +455,176 @@ html[data-theme="light"] .logout-dialog h2,html[data-theme="light"] .withdraw-re
 html[data-theme="light"] .admin-display-mode strong,html[data-theme="light"] .display-mode-setting-copy strong{color:#172638!important}
 html[data-theme="light"] .admin-display-mode small,html[data-theme="light"] .display-mode-setting-copy small{color:#64788D!important}
 @media(prefers-reduced-motion:no-preference){body,:is(.admin-shell,.profile-page,.settings-group,.admin-sidebar,.admin-topbar){transition:background-color .2s ease,color .2s ease}}
+
+
+/* LIGHT MODE ACCESSIBILITY PASS — explicitly override legacy page-level colors. */
+html[data-theme="light"][data-theme-scope="player"]{
+ --bg:#F1F5F9;--surface:#FFFFFF;--text:#172638;
+}
+html[data-theme="light"] .profile-page,
+html[data-theme="light"] .transactions-page,
+html[data-theme="light"] .referral-page,
+html[data-theme="light"] .deposit-page,
+html[data-theme="light"] .withdraw-page,
+html[data-theme="light"] .submit-details-page,
+html[data-theme="light"] .notice-page{
+ background:#F1F5F9!important;color:#172638!important;
+}
+html[data-theme="light"] .player-card,
+html[data-theme="light"] .level-card,
+html[data-theme="light"] .wallet-actions,
+html[data-theme="light"] .account-shortcuts,
+html[data-theme="light"] .settings-group,
+html[data-theme="light"] .transactions-list,
+html[data-theme="light"] .referral-panel,
+html[data-theme="light"] .details-card{
+ background:#FFFFFF!important;border:1px solid #D8E1EA!important;color:#172638!important;
+ box-shadow:0 4px 16px rgba(23,38,56,.055)!important;
+}
+html[data-theme="light"] .player-identity strong,
+html[data-theme="light"] .wallet-overview>strong,
+html[data-theme="light"] .wallet-title,
+html[data-theme="light"] .account-shortcut,
+html[data-theme="light"] .transactions-topbar h1,
+html[data-theme="light"] .transactions-heading h2,
+html[data-theme="light"] .transactions-list-head h3,
+html[data-theme="light"] .transaction-title-row>strong,
+html[data-theme="light"] .transaction-main p,
+html[data-theme="light"] .referral-header h1,
+html[data-theme="light"] .referral-panel h2,
+html[data-theme="light"] .referral-section-title h2,
+html[data-theme="light"] .referral-rate-row,
+html[data-theme="light"] .referral-history-row,
+html[data-theme="light"] .deposit-topbar h1,
+html[data-theme="light"] .withdraw-page .deposit-topbar h1,
+html[data-theme="light"] .deposit-section-label,
+html[data-theme="light"] .deposit-amount-heading,
+html[data-theme="light"] .deposit-guidelines,
+html[data-theme="light"] .deposit-notice,
+html[data-theme="light"] .deposit-content,
+html[data-theme="light"] .details-heading h2{
+ color:#172638!important;
+}
+html[data-theme="light"] .player-identity span,
+html[data-theme="light"] .player-chevron,
+html[data-theme="light"] .wallet-title,
+html[data-theme="light"] .transactions-heading p,
+html[data-theme="light"] .transactions-list-head>span,
+html[data-theme="light"] .transaction-main time,
+html[data-theme="light"] .transaction-reference,
+html[data-theme="light"] .transaction-reason,
+html[data-theme="light"] .referral-header p,
+html[data-theme="light"] .referral-balance-card span,
+html[data-theme="light"] .referral-balance-card small,
+html[data-theme="light"] .referral-muted,
+html[data-theme="light"] .referral-rate-row span,
+html[data-theme="light"] .referral-history-row small,
+html[data-theme="light"] .deposit-amount-help,
+html[data-theme="light"] .deposit-guidelines p,
+html[data-theme="light"] .deposit-notice p{
+ color:#526579!important;
+}
+html[data-theme="light"] .account-shortcut,
+html[data-theme="light"] .account-shortcut:link,
+html[data-theme="light"] .account-shortcut:visited,
+html[data-theme="light"] .account-shortcut:hover,
+html[data-theme="light"] .account-shortcut:active,
+html[data-theme="light"] .account-shortcut:focus{
+ color:#33485D!important;text-decoration:none!important;
+}
+html[data-theme="light"] .shortcut-icon{color:#247C9B!important}
+html[data-theme="light"] .wallet-icon,
+html[data-theme="light"] .player-avatar{background:#E4F1F6!important;border-color:#B8D9E5!important}
+html[data-theme="light"] .player-avatar svg{stroke:#247C9B!important}
+html[data-theme="light"] .transactions-topbar,
+html[data-theme="light"] .deposit-topbar{
+ background:rgba(255,255,255,.97)!important;border-bottom:1px solid #D8E1EA!important;
+}
+html[data-theme="light"] .transactions-back,
+html[data-theme="light"] .transactions-refresh,
+html[data-theme="light"] .deposit-back{
+ background:#EAF1F6!important;border-color:#D5E0E9!important;color:#247C9B!important;
+}
+html[data-theme="light"] .transactions-tabs button{
+ background:#FFFFFF!important;border-color:#D5E0E9!important;color:#33485D!important;
+}
+html[data-theme="light"] .transactions-tabs button.active{
+ background:#E5F2F7!important;border-color:#247C9B!important;color:#176783!important;
+}
+html[data-theme="light"] .transactions-tab-icon,
+html[data-theme="light"] .transactions-empty-icon,
+html[data-theme="light"] .transaction-type-icon{
+ background:#E5F2F7!important;color:#247C9B!important;
+}
+html[data-theme="light"] .transaction-type-icon.withdrawal{background:#F0EAF7!important;color:#7952A3!important}
+html[data-theme="light"] .transaction-item{background:#FFFFFF!important;border-bottom-color:#E3E9EF!important}
+html[data-theme="light"] .transaction-amount,
+html[data-theme="light"] .transaction-reference-id{color:#176783!important}
+html[data-theme="light"] .transaction-status{background:#EDF2F7!important;color:#526579!important}
+html[data-theme="light"] .transaction-status.approved,
+html[data-theme="light"] .transaction-status.paid_out{background:#E3F4EE!important;color:#16734E!important}
+html[data-theme="light"] .transaction-status.pending{background:#FFF5D9!important;color:#946200!important}
+html[data-theme="light"] .transaction-status.rejected{background:#FCE9E9!important;color:#B42332!important}
+html[data-theme="light"] .referral-balance-card{
+ background:linear-gradient(135deg,#E5F3F8,#F5FAFC)!important;border-color:#C7E1EA!important;
+}
+html[data-theme="light"] .referral-balance-card span,
+html[data-theme="light"] .referral-balance-card small{color:#526579!important}
+html[data-theme="light"] .referral-balance-card strong,
+html[data-theme="light"] .referral-section-title span,
+html[data-theme="light"] .referral-rate-row b,
+html[data-theme="light"] .referral-history-row strong{color:#176783!important}
+html[data-theme="light"] .referral-link-field,
+html[data-theme="light"] .referral-transfer-row input{
+ background:#F5F8FB!important;border-color:#D5E0E9!important;color:#172638!important;
+}
+html[data-theme="light"] .referral-link-field span{color:#33485D!important}
+html[data-theme="light"] .referral-panel h2{color:#172638!important}
+html[data-theme="light"] .referral-rate-row,
+html[data-theme="light"] .referral-history-row{border-top-color:#E3E9EF!important}
+html[data-theme="light"] .deposit-panel{
+ background:#FFFFFF!important;border-color:#D8E1EA!important;color:#172638!important;
+ box-shadow:0 5px 18px rgba(23,38,56,.055)!important;
+}
+html[data-theme="light"] .deposit-method-grid{
+ background:#F1F5F9!important;border-color:#D8E1EA!important;
+}
+html[data-theme="light"] .deposit-method-card,
+html[data-theme="light"] .withdraw-page .deposit-method-card{
+ background:linear-gradient(155deg,#FFFFFF,#F0F5F9)!important;border-color:#D5E0E9!important;color:#33485D!important;
+}
+html[data-theme="light"] .deposit-method-card.selected,
+html[data-theme="light"] .withdraw-page .deposit-method-card.selected{
+ background:#E5F2F7!important;border-color:#247C9B!important;color:#176783!important;
+}
+html[data-theme="light"] .deposit-method-name{color:#33485D!important}
+html[data-theme="light"] .deposit-presets .preset-amount,
+html[data-theme="light"] .withdraw-presets .preset-amount{
+ background:#F1F5F9!important;border-color:#D5E0E9!important;color:#33485D!important;
+}
+html[data-theme="light"] .deposit-presets .preset-amount.active,
+html[data-theme="light"] .withdraw-presets .preset-amount.active{
+ background:#E5F2F7!important;border-color:#247C9B!important;color:#176783!important;
+}
+html[data-theme="light"] .deposit-panel input,
+html[data-theme="light"] .deposit-panel textarea,
+html[data-theme="light"] .deposit-panel select{
+ background:#F8FAFC!important;color:#172638!important;border-color:#D5E0E9!important;
+}
+html[data-theme="light"] .deposit-notice,
+html[data-theme="light"] .deposit-guidelines,
+html[data-theme="light"] .withdraw-policy-alert{
+ background:#EFF6FA!important;border-color:#D2E5EE!important;color:#33485D!important;
+}
+html[data-theme="light"] .details-value-field{background:#EAF0F5!important;border-color:#D1DCE6!important}
+html[data-theme="light"] .details-value-field strong{color:#536579!important}
+html[data-theme="light"] .details-verified{color:#247C9B!important}
+html[data-theme="light"] .details-verified svg{fill:#247C9B!important}
+html[data-theme="light"] .details-verified svg path:last-child{stroke:#FFFFFF!important}
+html[data-theme="light"] .settings-group .settings-row{background:#FFFFFF!important;color:#33485D!important;border-color:#E3E9EF!important}
+html[data-theme="light"] .settings-group .settings-row-title{color:#172638!important}
+html[data-theme="light"] .settings-group .settings-row-detail{color:#64788D!important}
+html[data-theme="light"] .display-mode-setting{background:#FFFFFF!important}
+html[data-theme="light"] .display-mode-options{background:#F1F5F9!important}
+html[data-theme="light"] .display-mode-options button{color:#526579!important}
+html[data-theme="light"] .display-mode-options button.active{background:#E2F1F6!important;color:#176783!important;border-color:#B8DCE8!important}
