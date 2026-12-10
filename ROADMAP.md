@@ -2671,3 +2671,11 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] During flight, continuously invert only the existing monochrome radial layer from the same normalized flight progress; keep ray geometry and layer opacity unchanged.
 - [ ] Verify GitHub Actions Build and Deploy and owner Android video review.
 - **Scope:** CSS presentation only; no gameplay, Supabase, SQL, Edge Functions, Bridge or wallet logic changed.
+
+
+## Aviator radial experiment rollback — 2026-12-10
+
+- [x] Restored the Aviator radial CSS to the pre-experiment version at commit `f1041f030fd382f3c46b2b92f7ec8280737f0834`.
+- [x] Removed the experimental inversion, opacity and glow/blur overrides; no further radial changes are planned without explicit owner authorization.
+- [ ] Verify GitHub Actions Build and Deploy.
+- **Scope:** Aviator CSS only; no gameplay or backend/financial logic changed.
