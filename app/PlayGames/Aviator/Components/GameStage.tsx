@@ -7,8 +7,9 @@ function flightPoint(progress: number, flightElapsedMs: number) {
   const p = Math.max(0, Math.min(1, progress));
   // Smoothstep gives the aircraft zero initial velocity, avoiding a visible takeoff jerk.
   const eased = p * p * (3 - 2 * p);
-  const x = 60 + eased * 760;
-  const y = 478 - 418 * Math.pow(eased, 0.78);
+  // The red trajectory must originate at the exact lower-left stage corner.
+  const x = eased * 820;
+  const y = 500 - 440 * Math.pow(eased, 0.78);
   // Near the upper-right flight envelope the aircraft settles into a restrained bob.
   const settle = Math.max(0, (p - 0.78) / 0.22);
   const bob = Math.sin(flightElapsedMs / 360) * 5 * settle;
