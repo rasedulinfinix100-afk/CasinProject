@@ -730,3 +730,19 @@ Copy this block into the Work Log for each meaningful work batch:
 - [ ] Verify the visual result on the owner's Android screenshot after the matching CSS deployment succeeds.
 - [ ] Compare exact control/background colors and corner shapes against the supplied reference image; adjust only after owner review.
 - **Backend boundary:** no Supabase, SQL, Edge Function, wallet, Bridge or real-money changes.
+
+## Owner-provided exact prompt implementation — mobile reference UI (2026-12-10)
+
+- Owner supplied an explicit English UI prompt and authorized implementation; this prompt supersedes the earlier assumption that the previous CasinProject navy/blue palette must be preserved for Aviator.
+- [x] Use a near-black/deep-charcoal game canvas and header.
+- [x] Style the top bar with red italic Aviator wordmark, center down-chevron, green demo-credit counter, menu and chat glyph.
+- [x] Use a horizontal history strip with cyan, purple and magenta multiplier text and overflow dots.
+- [x] Style the game stage with rounded corners, black radial sunray background, large white multiplier, red trajectory fill/curve, and lower-right overlapping avatar/count badge.
+- [x] Keep two stacked rounded charcoal control cards with Bet/Auto segmented controls.
+- [x] Arrange stake input and minus/plus controls on the left, two-by-two presets (100, 200, 500, 10,000), and a large vivid-green action button on the right.
+- [x] Add Auto Bet and Auto Cash Out UI toggles with a displayed 1.10x target. These are explicitly labelled demo-only settings and are not connected to automatic wagering/cashout logic.
+- [x] Preserve existing local demo round, stake, cashout and credit behavior. No wallet or server-authoritative game logic was added.
+- [x] Aircraft asset and propeller implementation remain unchanged; the owner's aircraft-work pause is respected.
+- [ ] Verify GitHub Actions Build and Deploy for the prompt implementation.
+- [ ] Owner Android screenshot review required for final pixel/spacing refinement; no claim of exact pixel identity before that comparison.
+- **Backend boundary:** no Supabase query, SQL, Edge Function, wallet, Bridge or financial logic changed.
