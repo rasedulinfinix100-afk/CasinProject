@@ -713,3 +713,50 @@ html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-protec
 html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-extra-field small{
   color:#AAB5C7;
 }
+
+
+/* Screenshot-driven final fixes: selected controls, balance icon and header back control.
+   !important is limited to these UI states to defeat older component/theme rules loaded later. */
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-back{
+  background:#151F31 !important;
+  color:#F5F7FC !important;
+  border:1px solid #29364B !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-currency{
+  background:#080D18 !important;
+  color:#F5F7FC !important;
+  border:1px solid #29364B !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .currency-symbol{
+  background:#3563EB !important;
+  color:#F5F7FC !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-method-card,
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-method-card:not(.selected){
+  border-color:#29364B !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-method-card.selected,
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-method-card.selected:focus,
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-method-card.selected:active{
+  border:1.5px solid #64748B !important;
+  outline-color:#64748B !important;
+  box-shadow:none !important;
+  background:#151F31 !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-presets button.active,
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-presets .no-bonus-preset.active,
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-presets button[aria-pressed="true"]{
+  border:1.5px solid #64748B !important;
+  outline-color:#64748B !important;
+  box-shadow:none !important;
+  background:#151F31 !important;
+  color:#F5F7FC !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-method-card:focus-visible,
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-presets button:focus-visible{
+  outline:2px solid #64748B !important;
+  outline-offset:2px;
+}
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-method-card .deposit-method-mark{
+  background:#FFFFFF !important;
+}
