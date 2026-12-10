@@ -1189,3 +1189,112 @@ html:not([data-theme="light"])[data-theme-scope="player"] :is(
  .transactions-tabs button.active,.deposit-presets button.active,
  .withdraw-presets button.active,.notice-toolbar button.active
 ){color:#1F51FF}
+
+
+/* FULL PLAYER COLOR AUDIT — authoritative palette overrides for every player route.
+   Component CSS may retain layout/semantic colors; this scoped layer owns theme text and actions.
+   Admin scope is intentionally excluded. */
+html:not([data-theme="light"])[data-theme-scope="player"]{
+ --cp-text:#FFFFFF!important;
+ --cp-muted:#F2F3F4!important;
+ --cp-subtle:#F2F3F4!important;
+ --cp-accent:#1F51FF!important;
+ --cp-accent-bright:#1F51FF!important;
+ --cp-accent-deep:#1743E8!important;
+ --lm-text:#FFFFFF!important;
+ --lm-text-secondary:#F2F3F4!important;
+ --lm-muted:#F2F3F4!important;
+ --lm-button:#1F51FF!important;
+ --lm-button-hover:#1743E8!important;
+}
+html:not([data-theme="light"])[data-theme-scope="player"] :is(
+ .profile-page,.profile-content,.transactions-page,.transactions-content,
+ .referral-page,.notice-page,.submit-details-page,.details-form,
+ .deposit-page,.withdraw-page,.turnover-page,.turnover-content,
+ .landing-page,.auth-page,.auth-card,.not-found-page
+){color:#FFFFFF!important}
+html:not([data-theme="light"])[data-theme-scope="player"] :is(
+ h1,h2,h3,h4,h5,h6,p,label,legend,strong,b,
+ .player-identity strong,.wallet-overview>strong,.wallet-title,
+ .account-shortcut,.settings-row-title,.settings-row strong,
+ .details-heading h2,.details-form label,.details-value-field strong,
+ .transactions-heading h2,.transactions-list-head h3,
+ .transaction-title-row>strong,.transaction-amount,
+ .referral-header h1,.referral-panel h2,.referral-section-title h2,
+ .referral-rate-row b,.referral-history-row strong,
+ .notice-title b,.notice-body p,.turnover-intro b,
+ .turnover-card-head b,.turnover-summary b,.turnover-numbers b,
+ .auth-form label,.auth-switch,.not-found-card h1,
+ .deposit-topbar h1,.transactions-topbar h1,.profile-topbar h1,
+ .turnover-top h1,.referral-balance-card strong,.deposit-history h2,
+ .deposit-instructions b,.deposit-history article b,
+ .transaction-reference-id,.withdraw-history-id
+){color:#FFFFFF!important}
+html:not([data-theme="light"])[data-theme-scope="player"] :is(
+ small,time,figcaption,.player-identity span,.player-chevron,
+ .settings-row-detail,.settings-row-icon,.settings-row-chevron,
+ .details-value-label,.details-privacy-note,.transactions-heading p,
+ .transactions-list-head>span,.transaction-main p,.transaction-main time,
+ .transaction-reference,.transaction-reason,.referral-header p,
+ .referral-muted,.referral-rate-row span,.referral-history-row small,
+ .notice-body time,.notice-top p,.turnover-intro p,.turnover-summary span,
+ .turnover-numbers span,.turnover-queue,.turnover-meta,.turnover-progress-label,
+ .turnover-card-head small,.profile-loading,.profile-loading__text,
+ .transactions-state,.transactions-empty,.transactions-error p,
+ .withdraw-loading,.deposit-amount-help,.deposit-currency-row,
+ .deposit-section-label,.deposit-amount-heading,.deposit-extra-field,
+ .deposit-guidelines,.deposit-guidelines ol,.deposit-instructions p,
+ .deposit-history>p,.deposit-history article small,.withdraw-available-row,
+ .withdraw-reserved,.withdraw-page .deposit-section-label,
+ .withdraw-page .deposit-amount-heading,.withdraw-page .deposit-extra-field small,
+ .withdraw-page .deposit-amount-help,.withdraw-page .deposit-history>p,
+ .withdraw-page .deposit-history article small,.auth-switch,.not-found-card p
+){color:#F2F3F4!important}
+html:not([data-theme="light"])[data-theme-scope="player"] :is(
+ .auth-switch a,.notice-body a,.referral-link-field span,
+ .deposit-bonus-link,.deposit-bonus-link span,.referral-section-title span,
+ .referral-link-field button,.transaction-type-icon,.transactions-tab-icon,
+ .deposit-back,.transactions-back,.transactions-refresh,.profile-back,
+ .turnover-top>a,.turnover-top>button
+){color:#1F51FF!important}
+html:not([data-theme="light"])[data-theme-scope="player"] :is(
+ .button-primary,.button-submit,.button-small,.deposit-submit,
+ .deposit-page .deposit-submit,.withdraw-page .deposit-submit,
+ .referral-primary,.referral-link-field button,.details-submit,
+ .turnover-state button,.turnover-back,.transactions-error button,
+ .not-found-home,.logout-confirm,.password-save,.wallet-action-primary,
+ .bonus-modal-done,.deposit-page .bonus-modal-done
+){background:#1F51FF!important;color:#FFFFFF!important;border-color:#1F51FF!important;box-shadow:none}
+html:not([data-theme="light"])[data-theme-scope="player"] :is(
+ .button-primary,.button-submit,.button-small,.deposit-submit,
+ .deposit-page .deposit-submit,.withdraw-page .deposit-submit,
+ .referral-primary,.referral-link-field button,.details-submit,
+ .turnover-state button,.turnover-back,.transactions-error button,
+ .not-found-home,.logout-confirm,.password-save,.wallet-action-primary,
+ .bonus-modal-done,.deposit-page .bonus-modal-done
+):is(:hover,:focus-visible){background:#1743E8!important;color:#FFFFFF!important;border-color:#1743E8!important}
+html:not([data-theme="light"])[data-theme-scope="player"] :is(
+ .transactions-tabs button.active,.deposit-presets button.active,
+ .withdraw-presets button.active,.notice-toolbar button.active,
+ .deposit-page .deposit-method-card.selected,
+ .withdraw-page .deposit-method-card.selected
+){border-color:#1F51FF!important;color:#FFFFFF!important}
+html:not([data-theme="light"])[data-theme-scope="player"] :is(
+ .deposit-page .deposit-method-check,.withdraw-page .deposit-method-check,
+ .deposit-method-card.selected .deposit-method-check
+){background:#1F51FF!important;color:#FFFFFF!important}
+html:not([data-theme="light"])[data-theme-scope="player"] :is(
+ .transactions-tabs button.active,.deposit-presets button.active,
+ .withdraw-presets button.active
+){background:rgba(31,81,255,.16)!important}
+html:not([data-theme="light"])[data-theme-scope="player"] :is(
+ input,textarea,select,.phone-field,.phone-field input,
+ .deposit-amount-field,.deposit-extra-field input,
+ .withdraw-page .deposit-extra-field input,.referral-transfer-row input,
+ .referral-link-field,.password-dialog-input
+){color:#FFFFFF!important}
+html:not([data-theme="light"])[data-theme-scope="player"] :is(input,textarea,select)::placeholder{color:#F2F3F4!important;opacity:.82!important}
+html:not([data-theme="light"])[data-theme-scope="player"] :is(input,textarea,select):focus{border-color:#1F51FF!important;outline-color:rgba(31,81,255,.38)!important}
+html:not([data-theme="light"])[data-theme-scope="player"] :is(
+ .deposit-page .deposit-method-card.selected,.withdraw-page .deposit-method-card.selected
+){background:rgba(31,81,255,.15)!important;box-shadow:inset 0 0 0 1px rgba(31,81,255,.18)!important}
