@@ -531,7 +531,22 @@ Copy this block into the Work Log for each meaningful work batch:
 - Removed: The mistakenly created `aviator.module.css` was removed because the implementation uses the existing class-name based styling approach; feature styles are loaded from `aviator.css`.
 - Implementation summary: Added responsive desktop/mobile shell; dark stage with radial-ray styling, SVG flight curve, red aircraft and multiplier/crash states; recent-round chips; two independent betting slots with demo Bet/Cancel/Cash Out interactions; demo feed; help/tutorial overlay; local-only demo credits. Slot amount editing is separate from the Bet action. Queued bets are debited from demo credits and refunded on cancellation; live cashout credits a simulated return. These values and outcomes are entirely local demo state.
 - Important limitations: The current round timer, crash point, player feed, round history and demo credits are simulated in the browser. They are not fair/authoritative game outcomes, not persistent, not multi-player and not connected to the actual wallet. Auto mode is a visual placeholder only.
-- Tests executed: GitHub push triggered the Pages workflow (run #1031, ID `48501263696`). At the time of this roadmap update the workflow was pending and no jobs were yet returned. No successful build or deployment is claimed.
+- Tests executed: GitHub Pages workflow run #1032 (ID `48501318515`) completed successfully. Both `build` and `deploy` jobs passed, including `Build Next.js static export`, `Verify static site artifact before deployment`, `Upload artifact`, and `Deploy`. The live route could not be independently fetched by the available runtime, so a browser-level smoke test is still pending.
 - Supabase changes: None. No Supabase requests, SQL, logs, tables, functions, Storage writes, credentials, game registration or wallet transactions were used or changed.
 - Commit sequence: UI component commits were made directly to `main`; latest implementation commit at this point is `38e2b75b3087394a6ec075963168579631230d66`.
 - Next exact step: Verify the GitHub Actions build/deployment result, fix any TypeScript/build errors, then smoke-test the exported route at `/CasinProject/PlayGames/Aviator/`.
+
+
+### 2026-12-10 — GitHub Pages deployment verification
+- Workflow: `Deploy Casino to GitHub Pages`
+- Run: #1032 (`48501318515`)
+- Overall result: SUCCESS
+- Build job: SUCCESS
+  - Install dependencies: SUCCESS
+  - Build Next.js static export: SUCCESS
+  - Verify static site artifact before deployment: SUCCESS
+  - Upload artifact: SUCCESS
+- Deploy job: SUCCESS
+- Deployment pipeline is complete. Target route: `/CasinProject/PlayGames/Aviator/`.
+- Independent live HTTP/browser smoke test: not verified in this environment (direct live URL fetch was inaccessible); user-side route check remains recommended.
+- No Supabase queries, SQL, logs, functions, storage writes, wallet operations or Bridge calls were performed.
