@@ -5,7 +5,7 @@ import { supabase } from '../../lib/supabase';
 import './AdminPromoBonus.css';
 
 type PromoCode = {id:string;code:string;bonus_amount:number;turnover_multiplier:number;max_claims:number;claimed_count:number;starts_at:string;expires_at:string;is_active:boolean;created_at:string};
-type Claim = {id:string;promo_code:string;game_id:string;bonus_amount:number;turnover_multiplier:number;turnover_required:number;created_at:string;turnover_status:string|null;turnover_completed:number;turnover_remaining:number};
+type Claim = {id:string;user_id:string;promo_code:string;game_id:string;bonus_amount:number;turnover_multiplier:number;turnover_required:number;created_at:string;turnover_status:string|null;turnover_completed:number;turnover_remaining:number};
 type Audit = {id:string;actor_id:string;promo_code_id:string|null;action:string;before_state:unknown;after_state:unknown;created_at:string};
 
 const localDateTime=(value:string)=>{const d=new Date(value);const pad=(n:number)=>String(n).padStart(2,'0');return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes());};
