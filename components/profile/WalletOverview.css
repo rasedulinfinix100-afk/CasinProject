@@ -1,1 +1,5 @@
 .wallet-overview{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 4px 0}.wallet-title{display:flex;align-items:center;gap:9px;color:#C0CBD8;font-size:14px;font-weight:600}.wallet-icon{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#183B56;color:#79CBE4;font-size:17px;font-weight:700}.wallet-overview>strong{font-family:'Sora',sans-serif;font-size:18px;color:#EDF2F7;white-space:nowrap}
+/* Midnight Royale — Wallet overview row, Dark Mode only. */
+html[data-theme="dark"][data-theme-scope="player"] .wallet-title{color:#F5F7FC}
+html[data-theme="dark"][data-theme-scope="player"] .wallet-icon{background:#151F31;color:#F5F7FC;border:1px solid #29364B}
+html[data-theme="dark"][data-theme-scope="player"] .wallet-overview>strong{color:#F5F7FC}
