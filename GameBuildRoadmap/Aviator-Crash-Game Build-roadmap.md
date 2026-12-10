@@ -967,3 +967,10 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Reworked radial behavior to interpolate only the original alternating ray colors from dark toward white and near-black as flight progress advances. Original radial opacity and geometry are retained; no extra glow/blur layer or flight-only opacity increase.
 - [ ] Verify GitHub Actions Build and Deploy and owner Android review of the menu and radial transition.
 - **Scope:** Aviator frontend only. No Supabase, SQL, Edge Functions, Bridge, wallet or game-settlement logic changed.
+
+
+## Radial inversion direction correction — 2026-12-10
+
+- [x] Set the color interpolation direction to true inversion: the original lighter ray band transitions toward black, while the original darker ray band transitions toward white as flight progress increases.
+- [x] Waiting colors, radial geometry and opacity remain unchanged; no additional glow/blur layer or opacity animation.
+- [ ] Verify Build/Deploy and owner Android review.
