@@ -412,3 +412,46 @@ small{letter-spacing:.005em}
  .account-shortcuts{padding:11px 6px}
  .account-shortcut{font-size:10px}
 }
+
+
+/* Independent player/admin display themes. Dark remains the default. */
+:root{color-scheme:dark}
+html[data-theme="light"]{color-scheme:light}
+html[data-theme="light"][data-theme-scope="player"]{
+ --cp-bg:#F1F5F9;--cp-surface:#FFFFFF;--cp-surface-raised:#E7EEF5;--cp-surface-soft:#F8FAFC;
+ --cp-border:rgba(31,55,78,.14);--cp-border-strong:rgba(36,124,155,.38);
+ --cp-text:#172638;--cp-muted:#526579;--cp-subtle:#718398;
+ --cp-accent:#247C9B;--cp-accent-bright:#176783;--cp-accent-deep:#155B78;
+ background:#F1F5F9;color:#172638
+}
+html[data-theme="light"][data-theme-scope="admin"]{
+ --cp-bg:#EEF3F8;--cp-surface:#FFFFFF;--cp-surface-raised:#E7EEF5;--cp-surface-soft:#F7F9FC;
+ --cp-border:rgba(31,55,78,.14);--cp-border-strong:rgba(36,124,155,.38);
+ --cp-text:#172638;--cp-muted:#526579;--cp-subtle:#718398;
+ --cp-accent:#247C9B;--cp-accent-bright:#176783;--cp-accent-deep:#155B78;
+ background:#EEF3F8;color:#172638
+}
+html[data-theme="light"] body{background:var(--cp-bg)!important;color:var(--cp-text)!important}
+html[data-theme="light"] :is(.profile-page,.submit-details-page,.notification-page,.transactions-page,.referral-page,.turnover-page,.landing-page,.admin-shell){background:var(--cp-bg)!important;color:var(--cp-text)!important}
+html[data-theme="light"] :is(.profile-card,.player-card,.level-card,.wallet-overview,.wallet-actions,.account-shortcuts,.settings-group,.details-card,.notice-card,.notice-list,.transactions-list,.transaction-item,.referral-card,.deposit-card,.withdraw-card,.turnover-card,.admin-panel-card,.admin-metric-card,.adm-card,.anm-form,.anm-list,.adc-card,.adc-rule>div,.withdraw-admin-settings,.withdraw-admin-stats article,.withdraw-admin-table-wrap,.ref-admin-settings,.ref-admin-table-panel){background:var(--cp-surface)!important;border-color:var(--cp-border)!important;color:var(--cp-text)!important;box-shadow:0 5px 18px rgba(23,38,56,.055)}
+html[data-theme="light"] :is(.site-header,.profile-topbar,.notice-top,.transactions-topbar,.admin-topbar,.admin-sidebar){background:rgba(255,255,255,.96)!important;border-color:var(--cp-border)!important;color:var(--cp-text)!important}
+html[data-theme="light"] :is(.bottom-nav){background:rgba(255,255,255,.97)!important;border-color:var(--cp-border)!important}
+html[data-theme="light"] :is(.admin-main,.admin-page-content){background:var(--cp-bg)!important;color:var(--cp-text)!important}
+html[data-theme="light"] :is(.admin-brand,.admin-topbar h1,.admin-welcome h2,.admin-panel-heading h3,.admin-metric-card>strong,.admin-pending-row b,.admin-quick-link,.admin-side-link,.admin-access-card b,.details-value-field strong,.details-heading h2,.details-form label,.details-form input,.details-form textarea,.settings-row-title,.settings-row strong,.notice-card,.transaction-item,.ref-admin-table-wrap td,.withdraw-admin-table-wrap td){color:var(--cp-text)!important}
+html[data-theme="light"] :is(.admin-sidebar,.admin-topbar,.admin-panel-card,.admin-metric-card,.admin-access-card,.admin-welcome-chip,.admin-side-link.active){background:var(--cp-surface)!important}
+html[data-theme="light"] :is(.admin-side-link.active,.admin-display-mode,.display-mode-setting,.settings-group){border-color:var(--cp-border)!important}
+html[data-theme="light"] :is(.admin-side-label,.admin-breadcrumb,.admin-topbar p,.admin-topbar-right,.admin-footer,.admin-metric-top,.admin-panel-heading p,.admin-pending-row small,.admin-quick-link small,.admin-access-card small,.details-value-label,.details-admin-note,.details-heading p,.details-privacy-note,.settings-row-detail,.profile-loading__text){color:var(--cp-muted)!important}
+html[data-theme="light"] :is(input,textarea,select,.details-value-field,.details-form input,.details-form textarea,.password-dialog-input,.adm-filters input,.adm-filters select,.adc-settings input,.adc-method-form input,.adc-method-form textarea,.withdraw-admin-toolbar>input,.withdraw-admin-policy-grid input,.withdraw-admin-field textarea,.ref-admin-setting-row input[type=number]){background:#F8FAFC!important;color:#172638!important;border-color:var(--cp-border)!important}
+html[data-theme="light"] :is(.details-value-field,.details-form input:disabled){background:#EAF0F5!important}
+html[data-theme="light"] :is(.details-value-field strong){color:#536579!important}
+html[data-theme="light"] :is(.notification-button,.settings-row,.admin-display-mode-options,.display-mode-options){background:#F3F6FA!important;color:#33485D!important;border-color:var(--cp-border)!important}
+html[data-theme="light"] :is(.admin-side-link.active,.display-mode-options button.active,.admin-display-mode-options button.active){background:rgba(36,124,155,.10)!important;color:#176783!important}
+html[data-theme="light"] :is(.admin-side-link i){background:#247C9B!important}
+html[data-theme="light"] :is(.admin-brand-mark,.button-primary,.details-submit,.not-found-home,.admin-metric-top i,.quick-link-icon,.pending-icon){filter:saturate(.9)}
+html[data-theme="light"] :is(.admin-table-wrap th,.adm-table-wrap th,.withdraw-admin-table-wrap th,.ref-admin-table-wrap th){color:#526579!important;border-color:var(--cp-border)!important}
+html[data-theme="light"] :is(.admin-table-wrap td,.adm-table-wrap td,.withdraw-admin-table-wrap td,.ref-admin-table-wrap td){color:#33485D!important;border-color:var(--cp-border)!important}
+html[data-theme="light"] .logout-dialog,html[data-theme="light"] .withdraw-review-modal,html[data-theme="light"] .adm-reject-modal{background:#FFFFFF!important;color:#172638!important;border-color:var(--cp-border)!important}
+html[data-theme="light"] .logout-dialog h2,html[data-theme="light"] .withdraw-review-modal h2,html[data-theme="light"] .adm-reject-modal h2{color:#172638!important}
+html[data-theme="light"] .admin-display-mode strong,html[data-theme="light"] .display-mode-setting-copy strong{color:#172638!important}
+html[data-theme="light"] .admin-display-mode small,html[data-theme="light"] .display-mode-setting-copy small{color:#64788D!important}
+@media(prefers-reduced-motion:no-preference){body,:is(.admin-shell,.profile-page,.settings-group,.admin-sidebar,.admin-topbar){transition:background-color .2s ease,color .2s ease}}
