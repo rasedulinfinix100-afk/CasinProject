@@ -111,7 +111,7 @@ Deno.serve(async (req: Request) => {
       player_user_id: playerId,
       session_token_hash: await sha256(sessionToken),
       expires_at: expiresAt,
-      metadata: body.metadata && typeof body.metadata === "object" && !Array.isArray(body.metadata) ? body.metadata : {},
+      metadata: {},
     }).select("id,issued_at,expires_at").single();
     if (error || !data) return json({ error: "SESSION_CREATE_FAILED" }, 500);
     return json({
@@ -160,11 +160,13 @@ Deno.serve(async (req: Request) => {
 
   const idempotencyKey = String(body.idempotency_key ?? "");
   const externalEventId = String(body.external_event_id ?? "");
-  const amount = Number(body.amount);
+  const amountText = String(body.amount ?? "");
+  const validAmountText = /^(?:0|[1-9][0-9]{0,11})(?:\\.[0-9]{1,2})?$/.test(amountText);
+  const amount = validAmountText ? Number(amountText) : NaN;
   const relatedId = body.related_operation_id == null ? null : String(body.related_operation_id);
   if (idempotencyKey.length < 8 || idempotencyKey.length > 128 ||
       externalEventId.length < 1 || externalEventId.length > 160 ||
-      !Number.isFinite(amount) || amount <= 0 || Math.round(amount * 100) !== amount * 100) {
+      !validAmountText || !Number.isFinite(amount) || amount <= 0) {
     return json({ error: "INVALID_OPERATION_INPUT" }, 400);
   }
   if ((opType === "settlement_credit" || opType === "refund") && !relatedId) {
