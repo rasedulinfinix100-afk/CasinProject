@@ -2012,3 +2012,9 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Scope the correction to Player Dark Mode; preserve Player Light Mode and the independent Admin theme.
 - [x] CSS-only. Preserve all Profile TSX, auth/session state, profile reads, password update, logout, navigation and disabled action behavior. No Supabase, SQL, schema, RLS, Edge Function, wallet, deposit, withdrawal, referral or financial logic changed.
 - [ ] Run production build/static export and verify Profile on Android Chrome in Player Dark and Light modes, including identity row, wallet actions, shortcuts, settings, display-mode and password/logout dialogs at narrow mobile widths; then confirm GitHub Pages deployment.
+
+## Player Profile — Deposit/Withdrawal Matching Mobile Padding (2026-12-10)
+- [x] Match the Profile page mobile content inset to the exact compact Deposit/Withdrawal content padding: `9px 8px 14px` (top, horizontal, bottom).
+- [x] Preserve the existing desktop Profile content padding at widths 700px and above: `22px 24px 32px`.
+- [x] CSS-only update to `components/profile/ProfilePage.css`; preserve Profile TSX, component behavior, auth/session, settings, navigation, Player Light Mode, Player Dark Mode palette, Admin theme and all backend/financial logic.
+- [ ] Verify the rendered Profile spacing on Android Chrome after the GitHub Pages deployment.
