@@ -1027,3 +1027,17 @@ Copy this block into the Work Log for each meaningful work batch:
 - **Commits:** `8b532ca790bad66d400035d1b7521999f4846d51` (curved trail); `a84f64cbe7b8a512d9d8e96bd2bc24fbcd4bf385` (remove remaining aircraft shadow).
 - **Scope:** Frontend visual correction only. No Supabase queries, SQL, Edge Functions, Bridge, wallet, financial logic, multiplier/crash outcome logic or aircraft artwork redesign.
 - **Next exact step:** Confirm the new GitHub Pages workflow result, then inspect a fresh Android recording before marking visual QA complete.
+
+
+## Owner clarification — hanging red trail only when aircraft starts falling — 2026-12-10
+
+- **Clarified behavior:** The owner specifically wants the red trajectory endpoint to hang downward at the moment the aircraft begins falling/crashing, not a curved dangling edge throughout normal flight.
+- [x] Keep the normal in-flight red trajectory as the existing rising curve without the added hanging edge.
+- [x] On the `crashed` phase, preserve the completed red flight trace and animate a red hanging line downward from its upper endpoint to the bottom of the game stage.
+- [x] Keep the aircraft visible at the crash point and animate it falling downward/fading out as the hanging line draws.
+- [x] Keep the existing crash multiplier/result overlay and round timing, outcome, betting/cashout and financial logic unchanged.
+- [ ] Verify GitHub Actions Build and Deploy and owner Android review.
+- **Files changed:** `app/PlayGames/Aviator/Components/GameStage.tsx`, `app/PlayGames/Aviator/Components/styles/aviator.css`, and this roadmap.
+- **Commits:** `5f6a3fd1a34aacb0789ff8b204e9383b1f15ab8d` (crash-only hanging line/render); `e9a1860baac74e6e81114faedcb27a28a28fa04b` (hanging-line draw and aircraft fall animation).
+- **Scope:** Visual crash transition only. No Supabase, SQL, Edge Functions, Bridge, wallet, financial logic, multiplier progression or crash outcome logic changed.
+- **Next exact step:** Verify the latest deployment, then inspect the crash transition on Android before marking visual QA complete.
