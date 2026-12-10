@@ -2576,3 +2576,10 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - Updated the local demo flight loop to a 16 ms cadence with 2x multiplier growth, removed the conflicting plane bob/transition, and thinned the red trail stroke while keeping the curved trajectory.
 - Detailed evidence, exact code changes and pending owner device verification are recorded in `GameBuildRoadmap/Aviator-Crash-Game Build-roadmap.md`.
 - No Supabase, SQL, Edge Function, Bridge, wallet or real-money logic changed.
+
+## Aviator countdown and constant-speed refinement (2026-12-10)
+
+- Kept the integer-second waiting countdown but changed its progress fill to a smooth one-second linear animation.
+- Increased flight rate a further 25%, based on measured elapsed time, and mapped aircraft/trail progress logarithmically to the exponential multiplier so apparent horizontal flight speed remains consistent from take-off to crash.
+- Detailed changes and pending Android verification are in `GameBuildRoadmap/Aviator-Crash-Game Build-roadmap.md`.
+- No Supabase, SQL, Edge Function, Bridge, wallet or real-money behavior changed.
