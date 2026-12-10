@@ -1066,7 +1066,7 @@ html[data-theme="light"][data-theme-scope="player"]{
  --lm-text:#000000; --lm-text-secondary:#2A3439; --lm-muted:#2A3439;
  --lm-subtle:#2A3439; --lm-accent:#2A3439; --lm-accent-soft:#F1F3F4;
  --lm-border:#D6DADD; --lm-border-strong:#AEB7BC;
- --lm-button:#2A3439; --lm-button-hover:#1D2529;
+ --lm-button:#1F51FF; --lm-button-hover:#1743E8;
 }
 html[data-theme="light"][data-theme-scope="player"] body,
 html[data-theme="light"][data-theme-scope="player"] :is(
@@ -1115,7 +1115,7 @@ html[data-theme="light"][data-theme-scope="player"] :is(
  .withdraw-page .deposit-submit,.referral-primary,.details-submit,
  .turnover-state button,.turnover-back,.transactions-error button,
  .not-found-home,.logout-confirm
-){background:#2A3439!important;color:#FFFFFF!important;border-color:#2A3439!important}
+ ){background:#1F51FF!important;color:#FFFFFF!important;border-color:#1F51FF!important}
 html[data-theme="light"][data-theme-scope="player"] :is(
  .transactions-tabs button,.deposit-presets button,.withdraw-presets button,
  .notice-toolbar button,.notice-state button,.settings-row,
