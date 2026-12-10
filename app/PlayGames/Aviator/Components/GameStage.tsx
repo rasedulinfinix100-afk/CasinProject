@@ -3,8 +3,26 @@ import type { RoundPhase } from './aviator.types';
 type Props = { phase: RoundPhase; multiplier: number; countdown: number; crashAt: number };
 const planeSrc = '/CasinProject/images/aviator-plane.svg';
 
+function flightPoint(progress: number) {
+  const p = Math.max(0, Math.min(1, progress));
+  const eased = p * p * (3 - 2 * p);
+  const x = 60 + p * 850;
+  const risingY = 430 - eased * 245;
+  const oscillationStart = 0.7;
+  const amplitudeProgress = Math.max(0, Math.min(1, (p - oscillationStart) / 0.09));
+  const smoothAmplitude = amplitudeProgress * amplitudeProgress * (3 - 2 * amplitudeProgress);
+  const oscillation = Math.sin(((p - oscillationStart) / 0.3) * Math.PI * 4) * 43 * smoothAmplitude;
+  return { x, y: risingY + oscillation };
+}
+
 export default function GameStage({ phase, multiplier, countdown, crashAt }: Props) {
-  const progress = Math.max(0, Math.min(100, ((multiplier - 1) / Math.max(1, crashAt - 1)) * 100));
+  const progress = Math.max(0, Math.min(1, (multiplier - 1) / Math.max(0.01, crashAt - 1)));
+  const pointCount = Math.max(2, Math.ceil(progress * 100));
+  const points = Array.from({ length: pointCount + 1 }, (_, index) => flightPoint(progress * index / pointCount));
+  const first = points[0];
+  const last = points[points.length - 1];
+  const trailPath = points.map((point, index) => `${index === 0 ? 'M' : 'L'} ${point.x.toFixed(1)} ${point.y.toFixed(1)}`).join(' ');
+
   return (
     <section className={`aviator-stage ${phase === 'crashed' ? 'stage-crashed' : ''}`}>
       <div className="stage-grid" />
@@ -13,11 +31,16 @@ export default function GameStage({ phase, multiplier, countdown, crashAt }: Pro
       {phase === 'flying' && <>
         <div className="stage-multiplier">{multiplier.toFixed(2)}<span>x</span></div>
         <svg className="flight-svg" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
-          <defs><linearGradient id="flightFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#e51f35" stopOpacity=".42"/><stop offset="100%" stopColor="#e51f35" stopOpacity="0"/></linearGradient></defs>
-          <path d={`M 25 475 Q 240 470 390 390 T ${Math.max(160, progress*8.1)} ${Math.max(55, 460-progress*3.5)} L ${Math.max(160, progress*8.1)} 500 L 25 500 Z`} fill="url(#flightFill)"/>
-          <path d={`M 25 475 Q 240 470 390 390 T ${Math.max(160, progress*8.1)} ${Math.max(55, 460-progress*3.5)}`} fill="none" stroke="#e51f35" strokeWidth="5" strokeLinecap="round"/>
+          <defs>
+            <linearGradient id="flightFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#ff243f" stopOpacity=".62"/>
+              <stop offset="100%" stopColor="#c8102e" stopOpacity=".16"/>
+            </linearGradient>
+          </defs>
+          <path d={`${trailPath} L ${last.x.toFixed(1)} 500 L ${first.x.toFixed(1)} 500 Z`} fill="url(#flightFill)"/>
+          <path d={trailPath} fill="none" stroke="#ff2945" strokeWidth="6" strokeOpacity=".98" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
-        <div className="stage-plane" style={{ left: `${Math.min(83, 8+progress*.76)}%`, bottom: `${Math.min(78, 9+progress*.67)}%` }}><img src={planeSrc} alt="Aviator aircraft" draggable="false"/></div>
+        <div className="stage-plane" style={{ left: `${last.x / 10 - 7}%`, bottom: `${(500 - last.y) / 5 - 4.5}%` }}><img src={planeSrc} alt="Aviator aircraft" draggable="false"/></div>
         <div className="stage-flight-caption">THE FLIGHT IS LIVE</div>
       </>}
       {phase === 'crashed' && <div className="stage-result"><strong>FLEW AWAY!</strong><b>{crashAt.toFixed(2)}x</b><span>Round finished</span></div>}
