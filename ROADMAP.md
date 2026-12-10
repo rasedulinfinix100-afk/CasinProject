@@ -2034,3 +2034,11 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Keep three columns even at very narrow widths (320px and below); retain existing card styling, gaps, logos, selection state and method ordering.
 - [x] CSS-only update to `components/wallet/DepositPage.css`; preserve DepositPage.tsx, method configuration, selection, amount/bonus validation, payment instructions, request submission, wallet balance, Supabase, Edge Functions and all financial behavior.
 - [ ] Verify the three-column layout in Android Chrome at the deployed site, including all four methods (third method on row two).
+
+
+## Player Deposit — Payment Logo Aspect Ratio & Footer Removal (2026-12-10)
+- [x] Correct payment-method logo sizing so each image keeps its intrinsic aspect ratio using `object-fit: contain`, automatic width/height and a bounded logo plate; prevent logos from stretching to fill the full card width and height.
+- [x] Keep the three-column payment-method grid and existing card selection, logos, names and method ordering.
+- [x] Remove the shared `SiteFooter` from the Deposit page in both loading and loaded states, as requested; this does not remove the footer from other pages.
+- [x] Preserve Deposit method configuration, amount/bonus validation, receiver instructions, request submission, balance/history, Supabase calls, Edge Functions and all financial behavior. Frontend presentation only.
+- [ ] Verify logo proportions and absence of the bottom footer on Android Chrome after deployment, including all four methods and loading state.
