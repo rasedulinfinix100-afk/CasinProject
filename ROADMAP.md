@@ -2093,10 +2093,10 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Existing Main Admin authorization requires both active `deposit_admin_roles.main_admin` and `withdrawal_admin_roles.main_admin` assignments; the new Promo Bonus controls use the same dual-role rule.
 
 ### New database objects — additive migrations only
-- [x] `supabase/migrations/20261210101500_create_promo_bonus_system.sql`: creates isolated Promo Code, claim, turnover, turnover-event and admin-audit tables; RLS enabled and client-role table access revoked.
+- [x] `supabase/migrations/20261210041314_create_promo_bonus_system.sql`: creates isolated Promo Code, claim, turnover, turnover-event and admin-audit tables; RLS enabled and client-role table access revoked.
 - [x] Adds isolated service-role-only RPCs for Main Admin create/update/list/claim-history/audit, player claim/status, and game-settlement net-loss turnover processing.
 - [x] Adds `private.promo_bonus_withdrawal_guard()` and trigger `promo_bonus_withdrawal_turnover_guard` on `withdrawal_requests`; active/queued Promo Bonus turnover blocks new withdrawals and approval transitions. Existing withdrawal functions were not edited.
-- [x] `supabase/migrations/20261210102000_lock_down_promo_bonus_trigger.sql`: explicitly revokes direct anon/authenticated execution of the new trigger function.
+- [x] `supabase/migrations/20261210041506_lock_down_promo_bonus_trigger.sql`: explicitly revokes direct anon/authenticated execution of the new trigger function.
 - [x] Both additive migrations successfully applied to Supabase Project `fvoufgrczbtjryguyekk`.
 
 ### New Edge Function
