@@ -1102,3 +1102,50 @@
   .crash-hanging-line{animation:none;stroke-dashoffset:0}
   .stage-plane-falling{animation:none!important;opacity:0}
 }
+
+
+/* Owner update: aircraft waits exactly at its launch point and takes off with a zero-velocity smooth start. */
+.waiting-plane-image{
+  position:absolute;
+  left:-1%;
+  bottom:-.1%;
+  width:clamp(92px,17vw,190px);
+  height:auto;
+  transform:rotate(-20deg);
+  transform-origin:50% 50%;
+  animation:none!important;
+}
+.stage-waiting{justify-content:center}
+.stage-waiting strong,.stage-waiting .waiting-track,.stage-waiting small{position:relative;z-index:2}
+.stage-plane{transition:none!important}
+
+/* Compact full menu: every setting and navigation action fits without an inner scrollbar. */
+.aviator-menu-backdrop{
+  align-items:center;
+  padding:12px 10px;
+}
+.aviator-menu-panel{
+  width:min(100%,360px);
+  max-height:none;
+  overflow:visible;
+}
+.aviator-menu-profile{min-height:64px;padding:7px 12px;gap:9px}
+.aviator-menu-avatar{width:42px;height:42px;flex-basis:42px;font-size:25px}
+.aviator-menu-player strong{font-size:13px}
+.aviator-menu-player small{font-size:9px}
+.aviator-menu-change-avatar{padding:5px 8px;font-size:9px}
+.aviator-menu-settings{padding:0;border-bottom:5px solid #292b2e}
+.aviator-menu-setting{min-height:36px;padding:0 13px;gap:9px;font-size:12px}
+.aviator-menu-symbol{font-size:16px}
+.aviator-switch{width:38px;height:21px}
+.aviator-switch i{width:15px;height:15px}
+.aviator-switch.is-on i{transform:translateX(17px)}
+.aviator-menu-links button{min-height:39px;padding:0 13px;gap:10px;font-size:12px}
+.aviator-menu-links button span{font-size:17px}
+@media(max-width:520px){
+  .aviator-menu-backdrop{padding:8px}
+  .aviator-menu-panel{width:100%;max-height:none}
+  .aviator-menu-profile{min-height:60px}
+  .aviator-menu-setting,.aviator-menu-links button{min-height:36px;font-size:12px}
+  .aviator-menu-close{top:5px;right:6px}
+}
