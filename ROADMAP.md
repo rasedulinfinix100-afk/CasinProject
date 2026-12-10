@@ -1810,3 +1810,13 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - Previous cyan/teal player text and primary button palette is superseded by these values.
 - Changes are scoped to player themes; Admin Mode and application/business logic remain unchanged.
 - Validate production build/deployment and review the user's page-by-page screenshots for any component-specific exceptions.
+
+
+## Full Player Frontend Color Audit
+- Audited the repository file tree (178 tracked files), all player-facing CSS files, theme provider and root layout; verified Player Dark Mode remains the default and Player/Admin preferences remain separately stored.
+- Standardized Player Dark Mode text: primary `#FFFFFF`, secondary `#F2F3F4`; primary actions `#1F51FF` with hover `#1743E8`.
+- Standardized Player Light Mode text: primary `#000000`, secondary `#2A3439`; primary actions `#1F51FF` with hover `#1743E8`.
+- Added a final scoped theme layer in `styles/global.css) to cover shared and route-specific component styles across Profile, account settings, Submit Details, Deposit, Withdrawal, Transactions, Turnover, Referral, Notifications, authentication, landing/navigation and fallback pages.
+- Updated primary wallet actions, form submissions, referral controls, password controls, active tabs, selected payment-method tiles, transaction identifiers and input focus/placeholder colors.
+- Admin theme, payment-method logo artwork, semantic success/warning/error status colors, app logic, SQL, Edge Functions, Supabase projects and wallet/turnover rules were not changed.
+- Production build/deployment verification and visual confirmation on actual mobile pages remain required.
