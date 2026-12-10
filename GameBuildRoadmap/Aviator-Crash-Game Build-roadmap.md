@@ -758,3 +758,14 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Strengthened the dark radial-ray stage background and retained the red flight path/aircraft.
 - [ ] Verify the new proportions in a fresh Android screenshot after successful deployment.
 - **Status:** CSS implementation committed; deployment and owner-side visual confirmation pending.
+
+## Owner screenshot review — final button sizing refinement (2026-12-10)
+
+- Owner reviewed deployed Run #1067 on Android and confirmed the action-button width is correct, but its vertical height is excessive.
+- [x] Preserve the existing wide/right-side action-button column.
+- [x] Reduce the stake amount row and quick-preset row heights so the action button becomes shorter without reducing its width.
+- [x] Apply a slight readability/visual-scale refinement to the game stage and key text while keeping the compact mobile composition.
+- [x] Apply sizing for both narrow mobile viewport and Android Chrome Desktop-site viewport widths (521–820 CSS px), since the owner's screenshots can be captured in Desktop-site mode.
+- [ ] Verify the latest Build and Deploy run.
+- [ ] Owner final screenshot approval pending.
+- **Roadmap discipline:** update this file after each material Aviator implementation, test, deployment, or blocker. This review and refinement are recorded here; do not mark final UI approval until the owner confirms the new screenshot.
