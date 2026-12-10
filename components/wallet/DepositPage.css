@@ -619,3 +619,97 @@ html[data-theme="dark"][data-theme-scope="player"] .deposit-secure-receiver butt
  outline:2px solid #64748B;
  outline-offset:2px;
 }
+
+
+/* Midnight Royale — corrective element-by-element mapping for Player Dark Deposit.
+   These final, page-scoped rules intentionally replace earlier conflicting palette declarations. */
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-method-card{
+  background:#151F31;
+  color:#F5F7FC;
+  border:1px solid #29364B;
+  box-shadow:none;
+}
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-method-card.selected,
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-method-card:focus{
+  background:#151F31;
+  color:#F5F7FC;
+  border:1.5px solid #64748B;
+  box-shadow:none;
+  outline:none;
+}
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-method-card:focus-visible{
+  outline:2px solid #64748B;
+  outline-offset:2px;
+}
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-method-check{
+  background:#3563EB;
+  color:#F5F7FC;
+  border-color:#29364B;
+}
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-method-grid{
+  background:#080D18;
+  border-color:#29364B;
+}
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-method-mark,
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-method-mark img{
+  background:#FFFFFF;
+}
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-presets button,
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-presets .no-bonus-preset{
+  background:#151F31;
+  color:#F5F7FC;
+  border-color:#29364B;
+}
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-presets button.active,
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-presets .no-bonus-preset.active{
+  background:#151F31;
+  color:#F5F7FC;
+  border-color:#64748B;
+  box-shadow:none;
+}
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-presets .preset-bonus{
+  background:#3563EB;
+  color:#F5F7FC;
+}
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-bonus-link-row .deposit-bonus-link{
+  background:transparent !important;
+  color:#AAB5C7 !important;
+  border:0 !important;
+  box-shadow:none !important;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-bonus-link-row .deposit-bonus-link:hover{
+  color:#F5F7FC !important;
+  background:transparent !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-amount-field,
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-extra-field input,
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-transfer-row input{
+  background:#080D18;
+  color:#F5F7FC;
+  border-color:#29364B;
+}
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-amount-field:focus-within,
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-amount-field.invalid,
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-extra-field input:focus-visible{
+  border-color:#64748B;
+}
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-submit,
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .bonus-modal-done{
+  background:#3563EB;
+  color:#F5F7FC;
+  border:1px solid #3563EB;
+}
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-submit:disabled{
+  background:#151F31;
+  color:#AAB5C7;
+  border-color:#29364B;
+}
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-amount-help,
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-bonus-link,
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-guidelines,
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-protection,
+html[data-theme="dark"][data-theme-scope="player"] .deposit-page .deposit-extra-field small{
+  color:#AAB5C7;
+}
