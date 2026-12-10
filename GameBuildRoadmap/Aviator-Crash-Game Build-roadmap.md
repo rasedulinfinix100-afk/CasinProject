@@ -708,3 +708,15 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Increase spacing and Bets Feed row readability modestly; do not force the entire feed into the first viewport at the expense of legibility.
 - [x] Keep all round/bet state logic and the paused aircraft implementation unchanged; CSS-only update.
 - [ ] Recheck the owner's Android screenshot after the new deployment. Target: clear, comfortably tappable controls; Bet 1 and Bet 2 visible, with Bets Feed beginning below them when viewport height permits.
+
+## Casino color and depth refinement — owner screenshot comparison (2026-12-10)
+
+- Compared the latest owner mobile screenshot with the supplied real-game reference capture. The current sizing is broadly acceptable, but the local UI still appears flatter and less visually separated: muted navy panels, low-contrast controls, and weak surface depth.
+- [x] Improve the hierarchy with layered navy surfaces, clearer borders, restrained highlights and shadows.
+- [x] Increase contrast and color separation in history chips and selected tabs.
+- [x] Give Bet, Cash Out and Cancel actions distinct high-contrast gradient treatments while retaining the project's blue/navy identity.
+- [x] Improve stage depth and multiplier contrast without changing aircraft artwork, placement or animation.
+- [x] Preserve all game state/round logic; CSS-only presentation update.
+- [ ] Review on Android after deployment; check color contrast and readability in both bright and dim environments.
+- **Paused scope:** no aircraft artwork/propeller work resumed.
+- **Backend boundary:** no Supabase, SQL, Edge Function, wallet, Bridge or real-money logic changed.
