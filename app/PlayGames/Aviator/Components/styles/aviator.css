@@ -1090,3 +1090,19 @@
 }
 .stage-flying.aviator-stage{transition:--ray-progress 50ms linear!important}
 @media(prefers-reduced-motion:reduce){.stage-flying.aviator-stage{transition:none!important}}
+
+
+/* Reference video: a cool blue radial bloom builds softly behind the multiplier during flight. */
+.stage-flight-aura{
+  position:absolute;z-index:1;pointer-events:none;
+  width:76%;height:118%;left:12%;top:-8%;
+  background:radial-gradient(ellipse at 50% 48%,#1688ff 0%,#0871dc88 24%,#0755a344 48%,transparent 74%);
+  filter:blur(18px);
+  mix-blend-mode:screen;
+  transition:opacity 90ms linear;
+}
+.stage-multiplier{z-index:3}
+.flight-svg{z-index:2}
+.stage-plane{z-index:4}
+.stage-flight-caption{z-index:4}
+@media(prefers-reduced-motion:reduce){.stage-flight-aura{transition:none}}
