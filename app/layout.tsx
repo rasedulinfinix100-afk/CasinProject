@@ -8,7 +8,7 @@ import { DisplayModeProvider } from '../components/DisplayModeProvider';
 export const metadata: Metadata = {
   title: 'Casino — Play Your Way',
   description: 'A premium gaming experience.',
-  themeColor: '#080F1D',
+  themeColor: '#080D18',
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
