@@ -1085,3 +1085,20 @@
   );
   mask-image:none;
 }
+
+
+/* Crash moment: keep the red flight trace visible and let its endpoint hang down as the aircraft falls. */
+.flight-svg-crashed{z-index:2}
+.crash-hanging-line{stroke-dasharray:520;stroke-dashoffset:520;animation:aviator-crash-hang .42s ease-out forwards}
+.stage-plane-falling{animation:aviator-plane-fall .72s cubic-bezier(.45,.05,.9,.45) forwards!important;transition:none!important}
+@keyframes aviator-crash-hang{
+  to{stroke-dashoffset:0}
+}
+@keyframes aviator-plane-fall{
+  0%{transform:rotate(-20deg) translate3d(0,0,0);opacity:1}
+  100%{transform:rotate(18deg) translate3d(-12px,145px,0);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .crash-hanging-line{animation:none;stroke-dashoffset:0}
+  .stage-plane-falling{animation:none!important;opacity:0}
+}
