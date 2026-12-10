@@ -4,7 +4,7 @@
 - Branch: `main` only
 - Roadmap path: `GameBuildRoadmap/Aviator-Crash-Game Build-roadmap.md`
 - Created: 2026-12-10
-- Status: Planning / implementation not started
+- Status: Demo UI implemented; premium visual refinement committed on 2026-12-10; deployment verification pending
 - Product target: a high-fidelity Aviator-style crash game, matching the reference game's visual presentation, animation, controls, round flow and player experience as closely as practical, integrated into CasinProject.
 
 > This file is the authoritative, detailed progress record for the Aviator game build. Update it whenever a task is started, changed, tested, blocked or completed. Do not mark a task complete without implementation evidence and a recorded test result.
@@ -550,3 +550,23 @@ Copy this block into the Work Log for each meaningful work batch:
 - Deployment pipeline is complete. Target route: `/CasinProject/PlayGames/Aviator/`.
 - Independent live HTTP/browser smoke test: not verified in this environment (direct live URL fetch was inaccessible); user-side route check remains recommended.
 - No Supabase queries, SQL, logs, functions, storage writes, wallet operations or Bridge calls were performed.
+
+
+## Demo UI visual refinement — 2026-12-10
+
+**Owner review:** The owner reviewed the deployed mobile UI recording and approved refinement while retaining the current design direction.
+
+### Changes committed to main
+
+- Added restrained premium lighting/depth to the Game Stage and panels without changing the established dark casino palette or layout.
+- Added subtle aircraft float, waiting-plane motion and multiplier glow animations; these are disabled under `prefers-reduced-motion`.
+- Refined button hover/press feedback, betting-card focus treatment, compact mobile spacing and panel depth.
+- Prevented a demo bet from deducting credits if the user attempts to place it during the crashed phase. This is a local demo-state safeguard only.
+- No Supabase query, migration, Edge Function, Bridge, wallet, or financial-system change was made.
+
+### Verification boundary
+
+- Source changes are committed to `main`.
+- GitHub Actions build/deploy and public-page smoke test are pending for these refinement commits.
+- Visual animation quality and responsive behavior still require a fresh browser check on the deployed page.
+- These changes do not make Aviator a real-money or server-authoritative game.
