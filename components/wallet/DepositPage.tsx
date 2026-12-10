@@ -2,7 +2,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import SiteFooter from '../SiteFooter';
 import DepositMethodCard, { type DepositMethod } from './DepositMethodCard';
 import { supabase } from '../../lib/supabase';
 import './DepositPage.css';
@@ -122,7 +121,7 @@ export default function DepositPage(){
  const beginPaymentPreparation=async()=>{if(!validAmount||!selected||!receiverNumber)return;setPaymentOpen(true);setSubmitStage('preparing');await wait(3300);setSubmitStage(current=>current==='preparing'?'idle':current);};
  const submit=async(e:React.FormEvent)=>{e.preventDefault();if(!selected||!validAmount||!receiverNumber||!validReference||submitting)return;setError('');setNotice('');setSubmitting(true);const {data:check,error:checkError}=await supabase.functions.invoke('deposit-player-api',{body:{action:'check_reference',method_code:selected.code,payment_reference:normalizedReference}});if(checkError||check?.error){setError(check?.error??checkError?.message??'Could not validate this Transaction ID. Please try again.');setSubmitting(false);return;}if(check?.duplicate){setError('This Transaction ID already submitted');setSubmitting(false);return;}setSubmitStage('processing');const {data,error}=await supabase.functions.invoke('deposit-player-api',{body:{action:'create',method_code:selected.code,amount:numericAmount,payment_reference:normalizedReference,sender_account:null,accept_bonus:acceptBonus,idempotency_key:crypto.randomUUID()}});if(error||data?.error){setError(data?.error??error?.message??'Could not create deposit request. Please try again.');setPaymentOpen(false);setSubmitStage('idle');setSubmitting(false);return;}setSubmittedTransactionId(String(data?.transaction_id||''));setSubmitStage('success');if(userIdRef.current)markTransactionsCacheStale(userIdRef.current);setReference('');await refresh();await wait(3600);router.push('/');};
  const cards:DepositMethod[]=methods.map(m=>{const key=METHOD_BRANDS[m.code.toLowerCase()]?'':m.name.toLowerCase().includes('bkash')?'bkash':m.name.toLowerCase().includes('nagad')?'nagad':m.name.toLowerCase().includes('rocket')?'rocket':m.name.toLowerCase().includes('upay')?'upay':'';const brand=METHOD_BRANDS[m.code.toLowerCase()]??METHOD_BRANDS[key];return {id:m.code,name:m.name,mark:brand?.mark??m.name,logoPath:m.logo_path||brand?.logoPath||'',logoUrl:m.logo_url||undefined,officialUrl:brand?.officialUrl??''};});
- if(loading)return <main className="deposit-page page-enter"><header className="deposit-topbar"><Link href="/User/Account/Profiles/" className="deposit-back" aria-label="Back to profile">‹</Link><h1>{t('Deposit')}</h1><span className="deposit-topbar-space"/></header><div className="wallet-page-loading" role="status" aria-live="polite">{t('Loading')}</div><SiteFooter/></main>;
+ if(loading)return <main className="deposit-page page-enter"><header className="deposit-topbar"><Link href="/User/Account/Profiles/" className="deposit-back" aria-label="Back to profile">‹</Link><h1>{t('Deposit')}</h1><span className="deposit-topbar-space"/></header><div className="wallet-page-loading" role="status" aria-live="polite">{t('Loading')}</div></main>;
  return <main className="deposit-page page-enter">
   <header className="deposit-topbar"><Link href="/User/Account/Profiles/" className="deposit-back" aria-label="Back to profile">‹</Link><h1>{t('Deposit')}</h1><span className="deposit-topbar-space"/></header>
   <div className="deposit-content"><section className="deposit-panel">
@@ -154,6 +153,6 @@ export default function DepositPage(){
    </>}
   </section></div>}
   {bonusOpen&&<div className="deposit-modal-backdrop" onClick={()=>setBonusOpen(false)}><section className="deposit-bonus-modal" role="dialog" aria-modal="true" aria-labelledby="deposit-bonus-title" onClick={e=>e.stopPropagation()}><button type="button" className="bonus-modal-close" onClick={()=>setBonusOpen(false)} aria-label="Close">×</button><h2 id="deposit-bonus-title">{t('Bonus Details')}</h2><p className="bonus-preview-tag">CURRENT PAYMENT METHOD</p><div className="bonus-preview-rate">{selected?.bonus_enabled?selected.bonus_percent+'%':'No Bonus'}</div><p>{selected?.bonus_enabled?(acceptBonus?'This deposit has the configured '+selected.bonus_percent+'% bonus selected. Estimated bonus: '+money(bonus)+'. Final bonus is confirmed by the server.':'Bonus is optional. Select 100, 500 or 1,000 in the amount grid to take the configured bonus, or choose No Bonus.'):'No bonus is currently configured for this payment method.'}</p><button type="button" className="bonus-modal-done" onClick={()=>setBonusOpen(false)}>{t('Done')}</button></section></div>}
-  <SiteFooter/>
+  
  </main>;
 }
