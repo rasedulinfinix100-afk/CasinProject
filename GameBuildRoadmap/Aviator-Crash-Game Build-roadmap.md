@@ -642,3 +642,15 @@ Copy this block into the Work Log for each meaningful work batch:
 - [ ] Verify the aircraft and propeller visually on the deployed Android/mobile and desktop layouts. The source change alone is not visual QA.
 - [ ] Revisit a raster PNG export if the owner requires PNG specifically; the current in-game asset is SVG so the propeller can rotate independently without a second raster layer.
 - **Safety boundary:** this is still the local demo simulation. No Supabase project, SQL, Edge Function, wallet, Bridge, game registration or real-money operation was touched.
+
+
+## Desktop-layout owner video review and propeller correction — 2026-12-10
+
+- [x] Owner supplied a 10.64-second Android Chrome recording with the site in desktop-site mode.
+- [x] Confirmed the desktop breakpoint composition is rendered: left Bets Feed, Recent Rounds above the stage, and two betting slots side by side.
+- [x] Observed live multiplier progression and the aircraft following the red flight path; the recording then returned to the waiting state.
+- [x] Identified an SVG transform-composition issue that displaced the independently animated propeller from the aircraft.
+- [x] Corrected the propeller animation to add its rotation to the aircraft-local translation.
+- [ ] Recheck the corrected propeller in a fresh deployed recording. The supplied recording predates this correction.
+- [ ] Obtain a true desktop-computer browser capture separately; this supplied clip is a phone recording using Chrome desktop-site mode, not a physical desktop monitor.
+- [ ] Review the large unused lower viewport area in desktop-site mode on the phone; do not infer a desktop-PC layout defect from this scaled mobile capture.
