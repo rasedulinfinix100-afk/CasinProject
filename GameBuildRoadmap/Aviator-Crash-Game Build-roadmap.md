@@ -789,3 +789,17 @@ Copy this block into the Work Log for each meaningful work batch:
 - [ ] Verify Build and Deploy for this card-height update.
 - [ ] Owner visual confirmation pending.
 - **Scope:** CSS-only; no aircraft artwork, game behavior, wallet, Supabase, SQL or Edge Function changes.
+
+## Owner-authorized flight path and aircraft motion update — 2026-12-10
+
+- **Pause status clarified:** the earlier aircraft-work pause is superseded only for this explicitly requested flight-motion/trajectory task. Aircraft artwork redesign and unrelated propeller/artwork work remain paused.
+- [x] Replace the previous mismatched fixed SVG curve with a generated trajectory whose endpoint is calculated from the same flight coordinates as the aircraft.
+- [x] Start the red trail at the aircraft's take-off/origin point and extend it continuously behind the aircraft on every live multiplier update.
+- [x] Increase the red trail stroke opacity/weight and deepen the semi-transparent red area fill beneath the trajectory.
+- [x] Keep the initial climb on a steady, smooth upward path.
+- [x] As the aircraft approaches the right-side portion of the stage (around 70% of the flight progress), smoothly ramp in repeated vertical up/down oscillation while horizontal progress continues.
+- [x] Keep the aircraft position transition synchronized with the 250ms flight update cadence; respect reduced-motion preferences.
+- [x] Preserve the existing multiplier progression, random crash threshold, crash timing, history update, bet/cashout and demo-credit logic unchanged.
+- [ ] Run static build/type checks and verify GitHub Pages Build + Deploy.
+- [ ] Owner must review a fresh live Android recording/screenshot to confirm trail-to-aircraft alignment and the smooth late-flight oscillation. Source implementation alone is not visual QA.
+- **Safety boundary:** visual/demo simulation only. No Supabase queries, SQL, Edge Functions, Bridge registration, real-money or wallet changes.
