@@ -166,3 +166,54 @@
   .slot-action{min-height:50px}
   .aviator-stage{height:108px;min-height:108px}
 }
+
+/* Readability rebalance after owner review — 2026-12-10 */
+@media(max-width:520px){
+  .aviator-layout{padding:6px;gap:6px}
+  .aviator-main{gap:6px}
+  .aviator-recent{height:34px;padding:0 7px;gap:6px}
+  .history-chip{font-size:9px;padding:4px 6px}
+  .aviator-stage{height:clamp(148px,42vw,170px);min-height:148px;border-radius:9px}
+  .stage-live{top:8px;right:9px;font-size:7px}
+  .stage-multiplier{top:27%;font-size:clamp(44px,12vw,56px)}
+  .stage-plane{width:clamp(72px,20vw,96px)}
+  .stage-flight-caption{bottom:8px;left:9px;font-size:7px}
+  .stage-waiting{gap:6px}
+  .waiting-plane-image{width:min(105px,28vw)}
+  .stage-waiting strong{font-size:12px;letter-spacing:.9px}
+  .stage-waiting small{font-size:9px}
+  .waiting-track{width:40%;height:4px}
+  .stage-result strong{font-size:13px}
+  .stage-result b{font-size:clamp(48px,14vw,64px)}
+  .betting-panel{gap:7px}
+  .bet-slot{padding:8px;border-radius:9px}
+  .slot-top{margin-bottom:7px}
+  .slot-tabs button{padding:5px 10px;font-size:8px}
+  .slot-top>span{font-size:7px}
+  .slot-controls{grid-template-columns:minmax(0,1fr) minmax(108px,.72fr);gap:7px}
+  .slot-amount{height:43px;padding:0 5px;gap:4px}
+  .slot-amount>button{width:25px;height:25px;flex-basis:25px;font-size:15px}
+  .slot-amount small{font-size:7px;letter-spacing:.5px}
+  .slot-amount strong{font-size:13px}
+  .slot-amount strong span{font-size:8px}
+  .slot-presets{margin-top:5px;gap:4px}
+  .slot-presets button{height:24px;font-size:9px}
+  .slot-action{min-height:74px;padding:6px;border-radius:7px;font-size:12px;gap:4px}
+  .slot-action small{font-size:9px}
+  .slot-state{min-height:12px;margin-top:3px;font-size:8px}
+  .auto-note{margin-top:5px;font-size:8px}
+  .bets-feed{padding:8px;border-radius:9px}
+  .feed-tabs button{padding:7px 3px;font-size:8px}
+  .feed-heading{margin:8px 0 6px;font-size:9px}
+  .feed-columns{padding:6px 0;font-size:7px}
+  .feed-row{min-height:30px;font-size:8px}
+  .feed-player i{width:17px;height:17px}
+  .feed-foot{padding-top:7px;font-size:7px}
+}
+@media(max-width:360px){
+  .aviator-stage{height:140px;min-height:140px}
+  .slot-controls{grid-template-columns:minmax(0,1fr) 98px;gap:5px}
+  .slot-amount strong{font-size:12px}
+  .slot-amount>button{width:22px;height:22px;flex-basis:22px}
+  .slot-action{min-height:68px}
+}
