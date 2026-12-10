@@ -2662,3 +2662,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Glow remains tied to the progress-inverted light ray bands and is shown only during flight; the 8% primary ray opacity and waiting/crash monochrome state remain unchanged.
 - [ ] Verify GitHub Actions Build and Deploy and owner Android visual review.
 - **Scope:** CSS presentation only; no game or backend/financial logic changed.
+
+
+## Aviator video-reference correction — constant radial opacity and monochrome inversion (2026-12-10)
+
+- [x] Preserve the exact waiting-state radial ray layer and its 78% opacity when flight begins; do not lower or raise the layer opacity during flight.
+- [x] Remove the separate blurred/glow pseudo-layer entirely so it cannot haze the stage or change perceived brightness.
+- [x] During flight, continuously invert only the existing monochrome radial layer from the same normalized flight progress; keep ray geometry and layer opacity unchanged.
+- [ ] Verify GitHub Actions Build and Deploy and owner Android video review.
+- **Scope:** CSS presentation only; no gameplay, Supabase, SQL, Edge Functions, Bridge or wallet logic changed.
