@@ -975,9 +975,9 @@
   transition:width 1s linear!important;
 }
 
-/* Subtle radial-ray recolor: 10% opacity with smooth phase transitions. */
+/* Owner refinement: fixed 6% opacity for every flight-ray color; hue-only animation avoids brightness drift. */
 .aviator-stage:before{
-  transition:opacity 1.8s ease-in-out,filter 1.8s ease-in-out!important;
+  transition:opacity 1.8s ease-in-out!important;
 }
 .stage-flying.aviator-stage:before{
   background:repeating-conic-gradient(
@@ -985,28 +985,28 @@
     #ff4b69 0deg 7deg,
     #172b4a 7deg 14deg
   )!important;
-  opacity:.10!important;
-  filter:hue-rotate(0deg) saturate(1.35) brightness(1.08);
-  animation:aviator-direct-ray-recolor 12s ease-in-out infinite;
-  transition:opacity 1.8s ease-in-out,filter 1.8s ease-in-out!important;
-  will-change:opacity,filter;
+  opacity:.06!important;
+  filter:hue-rotate(0deg);
+  animation:aviator-direct-ray-recolor 12s linear infinite;
+  transition:opacity 1.8s ease-in-out!important;
+  will-change:filter,opacity;
 }
 @keyframes aviator-direct-ray-recolor{
-  0%{filter:hue-rotate(0deg) saturate(1.35) brightness(1.08)}
-  50%{filter:hue-rotate(180deg) saturate(1.35) brightness(1.08)}
-  100%{filter:hue-rotate(360deg) saturate(1.35) brightness(1.08)}
+  0%{filter:hue-rotate(0deg)}
+  50%{filter:hue-rotate(180deg)}
+  100%{filter:hue-rotate(360deg)}
 }
-/* Crash/waiting transition gently back to the original monochrome radial rays. */
+/* Waiting/crash retains the original monochrome rays and fades smoothly. */
 .aviator-stage:not(.stage-flying):before{
   animation:none!important;
   filter:none!important;
   opacity:.78!important;
-  transition:opacity 1.8s ease-in-out,filter 1.8s ease-in-out!important;
+  transition:opacity 1.8s ease-in-out!important;
 }
 @media(prefers-reduced-motion:reduce){
   .stage-flying.aviator-stage:before{
     animation:none!important;
     filter:none!important;
-    opacity:.10!important;
+    opacity:.06!important;
   }
 }
