@@ -2555,3 +2555,11 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Mark the aircraft-specific follow-up as **PAUSED**, not cancelled. Do not spend the next implementation cycle on aircraft artwork, propeller animation, aircraft positioning or aircraft-specific visual QA unless the owner explicitly resumes it.
 - [x] Confirmed the latest aircraft-related GitHub Pages workflow Run #1047 (commit `c12c9ae07e68283be680ad7128cd07668797fe8c`) completed successfully: Build SUCCESS and Deploy SUCCESS. This is deployment status only, not a new visual verification of the propeller correction.
 - [ ] Resume the remaining non-aircraft roadmap work in priority order, beginning with outstanding core account/profile and public-site verification gates, then Admin/notification and remaining UI/functional verification items. Preserve all existing Project 1 protection and Supabase minimization rules.
+
+## Aviator owner-authorized flight-motion task resumed (2026-12-10)
+
+- The earlier aircraft pause is superseded only for the owner's newly authorized trajectory and flight-motion update: continuous trail synchronized behind the plane, darker trail/fill, steady initial climb and smooth late-flight vertical oscillation.
+- Aircraft artwork redesign and unrelated propeller/artwork work remain paused.
+- Implementation is recorded in GameBuildRoadmap/Aviator-Crash-Game Build-roadmap.md.
+- No gameplay crash/bet/cashout logic, Supabase, SQL, Edge Functions, Bridge, wallet or real-money functions are changed by this visual/demo task.
+- Build/deploy and owner Android visual verification remain pending.
