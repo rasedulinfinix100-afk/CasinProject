@@ -899,3 +899,14 @@ Copy this block into the Work Log for each meaningful work batch:
 - [ ] Verify GitHub Actions Build and Deploy.
 - [ ] Owner Android visual review pending to confirm the 6% tint is sufficiently subtle and the perceived brightness remains steady.
 - **Scope:** CSS presentation only; no gameplay, Supabase, SQL, Edge Functions, Bridge, wallet or financial logic changed.
+
+
+## Owner correction — progress-driven monochrome radial inversion (2026-12-10)
+
+- [x] Remove the hue-cycle animation completely; no hue rotation, saturation or brightness animation remains.
+- [x] Preserve the original monochrome radial-ray appearance at take-off and keep the flight ray layer at a fixed 6% opacity from its first rendered flying frame (no opacity fade from 78%, eliminating the initial dark flash).
+- [x] Drive the radial-ray inversion directly from the same normalized flight progress used by the aircraft: dark/black ray bands progressively become light/white, while light/white bands progressively become dark/black, reaching the inverted state as the flight approaches its crash point.
+- [x] Restore the original monochrome radial rays after crash and during waiting.
+- [ ] Verify GitHub Actions Build and Deploy.
+- [ ] Owner Android visual review pending for the full take-off-to-crash inversion and absence of an initial dark flash.
+- **Scope:** Aviator presentation only; no game outcome, multiplier, bet/cashout, Supabase, SQL, Edge Functions, Bridge, wallet or financial logic changed.
