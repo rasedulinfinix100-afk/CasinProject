@@ -284,7 +284,7 @@ export default function AviatorGame() {
     if(busySlots.current.has(id))return;
     const selected=slots.find(slot=>slot.id===id);
     const betId=betIds[id];
-    if(!selected||selected.status!=='active'||phase!=='flying'||!betId)return;
+    if(!selected||!['active','queued'].includes(selected.status)||phase!=='flying'||!betId)return;
     busySlots.current.add(id);
     const {data,error}=await aviatorPlayerRequest({action:'cashout',bet_id:betId});
     if(error||!data?.bet){
