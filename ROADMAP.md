@@ -2948,3 +2948,8 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Complete adversarial/concurrency and stream reconnect tests before considering demo engine production-ready.
 - **Financial boundary:** demo stakes and credits remain local to the browser; no debit, settlement, refund or real-money test was performed. Real-money bet/cashout backend is not implemented or enabled.
 - **No routine log storage:** no API/query/debug logs are written to the database.
+
+
+- [x] Tightened the configured rule semantics: Admin's 20.00x value means the server cannot crash at or below 20.00x; the earliest crash point is 20.01x. Admin range is 1.01x–999.99x to preserve the engine's 1000.00x maximum.
+- [x] Added the latest completed round's revealed proof to the initial server history event so users can verify the last round after reconnect or page refresh.
+- [ ] Final GitHub Actions build and signed-in Main Admin end-to-end verification remain pending.
