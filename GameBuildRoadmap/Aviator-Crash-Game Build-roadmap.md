@@ -1087,3 +1087,18 @@ Copy this block into the Work Log for each meaningful work batch:
 - **Commits:** `539377d3b08c8d5faf05475f7166eea431dd8a38` (exact lower-left trajectory origin); `8d64d13f09184554e0500067672d51ab0cca47d7` (visible idle bob and continuous handoff).
 - **Scope:** Visual aircraft idle animation and trail origin only. No multiplier, crash outcome, bet/cashout, Supabase, SQL, Edge Function, Bridge, wallet or financial logic changed.
 - **Next exact step:** Verify the latest Actions deployment, then owner reviews a fresh Android screen recording of the waiting bob and the trail beginning at the bottom-left corner.
+
+
+## Owner-defined rope-sag trajectory, lower flight ceiling and synchronized crash drop — 2026-12-11
+
+- **Reference interpretation:** The red trail should behave like a rope tied between the exact lower-left corner and the aircraft: as the aircraft advances, the middle of the thick red line gradually sags downward. It must not suddenly fall, and must remain inside the game stage.
+- [x] Generate a smooth rope-like sag using a sine-shaped curve below the rising flight trajectory. Sag depth grows continuously with flight progress, reaching a maximum of approximately 30% of stage height (150/500 SVG units), clamped to keep the line and fill within the stage.
+- [x] Keep both endpoints anchored: trail begins at the exact lower-left stage corner and ends at the aircraft's current location.
+- [x] Lower the aircraft's maximum flight ceiling by approximately 15% of stage height (from y=60 to y=135 in the 500-unit SVG stage), keeping the trajectory endpoint and aircraft aligned.
+- [x] Remove the separate crash-only hanging line. At crash, animate the complete red trail/fill SVG and aircraft downward together for 720ms with matching easing, preserving their relative alignment.
+- [x] Keep the red trail's fill shape based on the same sagging path and clip the visualization within the stage.
+- [ ] Verify GitHub Actions Build/Deploy and owner Android video review for gradual sag, lower aircraft endpoint and synchronized crash drop.
+- **Files changed:** `app/PlayGames/Aviator/Components/GameStage.tsx`, `app/PlayGames/Aviator/Components/styles/aviator.css`, and this roadmap.
+- **Commits:** `278b5b8f434c784c0a70e2eb811e0e9d69c4ff4b` (rope-like progressive sag and lower flight ceiling); `2a4ec9f7af6166f97dcea8898a5a18063aa13ec5` (synchronized aircraft/trail crash drop).
+- **Scope:** Aviator visual trajectory and crash animation only. No multiplier, crash result/outcome, round timing, bets, cashout, Supabase, SQL, Edge Functions, Bridge, wallet or financial logic changed.
+- **Next exact step:** Verify Build/Deploy, then inspect an Android recording from flight start through crash before marking visual QA complete.
