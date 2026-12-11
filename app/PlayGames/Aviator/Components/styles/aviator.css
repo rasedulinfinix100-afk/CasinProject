@@ -1205,3 +1205,9 @@
 }
 /* Flight bob is calculated in GameStage.tsx so the plane and its tail trail move together. */
 .stage-plane:not(.stage-plane-idle){animation:none!important}
+
+
+/* Keep the synchronized crash drop higher priority than the flight-motion reset rule. */
+.stage-plane.stage-plane-falling{
+  animation:aviator-plane-drop .72s cubic-bezier(.45,.05,.9,.45) forwards!important;
+}
