@@ -8,6 +8,7 @@ export default function BetSlot({ slot, phase, multiplier, betPending, onAmountC
   const [auto, setAuto] = useState(false);
   const liveReturn = slot.status === 'active' ? slot.amount * multiplier : slot.payout;
   const locked = slot.status === 'active' || slot.status === 'queued';
+  const canCashout = slot.status === 'active' || (slot.status === 'queued' && phase === 'flying');
   return (
     <section className="bet-slot">
       <div className="slot-top">
@@ -27,17 +28,17 @@ export default function BetSlot({ slot, phase, multiplier, betPending, onAmountC
           {slot.status==='lost' && <small className="slot-state slot-loss">Round lost</small>}
         </div>
         <button
-          className={`slot-action ${betPending?'is-processing ':''}${slot.status==='active'?'action-cashout':slot.status==='queued'&&phase==='waiting'?'action-cancel':'action-bet'}`}
+          className={`slot-action ${betPending?'is-processing ':''}${canCashout?'action-cashout':slot.status==='queued'&&phase==='waiting'?'action-cancel':'action-bet'}`}
           type="button"
-          aria-label={betPending?'Bet '+slot.id+' processing':slot.status==='active'? 'Cash out bet '+slot.id : slot.status==='queued'&&phase==='waiting'?'Cancel queued bet '+slot.id:slot.status==='queued'?'Bet locked for current round':phase==='waiting'?'Place bet '+slot.id:'Wait for next round'}
-          onClick={()=>slot.status==='active'?onCashout(slot.id):slot.status==='queued'?onCancel(slot.id):onBet(slot.id)}
-          disabled={betPending|| (slot.status==='active'?phase!=='flying':slot.status==='queued'?phase!=='waiting':phase!=='waiting')}
+          aria-label={betPending?'Bet '+slot.id+' processing':canCashout? 'Cash out bet '+slot.id : slot.status==='queued'&&phase==='waiting'?'Cancel queued bet '+slot.id:slot.status==='queued'?'Bet locked for current round':phase==='waiting'?'Place bet '+slot.id:'Wait for next round'}
+          onClick={()=>canCashout?onCashout(slot.id):slot.status==='queued'?onCancel(slot.id):onBet(slot.id)}
+          disabled={betPending|| (canCashout?false:slot.status==='queued'?phase!=='waiting':phase!=='waiting')}
         >
-          <span>{betPending?'PROCESSING...':slot.status==='active'?'CASH OUT':slot.status==='queued'?(phase==='waiting'?'CANCEL':'BET LOCKED'):phase==='waiting'?'BET':'WAIT FOR NEXT ROUND'}</span>
-          {slot.status!=='queued' && <small>{slot.status==='active'?liveReturn.toLocaleString('en-US',{maximumFractionDigits:2}):slot.amount.toLocaleString('en-US',{maximumFractionDigits:2})} BDT</small>}
+          <span>{betPending?'PROCESSING...':canCashout?'CASH OUT':slot.status==='queued'?(phase==='waiting'?'CANCEL':'BET LOCKED'):phase==='waiting'?'BET':'WAIT FOR NEXT ROUND'}</span>
+          {slot.status!=='queued' && <small>{canCashout?liveReturn.toLocaleString('en-US',{maximumFractionDigits:2}):slot.amount.toLocaleString('en-US',{maximumFractionDigits:2})} BDT</small>}
         </button>
         <small className="slot-action-hint">
-          {betPending?'Waiting for server to confirm your bet…':slot.status==='active'?'Tap to collect your live payout':slot.status==='queued'?(phase==='waiting'?'Queued for this round · cancel before betting closes':'Betting is closed · this bet is locked') :phase==='waiting'?'Select amount, then place this bet':'Betting closed · ready for next round'}
+          {betPending?'Waiting for server to confirm your bet…':canCashout?'Tap to collect your live payout':slot.status==='queued'?(phase==='waiting'?'Queued for this round · cancel before betting closes':'Betting is closed · this bet is locked') :phase==='waiting'?'Select amount, then place this bet':'Betting closed · ready for next round'}
         </small>
       </div>
       {auto && <div className="auto-settings">
