@@ -311,7 +311,7 @@ export default function AviatorGame() {
     slots.forEach(slot=>{
       if(slot.autoBet&&slot.status==='ready')void placeBet(slot.id);
     });
-  },[phase,slots,account.userId]);
+  },[phase,slots,account.userId,currentRoundId]);
 
   // Auto Cash Out exits an active slot as soon as its target multiplier is reached.
   useEffect(()=>{
