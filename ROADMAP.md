@@ -2805,3 +2805,11 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Use green active toggle states, dark multiplier input, and a compact clear (×) control.
 - [x] Keep each betting slot's Auto Settings independent and responsive on narrow Android screens.
 - [ ] Verify visual layout and toggle/input interactions on deployed mobile browsers after the GitHub Pages build.
+
+
+## Aviator Auto Cash Out label clipping fix — 2026-12-11
+
+- [x] Inspect owner-provided Android screenshot and identify the Auto Cash Out label being squeezed into a narrow implicit CSS Grid column because its text node was an anonymous grid item.
+- [x] Wrap the Auto Cash Out label text in an explicit span and define grid columns for switch, full label, multiplier input and clear button.
+- [x] Allow the settings grid to display its full contents without clipping; add a compact-width rule for smaller phones.
+- [ ] Verify both Bet Slot Auto panels at Android widths, including 320px and 360px, after deployment.
