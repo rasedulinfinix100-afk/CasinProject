@@ -3,6 +3,7 @@ import { useEffect,useState } from 'react';
 import { useRouter } from 'next/navigation';
 import AdminSidebar from './AdminSidebar';
 import { supabase } from '../../lib/supabase';
+import { aviatorAdminRequest } from '../../lib/aviatorAdmin';
 import './AdminShell.css';
 type Props={children:React.ReactNode;title:string;subtitle:string;requireDepositAdmin?:boolean;requireWithdrawalAdmin?:boolean;requireUserManagement?:boolean;requireReferralAdmin?:boolean;requirePromoBonusAdmin?:boolean;requireSupportAdmin?:boolean;requireAviatorAdmin?:boolean};
 export default function AdminShell({children,title,subtitle,requireDepositAdmin=false,requireWithdrawalAdmin=false,requireUserManagement=false,requireReferralAdmin=false,requirePromoBonusAdmin=false,requireSupportAdmin=false,requireAviatorAdmin=false}:Props){
@@ -10,7 +11,7 @@ export default function AdminShell({children,title,subtitle,requireDepositAdmin=
  const [access,setAccess]=useState<'checking'|'allowed'|'denied'>(required==='none'?'allowed':'checking');
  useEffect(()=>{if(required==='none')return;let active=true;
   const verify=async()=>{const {data:s,error:se}=await supabase.auth.getSession();if(se||!s.session){if(active){setAccess('denied');router.replace('/User/Account/login/');}return;}
-   const {data,error}=required==='withdrawal'?await supabase.functions.invoke('withdrawal-api',{body:{action:'admin_list',status:'pending'}}):required==='user-management'?await supabase.functions.invoke('admin-user-dashboard',{body:{action:'summary'}}):required==='referral'?await supabase.functions.invoke('referral-system',{body:{action:'admin_check'}}):required==='promo-bonus'?await supabase.functions.invoke('promo-bonus-api',{body:{action:'admin_check'}}):required==='support'?await supabase.functions.invoke('support-ticket-api',{body:{action:'admin_list'}}):required==='aviator'?await supabase.functions.invoke('aviator-admin-control',{body:{action:'admin_check'}}):await supabase.functions.invoke('deposit-admin-check',{method:'POST'});
+   const {data,error}=required==='withdrawal'?await supabase.functions.invoke('withdrawal-api',{body:{action:'admin_list',status:'pending'}}):required==='user-management'?await supabase.functions.invoke('admin-user-dashboard',{body:{action:'summary'}}):required==='referral'?await supabase.functions.invoke('referral-system',{body:{action:'admin_check'}}):required==='promo-bonus'?await supabase.functions.invoke('promo-bonus-api',{body:{action:'admin_check'}}):required==='support'?await supabase.functions.invoke('support-ticket-api',{body:{action:'admin_list'}}):required==='aviator'?await aviatorAdminRequest({action:'admin_check'}):await supabase.functions.invoke('deposit-admin-check',{method:'POST'});
    if(!active)return;if(error||(required==='withdrawal'?!Array.isArray(data?.requests):required==='user-management'?!data?.summary:required==='referral'||required==='promo-bonus'?!data?.authorized:required==='support'?!Array.isArray(data?.tickets):data?.authorized!==true)){setAccess('denied');return;}setAccess('allowed');
   };void verify();return()=>{active=false;};
  },[required,router]);
