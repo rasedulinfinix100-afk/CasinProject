@@ -2976,3 +2976,15 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Verify GitHub Actions build and Pages deployment for the latest main commit.
 - [ ] Owner to retest Aviator Control using the existing Main Admin login; confirm page load, settings read/save, audit history and denial for a non-Main-Admin account.
 - **Safety:** No Project 1 data or schema changed. Project 1 wallet adapter and both game registrations remain disabled. No real-money bet, debit, cashout, payout or refund was run.
+
+
+## Aviator Admin second access-gate correction — 2026-12-11
+
+- [x] Read-only Project 1 role verification for Game ID `GiD950145264`: the matching profile Auth UID has active `main_admin` rows in both `deposit_admin_roles` and `withdrawal_admin_roles`.
+- [x] Verified deployed Project 1 `referral-system` v3 implements the same two-role check and returns `authorized:true` only after both active roles are found.
+- [x] Verified Project 2 `aviator-admin-control` v3 is ACTIVE and uses that same Project 1 Main Admin check for backend `admin_check`, `get` and `update`.
+- [x] GitHub Actions Run #1328 succeeded, including static export, Aviator Control route artifact verification and GitHub Pages deployment; the owner still reported Access Denied after this deployment.
+- [x] Further isolated the frontend gate: changed Aviator AdminShell authorization to invoke the established Project 1 `referral-system` `admin_check` directly, matching the working Referral Admin route rather than routing the initial gate through Project 2. Added a safe visible denial reason to aid diagnosis; backend authorization remains enforced by Project 2.
+- [ ] Verify the new frontend gate build/deployment and owner Main Admin browser access.
+- [ ] If access opens but settings fail to load, use the displayed server error to diagnose the Project 2-to-Project 1 verification hop; do not weaken backend authorization.
+- **Project 1 boundary:** read-only role inspection only; no Project 1 SQL, schema, data, function or financial logic was changed. No real-money operation was run.
