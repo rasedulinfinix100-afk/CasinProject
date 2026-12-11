@@ -1500,3 +1500,11 @@
   .bet-slot .auto-toggle input[type="checkbox"],
   .bet-slot .auto-toggle input[type="checkbox"]::after{transition:none!important}
 }
+
+
+/* Android screenshot fix: keep Auto Cash Out label fully visible beside multiplier */
+.bet-slot .auto-settings{grid-template-columns:minmax(0,.88fr) minmax(0,1.35fr)!important;overflow:visible!important}
+.bet-slot .auto-toggle:nth-of-type(2){display:grid!important;grid-template-columns:32px minmax(0,1fr) 68px 18px!important;align-items:center;min-width:0;white-space:normal}
+.bet-slot .auto-toggle:nth-of-type(2) .auto-toggle-label{min-width:0;white-space:nowrap;overflow:visible}
+.bet-slot .auto-toggle:nth-of-type(2) .auto-cashout-value{width:100%!important;min-width:0}
+@media(max-width:390px){.bet-slot .auto-settings{grid-template-columns:minmax(0,.82fr) minmax(0,1.25fr)!important;gap:7px!important}.bet-slot .auto-toggle:nth-of-type(2){grid-template-columns:28px minmax(0,1fr) 54px 16px!important;gap:4px!important}.bet-slot .auto-toggle:nth-of-type(2) .auto-toggle-label{font-size:8px!important}}
