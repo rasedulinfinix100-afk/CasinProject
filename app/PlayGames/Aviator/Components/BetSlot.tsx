@@ -3,8 +3,8 @@
 import { useState } from 'react';
 import type { BetSlotState, RoundPhase } from './aviator.types';
 
-type Props = { slot: BetSlotState; phase: RoundPhase; multiplier: number; onAmountChange: (id: 1|2, amount: number) => void; onBet: (id: 1|2) => void; onCashout: (id: 1|2) => void; onCancel: (id: 1|2) => void; onAutoBetChange:(id:1|2,enabled:boolean)=>void; onAutoCashOutChange:(id:1|2,enabled:boolean)=>void; onAutoCashOutAtChange:(id:1|2,value:number)=>void };
-export default function BetSlot({ slot, phase, multiplier, onAmountChange, onBet, onCashout, onCancel, onAutoBetChange, onAutoCashOutChange, onAutoCashOutAtChange }: Props) {
+type Props = { slot: BetSlotState; phase: RoundPhase; betPending: boolean; multiplier: number; onAmountChange: (id: 1|2, amount: number) => void; onBet: (id: 1|2) => void; onCashout: (id: 1|2) => void; onCancel: (id: 1|2) => void; onAutoBetChange:(id:1|2,enabled:boolean)=>void; onAutoCashOutChange:(id:1|2,enabled:boolean)=>void; onAutoCashOutAtChange:(id:1|2,value:number)=>void };
+export default function BetSlot({ slot, phase, multiplier, betPending, onAmountChange, onBet, onCashout, onCancel, onAutoBetChange, onAutoCashOutChange, onAutoCashOutAtChange }: Props) {
   const [auto, setAuto] = useState(false);
   const liveReturn = slot.status === 'active' ? slot.amount * multiplier : slot.payout;
   const locked = slot.status === 'active' || slot.status === 'queued';
@@ -27,17 +27,17 @@ export default function BetSlot({ slot, phase, multiplier, onAmountChange, onBet
           {slot.status==='lost' && <small className="slot-state slot-loss">Round lost</small>}
         </div>
         <button
-          className={`slot-action ${slot.status==='active'?'action-cashout':slot.status==='queued'&&phase==='waiting'?'action-cancel':'action-bet'}`}
+          className={`slot-action ${betPending?'is-processing ':''}${slot.status==='active'?'action-cashout':slot.status==='queued'&&phase==='waiting'?'action-cancel':'action-bet'}`}
           type="button"
-          aria-label={slot.status==='active'? 'Cash out bet '+slot.id : slot.status==='queued'&&phase==='waiting'?'Cancel queued bet '+slot.id:slot.status==='queued'?'Bet locked for current round':phase==='waiting'?'Place bet '+slot.id:'Wait for next round'}
+          aria-label={betPending?'Bet '+slot.id+' processing':slot.status==='active'? 'Cash out bet '+slot.id : slot.status==='queued'&&phase==='waiting'?'Cancel queued bet '+slot.id:slot.status==='queued'?'Bet locked for current round':phase==='waiting'?'Place bet '+slot.id:'Wait for next round'}
           onClick={()=>slot.status==='active'?onCashout(slot.id):slot.status==='queued'?onCancel(slot.id):onBet(slot.id)}
-          disabled={slot.status==='active'?phase!=='flying':slot.status==='queued'?phase!=='waiting':phase!=='waiting'}
+          disabled={betPending|| (slot.status==='active'?phase!=='flying':slot.status==='queued'?phase!=='waiting':phase!=='waiting')}
         >
-          <span>{slot.status==='active'?'CASH OUT':slot.status==='queued'?(phase==='waiting'?'CANCEL':'BET LOCKED'):phase==='waiting'?'PLACE BET':'WAIT FOR NEXT ROUND'}</span>
+          <span>{betPending?'PROCESSING...':slot.status==='active'?'CASH OUT':slot.status==='queued'?(phase==='waiting'?'CANCEL':'BET LOCKED'):phase==='waiting'?'BET':'WAIT FOR NEXT ROUND'}</span>
           {slot.status!=='queued' && <small>{slot.status==='active'?liveReturn.toLocaleString('en-US',{maximumFractionDigits:2}):slot.amount.toLocaleString('en-US',{maximumFractionDigits:2})} BDT</small>}
         </button>
         <small className="slot-action-hint">
-          {slot.status==='active'?'Tap to collect your live payout':slot.status==='queued'?(phase==='waiting'?'Queued for this round · cancel before betting closes':'Betting is closed · this bet is locked') :phase==='waiting'?'Select amount, then place this bet':'Betting closed · ready for next round'}
+          {betPending?'Waiting for server to confirm your bet…':slot.status==='active'?'Tap to collect your live payout':slot.status==='queued'?(phase==='waiting'?'Queued for this round · cancel before betting closes':'Betting is closed · this bet is locked') :phase==='waiting'?'Select amount, then place this bet':'Betting closed · ready for next round'}
         </small>
       </div>
       {auto && <div className="auto-settings">
