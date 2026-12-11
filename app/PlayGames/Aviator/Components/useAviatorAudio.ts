@@ -32,8 +32,8 @@ export function useAviatorAudio(phase: RoundPhase) {
 
   useEffect(() => {
     preferencesRef.current = preferences;
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(preferences));
-  }, [preferences]);
+    if (ready) window.localStorage.setItem(STORAGE_KEY, JSON.stringify(preferences));
+  }, [preferences, ready]);
 
   useEffect(() => {
     try {
@@ -160,6 +160,7 @@ export function useAviatorAudio(phase: RoundPhase) {
 
   useEffect(() => {
     if (phase === 'flying') {
+      stop('crash');
       pendingRef.current.crash = false;
       if (preferencesRef.current.flying) {
         if (unlockedRef.current && buffersRef.current.flying) play('flying');
