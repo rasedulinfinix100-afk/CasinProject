@@ -6,19 +6,18 @@ const planeSrc = '/CasinProject/images/aviator-plane.svg';
 function flightPoint(progress: number, flightElapsedMs: number, flightProgress: number) {
   const p = Math.max(0, Math.min(1, progress));
   const eased = p * p * (3 - 2 * p);
-  // Keep the reference's concave-up rising path, with a slightly fuller bow.
-  const x = eased * 760;
+  // Reference-style rising arc. The trail root is inset just enough to clear the
+  // stage's rounded clipping corner while remaining visually pinned to bottom-left.
+  const x = 12 + eased * 748;
   const curve = Math.pow(eased, 1.85);
-  const baseY = 500 - 365 * curve;
-  // Keep the trail root pinned: the extra bow is zero at the lower-left origin.
-  const trailT = flightProgress > 0 ? Math.max(0, Math.min(1, p / flightProgress)) : 0;
-  const extraSag = 42 * flightProgress * Math.sin(Math.PI * trailT);
-  // No oscillation during takeoff. Only the aircraft's late-flight section begins a
-  // broad, smooth down-up wave; the same endpoint value drives the trail and aircraft.
+  const baseY = 486 - 351 * curve;
+  // The late-flight wave moves the whole trail progressively with the aircraft.
+  // Zero displacement at the fixed root; full displacement at the aircraft tail.
   const lateFlight = Math.max(0, Math.min(1, (p - 0.70) / 0.22));
   const smoothLateFlight = lateFlight * lateFlight * (3 - 2 * lateFlight);
-  const bob = Math.sin(flightElapsedMs / 760 - (1 - p) * 0.55) * 52 * smoothLateFlight;
-  return { x, y: baseY + extraSag + bob };
+  const wave = Math.sin(flightElapsedMs / 760) * 52 * smoothLateFlight;
+  const alongTrail = flightProgress > 0 ? Math.min(1, p / flightProgress) : 0;
+  return { x, y: baseY + wave * alongTrail };
 }
 
 export default function GameStage({ phase, multiplier, countdown, crashAt, flightElapsedMs }: Props) {
@@ -27,8 +26,9 @@ export default function GameStage({ phase, multiplier, countdown, crashAt, fligh
   const points = Array.from({ length: pointCount + 1 }, (_, index) => flightPoint(flightProgress * index / pointCount, flightElapsedMs, flightProgress));
   const first = points[0];
   const last = points[points.length - 1];
-  // The trail endpoint is offset to the aircraft's rear/lower tail anchor, not its center.
-  const trailEnd = { x: Math.max(0, last.x - 50), y: Math.min(500, last.y + 1) };
+  // Anchor the trail at the aircraft's rear tail. The plane wrapper is positioned
+  // from the same flight point; this small rearward offset meets the rotated SVG tail.
+  const trailEnd = { x: Math.max(0, last.x - 50), y: last.y + 1 };
   const trailPoints = [...points.slice(0, -1), trailEnd];
   const trailPath = trailPoints.map((point, index) => `${index === 0 ? 'M' : 'L'} ${point.x.toFixed(1)} ${point.y.toFixed(1)}`).join(' ');
   const radialEnergy = phase === 'flying' ? Math.min(1, flightElapsedMs / 5200) : 0;
