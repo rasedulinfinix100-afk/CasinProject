@@ -3087,4 +3087,20 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Implement and test authenticated player balance, bet debit, cashout, crash-loss, refund/cancel, history and durable retry/reconciliation paths.
 - [ ] Replace demo-credit logic with real authenticated account data without changing the current visual design.
 - [ ] Complete Admin access/settings tests and live round/bet/payout monitoring.
-- [ ] Keep both registrations disabled until all end-to-end tests pass; no real-money operation was executed in this audit.
+- [ ] Keep both registrations disabled until all end-to-end tests pass; no real-money operation was executed in this audit. 
+
+## Aviator real-wallet integration implementation — 2026-12-11 (latest)
+
+- [x] Re-read this Master Roadmap and the dedicated Aviator roadmap before implementation.
+- [x] Deployed Project 2 Universal Bridge v12. The Aviator operational guard blocks new sessions/debits while Game ON is false, maintenance is enabled, or emergency stop is enabled. Existing settlement/refund paths remain permitted while paused so a stop cannot trap already-debited stakes.
+- [x] Deployed Project 2 Aviator Engine v8. On crash it calls the private Player API to settle active bets as zero-payout losses through the Bridge; claims are serialized and failed claims are released for retry.
+- [x] Deployed Project 2 Aviator Player API v3 for authenticated wallet balance, bet debit, cashout settlement, pre-round cancel/refund, bet history, and internal crash-loss settlement.
+- [x] Deployed Project 1 isolated `game-wallet-player-balance` v1. It authenticates the Project 1 user JWT and returns only that user's Central Wallet balance. Existing Project 1 financial functions remain unchanged.
+- [x] Stored Aviator game API key and AES-256-GCM Bridge-session encryption key in Project 2 Supabase Vault. Only the service-role-only `aviator_runtime_secrets` RPC can read them. Project 1 and Project 2 Aviator API-key hashes were verified identical; both registrations remain disabled.
+- [x] Added durable bet-intent records and crash-settlement claims in Project 2. Bridge session tokens are encrypted before being stored with bet/intent records.
+- [x] Replaced browser-local `demoCredits` bet/cashout/refund logic with the authenticated Player API client and Central Wallet balance. Removed simulated demo bet feed and demo-only tutorial/labels; user bet history is server-backed.
+- [x] Expanded Aviator Admin Panel with recent round/bet monitoring and Game Admin management. Admin API and route now require the `manage_settings` permission; role management requires `manage_admins`.
+- [x] Added source files for the new Edge Functions and migrations to `main`.
+- [ ] Complete a controlled end-to-end test using an owner-approved signed-in test account: balance read, bet debit, cashout payout, crash-loss zero settlement, queued-bet refund, retry/idempotency, and wallet turnover effects.
+- [ ] Only after the controlled test passes, enable both Aviator registration records and Game ON for real-money testing. Current safe state remains both registrations disabled and `game_enabled=false`; no live wallet transactions have been performed.
+- **Current deployment:** Project 1 `game-wallet-api` v2 and `game-wallet-player-balance` v1; Project 2 `universal-gaming-bridge` v12, `aviator-engine` v8, `aviator-player-api` v3, `aviator-admin-control` v9, `game-admin-access` v6.
