@@ -78,6 +78,85 @@ async function loadBet(betId:string,userId:string) {
   if(!data) throw Object.assign(new Error("BET_NOT_FOUND"),{status:404});
   return data;
 }
+async function recoverIntents(userId:string,s:Secrets) {
+  const {data:intents,error}=await db.from("aviator_bet_intents").select("*")
+    .eq("player_user_id",userId).in("status",["pending_debit","debited","refund_pending"])
+    .order("created_at",{ascending:true}).limit(20);
+  if(error) return {resolved:0,unresolved:1};
+  let resolved=0,unresolved=0;
+  for(const intent of (intents??[])) {
+    try {
+      const token=await decryptSession(intent.bridge_session_token_ciphertext,intent.bridge_session_token_iv);
+      let operationId=intent.debit_bridge_operation_id as string|null;
+      if(intent.status==="pending_debit") {
+        let status:any;
+        try {
+          status=await bridgeCall("operation_status",s.game_api_key,token,{idempotency_key:"aviator:bet:"+intent.client_request_id});
+        } catch(error:any) {
+          if(error.status===404) {
+            await db.from("aviator_bet_intents").update({status:"failed",error_code:"DEBIT_OPERATION_NOT_FOUND",updated_at:new Date().toISOString()}).eq("id",intent.id);
+            resolved++;
+            continue;
+          }
+          throw error;
+        }
+        if(status.operation?.status==="succeeded") operationId=status.operation.id;
+        else if(status.operation?.status==="pending") {
+          const {settings}=await loadGameSettings();
+          if(settings.game_enabled!==true) throw new Error("GAME_PAUSED_PENDING_DEBIT");
+          const debit=await bridgeCall("bet_debit",s.game_api_key,token,{
+            amount:Number(intent.stake_bdt).toFixed(2),
+            idempotency_key:"aviator:bet:"+intent.client_request_id,
+            external_event_id:"aviator:bet:"+intent.client_request_id,
+          });
+          if(debit.status!=="succeeded"||!debit.operation_id) throw new Error("DEBIT_RETRY_NOT_CONFIRMED");
+          operationId=debit.operation_id;
+        } else throw new Error("DEBIT_STATUS_UNRESOLVED");
+        await db.from("aviator_bet_intents").update({status:"debited",debit_bridge_operation_id:operationId,updated_at:new Date().toISOString()}).eq("id",intent.id);
+      }
+      if(intent.status==="debited"||intent.status==="pending_debit") {
+        if(!operationId) throw new Error("DEBIT_OPERATION_ID_MISSING");
+        const recorded=await db.rpc("aviator_record_debited_bet",{
+          p_round_id:intent.round_id,p_player_user_id:userId,p_slot_no:intent.slot_no,p_stake_bdt:Number(intent.stake_bdt),
+          p_debit_operation_id:operationId,p_client_request_id:intent.client_request_id,p_bridge_session_id:intent.bridge_session_id,
+          p_session_ciphertext:intent.bridge_session_token_ciphertext,p_session_iv:intent.bridge_session_token_iv,
+        });
+        if(recorded.error) {
+          const {data:existing}=await db.from("aviator_bets").select("id").eq("player_user_id",userId).eq("client_request_id",intent.client_request_id).maybeSingle();
+          if(existing) {
+            await db.from("aviator_bet_intents").update({status:"recorded",updated_at:new Date().toISOString()}).eq("id",intent.id);
+            resolved++;
+            continue;
+          }
+          await db.from("aviator_bet_intents").update({status:"refund_pending",error_code:recorded.error.message,updated_at:new Date().toISOString()}).eq("id",intent.id);
+          const refund=await bridgeCall("refund",s.game_api_key,token,{
+            amount:Number(intent.stake_bdt).toFixed(2),idempotency_key:"aviator:bet-recovery:"+intent.client_request_id,
+            external_event_id:"aviator:bet-recovery:"+intent.client_request_id,related_operation_id:operationId,
+          });
+          if(refund.status!=="succeeded") throw new Error("BET_RECOVERY_REFUND_PENDING");
+          await db.from("aviator_bet_intents").update({status:"refunded",updated_at:new Date().toISOString()}).eq("id",intent.id);
+          resolved++;
+          continue;
+        }
+        await db.from("aviator_bet_intents").update({status:"recorded",debit_bridge_operation_id:operationId,updated_at:new Date().toISOString()}).eq("id",intent.id);
+        resolved++;
+        continue;
+      }
+      if(intent.status==="refund_pending") {
+        if(!operationId) throw new Error("REFUND_OPERATION_ID_MISSING");
+        const refund=await bridgeCall("refund",s.game_api_key,token,{
+          amount:Number(intent.stake_bdt).toFixed(2),idempotency_key:"aviator:bet-recovery:"+intent.client_request_id,
+          external_event_id:"aviator:bet-recovery:"+intent.client_request_id,related_operation_id:operationId,
+        });
+        if(refund.status!=="succeeded") throw new Error("BET_RECOVERY_REFUND_PENDING");
+        await db.from("aviator_bet_intents").update({status:"refunded",updated_at:new Date().toISOString()}).eq("id",intent.id);
+        resolved++;
+      }
+    } catch { unresolved++; }
+  }
+  return {resolved,unresolved};
+}
+
 async function settleCredit(bet:any,token:string,gameKey:string,amount:number,kind:"cashout"|"loss") {
   const data=await bridgeCall("settlement_credit",gameKey,token,{
     amount:amount.toFixed(2),
@@ -139,15 +218,15 @@ Deno.serve(async(req:Request)=>{
       const data=await response.json().catch(()=>({error:"BALANCE_RESPONSE_INVALID"}));
       return reply(data,response.status);
     }
+    const s=await getSecrets();
     if(action==="history") {
+      const recovery=await recoverIntents(user.id,s);
       const {data,error}=await db.from("aviator_bets")
         .select("id,round_id,round_no,slot_no,stake_bdt,status,cashout_multiplier,payout_bdt,created_at,cashed_out_at,settled_at")
         .eq("player_user_id",user.id).order("created_at",{ascending:false}).limit(100);
       if(error) return reply({error:"BET_HISTORY_UNAVAILABLE"},503);
-      return reply({bets:data??[]});
+      return reply({bets:data??[],recovery_pending:recovery.unresolved>0});
     }
-
-    const s=await getSecrets();
     if(action==="bet") {
       await loadGameSettings();
       const roundId=body.round_id;
@@ -162,6 +241,8 @@ Deno.serve(async(req:Request)=>{
       const min=Number(round.config_snapshot?.min_bet_bdt??1),max=Number(round.config_snapshot?.max_bet_bdt??25000);
       if(stake<min||stake>max) return reply({error:"BET_OUT_OF_RANGE",min_bet_bdt:min,max_bet_bdt:max},422);
 
+      const recovery=await recoverIntents(user.id,s);
+      if(recovery.unresolved>0) return reply({error:"PREVIOUS_BET_RECOVERY_PENDING",message:"A previous bet is being reconciled. Refresh your bet history before placing another bet."},409);
       let {data:intent,error:intentError}=await db.from("aviator_bet_intents").select("*").eq("player_user_id",user.id).eq("client_request_id",requestId).maybeSingle();
       if(intentError) return reply({error:"BET_INTENT_LOOKUP_FAILED"},503);
       if(intent?.status==="refunded"||intent?.status==="failed") return reply({error:"PREVIOUS_BET_REQUEST_TERMINAL",status:intent.status},409);
