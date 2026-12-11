@@ -1,8 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-const PROJECT1_URL = "https://fvoufgrczbtjryguyekk.supabase.co";
-const PROJECT1_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ2b3VmZ3JjenJidGpyeWd1eWVrayIsInJvbGUiOiJhbm9uIiwiaWF0IjoxNzk2NzI4OTAyLCJleHAiOjIxMTIzMDQ5MDJ9.OCiTdDtEmVpmDxiaadFCqxJCl_d6GR6jY7a46s76EGU";
 const cors = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info",
@@ -25,32 +23,16 @@ const db = createClient(supabaseUrl, serviceKey, {
 async function requireMainAdmin(req: Request) {
   const header = req.headers.get("Authorization") ?? "";
   if (!header.startsWith("Bearer ")) return null;
-  const token = header.slice(7);
-  if (token.length < 40 || token.length > 8192) return null;
-  let user: { id?: string } | null = null;
   try {
-    const authResponse = await fetch(PROJECT1_URL + "/auth/v1/user", {
-      headers: { apikey: PROJECT1_ANON_KEY, Authorization: header },
-    });
-    if (!authResponse.ok) return null;
-    user = await authResponse.json();
-  } catch { return null; }
-  if (!user?.id) return null;
-  // Match the established Main Admin rule used by Referral, Promo Bonus and Support:
-  // the same authenticated UID must hold active main_admin roles in BOTH
-  // deposit_admin_roles and withdrawal_admin_roles in Project 1.
-  // referral-system's admin_check performs only these two minimal role lookups;
-  // no Project 1 schema, function, data or financial logic is changed here.
-  try {
-    const permissionResponse = await fetch(PROJECT1_URL + "/functions/v1/referral-system", {
+    const access = await fetch(supabaseUrl + "/functions/v1/game-admin-access", {
       method: "POST",
-      headers: { "Content-Type": "application/json", apikey: PROJECT1_ANON_KEY, Authorization: header },
-      body: JSON.stringify({ action: "admin_check" }),
+      headers: { "Content-Type": "application/json", apikey: Deno.env.get("SUPABASE_ANON_KEY") ?? "", Authorization: header },
+      body: JSON.stringify({ action: "check", game_key: "aviator" }),
     });
-    if (!permissionResponse.ok) return null;
-    const permission = await permissionResponse.json();
-    if (permission?.authorized !== true) return null;
-    return { id: user.id };
+    if (!access.ok) return null;
+    const result = await access.json();
+    if (result?.authorized !== true || !result?.user_id) return null;
+    return { id: result.user_id };
   } catch { return null; }
 }
 
@@ -78,6 +60,29 @@ Deno.serve(async (req: Request) => {
   if (action === "get") {
     try { return reply(await readConfig()); }
     catch { return reply({ error: "AVIATOR_CONFIG_UNAVAILABLE" }, 503); }
+  }
+  if (action === "operations") {
+    const [rounds,bets,active,cashed,lost,refunded] = await Promise.all([
+      db.from("aviator_rounds").select("id,round_no,phase,crash_multiplier,created_at,started_at,crashed_at").order("round_no",{ascending:false}).limit(20),
+      db.from("aviator_bets").select("id,round_no,player_user_id,slot_no,stake_bdt,status,cashout_multiplier,payout_bdt,created_at,settled_at").order("created_at",{ascending:false}).limit(50),
+      db.from("aviator_bets").select("id",{count:"exact",head:true}).eq("status","active"),
+      db.from("aviator_bets").select("id",{count:"exact",head:true}).eq("status","cashed_out"),
+      db.from("aviator_bets").select("id",{count:"exact",head:true}).eq("status","lost"),
+      db.from("aviator_bets").select("id",{count:"exact",head:true}).eq("status","refunded"),
+    ]);
+    if(rounds.error||bets.error||active.error||cashed.error||lost.error||refunded.error)
+      return reply({error:"AVIATOR_OPERATIONS_UNAVAILABLE"},503);
+    return reply({
+      summary:{
+        total_rounds:rounds.data?.length??0,
+        active_bets:active.count??0,
+        cashed_out_bets:cashed.count??0,
+        lost_bets:lost.count??0,
+        refunded_bets:refunded.count??0,
+      },
+      rounds:rounds.data??[],
+      bets:bets.data??[],
+    });
   }
   if (action !== "update") return reply({ error: "UNKNOWN_ACTION" }, 400);
   const settings = body.settings;
