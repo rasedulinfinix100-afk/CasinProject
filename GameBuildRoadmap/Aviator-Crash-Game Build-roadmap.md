@@ -1461,3 +1461,15 @@ Copy this block into the Work Log for each meaningful work batch:
 - [ ] Verify the new frontend gate build/deployment and owner Main Admin browser access.
 - [ ] If access opens but settings fail to load, use the displayed server error to diagnose the Project 2-to-Project 1 verification hop; do not weaken backend authorization.
 - **Project 1 boundary:** read-only role inspection only; no Project 1 SQL, schema, data, function or financial logic was changed. No real-money operation was run.
+
+
+## Shared Project 2 Game Admin Access integration — 2026-12-11
+
+- [x] Created central Project 2 `game_admins` registry keyed by Project 1 Auth UID, with role, active/revoked status, game scopes and permission JSON.
+- [x] Created Project 2 `game_admin_audit` history for Admin grants, revocations and role changes.
+- [x] Seeded the verified owner Auth UID as active Project 2 `super_admin` with all-game scope; Project 1's existing Main Admin check remains mandatory.
+- [x] Deployed shared Project 2 `game-admin-access` v1 and updated `aviator-admin-control` to use its `aviator` scope check (v4).
+- [x] Updated the Aviator Admin frontend gate to use the shared Project 2 access check.
+- [ ] Verify owner access, settings read/save, audit visibility, and denial for users without Project 1 Main Admin or Project 2 game scope.
+- [ ] Add reusable Admin Management UI; future games must use this same central authorization service.
+- **Safety:** Project 1 remains unchanged; both game registration rows remain disabled and no real-money operation was performed.
