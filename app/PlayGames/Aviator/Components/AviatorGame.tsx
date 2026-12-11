@@ -8,6 +8,7 @@ import BettingPanel from './BettingPanel';
 import BetsFeed from './BetsFeed';
 import GameTutorial from './GameTutorial';
 import AviatorChat from './AviatorChat';
+import { useAviatorAudio } from './useAviatorAudio';
 import type { BetSlotState, RoundHistoryItem, RoundPhase } from './aviator.types';
 import './styles/aviator.css';
 
@@ -30,8 +31,7 @@ export default function AviatorGame() {
   const [menu,setMenu]=useState(false);
   const [chatOpen,setChatOpen]=useState(false);
   const [menuPage,setMenuPage]=useState<'free-bets'|'history'|'limits'|'rules'|'fair'|'avatar'|null>(null);
-  const [soundEnabled,setSoundEnabled]=useState(true);
-  const [musicEnabled,setMusicEnabled]=useState(true);
+  const audio = useAviatorAudio(phase);
   const [animationsEnabled,setAnimationsEnabled]=useState(true);
   const [avatar,setAvatar]=useState('🐯');
   const [toast,setToast]=useState('');
@@ -117,8 +117,9 @@ export default function AviatorGame() {
             <button className="aviator-menu-change-avatar" onClick={()=>setMenuPage('avatar')}><span>◎</span> Change<br/>Avatar</button>
           </div>
           <div className="aviator-menu-settings">
-            <div className="aviator-menu-setting"><span className="aviator-menu-symbol">♧</span><span>Sound</span><button className={soundEnabled?'aviator-switch is-on':'aviator-switch'} role="switch" aria-checked={soundEnabled} aria-label="Sound" onClick={()=>setSoundEnabled(v=>!v)}><i/></button></div>
-            <div className="aviator-menu-setting"><span className="aviator-menu-symbol">♫</span><span>Music</span><button className={musicEnabled?'aviator-switch is-on':'aviator-switch'} role="switch" aria-checked={musicEnabled} aria-label="Music" onClick={()=>setMusicEnabled(v=>!v)}><i/></button></div>
+            <div className="aviator-menu-setting"><span className="aviator-menu-symbol">♫</span><span>Background Music</span><button className={audio.musicEnabled?'aviator-switch is-on':'aviator-switch'} role="switch" aria-checked={audio.musicEnabled} aria-label="Background Music" onClick={()=>audio.setMusicEnabled(!audio.musicEnabled)}><i/></button></div>
+            <div className="aviator-menu-setting"><span className="aviator-menu-symbol">✈</span><span>Flying Sound</span><button className={audio.flyingEnabled?'aviator-switch is-on':'aviator-switch'} role="switch" aria-checked={audio.flyingEnabled} aria-label="Flying Sound" onClick={()=>audio.setFlyingEnabled(!audio.flyingEnabled)}><i/></button></div>
+            <div className="aviator-menu-setting"><span className="aviator-menu-symbol">◉</span><span>Crash Sound</span><button className={audio.crashEnabled?'aviator-switch is-on':'aviator-switch'} role="switch" aria-checked={audio.crashEnabled} aria-label="Crash Sound" onClick={()=>audio.setCrashEnabled(!audio.crashEnabled)}><i/></button></div>
             <div className="aviator-menu-setting"><span className="aviator-menu-symbol">♧</span><span>Animation</span><button className={animationsEnabled?'aviator-switch is-on':'aviator-switch'} role="switch" aria-checked={animationsEnabled} aria-label="Animation" onClick={()=>setAnimationsEnabled(v=>!v)}><i/></button></div>
           </div>
           <nav className="aviator-menu-links" aria-label="Game options">
