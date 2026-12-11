@@ -39,7 +39,6 @@ export default function AviatorGame() {
   const [currentRoundId,setCurrentRoundId]=useState<string|null>(null);
   const [betIds,setBetIds]=useState<Record<1|2,string|null>>({1:null,2:null});
   const [myBets,setMyBets]=useState<any[]>([]);
-  const [actionBusy,setActionBusy]=useState<1|2|null>(null);
   const busySlots=useRef(new Set<number>());
   const requestIds=useRef<Record<1|2,string|null>>({1:null,2:null});
   const [tutorial,setTutorial]=useState(false);
@@ -248,14 +247,14 @@ export default function AviatorGame() {
     const selected=slots.find(slot=>slot.id===id);
     if(!selected||selected.status==='active'||selected.status==='queued')return;
     if(!requestIds.current[id])requestIds.current[id]=crypto.randomUUID();
-    busySlots.current.add(id);setActionBusy(id);
+    busySlots.current.add(id);
     const {data,error}=await aviatorPlayerRequest({
       action:'bet',round_id:currentRoundId,slot_no:id,amount:selected.amount,
       client_request_id:requestIds.current[id],
     });
     if(error||!data?.bet){
       showToast(error?.message||'Bet was not confirmed. Please retry.');
-      busySlots.current.delete(id);setActionBusy(null);return;
+      busySlots.current.delete(id);return;
     }
     requestIds.current[id]=null;
     setBetIds(current=>({...current,[id]:data.bet.id}));
