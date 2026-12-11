@@ -1158,4 +1158,4 @@ Copy this block into the Work Log for each meaningful work batch:
 - **Next exact step:** Confirm latest Actions run and compare the deployed Android recording with the source video.
 
 - [x] Refine the tail anchor to `(aircraftX - 50, aircraftY + 1)` SVG units to align with the rotated aircraft artwork's rear tip and eliminate the offset that created a visible gap.
-- **Additional commit:** `9d2...` (precise aircraft tail anchor; exact commit returned by GitHub in this update).
+- **Additional commit:** `42a570cbce95ed71b16b11627878cb47bee906cf` (precise aircraft tail anchor).
