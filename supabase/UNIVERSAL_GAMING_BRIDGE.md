@@ -64,3 +64,11 @@ The new migration is applied and the new API and updated Universal Bridge are de
 - Project 1 migration `20261210065523_game_wallet_terminal_operation_guard` adds a unique guard so each successful bet can have only one terminal settlement or refund, including a zero-payout loss.
 - Project 2 migration `20261210065533_allow_zero_payout_game_settlements` changes the operation-journal constraint so a settlement may record a zero payout while debit/refund amounts remain positive.
 - The Project 1 API accepts zero-payout settlements and processes turnover. The Project 2 Bridge source in GitHub main now allows amount zero only for settlement_credit, but the deployed Bridge is still version 7 and its live validator still rejects zero. The source update must be deployed before losing bets with a zero payout can complete. Positive-payout debit/settlement/refund paths are wired but still require a registered game and conformance tests.
+
+## Aviator operational guard deployment status — 2026-12-11
+
+The GitHub `main` source contains an Aviator-specific fail-closed guard for `create_session`, `wallet_authorize`, `bet_debit`, `settlement_credit` and `refund`. It requires the matching game registration to be active, `config.aviator.game_enabled=true`, and both maintenance and emergency-stop flags to be false.
+
+**Deployment verification:** the currently deployed Project 2 `universal-gaming-bridge` is version 10 and its live source does not yet contain this guard. The source difference was isolated, but deployment of the reviewed guard was not completed in the latest audit. Therefore do not treat this guard as active in production and do not enable Aviator registrations until a verified deployment is completed.
+
+The current Aviator registrations in both Project 2 `bridge_games` and Project 1 `game_wallet_clients` remain disabled. No sessions, bets, wallet operations or financial transactions were created during the audit.
