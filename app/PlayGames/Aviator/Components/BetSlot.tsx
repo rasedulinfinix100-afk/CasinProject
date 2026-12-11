@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import type { BetSlotState, RoundPhase } from './aviator.types';
 
 type Props = { slot: BetSlotState; phase: RoundPhase; multiplier: number; onAmountChange: (id: 1|2, amount: number) => void; onBet: (id: 1|2) => void; onCashout: (id: 1|2) => void; onCancel: (id: 1|2) => void; onAutoBetChange:(id:1|2,enabled:boolean)=>void; onAutoCashOutChange:(id:1|2,enabled:boolean)=>void; onAutoCashOutAtChange:(id:1|2,value:number)=>void };
