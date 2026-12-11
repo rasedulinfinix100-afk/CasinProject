@@ -1159,3 +1159,20 @@ Copy this block into the Work Log for each meaningful work batch:
 
 - [x] Refine the tail anchor to `(aircraftX - 50, aircraftY + 1)` SVG units to align with the rotated aircraft artwork's rear tip and eliminate the offset that created a visible gap.
 - **Additional commit:** `42a570cbce95ed71b16b11627878cb47bee906cf` (precise aircraft tail anchor).
+
+
+## Owner video correction — fixed bottom-left trail root, unified trail motion and forward crash exit — 2026-12-11
+
+- **Source reviewed:** Owner-uploaded `SVID_20261211_123248_1.mp4` (8.25 seconds; reviewed waiting/flight/crash frames).
+- **Owner clarification:** The red trail's first end must stay fixed at the lower-left corner; during late flight the whole visible trail should follow the aircraft's vertical wave without independently rippling or leaving a stationary section. At crash, the red trail disappears and the aircraft exits forward beyond the stage from its current position.
+- [x] Move the visible trail origin to SVG `(12,486)`, a small inset from the mathematical corner so the red stroke remains visible inside the stage's rounded clipping border. It stays fixed for the entire flight.
+- [x] Remove the separate sinusoidal phase delay and extra independent bow from the live trail. Preserve the rising trajectory shape.
+- [x] Apply one late-flight vertical wave to the trajectory, interpolated from zero at the fixed lower-left root to full amplitude at the aircraft tail. The whole trail follows the aircraft in one coherent movement, without local ripple or a detached segment.
+- [x] Keep early takeoff free of vertical oscillation; late-flight wave begins after 70% progress and eases in through 92%.
+- [x] Refine trail-to-plane endpoint using the rotated aircraft SVG rear-tail geometry: `(last.x - 59, last.y - 5)`.
+- [x] At crash, fade the complete red SVG trail/fill over 280ms and move the aircraft forward/right beyond the stage over 620ms from its current position. Do not drop the aircraft down.
+- [ ] Verify latest GitHub Actions Build/Deploy and owner Android video for fixed root, unified movement, no tail gap, trail fade and forward exit.
+- **Files changed:** `app/PlayGames/Aviator/Components/GameStage.tsx`, `app/PlayGames/Aviator/Components/styles/aviator.css`, and this roadmap.
+- **Commits:** `298e70dc33b61e2ecf756a99957660f789e2ab24` (fixed root, unified trajectory motion and trail fade); `c86dcf4c336c748b95155b4393eaa9c52e0dbc03` (forward crash exit); `<TAIL_ANCHOR_COMMIT>` (precise rotated-tail anchor).
+- **Scope:** Visual trajectory and crash animation only. No multiplier, crash outcome, round timing, bets, cashout, Supabase, SQL, Edge Functions, Bridge, wallet or financial logic changed.
+- **Next exact step:** Verify deployment, then owner checks one full Android round including the late-flight wave and forward crash exit.
