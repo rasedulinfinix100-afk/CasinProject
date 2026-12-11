@@ -38,7 +38,7 @@ export default function AviatorAdminControl() {
   const [adminUserId,setAdminUserId]=useState('');
   const [adminRole,setAdminRole]=useState('game_admin');
   const [adminReason,setAdminReason]=useState('');
-  const [adminPermissions,setAdminPermissions]=useState({manage_settings:true,view_audit:true,manage_games:false,manage_admins:false});
+  const [adminPermissions,setAdminPermissions]=useState({manage_settings:false,view_audit:false,manage_games:false,manage_admins:false});
   const [adminSaving,setAdminSaving]=useState(false);
 
   const load=useCallback(async()=>{
