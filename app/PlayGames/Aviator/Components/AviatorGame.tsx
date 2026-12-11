@@ -266,7 +266,7 @@ export default function AviatorGame() {
     }
     requestIds.current[id]=null;
     setBetIds(current=>({...current,[id]:data.bet.id}));
-    if(!data.replayed)applyWalletDelta(String(data.bet.debit_operation_id||requestIds.current[id]||data.bet.id),-Number(data.bet.stake_bdt??selected.amount));
+    applyWalletDelta('debit:'+String(data.bet.id),-Number(data.bet.stake_bdt??selected.amount));
     setSlots(current=>current.map(slot=>slot.id===id?{...slot,status:'queued'}:slot));
     await loadMyBets();
     busySlots.current.delete(id);
