@@ -20,8 +20,8 @@ export default function PlayerCard() {
       return;
     }
     try {
-      const saved = localStorage.getItem(`casino:profile-avatar:v1:${account.userId}`);
-      setSelectedAvatar(saved && AVATARS.includes(saved) ? saved : null);
+      const saved = localStorage.getItem(getProfileAvatarStorageKey(account.userId));
+      setSelectedAvatar(saved && PROFILE_AVATARS.includes(saved) ? saved : null);
     } catch {
       setSelectedAvatar(null);
     }
@@ -65,7 +65,7 @@ export default function PlayerCard() {
           title={t('Choose profile avatar')}
         >
           {selectedAvatar ? (
-            <img src={`/CasinProject/images/avatars/${selectedAvatar}`} alt="" />
+            <img src={getProfileAvatarUrl(selectedAvatar)} alt="" />
           ) : (
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="12" cy="8" r="4" />
@@ -94,7 +94,7 @@ export default function PlayerCard() {
               <button type="button" className="avatar-picker-close" onClick={() => setPickerOpen(false)} aria-label={t('Close')}>×</button>
             </div>
             <div className="avatar-picker-grid">
-              {AVATARS.map((filename) => (
+              {PROFILE_AVATARS.map((filename) => (
                 <button
                   type="button"
                   key={filename}
@@ -103,7 +103,7 @@ export default function PlayerCard() {
                   aria-label={`Select avatar ${filename.replace('av-', '').replace('.png', '')}`}
                   aria-pressed={selectedAvatar === filename}
                 >
-                  <img src={`/CasinProject/images/avatars/${filename}`} alt="" loading="lazy" />
+                  <img src={getProfileAvatarUrl(filename)} alt="" loading="lazy" />
                 </button>
               ))}
             </div>
