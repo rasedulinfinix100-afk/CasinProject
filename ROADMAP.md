@@ -3127,3 +3127,19 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 
 ### Admin recovery monitoring — 2026-12-11
 - Aviator Admin Control v10 now reports pending debit/record/refund recovery intents alongside active, cashed-out, lost and refunded bet counts. The Admin Panel shows this as a separate Recovery Pending metric.
+
+
+## Aviator player UX and wallet-balance refresh refinement — 2026-12-11
+
+- [x] Reviewed the owner-provided 29.8-second Android screen recording. It shows two independent bet slots; the second slot's action can remain visually available after betting closes, causing a misleading `BETTING_ALREADY_CLOSED` response when pressed.
+- [x] Clarified the two controls as **BET 1 · FIRST SLOT** and **BET 2 · SECOND SLOT**.
+- [x] Made slot actions phase-aware: a ready slot accepts a bet only during the waiting/countdown phase; a queued bet can be cancelled only while betting remains open; during flight, closed actions display a locked/wait state instead of issuing a request that must fail.
+- [x] Added concise action guidance below each slot button and improved accessible button labels.
+- [x] Rewrote the How To Play guide with numbered instructions for choosing a slot, placing a bet, cashing out, and the cutoff for cancellation.
+- [x] Changed wallet balance behavior to one authenticated read when the game session/account becomes available. Removed balance API reads after Bet, Cashout, Cancel/Refund, and crash events.
+- [x] After server-confirmed Bet/Cashout/Refund responses, update the displayed balance locally by the confirmed stake/payout/refund delta. Deduplicate each adjustment by bet/settlement operation key so a retry cannot apply the same change twice.
+- [x] Crash events no longer trigger duplicate balance reads; the already-debited stake remains reflected in the displayed balance.
+- [x] Updated Aviator page metadata from Demo to Live Game.
+- [ ] Verify on the deployed Android page: one balance read per game entry, accurate local balance deltas after each successful wallet action, no extra delta on retries, and disabled/locked actions after betting closes.
+- [ ] Re-run full signed-in financial verification for debit, payout, crash loss and refund; frontend balance caching does not replace verification against Project 1 wallet ledger and Project 2 Bridge operations.
+- **Project boundary:** Frontend-only changes in Aviator components/styles/page and documentation. No Supabase schema, Edge Function, Bridge, wallet ledger or Admin configuration was changed in this update.
