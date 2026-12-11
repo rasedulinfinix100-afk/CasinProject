@@ -1401,3 +1401,9 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Added `lib/aviatorAdmin.ts` to route Admin requests to the Project 2 Edge Function and forward the signed-in Project 1 access token for server-side Admin verification.
 - [x] Updated AdminShell and Aviator Admin Panel to use the Project 2 request helper.
 - [ ] Confirm the latest GitHub Actions build and test with a signed-in Main Admin account.
+
+
+- [x] Corrected Aviator Admin browser calls to the Project 2 Edge Function endpoint using the signed-in Project 1 access token.
+- [x] Verified the Project 2 Bridge database check already supports zero-valued settlement credits; no extra schema change was made.
+- [x] Deployed Project 2 Universal Gaming Bridge v8 from the current main-branch source. Zero settlement credit is accepted; bet debit and refund remain strictly positive.
+- [ ] Confirm GitHub Pages build and perform signed-in Main Admin testing of the new control page.
