@@ -73,7 +73,7 @@ export default function AviatorGame() {
     setMyBets(data.bets);
     const activeForRound=data.bets.filter((bet:any)=>bet.round_id===currentRoundId&&['active','cashed_out'].includes(bet.status));
     const nextIds:Record<1|2,string|null>={1:null,2:null};
-    activeForRound.forEach((bet:any)=>{if(bet.slot_no===1||bet.slot_no===2)nextIds[bet.slot_no]=bet.id;});
+    activeForRound.forEach((bet:any)=>{const slotNo=Number(bet.slot_no) as 1|2;if(slotNo===1||slotNo===2)nextIds[slotNo]=bet.id;});
     setBetIds(nextIds);
     setSlots(current=>current.map(slot=>{
       const bet=activeForRound.find((item:any)=>item.slot_no===slot.id);
