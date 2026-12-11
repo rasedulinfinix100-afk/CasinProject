@@ -2932,3 +2932,19 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Verified Project 2 `bridge_operations_amount_check` already permits zero only for `settlement_credit`; no SQL migration was needed for this constraint.
 - [x] Updated the existing Project 2 `universal-gaming-bridge` deployment from v7 to v8 using the current main-branch source, which accepts zero-payout settlement while still requiring positive bet debits and refunds.
 - [ ] Verify latest GitHub Pages build and run authenticated Admin tests before considering the Admin Panel milestone complete.
+
+
+## Aviator server-authoritative demo engine — implementation milestone (2026-12-11)
+
+- [x] Added one purpose-built Project 2 `aviator_rounds` table; server seeds and crash results remain service-role-only. RLS is enabled and public/anon/authenticated access is revoked.
+- [x] Added atomic round creation with an advisory lock, one-active-round unique index, server-controlled waiting/flying/crashed transitions and bounded retention of the latest 5,000 rounds.
+- [x] Added Project 2 Edge Function `aviator-engine` v4. It generates server seeds, commits SHA-256 hashes before betting, derives crash results using HMAC-SHA256, streams server-time multiplier updates, and reveals the server seed only after crash.
+- [x] Replaced browser `Math.random()` crash generation with a single server-sent event stream per connected game session; the browser no longer supplies or decides the crash point. The stream sends state updates without repeated client polling requests.
+- [x] Added player-facing disclosure of an active configured no-crash-through rule and local cryptographic verification of the last revealed round.
+- [x] Clarified strict threshold semantics: setting 20.00x means the server must not crash at or below 20.00x; the earliest permitted crash result is 20.01x. Clearing the setting restores the normal server-generated distribution. Configured rounds are identified in the proof and are not described as the ordinary unmodified distribution.
+- [x] Admin can enable/disable server-authoritative demo rounds; maintenance and emergency-stop settings prevent new rounds. Project 1 wallet adapter and both Bridge registrations remain disabled, so this engine cannot move real money.
+- [ ] Verify latest GitHub Actions build after the final proof/disclosure updates.
+- [ ] Perform live Main Admin test: enable demo engine, save/clear threshold, verify a 20.00x setting cannot crash at or below 20.00x, and run the browser proof verifier.
+- [ ] Complete adversarial/concurrency and stream reconnect tests before considering demo engine production-ready.
+- **Financial boundary:** demo stakes and credits remain local to the browser; no debit, settlement, refund or real-money test was performed. Real-money bet/cashout backend is not implemented or enabled.
+- **No routine log storage:** no API/query/debug logs are written to the database.
