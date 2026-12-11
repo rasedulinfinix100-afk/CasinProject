@@ -89,7 +89,7 @@ async function ensureRound(): Promise<Round|null> {
   crypto.getRandomValues(nonceBytes);
   const nonce = nonceBytes[0];
   const base = await crashPoint(serverSeed, clientSeed, nonce);
-  const finalCrash = Number(Math.max(base, game.minCrash ?? 1).toFixed(2));
+  const finalCrash = Number(Math.max(base, game.minCrash === null ? 1 : game.minCrash + 0.01).toFixed(2));
   const { data, error } = await db.rpc("aviator_create_round", {
     p_server_seed: serverSeed,
     p_server_seed_hash: await sha256(serverSeed),
