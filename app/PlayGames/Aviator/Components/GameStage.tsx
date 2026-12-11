@@ -3,28 +3,33 @@ import type { RoundPhase } from './aviator.types';
 type Props = { phase: RoundPhase; multiplier: number; countdown: number; crashAt: number; flightElapsedMs: number };
 const planeSrc = '/CasinProject/images/aviator-plane.svg';
 
-function flightPoint(progress: number, flightElapsedMs: number) {
+function flightPoint(progress: number, flightElapsedMs: number, flightProgress: number) {
   const p = Math.max(0, Math.min(1, progress));
-  // Smoothstep gives the aircraft zero initial velocity, avoiding a visible takeoff jerk.
   const eased = p * p * (3 - 2 * p);
-  // Start exactly at the lower-left corner and follow the reference's continuously rising, concave-up arc.
-  const x = eased * 820;
+  // Keep the reference's concave-up rising path, with a slightly fuller bow.
+  const x = eased * 760;
   const curve = Math.pow(eased, 1.85);
-  // Keep the aircraft's final flight ceiling 15% lower than the old top endpoint.
-  const y = 500 - 365 * curve;
-  // A restrained upper-flight bob is shared by the plane and the red trail endpoint.
-  const settle = Math.max(0, (p - 0.78) / 0.22);
-  const bob = Math.sin(flightElapsedMs / 360) * 5 * settle;
-  return { x, y: y + bob };
+  const baseY = 500 - 365 * curve;
+  // Add a little more natural downward bow to the trail, anchored at both ends.
+  const trailT = flightProgress > 0 ? Math.max(0, Math.min(1, p / flightProgress)) : 0;
+  const extraSag = 28 * flightProgress * Math.sin(Math.PI * trailT);
+  // The aircraft gently travels down-up-down-up throughout flight; earlier trail points
+  // follow the same wave with a small phase delay so the red line stays attached to its tail.
+  const motionRamp = Math.min(1, p / 0.12);
+  const bob = Math.sin(flightElapsedMs / 430 - (1 - p) * 0.95) * 38 * motionRamp;
+  return { x, y: baseY + extraSag + bob };
 }
 
 export default function GameStage({ phase, multiplier, countdown, crashAt, flightElapsedMs }: Props) {
   const flightProgress = Math.max(0, Math.min(1, flightElapsedMs / 6200));
   const pointCount = Math.max(2, Math.ceil(flightProgress * 100));
-  const points = Array.from({ length: pointCount + 1 }, (_, index) => flightPoint(flightProgress * index / pointCount, flightElapsedMs));
+  const points = Array.from({ length: pointCount + 1 }, (_, index) => flightPoint(flightProgress * index / pointCount, flightElapsedMs, flightProgress));
   const first = points[0];
   const last = points[points.length - 1];
-  const trailPath = points.map((point, index) => `${index === 0 ? 'M' : 'L'} ${point.x.toFixed(1)} ${point.y.toFixed(1)}`).join(' ');
+  // The trail endpoint is offset to the aircraft's rear/lower tail anchor, not its center.
+  const trailEnd = { x: Math.max(0, last.x - 60), y: Math.min(500, last.y + 16) };
+  const trailPoints = [...points.slice(0, -1), trailEnd];
+  const trailPath = trailPoints.map((point, index) => `${index === 0 ? 'M' : 'L'} ${point.x.toFixed(1)} ${point.y.toFixed(1)}`).join(' ');
   const radialEnergy = phase === 'flying' ? Math.min(1, flightElapsedMs / 5200) : 0;
   return (
     <section
@@ -43,7 +48,7 @@ export default function GameStage({ phase, multiplier, countdown, crashAt, fligh
               <stop offset="100%" stopColor="#c8102e" stopOpacity=".16"/>
             </linearGradient>
           </defs>
-          <path d={`${trailPath} L ${last.x.toFixed(1)} 500 L ${first.x.toFixed(1)} 500 Z`} fill="url(#flightFill)"/>
+          <path d={`${trailPath} L ${trailEnd.x.toFixed(1)} 500 L ${first.x.toFixed(1)} 500 Z`} fill="url(#flightFill)"/>
           <path d={trailPath} fill="none" stroke="#ff2945" strokeWidth="3.6" strokeOpacity=".98" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
 
