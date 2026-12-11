@@ -148,7 +148,13 @@ export default function AviatorGame() {
   // Auto Bet repeats the configured stake once at the start of each new round.
   useEffect(()=>{
     if(phase!=='waiting')return;
-    slots.forEach(slot=>{if(slot.autoBet&&slot.status==='ready'&&slot.amount<=demoCredits)placeBet(slot.id);});
+    let availableCredits=demoCredits;
+    slots.forEach(slot=>{
+      if(slot.autoBet&&slot.status==='ready'&&slot.amount<=availableCredits){
+        placeBet(slot.id);
+        availableCredits-=slot.amount;
+      }
+    });
   },[phase,slots,demoCredits]);
 
   // Auto Cash Out exits an active slot as soon as its target multiplier is reached.
