@@ -3016,3 +3016,13 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Changed the Aviator gate to send the request directly to Project 2 `GAMING_URL/functions/v1/game-admin-access`, using the existing Project 1 Auth session token and Project 2 public anon key.
 - [ ] Verify GitHub Actions and live deployment for the routing correction; then retest the owner's Aviator Control page.
 - **Security:** Project 2 still validates Project 1 Auth and Main Admin permission plus active Project 2 Admin registry membership and game scope. No authorization gate was removed. Project 1 data/schema/functions remain unchanged.
+
+
+## Project 1 Admin verification interoperability fix — 2026-12-11
+
+- [x] Reviewed Project 2 Edge Function request logs for the owner's screenshot attempt: browser reached Project 2 and received HTTP 403; authenticated UID was the expected owner UID.
+- [x] Inspected the deployed Project 1 `referral-system` source: its trusted authorization flow validates the session with its own configured Auth client, then checks both active Main Admin role rows.
+- [x] Updated Project 2 `game-admin-access` v2 to call Project 1 `referral-system` using Project 1's current publishable key rather than the legacy hard-coded anon JWT.
+- [x] The shared function extracts the UID claim only as a lookup key, and trusts it only after Project 1's own signed-session/Main Admin check returns `authorized:true`; Project 2 then independently requires an active `game_admins` registry row.
+- [ ] Owner to retest Aviator Control after this backend-only deployment; verify settings load and save.
+- **Security:** No Project 1 object or data changed. No JWT is accepted based on an unverified claim alone; Project 1 validates it before the UID is used for Project 2 registry lookup.
