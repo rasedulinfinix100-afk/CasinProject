@@ -1396,3 +1396,8 @@ Copy this block into the Work Log for each meaningful work batch:
 - [ ] Test Admin authorization, configuration save/read, audit history, and validation.
 - [ ] Continue with Project 2-only server-authoritative round engine; preserve the Aviator frontend design exactly.
 - **Safety:** no game round, bet, cashout, wallet debit, payout or refund was executed.
+
+
+- [x] Added `lib/aviatorAdmin.ts` to route Admin requests to the Project 2 Edge Function and forward the signed-in Project 1 access token for server-side Admin verification.
+- [x] Updated AdminShell and Aviator Admin Panel to use the Project 2 request helper.
+- [ ] Confirm the latest GitHub Actions build and test with a signed-in Main Admin account.
