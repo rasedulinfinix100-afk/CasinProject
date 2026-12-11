@@ -1473,3 +1473,12 @@ Copy this block into the Work Log for each meaningful work batch:
 - [ ] Verify owner access, settings read/save, audit visibility, and denial for users without Project 1 Main Admin or Project 2 game scope.
 - [ ] Add reusable Admin Management UI; future games must use this same central authorization service.
 - **Safety:** Project 1 remains unchanged; both game registration rows remain disabled and no real-money operation was performed.
+
+
+## Aviator Admin endpoint routing fix — 2026-12-11
+
+- [x] Screenshot diagnosis: request transport failure, not proof of a rejected Main Admin role.
+- [x] Identified root cause in `AdminShell`: it invoked Project 2 `game-admin-access` through the default Supabase client, which points to Project 1.
+- [x] Corrected the Aviator gate to call the Project 2 function URL directly with Project 2 anon key and the signed-in Project 1 Auth access token.
+- [ ] Verify new GitHub Actions deployment and retest Aviator Control access/settings.
+- **Security:** backend checks remain unchanged; Project 1 Auth/Main Admin and Project 2 active Admin/game scope are both required.
