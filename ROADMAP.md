@@ -3056,3 +3056,20 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Add automated/adversarial checks for invalid sessions, disabled registrations, invalid stakes, duplicate requests, concurrent cashout/crash, timeout/retry recovery and zero-payout settlement.
 - [ ] Only after all checks pass, explicitly review and activate the two matching game registrations. Do not enable real-money play before then.
 - **Verified safety state:** both wallet registrations remain disabled; no real-money play is available or enabled. Do not mark Real Money complete until every unchecked item above is verified.
+
+
+## Aviator Real-Money Integration Recheck — 2026-12-11 (latest)
+
+- [x] Re-read the current root roadmap on `main` before continuing.
+- [x] Re-verified both Supabase projects are `ACTIVE_HEALTHY`.
+- [x] Re-verified Project 1 Aviator wallet registration is `disabled`; its scopes remain `bet:debit`, `settlement:credit`, `refund` (no `balance:read`).
+- [x] Re-verified Project 2 Aviator bridge registration is `disabled`; `game_enabled=false`, emergency stop and maintenance mode are false.
+- [x] Re-verified Project 2 currently has zero Aviator rounds, bets, bridge sessions and bridge operations; no real-money test transaction has been created.
+- [x] Inspected the deployed Edge Function versions: `aviator-engine` v7 is stream-only; `universal-gaming-bridge` v10 exposes session/wallet operations; Project 1 `game-wallet-api` v2 exposes only `health` and `apply_operation` (no balance read).
+- [x] Inspected the current wallet RPC: operation rows are idempotent, but the game integration still needs a server-side balance path, bet-debit compensation if bet persistence fails, durable cashout settlement retry/recovery, and authenticated player endpoints before the demo frontend can be replaced.
+- [x] Found source/deployment drift: the GitHub main-branch Bridge source is not identical to deployed Bridge v10. Do not redeploy the GitHub copy over v10 without first reconciling the deployed source and reviewing the diff.
+- [ ] Implement and test the missing authenticated Aviator player endpoints, secure bridge-session token handling, balance read, debit/refund compensation and settlement recovery.
+- [ ] Replace local `demoCredits`/demo bet logic with server-authoritative wallet and bet state while preserving existing UI/CSS/animations.
+- [ ] Verify the configured server secrets exist and match the registration hashes. Available tools do not expose secret values or a safe presence/hash diagnostic; do not infer verification from the owner's earlier confirmation.
+- [ ] Run non-financial integration tests and deployment checks, then obtain successful end-to-end evidence before enabling either registration.
+- [ ] Keep Project 1 and Project 2 Aviator registrations disabled until every preceding security and settlement check passes.
