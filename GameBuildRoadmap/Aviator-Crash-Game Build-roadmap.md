@@ -1327,3 +1327,12 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Only `app/PlayGames/Aviator/Components/AviatorGame.tsx` changed. No stage sizing, game UI, animation, audio, round timing, betting, wallet, Supabase, SQL, Edge Functions or Bridge behavior changed.
 - **Commit:** `8da0903e0d352d74ea149bddab1e4042cf280e24`.
 - [ ] Verify GitHub Actions build/deploy and Android: open Aviator from another page, refresh while scrolled down, and use browser back/forward; each Aviator entry should begin at the top without requiring a manual swipe.
+## Profile avatar gallery — 2026-12-11
+
+- [x] Inspect the owner-uploaded `public/images/avatars/avtar.zip` archive: 68 PNG avatars, each 120 × 120 px.
+- [x] Add a profile avatar picker to the Player Profile card with a responsive gallery, selected-state indicator, close/Escape handling, and mobile-friendly scrolling.
+- [x] Persist the selected avatar in browser localStorage scoped to the authenticated user's ID. This is browser/device-local; it is not synced to other devices.
+- [x] Keep the existing Supabase schema, SQL, Edge Functions, authentication, wallet, and financial data unchanged. No avatar database column or migration was added.
+- [x] Update the GitHub Pages build to extract the committed ZIP archive into `public/images/avatars/` before Next.js static export and verify representative extracted assets in `out/`.
+- [ ] Verify the GitHub Actions build/deployment and test avatar selection, reload persistence, and profile switching on Android.
+- Note: the archive contains 68 images; filenames `av-29.png`, `av-31.png`, and `av-32.png` are absent and are not shown in the gallery.
