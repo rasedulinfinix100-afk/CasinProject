@@ -377,7 +377,7 @@ export default function AviatorGame() {
       </section>
     </div>}
     <div className="aviator-layout">
-      <BetsFeed phase={phase} multiplier={multiplier}/>
+      <BetsFeed phase={phase} multiplier={multiplier} myItems={myBets}/>
       <div className="aviator-main">
         <RecentRounds items={history} onMore={()=>setRoundHistoryOpen(true)}/>
         {engineStatus&&<div className="aviator-engine-status" role="status">{engineStatus}</div>}
