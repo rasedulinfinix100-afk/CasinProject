@@ -1576,3 +1576,10 @@ Copy this block into the Work Log for each meaningful work batch:
 - [ ] Verify Project 1 deposit/promo turnover updates after settlement.
 - [ ] Verify Admin live operations and Game Admin permission boundaries.
 - [ ] Enable both registrations and Game ON only after all tests pass.
+
+### Owner test preparation — 2026-12-11 latest state
+- Both matching Aviator registration rows are now `active`; the API-key hashes match.
+- Game ON remains `false`, with maintenance and emergency stop also `false`. This means the frontend is prepared for real-wallet use, but new betting is still blocked until the owner switches Game ON in the Aviator Admin Controls.
+- Project 2 Player API is now v4; Game Admin Access is v7. All deployed function sources match `main`.
+- The GitHub Pages build and deployment passed in Run #1379 for the complete frontend/admin UI. Run #1382 also passed after the documentation update; the newest source commit's run is still in progress.
+- No real-money debit, payout, refund or wallet ledger entry has been created. Final authenticated end-to-end verification remains the only launch gate.
