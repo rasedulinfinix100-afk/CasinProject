@@ -3,30 +3,25 @@ import type { RoundPhase } from './aviator.types';
 type Props = { phase: RoundPhase; multiplier: number; countdown: number; crashAt: number; flightElapsedMs: number };
 const planeSrc = '/CasinProject/images/aviator-plane.svg';
 
-function flightPoint(progress: number, flightElapsedMs: number, sagProgress: number) {
+function flightPoint(progress: number, flightElapsedMs: number) {
   const p = Math.max(0, Math.min(1, progress));
   // Smoothstep gives the aircraft zero initial velocity, avoiding a visible takeoff jerk.
   const eased = p * p * (3 - 2 * p);
-  // The red trajectory starts exactly at the lower-left corner.
+  // Start exactly at the lower-left corner and follow the reference's continuously rising, concave-up arc.
   const x = eased * 820;
-  // Lower the aircraft's final flight ceiling by about 15% of the stage height.
-  const baseY = 500 - 365 * Math.pow(eased, 0.78);
-  // Measure each point along the currently visible trail so both ends stay attached.
-  const trailT = sagProgress > 0 ? Math.max(0, Math.min(1, p / sagProgress)) : 0;
-  // Build a rope-like downward sag gradually as the flight advances.
-  const ropeShape = Math.sin(Math.PI * trailT);
-  const availableDrop = Math.max(0, 500 - baseY - 8);
-  const sag = Math.min(150 * sagProgress, availableDrop) * ropeShape;
-  // Near the upper-right flight envelope the aircraft settles into a restrained bob.
+  const curve = Math.pow(eased, 1.85);
+  // Keep the aircraft's final flight ceiling 15% lower than the old top endpoint.
+  const y = 500 - 365 * curve;
+  // A restrained upper-flight bob is shared by the plane and the red trail endpoint.
   const settle = Math.max(0, (p - 0.78) / 0.22);
   const bob = Math.sin(flightElapsedMs / 360) * 5 * settle;
-  return { x, y: baseY + sag + bob };
+  return { x, y: y + bob };
 }
 
 export default function GameStage({ phase, multiplier, countdown, crashAt, flightElapsedMs }: Props) {
   const flightProgress = Math.max(0, Math.min(1, flightElapsedMs / 6200));
   const pointCount = Math.max(2, Math.ceil(flightProgress * 100));
-  const points = Array.from({ length: pointCount + 1 }, (_, index) => flightPoint(flightProgress * index / pointCount, flightElapsedMs, flightProgress));
+  const points = Array.from({ length: pointCount + 1 }, (_, index) => flightPoint(flightProgress * index / pointCount, flightElapsedMs));
   const first = points[0];
   const last = points[points.length - 1];
   const trailPath = points.map((point, index) => `${index === 0 ? 'M' : 'L'} ${point.x.toFixed(1)} ${point.y.toFixed(1)}`).join(' ');
