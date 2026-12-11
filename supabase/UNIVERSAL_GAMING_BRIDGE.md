@@ -81,9 +81,9 @@ The current Aviator registrations in both Project 2 `bridge_games` and Project 1
 - Bridge session tokens are AES-256-GCM encrypted before persistence. The encryption key and raw game key are held in Project 2 Vault and exposed only through the service-role-only `aviator_runtime_secrets` RPC.
 - Bet debit uses a durable `aviator_bet_intents` row and idempotency key before the wallet debit. Bet record failure triggers a full-stake Bridge refund attempt and remains marked for retry/reconciliation if not confirmed.
 - Cashout uses the server-side round lock/cashout RPC, then credits the server-calculated payout through Bridge `settlement_credit`.
-- On crash, Engine v8 calls the private Player API to settle every still-active bet as a zero-payout `settlement_credit`. The Bridge guard intentionally allows settlement/refund while Game ON is false or maintenance/emergency stop is active; new sessions and new bet debits are blocked in those states.
+- On crash, Engine v9 calls the private Player API to settle every still-active bet as a zero-payout `settlement_credit`. The Bridge guard intentionally allows settlement/refund while Game ON is false or maintenance/emergency stop is active; new sessions and new bet debits are blocked in those states.
 - Project 1 and Project 2 Aviator API-key hashes were verified identical. Both registration rows are deliberately left `disabled` and `config.aviator.game_enabled=false` until an owner-approved authenticated end-to-end test is completed.
-- Current deployed versions: Bridge v12, Engine v8, Player API v3, Admin Control v9, Game Admin Access v6, Project 1 Game Wallet API v2, Project 1 Player Balance API v1.
+- Current deployed versions: Bridge v12, Engine v9, Player API v3, Admin Control v9, Game Admin Access v6, Project 1 Game Wallet API v2, Project 1 Player Balance API v1.
 - No live wallet transaction has been executed as part of this implementation. End-to-end real-money conformance testing remains the final gate before activation.
 
 ### Current registration and activation state — 2026-12-11
@@ -93,3 +93,7 @@ The current Aviator registrations in both Project 2 `bridge_games` and Project 1
 - Game Admin Access v7 verifies the Project 1 JWT directly and authorizes access using the Project 2 `game_admins` registry, with granular `manage_settings` and `manage_admins` checks.
 - RLS and grants were rechecked: Aviator/Bridge tables have RLS enabled, no anon/authenticated policies or SELECT grants; runtime-secret and settlement RPCs are service-role only.
 - No wallet transaction has been executed. Owner-controlled end-to-end testing remains required before Game ON.
+
+
+### Crash-loss recovery hardening — 2026-12-11
+- Project 2 Aviator Engine v9 now scans for active bets attached to already-crashed rounds whenever a new stream connection starts. Any missed zero-payout settlement is retried through the same Bridge session and idempotency key. This complements the immediate crash-time settlement call.
