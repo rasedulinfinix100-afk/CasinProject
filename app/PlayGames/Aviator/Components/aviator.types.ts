@@ -7,6 +7,9 @@ export type BetSlotState = {
   status: SlotStatus;
   cashoutAt: number | null;
   payout: number;
+  autoBet: boolean;
+  autoCashOut: boolean;
+  autoCashOutAt: number;
 };
 
 export type RoundHistoryItem = {
