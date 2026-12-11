@@ -1140,3 +1140,19 @@ Copy this block into the Work Log for each meaningful work batch:
 
 - [x] Follow-up CSS priority fix: explicitly preserve the aircraft's synchronized crash-drop animation after disabling independent flight CSS animation.
 - **Additional commit:** `7cc7c3b1412f137cc1d20da525f9cd01e5f7d489` (retain synchronized aircraft crash drop).
+
+
+## Owner video review — pin trail origin and keep tail connection locked — 2026-12-11
+
+- **Source reviewed:** Owner-uploaded `SVID_20261211_122210_1.mp4` (19.9 seconds; sampled across waiting, takeoff and late-flight frames).
+- **Observed issues:** Flight oscillation started too early; the owner requires the trail's lower-left origin to remain absolutely fixed. A small gap appeared between the trail endpoint and aircraft tail because the aircraft image had an independent CSS bob in addition to trajectory-driven movement.
+- [x] Keep the trajectory root fixed at SVG `(0,500)`; the oscillation envelope is zero at this point.
+- [x] Remove down/up oscillation from early takeoff. Begin a smooth ramp only after 70% flight progress, reaching full oscillation by 92%.
+- [x] Increase late-flight vertical movement amplitude to 52 SVG units, with a slower 760ms sine cycle for broad, visible movement.
+- [x] Increase the anchored middle bow from 28 to 42 SVG units while keeping its origin and aircraft endpoint attached.
+- [x] Disable the aircraft image's independent CSS bob during flight. The plane wrapper and trail endpoint now use the same computed flight point, eliminating the separately animated tail gap.
+- [ ] Verify Build/Deploy and owner Android video for fixed origin, still takeoff, late-flight vertical movement and zero tail gap.
+- **Files changed:** `app/PlayGames/Aviator/Components/GameStage.tsx`, `app/PlayGames/Aviator/Components/styles/aviator.css`, and this roadmap.
+- **Commits:** `b4b70bf7d58250f18ada4cf2d0b26ffb0940017e` (fixed origin and late-flight wave); `3ab48d1f23ebe45dbfb2b78dbf0e4975b53ee248` (disable independent aircraft bob).
+- **Scope:** Visual trajectory and aircraft animation only. No multiplier, crash result/outcome, round timing, betting, cashout, Supabase, SQL, Edge Functions, Bridge, wallet or financial logic changed.
+- **Next exact step:** Confirm latest Actions run and compare the deployed Android recording with the source video.
