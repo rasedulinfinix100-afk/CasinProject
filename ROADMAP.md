@@ -2785,3 +2785,15 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Extract the shared avatar catalog and URL/storage helpers into `lib/profileAvatars.ts`; both Profile and Aviator now use the same list and asset path.
 - [ ] Verify the full 68-image gallery and selection on the deployed GitHub Pages site, including signed-in user isolation and mobile layout.
 - [ ] Note: persistence remains browser/device-local only; cross-device sync requires an explicitly authorized backend profile-storage change.
+
+
+## Aviator mobile zoom lock, default stake and Auto Bet automation — 2026-12-11
+
+- [x] Add an Aviator route-wide viewport policy (`maximumScale: 1`, `userScalable: false`) to prevent pinch zoom on supported mobile browsers; retain normal page scrolling.
+- [x] Set both betting slots' initial stake to 1 BDT; decrease/increase controls now step by 1 BDT with a minimum stake of 1 BDT.
+- [x] Replace the old stake presets with 1, 5, 10 and 100 BDT.
+- [x] Connect each slot's Auto Bet switch to repeat its configured stake once per new round while enabled and while demo credits are sufficient.
+- [x] Connect each slot's Auto Cash Out switch and editable target multiplier (default 1.10x); an active slot cashes out automatically once the target is reached. The X control disables Auto Cash Out.
+- [x] Keep auto settings on the slot state across round resets; no wallet, Supabase, SQL, Edge Function or Bridge changes.
+- [ ] Verify mobile zoom behavior, 1 BDT initial stake, manual betting, repeated Auto Bet, target Auto Cash Out and insufficient-demo-credit handling on Android after deployment.
+- **Reference interpretation:** The supplied screenshot shows per-slot Auto Bet and Auto Cash Out toggles with a configurable multiplier field and a clear/disable control.
