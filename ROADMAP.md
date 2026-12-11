@@ -2921,3 +2921,8 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Implement the server-authoritative Aviator round engine, player disclosure and fairness proof before activating any configured crash rule.
 - **No money movement:** no bet, debit, settlement, refund or live-money test was executed.
 - **Project 1 boundary:** no changes after the one owner-authorized matching registration row.
+
+
+- [x] Corrected browser Admin requests to call the Project 2 Edge Function directly while forwarding the signed-in Project 1 access token; no calls are sent to a same-named function in Project 1.
+- [x] Added shared helper `lib/aviatorAdmin.ts` and updated AdminShell access verification and Aviator Admin configuration actions to use it.
+- [ ] Build verification is pending for the latest source commit.
