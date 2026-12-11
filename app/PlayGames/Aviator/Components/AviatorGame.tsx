@@ -87,9 +87,9 @@ export default function AviatorGame() {
     setSlots(current=>current.map(slot=>{
       const bet=activeForRound.find((item:any)=>item.slot_no===slot.id);
       if(!bet)return slot;
-      return {...slot,amount:Number(bet.stake_bdt),status:bet.status==='cashed_out'?'cashed':phase==='waiting'?'queued':'active',cashoutAt:bet.cashout_multiplier==null?null:Number(bet.cashout_multiplier),payout:Number(bet.payout_bdt??0)};
+      return {...slot,amount:Number(bet.stake_bdt),status:bet.status==='cashed_out'?'cashed':phaseRef.current==='waiting'?'queued':phaseRef.current==='flying'?'active':'lost',cashoutAt:bet.cashout_multiplier==null?null:Number(bet.cashout_multiplier),payout:Number(bet.payout_bdt??0)};
     }));
-  },[account.userId,currentRoundId,phase]);
+  },[account.userId,currentRoundId]);
 
   const showToast=(message:string)=>{setToast(message);window.setTimeout(()=>setToast(''),3000);};
 
