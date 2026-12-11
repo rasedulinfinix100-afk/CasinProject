@@ -1365,3 +1365,18 @@ Copy this block into the Work Log for each meaningful work batch:
 - Read-only source/schema/function inspection and roadmap planning only.
 - No source code, SQL, schema, database rows, secrets, game registration, Edge Function or deployment was changed in this kickoff step.
 - **Next step:** Resolve the Project 2-only implementation design for atomic round state and Admin authentication while preserving the explicit Project 1 no-change boundary; then implement and test in one coherent release.
+
+
+## Aviator shared Bridge registration — 2026-12-11
+
+**Owner authorization received for registration data only.**
+
+- [x] Created the Project 2 `bridge_games` registration for `aviator` using Game ID `376de24c-e65a-453c-a566-46b7ce11ec4e`, contract version `1.0.0`.
+- [x] Created the matching Project 1 `game_wallet_clients` allowlist row using the exact same Game ID and SHA-256 API-key hash.
+- [x] Enabled scopes in the records for bet debit, settlement credit and refund; Project 2 also has session create/close and operation-read scopes.
+- [x] Both records are intentionally **disabled** pending backend implementation and tests.
+- [x] Plaintext credential was not stored in the repository or database.
+- [ ] Set the generated plaintext credential as Project 2 Edge Function secret `AVIATOR_BRIDGE_GAME_KEY` before any server-side Bridge use. Never expose it to browser code.
+- [ ] Do not activate either registration or accept real-money play until all Project 2 engine, Admin permission, fairness, atomic settlement, zero-payout and recovery tests pass.
+- **Project 1 boundary:** only the owner-authorized registration row was inserted. No Project 1 SQL, schema, Edge Function, financial logic or deployment was changed.
+- **No user money movement:** no bet, debit, payout, refund, session creation or live-money test was performed.
