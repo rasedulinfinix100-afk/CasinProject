@@ -1482,3 +1482,12 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Corrected the Aviator gate to call the Project 2 function URL directly with Project 2 anon key and the signed-in Project 1 Auth access token.
 - [ ] Verify new GitHub Actions deployment and retest Aviator Control access/settings.
 - **Security:** backend checks remain unchanged; Project 1 Auth/Main Admin and Project 2 active Admin/game scope are both required.
+
+
+## Shared Admin authorization interoperability correction — 2026-12-11
+
+- [x] Project 2 request logs confirmed the owner Auth UID reached `game-admin-access`, but the shared function returned 403 during its identity/Main Admin verification chain.
+- [x] Inspected Project 1 `referral-system` source and aligned the Project 2 server-to-server call with the current Project 1 publishable API key.
+- [x] Deployed Project 2 `game-admin-access` v2; Project 1's own function still validates the signed session and both active Main Admin roles, followed by Project 2 active registry membership.
+- [ ] Owner retest of Aviator Control, settings read/save and audit history pending.
+- **Project 1 remains unchanged.**
