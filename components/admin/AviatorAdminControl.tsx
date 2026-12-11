@@ -11,7 +11,7 @@ type Settings = {
   revision: number; updated_at?: string;
 };
 type GameAdmin = {user_id:string;role:string;status:string;game_scopes:string[];permissions:Record<string,boolean>;created_at:string};
-type Operations = { summary:{total_rounds:number;active_bets:number;cashed_out_bets:number;lost_bets:number;refunded_bets:number}; rounds:any[]; bets:any[] };
+type Operations = { summary:{total_rounds:number;active_bets:number;cashed_out_bets:number;lost_bets:number;refunded_bets:number;pending_recovery:number}; rounds:any[]; bets:any[] };
 type AuditEntry = {
   action?: string; reason?: string; after?: Partial<Settings>; created_at?: string;
 };
