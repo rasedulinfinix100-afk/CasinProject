@@ -103,3 +103,7 @@ The current Aviator registrations in both Project 2 `bridge_games` and Project 1
 - Project 2 Engine v9 scans active bets on crashed rounds at stream reconnect so a transient settlement failure is not permanently abandoned.
 - Project 1 and Project 2 Aviator registration rows are active, with matching API-key hashes. Project 2 Game ON remains false until the owner completes the controlled authenticated test.
 - No financial test operation has been executed; no wallet balance or ledger data was changed.
+
+
+### Admin recovery monitoring — 2026-12-11
+- Aviator Admin Control v10 now reports pending debit/record/refund recovery intents alongside active, cashed-out, lost and refunded bet counts. The Admin Panel shows this as a separate Recovery Pending metric.
