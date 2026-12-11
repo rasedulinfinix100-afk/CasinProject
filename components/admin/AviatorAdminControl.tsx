@@ -146,14 +146,14 @@ export default function AviatorAdminControl() {
         <header><div><h2>Game Admin Management</h2><p>Project 2 role registry · changes are audit logged.</p></div><button type="button" onClick={()=>void loadAdmins()} disabled={adminsLoading}>{adminsLoading?'Loading…':'Refresh'}</button></header>
         {adminsError&&<div className="aviator-admin-error" role="alert">{adminsError}</div>}
         <div className="aviator-admin-admin-list">{admins.map(admin=><article key={admin.user_id}>
-          <div><strong>{admin.role.replaceAll('_',' ').toUpperCase()}</strong><small>{admin.user_id}</small><small>{admin.game_scopes.join(', ')} · {admin.status}</small></div>
+          <div><strong>{admin.role .replace(/_/g,' ').toUpperCase()}</strong><small>{admin.user_id}</small><small>{admin.game_scopes.join(', ')} · {admin.status}</small></div>
           <div><small>{Object.entries(admin.permissions||{}).filter(([,enabled])=>enabled).map(([name])=>name).join(', ')||'No extra permissions'}</small><button type="button" disabled={admin.role==='super_admin'} onClick={()=>void revokeAdmin(admin.user_id,admin.role)}>Revoke</button></div>
         </article>)}</div>
         <h3>Grant Game Admin Access</h3>
         <label className="aviator-admin-reason">Project 1 Auth User UUID<input value={adminUserId} onChange={e=>setAdminUserId(e.target.value)} placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"/></label>
         <label className="aviator-admin-reason">Role<select value={adminRole} onChange={e=>setAdminRole(e.target.value)}><option value="game_admin">Game Admin</option><option value="game_operator">Game Operator</option><option value="game_auditor">Game Auditor</option></select></label>
         <div className="aviator-admin-permissions">
-          {(['manage_settings','view_audit','manage_games','manage_admins'] as const).map(permission=><label key={permission}><input type="checkbox" checked={adminPermissions[permission]} onChange={e=>setAdminPermissions(current=>({...current,[permission]:e.target.checked}))}/>{permission.replaceAll('_',' ')}</label>)}
+          {(['manage_settings','view_audit','manage_games','manage_admins'] as const).map(permission=><label key={permission}><input type="checkbox" checked={adminPermissions[permission]} onChange={e=>setAdminPermissions(current=>({...current,[permission]:e.target.checked}))}/>{permission .replace(/_/g,' ')}</label>)}
         </div>
         <label className="aviator-admin-reason">Reason for granting access<textarea rows={2} maxLength={500} value={adminReason} onChange={e=>setAdminReason(e.target.value)} placeholder="Why does this user need Aviator access?"/></label>
         <div className="aviator-admin-actions"><button type="button" onClick={()=>void grantAdmin()} disabled={adminSaving||adminsLoading}>{adminSaving?'Saving…':'Grant Access'}</button></div>
