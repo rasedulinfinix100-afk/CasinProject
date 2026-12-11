@@ -1375,3 +1375,10 @@
 .auto-cashout-clear{width:23px;height:26px;flex:0 0 23px;border:0;background:transparent;color:#8794a6;font-size:19px;line-height:1;padding:0}
 .auto-settings>small{min-width:0;margin-left:auto;color:#7f8da1;font-size:7px;line-height:1.25;text-align:right}
 @media(max-width:520px){.auto-settings{gap:7px;min-height:39px;margin-top:6px;padding:5px 6px}.auto-toggle{gap:4px;font-size:9px}.auto-toggle input{width:15px;height:15px;flex-basis:15px}.auto-cashout-value{width:44px;height:25px;font-size:10px}.auto-cashout-clear{width:18px;flex-basis:18px;font-size:17px}.auto-settings>small{display:none}}
+
+/* Compact pill switches to match the supplied Auto Bet reference. */
+.auto-toggle input[type="checkbox"]{-webkit-appearance:none;appearance:none;position:relative;width:36px;height:20px;flex:0 0 36px;margin:0;border:1px solid #343b45;border-radius:20px;background:#171b20;accent-color:transparent;cursor:pointer;transition:background .16s,border-color .16s}
+.auto-toggle input[type="checkbox"]:after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#69717b;transition:transform .16s,background .16s}
+.auto-toggle input[type="checkbox"]:checked{border-color:#2f9f42;background:#176b2a}
+.auto-toggle input[type="checkbox"]:checked:after{transform:translateX(16px);background:#d8ffe0}
+@media(max-width:520px){.auto-toggle input[type="checkbox"]{width:32px;height:18px;flex-basis:32px}.auto-toggle input[type="checkbox"]:after{width:12px;height:12px}.auto-toggle input[type="checkbox"]:checked:after{transform:translateX(14px)}}
