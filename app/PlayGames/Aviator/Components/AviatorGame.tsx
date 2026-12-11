@@ -9,6 +9,8 @@ import BetsFeed from './BetsFeed';
 import GameTutorial from './GameTutorial';
 import AviatorChat from './AviatorChat';
 import { useAviatorAudio } from './useAviatorAudio';
+import { useAccountState } from '../../../../lib/useAccountState';
+import { PROFILE_AVATARS, getProfileAvatarStorageKey, getProfileAvatarUrl } from '../../../../lib/profileAvatars';
 import type { BetSlotState, RoundHistoryItem, RoundPhase } from './aviator.types';
 import './styles/aviator.css';
 
@@ -33,9 +35,27 @@ export default function AviatorGame() {
   const [menuPage,setMenuPage]=useState<'free-bets'|'history'|'limits'|'rules'|'fair'|'avatar'|null>(null);
   const audio = useAviatorAudio(phase);
   const [animationsEnabled,setAnimationsEnabled]=useState(true);
-  const [avatar,setAvatar]=useState('🐯');
+  const account = useAccountState();
+  const [avatar,setAvatar]=useState<string | null>(null);
   const [toast,setToast]=useState('');
   const roundNumber=useMemo(()=>history.length+1,[history.length]);
+
+  useEffect(() => {
+    if (!account.userId) { setAvatar(null); return; }
+    try {
+      const saved = window.localStorage.getItem(getProfileAvatarStorageKey(account.userId));
+      setAvatar(saved && PROFILE_AVATARS.includes(saved) ? saved : null);
+    } catch { setAvatar(null); }
+  }, [account.userId]);
+
+  useEffect(() => {
+    const syncAvatar = (event: StorageEvent) => {
+      if (!account.userId || event.key !== getProfileAvatarStorageKey(account.userId)) return;
+      setAvatar(event.newValue && PROFILE_AVATARS.includes(event.newValue) ? event.newValue : null);
+    };
+    window.addEventListener('storage', syncAvatar);
+    return () => window.removeEventListener('storage', syncAvatar);
+  }, [account.userId]);
 
   // Always enter/reload the game at the top. Prevent mobile browser scroll
   // restoration from reopening the page part-way down after a refresh.
@@ -128,7 +148,7 @@ export default function AviatorGame() {
       <section id="aviator-game-menu" className="aviator-menu-panel" role="dialog" aria-modal="true" aria-label="Game menu" onMouseDown={event=>event.stopPropagation()}>
         {menuPage===null ? <>
           <div className="aviator-menu-profile">
-            <div className="aviator-menu-avatar">{avatar}</div>
+            <div className="aviator-menu-avatar">{avatar ? <img src={getProfileAvatarUrl(avatar)} alt="Selected avatar" /> : <span>👤</span>}</div>
             <div className="aviator-menu-player"><strong>Demo Player</strong><small>Guest account</small></div>
             <button className="aviator-menu-change-avatar" onClick={()=>setMenuPage('avatar')}><span>◎</span> Change<br/>Avatar</button>
           </div>
@@ -148,7 +168,7 @@ export default function AviatorGame() {
           </nav>
         </> : <>
           <div className="aviator-menu-subhead"><button onClick={()=>setMenuPage(null)} aria-label="Back to menu">‹</button><strong>{menuPage==='free-bets'?'Free Bets':menuPage==='history'?'My Bet History':menuPage==='limits'?'Game Limits':menuPage==='avatar'?'Change Avatar':menuPage==='rules'?'Game Rules':'Provably Fair Settings'}</strong></div>
-          {menuPage==='avatar'&&<div className="aviator-avatar-picker">{['🐯','🦊','🐼','🦁','🐸','🐺','🐵','🐻'].map(item=><button key={item} className={avatar===item?'selected':''} onClick={()=>{setAvatar(item);setMenuPage(null);}}>{item}</button>)}</div>}
+          {menuPage==='avatar'&&<div className="aviator-avatar-picker">{PROFILE_AVATARS.map(filename=><button type="button" key={filename} className={avatar===filename?'selected':''} aria-label={`Select avatar ${filename}`} aria-pressed={avatar===filename} onClick={()=>{if(account.userId){try{window.localStorage.setItem(getProfileAvatarStorageKey(account.userId),filename);}catch{}}setAvatar(filename);setMenuPage(null);}}><img src={getProfileAvatarUrl(filename)} alt="" loading="lazy" /></button>)}</div>}
           {menuPage==='free-bets'&&<div className="aviator-menu-info"><strong>No Free Bets Available</strong><p>This demo game does not issue promotional or free bets.</p></div>}
           {menuPage==='history'&&<div className="aviator-menu-history">{history.map((item,index)=><div key={item.id}><span>Round {history.length-index}</span><strong>{item.multiplier.toFixed(2)}x</strong></div>)}</div>}
           {menuPage==='limits'&&<div className="aviator-menu-info"><strong>Demo Game Limits</strong><p>Demo credits: {demoCredits.toLocaleString('en-US')} BDT</p><p>Bet controls are limited to the amounts shown on the game screen. No real-money deposits or withdrawals are available in this demo.</p></div>}
