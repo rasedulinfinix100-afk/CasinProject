@@ -1336,3 +1336,32 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Update the GitHub Pages build to extract the committed ZIP archive into `public/images/avatars/` before Next.js static export and verify representative extracted assets in `out/`.
 - [ ] Verify the GitHub Actions build/deployment and test avatar selection, reload persistence, and profile switching on Android.
 - Note: the archive contains 68 images; filenames `av-29.png`, `av-31.png`, and `av-32.png` are absent and are not shown in the gallery.
+
+
+## 2026-12-11 — Server-authoritative backend kickoff and dependency audit
+
+**Owner authorization:** Received to begin the complete Aviator backend/Admin function work, with both roadmaps maintained. The current Aviator visual design is locked and must remain unchanged.
+
+### Verified current state
+- [x] Re-read the Master Roadmap and this dedicated roadmap on `main`.
+- [x] Inspect current `AviatorGame.tsx` and `GameStage.tsx`: crash point is currently generated in the browser using `Math.random()`; round phase, multiplier, betting slots, cashouts, demo credits and round history are local React state.
+- [x] Confirm the current UI explicitly labels itself DEMO MODE / no real money and the Fairness panel says cryptographic verification is unavailable.
+- [x] Inspect Project 2 schema: existing shared tables are `bridge_games`, `bridge_sessions`, and `bridge_operations`; all have RLS enabled. No game registration exists yet.
+- [x] Inspect Project 2 deployed functions: only `universal-gaming-bridge` v7 is active.
+- [x] Confirm the GitHub main Bridge source allows zero-payout settlement but deployed v7 still needs an update before zero-payout settlement works.
+- [x] Confirm the existing Project 1 `game-wallet-api` is required by the current Bridge contract; the same game identity/key hash must be registered in Project 2 `bridge_games` and Project 1 `game_wallet_clients`.
+
+### Implementation plan and non-negotiable boundaries
+- [ ] Move all authoritative round timing, crash outcome generation, bet acceptance, cashout acceptance and settlement decisions to trusted server-side code in Project 2. Ignore/reject any client-supplied crash point, round result or cashout multiplier.
+- [ ] Keep the existing Aviator UI and styling unchanged. Wire the current components to server responses without visual redesign or CSS changes.
+- [ ] Implement Admin controls in Project 2 with server-side verification of the existing Main Admin permission; never trust a client-side role flag.
+- [ ] Admin minimum crash threshold is a disclosed configuration rule only: show the active rule to players before betting, bind it into the fairness proof, and distinguish configured rounds from ordinary unmodified Provably Fair rounds. Clearing the setting restores the normal server-generated distribution.
+- [ ] Reuse existing Project 2 tables and JSON configuration where technically safe. Do not create one-off tables for isolated columns. Any required atomic state transition must be implemented and verified without race conditions.
+- [ ] Keep the Project 1 boundary intact: no new Project 1 gaming functions, SQL/schema changes, game registration writes, configuration changes or deployments. This creates a known blocker for real-money settlement because the current Bridge requires a matching Project 1 `game_wallet_clients` registration; no real-money readiness claim or live-money activation until this dependency is resolved with separate owner authorization.
+- [ ] Keep routine request/query/debug logs out of database storage. Retain only essential financial operation records and security/Admin audit events.
+- [ ] Test fairness, tampered requests, concurrent requests, duplicate/idempotent operations, round recovery, admin on/off, maintenance/emergency stop, zero payout, configured threshold and clearing the threshold before production activation.
+
+### Work performed in this kickoff
+- Read-only source/schema/function inspection and roadmap planning only.
+- No source code, SQL, schema, database rows, secrets, game registration, Edge Function or deployment was changed in this kickoff step.
+- **Next step:** Resolve the Project 2-only implementation design for atomic round state and Admin authentication while preserving the explicit Project 1 no-change boundary; then implement and test in one coherent release.
