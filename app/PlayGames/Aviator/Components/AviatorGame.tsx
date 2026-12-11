@@ -32,6 +32,8 @@ export default function AviatorGame() {
   const flightClock=useRef({elapsedMs:0,receivedAt:0});
   const [crashAt,setCrashAt]=useState(2.5);
   const [slots,setSlots]=useState<BetSlotState[]>(initialSlots);
+  const [pendingSlots,setPendingSlots]=useState<Record<1|2,boolean>>({1:false,2:false});
+  const phaseRef=useRef<RoundPhase>('waiting');
   const [history,setHistory]=useState<RoundHistoryItem[]>(initialRoundHistory);
   const [roundHistoryOpen,setRoundHistoryOpen]=useState(false);
   const [balance,setBalance]=useState<number|null>(null);
@@ -136,6 +138,7 @@ export default function AviatorGame() {
       if(event.server_seed_hash)setCurrentProof(event);
       if(event.phase==='waiting'){
         if(event.round_id)setCurrentRoundId(String(event.round_id));
+        phaseRef.current='waiting';
         setPhase('waiting');
         setCountdown(Number(event.countdown??8));
         setMultiplier(1);
@@ -147,12 +150,14 @@ export default function AviatorGame() {
         if(event.round_id)setCurrentRoundId(String(event.round_id));
         const elapsed=Number(event.flight_elapsed_ms||0);
         flightClock.current={elapsedMs:elapsed,receivedAt:performance.now()};
+        phaseRef.current='flying';
         setPhase('flying');
         setFlightElapsedMs(elapsed);
         setMultiplier(Number(event.multiplier)||1);
       }else if(event.phase==='crashed'){
         if(event.round_id)setCurrentRoundId(String(event.round_id));
         const crashedAt=Number(event.crash_at||1);
+        phaseRef.current='crashed';
         setPhase('crashed');
         setCountdown(8);
         setMultiplier(crashedAt);
@@ -255,6 +260,7 @@ export default function AviatorGame() {
     if(!selected||selected.status==='active'||selected.status==='queued')return;
     if(!requestIds.current[id])requestIds.current[id]=crypto.randomUUID();
     busySlots.current.add(id);
+    setPendingSlots(current=>({...current,[id]:true}));
     const {data,error}=await aviatorPlayerRequest({
       action:'bet',round_id:currentRoundId,slot_no:id,amount:selected.amount,
       client_request_id:requestIds.current[id],
@@ -262,12 +268,15 @@ export default function AviatorGame() {
     if(error||!data?.bet){
       if(error?.status!==undefined&&error.status>=400&&error.status<500&&error.status!==409)requestIds.current[id]=null;
       showToast(error?.message||'Bet was not confirmed. Please retry.');
+      setPendingSlots(current=>({...current,[id]:false}));
       busySlots.current.delete(id);return;
     }
     requestIds.current[id]=null;
     setBetIds(current=>({...current,[id]:data.bet.id}));
     applyWalletDelta('debit:'+String(data.bet.id),-Number(data.bet.stake_bdt??selected.amount));
-    setSlots(current=>current.map(slot=>slot.id===id?{...slot,status:'queued'}:slot));
+    const acceptedStatus=phaseRef.current==='waiting'?'queued':phaseRef.current==='flying'?'active':'lost';
+    setSlots(current=>current.map(slot=>slot.id===id?{...slot,status:acceptedStatus}:slot));
+    setPendingSlots(current=>({...current,[id]:false}));
     await loadMyBets();
     busySlots.current.delete(id);
   };
@@ -393,7 +402,7 @@ export default function AviatorGame() {
         <RecentRounds items={history} onMore={()=>setRoundHistoryOpen(true)}/>
         {engineStatus&&<div className="aviator-engine-status" role="status">{engineStatus}</div>}
         <GameStage phase={phase} multiplier={multiplier} countdown={countdown} crashAt={crashAt} flightElapsedMs={flightElapsedMs} minCrashMultiplier={currentProof?.config_snapshot?.min_crash_multiplier??null}/>
-        <BettingPanel slots={slots} phase={phase} multiplier={multiplier} onAmountChange={changeAmount} onBet={placeBet} onCashout={cashout} onCancel={cancel} onAutoBetChange={toggleAutoBet} onAutoCashOutChange={toggleAutoCashOut} onAutoCashOutAtChange={setAutoCashOutAt}/>
+        <BettingPanel slots={slots} phase={phase} pendingSlots={pendingSlots} multiplier={multiplier} onAmountChange={changeAmount} onBet={placeBet} onCashout={cashout} onCancel={cancel} onAutoBetChange={toggleAutoBet} onAutoCashOutChange={toggleAutoCashOut} onAutoCashOutAtChange={setAutoCashOutAt}/>
         <div className="aviator-mobile-feed"><BetsFeed phase={phase} multiplier={multiplier} myItems={myBets}/></div>
         <div className="aviator-footer"><span>ROUND #{roundNumber}</span><span>{account.userId?'REAL WALLET · BDT':'SIGN IN TO BET'}</span><button onClick={()=>setTutorial(true)}>HOW TO PLAY ?</button></div>
       </div>
