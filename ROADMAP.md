@@ -2813,3 +2813,14 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Wrap the Auto Cash Out label text in an explicit span and define grid columns for switch, full label, multiplier input and clear button.
 - [x] Allow the settings grid to display its full contents without clipping; add a compact-width rule for smaller phones.
 - [ ] Verify both Bet Slot Auto panels at Android widths, including 320px and 360px, after deployment.
+
+
+## Aviator recent results and round history — 2026-12-11
+
+- [x] Replace the static six-result strip with a newest-first Recent Results bar showing the latest eight session results.
+- [x] Add a three-dot control that opens a dark, mobile-responsive Round History overlay with a scrollable grid.
+- [x] Apply multiplier-based result colors: below 2.00x blue, 2.00x–9.99x purple, and 10.00x+ magenta.
+- [x] Seed the frontend-only demo session with 25 illustrative prior results; every newly completed local demo round is prepended and retained for the remainder of the mounted game session without a 25-item cap.
+- [x] Keep results in React memory only. No localStorage persistence, database, Supabase, SQL, Edge Function, Bridge, wallet or financial data changes.
+- [ ] Verify round-history overlay, latest-first ordering, color thresholds and left-entry/right-shift animation on Android after GitHub Pages deployment.
+- **Prototype limitation:** The initial 25 results are illustrative local demo values, not fetched historical game outcomes. Refreshing or leaving/re-entering the game starts a new demo session and resets the in-memory list to the 25 sample results. Real historical persistence will be added with the later database phase.
