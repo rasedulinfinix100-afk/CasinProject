@@ -1437,3 +1437,15 @@ Copy this block into the Work Log for each meaningful work batch:
 
 
 - [x] GitHub Actions Run #1318 completed successfully, including Next.js static export build, artifact verification and GitHub Pages deployment for commit `36ca530`.
+
+
+## Aviator Admin Access Denied correction — 2026-12-11
+
+- [x] Diagnosed the access mismatch: Aviator Admin was checking Project 1 `admin-user-dashboard.permissions.canManageRoles`, while the established Referral, Promo Bonus and Support Main Admin gates require the same Auth UID to hold active `main_admin` roles in both `deposit_admin_roles` and `withdrawal_admin_roles`.
+- [x] Updated Project 2 `aviator-admin-control` to call the existing Project 1 `referral-system` `admin_check` action, which performs those two minimal role lookups. Project 1 tables, SQL, Edge Functions, secrets, configuration, data and financial logic were not modified.
+- [x] Applied the same backend authorization gate to `admin_check`, `get` and `update`; no client-side permission bypass was added.
+- [x] Deployed Project 2 Edge Function `aviator-admin-control` version 3 with its existing self-authentication behavior (`verify_jwt=false`); the function validates the Project 1 access token and Main Admin roles itself.
+- [x] Added the Aviator Control static route to the GitHub Pages artifact verification step in `.github/workflows/deploy.yml`.
+- [ ] Verify GitHub Actions build and Pages deployment for the latest main commit.
+- [ ] Owner to retest Aviator Control using the existing Main Admin login; confirm page load, settings read/save, audit history and denial for a non-Main-Admin account.
+- **Safety:** No Project 1 data or schema changed. Project 1 wallet adapter and both game registrations remain disabled. No real-money bet, debit, cashout, payout or refund was run.
