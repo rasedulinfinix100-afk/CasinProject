@@ -84,7 +84,8 @@ export default function AviatorGame() {
 
   const showToast=(message:string)=>{setToast(message);window.setTimeout(()=>setToast(''),3000);};
 
-  useEffect(()=>{void refreshBalance();void loadMyBets();},[refreshBalance,loadMyBets]);
+  useEffect(()=>{void refreshBalance();},[refreshBalance]);
+  useEffect(()=>{void loadMyBets();},[loadMyBets]);
 
   useEffect(() => {
     if (!account.userId) { setAvatar(null); return; }
