@@ -66,6 +66,13 @@ export default function AviatorGame() {
     setBalanceLoading(false);
   },[account.userId]);
 
+  const appliedWalletChanges=useRef(new Set<string>());
+  const applyWalletDelta=useCallback((operationKey:string,delta:number)=>{
+    if(!operationKey||!Number.isFinite(delta)||appliedWalletChanges.current.has(operationKey))return;
+    appliedWalletChanges.current.add(operationKey);
+    setBalance(current=>current===null?current:Math.max(0,Number((current+delta).toFixed(2))));
+  },[]);
+
   const loadMyBets=useCallback(async()=>{
     if(!account.userId){setMyBets([]);setBetIds({1:null,2:null});return;}
     const {data,error}=await aviatorPlayerRequest({action:'history'});
@@ -156,8 +163,7 @@ export default function AviatorGame() {
         setHistory(current=>current.some(item=>item.id===Number(event.round_no))
           ?current:[{id:Number(event.round_no),multiplier:crashedAt},...current]);
         setSlots(current=>current.map(slot=>slot.status==='active'?{...slot,status:'lost'}:slot));
-        void refreshBalance();
-        window.setTimeout(()=>{void loadMyBets();void refreshBalance();},350);
+        window.setTimeout(()=>{void loadMyBets();},350);
       }
     };
     const connect=async()=>{
@@ -260,8 +266,9 @@ export default function AviatorGame() {
     }
     requestIds.current[id]=null;
     setBetIds(current=>({...current,[id]:data.bet.id}));
+    if(!data.replayed)applyWalletDelta(String(data.bet.debit_operation_id||requestIds.current[id]||data.bet.id),-Number(data.bet.stake_bdt??selected.amount));
     setSlots(current=>current.map(slot=>slot.id===id?{...slot,status:'queued'}:slot));
-    await refreshBalance();await loadMyBets();
+    await loadMyBets();
     busySlots.current.delete(id);
   };
   const cashout=async(id:1|2)=>{
@@ -279,7 +286,8 @@ export default function AviatorGame() {
     const at=Number(data.bet.cashout_multiplier??multiplier);
     setSlots(current=>current.map(slot=>slot.id===id?{...slot,status:'cashed',cashoutAt:at,payout:win}:slot));
     showToast(`Cashed out at ${at.toFixed(2)}x · Payout ${win.toLocaleString('en-US')} BDT`);
-    await refreshBalance();await loadMyBets();
+    applyWalletDelta(String(data.bet.settlement_operation_id||data.operation?.operation_id||('cashout:'+betId)),win);
+    await loadMyBets();
     busySlots.current.delete(id);
   };
   const toggleAutoBet=(id:1|2,enabled:boolean)=>setSlots(current=>current.map(slot=>slot.id===id?{...slot,autoBet:enabled}:slot));
@@ -297,7 +305,8 @@ export default function AviatorGame() {
     setBetIds(current=>({...current,[id]:null}));
     setSlots(current=>current.map(slot=>slot.id===id?{...slot,status:'ready'}:slot));
     showToast('Bet cancelled and wallet refund confirmed.');
-    await refreshBalance();await loadMyBets();
+    applyWalletDelta(String(data.operation?.operation_id||('refund:'+betId)),Number(data.bet.stake_bdt??selected?.amount??0));
+    await loadMyBets();
     busySlots.current.delete(id);
   };
 
