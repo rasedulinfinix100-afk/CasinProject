@@ -2872,3 +2872,24 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Enforce all Admin permissions and game rules on trusted server-side components; never trust browser-supplied multiplier, outcome, balance or role values.
 - [ ] Use minimal necessary persistence. Store authoritative game/financial records and essential Admin audit events only; do not persist routine API/query/debug logs.
 - [ ] No real-money test, wallet mutation, schema migration, function deployment or production activation without separate explicit owner authorization.
+
+
+## Aviator server-authoritative backend — kickoff audit (2026-12-11)
+
+**Owner authorization received. Status: dependency audit started; no production code, SQL, schema, Edge Function, registration, or deployment changes have been made in this audit step.**
+
+- [x] Re-read the current Master Roadmap and the dedicated Aviator roadmap on `main` before implementation.
+- [x] Confirm Project 2 (`tvmzoquucfxtqddmftid`) currently contains only the shared `bridge_games`, `bridge_sessions`, and `bridge_operations` tables; all have RLS enabled. No Aviator game is registered yet.
+- [x] Confirm Project 2 currently has only `universal-gaming-bridge` deployed at version 7.
+- [x] Confirm the existing Aviator frontend is still a local browser simulation: crash threshold uses browser `Math.random()`; bets, cashouts, demo credits and history are local React state. It is not server-authoritative.
+- [x] Confirm the Project 2 Bridge source in GitHub permits zero-payout settlement, but deployed Bridge v7 still requires a deployment before zero-payout losses can settle.
+- [x] Confirm the existing Project 1 `game-wallet-api` adapter is a current Bridge dependency. The Bridge onboarding contract requires matching game registration in Project 2 `bridge_games` and Project 1 `game_wallet_clients`.
+- [ ] Resolve the real-money registration dependency without making any unauthorized changes to Project 1. Until then, do not claim real-money wallet settlement is ready and do not enable live-money play.
+- [ ] Build server-authoritative round generation, bet/cashout acceptance, crash finalization, and verifiable fairness using server time and cryptographic randomness; browser requests must never supply an outcome or accepted cashout multiplier.
+- [ ] Implement the Admin-configurable minimum crash threshold only as a clearly disclosed game rule. Publish the active rule before bets, include it in the round proof, and never describe configured rounds as ordinary unmodified Provably Fair outcomes.
+- [ ] Preserve the existing Aviator design and component presentation. Functional wiring may change; no visual redesign, layout, animation, aircraft, trail, betting-panel or menu restyling is authorized.
+- [ ] Respect the no-extra-tables constraint. First evaluate existing `bridge_games.config` for game configuration and existing `bridge_operations` for the financial operation journal; any round-state/audit persistence must be atomic and bounded or otherwise justified before schema work.
+- [ ] Add and deploy the required Project 2 server functions only after the registration, Admin authorization, atomic state, fairness and settlement dependencies are resolved.
+- [ ] Test server-authoritative state, tampered-client requests, duplicate/idempotent requests, concurrent bets/cashouts, round crash/finalization, configured-rule disclosure, normal mode after clearing the setting, zero-payout settlement and safe recovery.
+- [ ] Update both this Master Roadmap and the dedicated Aviator roadmap after each implementation/deployment milestone.
+- **Scope protection:** no new Project 1 gaming function, SQL, schema, configuration, data mutation or deployment. No new table is authorized by this audit. No unnecessary log/query persistence.
