@@ -1491,3 +1491,12 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Deployed Project 2 `game-admin-access` v2; Project 1's own function still validates the signed session and both active Main Admin roles, followed by Project 2 active registry membership.
 - [ ] Owner retest of Aviator Control, settings read/save and audit history pending.
 - **Project 1 remains unchanged.**
+
+
+## Aviator Control backend authorization mismatch correction — 2026-12-11
+
+- [x] Logs confirmed Project 2 shared `game-admin-access` v2 authorized the owner (HTTP 200), but `aviator-admin-control` v4 still returned HTTP 403.
+- [x] Removed redundant Project 1 Auth lookup in Aviator control that used an outdated hard-coded anon JWT after shared Admin authorization had already succeeded.
+- [x] Shared `game-admin-access` v3 now returns the verified Auth UID with successful game-scope authorization; `aviator-admin-control` v5 consumes it.
+- [ ] Owner retest of configuration read/update and audit display pending.
+- **Real money remains disabled.**
