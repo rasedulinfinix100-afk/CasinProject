@@ -1578,3 +1578,8 @@
   font-size: 9px;
   letter-spacing: .35px;
 }
+
+
+/* Bet lifecycle: server-confirmation processing state */
+.slot-action.is-processing{cursor:wait;opacity:.82;filter:saturate(.75)}
+.slot-action.is-processing span{letter-spacing:.45px}
