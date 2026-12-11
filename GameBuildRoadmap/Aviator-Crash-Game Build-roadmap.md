@@ -1525,3 +1525,26 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Add unique client request idempotency index and active-slot lookup index.
 - [x] Harden the shared Universal Gaming Bridge: for Aviator `create_session`, `wallet_authorize`, `bet_debit`, `settlement_credit` and `refund`, verify game registration is active and require `game_enabled=true`, `emergency_stop=false`, `maintenance_mode=false`.
 - [ ] Deploy and test the updated Bridge; test all operational flags against every money action.
+
+## Live launch audit — 2026-12-11 (current verified state)
+
+- [x] Re-read the Master Roadmap and this dedicated roadmap from `main`.
+- [x] Confirmed Project 1 and Project 2 are both `ACTIVE_HEALTHY`.
+- [x] Confirmed Project 2 Aviator infrastructure exists: `aviator_rounds`, `aviator_bets`, server-side round/bet/cashout RPCs, Admin config and shared Game Admin registry.
+- [x] Confirmed deployed Project 2 functions: `aviator-engine` v7, `universal-gaming-bridge` v10, `aviator-admin-control` v7, `game-admin-access` v5.
+- [x] Confirmed deployed `aviator-engine` v7 is stream-only: it does not expose authenticated player balance, bet, cashout or refund endpoints.
+- [x] Confirmed Project 1 `game-wallet-api` v2 exposes health and `apply_operation` only; it has no authenticated balance-read action.
+- [x] Confirmed player UI still displays Demo mode and uses local `demoCredits` for stake debit, payout and queued-bet refund. The signed-in account is currently used for avatar only, not wallet betting.
+- [x] Confirmed both matching Aviator registrations remain disabled; Project 2 `game_enabled=false`. Current counts: 0 rounds, 0 bets, 0 Bridge sessions and 0 Bridge operations.
+- [x] Confirmed the Aviator Admin page currently provides game/maintenance/emergency switches, BDT min/max stake, optional disclosed minimum crash threshold and configuration audit history. It does not yet provide live bet/round/payout monitoring or a reusable Admin Management UI.
+- [x] Compared the deployed Bridge v10 source with GitHub `main`: the main-branch source contains the Aviator operational guard for registration status, `game_enabled`, maintenance and emergency stop; deployed v10 does not. The source difference was isolated. A deployment attempt was not completed; do not assume the guard is live.
+- [ ] Deploy the reviewed Bridge operational guard using a verified source release, then re-fetch and verify the deployed function version/source.
+- [ ] Implement authenticated Aviator player API endpoints for own-wallet balance, bet debit, cashout settlement, crash-loss settlement, cancel/refund, bet history and retry/reconciliation.
+- [ ] Add an authenticated own-balance read to the isolated Project 1 `game-wallet-api`; do not modify any existing Project 1 functions or financial objects.
+- [ ] Implement durable bet-intent/recovery handling so a successful debit can never be orphaned if bet persistence or a later settlement fails.
+- [ ] Encrypt Bridge session tokens server-side and verify the configured game-key hash and encryption-key format without revealing either secret.
+- [ ] Replace browser-local demo-credit mutations with server responses while preserving the existing Aviator UI/CSS/animations; keep live betting visibly unavailable until all backend checks pass.
+- [ ] Complete queued-bet/cancel behavior, manual and automatic cashout, crash-loss zero-payout settlement, concurrent-request/idempotency tests, and reconnect/retry recovery.
+- [ ] Complete signed-in Main Admin tests and add the remaining live operations/monitoring views.
+- [ ] Only after successful conformance tests, explicitly enable the matching Project 2 and Project 1 registration records and perform a controlled test using a dedicated test account with owner approval.
+- **Safety state:** no live-money operation was run. Both game registrations and Game ON remain disabled. No user wallet or financial data was changed in this audit.
