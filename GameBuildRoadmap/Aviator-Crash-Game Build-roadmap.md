@@ -1243,3 +1243,21 @@ Copy this block into the Work Log for each meaningful work batch:
 - **Commit:** `969a89dbcacda51b02e4ac42731351b04adb5742` (exact aircraft SVG tail anchor).
 - **Scope:** Visual aircraft placement and trail geometry only. No multiplier, crash outcome, round timing, bets, cashout, Supabase, SQL, Edge Functions, Bridge or wallet logic changed.
 - **Next exact step:** Check Actions result, then compare deployed Android recording with the same reference moments before any further visual tuning.
+
+
+## Owner clarification — zero-length takeoff trail and bounded right-side flight — 2026-12-11
+
+- **Owner's clarified defects:**
+  1. At countdown completion, the aircraft must begin moving first; the red trail must grow from the aircraft's tail as it moves. No pre-existing/extra steep red segment may be visible at the first flight frame.
+  2. Near the stage's right side, the aircraft must never cross the top border or leave the stage. It must remain inside a safe flight zone and continue its up/down cycle there.
+- [x] Set the waiting aircraft's tail anchor to the same exact coordinate as the first flight frame: `(12,486)`. The waiting plane no longer jumps from a separate `(72,478)` location at takeoff.
+- [x] At zero flight progress, the trail start and tail endpoint are identical, so the initial curve has zero length. As the aircraft moves, the red trail grows from the tail position; there is no already-drawn steep segment before takeoff.
+- [x] Keep the red trail Bézier start fixed at the lower-left anchor and its endpoint at the live aircraft-tail coordinate.
+- [x] Constrain horizontal travel to stage coordinate `x=12..700`, leaving room for the aircraft artwork on the right instead of letting it cross the stage boundary.
+- [x] Blend into the right-side vertical cycle only after 70% flight progress; use a phase-relative smooth oscillation around `y=235` with amplitude `115`, clamped to `y=112..388` to keep the aircraft away from the upper/lower borders.
+- [x] Set the aircraft transform origin to the SVG tail anchor and order the transform so the SVG tail remains registered to the same stage coordinate as the red line.
+- [ ] Verify Actions build/deployment and test on Android: countdown-to-takeoff must show no pre-drawn steep trail; aircraft must stay inside the stage through repeated right-side up/down cycles.
+- **Files changed:** `app/PlayGames/Aviator/Components/GameStage.tsx`, `app/PlayGames/Aviator/Components/styles/aviator.css`, and this roadmap.
+- **Commits:** `c8045e58e67a58612c5d65b7f867ab692a0c51e5` (takeoff trail origin and bounded flight path); `317ffa3e1e50da8cd3e38ff7cdc031caa6905230` (tail transform origin).
+- **Scope:** Visual flight path and aircraft positioning only. No multiplier/crash outcome, round timing, betting, cashout, Supabase, SQL, Edge Functions, Bridge, wallet or financial logic changed.
+- **Next exact step:** Check the latest Actions result; only after a successful build, compare a new Android recording with the requested takeoff and right-side flight constraints.
