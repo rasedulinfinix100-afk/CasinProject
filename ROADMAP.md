@@ -2735,3 +2735,22 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - **Commits:** `2158ce8b5a1a8ca211599372564ae8b9982d9087`, `703570d4ca1357fb16b44bd2386f081d2f011899`, `ef6bc28cfe59269d0ad78874e8ae17f6e2dbd899`, `2415af3a0a4c24bbac7b3a492c48b5bf0d4f955d`.
 - [ ] Verify GitHub Actions build/deployment and owner Android visual review.
 - **Important implementation boundary:** This is the requested frontend UI prototype. The initial chat feed/online count are demo placeholders and sent messages/reactions are local to the current page session; no public real-time chat backend, persistence, moderation, or Supabase schema/functions were added or changed.
+
+
+## Aviator audio controller — GitHub MP3 assets connected — 2026-12-11
+
+- **Verified uploaded assets on `main`:**
+  - `public/audio/aviator/background-music.mp3` (1,341,128 bytes)
+  - `public/audio/aviator/flying.mp3` (14,764 bytes)
+  - `public/audio/aviator/crash.mp3` (32,428 bytes)
+- [x] Added `useAviatorAudio.ts`, a dedicated Web Audio controller that preloads and decodes all three MP3 assets on Aviator page mount.
+- [x] Music loops continuously while the Aviator page is mounted, starts after the first browser-approved user gesture (autoplay policy), and stops when the page unmounts or Music is switched off.
+- [x] Flying sound triggers once on the `waiting -> flying` phase transition for each round; it does not loop and is stopped on crash or when disabled.
+- [x] Crash sound triggers once on the `flying -> crashed` phase transition; the next flight stops any remaining crash playback before starting the next round's flying sound.
+- [x] Added independent menu switches for Background Music, Flying Sound and Crash Sound. Each preference is saved in localStorage and restored on subsequent visits.
+- [x] Sound buffers are pre-decoded for low-latency event playback; playback is event-driven from the existing round phase, not a visual timer.
+- [x] Kept the existing game phase, multiplier, crash calculation, betting, cashout, demo balance, Supabase, SQL, Edge Functions and Bridge logic unchanged.
+- **Files changed:** `app/PlayGames/Aviator/Components/useAviatorAudio.ts` (new), `app/PlayGames/Aviator/Components/AviatorGame.tsx`.
+- **Commits:** `0faf98dbf1b5eef0058ee4427dc05358c85baef5` (audio controller); `8fcc43af2d311c9b6c451e27e25ae632441635fd` (menu toggles); `b0aa7253c9293b9aefbb1e4dfe92721205766f7f` (preference persistence and crash reset).
+- [ ] Verify GitHub Actions build/deployment, test first-gesture audio unlock on Android Chrome, verify continuous looping music, one flying sound per round, one crash sound per crash, independent toggles and saved preferences.
+- **Browser limitation:** Mobile browsers block audible autoplay before a user gesture. Audio is preloaded/decoded, then the first tap/key unlocks playback; absolute zero-latency playback cannot be guaranteed by browser policy or device hardware.
