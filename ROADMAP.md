@@ -3036,3 +3036,23 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Deployed `aviator-admin-control` v5 to consume that verified UID and remove the redundant legacy-key Auth lookup. All authorization checks remain enforced by the shared service.
 - [ ] Owner retest: settings load, save, audit history, and Game ON/OFF remain demo-only while wallet registrations are disabled.
 - **Real-money status:** not enabled; no real-money settlement test or wallet operation was performed.
+
+
+## Aviator Real-Money Readiness Audit — 2026-12-11
+
+- [x] Re-read the current Master Roadmap on `main` before continuing implementation.
+- [x] Re-inspected the current Aviator player frontend, shared account Supabase client, Project 2 engine source, Universal Gaming Bridge source, and the isolated Project 1 `game-wallet-api` adapter.
+- [x] Re-checked both Supabase projects: Project 1 and Project 2 are ACTIVE_HEALTHY.
+- [x] Re-checked the Aviator registration in Project 2 `bridge_games`: status remains `disabled`; the operational config currently has `game_enabled=false`, `emergency_stop=false`, and `maintenance_mode=false`.
+- [x] Re-checked the matching Project 1 `game_wallet_clients` registration: status remains `disabled`; scopes are bet debit, settlement credit and refund.
+- [x] Re-checked Project 2 game data: currently 0 Aviator rounds, 0 bets and 0 active bets. No wallet operation or real-money test was executed.
+- [x] Confirmed the player frontend still uses local `demoCredits` for bet debit, cashout payout and queued-bet refund; header/footer and menu still identify Demo mode.
+- [x] Confirmed deployed Project 2 `aviator-engine` v7 currently exposes only the public round stream; it does not yet expose authenticated create-session, balance, bet-debit, cashout-credit, crash-loss settlement or refund actions.
+- [x] Confirmed Project 1 `game-wallet-api` v2 exposes only `apply_operation` and health; it does not expose an authenticated balance-read action.
+- [ ] Verify that the owner-added `AVIATOR_SESSION_ENCRYPTION_KEY` is actually present and correctly formatted in Project 2 runtime without exposing its value. The owner reported it added, but the available management tools cannot list or validate Edge Function secrets directly.
+- [ ] Verify that `AVIATOR_BRIDGE_GAME_KEY` matches the SHA-256 registration hashes in both projects without exposing the plaintext key. Presence alone does not prove a match.
+- [ ] Implement and test the complete server-authoritative player operation lifecycle: Project 1 Auth validation, encrypted Bridge session handling, authoritative balance read, bet debit + durable bet record, cashout settlement, crash loss settlement, queued-bet cancellation/refund, idempotency and recovery.
+- [ ] Replace browser-local demo-credit mutations with authenticated server actions while preserving the existing Aviator visual layout and Bet Slot styling.
+- [ ] Add automated/adversarial checks for invalid sessions, disabled registrations, invalid stakes, duplicate requests, concurrent cashout/crash, timeout/retry recovery and zero-payout settlement.
+- [ ] Only after all checks pass, explicitly review and activate the two matching game registrations. Do not enable real-money play before then.
+- **Verified safety state:** both wallet registrations remain disabled; no real-money play is available or enabled. Do not mark Real Money complete until every unchecked item above is verified.
