@@ -3104,3 +3104,11 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Complete a controlled end-to-end test using an owner-approved signed-in test account: balance read, bet debit, cashout payout, crash-loss zero settlement, queued-bet refund, retry/idempotency, and wallet turnover effects.
 - [ ] Only after the controlled test passes, enable both Aviator registration records and Game ON for real-money testing. Current safe state remains both registrations disabled and `game_enabled=false`; no live wallet transactions have been performed.
 - **Current deployment:** Project 1 `game-wallet-api` v2 and `game-wallet-player-balance` v1; Project 2 `universal-gaming-bridge` v12, `aviator-engine` v8, `aviator-player-api` v3, `aviator-admin-control` v9, `game-admin-access` v6.
+
+### Safe test preparation — 2026-12-11 latest state
+- [x] Activated the matching Project 1 `game_wallet_clients` and Project 2 `bridge_games` Aviator registration rows after verifying their API-key hashes match.
+- [x] Kept Project 2 `config.aviator.game_enabled=false`, `maintenance_mode=false`, and `emergency_stop=false`. Therefore new sessions and Bet debits remain blocked until the owner enables Game ON in Aviator Controls.
+- [x] Verified all six Aviator/Bridge/Admin functions are ACTIVE: Bridge v12, Engine v8, Player API v4, Admin Control v9, Game Admin Access v7; Project 1 balance API v1 and wallet API v2.
+- [x] Verified deployed source matches GitHub `main` for Bridge, Engine, Player API, Admin Control, Game Admin Access and Project 1 Player Balance API.
+- [x] Verified the sensitive Project 2 tables have RLS enabled, zero policies, and no anon/authenticated SELECT grants. Runtime-secret and settlement RPCs are executable only by service_role.
+- [ ] Final authenticated real-wallet test remains required before enabling Game ON. No user balance, ledger, bet or payout has been changed.
