@@ -19,6 +19,8 @@ const initialSlots: BetSlotState[] = [
   {id:2,amount:1,status:'ready',cashoutAt:null,payout:0,autoBet:false,autoCashOut:false,autoCashOutAt:1.10},
 ];
 
+const initialRoundHistory: RoundHistoryItem[] = [{id:250,multiplier:1.42},{id:249,multiplier:2.18},{id:248,multiplier:1.09},{id:247,multiplier:4.72},{id:246,multiplier:1.67},{id:245,multiplier:8.23},{id:244,multiplier:1.31},{id:243,multiplier:3.46},{id:242,multiplier:1.02},{id:241,multiplier:12.64},{id:240,multiplier:2.75},{id:239,multiplier:1.88},{id:238,multiplier:5.21},{id:237,multiplier:1.14},{id:236,multiplier:22.35},{id:235,multiplier:1.56},{id:234,multiplier:3.08},{id:233,multiplier:1.23},{id:232,multiplier:7.91},{id:231,multiplier:1.04},{id:230,multiplier:2.42},{id:229,multiplier:1.76},{id:228,multiplier:15.8},{id:227,multiplier:1.11},{id:226,multiplier:4.09}];
+
 export default function AviatorGame() {
   const [phase,setPhase]=useState<RoundPhase>('waiting');
   const [countdown,setCountdown]=useState(8);
@@ -27,7 +29,8 @@ export default function AviatorGame() {
   const flightStartedAt=useRef(0);
   const [crashAt,setCrashAt]=useState(2.5);
   const [slots,setSlots]=useState<BetSlotState[]>(initialSlots);
-  const [history,setHistory]=useState<RoundHistoryItem[]>([{id:1,multiplier:1.42},{id:2,multiplier:2.18},{id:3,multiplier:1.09},{id:4,multiplier:4.72},{id:5,multiplier:1.67},{id:6,multiplier:8.23}]);
+  const [history,setHistory]=useState<RoundHistoryItem[]>(initialRoundHistory);
+  const [roundHistoryOpen,setRoundHistoryOpen]=useState(false);
   const [demoCredits,setDemoCredits]=useState(10000);
   const [tutorial,setTutorial]=useState(false);
   const [menu,setMenu]=useState(false);
@@ -74,11 +77,11 @@ export default function AviatorGame() {
   }, []);
 
   useEffect(()=>{
-    if(!menu && !chatOpen)return;
-    const closeOnEscape=(event:KeyboardEvent)=>{if(event.key==='Escape'){setMenu(false);setMenuPage(null);setChatOpen(false);}};
+    if(!menu && !chatOpen && !roundHistoryOpen)return;
+    const closeOnEscape=(event:KeyboardEvent)=>{if(event.key==='Escape'){setMenu(false);setMenuPage(null);setChatOpen(false);setRoundHistoryOpen(false);}};
     window.addEventListener('keydown',closeOnEscape);
     return ()=>window.removeEventListener('keydown',closeOnEscape);
-  },[menu,chatOpen]);
+  },[menu,chatOpen,roundHistoryOpen]);
 
   useEffect(()=>{
     const intervalMs = phase === 'waiting' ? 1000 : phase === 'crashed' ? 1500 : 16;
@@ -100,7 +103,7 @@ export default function AviatorGame() {
         if(next>=crashAt){
           setPhase('crashed');
           setSlots(current=>current.map(slot=>slot.status==='active'?{...slot,status:'lost'}:slot));
-          setHistory(current=>[{id:Date.now(),multiplier:crashAt},...current].slice(0,12));
+          setHistory(current=>[{id:Date.now(),multiplier:crashAt},...current]);
           setMultiplier(crashAt);
         } else {
           setMultiplier(next);
@@ -166,6 +169,7 @@ export default function AviatorGame() {
   return <main className={`aviator-page ${animationsEnabled?'':'animations-off'}`}>
     <AviatorHeader demoCredits={demoCredits} menuOpen={menu} chatOpen={chatOpen} onMenu={()=>{setMenu(value=>!value);setMenuPage(null);setChatOpen(false);}} onChat={()=>{setChatOpen(true);setMenu(false);setMenuPage(null);}}/>
     {chatOpen&&<AviatorChat onClose={()=>setChatOpen(false)}/>}
+    {roundHistoryOpen&&<div className="aviator-round-history-backdrop" onMouseDown={()=>setRoundHistoryOpen(false)}><section className="aviator-round-history-panel" role="dialog" aria-modal="true" aria-label="Round history" onMouseDown={event=>event.stopPropagation()}><header><div><strong>ROUND HISTORY</strong><small>Latest results · {history.length} rounds this session</small></div><button type="button" aria-label="Close round history" onClick={()=>setRoundHistoryOpen(false)}>×</button></header><div className="aviator-round-history-grid">{history.map((item,index)=><div className={`aviator-round-history-item ${item.multiplier<2?'is-low':item.multiplier<10?'is-medium':'is-high'}`} key={item.id}><small>#{history.length-index}</small><strong>{item.multiplier.toFixed(2)}x</strong></div>)}</div></section></div>}
     {menu&&<div className="aviator-menu-backdrop" onMouseDown={()=>{setMenu(false);setMenuPage(null);}}>
       <section id="aviator-game-menu" className="aviator-menu-panel" role="dialog" aria-modal="true" aria-label="Game menu" onMouseDown={event=>event.stopPropagation()}>
         {menuPage===null ? <>
@@ -203,7 +207,7 @@ export default function AviatorGame() {
     <div className="aviator-layout">
       <BetsFeed phase={phase} multiplier={multiplier}/>
       <div className="aviator-main">
-        <RecentRounds items={history}/>
+        <RecentRounds items={history} onMore={()=>setRoundHistoryOpen(true)}/>
         <GameStage phase={phase} multiplier={multiplier} countdown={countdown} crashAt={crashAt} flightElapsedMs={flightElapsedMs}/>
         <BettingPanel slots={slots} phase={phase} multiplier={multiplier} onAmountChange={changeAmount} onBet={placeBet} onCashout={cashout} onCancel={cancel} onAutoBetChange={toggleAutoBet} onAutoCashOutChange={toggleAutoCashOut} onAutoCashOutAtChange={setAutoCashOutAt}/>
         <div className="aviator-mobile-feed"><BetsFeed phase={phase} multiplier={multiplier}/></div>
