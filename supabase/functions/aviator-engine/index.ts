@@ -1,0 +1,221 @@
+import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+const cors = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
+const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+const db = createClient(supabaseUrl, serviceKey, {
+  auth: { persistSession: false, autoRefreshToken: false },
+});
+const encoder = new TextEncoder();
+const hex = (bytes: ArrayBuffer) =>
+  Array.from(new Uint8Array(bytes), value => value.toString(16).padStart(2, "0")).join("");
+const randomHex = (length: number) => {
+  const bytes = new Uint8Array(length);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes, value => value.toString(16).padStart(2, "0")).join("");
+};
+const sha256 = async (value: string) => hex(await crypto.subtle.digest("SHA-256", encoder.encode(value)));
+const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
+
+type Round = {
+  id: string; round_no: number; phase: "waiting"|"flying"|"crashed";
+  betting_closes_at: string; started_at: string|null; crashed_at: string|null;
+  server_seed: string; server_seed_hash: string; client_seed: string; nonce: number;
+  base_crash_multiplier: number; crash_multiplier: number;
+  config_snapshot: Record<string, unknown>; proof_algorithm: string;
+};
+
+async function crashPoint(serverSeed: string, clientSeed: string, nonce: number) {
+  const key = await crypto.subtle.importKey(
+    "raw", encoder.encode(serverSeed), { name: "HMAC", hash: "SHA-256" }, false, ["sign"],
+  );
+  const signature = await crypto.subtle.sign(
+    "HMAC", key, encoder.encode(clientSeed + ":" + nonce + ":aviator-hmac-sha256-v1"),
+  );
+  const digest = hex(signature);
+  const sample = Number(BigInt("0x" + digest.slice(0, 13))) / 4503599627370496;
+  const base = Math.max(1, Math.min(1000, Math.floor(99 / (1 - sample)) / 100));
+  return Number(base.toFixed(2));
+}
+
+async function readGameSettings() {
+  const { data, error } = await db.from("bridge_games").select("status,config")
+    .eq("game_key", "aviator").single();
+  if (error || !data) throw new Error("AVIATOR_REGISTRATION_UNAVAILABLE");
+  const settings = data.config?.aviator ?? {};
+  return {
+    registrationStatus: data.status,
+    enabled: settings.game_enabled === true,
+    paused: settings.maintenance_mode === true || settings.emergency_stop === true,
+    minCrash: settings.min_crash_multiplier == null ? null : Number(settings.min_crash_multiplier),
+  };
+}
+
+async function ensureRound(): Promise<Round|null> {
+  const { data: active, error: activeError } = await db.from("aviator_rounds").select("*")
+    .in("phase", ["waiting","flying"]).order("round_no", { ascending: false }).limit(1).maybeSingle();
+  if (activeError) throw new Error("AVIATOR_ROUND_LOOKUP_FAILED");
+  if (active) {
+    let current = active as Round;
+    const now = Date.now();
+    if (current.phase === "waiting" && now >= Date.parse(current.betting_closes_at)) {
+      const { data, error } = await db.rpc("aviator_start_flight", { p_round_id: current.id });
+      if (error) throw new Error("AVIATOR_FLIGHT_START_FAILED");
+      current = data as Round;
+    }
+    if (current.phase === "flying" && current.started_at) {
+      const elapsed = Math.max(0, now - Date.parse(current.started_at));
+      const crashDuration = Math.log(Number(current.crash_multiplier)) / 0.085 * 1000;
+      if (elapsed >= crashDuration) {
+        const { data, error } = await db.rpc("aviator_finalize_round", { p_round_id: current.id });
+        if (error) throw new Error("AVIATOR_ROUND_FINALIZE_FAILED");
+        current = data as Round;
+      }
+    }
+    return current;
+  }
+
+  const game = await readGameSettings();
+  if (!game.enabled || game.paused) return null;
+
+  const serverSeed = randomHex(32);
+  const clientSeed = randomHex(16);
+  const nonceBytes = new Uint32Array(1);
+  crypto.getRandomValues(nonceBytes);
+  const nonce = nonceBytes[0];
+  const base = await crashPoint(serverSeed, clientSeed, nonce);
+  const finalCrash = Number(Math.max(base, game.minCrash ?? 1).toFixed(2));
+  const { data, error } = await db.rpc("aviator_create_round", {
+    p_server_seed: serverSeed,
+    p_server_seed_hash: await sha256(serverSeed),
+    p_client_seed: clientSeed,
+    p_nonce: nonce,
+    p_base_crash_multiplier: base,
+    p_crash_multiplier: finalCrash,
+    p_betting_seconds: 8,
+  });
+  if (error) {
+    if (error.code === "55000") return null;
+    throw new Error("AVIATOR_ROUND_CREATE_FAILED");
+  }
+  return data as Round;
+}
+
+function publicEvent(round: Round, now: number) {
+  const base = {
+    round_id: round.id,
+    round_no: round.round_no,
+    server_seed_hash: round.server_seed_hash,
+    client_seed: round.client_seed,
+    nonce: round.nonce,
+    proof_algorithm: round.proof_algorithm,
+    config_snapshot: round.config_snapshot,
+    server_time: new Date(now).toISOString(),
+  };
+  if (round.phase === "waiting") {
+    return {
+      ...base, phase: "waiting",
+      countdown: Math.max(0, Math.ceil((Date.parse(round.betting_closes_at) - now) / 1000)),
+      multiplier: 1, flight_elapsed_ms: 0,
+    };
+  }
+  if (round.phase === "flying" && round.started_at) {
+    const elapsed = Math.max(0, now - Date.parse(round.started_at));
+    return {
+      ...base, phase: "flying", countdown: 0,
+      multiplier: Number(Math.exp(0.085 * elapsed / 1000).toFixed(4)),
+      flight_elapsed_ms: elapsed,
+    };
+  }
+  return {
+    ...base, phase: "crashed", countdown: 0,
+    multiplier: Number(round.crash_multiplier),
+    crash_at: Number(round.crash_multiplier),
+    base_crash_at: Number(round.base_crash_multiplier),
+    flight_elapsed_ms: round.started_at ? Math.max(0, Date.parse(round.crashed_at ?? new Date(now).toISOString()) - Date.parse(round.started_at)) : 0,
+    server_seed: round.server_seed,
+  };
+}
+
+Deno.serve(async (req: Request) => {
+  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
+  if (req.method !== "POST") return new Response(JSON.stringify({ error: "METHOD_NOT_ALLOWED" }), { status: 405, headers: cors });
+  if (!supabaseUrl || !serviceKey) return new Response(JSON.stringify({ error: "ENGINE_CONFIGURATION_UNAVAILABLE" }), { status: 503, headers: cors });
+  const body = await req.json().catch(() => null);
+  if (!body || body.action !== "stream") return new Response(JSON.stringify({ error: "UNKNOWN_ACTION" }), { status: 400, headers: cors });
+
+  const stream = new ReadableStream<Uint8Array>({
+    start(controller) {
+      let cancelled = false;
+      const send = (value: unknown) => {
+        if (!cancelled) controller.enqueue(encoder.encode("data: " + JSON.stringify(value) + "\n\n"));
+      };
+      req.signal.addEventListener("abort", () => { cancelled = true; }, { once: true });
+      (async () => {
+        let round = await ensureRound();
+        if (!round) {
+          send({ phase: "disabled", message: "Aviator is currently disabled or under maintenance." });
+          controller.close();
+          return;
+        }
+        while (!cancelled) {
+          const now = Date.now();
+          if (round.phase === "waiting") {
+            if (now >= Date.parse(round.betting_closes_at)) {
+              const { data, error } = await db.rpc("aviator_start_flight", { p_round_id: round.id });
+              if (error) throw new Error("AVIATOR_FLIGHT_START_FAILED");
+              round = data as Round;
+              send(publicEvent(round, Date.now()));
+              continue;
+            }
+            send(publicEvent(round, now));
+            await sleep(100);
+            continue;
+          }
+          if (round.phase === "flying" && round.started_at) {
+            const elapsed = Math.max(0, now - Date.parse(round.started_at));
+            const currentMultiplier = Math.exp(0.085 * elapsed / 1000);
+            const crashDuration = Math.log(Number(round.crash_multiplier)) / 0.085 * 1000;
+            if (elapsed >= crashDuration || currentMultiplier >= Number(round.crash_multiplier)) {
+              const { data, error } = await db.rpc("aviator_finalize_round", { p_round_id: round.id });
+              if (error) throw new Error("AVIATOR_ROUND_FINALIZE_FAILED");
+              round = data as Round;
+              if (round.phase === "crashed") {
+                send(publicEvent(round, Date.now()));
+                break;
+              }
+            } else {
+              send(publicEvent(round, now));
+            }
+            await sleep(100);
+            continue;
+          }
+          if (round.phase === "crashed") {
+            send(publicEvent(round, now));
+            break;
+          }
+        }
+        if (!cancelled) controller.close();
+      })().catch(() => {
+        send({ phase: "error", message: "Aviator server stream failed. Please reconnect." });
+        if (!cancelled) controller.close();
+      });
+    },
+    cancel() {},
+  });
+  return new Response(stream, {
+    status: 200,
+    headers: {
+      ...cors,
+      "Content-Type": "text/event-stream; charset=utf-8",
+      "Cache-Control": "no-cache, no-transform",
+      "Connection": "keep-alive",
+      "X-Accel-Buffering": "no",
+    },
+  });
+});
