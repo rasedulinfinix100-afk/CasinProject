@@ -246,6 +246,25 @@ export default function AviatorGame() {
     slots.forEach(slot=>{if(slot.status==='active'&&slot.autoCashOut&&multiplier>=slot.autoCashOutAt)cashout(slot.id);});
   },[phase,multiplier,slots]);
 
+  const verifyLastRound=async()=>{
+    if(!lastProof?.server_seed)return;
+    try{
+      const seed=String(lastProof.server_seed);
+      const hash=bufferHex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(seed)));
+      const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(seed),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+      const signature=await crypto.subtle.sign('HMAC',key,new TextEncoder().encode(String(lastProof.client_seed)+':'+String(lastProof.nonce)+':aviator-hmac-sha256-v1'));
+      const digest=bufferHex(signature);
+      const sample=Number(BigInt('0x'+digest.slice(0,13)))/4503599627370496;
+      const base=Math.max(1,Math.min(1000,Math.floor(99/(1-sample))/100));
+      const threshold=lastProof.config_snapshot?.min_crash_multiplier==null?1:Number(lastProof.config_snapshot.min_crash_multiplier);
+      const expected=Math.max(base,threshold);
+      const valid=hash===lastProof.server_seed_hash
+        &&base.toFixed(2)===Number(lastProof.base_crash_at).toFixed(2)
+        &&expected.toFixed(2)===Number(lastProof.crash_at).toFixed(2);
+      setProofStatus(valid?'Verified · server seed and crash result match.':'Verification failed · proof does not match.');
+    }catch{setProofStatus('Verification unavailable in this browser.');}
+  };
+
   return <main className={`aviator-page ${animationsEnabled?'':'animations-off'}`}>
     <AviatorHeader demoCredits={demoCredits} menuOpen={menu} chatOpen={chatOpen} onMenu={()=>{setMenu(value=>!value);setMenuPage(null);setChatOpen(false);}} onChat={()=>{setChatOpen(true);setMenu(false);setMenuPage(null);}}/>
     {chatOpen&&<AviatorChat onClose={()=>setChatOpen(false)}/>}
@@ -278,8 +297,8 @@ export default function AviatorGame() {
           {menuPage==='free-bets'&&<div className="aviator-menu-info"><strong>No Free Bets Available</strong><p>This demo game does not issue promotional or free bets.</p></div>}
           {menuPage==='history'&&<div className="aviator-menu-history">{history.map((item,index)=><div key={item.id}><span>Round {history.length-index}</span><strong>{item.multiplier.toFixed(2)}x</strong></div>)}</div>}
           {menuPage==='limits'&&<div className="aviator-menu-info"><strong>Demo Game Limits</strong><p>Demo credits: {demoCredits.toLocaleString('en-US')} BDT</p><p>Bet controls are limited to the amounts shown on the game screen. No real-money deposits or withdrawals are available in this demo.</p></div>}
-          {menuPage==='rules'&&<div className="aviator-menu-info"><strong>Game Rules</strong><p>Place a bet before the round starts. When the aircraft takes off, the multiplier rises. Cash out before the aircraft flies away to receive the displayed demo payout. If the round ends first, an active demo bet is lost.</p><p>Each betting slot operates independently. This page is a local demo simulation.</p></div>}
-          {menuPage==='fair'&&<div className="aviator-menu-info"><strong>Fairness Information</strong><p>Provably Fair verification is not available in this local demo. Round outcomes are simulated in the browser and are not backed by a server seed or cryptographic verification.</p></div>}
+          {menuPage==='rules'&&<div className="aviator-menu-info"><strong>Game Rules</strong><p>Place a demo bet before the round starts. The server controls the round start and crash result. The displayed multiplier follows server time. Cash out before the server crash event to receive the displayed demo payout. If the round ends first, an active demo bet is lost.</p><p>Each betting slot operates independently. Demo credits and demo payouts remain local and have no cash value.</p></div>}
+          {menuPage==='fair'&&<div className="aviator-menu-info"><strong>Server-side Provably Fair</strong><p>Each round publishes a SHA-256 server-seed commitment before betting. After the crash, the server reveals the seed so the outcome can be independently checked.</p><p>Algorithm: HMAC-SHA256 · 1% house edge · maximum 1000.00x.</p><p>Current commitment: {currentProof?.server_seed_hash||'Waiting for server round…'}</p><p>Client seed: {currentProof?.client_seed||'—'} · Nonce: {currentProof?.nonce??'—'}</p>{lastProof?.server_seed&&<><p>Last crash: {Number(lastProof.crash_at).toFixed(2)}x · Base result: {Number(lastProof.base_crash_at).toFixed(2)}x</p><p>Revealed server seed: {lastProof.server_seed}</p><button type="button" onClick={verifyLastRound}>Verify Last Round</button>{proofStatus&&<p>{proofStatus}</p>}</>}</div>}
         </>}
         <button className="aviator-menu-close" onClick={()=>{setMenu(false);setMenuPage(null);}}>×</button>
       </section>
@@ -288,7 +307,8 @@ export default function AviatorGame() {
       <BetsFeed phase={phase} multiplier={multiplier}/>
       <div className="aviator-main">
         <RecentRounds items={history} onMore={()=>setRoundHistoryOpen(true)}/>
-        <GameStage phase={phase} multiplier={multiplier} countdown={countdown} crashAt={crashAt} flightElapsedMs={flightElapsedMs}/>
+        {engineStatus&&<div className="aviator-engine-status" role="status">{engineStatus}</div>}
+        <GameStage phase={phase} multiplier={multiplier} countdown={countdown} crashAt={crashAt} flightElapsedMs={flightElapsedMs} minCrashMultiplier={currentProof?.config_snapshot?.min_crash_multiplier??null}/>
         <BettingPanel slots={slots} phase={phase} multiplier={multiplier} onAmountChange={changeAmount} onBet={placeBet} onCashout={cashout} onCancel={cancel} onAutoBetChange={toggleAutoBet} onAutoCashOutChange={toggleAutoCashOut} onAutoCashOutAtChange={setAutoCashOutAt}/>
         <div className="aviator-mobile-feed"><BetsFeed phase={phase} multiplier={multiplier}/></div>
         <div className="aviator-footer"><span>ROUND #{roundNumber}</span><span>DEMO MODE · NO REAL MONEY</span><button onClick={()=>setTutorial(true)}>HOW TO PLAY ?</button></div>
