@@ -1274,3 +1274,14 @@ Copy this block into the Work Log for each meaningful work batch:
 - **Commit:** `625e4ed65c4ade5488669c6d65388057a188d381`.
 - [ ] Verify successful build/deployment and test countdown: aircraft must be perfectly still at the lower-left launch point; at takeoff it must move smoothly from that exact position and the red trail must begin there.
 - **Explicit non-scope:** No other source file or game behavior changed.
+
+
+## Aviator menu dropdown placement — 2026-12-11
+
+- **Owner reference:** Uploaded mobile screenshot `Screenshot_20261211_140046_com.huawei.himovie.overseas.jpg`.
+- [x] Changed the menu overlay alignment from vertically centered to top-aligned so the panel opens immediately below the header menu control instead of appearing lower/centered on the page.
+- [x] Kept the existing dark panel, profile header, Sound/Music/Animation switches, menu labels, icons, row sizing and compact full-menu layout unchanged.
+- [x] Mobile panel width set to 90vw with right-side alignment matching the reference screenshot; desktop remains a compact right-aligned dropdown.
+- [x] Only `app/PlayGames/Aviator/Components/styles/aviator.css` changed; no menu actions, game stage, bets, wallet, Supabase, SQL, Edge Functions or other game behavior changed.
+- **Commit:** `d6c20da0d46d47dd79d88fd156ba7cbd5195d684`.
+- [ ] Verify GitHub Actions Build/Deploy and Android screenshot: menu should open directly beneath the header menu button, with its existing size and icon rows preserved.
