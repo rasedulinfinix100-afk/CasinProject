@@ -43,7 +43,7 @@ export default function AviatorAdminControl() {
   const save=async()=>{
     if(reason.trim().length<5){setError('Please enter a reason of at least 5 characters for the Admin audit.');return;}
     if(settings.min_bet_bdt<1||settings.max_bet_bdt<settings.min_bet_bdt||settings.max_bet_bdt>25000){setError('Bet limits must be between 1 and 25,000 BDT, and maximum must be at least minimum.');return;}
-    if(settings.min_crash_multiplier!==null&&(settings.min_crash_multiplier<1.01||settings.min_crash_multiplier>999.99)){setError('Minimum crash multiplier must be between 1.01x and 999.99x, or cleared.');return;}
+    if(settings.min_crash_multiplier!==null&&(settings.min_crash_multiplier<1.01||settings.min_crash_multiplier>999.99)){setError('No-crash-through value must be between 1.01x and 999.99x, or cleared.');return;}
     setSaving(true);setError('');setNotice('');
     const payload={
       game_enabled:settings.game_enabled,maintenance_mode:settings.maintenance_mode,emergency_stop:settings.emergency_stop,
@@ -91,7 +91,7 @@ export default function AviatorAdminControl() {
         <header><div><h2>Admin Audit</h2><p>Configuration changes only · Last 100 entries retained.</p></div><span>{audit.length} RECORDS</span></header>
         <label className="aviator-admin-reason">Reason for this configuration change<textarea value={reason} maxLength={500} rows={2} placeholder="Explain why these settings are being changed…" onChange={e=>setReason(e.target.value)}/></label>
         <div className="aviator-admin-actions"><button type="button" onClick={()=>void load()} disabled={loading||saving}>Refresh</button><button type="button" onClick={()=>void save()} disabled={loading||saving}>{saving?'Saving…':'Save Configuration'}</button></div>
-        {audit.length>0&&<div className="aviator-admin-audit-list">{audit.slice(0,20).map((entry,index)=><article key={entry.created_at||index}><div><strong>{entry.action||'Configuration updated'}</strong><time>{entry.created_at?new Date(entry.created_at).toLocaleString('en-GB'):'—'}</time></div><p>{entry.reason||'No reason provided'}</p><small>Min crash: {entry.after?.min_crash_multiplier==null?'Normal':String(entry.after.min_crash_multiplier)+'x'} · Bet: {entry.after?.min_bet_bdt??'—'}–{entry.after?.max_bet_bdt??'—'} BDT</small></article>)}</div>}
+        {audit.length>0&&<div className="aviator-admin-audit-list">{audit.slice(0,20).map((entry,index)=><article key={entry.created_at||index}><div><strong>{entry.action||'Configuration updated'}</strong><time>{entry.created_at?new Date(entry.created_at).toLocaleString('en-GB'):'—'}</time></div><p>{entry.reason||'No reason provided'}</p><small>No crash through: {entry.after?.min_crash_multiplier==null?'Normal':String(entry.after.min_crash_multiplier)+'x'} · Bet: {entry.after?.min_bet_bdt??'—'}–{entry.after?.max_bet_bdt??'—'} BDT</small></article>)}</div>}
         {audit.length===0&&!loading&&<p className="aviator-admin-empty">No configuration changes have been recorded yet.</p>}
       </section>
       {loading&&<div className="aviator-admin-loading">Loading secure server configuration…</div>}
