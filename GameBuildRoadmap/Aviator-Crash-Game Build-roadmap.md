@@ -1188,6 +1188,6 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Increase the late-flight vertical wave amplitude to 330 SVG units so the string can visibly travel down and contact the border over a substantial part of its length. Keep the smooth ramp after 70% flight progress.
 - [ ] Verify Build/Deploy and owner Android review: fixed lower-left tip, progressive border contact on down-swing, lifting on up-swing, continuous tail attachment and crash exit.
 - **Files changed:** `app/PlayGames/Aviator/Components/GameStage.tsx` and this roadmap.
-- **Commit:** `<KITE_STRING_COMMIT>` (kite-string border-contact trajectory).
+- **Commit:** `55a38aecdbce0fd1a275dd6c841d736f155abde3` (kite-string border-contact trajectory).
 - **Scope:** Visual trajectory geometry only. No multiplier, crash outcome, round timing, bets, cashout, Supabase, SQL, Edge Functions, Bridge, wallet or financial logic changed.
 - **Next exact step:** Check the latest Actions run, then inspect a deployed Android flight recording through at least two full down/up cycles.
