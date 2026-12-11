@@ -305,16 +305,13 @@ export default function AviatorGame() {
   },[phase]);
 
   // Auto Bet repeats the configured stake once at the start of each new round.
+  // The server validates the current wallet balance for every slot.
   useEffect(()=>{
-    if(phase!=='waiting')return;
-    let availableCredits=demoCredits;
+    if(phase!=='waiting'||!account.userId)return;
     slots.forEach(slot=>{
-      if(slot.autoBet&&slot.status==='ready'&&slot.amount<=availableCredits){
-        placeBet(slot.id);
-        availableCredits-=slot.amount;
-      }
+      if(slot.autoBet&&slot.status==='ready')void placeBet(slot.id);
     });
-  },[phase,slots,demoCredits]);
+  },[phase,slots,account.userId]);
 
   // Auto Cash Out exits an active slot as soon as its target multiplier is reached.
   useEffect(()=>{
