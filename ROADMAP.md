@@ -3026,3 +3026,13 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] The shared function extracts the UID claim only as a lookup key, and trusts it only after Project 1's own signed-session/Main Admin check returns `authorized:true`; Project 2 then independently requires an active `game_admins` registry row.
 - [ ] Owner to retest Aviator Control after this backend-only deployment; verify settings load and save.
 - **Security:** No Project 1 object or data changed. No JWT is accepted based on an unverified claim alone; Project 1 validates it before the UID is used for Project 2 registry lookup.
+
+
+## Aviator Admin nested authorization mismatch correction — 2026-12-11
+
+- [x] Reviewed the owner's latest screenshot and Project 2 request logs. Shared `game-admin-access` v2 returned HTTP 200 for the owner UID, while `aviator-admin-control` v4 returned HTTP 403.
+- [x] Root cause: `aviator-admin-control` performed an unnecessary second Project 1 Auth lookup using an old hard-coded anon JWT after the shared Admin service had already validated the Project 1 session/Main Admin role and Project 2 game scope.
+- [x] Deployed `game-admin-access` v3 to include the verified Auth UID in its authorized game-scope check response.
+- [x] Deployed `aviator-admin-control` v5 to consume that verified UID and remove the redundant legacy-key Auth lookup. All authorization checks remain enforced by the shared service.
+- [ ] Owner retest: settings load, save, audit history, and Game ON/OFF remain demo-only while wallet registrations are disabled.
+- **Real-money status:** not enabled; no real-money settlement test or wallet operation was performed.
