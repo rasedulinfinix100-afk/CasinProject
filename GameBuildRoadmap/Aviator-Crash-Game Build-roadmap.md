@@ -1214,3 +1214,18 @@ Copy this block into the Work Log for each meaningful work batch:
 - **Commit:** `501bad8c5a97675d63bbb8d3e6abcecee2fc0031` (dynamic cubic Bézier trail anchored to aircraft tail).
 - **Scope:** Visual flight trajectory only. No multiplier result, crash outcome, round timing, betting, cashout, Supabase, SQL, Edge Functions, Bridge, wallet or financial logic changed.
 - **Next exact step:** Confirm Actions build/deploy and inspect a new Android recording through at least two late-flight vertical cycles and crash.
+
+
+## Direct comparison: current build vs owner reference video — tail pivot and vertical cycle correction — 2026-12-11
+
+- **Current-build video:** `SVID_20261211_130045_1.mp4` (14.39 seconds).
+- **Reference video:** `SVID_20261211_125301_1.mp4` (24.03 seconds).
+- **Frame-by-frame findings:** In the current build the aircraft reaches the upper-right region and appears to remain too high; the reference aircraft remains near the right-side flight zone and continues a broad, slower down/up cycle. The current red curve's endpoint is slightly detached/offset because the aircraft was rotated around its box center while the trail was calculated against an assumed point near the center.
+- [x] Slow the late-flight vertical cycle from `sin(elapsed/760)` to `sin(elapsed/1250)` and set the vertical amplitude to 115 SVG units, preserving the smooth late-flight ramp.
+- [x] Move the trail endpoint from `(last.x - 59, last.y - 5)` to `(last.x - 68, last.y - 30)` to match the rear tip of the actual 1000x400 plane SVG artwork.
+- [x] Set the plane's CSS rotation pivot to the SVG tail tip (`transform-origin: 1.2% 55.5%`) so rotating the aircraft no longer moves its rear tip away from the red curve.
+- [ ] Verify Build/Deploy and compare another Android recording at equivalent multiplier positions. Confirm the plane cycles visibly down/up at the right side and the red curve remains connected to the tail through each cycle.
+- **Files changed:** `app/PlayGames/Aviator/Components/GameStage.tsx`, `app/PlayGames/Aviator/Components/styles/aviator.css`, and this roadmap.
+- **Commits:** `769a0d9ac71a03ea52a9e6028e28319a8ba58279` (vertical cycle and tail endpoint); `90c7b487d432530327147cf48d69654c7bd87921` (tail rotation pivot).
+- **Scope:** Aircraft and trail presentation only. No multiplier calculation, crash outcome, round timing, bets, cashout, Supabase, SQL, Edge Functions, Bridge, wallet or financial logic changed.
+- **Next exact step:** Check the latest GitHub Actions run and inspect the resulting deployed flight video before making further geometry adjustments.
