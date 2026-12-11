@@ -13,6 +13,6 @@ export type BetSlotState = {
 };
 
 export type RoundHistoryItem = {
-  id: number;
+  id: number | string;
   multiplier: number;
 };
