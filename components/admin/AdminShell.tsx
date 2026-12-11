@@ -3,7 +3,6 @@ import { useEffect,useState } from 'react';
 import { useRouter } from 'next/navigation';
 import AdminSidebar from './AdminSidebar';
 import { supabase } from '../../lib/supabase';
-import { aviatorAdminRequest } from '../../lib/aviatorAdmin';
 import './AdminShell.css';
 type Props={children:React.ReactNode;title:string;subtitle:string;requireDepositAdmin?:boolean;requireWithdrawalAdmin?:boolean;requireUserManagement?:boolean;requireReferralAdmin?:boolean;requirePromoBonusAdmin?:boolean;requireSupportAdmin?:boolean;requireAviatorAdmin?:boolean};
 export default function AdminShell({children,title,subtitle,requireDepositAdmin=false,requireWithdrawalAdmin=false,requireUserManagement=false,requireReferralAdmin=false,requirePromoBonusAdmin=false,requireSupportAdmin=false,requireAviatorAdmin=false}:Props){
