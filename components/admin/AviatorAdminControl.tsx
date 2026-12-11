@@ -134,7 +134,7 @@ export default function AviatorAdminControl() {
         <header><div><h2>Live Game Operations</h2><p>Server-side round and player bet activity from Project 2.</p></div><button type="button" onClick={()=>void loadOperations()} disabled={operationsLoading}>{operationsLoading?'Refreshing…':'Refresh'}</button></header>
         {operationsError&&<div className="aviator-admin-error" role="alert">{operationsError}</div>}
         <div className="aviator-admin-operation-stats">{[
-          ['Rounds',operations?.summary.total_rounds??0],['Active Bets',operations?.summary.active_bets??0],['Cashed Out',operations?.summary.cashed_out_bets??0],['Lost',operations?.summary.lost_bets??0],['Refunded',operations?.summary.refunded_bets??0],
+          ['Recent Rounds',operations?.summary.total_rounds??0],['Active Bets',operations?.summary.active_bets??0],['Cashed Out',operations?.summary.cashed_out_bets??0],['Lost',operations?.summary.lost_bets??0],['Refunded',operations?.summary.refunded_bets??0],['Recovery Pending',operations?.summary.pending_recovery??0],
         ].map(([label,value])=><div key={String(label)}><strong>{Number(value).toLocaleString('en-US')}</strong><small>{label}</small></div>)}</div>
         <h3>Recent Bets</h3>
         <div className="aviator-admin-table-wrap"><table><thead><tr><th>Round</th><th>Slot</th><th>Stake</th><th>Status</th><th>Payout</th></tr></thead><tbody>{operations?.bets.map((bet:any)=><tr key={bet.id}><td>#{bet.round_no}</td><td>{bet.slot_no}</td><td>৳{Number(bet.stake_bdt).toFixed(2)}</td><td>{bet.status}</td><td>৳{Number(bet.payout_bdt??0).toFixed(2)}</td></tr>)}</tbody></table>{!operationsLoading&&operations?.bets.length===0&&<p className="aviator-admin-empty">No bets have been recorded.</p>}</div>
