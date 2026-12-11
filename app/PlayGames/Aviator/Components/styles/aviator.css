@@ -1508,3 +1508,32 @@
 .bet-slot .auto-toggle:nth-of-type(2) .auto-toggle-label{min-width:0;white-space:nowrap;overflow:visible}
 .bet-slot .auto-toggle:nth-of-type(2) .auto-cashout-value{width:100%!important;min-width:0}
 @media(max-width:390px){.bet-slot .auto-settings{grid-template-columns:minmax(0,.82fr) minmax(0,1.25fr)!important;gap:7px!important}.bet-slot .auto-toggle:nth-of-type(2){grid-template-columns:28px minmax(0,1fr) 54px 16px!important;gap:4px!important}.bet-slot .auto-toggle:nth-of-type(2) .auto-toggle-label{font-size:8px!important}}
+
+
+/* Recent round history: Aviator-style multiplier bands and newest-first motion */
+.aviator-recent{min-width:0}
+.aviator-history-list{direction:ltr;justify-content:flex-start;gap:clamp(7px,1.4vw,14px)}
+.history-chip{flex:0 0 auto;padding:4px 2px;border-radius:0;background:transparent;color:#38a9ed;font-size:clamp(10px,1.45vw,14px);font-weight:800;letter-spacing:.1px;animation:aviator-history-enter .24s cubic-bezier(.2,.75,.25,1) both}
+.history-chip.is-low{color:#39a9ed;background:transparent}
+.history-chip.is-medium{color:#b35be3;background:transparent}
+.history-chip.is-high{color:#ed54b6;background:transparent}
+.aviator-history-more{flex:0 0 34px;width:34px;height:30px;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:#aab5c7;font-size:15px;letter-spacing:3px;cursor:pointer}
+.aviator-history-more:active{background:#ffffff12}
+@keyframes aviator-history-enter{from{opacity:.25;transform:translateX(-14px)}to{opacity:1;transform:translateX(0)}}
+.aviator-round-history-backdrop{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-start;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 54px) 12px 18px;background:#000b;backdrop-filter:blur(5px);animation:aviator-history-fade .16s ease-out both}
+.aviator-round-history-panel{width:min(100%,560px);max-height:calc(100dvh - env(safe-area-inset-top,0px) - 76px);display:flex;flex-direction:column;overflow:hidden;border:1px solid #343a43;border-radius:18px;background:linear-gradient(180deg,#202327 0%,#111316 100%);box-shadow:0 18px 55px #0009;color:#f5f7fc}
+.aviator-round-history-panel>header{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:17px 18px;border-bottom:1px solid #ffffff12;background:#1c1f23}
+.aviator-round-history-panel>header>div{display:flex;flex-direction:column;gap:4px}
+.aviator-round-history-panel>header strong{font-size:13px;letter-spacing:1.5px}
+.aviator-round-history-panel>header small{font-size:10px;color:#929ba7}
+.aviator-round-history-panel>header button{width:34px;height:34px;border:0;border-radius:50%;background:#ffffff0d;color:#aeb7c2;font-size:24px;line-height:1}
+.aviator-round-history-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:14px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#444b55 transparent}
+.aviator-round-history-item{min-width:0;min-height:58px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;border:1px solid #ffffff0b;border-radius:11px;background:#0e1115}
+.aviator-round-history-item small{font-size:8px;color:#68717d;letter-spacing:.5px}
+.aviator-round-history-item strong{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+.aviator-round-history-item.is-low strong{color:#39a9ed}
+.aviator-round-history-item.is-medium strong{color:#b35be3}
+.aviator-round-history-item.is-high strong{color:#ed54b6}
+@keyframes aviator-history-fade{from{opacity:0}to{opacity:1}}
+@media(max-width:380px){.aviator-round-history-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:11px}.aviator-round-history-item{min-height:54px}.aviator-round-history-panel>header{padding:14px}}
+@media(prefers-reduced-motion:reduce){.history-chip,.aviator-round-history-backdrop{animation:none}}
