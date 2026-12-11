@@ -3,23 +3,28 @@ import type { RoundPhase } from './aviator.types';
 type Props = { phase: RoundPhase; multiplier: number; countdown: number; crashAt: number; flightElapsedMs: number };
 const planeSrc = '/CasinProject/images/aviator-plane.svg';
 
-function flightPoint(progress: number, flightElapsedMs: number) {
+function flightPoint(progress: number, flightElapsedMs: number, sagProgress: number) {
   const p = Math.max(0, Math.min(1, progress));
   // Smoothstep gives the aircraft zero initial velocity, avoiding a visible takeoff jerk.
   const eased = p * p * (3 - 2 * p);
-  // The red trajectory must originate at the exact lower-left stage corner.
+  // The red trajectory starts exactly at the lower-left corner.
   const x = eased * 820;
-  const y = 500 - 440 * Math.pow(eased, 0.78);
+  // Lower the aircraft's final flight ceiling by about 15% of the stage height.
+  const baseY = 500 - 365 * Math.pow(eased, 0.78);
+  // Build a rope-like downward sag gradually as the flight advances.
+  const ropeShape = Math.sin(Math.PI * eased);
+  const availableDrop = Math.max(0, 500 - baseY - 8);
+  const sag = Math.min(150 * sagProgress, availableDrop) * ropeShape;
   // Near the upper-right flight envelope the aircraft settles into a restrained bob.
   const settle = Math.max(0, (p - 0.78) / 0.22);
   const bob = Math.sin(flightElapsedMs / 360) * 5 * settle;
-  return { x, y: y + bob };
+  return { x, y: baseY + sag + bob };
 }
 
 export default function GameStage({ phase, multiplier, countdown, crashAt, flightElapsedMs }: Props) {
   const flightProgress = Math.max(0, Math.min(1, flightElapsedMs / 6200));
   const pointCount = Math.max(2, Math.ceil(flightProgress * 100));
-  const points = Array.from({ length: pointCount + 1 }, (_, index) => flightPoint(flightProgress * index / pointCount, flightElapsedMs));
+  const points = Array.from({ length: pointCount + 1 }, (_, index) => flightPoint(flightProgress * index / pointCount, flightElapsedMs, flightProgress));
   const first = points[0];
   const last = points[points.length - 1];
   const trailPath = points.map((point, index) => `${index === 0 ? 'M' : 'L'} ${point.x.toFixed(1)} ${point.y.toFixed(1)}`).join(' ');
@@ -43,7 +48,6 @@ export default function GameStage({ phase, multiplier, countdown, crashAt, fligh
           </defs>
           <path d={`${trailPath} L ${last.x.toFixed(1)} 500 L ${first.x.toFixed(1)} 500 Z`} fill="url(#flightFill)"/>
           <path d={trailPath} fill="none" stroke="#ff2945" strokeWidth="3.6" strokeOpacity=".98" strokeLinecap="round" strokeLinejoin="round"/>
-          {phase === 'crashed' && <path className="crash-hanging-line" d={`M ${last.x.toFixed(1)} ${last.y.toFixed(1)} C ${(last.x + 8).toFixed(1)} ${(last.y + 70).toFixed(1)}, ${(last.x - 16).toFixed(1)} 438, ${last.x.toFixed(1)} 500`} fill="none" stroke="#ff2945" strokeWidth="3" strokeOpacity=".9" strokeLinecap="round"/>}
         </svg>
 
         {phase === 'flying' && <div className="stage-flight-caption">THE FLIGHT IS LIVE</div>}
