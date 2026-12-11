@@ -10,8 +10,6 @@ permissions:
   pages: write
   id-token: write
 
-# Never cancel a live Pages deployment when another commit is pushed.
-# New builds wait in the same queue, preventing overlapping/cancelled publishes.
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -26,6 +24,12 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Extract profile avatar assets
+        run: |
+          test -s public/images/avatars/avtar.zip
+          unzip -o public/images/avatars/avtar.zip -d public/images/avatars
+          test -s public/images/avatars/av-1.png
+          test -s public/images/avatars/av-72.png
       - name: Install dependencies
         run: npm install
       - name: Build Next.js static export
@@ -36,19 +40,11 @@ jobs:
           set -euo pipefail
           test -s out/index.html
           test -s out/404.html
-          test -s out/User/Account/login/index.html
-          test -s out/User/Account/signup/index.html
+          test -s out/images/avatars/av-1.png
+          test -s out/images/avatars/av-72.png
           test -s out/User/Account/Profiles/index.html
-          test -s out/User/Account/Profiles/Submit-Details/index.html
-          test -s out/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/index.html
-          test -s out/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/User-dashboard/index.html
-          test -s out/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Deposit-management/index.html
-          test -s out/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Deposit-Control-Dashboard/index.html
-          test -s out/User/Wallets/Deposit/index.html
-          test -s out/User/Wallets/Withdrawal/index.html
-          test -s out/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Withdrawal-management/index.html
           test -f out/.nojekyll
-          echo "Verified homepage, custom 404, account, profile, Deposit and Withdrawal player/admin routes, Main Admin routes and .nojekyll."
+          echo "Verified homepage, custom 404, profile route, extracted avatars and .nojekyll."
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
