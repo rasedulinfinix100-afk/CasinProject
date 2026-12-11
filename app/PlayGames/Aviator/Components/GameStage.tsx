@@ -3,37 +3,44 @@ import type { RoundPhase } from './aviator.types';
 type Props = { phase: RoundPhase; multiplier: number; countdown: number; crashAt: number; flightElapsedMs: number };
 const planeSrc = '/CasinProject/images/aviator-plane.svg';
 
-function flightPoint(progress: number, flightElapsedMs: number, flightProgress: number) {
+function flightPoint(progress: number, flightElapsedMs: number) {
   const p = Math.max(0, Math.min(1, progress));
   const eased = p * p * (3 - 2 * p);
-  // Reference-style rising arc, beginning at the fixed lower-left stage border.
+
+  // The aircraft advances along the rising arc, then stays in the right-hand
+  // flight zone while continuing a broad, smooth vertical flight cycle.
   const x = 12 + eased * 748;
   const curve = Math.pow(eased, 1.85);
   const baseY = 486 - 351 * curve;
 
-  // Kite-string / reel behaviour: one shared vertical wave moves the complete
-  // trail with the aircraft. The fixed root stays on the bottom border; as the
-  // line is pulled down, each section progressively rests on that border instead
-  // of going outside the stage. On the up-swing it lifts off from the aircraft end.
-  const lateFlight = Math.max(0, Math.min(1, (flightProgress - 0.70) / 0.22));
+  // Vertical movement is applied only to the aircraft endpoint. The complete
+  // red curve is rebuilt from the fixed origin to this endpoint below.
+  const lateFlight = Math.max(0, Math.min(1, (p - 0.70) / 0.22));
   const smoothLateFlight = lateFlight * lateFlight * (3 - 2 * lateFlight);
-  const sharedWave = Math.sin(flightElapsedMs / 760) * 330 * smoothLateFlight;
-  const movedY = baseY + sharedWave;
-  const y = p === 0 ? 486 : Math.min(486, Math.max(8, movedY));
+  const wave = Math.sin(flightElapsedMs / 760) * 145 * smoothLateFlight;
+  const y = Math.max(42, Math.min(455, baseY + wave));
   return { x, y };
 }
 
 export default function GameStage({ phase, multiplier, countdown, crashAt, flightElapsedMs }: Props) {
   const flightProgress = Math.max(0, Math.min(1, flightElapsedMs / 6200));
-  const pointCount = Math.max(2, Math.ceil(flightProgress * 100));
-  const points = Array.from({ length: pointCount + 1 }, (_, index) => flightPoint(flightProgress * index / pointCount, flightElapsedMs, flightProgress));
-  const first = points[0];
-  const last = points[points.length - 1];
-  // Anchor the trail at the aircraft's rear tail. The plane wrapper is positioned
-  // from the same flight point; this small rearward offset meets the rotated SVG tail.
-  const trailEnd = { x: Math.max(0, last.x - 59), y: last.y - 5 };
-  const trailPoints = [...points.slice(0, -1), trailEnd];
-  const trailPath = trailPoints.map((point, index) => `${index === 0 ? 'M' : 'L'} ${point.x.toFixed(1)} ${point.y.toFixed(1)}`).join(' ');
+  const first = { x: 12, y: 486 };
+  const last = phase === 'waiting'
+    ? { x: 72, y: 478 }
+    : flightPoint(flightProgress, flightElapsedMs);
+
+  // The red line terminates at the rear/tail of the aircraft. The aircraft and
+  // tail use the same live endpoint, so no independent trail-wave can create a gap.
+  const trailEnd = { x: Math.max(first.x + 1, last.x - 59), y: last.y - 5 };
+  const dx = trailEnd.x - first.x;
+
+  // Rebuild one smooth concave-up Bézier from the permanently fixed lower-left
+  // origin to the aircraft tail every frame. As the aircraft moves down/up, the
+  // whole curve naturally flattens/steepens like the reference video.
+  const control1 = { x: first.x + dx * 0.30, y: first.y };
+  const control2 = { x: first.x + dx * 0.76, y: trailEnd.y };
+  const n = (v: number) => Number(v.toFixed(1));
+  const trailPath = `M ${n(first.x)} ${n(first.y)} C ${n(control1.x)} ${n(control1.y)}, ${n(control2.x)} ${n(control2.y)}, ${n(trailEnd.x)} ${n(trailEnd.y)}`;
   const radialEnergy = phase === 'flying' ? Math.min(1, flightElapsedMs / 5200) : 0;
   return (
     <section
@@ -52,7 +59,7 @@ export default function GameStage({ phase, multiplier, countdown, crashAt, fligh
               <stop offset="100%" stopColor="#c8102e" stopOpacity=".16"/>
             </linearGradient>
           </defs>
-          <path d={`${trailPath} L ${trailEnd.x.toFixed(1)} 500 L ${first.x.toFixed(1)} 500 Z`} fill="url(#flightFill)"/>
+          <path d={`${trailPath} L ${n(trailEnd.x)} 500 L ${n(first.x)} 500 Z`} fill="url(#flightFill)"/>
           <path d={trailPath} fill="none" stroke="#ff2945" strokeWidth="3.6" strokeOpacity=".98" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
 
