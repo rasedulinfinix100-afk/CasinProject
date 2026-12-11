@@ -3073,3 +3073,18 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Verify the configured server secrets exist and match the registration hashes. Available tools do not expose secret values or a safe presence/hash diagnostic; do not infer verification from the owner's earlier confirmation.
 - [ ] Run non-financial integration tests and deployment checks, then obtain successful end-to-end evidence before enabling either registration.
 - [ ] Keep Project 1 and Project 2 Aviator registrations disabled until every preceding security and settlement check passes.
+
+## Aviator real-money launch audit — 2026-12-11 (latest live verification)
+
+- [x] Confirmed both Supabase projects are `ACTIVE_HEALTHY`.
+- [x] Confirmed Project 2 contains Aviator round/bet tables and server-side round, bet-record and cashout RPCs; current deployed `aviator-engine` v7 remains stream-only.
+- [x] Confirmed Project 1 `game-wallet-api` v2 supports `apply_operation` and health only; no authenticated wallet-balance read is exposed.
+- [x] Confirmed the player frontend still uses browser-local `demoCredits`; it is not yet connected to the signed-in user's central wallet for betting.
+- [x] Confirmed Aviator registrations are disabled in both projects and Project 2 `game_enabled=false`; current round/bet/session/operation counts are all zero.
+- [x] Confirmed the Aviator Admin page currently covers operational switches, BDT bet limits, disclosed crash-threshold configuration and configuration audit; live operations monitoring and reusable Admin Management UI remain outstanding.
+- [x] Identified source/deployment drift in Universal Bridge: GitHub `main` includes the Aviator registration/game-enabled/maintenance/emergency guard, while deployed Bridge v10 does not. The deployment attempt was not completed; do not treat the guard as live.
+- [ ] Deploy and verify the reviewed Bridge guard before enabling any Aviator registration.
+- [ ] Implement and test authenticated player balance, bet debit, cashout, crash-loss, refund/cancel, history and durable retry/reconciliation paths.
+- [ ] Replace demo-credit logic with real authenticated account data without changing the current visual design.
+- [ ] Complete Admin access/settings tests and live round/bet/payout monitoring.
+- [ ] Keep both registrations disabled until all end-to-end tests pass; no real-money operation was executed in this audit.
