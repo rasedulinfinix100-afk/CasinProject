@@ -1548,3 +1548,31 @@ Copy this block into the Work Log for each meaningful work batch:
 - [ ] Complete signed-in Main Admin tests and add the remaining live operations/monitoring views.
 - [ ] Only after successful conformance tests, explicitly enable the matching Project 2 and Project 1 registration records and perform a controlled test using a dedicated test account with owner approval.
 - **Safety state:** no live-money operation was run. Both game registrations and Game ON remain disabled. No user wallet or financial data was changed in this audit.
+ 
+## Real-wallet build progress — 2026-12-11 (latest)
+
+### Completed implementation
+- [x] Authenticated Player API deployed in Project 2 (v3): balance, bet debit, cashout, cancel/refund, bet history, and internal crash-loss settlement.
+- [x] Dedicated Project 1 balance endpoint deployed (v1), isolated from existing deposit/withdrawal and wallet functions.
+- [x] Bridge v12 deployed with fail-closed new-bet gate and settlement/refund allowed for already-debited bets during maintenance/emergency stop.
+- [x] Aviator Engine v8 deployed; crash event triggers zero-payout settlement for active bets via the same Bridge session and idempotent operation.
+- [x] AES-256-GCM encrypted Bridge session tokens; API key and encryption key are stored in Project 2 Vault. The same game-key hash is installed in both Project 1 and Project 2 registries.
+- [x] Added durable debit intents and serialized loss-settlement claims.
+- [x] User frontend no longer uses local `demoCredits`; wallet balance, Bet, Cashout, Cancel/Refund and personal bet history call the authenticated server API.
+- [x] Removed simulated player-feed rows and demo-only labels/tutorial copy.
+- [x] Admin Panel now includes live round/bet monitoring and Game Admin management with granular permissions.
+
+### Safe test gate (not yet passed)
+- Both Project 1 and Project 2 Aviator registration records are still `disabled`.
+- Project 2 `config.aviator.game_enabled=false`.
+- There are zero rounds, bets, Bridge sessions, Bridge operations and bet intents.
+- No real wallet debit, payout or refund has been executed.
+- A signed-in owner-approved test account is required to run the final end-to-end wallet test. Do not turn Game ON before that test passes.
+
+### Remaining verification
+- [ ] Run authenticated balance-read and bet-debit tests with a controlled test account.
+- [ ] Verify successful cashout payout and crash-loss zero-payout settlement.
+- [ ] Verify queued-bet cancellation refund, duplicate request replay, concurrent cashout and retry/reconciliation.
+- [ ] Verify Project 1 deposit/promo turnover updates after settlement.
+- [ ] Verify Admin live operations and Game Admin permission boundaries.
+- [ ] Enable both registrations and Game ON only after all tests pass.
