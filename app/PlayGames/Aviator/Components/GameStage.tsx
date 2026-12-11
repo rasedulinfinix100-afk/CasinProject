@@ -11,8 +11,10 @@ function flightPoint(progress: number, flightElapsedMs: number, sagProgress: num
   const x = eased * 820;
   // Lower the aircraft's final flight ceiling by about 15% of the stage height.
   const baseY = 500 - 365 * Math.pow(eased, 0.78);
+  // Measure each point along the currently visible trail so both ends stay attached.
+  const trailT = sagProgress > 0 ? Math.max(0, Math.min(1, p / sagProgress)) : 0;
   // Build a rope-like downward sag gradually as the flight advances.
-  const ropeShape = Math.sin(Math.PI * eased);
+  const ropeShape = Math.sin(Math.PI * trailT);
   const availableDrop = Math.max(0, 500 - baseY - 8);
   const sag = Math.min(150 * sagProgress, availableDrop) * ropeShape;
   // Near the upper-right flight envelope the aircraft settles into a restrained bob.
