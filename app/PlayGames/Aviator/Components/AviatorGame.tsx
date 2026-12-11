@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import AviatorHeader from './AviatorHeader';
 import RecentRounds from './RecentRounds';
 import GameStage from './GameStage';
@@ -12,6 +12,7 @@ import { useAviatorAudio } from './useAviatorAudio';
 import { useAccountState } from '../../../../lib/useAccountState';
 import { PROFILE_AVATARS, getProfileAvatarStorageKey, getProfileAvatarUrl } from '../../../../lib/profileAvatars';
 import { GAMING_URL, GAMING_ANON_KEY } from '../../../../lib/aviatorAdmin';
+import { aviatorPlayerRequest } from '../../../../lib/aviatorPlayer';
 import type { BetSlotState, RoundHistoryItem, RoundPhase } from './aviator.types';
 import './styles/aviator.css';
 
@@ -33,7 +34,14 @@ export default function AviatorGame() {
   const [slots,setSlots]=useState<BetSlotState[]>(initialSlots);
   const [history,setHistory]=useState<RoundHistoryItem[]>(initialRoundHistory);
   const [roundHistoryOpen,setRoundHistoryOpen]=useState(false);
-  const [demoCredits,setDemoCredits]=useState(10000);
+  const [balance,setBalance]=useState<number|null>(null);
+  const [balanceLoading,setBalanceLoading]=useState(true);
+  const [currentRoundId,setCurrentRoundId]=useState<string|null>(null);
+  const [betIds,setBetIds]=useState<Record<1|2,string|null>>({1:null,2:null});
+  const [myBets,setMyBets]=useState<any[]>([]);
+  const [actionBusy,setActionBusy]=useState<1|2|null>(null);
+  const busySlots=useRef(new Set<number>());
+  const requestIds=useRef<Record<1|2,string|null>>({1:null,2:null});
   const [tutorial,setTutorial]=useState(false);
   const [menu,setMenu]=useState(false);
   const [chatOpen,setChatOpen]=useState(false);
@@ -49,6 +57,35 @@ export default function AviatorGame() {
   const [lastProof,setLastProof]=useState<any>(null);
   const [proofStatus,setProofStatus]=useState('');
   const roundNumber=useMemo(()=>roundNo||history.length+1,[roundNo,history.length]);
+
+  const refreshBalance=useCallback(async()=>{
+    if(!account.userId){setBalance(null);setBalanceLoading(false);return;}
+    setBalanceLoading(true);
+    const {data,error}=await aviatorPlayerRequest({action:'balance'});
+    if(!error&&Number.isFinite(Number(data?.balance)))setBalance(Number(data.balance));
+    else if(error)setEngineStatus(error.message);
+    setBalanceLoading(false);
+  },[account.userId]);
+
+  const loadMyBets=useCallback(async()=>{
+    if(!account.userId){setMyBets([]);setBetIds({1:null,2:null});return;}
+    const {data,error}=await aviatorPlayerRequest({action:'history'});
+    if(error||!Array.isArray(data?.bets))return;
+    setMyBets(data.bets);
+    const activeForRound=data.bets.filter((bet:any)=>bet.round_id===currentRoundId&&['active','cashed_out'].includes(bet.status));
+    const nextIds:Record<1|2,string|null>={1:null,2:null};
+    activeForRound.forEach((bet:any)=>{if(bet.slot_no===1||bet.slot_no===2)nextIds[bet.slot_no]=bet.id;});
+    setBetIds(nextIds);
+    setSlots(current=>current.map(slot=>{
+      const bet=activeForRound.find((item:any)=>item.slot_no===slot.id);
+      if(!bet)return slot;
+      return {...slot,amount:Number(bet.stake_bdt),status:bet.status==='cashed_out'?'cashed':phase==='waiting'?'queued':'active',cashoutAt:bet.cashout_multiplier==null?null:Number(bet.cashout_multiplier),payout:Number(bet.payout_bdt??0)};
+    }));
+  },[account.userId,currentRoundId,phase]);
+
+  const showToast=(message:string)=>{setToast(message);window.setTimeout(()=>setToast(''),3000);};
+
+  useEffect(()=>{void refreshBalance();void loadMyBets();},[refreshBalance,loadMyBets]);
 
   useEffect(() => {
     if (!account.userId) { setAvatar(null); return; }
@@ -91,6 +128,7 @@ export default function AviatorGame() {
       if(event.round_no)setRoundNo(Number(event.round_no));
       if(event.server_seed_hash)setCurrentProof(event);
       if(event.phase==='waiting'){
+        if(event.round_id)setCurrentRoundId(String(event.round_id));
         setPhase('waiting');
         setCountdown(Number(event.countdown??8));
         setMultiplier(1);
@@ -99,12 +137,14 @@ export default function AviatorGame() {
           ?current.map(slot=>slot.status==='lost'||slot.status==='cashed'?{...slot,status:'ready',cashoutAt:null,payout:0}:slot)
           :current);
       }else if(event.phase==='flying'){
+        if(event.round_id)setCurrentRoundId(String(event.round_id));
         const elapsed=Number(event.flight_elapsed_ms||0);
         flightClock.current={elapsedMs:elapsed,receivedAt:performance.now()};
         setPhase('flying');
         setFlightElapsedMs(elapsed);
         setMultiplier(Number(event.multiplier)||1);
       }else if(event.phase==='crashed'){
+        if(event.round_id)setCurrentRoundId(String(event.round_id));
         const crashedAt=Number(event.crash_at||1);
         setPhase('crashed');
         setCountdown(8);
@@ -116,6 +156,8 @@ export default function AviatorGame() {
         setHistory(current=>current.some(item=>item.id===Number(event.round_no))
           ?current:[{id:Number(event.round_no),multiplier:crashedAt},...current]);
         setSlots(current=>current.map(slot=>slot.status==='active'?{...slot,status:'lost'}:slot));
+        void refreshBalance();
+        window.setTimeout(()=>{void loadMyBets();void refreshBalance();},350);
       }
     };
     const connect=async()=>{
@@ -163,7 +205,7 @@ export default function AviatorGame() {
       if(reconnectTimer)clearTimeout(reconnectTimer);
       controller?.abort();
     };
-  },[]);
+  },[refreshBalance,loadMyBets]);
 
   useEffect(()=>{
     if(phase!=='flying')return;
@@ -199,30 +241,63 @@ export default function AviatorGame() {
   },[menu,chatOpen,roundHistoryOpen]);
 
   const changeAmount=(id:1|2,amount:number)=>setSlots(current=>current.map(slot=>slot.id===id?{...slot,amount}:slot));
-  const placeBet=(id:1|2)=>{
-    if(phase==='crashed')return;
+  const placeBet=async(id:1|2)=>{
+    if(busySlots.current.has(id))return;
+    if(!account.userId){showToast('Please sign in before placing a BDT bet.');return;}
+    if(phase!=='waiting'||!currentRoundId){showToast('Betting is closed for this round.');return;}
     const selected=slots.find(slot=>slot.id===id);
-    if(!selected||selected.status==='active'||selected.status==='queued'||selected.amount>demoCredits)return;
-    setDemoCredits(value=>value-selected.amount);
-    setSlots(current=>current.map(slot=>slot.id===id?{...slot,status:phase==='waiting'?'queued':phase==='flying'?'active':'ready'}:slot));
+    if(!selected||selected.status==='active'||selected.status==='queued')return;
+    if(!requestIds.current[id])requestIds.current[id]=crypto.randomUUID();
+    busySlots.current.add(id);setActionBusy(id);
+    const {data,error}=await aviatorPlayerRequest({
+      action:'bet',round_id:currentRoundId,slot_no:id,amount:selected.amount,
+      client_request_id:requestIds.current[id],
+    });
+    if(error||!data?.bet){
+      showToast(error?.message||'Bet was not confirmed. Please retry.');
+      busySlots.current.delete(id);setActionBusy(null);return;
+    }
+    requestIds.current[id]=null;
+    setBetIds(current=>({...current,[id]:data.bet.id}));
+    setSlots(current=>current.map(slot=>slot.id===id?{...slot,status:'queued'}:slot));
+    await refreshBalance();await loadMyBets();
+    busySlots.current.delete(id);setActionBusy(null);
   };
-  const cashout=(id:1|2)=>{
+  const cashout=async(id:1|2)=>{
+    if(busySlots.current.has(id))return;
     const selected=slots.find(slot=>slot.id===id);
-    if(!selected||selected.status!=='active'||phase!=='flying')return;
-    const win=Number((selected.amount*multiplier).toFixed(2));
-    setSlots(current=>current.map(slot=>slot.id===id?{...slot,status:'cashed',cashoutAt:multiplier,payout:win}:slot));
-    setDemoCredits(value=>value+win);
-    setToast(`Cashed out at ${multiplier.toFixed(2)}x · Win ${win.toLocaleString('en-US')} BDT (demo)`);
-    window.setTimeout(()=>setToast(''),2600);
+    const betId=betIds[id];
+    if(!selected||selected.status!=='active'||phase!=='flying'||!betId)return;
+    busySlots.current.add(id);setActionBusy(id);
+    const {data,error}=await aviatorPlayerRequest({action:'cashout',bet_id:betId});
+    if(error||!data?.bet){
+      showToast(error?.message||'Cashout is not yet confirmed. Please retry.');
+      busySlots.current.delete(id);setActionBusy(null);return;
+    }
+    const win=Number(data.bet.payout_bdt??0);
+    const at=Number(data.bet.cashout_multiplier??multiplier);
+    setSlots(current=>current.map(slot=>slot.id===id?{...slot,status:'cashed',cashoutAt:at,payout:win}:slot));
+    showToast(`Cashed out at ${at.toFixed(2)}x · Payout ${win.toLocaleString('en-US')} BDT`);
+    await refreshBalance();await loadMyBets();
+    busySlots.current.delete(id);setActionBusy(null);
   };
   const toggleAutoBet=(id:1|2,enabled:boolean)=>setSlots(current=>current.map(slot=>slot.id===id?{...slot,autoBet:enabled}:slot));
   const toggleAutoCashOut=(id:1|2,enabled:boolean)=>setSlots(current=>current.map(slot=>slot.id===id?{...slot,autoCashOut:enabled}:slot));
   const setAutoCashOutAt=(id:1|2,value:number)=>setSlots(current=>current.map(slot=>slot.id===id?{...slot,autoCashOutAt:value}:slot));
 
-  const cancel=(id:1|2)=>{
+  const cancel=async(id:1|2)=>{
+    if(busySlots.current.has(id))return;
     const selected=slots.find(slot=>slot.id===id);
-    if(selected?.status==='queued')setDemoCredits(value=>value+selected.amount);
+    const betId=betIds[id];
+    if(selected?.status!=='queued'||!betId)return;
+    busySlots.current.add(id);setActionBusy(id);
+    const {data,error}=await aviatorPlayerRequest({action:'cancel',bet_id:betId});
+    if(error||!data?.bet){showToast(error?.message||'Refund is not yet confirmed.');busySlots.current.delete(id);setActionBusy(null);return;}
+    setBetIds(current=>({...current,[id]:null}));
     setSlots(current=>current.map(slot=>slot.id===id?{...slot,status:'ready'}:slot));
+    showToast('Bet cancelled and wallet refund confirmed.');
+    await refreshBalance();await loadMyBets();
+    busySlots.current.delete(id);setActionBusy(null);
   };
 
   useEffect(()=>{
@@ -268,7 +343,7 @@ export default function AviatorGame() {
   };
 
   return <main className={`aviator-page ${animationsEnabled?'':'animations-off'}`}>
-    <AviatorHeader demoCredits={demoCredits} menuOpen={menu} chatOpen={chatOpen} onMenu={()=>{setMenu(value=>!value);setMenuPage(null);setChatOpen(false);}} onChat={()=>{setChatOpen(true);setMenu(false);setMenuPage(null);}}/>
+    <AviatorHeader balance={balance} balanceLoading={balanceLoading} signedIn={Boolean(account.userId)} menuOpen={menu} chatOpen={chatOpen} onMenu={()=>{setMenu(value=>!value);setMenuPage(null);setChatOpen(false);}} onChat={()=>{setChatOpen(true);setMenu(false);setMenuPage(null);}}/>
     {chatOpen&&<AviatorChat onClose={()=>setChatOpen(false)}/>}
     {roundHistoryOpen&&<div className="aviator-round-history-backdrop" onMouseDown={()=>setRoundHistoryOpen(false)}><section className="aviator-round-history-panel" role="dialog" aria-modal="true" aria-label="Round history" onMouseDown={event=>event.stopPropagation()}><header><span>Round History</span><button type="button" aria-label="Close round history" onClick={()=>setRoundHistoryOpen(false)}>×</button></header><div className="aviator-round-history-list">{history.map(item=><span className={item.multiplier<2?'is-low':item.multiplier<10?'is-medium':'is-high'} key={item.id}>{item.multiplier.toFixed(2)}x</span>)}</div></section></div>}
     {menu&&<div className="aviator-menu-backdrop" onMouseDown={()=>{setMenu(false);setMenuPage(null);}}>
@@ -276,7 +351,7 @@ export default function AviatorGame() {
         {menuPage===null ? <>
           <div className="aviator-menu-profile">
             <div className="aviator-menu-avatar">{avatar ? <img src={getProfileAvatarUrl(avatar)} alt="Selected avatar" /> : <span>👤</span>}</div>
-            <div className="aviator-menu-player"><strong>Demo Player</strong><small>Guest account</small></div>
+            <div className="aviator-menu-player"><strong>{account.gameId||'Player Account'}</strong><small>{account.userId?'Signed-in account':'Sign in required'}</small></div>
             <button className="aviator-menu-change-avatar" onClick={()=>setMenuPage('avatar')}><span>◎</span> Change<br/>Avatar</button>
           </div>
           <div className="aviator-menu-settings">
@@ -296,10 +371,10 @@ export default function AviatorGame() {
         </> : <>
           <div className="aviator-menu-subhead"><button onClick={()=>setMenuPage(null)} aria-label="Back to menu">‹</button><strong>{menuPage==='free-bets'?'Free Bets':menuPage==='history'?'My Bet History':menuPage==='limits'?'Game Limits':menuPage==='avatar'?'Change Avatar':menuPage==='rules'?'Game Rules':'Provably Fair Settings'}</strong></div>
           {menuPage==='avatar'&&<div className="aviator-avatar-picker">{PROFILE_AVATARS.map(filename=><button type="button" key={filename} className={avatar===filename?'selected':''} aria-label={`Select avatar ${filename}`} aria-pressed={avatar===filename} onClick={()=>{if(account.userId){try{window.localStorage.setItem(getProfileAvatarStorageKey(account.userId),filename);}catch{}}setAvatar(filename);setMenuPage(null);}}><img src={getProfileAvatarUrl(filename)} alt="" loading="lazy" /></button>)}</div>}
-          {menuPage==='free-bets'&&<div className="aviator-menu-info"><strong>No Free Bets Available</strong><p>This demo game does not issue promotional or free bets.</p></div>}
-          {menuPage==='history'&&<div className="aviator-menu-history">{history.map((item,index)=><div key={item.id}><span>Round {history.length-index}</span><strong>{item.multiplier.toFixed(2)}x</strong></div>)}</div>}
-          {menuPage==='limits'&&<div className="aviator-menu-info"><strong>Demo Game Limits</strong><p>Demo credits: {demoCredits.toLocaleString('en-US')} BDT</p><p>Bet controls are limited to the amounts shown on the game screen. No real-money deposits or withdrawals are available in this demo.</p></div>}
-          {menuPage==='rules'&&<div className="aviator-menu-info"><strong>Game Rules</strong><p>Place a demo bet before the round starts. The server controls the round start and crash result. The displayed multiplier follows server time. Cash out before the server crash event to receive the displayed demo payout. If the round ends first, an active demo bet is lost.</p><p>Each betting slot operates independently. Demo credits and demo payouts remain local and have no cash value.</p></div>}
+          {menuPage==='free-bets'&&<div className="aviator-menu-info"><strong>No Free Bets Available</strong><p>No promotional free bets are currently assigned to this account.</p></div>}
+          {menuPage==='history'&&<div className="aviator-menu-history">{myBets.length?myBets.map((bet:any)=><div key={bet.id}><span>Round {bet.round_no} · {Number(bet.stake_bdt).toFixed(2)} BDT</span><strong>{bet.status==='cashed_out'?Number(bet.cashout_multiplier).toFixed(2)+'x':bet.status.toUpperCase()}</strong></div>):<p>No bets placed yet.</p>}</div>}
+          {menuPage==='limits'&&<div className="aviator-menu-info"><strong>Game Limits</strong><p>Minimum bet: ৳1 · Maximum bet: ৳25,000</p><p>Available wallet balance: {balance===null?'—':balance.toLocaleString('en-US',{maximumFractionDigits:2})} BDT</p><p>Every accepted bet is debited from your signed-in Central Wallet.</p></div>}
+          {menuPage==='rules'&&<div className="aviator-menu-info"><strong>Game Rules</strong><p>Place a bet during the betting countdown. The stake is debited from your Central Wallet after the server confirms it. Cash out while the round is flying to receive the server-calculated BDT payout. If the plane crashes first, the stake is settled as a loss.</p><p>Each betting slot operates independently. A queued bet can be cancelled before betting closes and the server confirms the refund.</p></div>}
           {menuPage==='fair'&&<div className="aviator-menu-info"><strong>Server-side Provably Fair</strong><p>Each round publishes a SHA-256 server-seed commitment before betting. After the crash, the server reveals the seed so the outcome can be independently checked.</p><p>Algorithm: HMAC-SHA256 · 1% house edge · maximum 1000.00x.</p>{currentProof?.config_snapshot?.min_crash_multiplier!=null&&<p>Active disclosed rule: the server will not crash at or below {Number(currentProof.config_snapshot.min_crash_multiplier).toFixed(2)}x. This is a configured outcome rule, not the normal unmodified distribution.</p>}<p>Current commitment: {currentProof?.server_seed_hash||'Waiting for server round…'}</p><p>Client seed: {currentProof?.client_seed||'—'} · Nonce: {currentProof?.nonce??'—'}</p>{lastProof?.server_seed&&<><p>Last crash: {Number(lastProof.crash_at).toFixed(2)}x · Base result: {Number(lastProof.base_crash_at).toFixed(2)}x</p><p>Revealed server seed: {lastProof.server_seed}</p><button type="button" onClick={verifyLastRound}>Verify Last Round</button>{proofStatus&&<p>{proofStatus}</p>}</>}</div>}
         </>}
         <button className="aviator-menu-close" onClick={()=>{setMenu(false);setMenuPage(null);}}>×</button>
@@ -313,7 +388,7 @@ export default function AviatorGame() {
         <GameStage phase={phase} multiplier={multiplier} countdown={countdown} crashAt={crashAt} flightElapsedMs={flightElapsedMs} minCrashMultiplier={currentProof?.config_snapshot?.min_crash_multiplier??null}/>
         <BettingPanel slots={slots} phase={phase} multiplier={multiplier} onAmountChange={changeAmount} onBet={placeBet} onCashout={cashout} onCancel={cancel} onAutoBetChange={toggleAutoBet} onAutoCashOutChange={toggleAutoCashOut} onAutoCashOutAtChange={setAutoCashOutAt}/>
         <div className="aviator-mobile-feed"><BetsFeed phase={phase} multiplier={multiplier}/></div>
-        <div className="aviator-footer"><span>ROUND #{roundNumber}</span><span>DEMO MODE · NO REAL MONEY</span><button onClick={()=>setTutorial(true)}>HOW TO PLAY ?</button></div>
+        <div className="aviator-footer"><span>ROUND #{roundNumber}</span><span>{account.userId?'REAL WALLET · BDT':'SIGN IN TO BET'}</span><button onClick={()=>setTutorial(true)}>HOW TO PLAY ?</button></div>
       </div>
     </div>
     {toast&&<div className="aviator-toast">✓ {toast}</div>}
