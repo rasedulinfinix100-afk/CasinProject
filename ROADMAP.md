@@ -3103,7 +3103,7 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Added source files for the new Edge Functions and migrations to `main`.
 - [ ] Complete a controlled end-to-end test using an owner-approved signed-in test account: balance read, bet debit, cashout payout, crash-loss zero settlement, queued-bet refund, retry/idempotency, and wallet turnover effects.
 - [ ] Only after the controlled test passes, enable both Aviator registration records and Game ON for real-money testing. Current safe state is both registrations active and `game_enabled=false`; no live wallet transactions have been performed.
-- **Current deployment:** Project 1 `game-wallet-api` v2 and `game-wallet-player-balance` v1; Project 2 `universal-gaming-bridge` v12, `aviator-engine` v9, `aviator-player-api` v3, `aviator-admin-control` v9, `game-admin-access` v6.
+- **Current deployment:** Project 1 `game-wallet-api` v2 and `game-wallet-player-balance` v1; Project 2 `universal-gaming-bridge` v12, `aviator-engine` v9, `aviator-player-api` v3, `aviator-admin-control` v10, `game-admin-access` v6.
 
 ### Safe test preparation — 2026-12-11 latest state
 - [x] Activated the matching Project 1 `game_wallet_clients` and Project 2 `bridge_games` Aviator registration rows after verifying their API-key hashes match.
@@ -3123,3 +3123,7 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - Frontend retains the same client request ID only for retryable failures and clears it for terminal client errors.
 - Aviator Engine v9 retries missed crash-loss settlements on reconnect by scanning active bets attached to crashed rounds.
 - Current registration state: Project 1 and Project 2 Aviator rows are active; Project 2 Game ON remains false. No live wallet transaction has been executed.
+
+
+### Admin recovery monitoring — 2026-12-11
+- Aviator Admin Control v10 now reports pending debit/record/refund recovery intents alongside active, cashed-out, lost and refunded bet counts. The Admin Panel shows this as a separate Recovery Pending metric.
