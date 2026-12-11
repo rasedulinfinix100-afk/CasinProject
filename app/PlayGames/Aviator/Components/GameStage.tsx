@@ -6,18 +6,21 @@ const planeSrc = '/CasinProject/images/aviator-plane.svg';
 function flightPoint(progress: number, flightElapsedMs: number, flightProgress: number) {
   const p = Math.max(0, Math.min(1, progress));
   const eased = p * p * (3 - 2 * p);
-  // Reference-style rising arc. The trail root is inset just enough to clear the
-  // stage's rounded clipping corner while remaining visually pinned to bottom-left.
+  // Reference-style rising arc, beginning at the fixed lower-left stage border.
   const x = 12 + eased * 748;
   const curve = Math.pow(eased, 1.85);
   const baseY = 486 - 351 * curve;
-  // The late-flight wave moves the whole trail progressively with the aircraft.
-  // Zero displacement at the fixed root; full displacement at the aircraft tail.
-  const lateFlight = Math.max(0, Math.min(1, (p - 0.70) / 0.22));
+
+  // Kite-string / reel behaviour: one shared vertical wave moves the complete
+  // trail with the aircraft. The fixed root stays on the bottom border; as the
+  // line is pulled down, each section progressively rests on that border instead
+  // of going outside the stage. On the up-swing it lifts off from the aircraft end.
+  const lateFlight = Math.max(0, Math.min(1, (flightProgress - 0.70) / 0.22));
   const smoothLateFlight = lateFlight * lateFlight * (3 - 2 * lateFlight);
-  const wave = Math.sin(flightElapsedMs / 760) * 52 * smoothLateFlight;
-  const alongTrail = flightProgress > 0 ? Math.min(1, p / flightProgress) : 0;
-  return { x, y: baseY + wave * alongTrail };
+  const sharedWave = Math.sin(flightElapsedMs / 760) * 330 * smoothLateFlight;
+  const movedY = baseY + sharedWave;
+  const y = p === 0 ? 486 : Math.min(486, Math.max(8, movedY));
+  return { x, y };
 }
 
 export default function GameStage({ phase, multiplier, countdown, crashAt, flightElapsedMs }: Props) {
