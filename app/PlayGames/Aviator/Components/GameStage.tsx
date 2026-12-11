@@ -24,7 +24,7 @@ function flightPoint(progress: number, flightElapsedMs: number) {
 
   // Keep the complete aircraft safely inside the stage with clear space from
   // both the upper and lower borders throughout every vertical cycle.
-  const y = Math.max(112, Math.min(388, blendedY));
+  const y = lateFlight > 0 ? Math.max(112, Math.min(388, blendedY)) : risingY;
   return { x, y };
 }
 
@@ -70,7 +70,7 @@ export default function GameStage({ phase, multiplier, countdown, crashAt, fligh
 
         {phase === 'flying' && <div className="stage-flight-caption">THE FLIGHT IS LIVE</div>}
       </>}
-      <div className={`stage-plane ${phase === 'waiting' ? 'stage-plane-idle' : ''} ${phase === 'crashed' ? 'stage-plane-falling' : ''}`} style={{ left: `${(phase === 'waiting' ? 72 : last.x) / 10}%`, top: `${(phase === 'waiting' ? 478 : last.y) / 5}%`, transform: 'rotate(-20deg) translate(-1.2%, -55.5%)' }}><img src={planeSrc} alt="Aviator aircraft" draggable="false"/></div>
+      <div className={`stage-plane ${phase === 'crashed' ? 'stage-plane-falling' : ''}`} style={{ left: `${last.x / 10}%`, top: `${last.y / 5}%`, transform: 'rotate(-20deg) translate(-1.2%, -55.5%)' }}><img src={planeSrc} alt="Aviator aircraft" draggable="false"/></div>
       {phase === 'crashed' && <div className="stage-result"><strong>FLEW AWAY!</strong><b>{crashAt.toFixed(2)}x</b><span>Round finished</span></div>}
       <div className="stage-live"><i /> DEMO ROUND</div>
       <div className="stage-players"><span className="stage-avatars"><i>A</i><i>R</i><i>M</i></span><b>1,333</b></div>
