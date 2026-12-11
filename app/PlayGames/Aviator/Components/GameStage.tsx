@@ -28,7 +28,7 @@ export default function GameStage({ phase, multiplier, countdown, crashAt, fligh
   const last = points[points.length - 1];
   // Anchor the trail at the aircraft's rear tail. The plane wrapper is positioned
   // from the same flight point; this small rearward offset meets the rotated SVG tail.
-  const trailEnd = { x: Math.max(0, last.x - 50), y: last.y + 1 };
+  const trailEnd = { x: Math.max(0, last.x - 59), y: last.y - 5 };
   const trailPoints = [...points.slice(0, -1), trailEnd];
   const trailPath = trailPoints.map((point, index) => `${index === 0 ? 'M' : 'L'} ${point.x.toFixed(1)} ${point.y.toFixed(1)}`).join(' ');
   const radialEnergy = phase === 'flying' ? Math.min(1, flightElapsedMs / 5200) : 0;
