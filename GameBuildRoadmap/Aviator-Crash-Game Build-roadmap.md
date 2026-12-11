@@ -1229,3 +1229,17 @@ Copy this block into the Work Log for each meaningful work batch:
 - **Commits:** `769a0d9ac71a03ea52a9e6028e28319a8ba58279` (vertical cycle and tail endpoint); `90c7b487d432530327147cf48d69654c7bd87921` (tail rotation pivot).
 - **Scope:** Aircraft and trail presentation only. No multiplier calculation, crash outcome, round timing, bets, cashout, Supabase, SQL, Edge Functions, Bridge, wallet or financial logic changed.
 - **Next exact step:** Check the latest GitHub Actions run and inspect the resulting deployed flight video before making further geometry adjustments.
+
+
+## Owner feedback — exact SVG tail anchor correction after failed comparison — 2026-12-11
+
+- **Owner feedback:** The previous Bézier and tail-pivot updates still did not reproduce the reference video.
+- **Rechecked both uploaded videos:** Current build `SVID_20261211_130045_1.mp4` (14.392s) and reference `SVID_20261211_125301_1.mp4` (24.026s). The current plane wrapper was positioned using a center-like offset (`last.x - 68`, `last.y - 30`) while the SVG's actual tail artwork is at approximately `(1.2%,55.5%)`. This means the trail endpoint was not the actual plane tail; changing only the rotation origin could not correct the gap.
+- [x] Remove the guessed `-68/-30` trail endpoint offsets. The trail now terminates at the exact shared stage coordinate `last.x,last.y`.
+- [x] Position the plane wrapper from the same live tail coordinate using the SVG artwork anchor (`1.2%,55.5%`) and align the wrapper via top/left plus anchor translation.
+- [x] Adjust Bézier controls to preserve a flatter launch section and a more pronounced rising bend toward the aircraft tail (`0.28` and `0.88` horizontal control ratios).
+- [ ] Verify compiled build and deployed Android video. Inspect at least three points during flight and confirm the red curve meets the plane's rear tail with no gap or overshoot while the aircraft moves.
+- **File changed:** `app/PlayGames/Aviator/Components/GameStage.tsx` and this roadmap.
+- **Commit:** `969a89dbcacda51b02e4ac42731351b04adb5742` (exact aircraft SVG tail anchor).
+- **Scope:** Visual aircraft placement and trail geometry only. No multiplier, crash outcome, round timing, bets, cashout, Supabase, SQL, Edge Functions, Bridge or wallet logic changed.
+- **Next exact step:** Check Actions result, then compare deployed Android recording with the same reference moments before any further visual tuning.
