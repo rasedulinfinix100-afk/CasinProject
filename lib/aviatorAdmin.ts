@@ -26,3 +26,27 @@ export async function aviatorAdminRequest(body: Record<string, unknown>) {
     return { data: null, error: { message: 'Project 2 Admin service is currently unreachable.' } };
   }
 }
+
+export async function aviatorAdminAccessRequest(body: Record<string, unknown>) {
+  const { data, error } = await supabase.auth.getSession();
+  if (error || !data.session?.access_token) {
+    return { data: null, error: { message: 'Please sign in again to verify Admin access.' } };
+  }
+  try {
+    const response = await fetch(GAMING_URL + '/functions/v1/game-admin-access', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: GAMING_ANON_KEY,
+        Authorization: 'Bearer ' + data.session.access_token,
+      },
+      cache: 'no-store',
+      body: JSON.stringify(body),
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) return { data: result, error: { message: result?.error || 'Game Admin request failed.' } };
+    return { data: result, error: null };
+  } catch {
+    return { data: null, error: { message: 'Project 2 Game Admin service is currently unreachable.' } };
+  }
+}
