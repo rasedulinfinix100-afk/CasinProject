@@ -89,7 +89,7 @@ The current Aviator registrations in both Project 2 `bridge_games` and Project 1
 ### Current registration and activation state — 2026-12-11
 - The Project 1 `game_wallet_clients` and Project 2 `bridge_games` Aviator registration rows are now both `active`; the SHA-256 hashes match.
 - Project 2 `config.aviator.game_enabled=false`; maintenance and emergency stop are false. Bridge v12 therefore blocks new sessions/debits until Game ON is explicitly enabled, while allowing already-debited settlement/refund operations through.
-- Player API v4 adds recovery of interrupted debit intents and pending refunds on the authenticated bet-history/retry path.
+- Player API v5 adds recovery of interrupted debit intents and pending refunds on the authenticated bet-history/retry path.
 - Game Admin Access v7 verifies the Project 1 JWT directly and authorizes access using the Project 2 `game_admins` registry, with granular `manage_settings` and `manage_admins` checks.
 - RLS and grants were rechecked: Aviator/Bridge tables have RLS enabled, no anon/authenticated policies or SELECT grants; runtime-secret and settlement RPCs are service-role only.
 - No wallet transaction has been executed. Owner-controlled end-to-end testing remains required before Game ON.
@@ -97,3 +97,9 @@ The current Aviator registrations in both Project 2 `bridge_games` and Project 1
 
 ### Crash-loss recovery hardening — 2026-12-11
 - Project 2 Aviator Engine v9 now scans for active bets attached to already-crashed rounds whenever a new stream connection starts. Any missed zero-payout settlement is retried through the same Bridge session and idempotency key. This complements the immediate crash-time settlement call.
+ 
+### Recovery and final test gate — 2026-12-11
+- Project 2 Player API v5 distinguishes terminal debit rejections from retryable Bridge/network failures. The bet-history path inspects operation status and recovers confirmed debits or retries a full-stake refund.
+- Project 2 Engine v9 scans active bets on crashed rounds at stream reconnect so a transient settlement failure is not permanently abandoned.
+- Project 1 and Project 2 Aviator registration rows are active, with matching API-key hashes. Project 2 Game ON remains false until the owner completes the controlled authenticated test.
+- No financial test operation has been executed; no wallet balance or ledger data was changed.
