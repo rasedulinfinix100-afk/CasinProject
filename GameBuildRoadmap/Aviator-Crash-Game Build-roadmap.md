@@ -1261,3 +1261,16 @@ Copy this block into the Work Log for each meaningful work batch:
 - **Commits:** `c8045e58e67a58612c5d65b7f867ab692a0c51e5` (takeoff trail origin and bounded flight path); `317ffa3e1e50da8cd3e38ff7cdc031caa6905230` (tail transform origin).
 - **Scope:** Visual flight path and aircraft positioning only. No multiplier/crash outcome, round timing, betting, cashout, Supabase, SQL, Edge Functions, Bridge, wallet or financial logic changed.
 - **Next exact step:** Check the latest Actions result; only after a successful build, compare a new Android recording with the requested takeoff and right-side flight constraints.
+
+
+## Final micro-polish — stationary waiting aircraft and exact takeoff point — 2026-12-11
+
+- **Owner scope:** Only waiting aircraft movement and takeoff/trail origin alignment. Do not alter any other game UI, flight curve, late-flight movement, stage bounds, betting, multiplier, crash, timing, or backend behavior.
+- [x] Remove the waiting-only `stage-plane-idle` class from the aircraft, disabling the independent idle bob animation. The aircraft remains completely still during the waiting countdown.
+- [x] Use the shared `last` coordinate for aircraft placement in every phase; remove the separate waiting offsets (`left=72`, `top=478`). Waiting aircraft now stays at the exact launch/tail anchor `(12,486)`.
+- [x] Preserve that same anchor at the first flight frame: before the late-flight vertical phase, use the rising trajectory's original Y value without applying the late-flight safe-zone clamp. This prevents a jump when takeoff begins.
+- [x] The red trail is still absent during waiting and begins at the same lower-left anchor when flight starts; it grows from that exact fixed point as the aircraft moves away.
+- **File changed:** `app/PlayGames/Aviator/Components/GameStage.tsx` only.
+- **Commit:** `625e4ed65c4ade5488669c6d65388057a188d381`.
+- [ ] Verify successful build/deployment and test countdown: aircraft must be perfectly still at the lower-left launch point; at takeoff it must move smoothly from that exact position and the red trail must begin there.
+- **Explicit non-scope:** No other source file or game behavior changed.
