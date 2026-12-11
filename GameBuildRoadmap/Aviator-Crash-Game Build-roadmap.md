@@ -1316,3 +1316,14 @@ Copy this block into the Work Log for each meaningful work batch:
 - **Commits:** `0faf98dbf1b5eef0058ee4427dc05358c85baef5` (audio controller); `8fcc43af2d311c9b6c451e27e25ae632441635fd` (menu toggles); `b0aa7253c9293b9aefbb1e4dfe92721205766f7f` (preference persistence and crash reset).
 - [ ] Verify GitHub Actions build/deployment, test first-gesture audio unlock on Android Chrome, verify continuous looping music, one flying sound per round, one crash sound per crash, independent toggles and saved preferences.
 - **Browser limitation:** Mobile browsers block audible autoplay before a user gesture. Audio is preloaded/decoded, then the first tap/key unlocks playback; absolute zero-latency playback cannot be guaranteed by browser policy or device hardware.
+
+
+## Aviator initial page scroll position correction — 2026-12-11
+
+- [x] Investigated the Aviator route, root layout, global CSS and page component. No CSS scroll snapping or forced scroll behavior was present; browser scroll restoration was the likely cause of reopening part-way down on mobile refresh/navigation.
+- [x] Added a mount-time top-of-page reset in `AviatorGame.tsx` using `useLayoutEffect`, before the browser paints the hydrated game UI.
+- [x] Set `history.scrollRestoration = 'manual'` while the Aviator page is mounted, and reset to `(0, 0)` on the browser `pageshow` event to cover reload/back-forward cache restoration.
+- [x] Restore the browser's previous scroll-restoration setting when leaving the Aviator page.
+- [x] Only `app/PlayGames/Aviator/Components/AviatorGame.tsx` changed. No stage sizing, game UI, animation, audio, round timing, betting, wallet, Supabase, SQL, Edge Functions or Bridge behavior changed.
+- **Commit:** `8da0903e0d352d74ea149bddab1e4042cf280e24`.
+- [ ] Verify GitHub Actions build/deploy and Android: open Aviator from another page, refresh while scrolled down, and use browser back/forward; each Aviator entry should begin at the top without requiring a manual swipe.
