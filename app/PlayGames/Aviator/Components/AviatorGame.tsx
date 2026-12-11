@@ -260,25 +260,25 @@ export default function AviatorGame() {
     setBetIds(current=>({...current,[id]:data.bet.id}));
     setSlots(current=>current.map(slot=>slot.id===id?{...slot,status:'queued'}:slot));
     await refreshBalance();await loadMyBets();
-    busySlots.current.delete(id);setActionBusy(null);
+    busySlots.current.delete(id);
   };
   const cashout=async(id:1|2)=>{
     if(busySlots.current.has(id))return;
     const selected=slots.find(slot=>slot.id===id);
     const betId=betIds[id];
     if(!selected||selected.status!=='active'||phase!=='flying'||!betId)return;
-    busySlots.current.add(id);setActionBusy(id);
+    busySlots.current.add(id);
     const {data,error}=await aviatorPlayerRequest({action:'cashout',bet_id:betId});
     if(error||!data?.bet){
       showToast(error?.message||'Cashout is not yet confirmed. Please retry.');
-      busySlots.current.delete(id);setActionBusy(null);return;
+      busySlots.current.delete(id);return;
     }
     const win=Number(data.bet.payout_bdt??0);
     const at=Number(data.bet.cashout_multiplier??multiplier);
     setSlots(current=>current.map(slot=>slot.id===id?{...slot,status:'cashed',cashoutAt:at,payout:win}:slot));
     showToast(`Cashed out at ${at.toFixed(2)}x · Payout ${win.toLocaleString('en-US')} BDT`);
     await refreshBalance();await loadMyBets();
-    busySlots.current.delete(id);setActionBusy(null);
+    busySlots.current.delete(id);
   };
   const toggleAutoBet=(id:1|2,enabled:boolean)=>setSlots(current=>current.map(slot=>slot.id===id?{...slot,autoBet:enabled}:slot));
   const toggleAutoCashOut=(id:1|2,enabled:boolean)=>setSlots(current=>current.map(slot=>slot.id===id?{...slot,autoCashOut:enabled}:slot));
@@ -289,14 +289,14 @@ export default function AviatorGame() {
     const selected=slots.find(slot=>slot.id===id);
     const betId=betIds[id];
     if(selected?.status!=='queued'||!betId)return;
-    busySlots.current.add(id);setActionBusy(id);
+    busySlots.current.add(id);
     const {data,error}=await aviatorPlayerRequest({action:'cancel',bet_id:betId});
-    if(error||!data?.bet){showToast(error?.message||'Refund is not yet confirmed.');busySlots.current.delete(id);setActionBusy(null);return;}
+    if(error||!data?.bet){showToast(error?.message||'Refund is not yet confirmed.');busySlots.current.delete(id);return;}
     setBetIds(current=>({...current,[id]:null}));
     setSlots(current=>current.map(slot=>slot.id===id?{...slot,status:'ready'}:slot));
     showToast('Bet cancelled and wallet refund confirmed.');
     await refreshBalance();await loadMyBets();
-    busySlots.current.delete(id);setActionBusy(null);
+    busySlots.current.delete(id);
   };
 
   useEffect(()=>{
