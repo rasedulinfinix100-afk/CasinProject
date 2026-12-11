@@ -3006,3 +3006,13 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Add a reusable Admin Management UI and connect future game Admin pages to the shared access function.
 - **Project boundary:** only Project 2 schema/data/functions were changed. Project 1 was called for its existing Auth and Main Admin checks only; no Project 1 schema, data, SQL, functions, secrets or financial logic were changed.
 - **Safety:** all game/wallet registrations remain disabled; no real-money bet, debit, cashout, payout or refund was executed.
+
+
+## Aviator Access request routing defect — 2026-12-11
+
+- [x] Reviewed the owner-provided Android screenshot: the browser showed `Failed to send a request to the Edge Function`, not a definitive authorization rejection.
+- [x] Confirmed Project 2 `game-admin-access` v1 is ACTIVE and GitHub Actions Run #1335 succeeded for the previous frontend commit.
+- [x] Found the frontend routing defect: `AdminShell` used `supabase.functions.invoke('game-admin-access')`, but the shared `supabase` client is configured for Project 1. The new Edge Function exists in Project 2.
+- [x] Changed the Aviator gate to send the request directly to Project 2 `GAMING_URL/functions/v1/game-admin-access`, using the existing Project 1 Auth session token and Project 2 public anon key.
+- [ ] Verify GitHub Actions and live deployment for the routing correction; then retest the owner's Aviator Control page.
+- **Security:** Project 2 still validates Project 1 Auth and Main Admin permission plus active Project 2 Admin registry membership and game scope. No authorization gate was removed. Project 1 data/schema/functions remain unchanged.
