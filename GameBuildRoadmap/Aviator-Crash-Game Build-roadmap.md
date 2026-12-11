@@ -1380,3 +1380,19 @@ Copy this block into the Work Log for each meaningful work batch:
 - [ ] Do not activate either registration or accept real-money play until all Project 2 engine, Admin permission, fairness, atomic settlement, zero-payout and recovery tests pass.
 - **Project 1 boundary:** only the owner-authorized registration row was inserted. No Project 1 SQL, schema, Edge Function, financial logic or deployment was changed.
 - **No user money movement:** no bet, debit, payout, refund, session creation or live-money test was performed.
+
+
+## Aviator Admin Control foundation — 2026-12-11
+
+- [x] Added atomic Project 2 Admin configuration update in existing `bridge_games.config`; no new table created.
+- [x] Added strict server validation for maintenance, emergency stop, bet min/max and optional disclosed minimum crash threshold.
+- [x] Retain at most 100 Admin configuration audit events with actor, reason, before/after state and timestamp; do not store routine API/query/debug logs.
+- [x] Added a server-side Main Admin permission check using the existing Project 1 Auth and Admin summary endpoints. No Project 1 function or SQL was modified.
+- [x] Deployed Project 2 Edge Function `aviator-admin-control` v2.
+- [x] Added Main Admin-only Admin Panel route `/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Aviator-Control/` and sidebar link.
+- [x] Kept Game ON hard-locked by the database function until the authoritative game engine and verification are complete.
+- [x] UI indicates that saved settings are staging-only and do not alter the current browser demo.
+- [ ] Verify GitHub Actions build/deployment and access on the live site.
+- [ ] Test Admin authorization, configuration save/read, audit history, and validation.
+- [ ] Continue with Project 2-only server-authoritative round engine; preserve the Aviator frontend design exactly.
+- **Safety:** no game round, bet, cashout, wallet debit, payout or refund was executed.
