@@ -43,7 +43,7 @@ export default function AviatorAdminControl() {
   const save=async()=>{
     if(reason.trim().length<5){setError('Please enter a reason of at least 5 characters for the Admin audit.');return;}
     if(settings.min_bet_bdt<1||settings.max_bet_bdt<settings.min_bet_bdt||settings.max_bet_bdt>25000){setError('Bet limits must be between 1 and 25,000 BDT, and maximum must be at least minimum.');return;}
-    if(settings.min_crash_multiplier!==null&&(settings.min_crash_multiplier<1.01||settings.min_crash_multiplier>1000)){setError('Minimum crash multiplier must be between 1.01x and 1000x, or cleared.');return;}
+    if(settings.min_crash_multiplier!==null&&(settings.min_crash_multiplier<1.01||settings.min_crash_multiplier>999.99)){setError('Minimum crash multiplier must be between 1.01x and 999.99x, or cleared.');return;}
     setSaving(true);setError('');setNotice('');
     const payload={
       game_enabled:settings.game_enabled,maintenance_mode:settings.maintenance_mode,emergency_stop:settings.emergency_stop,
@@ -82,9 +82,9 @@ export default function AviatorAdminControl() {
       </section>
 
       <section className="aviator-admin-card">
-        <header><div><h2>Minimum Crash Multiplier Rule</h2><p>Optional disclosed rule; clear it to return to the normal server-generated distribution.</p></div></header>
-        <label className="aviator-admin-crash-field">Minimum crash threshold (x)<input type="number" min="1.01" max="1000" step="0.01" placeholder="Disabled — normal distribution" value={settings.min_crash_multiplier??''} onChange={e=>update('min_crash_multiplier',e.target.value===''?null:Number(e.target.value))}/></label>
-        <p className="aviator-admin-warning">Important: if a 20x threshold is saved, the future engine must disclose that altered crash rule to players before they wager and include it in the round verification proof. It is not a guaranteed player win or payout. This setting is stored only; it is not active in the current demo.</p>
+        <header><div><h2>Minimum Crash Multiplier Rule</h2><p>The server must not crash at or below this value; clear it to return to the normal server-generated distribution.</p></div></header>
+        <label className="aviator-admin-crash-field">No-crash-through multiplier (x)<input type="number" min="1.01" max="999.99" step="0.01" placeholder="Disabled — normal distribution" value={settings.min_crash_multiplier??''} onChange={e=>update('min_crash_multiplier',e.target.value===''?null:Number(e.target.value))}/></label>
+        <p className="aviator-admin-warning">Important: if 20.00x is set, the server will not crash at 20.00x or below; the earliest permitted crash point is 20.01x. This altered rule is disclosed before betting and included in the round proof. It is not a guaranteed player win or payout.</p>
       </section>
 
       <section className="aviator-admin-card">
