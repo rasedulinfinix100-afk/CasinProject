@@ -1211,3 +1211,11 @@
 .stage-plane.stage-plane-falling{
   animation:aviator-plane-drop .72s cubic-bezier(.45,.05,.9,.45) forwards!important;
 }
+
+
+/* Flight motion is computed once in GameStage so aircraft and trail stay locked together.
+   Disable the old independent image bob, which caused the visible tail-to-trail gap. */
+.stage-plane:not(.stage-plane-idle) img{
+  animation:none!important;
+  transform:none!important;
+}
