@@ -1238,3 +1238,9 @@
   from{transform:translate3d(0,0,0) rotate(-20deg);opacity:1}
   to{transform:translate3d(145%, -34%, 0) rotate(-20deg);opacity:0}
 }
+
+
+/* Rotate the aircraft around its rear-tail tip so the live trail endpoint remains attached. */
+.stage-plane{
+  transform-origin:1.2% 55.5%!important;
+}
