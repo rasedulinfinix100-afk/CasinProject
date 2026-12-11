@@ -1252,3 +1252,30 @@
   transform-origin:0 0!important;
   overflow:visible;
 }
+
+
+/* Owner menu-position refinement — open directly below the header menu control. */
+.aviator-menu-backdrop{
+  align-items:flex-start!important;
+  justify-content:flex-end!important;
+  padding:48px 16px 12px!important;
+}
+.aviator-menu-panel{
+  margin:0!important;
+  width:min(90vw,420px)!important;
+  max-height:calc(100dvh - 60px)!important;
+  overflow-y:auto!important;
+}
+@media(max-width:520px){
+  .aviator-menu-backdrop{
+    align-items:flex-start!important;
+    justify-content:flex-end!important;
+    padding:48px 10vw 12px 0!important;
+  }
+  .aviator-menu-panel{
+    width:90vw!important;
+    max-width:640px!important;
+    max-height:calc(100dvh - 60px)!important;
+    overflow-y:auto!important;
+  }
+}
