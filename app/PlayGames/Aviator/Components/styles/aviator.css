@@ -1279,3 +1279,85 @@
     overflow-y:auto!important;
   }
 }
+
+
+/* Video-reference public chat panel — full-screen mobile overlay with fixed composer. */
+.aviator-chat-overlay{
+  position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;
+  background:#151617;color:#f1f2f3;
+  animation:aviator-chat-open .18s ease-out both;
+}
+.aviator-chat-topbar{
+  position:relative;z-index:2;flex:0 0 54px;height:54px;margin:0 10px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 10px;border:1px solid #343639;border-radius:0 0 15px 15px;
+  background:#202224;box-shadow:0 5px 16px #0005;
+}
+.aviator-chat-info,.aviator-chat-close{
+  width:32px;height:32px;display:grid;place-items:center;
+  border:0;border-radius:50%;background:#303337;color:#aeb2b7;
+}
+.aviator-chat-info{font:700 19px Georgia,serif}
+.aviator-chat-close{font-size:26px;font-weight:300;line-height:1}
+.aviator-chat-online{font-size:13px;color:#aeb2b7}
+.aviator-chat-online strong{color:#48d47b;font-weight:800}
+.aviator-chat-messages{
+  flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  padding:8px 12px 14px;display:flex;flex-direction:column;gap:9px;
+  scrollbar-width:thin;scrollbar-color:#45484c transparent;
+}
+.aviator-chat-row{display:grid;grid-template-columns:34px minmax(0,1fr) 28px;gap:8px;align-items:center}
+.aviator-chat-avatar{
+  width:32px;height:32px;display:grid;place-items:center;border-radius:50%;
+  background:#d7dadd;color:#202326;font-size:18px;overflow:hidden;
+}
+.aviator-chat-bubble{
+  min-width:0;max-width:100%;padding:9px 10px;border-radius:0 13px 13px 13px;
+  background:#252729;color:#e5e6e7;overflow-wrap:anywhere;
+}
+.aviator-chat-row.is-mine .aviator-chat-bubble{background:#54224f}
+.aviator-chat-meta{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.aviator-chat-meta strong{font-size:11px;color:#7bdc85}
+.aviator-chat-meta time{font-size:10px;color:#777d82}
+.aviator-chat-bubble p{margin:0;white-space:pre-wrap;font-size:12px;line-height:1.4}
+.aviator-chat-like{
+  align-self:center;display:flex;flex-direction:column;align-items:center;gap:2px;
+  border:0;background:none;color:#555a5f;font-size:19px;padding:3px;
+}
+.aviator-chat-like.is-liked{color:#f15b72}
+.aviator-chat-like small{font-size:9px;color:#aeb2b7}
+.aviator-chat-composer{
+  flex:0 0 auto;margin:8px 10px 10px;padding:10px 12px 8px;
+  border:1px solid #393c40;border-radius:17px;background:#222426;
+  box-shadow:0 -5px 16px #0003;
+}
+.aviator-chat-composer textarea{
+  display:block;width:100%;min-height:38px;max-height:88px;resize:none;
+  border:0;outline:0;background:transparent;color:#f4f5f6;
+  font:12px/1.45 Manrope,Arial,sans-serif;
+}
+.aviator-chat-composer textarea::placeholder{color:#858a90}
+.aviator-chat-compose-bottom{display:flex;align-items:center;justify-content:flex-end;gap:12px}
+.aviator-chat-compose-bottom span{font-size:10px;color:#8e9399}
+.aviator-chat-compose-bottom button{
+  width:28px;height:28px;display:grid;place-items:center;border:0;
+  background:transparent;color:#7c838a;padding:2px;
+}
+.aviator-chat-compose-bottom button:disabled{opacity:.35}
+.aviator-chat-compose-bottom svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.aviator-chat-icon{
+  width:27px;height:30px;display:grid;place-items:center;padding:0;
+  border:0;background:transparent;color:#b9bdc2;cursor:pointer;
+}
+.aviator-chat-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@keyframes aviator-chat-open{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:520px){
+  .aviator-chat-topbar{flex-basis:52px;height:52px;margin:0 9px}
+  .aviator-chat-messages{padding:7px 10px 12px;gap:8px}
+  .aviator-chat-row{grid-template-columns:32px minmax(0,1fr) 26px;gap:7px}
+  .aviator-chat-avatar{width:30px;height:30px}
+  .aviator-chat-bubble{padding:8px 9px}
+  .aviator-chat-bubble p{font-size:12px}
+  .aviator-chat-composer{margin:7px 9px 9px;padding:9px 11px 7px}
+}
+@media(prefers-reduced-motion:reduce){.aviator-chat-overlay{animation:none}}
