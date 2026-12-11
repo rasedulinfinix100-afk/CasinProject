@@ -72,7 +72,7 @@ export default function GameStage({ phase, multiplier, countdown, crashAt, fligh
       </>}
       <div className={`stage-plane ${phase === 'crashed' ? 'stage-plane-falling' : ''}`} style={{ left: `${last.x / 10}%`, top: `${last.y / 5}%`, transform: 'rotate(-20deg) translate(-1.2%, -55.5%)' }}><img src={planeSrc} alt="Aviator aircraft" draggable="false"/></div>
       {phase === 'crashed' && <div className="stage-result"><strong>FLEW AWAY!</strong><b>{crashAt.toFixed(2)}x</b><span>Round finished</span></div>}
-      <div className="stage-live"><i /> DEMO ROUND</div>
+      <div className="stage-live"><i /> SERVER ROUND</div>
       <div className="stage-players"><span className="stage-avatars"><i>A</i><i>R</i><i>M</i></span><b>1,333</b></div>
     </section>
   );
