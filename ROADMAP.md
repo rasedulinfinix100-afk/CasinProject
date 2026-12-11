@@ -2905,3 +2905,19 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Add the generated plaintext credential to Project 2 Edge Function secrets as `AVIATOR_BRIDGE_GAME_KEY` before deploying server-to-server Bridge integration. Do not put it in browser code or Git.
 - [ ] Keep both registration rows disabled until Project 2 server-side game engine, Admin authorization, fairness proof, zero-payout Bridge compatibility, and end-to-end conformance tests pass.
 - **Project 1 boundary:** the only Project 1 write was the explicitly authorized `game_wallet_clients` registration row. No Project 1 function, SQL, schema, existing financial data, or deployment was changed.
+
+
+## Aviator Admin Control foundation — 2026-12-11
+
+- [x] Added Project 2 migration `20261211161000_aviator_admin_config_control_v1` with atomic row-locked configuration updates stored in existing `bridge_games.config`; no additional table created.
+- [x] Added hardening migration `20261211162000_aviator_admin_hold_game_enable_until_engine_ready`; server rejects any attempt to set Game ON until the authoritative engine is ready.
+- [x] Admin configuration supports maintenance mode, emergency stop, min/max BDT bet limits and an optional minimum crash threshold (1.01x–1000x or cleared).
+- [x] Admin audit history is bounded to the latest 100 configuration changes and records actor, reason, previous settings, new settings and timestamp. Routine query/debug logs are not stored.
+- [x] Deployed Project 2 Edge Function `aviator-admin-control` v2. It verifies the user's Project 1 session and existing Main Admin permission using the existing `admin-user-dashboard` endpoint; no Project 1 code/function/SQL change was made.
+- [x] Added Main Admin-only Aviator Control page at `app/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Aviator-Control/` and sidebar navigation.
+- [x] UI clearly labels settings as staging-only; the current browser demo is not affected and Game ON remains locked.
+- [ ] Verify GitHub Actions build and Admin page after deployment.
+- [ ] Test Admin allow/deny, config save/read, audit append/truncation and invalid value rejection with an authorized Main Admin session.
+- [ ] Implement the server-authoritative Aviator round engine, player disclosure and fairness proof before activating any configured crash rule.
+- **No money movement:** no bet, debit, settlement, refund or live-money test was executed.
+- **Project 1 boundary:** no changes after the one owner-authorized matching registration row.
