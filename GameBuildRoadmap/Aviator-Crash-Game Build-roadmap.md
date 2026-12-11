@@ -1593,3 +1593,7 @@ Copy this block into the Work Log for each meaningful work batch:
 - Engine v9 retries any active bet attached to a crashed round when a stream reconnects, in addition to immediate crash-time settlement.
 - Frontend keeps the request id for retryable network/server failures and resets it for terminal 4xx rejections.
 - Game ON remains false; the two registration rows are active for owner-controlled testing. No live wallet debit, payout or refund has been executed.
+
+
+### Admin recovery monitoring — 2026-12-11
+- Aviator Admin Control v10 now reports pending debit/record/refund recovery intents alongside active, cashed-out, lost and refunded bet counts. The Admin Panel shows this as a separate Recovery Pending metric.
