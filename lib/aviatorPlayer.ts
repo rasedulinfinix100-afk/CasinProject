@@ -19,7 +19,7 @@ export async function aviatorPlayerRequest(body: Record<string, unknown>) {
       body: JSON.stringify(body),
     });
     const result = await response.json().catch(() => ({}));
-    if (!response.ok) return { data: result, error: { message: result?.error || "Aviator request failed." } };
+    if (!response.ok) return { data: result, error: { message: result?.error || "Aviator request failed.", status: response.status } };
     return { data: result, error: null };
   } catch {
     return { data: null, error: { message: "Aviator server is unavailable. Please retry." } };
