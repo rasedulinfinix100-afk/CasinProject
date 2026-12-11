@@ -29,16 +29,16 @@ export default function GameStage({ phase, multiplier, countdown, crashAt, fligh
     ? { x: 72, y: 478 }
     : flightPoint(flightProgress, flightElapsedMs);
 
-  // Align the line with the actual rear-tail tip of the 1000x400 aircraft SVG.
-  // The plane wrapper is positioned from the same point and rotated around this tail anchor.
-  const trailEnd = { x: Math.max(first.x + 1, last.x - 68), y: last.y - 30 };
+  // The SVG aircraft's rear-tail tip is its (1.2%, 55.5%) artwork coordinate.
+  // 'last' is now that exact tail coordinate in stage SVG space, not the plane-box center.
+  const trailEnd = { x: last.x, y: last.y };
   const dx = trailEnd.x - first.x;
 
   // Rebuild one smooth concave-up Bézier from the permanently fixed lower-left
   // origin to the aircraft tail every frame. As the aircraft moves down/up, the
   // whole curve naturally flattens/steepens like the reference video.
-  const control1 = { x: first.x + dx * 0.30, y: first.y };
-  const control2 = { x: first.x + dx * 0.76, y: trailEnd.y };
+  const control1 = { x: first.x + dx * 0.28, y: first.y };
+  const control2 = { x: first.x + dx * 0.88, y: trailEnd.y };
   const n = (v: number) => Number(v.toFixed(1));
   const trailPath = `M ${n(first.x)} ${n(first.y)} C ${n(control1.x)} ${n(control1.y)}, ${n(control2.x)} ${n(control2.y)}, ${n(trailEnd.x)} ${n(trailEnd.y)}`;
   const radialEnergy = phase === 'flying' ? Math.min(1, flightElapsedMs / 5200) : 0;
@@ -65,7 +65,7 @@ export default function GameStage({ phase, multiplier, countdown, crashAt, fligh
 
         {phase === 'flying' && <div className="stage-flight-caption">THE FLIGHT IS LIVE</div>}
       </>}
-      <div className={`stage-plane ${phase === 'waiting' ? 'stage-plane-idle' : ''} ${phase === 'crashed' ? 'stage-plane-falling' : ''}`} style={{ left: `${(phase === 'waiting' ? 60 : last.x) / 10 - 7}%`, bottom: `${(500 - (phase === 'waiting' ? 478 : last.y)) / 5 - 0.1}%` }}><img src={planeSrc} alt="Aviator aircraft" draggable="false"/></div>
+      <div className={`stage-plane ${phase === 'waiting' ? 'stage-plane-idle' : ''} ${phase === 'crashed' ? 'stage-plane-falling' : ''}`} style={{ left: `${(phase === 'waiting' ? 72 : last.x) / 10}%`, top: `${(phase === 'waiting' ? 478 : last.y) / 5}%`, transform: 'translate(-1.2%, -55.5%) rotate(-20deg)' }}><img src={planeSrc} alt="Aviator aircraft" draggable="false"/></div>
       {phase === 'crashed' && <div className="stage-result"><strong>FLEW AWAY!</strong><b>{crashAt.toFixed(2)}x</b><span>Round finished</span></div>}
       <div className="stage-live"><i /> DEMO ROUND</div>
       <div className="stage-players"><span className="stage-avatars"><i>A</i><i>R</i><i>M</i></span><b>1,333</b></div>
