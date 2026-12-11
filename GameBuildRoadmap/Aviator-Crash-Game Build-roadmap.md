@@ -1191,3 +1191,26 @@ Copy this block into the Work Log for each meaningful work batch:
 - **Commit:** `55a38aecdbce0fd1a275dd6c841d736f155abde3` (kite-string border-contact trajectory).
 - **Scope:** Visual trajectory geometry only. No multiplier, crash outcome, round timing, bets, cashout, Supabase, SQL, Edge Functions, Bridge, wallet or financial logic changed.
 - **Next exact step:** Check the latest Actions run, then inspect a deployed Android flight recording through at least two full down/up cycles.
+
+
+## Reference video study — dynamic aircraft-anchored Bézier trail — 2026-12-11
+
+- **Reference source:** Owner-uploaded `SVID_20261211_125301_1.mp4` (24.03 seconds; sampled through waiting, takeoff, rising flight, right-side vertical movement and crash).
+- **Observed reference behaviour:**
+  1. During waiting, the aircraft rests at the lower-left launch position and no flight trail is drawn.
+  2. At takeoff, the red trail begins at the stage's lower-left inner corner and grows toward the aircraft.
+  3. The trail is one smooth concave-up curve, not a polyline with local oscillations and not a string progressively laid along the bottom border.
+  4. The origin remains fixed at the lower-left corner.
+  5. The aircraft's live rear/tail position is the other endpoint. When the aircraft moves down on the right, the curve flattens; when it rises, the curve steepens. The complete curve is recalculated from the two endpoints each frame.
+  6. The red filled area follows the same curve and closes vertically to the stage bottom at the current endpoint's x-coordinate.
+  7. On crash, the active trail disappears with the flight; the result state is then shown.
+- [x] Replace the sampled point-by-point trail with one cubic Bézier path, rebuilt every render from fixed origin `(12,486)` to the aircraft-tail endpoint.
+- [x] Use control points at 30% and 76% of the horizontal span to maintain the reference's gentle start and steeper rise near the aircraft.
+- [x] Drive the aircraft's live vertical position with a smooth late-flight oscillation; the trail is reshaped from the same endpoint rather than applying a separate wave to each trail point.
+- [x] Keep the red fill closed from the same Bézier endpoint vertically to stage bottom, matching the reference's triangular/curved flight area.
+- [x] Preserve existing waiting state, multiplier, round timing, betting, cashout and crash-result state logic.
+- [ ] Verify Build/Deploy and compare deployed Android footage with the source video, especially tail contact during repeated right-side up/down cycles and the crash transition.
+- **File changed:** `app/PlayGames/Aviator/Components/GameStage.tsx` and this roadmap.
+- **Commit:** `501bad8c5a97675d63bbb8d3e6abcecee2fc0031` (dynamic cubic Bézier trail anchored to aircraft tail).
+- **Scope:** Visual flight trajectory only. No multiplier result, crash outcome, round timing, betting, cashout, Supabase, SQL, Edge Functions, Bridge, wallet or financial logic changed.
+- **Next exact step:** Confirm Actions build/deploy and inspect a new Android recording through at least two late-flight vertical cycles and crash.
