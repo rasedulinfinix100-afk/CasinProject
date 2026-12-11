@@ -2797,3 +2797,11 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Keep auto settings on the slot state across round resets; no wallet, Supabase, SQL, Edge Function or Bridge changes.
 - [ ] Verify mobile zoom behavior, 1 BDT initial stake, manual betting, repeated Auto Bet, target Auto Cash Out and insufficient-demo-credit handling on Android after deployment.
 - **Reference interpretation:** The supplied screenshot shows per-slot Auto Bet and Auto Cash Out toggles with a configurable multiplier field and a clear/disable control.
+
+
+## Aviator Auto Settings visual grid refinement — 2026-12-11
+
+- [x] Restyle the Auto Bet / Auto Cash Out controls as a compact charcoal rounded grid matching the supplied mobile reference.
+- [x] Use green active toggle states, dark multiplier input, and a compact clear (×) control.
+- [x] Keep each betting slot's Auto Settings independent and responsive on narrow Android screens.
+- [ ] Verify visual layout and toggle/input interactions on deployed mobile browsers after the GitHub Pages build.
