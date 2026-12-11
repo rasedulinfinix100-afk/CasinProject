@@ -21,7 +21,7 @@ export default function AviatorHeader({ balance, balanceLoading, signedIn, onMen
       <div className="aviator-header-right">
         <div className="aviator-balance">
           <small>{signedIn ? "WALLET BALANCE" : "SIGN IN REQUIRED"}</small>
-          <strong>{!signedIn ? "—" : balanceLoading ? "Loading…" : (balance ?? 0).toLocaleString("en-US", { maximumFractionDigits: 2 })} <span>BDT</span></strong>
+          <strong>{!signedIn ? "—" : balanceLoading ? "Loading…" : balance === null ? "Unavailable" : balance.toLocaleString("en-US", { maximumFractionDigits: 2 })} <span>BDT</span></strong>
         </div>
         <button className="aviator-icon-button" type="button" aria-label="Game menu" aria-haspopup="dialog" aria-expanded={menuOpen} aria-controls="aviator-game-menu" onClick={onMenu}>☰</button>
         <button className="aviator-chat-icon" type="button" aria-label="Open game chat" aria-haspopup="dialog" aria-expanded={chatOpen} onClick={onChat}>
