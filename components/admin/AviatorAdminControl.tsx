@@ -82,7 +82,7 @@ export default function AviatorAdminControl() {
       </section>
 
       <section className="aviator-admin-card">
-        <header><div><h2>Minimum Crash Multiplier Rule</h2><p>The server must not crash at or below this value; clear it to return to the normal server-generated distribution.</p></div></header>
+        <header><div><h2>No-crash-through Rule</h2><p>The server must not crash at or below this value; clear it to return to the normal server-generated distribution.</p></div></header>
         <label className="aviator-admin-crash-field">No-crash-through multiplier (x)<input type="number" min="1.01" max="999.99" step="0.01" placeholder="Disabled — normal distribution" value={settings.min_crash_multiplier??''} onChange={e=>update('min_crash_multiplier',e.target.value===''?null:Number(e.target.value))}/></label>
         <p className="aviator-admin-warning">Important: if 20.00x is set, the server will not crash at 20.00x or below; the earliest permitted crash point is 20.01x. This altered rule is disclosed before betting and included in the round proof. It is not a guaranteed player win or payout.</p>
       </section>
