@@ -75,6 +75,7 @@ export default function AviatorGame() {
     const applyEvent=(event:any)=>{
       if(event.phase==='history'){
         if(Array.isArray(event.items))setHistory(event.items.map((item:any)=>({id:Number(item.id),multiplier:Number(item.multiplier)})));
+        if(event.latest_proof){setLastProof(event.latest_proof);setCurrentProof(event.latest_proof);}
         return;
       }
       if(event.phase==='disabled'){
