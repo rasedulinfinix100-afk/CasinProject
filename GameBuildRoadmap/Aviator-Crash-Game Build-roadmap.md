@@ -1426,3 +1426,7 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Finalized strict no-crash-through semantics and validation: threshold 20.00x means crash result must be above 20.00x (minimum 20.01x); maximum configured threshold 999.99x.
 - [x] Server stream now returns the latest completed round's revealed proof with round history, allowing verification after refresh/reconnect.
 - [ ] Final GitHub Actions build, Admin panel test and full browser round verification pending.
+
+
+- [x] GitHub Actions Run #1314 passed: Next.js static export build and GitHub Pages deployment succeeded for commit `9ad9074`.
+- [ ] Follow-up commits adding persisted latest-proof restoration are pending the subsequent Actions run.
