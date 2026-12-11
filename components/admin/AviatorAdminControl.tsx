@@ -10,6 +10,7 @@ type Settings = {
   min_bet_bdt: number; max_bet_bdt: number; min_crash_multiplier: number | null;
   revision: number; updated_at?: string;
 };
+type Operations = { summary:{total_rounds:number;active_bets:number;cashed_out_bets:number;lost_bets:number;refunded_bets:number}; rounds:any[]; bets:any[] };
 type AuditEntry = {
   action?: string; reason?: string; after?: Partial<Settings>; created_at?: string;
 };
@@ -27,6 +28,9 @@ export default function AviatorAdminControl() {
   const [error,setError]=useState('');
   const [notice,setNotice]=useState('');
   const [registrationStatus,setRegistrationStatus]=useState('disabled');
+  const [operations,setOperations]=useState<Operations|null>(null);
+  const [operationsLoading,setOperationsLoading]=useState(false);
+  const [operationsError,setOperationsError]=useState('');
 
   const load=useCallback(async()=>{
     setLoading(true);setError('');
@@ -37,7 +41,13 @@ export default function AviatorAdminControl() {
     setRegistrationStatus(data.registration_status||'disabled');
     setLoading(false);
   },[]);
-  useEffect(()=>{void load();},[load]);
+  const loadOperations=useCallback(async()=>{
+    setOperationsLoading(true);setOperationsError('');
+    const {data,error}=await aviatorAdminRequest({action:'operations'});
+    if(error||!data||data.error){setOperationsError(data?.error||error?.message||'Unable to load game operations.');setOperationsLoading(false);return;}
+    setOperations(data);setOperationsLoading(false);
+  },[]);
+  useEffect(()=>{void load();void loadOperations();},[load,loadOperations]);
 
   const update=<K extends keyof Settings>(key:K,value:Settings[K])=>setSettings(current=>({...current,[key]:value}));
   const save=async()=>{
@@ -52,7 +62,7 @@ export default function AviatorAdminControl() {
     };
     const {data,error}=await aviatorAdminRequest({action:'update',settings:payload,reason:reason.trim()});
     if(error||!data?.updated){setError(data?.error||error?.message||'Configuration was not saved.');setSaving(false);return;}
-    setReason('');setNotice('Configuration saved in Project 2. Server demo rounds will follow these settings; real-money wallet operations remain disabled.');
+    setReason('');setNotice('Configuration saved in Project 2. New bets are accepted only when both game registration and Game ON are enabled. Existing settlements and refunds remain available during a pause.');
     await load();setSaving(false);
   };
 
@@ -60,15 +70,15 @@ export default function AviatorAdminControl() {
     <div className="aviator-admin-control">
       <div className="aviator-admin-status">
         <div><span className="aviator-admin-eyebrow">GAME REGISTRATION</span><strong>Aviator Crash</strong><small>Game ID · 376de24c-e65a-453c-a566-46b7ce11ec4e</small></div>
-        <span className="aviator-admin-disabled">WALLET BRIDGE {registrationStatus.toUpperCase()} · DEMO ONLY</span>
+        <span className="aviator-admin-disabled">WALLET REGISTRATION · {registrationStatus.toUpperCase()}</span>
       </div>
-      <div className="aviator-admin-notice"><strong>Server-authoritative demo mode</strong><p>Game ON starts server-generated demo rounds. The Project 1 wallet adapter and both game registrations remain disabled, so this control cannot move real money. Configured minimum crash rules must be disclosed to players and included in each round proof.</p></div>
+      <div className="aviator-admin-notice"><strong>Real-wallet safety gate</strong><p>New sessions and bet debits require an active game registration and Game ON. Cashout settlement and refunds remain available for already-debited bets while maintenance or emergency stop is enabled. Do not enable the game until both Project registrations and end-to-end tests are verified.</p></div>
       {error&&<div className="aviator-admin-error" role="alert">{error}</div>}
       {notice&&<div className="aviator-admin-success" role="status">{notice}</div>}
 
       <section className="aviator-admin-card">
         <header><div><h2>Game Operations</h2><p>Operational switches are saved for the Project 2 engine.</p></div><span>REV {settings.revision}</span></header>
-        <div className="aviator-admin-setting-row"><div><strong>Game ON / OFF</strong><small>Controls server-authoritative demo rounds only. Real-money wallet integration is disabled.</small></div><label className="aviator-admin-switch"><input type="checkbox" checked={settings.game_enabled} onChange={e=>update('game_enabled',e.target.checked)}/><i/></label></div>
+        <div className="aviator-admin-setting-row"><div><strong>Game ON / OFF</strong><small>Enables new real-wallet sessions and bets only after registration is active.</small></div><label className="aviator-admin-switch"><input type="checkbox" checked={settings.game_enabled} disabled={registrationStatus!=='active'} onChange={e=>update('game_enabled',e.target.checked)}/><i/></label></div>
         <div className="aviator-admin-setting-row"><div><strong>Maintenance Mode</strong><small>Prepare a no-new-play maintenance state.</small></div><label className="aviator-admin-switch"><input type="checkbox" checked={settings.maintenance_mode} onChange={e=>update('maintenance_mode',e.target.checked)}/><i/></label></div>
         <div className="aviator-admin-setting-row"><div><strong>Emergency Stop</strong><small>Prepare an immediate stop for new rounds and bets.</small></div><label className="aviator-admin-switch is-danger"><input type="checkbox" checked={settings.emergency_stop} onChange={e=>update('emergency_stop',e.target.checked)}/><i/></label></div>
       </section>
@@ -85,6 +95,18 @@ export default function AviatorAdminControl() {
         <header><div><h2>No-crash-through Rule</h2><p>The server must not crash at or below this value; clear it to return to the normal server-generated distribution.</p></div></header>
         <label className="aviator-admin-crash-field">No-crash-through multiplier (x)<input type="number" min="1.01" max="999.99" step="0.01" placeholder="Disabled — normal distribution" value={settings.min_crash_multiplier??''} onChange={e=>update('min_crash_multiplier',e.target.value===''?null:Number(e.target.value))}/></label>
         <p className="aviator-admin-warning">Important: if 20.00x is set, the server will not crash at 20.00x or below; the earliest permitted crash point is 20.01x. This altered rule is disclosed before betting and included in the round proof. It is not a guaranteed player win or payout.</p>
+      </section>
+
+      <section className="aviator-admin-card aviator-admin-operations">
+        <header><div><h2>Live Game Operations</h2><p>Server-side round and player bet activity from Project 2.</p></div><button type="button" onClick={()=>void loadOperations()} disabled={operationsLoading}>{operationsLoading?'Refreshing…':'Refresh'}</button></header>
+        {operationsError&&<div className="aviator-admin-error" role="alert">{operationsError}</div>}
+        <div className="aviator-admin-operation-stats">{[
+          ['Rounds',operations?.summary.total_rounds??0],['Active Bets',operations?.summary.active_bets??0],['Cashed Out',operations?.summary.cashed_out_bets??0],['Lost',operations?.summary.lost_bets??0],['Refunded',operations?.summary.refunded_bets??0],
+        ].map(([label,value])=><div key={String(label)}><strong>{Number(value).toLocaleString('en-US')}</strong><small>{label}</small></div>)}</div>
+        <h3>Recent Bets</h3>
+        <div className="aviator-admin-table-wrap"><table><thead><tr><th>Round</th><th>Slot</th><th>Stake</th><th>Status</th><th>Payout</th></tr></thead><tbody>{operations?.bets.map((bet:any)=><tr key={bet.id}><td>#{bet.round_no}</td><td>{bet.slot_no}</td><td>৳{Number(bet.stake_bdt).toFixed(2)}</td><td>{bet.status}</td><td>৳{Number(bet.payout_bdt??0).toFixed(2)}</td></tr>)}</tbody></table>{!operationsLoading&&operations?.bets.length===0&&<p className="aviator-admin-empty">No bets have been recorded.</p>}</div>
+        <h3>Recent Rounds</h3>
+        <div className="aviator-admin-table-wrap"><table><thead><tr><th>Round</th><th>Phase</th><th>Crash</th><th>Created</th></tr></thead><tbody>{operations?.rounds.map((round:any)=><tr key={round.id}><td>#{round.round_no}</td><td>{round.phase}</td><td>{round.crash_multiplier==null?'—':Number(round.crash_multiplier).toFixed(2)+'x'}</td><td>{new Date(round.created_at).toLocaleString('en-GB')}</td></tr>)}</tbody></table>{!operationsLoading&&operations?.rounds.length===0&&<p className="aviator-admin-empty">No rounds have been generated.</p>}</div>
       </section>
 
       <section className="aviator-admin-card">
