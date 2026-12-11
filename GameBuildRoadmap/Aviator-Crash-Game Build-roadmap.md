@@ -1501,7 +1501,7 @@ Copy this block into the Work Log for each meaningful work batch:
 - [ ] Owner retest of configuration read/update and audit display pending.
 - **Real money remains disabled.**
 
-## Real-money conversion — server-side bet foundation (2026-12-11)
+## Historical implementation checkpoint — server-side bet foundation (2026-12-11; superseded by Owner test preparation below)
 
 - [x] Re-read the current root `ROADMAP.md` and this Aviator roadmap from `main` before making changes.
 - [x] Add the isolated Project 2 `public.aviator_bets` table. It records round, player Auth UID, independent slot number, BDT stake, successful Bridge debit-operation reference, bet state, cash-out multiplier/payout and settlement references.
@@ -1526,7 +1526,7 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Harden the shared Universal Gaming Bridge: for Aviator `create_session`, `wallet_authorize`, `bet_debit`, `settlement_credit` and `refund`, verify game registration is active and require `game_enabled=true`, `emergency_stop=false`, `maintenance_mode=false`.
 - [ ] Deploy and test the updated Bridge; test all operational flags against every money action.
 
-## Live launch audit — 2026-12-11 (current verified state)
+## Historical live-launch audit — 2026-12-11 (superseded by Owner test preparation below)
 
 - [x] Re-read the Master Roadmap and this dedicated roadmap from `main`.
 - [x] Confirmed Project 1 and Project 2 are both `ACTIVE_HEALTHY`.
@@ -1549,10 +1549,10 @@ Copy this block into the Work Log for each meaningful work batch:
 - [ ] Only after successful conformance tests, explicitly enable the matching Project 2 and Project 1 registration records and perform a controlled test using a dedicated test account with owner approval.
 - **Safety state:** no live-money operation was run. Both game registrations and Game ON remain disabled. No user wallet or financial data was changed in this audit.
  
-## Real-wallet build progress — 2026-12-11 (latest)
+## Real-wallet build progress — 2026-12-11 (superseded by Owner test preparation below)
 
 ### Completed implementation
-- [x] Authenticated Player API deployed in Project 2 (v3): balance, bet debit, cashout, cancel/refund, bet history, and internal crash-loss settlement.
+- [x] Authenticated Player API deployed in Project 2 (v4): balance, bet debit, cashout, cancel/refund, bet history, and internal crash-loss settlement.
 - [x] Dedicated Project 1 balance endpoint deployed (v1), isolated from existing deposit/withdrawal and wallet functions.
 - [x] Bridge v12 deployed with fail-closed new-bet gate and settlement/refund allowed for already-debited bets during maintenance/emergency stop.
 - [x] Aviator Engine v8 deployed; crash event triggers zero-payout settlement for active bets via the same Bridge session and idempotent operation.
@@ -1563,7 +1563,7 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Admin Panel now includes live round/bet monitoring and Game Admin management with granular permissions.
 
 ### Safe test gate (not yet passed)
-- Both Project 1 and Project 2 Aviator registration records are still `disabled`.
+- Both Project 1 and Project 2 Aviator registration records are now `active`; Game ON remains `false`.
 - Project 2 `config.aviator.game_enabled=false`.
 - There are zero rounds, bets, Bridge sessions, Bridge operations and bet intents.
 - No real wallet debit, payout or refund has been executed.
@@ -1575,7 +1575,7 @@ Copy this block into the Work Log for each meaningful work batch:
 - [ ] Verify queued-bet cancellation refund, duplicate request replay, concurrent cashout and retry/reconciliation.
 - [ ] Verify Project 1 deposit/promo turnover updates after settlement.
 - [ ] Verify Admin live operations and Game Admin permission boundaries.
-- [ ] Enable both registrations and Game ON only after all tests pass.
+- [ ] Enable Game ON only after all tests pass; the two registration records are already active.
 
 ### Owner test preparation — 2026-12-11 latest state
 - Both matching Aviator registration rows are now `active`; the API-key hashes match.
