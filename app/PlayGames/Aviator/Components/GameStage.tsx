@@ -10,13 +10,14 @@ function flightPoint(progress: number, flightElapsedMs: number, flightProgress: 
   const x = eased * 760;
   const curve = Math.pow(eased, 1.85);
   const baseY = 500 - 365 * curve;
-  // Add a little more natural downward bow to the trail, anchored at both ends.
+  // Keep the trail root pinned: the extra bow is zero at the lower-left origin.
   const trailT = flightProgress > 0 ? Math.max(0, Math.min(1, p / flightProgress)) : 0;
-  const extraSag = 28 * flightProgress * Math.sin(Math.PI * trailT);
-  // The aircraft gently travels down-up-down-up throughout flight; earlier trail points
-  // follow the same wave with a small phase delay so the red line stays attached to its tail.
-  const motionRamp = Math.min(1, p / 0.12);
-  const bob = Math.sin(flightElapsedMs / 430 - (1 - p) * 0.95) * 38 * motionRamp;
+  const extraSag = 42 * flightProgress * Math.sin(Math.PI * trailT);
+  // No oscillation during takeoff. Only the aircraft's late-flight section begins a
+  // broad, smooth down-up wave; the same endpoint value drives the trail and aircraft.
+  const lateFlight = Math.max(0, Math.min(1, (p - 0.70) / 0.22));
+  const smoothLateFlight = lateFlight * lateFlight * (3 - 2 * lateFlight);
+  const bob = Math.sin(flightElapsedMs / 760 - (1 - p) * 0.55) * 52 * smoothLateFlight;
   return { x, y: baseY + extraSag + bob };
 }
 
