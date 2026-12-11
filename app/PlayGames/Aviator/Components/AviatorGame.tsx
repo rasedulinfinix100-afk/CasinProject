@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import AviatorHeader from './AviatorHeader';
 import RecentRounds from './RecentRounds';
 import GameStage from './GameStage';
@@ -36,6 +36,22 @@ export default function AviatorGame() {
   const [avatar,setAvatar]=useState('🐯');
   const [toast,setToast]=useState('');
   const roundNumber=useMemo(()=>history.length+1,[history.length]);
+
+  // Always enter/reload the game at the top. Prevent mobile browser scroll
+  // restoration from reopening the page part-way down after a refresh.
+  useLayoutEffect(() => {
+    const previousRestoration = window.history.scrollRestoration;
+    window.history.scrollRestoration = 'manual';
+
+    const resetScroll = () => window.scrollTo(0, 0);
+    resetScroll();
+    window.addEventListener('pageshow', resetScroll);
+
+    return () => {
+      window.removeEventListener('pageshow', resetScroll);
+      window.history.scrollRestoration = previousRestoration;
+    };
+  }, []);
 
   useEffect(()=>{
     if(!menu && !chatOpen)return;
