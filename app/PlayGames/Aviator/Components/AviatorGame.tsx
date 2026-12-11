@@ -21,6 +21,7 @@ const initialSlots: BetSlotState[] = [
 ];
 
 const initialRoundHistory: RoundHistoryItem[] = [];
+const bufferHex = (buffer: ArrayBuffer) => Array.from(new Uint8Array(buffer), value => value.toString(16).padStart(2,'0')).join('');
 
 export default function AviatorGame() {
   const [phase,setPhase]=useState<RoundPhase>('waiting');
