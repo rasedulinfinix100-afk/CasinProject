@@ -1,7 +1,7 @@
 import { supabase } from './supabase';
 
-const GAMING_URL = process.env.NEXT_PUBLIC_GAMING_SUPABASE_URL || 'https://tvmzoquucfxtqddmftid.supabase.co';
-const GAMING_ANON_KEY = process.env.NEXT_PUBLIC_GAMING_SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR2bXpvcXV1Y2Z4dHFkZG1mdGlkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4Nzk2NjksImV4cCI6MjExMjQ1NTY2OX0.ttJz_XGiJNywiHVAblgR473759vzis0AECQPKyEQMIU';
+export const GAMING_URL = process.env.NEXT_PUBLIC_GAMING_SUPABASE_URL || 'https://tvmzoquucfxtqddmftid.supabase.co';
+export const GAMING_ANON_KEY = process.env.NEXT_PUBLIC_GAMING_SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR2bXpvcXV1Y2Z4dHFkZG1mdGlkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4Nzk2NjksImV4cCI6MjExMjQ1NTY2OX0.ttJz_XGiJNywiHVAblgR473759vzis0AECQPKyEQMIU';
 
 export async function aviatorAdminRequest(body: Record<string, unknown>) {
   const { data, error } = await supabase.auth.getSession();
