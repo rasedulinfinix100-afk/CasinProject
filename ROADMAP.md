@@ -2988,3 +2988,21 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Verify the new frontend gate build/deployment and owner Main Admin browser access.
 - [ ] If access opens but settings fail to load, use the displayed server error to diagnose the Project 2-to-Project 1 verification hop; do not weaken backend authorization.
 - **Project 1 boundary:** read-only role inspection only; no Project 1 SQL, schema, data, function or financial logic was changed. No real-money operation was run.
+
+
+## Universal Project 2 Game Admin Access — 2026-12-11
+
+**Owner authorization:** The owner approved a reusable Project 2 Admin Access system for Aviator and all future games.
+
+- [x] Re-read this master roadmap and the dedicated Aviator roadmap on `main` before implementation.
+- [x] Created Project 2-only `game_admins` registry keyed by the immutable Project 1 Auth UID; no phone number, Game ID or client-side role flag is used as the identity key.
+- [x] Created Project 2-only `game_admin_audit` for grant/revoke/role-change history with actor, target, before/after state, reason and timestamp.
+- [x] Enabled RLS and revoked direct `anon`/`authenticated` access; service-role-only Edge Function access is used.
+- [x] Seeded the verified owner Auth UID as Project 2 `super_admin`, active, with all-game scope. Existing Project 1 Main Admin authorization remains a mandatory second gate.
+- [x] Deployed shared Project 2 Edge Function `game-admin-access` v1 with game-scoped check, Admin list, audit list, grant and revoke actions.
+- [x] Updated Project 2 `aviator-admin-control` to require the shared central access check for the `aviator` game scope (v4).
+- [x] Updated the Aviator Admin frontend gate to call `game-admin-access` rather than checking Project 1 alone.
+- [ ] Verify signed-in owner access, Aviator settings read/save, audit list, non-admin denial and grant/revoke flows.
+- [ ] Add a reusable Admin Management UI and connect future game Admin pages to the shared access function.
+- **Project boundary:** only Project 2 schema/data/functions were changed. Project 1 was called for its existing Auth and Main Admin checks only; no Project 1 schema, data, SQL, functions, secrets or financial logic were changed.
+- **Safety:** all game/wallet registrations remain disabled; no real-money bet, debit, cashout, payout or refund was executed.
