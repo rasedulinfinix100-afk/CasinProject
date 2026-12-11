@@ -1285,3 +1285,15 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Only `app/PlayGames/Aviator/Components/styles/aviator.css` changed; no menu actions, game stage, bets, wallet, Supabase, SQL, Edge Functions or other game behavior changed.
 - **Commit:** `d6c20da0d46d47dd79d88fd156ba7cbd5195d684`.
 - [ ] Verify GitHub Actions Build/Deploy and Android screenshot: menu should open directly beneath the header menu button, with its existing size and icon rows preserved.
+
+
+## Aviator in-game chat UI from video reference — 2026-12-11
+
+- [x] Replaced the decorative header chat glyph with an accessible outline chat button beside the menu button.
+- [x] Added a full-screen chat panel matching the supplied video: compact online-count header with info and close controls, vertically scrolling message feed, avatars, sender/time metadata, dark rounded bubbles, per-message heart reaction, and a fixed bottom composer.
+- [x] Added 160-character input counter and send control; sending appends the message to the current local UI session.
+- [x] Escape closes the chat panel; opening chat closes the menu. Chat overlay does not modify game stage or betting UI state.
+- **Files changed:** `AviatorHeader.tsx`, new `AviatorChat.tsx`, `AviatorGame.tsx`, `styles/aviator.css`.
+- **Commits:** `2158ce8b5a1a8ca211599372564ae8b9982d9087`, `703570d4ca1357fb16b44bd2386f081d2f011899`, `ef6bc28cfe59269d0ad78874e8ae17f6e2dbd899`, `2415af3a0a4c24bbac7b3a492c48b5bf0d4f955d`.
+- [ ] Verify GitHub Actions build/deployment and owner Android visual review.
+- **Important implementation boundary:** This is the requested frontend UI prototype. The initial chat feed/online count are demo placeholders and sent messages/reactions are local to the current page session; no public real-time chat backend, persistence, moderation, or Supabase schema/functions were added or changed.
