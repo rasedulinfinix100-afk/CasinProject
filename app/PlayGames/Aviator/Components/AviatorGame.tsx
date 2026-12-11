@@ -11,6 +11,7 @@ import AviatorChat from './AviatorChat';
 import { useAviatorAudio } from './useAviatorAudio';
 import { useAccountState } from '../../../../lib/useAccountState';
 import { PROFILE_AVATARS, getProfileAvatarStorageKey, getProfileAvatarUrl } from '../../../../lib/profileAvatars';
+import { GAMING_URL, GAMING_ANON_KEY } from '../../../../lib/aviatorAdmin';
 import type { BetSlotState, RoundHistoryItem, RoundPhase } from './aviator.types';
 import './styles/aviator.css';
 
@@ -26,7 +27,7 @@ export default function AviatorGame() {
   const [countdown,setCountdown]=useState(8);
   const [multiplier,setMultiplier]=useState(1);
   const [flightElapsedMs,setFlightElapsedMs]=useState(0);
-  const flightStartedAt=useRef(0);
+  const flightClock=useRef({elapsedMs:0,receivedAt:0});
   const [crashAt,setCrashAt]=useState(2.5);
   const [slots,setSlots]=useState<BetSlotState[]>(initialSlots);
   const [history,setHistory]=useState<RoundHistoryItem[]>(initialRoundHistory);
@@ -41,7 +42,12 @@ export default function AviatorGame() {
   const account = useAccountState();
   const [avatar,setAvatar]=useState<string | null>(null);
   const [toast,setToast]=useState('');
-  const roundNumber=useMemo(()=>history.length+1,[history.length]);
+  const [roundNo,setRoundNo]=useState(0);
+  const [engineStatus,setEngineStatus]=useState('');
+  const [currentProof,setCurrentProof]=useState<any>(null);
+  const [lastProof,setLastProof]=useState<any>(null);
+  const [proofStatus,setProofStatus]=useState('');
+  const roundNumber=useMemo(()=>roundNo||history.length+1,[roundNo,history.length]);
 
   useEffect(() => {
     if (!account.userId) { setAvatar(null); return; }
@@ -59,6 +65,113 @@ export default function AviatorGame() {
     window.addEventListener('storage', syncAvatar);
     return () => window.removeEventListener('storage', syncAvatar);
   }, [account.userId]);
+
+  useEffect(()=>{
+    let active=true;
+    let reconnectTimer:ReturnType<typeof setTimeout>|null=null;
+    let controller:AbortController|null=null;
+    let lastPhase='';
+    const applyEvent=(event:any)=>{
+      if(event.phase==='history'){
+        if(Array.isArray(event.items))setHistory(event.items.map((item:any)=>({id:Number(item.id),multiplier:Number(item.multiplier)})));
+        return;
+      }
+      if(event.phase==='disabled'){
+        setEngineStatus(event.message||'Aviator server game is disabled.');
+        return;
+      }
+      if(event.phase==='error'){
+        setEngineStatus(event.message||'Aviator server connection failed.');
+        return;
+      }
+      setEngineStatus('');
+      lastPhase=event.phase||'';
+      if(event.round_no)setRoundNo(Number(event.round_no));
+      if(event.server_seed_hash)setCurrentProof(event);
+      if(event.phase==='waiting'){
+        setPhase('waiting');
+        setCountdown(Number(event.countdown??8));
+        setMultiplier(1);
+        setFlightElapsedMs(0);
+        setSlots(current=>current.some(slot=>slot.status==='lost'||slot.status==='cashed')
+          ?current.map(slot=>slot.status==='lost'||slot.status==='cashed'?{...slot,status:'ready',cashoutAt:null,payout:0}:slot)
+          :current);
+      }else if(event.phase==='flying'){
+        const elapsed=Number(event.flight_elapsed_ms||0);
+        flightClock.current={elapsedMs:elapsed,receivedAt:performance.now()};
+        setPhase('flying');
+        setFlightElapsedMs(elapsed);
+        setMultiplier(Number(event.multiplier)||1);
+      }else if(event.phase==='crashed'){
+        const crashedAt=Number(event.crash_at||1);
+        setPhase('crashed');
+        setCountdown(8);
+        setMultiplier(crashedAt);
+        setCrashAt(crashedAt);
+        setFlightElapsedMs(Number(event.flight_elapsed_ms||0));
+        setLastProof(event);
+        setProofStatus('');
+        setHistory(current=>current.some(item=>item.id===Number(event.round_no))
+          ?current:[{id:Number(event.round_no),multiplier:crashedAt},...current]);
+        setSlots(current=>current.map(slot=>slot.status==='active'?{...slot,status:'lost'}:slot));
+      }
+    };
+    const connect=async()=>{
+      if(!active)return;
+      controller=new AbortController();
+      lastPhase='';
+      try{
+        const response=await fetch(GAMING_URL+'/functions/v1/aviator-engine',{
+          method:'POST',
+          headers:{'Content-Type':'application/json',apikey:GAMING_ANON_KEY},
+          body:JSON.stringify({action:'stream'}),
+          cache:'no-store',
+          signal:controller.signal,
+        });
+        if(!response.ok||!response.body){
+          const payload=await response.json().catch(()=>({}));
+          setEngineStatus(payload?.error||'Unable to connect to the Aviator server.');
+          if(active)reconnectTimer=setTimeout(connect,5000);
+          return;
+        }
+        const reader=response.body.getReader();
+        const decoder=new TextDecoder();
+        let buffer='';
+        while(active){
+          const {done,value}=await reader.read();
+          if(done)break;
+          buffer+=decoder.decode(value,{stream:true});
+          let boundary=buffer.indexOf('\n\n');
+          while(boundary>=0){
+            const block=buffer.slice(0,boundary);
+            buffer=buffer.slice(boundary+2);
+            const line=block.split(/\r?\n/).find(item=>item.startsWith('data:'));
+            if(line){try{applyEvent(JSON.parse(line.slice(5).trim()));}catch{}}
+            boundary=buffer.indexOf('\n\n');
+          }
+        }
+      }catch{
+        if(active&&!controller?.signal.aborted)setEngineStatus('Reconnecting to the Aviator server…');
+      }
+      if(active)reconnectTimer=setTimeout(connect,lastPhase==='crashed'?1600:5000);
+    };
+    void connect();
+    return ()=>{
+      active=false;
+      if(reconnectTimer)clearTimeout(reconnectTimer);
+      controller?.abort();
+    };
+  },[]);
+
+  useEffect(()=>{
+    if(phase!=='flying')return;
+    const timer=window.setInterval(()=>{
+      const elapsed=flightClock.current.elapsedMs+Math.max(0,performance.now()-flightClock.current.receivedAt);
+      setFlightElapsedMs(elapsed);
+      setMultiplier(Math.exp(0.085*elapsed/1000));
+    },16);
+    return ()=>window.clearInterval(timer);
+  },[phase]);
 
   // Always enter/reload the game at the top. Prevent mobile browser scroll
   // restoration from reopening the page part-way down after a refresh.
@@ -82,39 +195,6 @@ export default function AviatorGame() {
     window.addEventListener('keydown',closeOnEscape);
     return ()=>window.removeEventListener('keydown',closeOnEscape);
   },[menu,chatOpen,roundHistoryOpen]);
-
-  useEffect(()=>{
-    const intervalMs = phase === 'waiting' ? 1000 : phase === 'crashed' ? 1500 : 16;
-    let previousFlightTick = performance.now();
-    const timer=window.setInterval(()=>{
-      if(phase==='waiting'){
-        setCountdown(value=>{
-          if(value<=1){flightStartedAt.current=performance.now();setFlightElapsedMs(0);setPhase('flying');setMultiplier(1);setCrashAt(Number((1.25+Math.random()*5.5).toFixed(2)));return 8;}
-          return value-1;
-        });
-      } else if(phase==='flying'){
-        const now = performance.now();
-        const elapsedMs = Math.max(0, Math.min(100, now - previousFlightTick));
-        previousFlightTick = now;
-        const flightMs = Math.max(0, now - flightStartedAt.current);
-        setFlightElapsedMs(flightMs);
-        // Reference pace: the multiplier rises smoothly and more slowly than the aircraft's visible travel.
-        const next = Math.exp(0.085 * (flightMs / 1000));
-        if(next>=crashAt){
-          setPhase('crashed');
-          setSlots(current=>current.map(slot=>slot.status==='active'?{...slot,status:'lost'}:slot));
-          setHistory(current=>[{id:Date.now(),multiplier:crashAt},...current]);
-          setMultiplier(crashAt);
-        } else {
-          setMultiplier(next);
-        }
-      } else {
-        setPhase('waiting');setCountdown(8);
-        setSlots(current=>current.map(slot=>slot.status==='lost'||slot.status==='cashed'?{...slot,status:'ready',cashoutAt:null,payout:0}:slot));
-      }
-    },intervalMs);
-    return ()=>window.clearInterval(timer);
-  },[phase,crashAt]);
 
   const changeAmount=(id:1|2,amount:number)=>setSlots(current=>current.map(slot=>slot.id===id?{...slot,amount}:slot));
   const placeBet=(id:1|2)=>{
