@@ -72,3 +72,16 @@ The GitHub `main` source contains an Aviator-specific fail-closed guard for `cre
 **Deployment verification:** the currently deployed Project 2 `universal-gaming-bridge` is version 10 and its live source does not yet contain this guard. The source difference was isolated, but deployment of the reviewed guard was not completed in the latest audit. Therefore do not treat this guard as active in production and do not enable Aviator registrations until a verified deployment is completed.
 
 The current Aviator registrations in both Project 2 `bridge_games` and Project 1 `game_wallet_clients` remain disabled. No sessions, bets, wallet operations or financial transactions were created during the audit.
+ 
+## Aviator Player API and real-wallet frontend — 2026-12-11
+
+- Project 2 `aviator-player-api` v3 is the only browser-facing money-operation API for Aviator. It authenticates the user's Project 1 JWT, holds the game API key server-side in Vault, creates Bridge sessions, and routes all money operations through the Universal Gaming Bridge.
+- Project 1 `game-wallet-player-balance` v1 is a separate authenticated read-only endpoint. It returns only the authenticated user's Central Wallet balance.
+- The frontend does not receive the game API key, Project 1 service-role key, Bridge session token or session encryption key.
+- Bridge session tokens are AES-256-GCM encrypted before persistence. The encryption key and raw game key are held in Project 2 Vault and exposed only through the service-role-only `aviator_runtime_secrets` RPC.
+- Bet debit uses a durable `aviator_bet_intents` row and idempotency key before the wallet debit. Bet record failure triggers a full-stake Bridge refund attempt and remains marked for retry/reconciliation if not confirmed.
+- Cashout uses the server-side round lock/cashout RPC, then credits the server-calculated payout through Bridge `settlement_credit`.
+- On crash, Engine v8 calls the private Player API to settle every still-active bet as a zero-payout `settlement_credit`. The Bridge guard intentionally allows settlement/refund while Game ON is false or maintenance/emergency stop is active; new sessions and new bet debits are blocked in those states.
+- Project 1 and Project 2 Aviator API-key hashes were verified identical. Both registration rows are deliberately left `disabled` and `config.aviator.game_enabled=false` until an owner-approved authenticated end-to-end test is completed.
+- Current deployed versions: Bridge v12, Engine v8, Player API v3, Admin Control v9, Game Admin Access v6, Project 1 Game Wallet API v2, Project 1 Player Balance API v1.
+- No live wallet transaction has been executed as part of this implementation. End-to-end real-money conformance testing remains the final gate before activation.
