@@ -85,3 +85,11 @@ The current Aviator registrations in both Project 2 `bridge_games` and Project 1
 - Project 1 and Project 2 Aviator API-key hashes were verified identical. Both registration rows are deliberately left `disabled` and `config.aviator.game_enabled=false` until an owner-approved authenticated end-to-end test is completed.
 - Current deployed versions: Bridge v12, Engine v8, Player API v3, Admin Control v9, Game Admin Access v6, Project 1 Game Wallet API v2, Project 1 Player Balance API v1.
 - No live wallet transaction has been executed as part of this implementation. End-to-end real-money conformance testing remains the final gate before activation.
+
+### Current registration and activation state — 2026-12-11
+- The Project 1 `game_wallet_clients` and Project 2 `bridge_games` Aviator registration rows are now both `active`; the SHA-256 hashes match.
+- Project 2 `config.aviator.game_enabled=false`; maintenance and emergency stop are false. Bridge v12 therefore blocks new sessions/debits until Game ON is explicitly enabled, while allowing already-debited settlement/refund operations through.
+- Player API v4 adds recovery of interrupted debit intents and pending refunds on the authenticated bet-history/retry path.
+- Game Admin Access v7 verifies the Project 1 JWT directly and authorizes access using the Project 2 `game_admins` registry, with granular `manage_settings` and `manage_admins` checks.
+- RLS and grants were rechecked: Aviator/Bridge tables have RLS enabled, no anon/authenticated policies or SELECT grants; runtime-secret and settlement RPCs are service-role only.
+- No wallet transaction has been executed. Owner-controlled end-to-end testing remains required before Game ON.
