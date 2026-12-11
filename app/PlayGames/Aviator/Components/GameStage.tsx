@@ -17,7 +17,7 @@ function flightPoint(progress: number, flightElapsedMs: number) {
   // red curve is rebuilt from the fixed origin to this endpoint below.
   const lateFlight = Math.max(0, Math.min(1, (p - 0.70) / 0.22));
   const smoothLateFlight = lateFlight * lateFlight * (3 - 2 * lateFlight);
-  const wave = Math.sin(flightElapsedMs / 760) * 145 * smoothLateFlight;
+  const wave = Math.sin(flightElapsedMs / 1250) * 115 * smoothLateFlight;
   const y = Math.max(42, Math.min(455, baseY + wave));
   return { x, y };
 }
@@ -29,9 +29,9 @@ export default function GameStage({ phase, multiplier, countdown, crashAt, fligh
     ? { x: 72, y: 478 }
     : flightPoint(flightProgress, flightElapsedMs);
 
-  // The red line terminates at the rear/tail of the aircraft. The aircraft and
-  // tail use the same live endpoint, so no independent trail-wave can create a gap.
-  const trailEnd = { x: Math.max(first.x + 1, last.x - 59), y: last.y - 5 };
+  // Align the line with the actual rear-tail tip of the 1000x400 aircraft SVG.
+  // The plane wrapper is positioned from the same point and rotated around this tail anchor.
+  const trailEnd = { x: Math.max(first.x + 1, last.x - 68), y: last.y - 30 };
   const dx = trailEnd.x - first.x;
 
   // Rebuild one smooth concave-up Bézier from the permanently fixed lower-left
