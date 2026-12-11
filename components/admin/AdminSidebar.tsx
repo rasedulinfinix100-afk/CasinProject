@@ -16,6 +16,7 @@ const items = [
   { label: 'Referral Control', href: root + 'Referral-Control/', icon: 'users' },
   { label: 'Promo Bonus', href: root + 'Promo-Bonus/', icon: 'shield' },
   { label: 'Support Management', href: root + 'Support-management/', icon: 'users' },
+  { label: 'Aviator Controls', href: root + 'Aviator-Control/', icon: 'shield' },
 ];
 
 function Icon({ name }: { name: string }) {
