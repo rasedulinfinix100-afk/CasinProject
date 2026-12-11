@@ -2824,3 +2824,13 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Keep results in React memory only. No localStorage persistence, database, Supabase, SQL, Edge Function, Bridge, wallet or financial data changes.
 - [ ] Verify round-history overlay, latest-first ordering, color thresholds and left-entry/right-shift animation on Android after GitHub Pages deployment.
 - **Prototype limitation:** The initial 25 results are illustrative local demo values, not fetched historical game outcomes. Refreshing or leaving/re-entering the game starts a new demo session and resets the in-memory list to the 25 sample results. Real historical persistence will be added with the later database phase.
+
+## Aviator Round History popup reference correction — 2026-12-11
+
+- [x] Re-inspected both owner screenshots: the expected control is a compact dark panel floating over the upper game-stage area, not a centered full-screen modal.
+- [x] Replace the large two-column numbered cards with a simple "Round History" header, compact close button, and unnumbered multiplier text arranged in flowing rows.
+- [x] Match the reference's charcoal panel, muted header, blue/purple/magenta multiplier colors, and transparent surrounding backdrop so the game remains visible underneath.
+- [x] Use eight result columns on wider phones and four on narrow phones; allow vertical scrolling when the session history grows.
+- [ ] Verify exact overlay position, wrapping, color and close behavior on Android after deployment.
+- **Scope:** Frontend UI only. Round data remains in-memory demo session state; no database, Supabase, SQL, Edge Function, Bridge, wallet or financial data changes.
+
