@@ -1121,3 +1121,19 @@ Copy this block into the Work Log for each meaningful work batch:
 - **Commits:** `e22c0ee8f42a39cdffa162e4ccdc3de3c1f16e3b` (reference-matching concave-up flight curve); `8afbb510c2435d31aa2f3fb5c840890cf6583127` (synchronized crash transform).
 - **Scope:** Visual trajectory and crash motion only. No multiplier, crash result/outcome, round timing, betting, cashout, Supabase, SQL, Edge Functions, Bridge, wallet or financial logic changed.
 - **Next exact step:** Verify the latest workflow, then compare a fresh Android mid-flight screenshot to the second uploaded reference.
+
+
+## Owner screenshot refinement — increase trail bow, tail attachment, stronger flight bob and larger aircraft — 2026-12-11
+
+- **Owner screenshot feedback:** The curve itself is now close to the intended reference, but its downward bow needs a little more depth. The visible red trail also ends short of the aircraft's rear, the aircraft's vertical movement is too subtle, and the aircraft should be larger.
+- [x] Increase the curve's additional anchored downward bow to 28 SVG units, smoothly distributed along the visible trail and zero at both ends.
+- [x] Move the red trail endpoint from the aircraft center coordinate to a rear/lower tail anchor (60 SVG units left and 16 units down), so the red line visually meets the aircraft rather than stopping beneath/in front of it.
+- [x] Add continuous down-up-down-up flight motion with 38 SVG units amplitude and 430ms wave timing. Apply a small phase delay along older trail points so the trail follows the moving aircraft instead of detaching.
+- [x] Keep the wave ramp smooth during takeoff and running through the crash point.
+- [x] Increase aircraft width to `clamp(88px, 22vw, 190px)` on responsive layouts.
+- [x] Restrict the existing 5px CSS idle bob to the waiting phase only; flying motion is now calculated with the flight trajectory so the aircraft and trail move together.
+- [ ] Verify GitHub Actions Build/Deploy and owner Android recording for tail connection, increased bow, wider flight oscillation, and aircraft size.
+- **Files changed:** `app/PlayGames/Aviator/Components/GameStage.tsx`, `app/PlayGames/Aviator/Components/styles/aviator.css`, and this roadmap.
+- **Commits:** `8f0b406e97de832fab3d280a9fa30c6868164dc3` (flight curve, wave, bow and tail anchor); `78ac5ab9bd9988e695b7eb7d20cec3bca12a6289` (waiting-only idle bob and larger aircraft).
+- **Scope:** Aircraft artwork size, trajectory geometry and visual movement only. No multiplier, crash result/outcome, round timing, betting, cashout, Supabase, SQL, Edge Functions, Bridge, wallet or financial logic changed.
+- **Next exact step:** Confirm latest Build/Deploy, then review a full Android flight recording to tune the tail anchor if needed.
