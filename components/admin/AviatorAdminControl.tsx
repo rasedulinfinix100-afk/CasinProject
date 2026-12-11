@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import AdminShell from './AdminShell';
-import { aviatorAdminRequest } from '../../lib/aviatorAdmin';
+import { aviatorAdminRequest, aviatorAdminAccessRequest } from '../../lib/aviatorAdmin';
 import './AviatorAdminControl.css';
 
 type Settings = {
@@ -10,6 +10,7 @@ type Settings = {
   min_bet_bdt: number; max_bet_bdt: number; min_crash_multiplier: number | null;
   revision: number; updated_at?: string;
 };
+type GameAdmin = {user_id:string;role:string;status:string;game_scopes:string[];permissions:Record<string,boolean>;created_at:string};
 type Operations = { summary:{total_rounds:number;active_bets:number;cashed_out_bets:number;lost_bets:number;refunded_bets:number}; rounds:any[]; bets:any[] };
 type AuditEntry = {
   action?: string; reason?: string; after?: Partial<Settings>; created_at?: string;
@@ -31,6 +32,14 @@ export default function AviatorAdminControl() {
   const [operations,setOperations]=useState<Operations|null>(null);
   const [operationsLoading,setOperationsLoading]=useState(false);
   const [operationsError,setOperationsError]=useState('');
+  const [admins,setAdmins]=useState<GameAdmin[]>([]);
+  const [adminsLoading,setAdminsLoading]=useState(false);
+  const [adminsError,setAdminsError]=useState('');
+  const [adminUserId,setAdminUserId]=useState('');
+  const [adminRole,setAdminRole]=useState('game_admin');
+  const [adminReason,setAdminReason]=useState('');
+  const [adminPermissions,setAdminPermissions]=useState({manage_settings:true,view_audit:true,manage_games:false,manage_admins:false});
+  const [adminSaving,setAdminSaving]=useState(false);
 
   const load=useCallback(async()=>{
     setLoading(true);setError('');
@@ -47,7 +56,31 @@ export default function AviatorAdminControl() {
     if(error||!data||data.error){setOperationsError(data?.error||error?.message||'Unable to load game operations.');setOperationsLoading(false);return;}
     setOperations(data);setOperationsLoading(false);
   },[]);
-  useEffect(()=>{void load();void loadOperations();},[load,loadOperations]);
+  const loadAdmins=useCallback(async()=>{
+    setAdminsLoading(true);setAdminsError('');
+    const {data,error}=await aviatorAdminAccessRequest({action:'list'});
+    if(error||!Array.isArray(data?.admins)){setAdminsError(data?.error||error?.message||'Unable to load Game Admins.');setAdminsLoading(false);return;}
+    setAdmins(data.admins);setAdminsLoading(false);
+  },[]);
+  useEffect(()=>{void load();void loadOperations();void loadAdmins();},[load,loadOperations,loadAdmins]);
+
+  const grantAdmin=async()=>{
+    if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(adminUserId.trim())){setAdminsError('Enter a valid Project 1 Auth User UUID.');return;}
+    if(adminReason.trim().length<5){setAdminsError('Enter a reason of at least 5 characters.');return;}
+    setAdminSaving(true);setAdminsError('');
+    const {data,error}=await aviatorAdminAccessRequest({action:'grant',user_id:adminUserId.trim(),role:adminRole,game_scopes:['aviator'],permissions:adminPermissions,reason:adminReason.trim(),note:adminReason.trim()});
+    if(error||!data?.updated){setAdminsError(data?.error||error?.message||'Admin access was not saved.');setAdminSaving(false);return;}
+    setAdminUserId('');setAdminReason('');await loadAdmins();setAdminSaving(false);
+  };
+  const revokeAdmin=async(userId:string,role:string)=>{
+    if(role==='super_admin'||!window.confirm('Revoke this Game Admin access?'))return;
+    const reason=window.prompt('Reason for revoking access (minimum 5 characters):')||'';
+    if(reason.trim().length<5)return;
+    setAdminsError('');
+    const {data,error}=await aviatorAdminAccessRequest({action:'revoke',user_id:userId,reason:reason.trim()});
+    if(error||!data?.updated){setAdminsError(data?.error||error?.message||'Admin access could not be revoked.');return;}
+    await loadAdmins();
+  };
 
   const update=<K extends keyof Settings>(key:K,value:Settings[K])=>setSettings(current=>({...current,[key]:value}));
   const save=async()=>{
@@ -107,6 +140,23 @@ export default function AviatorAdminControl() {
         <div className="aviator-admin-table-wrap"><table><thead><tr><th>Round</th><th>Slot</th><th>Stake</th><th>Status</th><th>Payout</th></tr></thead><tbody>{operations?.bets.map((bet:any)=><tr key={bet.id}><td>#{bet.round_no}</td><td>{bet.slot_no}</td><td>৳{Number(bet.stake_bdt).toFixed(2)}</td><td>{bet.status}</td><td>৳{Number(bet.payout_bdt??0).toFixed(2)}</td></tr>)}</tbody></table>{!operationsLoading&&operations?.bets.length===0&&<p className="aviator-admin-empty">No bets have been recorded.</p>}</div>
         <h3>Recent Rounds</h3>
         <div className="aviator-admin-table-wrap"><table><thead><tr><th>Round</th><th>Phase</th><th>Crash</th><th>Created</th></tr></thead><tbody>{operations?.rounds.map((round:any)=><tr key={round.id}><td>#{round.round_no}</td><td>{round.phase}</td><td>{round.crash_multiplier==null?'—':Number(round.crash_multiplier).toFixed(2)+'x'}</td><td>{new Date(round.created_at).toLocaleString('en-GB')}</td></tr>)}</tbody></table>{!operationsLoading&&operations?.rounds.length===0&&<p className="aviator-admin-empty">No rounds have been generated.</p>}</div>
+      </section>
+
+      <section className="aviator-admin-card aviator-admin-management">
+        <header><div><h2>Game Admin Management</h2><p>Project 2 role registry · changes are audit logged.</p></div><button type="button" onClick={()=>void loadAdmins()} disabled={adminsLoading}>{adminsLoading?'Loading…':'Refresh'}</button></header>
+        {adminsError&&<div className="aviator-admin-error" role="alert">{adminsError}</div>}
+        <div className="aviator-admin-admin-list">{admins.map(admin=><article key={admin.user_id}>
+          <div><strong>{admin.role.replaceAll('_',' ').toUpperCase()}</strong><small>{admin.user_id}</small><small>{admin.game_scopes.join(', ')} · {admin.status}</small></div>
+          <div><small>{Object.entries(admin.permissions||{}).filter(([,enabled])=>enabled).map(([name])=>name).join(', ')||'No extra permissions'}</small><button type="button" disabled={admin.role==='super_admin'} onClick={()=>void revokeAdmin(admin.user_id,admin.role)}>Revoke</button></div>
+        </article>)}</div>
+        <h3>Grant Game Admin Access</h3>
+        <label className="aviator-admin-reason">Project 1 Auth User UUID<input value={adminUserId} onChange={e=>setAdminUserId(e.target.value)} placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"/></label>
+        <label className="aviator-admin-reason">Role<select value={adminRole} onChange={e=>setAdminRole(e.target.value)}><option value="game_admin">Game Admin</option><option value="game_operator">Game Operator</option><option value="game_auditor">Game Auditor</option></select></label>
+        <div className="aviator-admin-permissions">
+          {(['manage_settings','view_audit','manage_games','manage_admins'] as const).map(permission=><label key={permission}><input type="checkbox" checked={adminPermissions[permission]} onChange={e=>setAdminPermissions(current=>({...current,[permission]:e.target.checked}))}/>{permission.replaceAll('_',' ')}</label>)}
+        </div>
+        <label className="aviator-admin-reason">Reason for granting access<textarea rows={2} maxLength={500} value={adminReason} onChange={e=>setAdminReason(e.target.value)} placeholder="Why does this user need Aviator access?"/></label>
+        <div className="aviator-admin-actions"><button type="button" onClick={()=>void grantAdmin()} disabled={adminSaving||adminsLoading}>{adminSaving?'Saving…':'Grant Access'}</button></div>
       </section>
 
       <section className="aviator-admin-card">
