@@ -8,6 +8,7 @@ const cors = {
 };
 const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
 const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+const anonKey = Deno.env.get("SUPABASE_ANON_KEY") ?? "";
 const db = createClient(supabaseUrl, serviceKey, {
   auth: { persistSession: false, autoRefreshToken: false },
 });
@@ -104,6 +105,26 @@ async function ensureRound(): Promise<Round|null> {
     throw new Error("AVIATOR_ROUND_CREATE_FAILED");
   }
   return data as Round;
+}
+
+async function settleCrashedBets(roundId: string) {
+  if (!supabaseUrl || !serviceKey || !anonKey) return;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const response = await fetch(supabaseUrl + "/functions/v1/aviator-player-api", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": anonKey,
+          "Authorization": "Bearer " + serviceKey,
+        },
+        body: JSON.stringify({ action: "settle_crashed_round", round_id: roundId }),
+      });
+      const result = await response.json().catch(() => null);
+      if (response.ok && result && Number(result.failed ?? 0) === 0) return;
+    } catch {}
+    await sleep(250);
+  }
 }
 
 function publicEvent(round: Round, now: number) {
@@ -208,6 +229,7 @@ Deno.serve(async (req: Request) => {
               if (error) throw new Error("AVIATOR_ROUND_FINALIZE_FAILED");
               round = data as Round;
               if (round.phase === "crashed") {
+                await settleCrashedBets(round.id);
                 send(publicEvent(round, Date.now()));
                 break;
               }
@@ -218,6 +240,7 @@ Deno.serve(async (req: Request) => {
             continue;
           }
           if (round.phase === "crashed") {
+            await settleCrashedBets(round.id);
             send(publicEvent(round, now));
             break;
           }
