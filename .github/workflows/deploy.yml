@@ -54,6 +54,7 @@ jobs:
           test -s out/User/Wallets/Deposit/index.html
           test -s out/User/Wallets/Withdrawal/index.html
           test -s out/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Withdrawal-management/index.html
+          test -s out/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Aviator-Control/index.html
           test -s out/images/avatars/av-1.png
           test -s out/images/avatars/av-72.png
           test -f out/.nojekyll
