@@ -28,7 +28,7 @@ export default function GameStage({ phase, multiplier, countdown, crashAt, fligh
   const first = points[0];
   const last = points[points.length - 1];
   // The trail endpoint is offset to the aircraft's rear/lower tail anchor, not its center.
-  const trailEnd = { x: Math.max(0, last.x - 60), y: Math.min(500, last.y + 16) };
+  const trailEnd = { x: Math.max(0, last.x - 50), y: Math.min(500, last.y + 1) };
   const trailPoints = [...points.slice(0, -1), trailEnd];
   const trailPath = trailPoints.map((point, index) => `${index === 0 ? 'M' : 'L'} ${point.x.toFixed(1)} ${point.y.toFixed(1)}`).join(' ');
   const radialEnergy = phase === 'flying' ? Math.min(1, flightElapsedMs / 5200) : 0;
