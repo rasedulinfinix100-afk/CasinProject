@@ -1407,3 +1407,17 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Verified the Project 2 Bridge database check already supports zero-valued settlement credits; no extra schema change was made.
 - [x] Deployed Project 2 Universal Gaming Bridge v8 from the current main-branch source. Zero settlement credit is accepted; bet debit and refund remain strictly positive.
 - [ ] Confirm GitHub Pages build and perform signed-in Main Admin testing of the new control page.
+
+
+## Server-authoritative round engine and strict Admin threshold — 2026-12-11
+
+- [x] Added the single Project 2 `aviator_rounds` table for authoritative round state and server seed/proof data; RLS denies client access and only service role can read/write it.
+- [x] Added advisory-locked round creation, one-active-round protection, atomic start/finalize RPCs and a 5,000-round retention cap.
+- [x] Deployed Project 2 `aviator-engine` v4. HMAC-SHA256 outcomes are generated on the server; server-seed hash is sent before betting and seed is revealed after crash.
+- [x] Replaced browser crash randomness with a server event stream. Client receives multiplier/phase updates over one long-lived request instead of repeatedly polling the database.
+- [x] Added server history, a player-facing configured-rule disclosure and browser-side verification of the revealed seed and crash result.
+- [x] Strict threshold behavior: Admin 20.00x means no crash at or below 20.00x; crash result must be at least 20.01x. Clearing the setting returns to the normal server distribution. The modified distribution is explicitly identified in the proof.
+- [x] Admin Game ON/OFF controls demo engine only. Project 1 wallet adapter and both game registration rows remain disabled; no real-money movement is possible through this demo engine.
+- [ ] Latest GitHub Actions build verification pending.
+- [ ] Test Main Admin access, game ON/OFF, maintenance/emergency stop, threshold save/clear, seed proof verification and server reconnect/concurrency.
+- **Not implemented:** real-money bet debit, cashout settlement, refunds, wallet linkage and production activation.
