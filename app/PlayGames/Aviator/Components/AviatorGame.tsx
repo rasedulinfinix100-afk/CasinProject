@@ -7,6 +7,7 @@ import GameStage from './GameStage';
 import BettingPanel from './BettingPanel';
 import BetsFeed from './BetsFeed';
 import GameTutorial from './GameTutorial';
+import AviatorChat from './AviatorChat';
 import type { BetSlotState, RoundHistoryItem, RoundPhase } from './aviator.types';
 import './styles/aviator.css';
 
@@ -27,6 +28,7 @@ export default function AviatorGame() {
   const [demoCredits,setDemoCredits]=useState(10000);
   const [tutorial,setTutorial]=useState(false);
   const [menu,setMenu]=useState(false);
+  const [chatOpen,setChatOpen]=useState(false);
   const [menuPage,setMenuPage]=useState<'free-bets'|'history'|'limits'|'rules'|'fair'|'avatar'|null>(null);
   const [soundEnabled,setSoundEnabled]=useState(true);
   const [musicEnabled,setMusicEnabled]=useState(true);
@@ -36,11 +38,11 @@ export default function AviatorGame() {
   const roundNumber=useMemo(()=>history.length+1,[history.length]);
 
   useEffect(()=>{
-    if(!menu)return;
-    const closeOnEscape=(event:KeyboardEvent)=>{if(event.key==='Escape'){setMenu(false);setMenuPage(null);}};
+    if(!menu && !chatOpen)return;
+    const closeOnEscape=(event:KeyboardEvent)=>{if(event.key==='Escape'){setMenu(false);setMenuPage(null);setChatOpen(false);}};
     window.addEventListener('keydown',closeOnEscape);
     return ()=>window.removeEventListener('keydown',closeOnEscape);
-  },[menu]);
+  },[menu,chatOpen]);
 
   useEffect(()=>{
     const intervalMs = phase === 'waiting' ? 1000 : phase === 'crashed' ? 1500 : 16;
@@ -104,7 +106,8 @@ export default function AviatorGame() {
   },[phase]);
 
   return <main className={`aviator-page ${animationsEnabled?'':'animations-off'}`}>
-    <AviatorHeader demoCredits={demoCredits} menuOpen={menu} onMenu={()=>{setMenu(value=>!value);setMenuPage(null);}}/>
+    <AviatorHeader demoCredits={demoCredits} menuOpen={menu} chatOpen={chatOpen} onMenu={()=>{setMenu(value=>!value);setMenuPage(null);setChatOpen(false);}} onChat={()=>{setChatOpen(true);setMenu(false);setMenuPage(null);}}/>
+    {chatOpen&&<AviatorChat onClose={()=>setChatOpen(false)}/>}
     {menu&&<div className="aviator-menu-backdrop" onMouseDown={()=>{setMenu(false);setMenuPage(null);}}>
       <section id="aviator-game-menu" className="aviator-menu-panel" role="dialog" aria-modal="true" aria-label="Game menu" onMouseDown={event=>event.stopPropagation()}>
         {menuPage===null ? <>
