@@ -2774,3 +2774,14 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Update the GitHub Pages build to extract the committed ZIP archive into `public/images/avatars/` before Next.js static export and verify representative extracted assets in `out/`.
 - [ ] Verify the GitHub Actions build/deployment and test avatar selection, reload persistence, and profile switching on Android.
 - Note: the archive contains 68 images; filenames `av-29.png`, `av-31.png`, and `av-32.png` are absent and are not shown in the gallery.
+
+
+## Aviator game profile avatar integration — 2026-12-11
+
+- [x] Replace the Aviator menu's eight emoji-only choices with the shared 68-image profile avatar catalog.
+- [x] Reuse the same user-scoped browser storage key as the Profile page (`casino:profile-avatar:v1:<userId>`), so an avatar selected in either location is reflected in the other.
+- [x] Load the signed-in user's saved avatar in the Aviator menu and support changing it at any time from **Change Avatar**.
+- [x] Listen for cross-tab storage updates so a profile avatar change in another tab can refresh the game menu avatar.
+- [x] Extract the shared avatar catalog and URL/storage helpers into `lib/profileAvatars.ts`; both Profile and Aviator now use the same list and asset path.
+- [ ] Verify the full 68-image gallery and selection on the deployed GitHub Pages site, including signed-in user isolation and mobile layout.
+- [ ] Note: persistence remains browser/device-local only; cross-device sync requires an explicitly authorized backend profile-storage change.
