@@ -102,6 +102,11 @@ async function recoverIntents(userId:string,s:Secrets) {
         }
         if(status.operation?.status==="succeeded") operationId=status.operation.id;
         else if(status.operation?.status==="pending") {
+          if(status.operation?.result?.code==="WALLET_OPERATION_REJECTED") {
+            await db.from("aviator_bet_intents").update({status:"failed",error_code:"WALLET_OPERATION_REJECTED",updated_at:new Date().toISOString()}).eq("id",intent.id);
+            resolved++;
+            continue;
+          }
           const {settings}=await loadGameSettings();
           if(settings.game_enabled!==true) throw new Error("GAME_PAUSED_PENDING_DEBIT");
           const debit=await bridgeCall("bet_debit",s.game_api_key,token,{
@@ -275,6 +280,9 @@ Deno.serve(async(req:Request)=>{
           external_event_id:"aviator:bet:"+requestId,
         });
       } catch(error:any) {
+        if(error.status>=400&&error.status<500&&![408,425,429].includes(error.status)) {
+          await db.from("aviator_bet_intents").update({status:"failed",error_code:String(error.message||"BET_DEBIT_REJECTED"),updated_at:new Date().toISOString()}).eq("id",intent.id);
+        }
         return reply({error:error.message||"BET_DEBIT_FAILED",details:error.details??null},error.status??503);
       }
       if(debit.status!=="succeeded"||!debit.operation_id) return reply({error:"BET_DEBIT_NOT_CONFIRMED"},503);
