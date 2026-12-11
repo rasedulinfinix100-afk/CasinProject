@@ -1102,3 +1102,7 @@ Copy this block into the Work Log for each meaningful work batch:
 - **Commits:** `278b5b8f434c784c0a70e2eb811e0e9d69c4ff4b` (rope-like progressive sag and lower flight ceiling); `2a4ec9f7af6166f97dcea8898a5a18063aa13ec5` (synchronized aircraft/trail crash drop).
 - **Scope:** Aviator visual trajectory and crash animation only. No multiplier, crash result/outcome, round timing, bets, cashout, Supabase, SQL, Edge Functions, Bridge, wallet or financial logic changed.
 - **Next exact step:** Verify Build/Deploy, then inspect an Android recording from flight start through crash before marking visual QA complete.
+
+
+- [x] Follow-up geometry refinement: normalize the sag curve across the currently visible trail segment so both endpoints remain exactly attached (lower-left corner and aircraft) while only the middle bows downward.
+- **Additional commit:** `397dd38ce9b6306c1defe177882a792af8c6afd6` (anchor both ends of the progressive rope sag).
