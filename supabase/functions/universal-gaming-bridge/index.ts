@@ -98,6 +98,19 @@ Deno.serve(async (req: Request) => {
   const game = await authenticateGame(req);
   if (!game) return json({ error: "INVALID_GAME_CREDENTIAL" }, 401);
 
+  // Enforce Aviator operational controls on every session and wallet path.
+  if (game.game_key === "aviator" &&
+      ["create_session", "wallet_authorize", "bet_debit", "settlement_credit", "refund"].includes(action)) {
+    const { data: registeredGame, error: configError } = await db.from("bridge_games")
+      .select("status,config").eq("id", game.id).maybeSingle();
+    const settings = registeredGame?.config?.aviator ?? {};
+    if (configError || !registeredGame || registeredGame.status !== "active" ||
+        settings.game_enabled !== true || settings.emergency_stop === true ||
+        settings.maintenance_mode === true) {
+      return json({ error: "GAME_NOT_AVAILABLE", code: "GAME_DISABLED_OR_PAUSED" }, 423);
+    }
+  }
+
   if (action === "wallet_authorize") {
     const requiredScope = String(body.required_scope ?? "");
     if (!["bet:debit", "settlement:credit", "refund"].includes(requiredScope) || !hasScope(game, requiredScope)) {
