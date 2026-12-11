@@ -21,7 +21,7 @@ export default function AviatorChat({ onClose }: { onClose: () => void }) {
 
   useEffect(() => {
     if (listRef.current) listRef.current.scrollTop = listRef.current.scrollHeight;
-  }, []);
+  }, [messages]);
 
   const send = () => {
     const text = draft.trim();
@@ -30,7 +30,6 @@ export default function AviatorChat({ onClose }: { onClose: () => void }) {
     const time = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
     setMessages(current => [...current, { id: Date.now(), user: 'You', time, text, avatar: '🙂', likes: 0, mine: true }]);
     setDraft('');
-    requestAnimationFrame(() => { if (listRef.current) listRef.current.scrollTop = listRef.current.scrollHeight; });
   };
 
   const toggleLike = (id: number) => setLiked(current => current.includes(id) ? current.filter(item => item !== id) : [...current, id]);
