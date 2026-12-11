@@ -3094,7 +3094,7 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Re-read this Master Roadmap and the dedicated Aviator roadmap before implementation.
 - [x] Deployed Project 2 Universal Bridge v12. The Aviator operational guard blocks new sessions/debits while Game ON is false, maintenance is enabled, or emergency stop is enabled. Existing settlement/refund paths remain permitted while paused so a stop cannot trap already-debited stakes.
 - [x] Deployed Project 2 Aviator Engine v9. On crash it calls the private Player API to settle active bets as zero-payout losses through the Bridge; claims are serialized and failed claims are released for retry.
-- [x] Deployed Project 2 Aviator Player API v4 for authenticated wallet balance, bet debit, cashout settlement, pre-round cancel/refund, bet history, and internal crash-loss settlement.
+- [x] Deployed Project 2 Aviator Player API v5 for authenticated wallet balance, bet debit, cashout settlement, pre-round cancel/refund, bet history, and internal crash-loss settlement.
 - [x] Deployed Project 1 isolated `game-wallet-player-balance` v1. It authenticates the Project 1 user JWT and returns only that user's Central Wallet balance. Existing Project 1 financial functions remain unchanged.
 - [x] Stored Aviator game API key and AES-256-GCM Bridge-session encryption key in Project 2 Supabase Vault. Only the service-role-only `aviator_runtime_secrets` RPC can read them. Project 1 and Project 2 Aviator API-key hashes were verified identical; both registration rows are now active while Game ON remains false.
 - [x] Added durable bet-intent records and crash-settlement claims in Project 2. Bridge session tokens are encrypted before being stored with bet/intent records.
@@ -3103,12 +3103,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Added source files for the new Edge Functions and migrations to `main`.
 - [ ] Complete a controlled end-to-end test using an owner-approved signed-in test account: balance read, bet debit, cashout payout, crash-loss zero settlement, queued-bet refund, retry/idempotency, and wallet turnover effects.
 - [ ] Only after the controlled test passes, enable both Aviator registration records and Game ON for real-money testing. Current safe state is both registrations active and `game_enabled=false`; no live wallet transactions have been performed.
-- **Current deployment:** Project 1 `game-wallet-api` v2 and `game-wallet-player-balance` v1; Project 2 `universal-gaming-bridge` v12, `aviator-engine` v8, `aviator-player-api` v3, `aviator-admin-control` v9, `game-admin-access` v6.
+- **Current deployment:** Project 1 `game-wallet-api` v2 and `game-wallet-player-balance` v1; Project 2 `universal-gaming-bridge` v12, `aviator-engine` v9, `aviator-player-api` v3, `aviator-admin-control` v9, `game-admin-access` v6.
 
 ### Safe test preparation — 2026-12-11 latest state
 - [x] Activated the matching Project 1 `game_wallet_clients` and Project 2 `bridge_games` Aviator registration rows after verifying their API-key hashes match.
 - [x] Kept Project 2 `config.aviator.game_enabled=false`, `maintenance_mode=false`, and `emergency_stop=false`. Both registration rows are active, but new sessions and Bet debits remain blocked until the owner enables Game ON in Aviator Controls.
-- [x] Verified all six Aviator/Bridge/Admin functions are ACTIVE: Bridge v12, Engine v9, Player API v4, Admin Control v9, Game Admin Access v7; Project 1 balance API v1 and wallet API v2.
+- [x] Verified all six Aviator/Bridge/Admin functions are ACTIVE: Bridge v12, Engine v9, Player API v5, Admin Control v9, Game Admin Access v7; Project 1 balance API v1 and wallet API v2.
 - [x] Verified deployed source matches GitHub `main` for Bridge, Engine, Player API, Admin Control, Game Admin Access and Project 1 Player Balance API.
 - [x] Verified the sensitive Project 2 tables have RLS enabled, zero policies, and no anon/authenticated SELECT grants. Runtime-secret and settlement RPCs are executable only by service_role.
 - [ ] Final authenticated real-wallet test remains required before enabling Game ON. No user balance, ledger, bet or payout has been changed.
@@ -3116,3 +3116,10 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 
 ### Crash-loss recovery hardening — 2026-12-11
 - Project 2 Aviator Engine v9 now scans for active bets attached to already-crashed rounds whenever a new stream connection starts. Any missed zero-payout settlement is retried through the same Bridge session and idempotency key. This complements the immediate crash-time settlement call.
+ 
+### Final debit-recovery hardening — 2026-12-11
+- Project 2 Player API v5 marks definite 4xx debit rejections as terminal, so insufficient-balance attempts do not remain stuck as retryable pending intents.
+- The authenticated bet-history/retry path checks Bridge operation status, resumes a confirmed debit, records the bet, or retries the full-stake refund if persistence failed.
+- Frontend retains the same client request ID only for retryable failures and clears it for terminal client errors.
+- Aviator Engine v9 retries missed crash-loss settlements on reconnect by scanning active bets attached to crashed rounds.
+- Current registration state: Project 1 and Project 2 Aviator rows are active; Project 2 Game ON remains false. No live wallet transaction has been executed.
