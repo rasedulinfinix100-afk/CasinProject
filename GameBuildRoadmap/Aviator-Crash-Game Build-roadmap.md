@@ -1137,3 +1137,6 @@ Copy this block into the Work Log for each meaningful work batch:
 - **Commits:** `8f0b406e97de832fab3d280a9fa30c6868164dc3` (flight curve, wave, bow and tail anchor); `78ac5ab9bd9988e695b7eb7d20cec3bca12a6289` (waiting-only idle bob and larger aircraft).
 - **Scope:** Aircraft artwork size, trajectory geometry and visual movement only. No multiplier, crash result/outcome, round timing, betting, cashout, Supabase, SQL, Edge Functions, Bridge, wallet or financial logic changed.
 - **Next exact step:** Confirm latest Build/Deploy, then review a full Android flight recording to tune the tail anchor if needed.
+
+- [x] Follow-up CSS priority fix: explicitly preserve the aircraft's synchronized crash-drop animation after disabling independent flight CSS animation.
+- **Additional commit:** `7cc7c3b1412f137cc1d20da525f9cd01e5f7d489` (retain synchronized aircraft crash drop).
