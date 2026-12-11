@@ -65,7 +65,7 @@ export default function PlayerCard() {
           title={t('Choose profile avatar')}
         >
           {selectedAvatar ? (
-            <img src={`/images/avatars/${selectedAvatar}`} alt="" />
+            <img src={`/CasinProject/images/avatars/${selectedAvatar}`} alt="" />
           ) : (
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="12" cy="8" r="4" />
@@ -103,7 +103,7 @@ export default function PlayerCard() {
                   aria-label={`Select avatar ${filename.replace('av-', '').replace('.png', '')}`}
                   aria-pressed={selectedAvatar === filename}
                 >
-                  <img src={`/images/avatars/${filename}`} alt="" loading="lazy" />
+                  <img src={`/CasinProject/images/avatars/${filename}`} alt="" loading="lazy" />
                 </button>
               ))}
             </div>
