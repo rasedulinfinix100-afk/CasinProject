@@ -12,3 +12,17 @@
 .aviator-admin-table-wrap td{color:#E2E8F0}
 .aviator-admin-table-wrap tr:last-child td{border-bottom:0}
 @media(max-width:520px){.aviator-admin-operation-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.aviator-admin-operation-stats>div{padding:8px}.aviator-admin-operation-stats strong{font-size:16px}}
+
+.aviator-admin-management>header>button{min-height:34px;border:1px solid #34445C;border-radius:8px;padding:0 12px;background:#101A2A;color:#DCE4F0;font-size:10px;font-weight:700}
+.aviator-admin-admin-list{display:grid;gap:8px;margin:10px 0 15px}
+.aviator-admin-admin-list article{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border:1px solid #29364B;border-radius:9px;background:#101A2A}
+.aviator-admin-admin-list article>div{display:grid;gap:4px;min-width:0}
+.aviator-admin-admin-list strong{font-size:10px;color:#F5F7FC}
+.aviator-admin-admin-list small{font-size:9px;color:#AAB5C7;overflow-wrap:anywhere}
+.aviator-admin-admin-list button{min-height:30px;border:1px solid rgba(214,69,93,.4);border-radius:7px;padding:0 9px;background:rgba(214,69,93,.1);color:#FF9AAA;font-size:9px;font-weight:700}
+.aviator-admin-admin-list button:disabled{opacity:.35}
+.aviator-admin-management h3{margin:15px 0 8px;font-size:11px;color:#DCE4F0}
+.aviator-admin-reason input,.aviator-admin-reason select{width:100%;min-height:40px;border:1px solid #34445C;border-radius:8px;padding:9px 10px;background:#0B1525;color:#F5F7FC;font:inherit;outline:none}
+.aviator-admin-permissions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.aviator-admin-permissions label{display:flex;align-items:center;gap:7px;color:#C4CEDC;font-size:10px;text-transform:capitalize}
+.aviator-admin-permissions input{accent-color:#3563EB}
