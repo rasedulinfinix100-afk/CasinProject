@@ -62,15 +62,16 @@ Deno.serve(async (req: Request) => {
     catch { return reply({ error: "AVIATOR_CONFIG_UNAVAILABLE" }, 503); }
   }
   if (action === "operations") {
-    const [rounds,bets,active,cashed,lost,refunded] = await Promise.all([
+    const [rounds,bets,active,cashed,lost,refunded,pendingRecovery] = await Promise.all([
       db.from("aviator_rounds").select("id,round_no,phase,crash_multiplier,created_at,started_at,crashed_at").order("round_no",{ascending:false}).limit(20),
       db.from("aviator_bets").select("id,round_no,player_user_id,slot_no,stake_bdt,status,cashout_multiplier,payout_bdt,created_at,settled_at").order("created_at",{ascending:false}).limit(50),
       db.from("aviator_bets").select("id",{count:"exact",head:true}).eq("status","active"),
       db.from("aviator_bets").select("id",{count:"exact",head:true}).eq("status","cashed_out"),
       db.from("aviator_bets").select("id",{count:"exact",head:true}).eq("status","lost"),
       db.from("aviator_bets").select("id",{count:"exact",head:true}).eq("status","refunded"),
+      db.from("aviator_bet_intents").select("id",{count:"exact",head:true}).in("status",["pending_debit","debited","refund_pending"]),
     ]);
-    if(rounds.error||bets.error||active.error||cashed.error||lost.error||refunded.error)
+    if(rounds.error||bets.error||active.error||cashed.error||lost.error||refunded.error||pendingRecovery.error)
       return reply({error:"AVIATOR_OPERATIONS_UNAVAILABLE"},503);
     return reply({
       summary:{
@@ -79,6 +80,7 @@ Deno.serve(async (req: Request) => {
         cashed_out_bets:cashed.count??0,
         lost_bets:lost.count??0,
         refunded_bets:refunded.count??0,
+        pending_recovery:pendingRecovery.count??0,
       },
       rounds:rounds.data??[],
       bets:bets.data??[],
