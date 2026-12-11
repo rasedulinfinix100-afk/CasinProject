@@ -1156,3 +1156,6 @@ Copy this block into the Work Log for each meaningful work batch:
 - **Commits:** `b4b70bf7d58250f18ada4cf2d0b26ffb0940017e` (fixed origin and late-flight wave); `3ab48d1f23ebe45dbfb2b78dbf0e4975b53ee248` (disable independent aircraft bob).
 - **Scope:** Visual trajectory and aircraft animation only. No multiplier, crash result/outcome, round timing, betting, cashout, Supabase, SQL, Edge Functions, Bridge, wallet or financial logic changed.
 - **Next exact step:** Confirm latest Actions run and compare the deployed Android recording with the source video.
+
+- [x] Refine the tail anchor to `(aircraftX - 50, aircraftY + 1)` SVG units to align with the rotated aircraft artwork's rear tip and eliminate the offset that created a visible gap.
+- **Additional commit:** `9d2...` (precise aircraft tail anchor; exact commit returned by GitHub in this update).
