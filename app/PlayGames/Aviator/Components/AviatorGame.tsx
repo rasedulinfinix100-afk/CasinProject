@@ -20,7 +20,7 @@ const initialSlots: BetSlotState[] = [
   {id:2,amount:1,status:'ready',cashoutAt:null,payout:0,autoBet:false,autoCashOut:false,autoCashOutAt:1.10},
 ];
 
-const initialRoundHistory: RoundHistoryItem[] = [{id:250,multiplier:1.42},{id:249,multiplier:2.18},{id:248,multiplier:1.09},{id:247,multiplier:4.72},{id:246,multiplier:1.67},{id:245,multiplier:8.23},{id:244,multiplier:1.31},{id:243,multiplier:3.46},{id:242,multiplier:1.02},{id:241,multiplier:12.64},{id:240,multiplier:2.75},{id:239,multiplier:1.88},{id:238,multiplier:5.21},{id:237,multiplier:1.14},{id:236,multiplier:22.35},{id:235,multiplier:1.56},{id:234,multiplier:3.08},{id:233,multiplier:1.23},{id:232,multiplier:7.91},{id:231,multiplier:1.04},{id:230,multiplier:2.42},{id:229,multiplier:1.76},{id:228,multiplier:15.8},{id:227,multiplier:1.11},{id:226,multiplier:4.09}];
+const initialRoundHistory: RoundHistoryItem[] = [];
 
 export default function AviatorGame() {
   const [phase,setPhase]=useState<RoundPhase>('waiting');
