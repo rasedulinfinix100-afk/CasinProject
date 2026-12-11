@@ -1173,6 +1173,6 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] At crash, fade the complete red SVG trail/fill over 280ms and move the aircraft forward/right beyond the stage over 620ms from its current position. Do not drop the aircraft down.
 - [ ] Verify latest GitHub Actions Build/Deploy and owner Android video for fixed root, unified movement, no tail gap, trail fade and forward exit.
 - **Files changed:** `app/PlayGames/Aviator/Components/GameStage.tsx`, `app/PlayGames/Aviator/Components/styles/aviator.css`, and this roadmap.
-- **Commits:** `298e70dc33b61e2ecf756a99957660f789e2ab24` (fixed root, unified trajectory motion and trail fade); `c86dcf4c336c748b95155b4393eaa9c52e0dbc03` (forward crash exit); `<TAIL_ANCHOR_COMMIT>` (precise rotated-tail anchor).
+- **Commits:** `298e70dc33b61e2ecf756a99957660f789e2ab24` (fixed root, unified trajectory motion and trail fade); `c86dcf4c336c748b95155b4393eaa9c52e0dbc03` (forward crash exit); `761afd6b45f97359d628e47805212200ff794065` (precise rotated-tail anchor).
 - **Scope:** Visual trajectory and crash animation only. No multiplier, crash outcome, round timing, bets, cashout, Supabase, SQL, Edge Functions, Bridge, wallet or financial logic changed.
 - **Next exact step:** Verify deployment, then owner checks one full Android round including the late-flight wave and forward crash exit.
