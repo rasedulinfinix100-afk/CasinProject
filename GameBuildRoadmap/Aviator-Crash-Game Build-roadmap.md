@@ -1421,3 +1421,8 @@ Copy this block into the Work Log for each meaningful work batch:
 - [ ] Latest GitHub Actions build verification pending.
 - [ ] Test Main Admin access, game ON/OFF, maintenance/emergency stop, threshold save/clear, seed proof verification and server reconnect/concurrency.
 - **Not implemented:** real-money bet debit, cashout settlement, refunds, wallet linkage and production activation.
+
+
+- [x] Finalized strict no-crash-through semantics and validation: threshold 20.00x means crash result must be above 20.00x (minimum 20.01x); maximum configured threshold 999.99x.
+- [x] Server stream now returns the latest completed round's revealed proof with round history, allowing verification after refresh/reconnect.
+- [ ] Final GitHub Actions build, Admin panel test and full browser round verification pending.
