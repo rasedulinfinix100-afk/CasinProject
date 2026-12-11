@@ -1106,3 +1106,18 @@ Copy this block into the Work Log for each meaningful work batch:
 
 - [x] Follow-up geometry refinement: normalize the sag curve across the currently visible trail segment so both endpoints remain exactly attached (lower-left corner and aircraft) while only the middle bows downward.
 - **Additional commit:** `397dd38ce9b6306c1defe177882a792af8c6afd6` (anchor both ends of the progressive rope sag).
+
+
+## Owner reference correction — replace sagging rope with smooth rising Aviator arc — 2026-12-11
+
+- **Owner's clarified reference:** The second uploaded image is the intended trajectory. It is a smooth concave-up rising curve: nearly flat at the bottom-left origin, gradually steeper as it approaches the aircraft. The previous screenshot's dip/rope sag is explicitly incorrect.
+- [x] Remove the sine-shaped downward sag completely; do not use a rope/sag formula for the live trajectory.
+- [x] Use a continuously rising power curve `y = 500 - 365 * eased^1.85`, with `x = 820 * eased`, to reproduce the reference's gentle start and progressively steeper upward bend.
+- [x] Keep the start exactly at the bottom-left SVG corner (0,500) and connect the red trail to the aircraft's live position.
+- [x] Retain the lowered upper endpoint (approximately 15% lower than the old flight ceiling).
+- [x] Align crash animation transforms so the full SVG trail/fill and aircraft move downward by the same 145 SVG/CSS stage units over 720ms.
+- [ ] Verify GitHub Actions Build/Deploy and owner Android screenshot/video review against the second reference image.
+- **Files changed:** `app/PlayGames/Aviator/Components/GameStage.tsx`, `app/PlayGames/Aviator/Components/styles/aviator.css`, and this roadmap.
+- **Commits:** `e22c0ee8f42a39cdffa162e4ccdc3de3c1f16e3b` (reference-matching concave-up flight curve); `8afbb510c2435d31aa2f3fb5c840890cf6583127` (synchronized crash transform).
+- **Scope:** Visual trajectory and crash motion only. No multiplier, crash result/outcome, round timing, betting, cashout, Supabase, SQL, Edge Functions, Bridge, wallet or financial logic changed.
+- **Next exact step:** Verify the latest workflow, then compare a fresh Android mid-flight screenshot to the second uploaded reference.
