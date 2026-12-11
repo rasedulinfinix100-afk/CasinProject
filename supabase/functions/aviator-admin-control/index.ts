@@ -27,7 +27,7 @@ async function requireMainAdmin(req: Request) {
     const access = await fetch(supabaseUrl + "/functions/v1/game-admin-access", {
       method: "POST",
       headers: { "Content-Type": "application/json", apikey: Deno.env.get("SUPABASE_ANON_KEY") ?? "", Authorization: header },
-      body: JSON.stringify({ action: "check", game_key: "aviator" }),
+      body: JSON.stringify({ action: "check", game_key: "aviator", required_permission: "manage_settings" }),
     });
     if (!access.ok) return null;
     const result = await access.json();
