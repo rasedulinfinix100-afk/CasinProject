@@ -7,27 +7,32 @@ function flightPoint(progress: number, flightElapsedMs: number) {
   const p = Math.max(0, Math.min(1, progress));
   const eased = p * p * (3 - 2 * p);
 
-  // The aircraft advances along the rising arc, then stays in the right-hand
-  // flight zone while continuing a broad, smooth vertical flight cycle.
-  const x = 12 + eased * 748;
+  // Start exactly at the waiting aircraft's tail. Move forward smoothly, then
+  // hold a safe right-side x position instead of crossing the stage boundary.
+  const x = 12 + eased * 688;
   const curve = Math.pow(eased, 1.85);
-  const baseY = 486 - 351 * curve;
+  const risingY = 486 - 351 * curve;
 
-  // Vertical movement is applied only to the aircraft endpoint. The complete
-  // red curve is rebuilt from the fixed origin to this endpoint below.
+  // Only after the aircraft reaches the right-side flight zone, blend into a
+  // broad, slow vertical cycle. Phase is relative to the blend start so there
+  // is no sudden jump when the oscillation begins.
   const lateFlight = Math.max(0, Math.min(1, (p - 0.70) / 0.22));
   const smoothLateFlight = lateFlight * lateFlight * (3 - 2 * lateFlight);
-  const wave = Math.sin(flightElapsedMs / 1250) * 115 * smoothLateFlight;
-  const y = Math.max(42, Math.min(455, baseY + wave));
+  const cycleTime = Math.max(0, flightElapsedMs - 4340);
+  const verticalCycle = 235 + Math.sin(cycleTime / 1250) * 115;
+  const blendedY = risingY + (verticalCycle - risingY) * smoothLateFlight;
+
+  // Keep the complete aircraft safely inside the stage with clear space from
+  // both the upper and lower borders throughout every vertical cycle.
+  const y = Math.max(112, Math.min(388, blendedY));
   return { x, y };
 }
 
 export default function GameStage({ phase, multiplier, countdown, crashAt, flightElapsedMs }: Props) {
   const flightProgress = Math.max(0, Math.min(1, flightElapsedMs / 6200));
   const first = { x: 12, y: 486 };
-  const last = phase === 'waiting'
-    ? { x: 72, y: 478 }
-    : flightPoint(flightProgress, flightElapsedMs);
+  // Waiting aircraft and first takeoff frame share the exact same tail anchor.
+  const last = phase === 'waiting' ? first : flightPoint(flightProgress, flightElapsedMs);
 
   // The SVG aircraft's rear-tail tip is its (1.2%, 55.5%) artwork coordinate.
   // 'last' is now that exact tail coordinate in stage SVG space, not the plane-box center.
@@ -65,7 +70,7 @@ export default function GameStage({ phase, multiplier, countdown, crashAt, fligh
 
         {phase === 'flying' && <div className="stage-flight-caption">THE FLIGHT IS LIVE</div>}
       </>}
-      <div className={`stage-plane ${phase === 'waiting' ? 'stage-plane-idle' : ''} ${phase === 'crashed' ? 'stage-plane-falling' : ''}`} style={{ left: `${(phase === 'waiting' ? 72 : last.x) / 10}%`, top: `${(phase === 'waiting' ? 478 : last.y) / 5}%`, transform: 'translate(-1.2%, -55.5%) rotate(-20deg)' }}><img src={planeSrc} alt="Aviator aircraft" draggable="false"/></div>
+      <div className={`stage-plane ${phase === 'waiting' ? 'stage-plane-idle' : ''} ${phase === 'crashed' ? 'stage-plane-falling' : ''}`} style={{ left: `${(phase === 'waiting' ? 72 : last.x) / 10}%`, top: `${(phase === 'waiting' ? 478 : last.y) / 5}%`, transform: 'rotate(-20deg) translate(-1.2%, -55.5%)' }}><img src={planeSrc} alt="Aviator aircraft" draggable="false"/></div>
       {phase === 'crashed' && <div className="stage-result"><strong>FLEW AWAY!</strong><b>{crashAt.toFixed(2)}x</b><span>Round finished</span></div>}
       <div className="stage-live"><i /> DEMO ROUND</div>
       <div className="stage-players"><span className="stage-avatars"><i>A</i><i>R</i><i>M</i></span><b>1,333</b></div>
