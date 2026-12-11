@@ -1087,9 +1087,11 @@
 }
 
 
-/* Crash: the complete red rope/trail and aircraft drop together on the same timeline. */
+/* Crash: SVG trail/fill and aircraft use the same downward displacement and timing. */
 .flight-svg-crashed{
   z-index:2;
+  transform-box:fill-box;
+  transform-origin:0 0;
   animation:aviator-crash-drop .72s cubic-bezier(.45,.05,.9,.45) forwards;
 }
 .stage-plane-falling{
@@ -1097,12 +1099,12 @@
   transition:none!important;
 }
 @keyframes aviator-crash-drop{
-  from{transform:translate3d(0,0,0);opacity:1}
-  to{transform:translate3d(0,145px,0);opacity:.35}
+  from{transform:translateY(0);opacity:1}
+  to{transform:translateY(145px);opacity:.35}
 }
 @keyframes aviator-plane-drop{
-  from{transform:rotate(-20deg) translate3d(0,0,0);opacity:1}
-  to{transform:rotate(-20deg) translate3d(0,145px,0);opacity:.35}
+  from{transform:translateY(0);opacity:1}
+  to{transform:translateY(145px);opacity:.35}
 }
 @media(prefers-reduced-motion:reduce){
   .flight-svg-crashed,.stage-plane-falling{animation:none!important}
