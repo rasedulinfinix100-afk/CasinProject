@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import AdminShell from './AdminShell';
-import { supabase } from '../../lib/supabase';
+import { aviatorAdminRequest } from '../../lib/aviatorAdmin';
 import './AviatorAdminControl.css';
 
 type Settings = {
@@ -30,7 +30,7 @@ export default function AviatorAdminControl() {
 
   const load=useCallback(async()=>{
     setLoading(true);setError('');
-    const {data,error}=await supabase.functions.invoke('aviator-admin-control',{body:{action:'get'}});
+    const {data,error}=await aviatorAdminRequest({action:'get'});
     if(error||!data||data.error){setError(data?.error||error?.message||'Unable to load Aviator settings.');setLoading(false);return;}
     setSettings({...defaults,...data.settings,game_enabled:false});
     setAudit(Array.isArray(data.audit_history)?[...data.audit_history].reverse():[]);
@@ -50,7 +50,7 @@ export default function AviatorAdminControl() {
       min_bet_bdt:Number(settings.min_bet_bdt),max_bet_bdt:Number(settings.max_bet_bdt),
       min_crash_multiplier:settings.min_crash_multiplier===null?null:Number(settings.min_crash_multiplier),
     };
-    const {data,error}=await supabase.functions.invoke('aviator-admin-control',{body:{action:'update',settings:payload,reason:reason.trim()}});
+    const {data,error}=await aviatorAdminRequest({action:'update',settings:payload,reason:reason.trim()});
     if(error||!data?.updated){setError(data?.error||error?.message||'Configuration was not saved.');setSaving(false);return;}
     setReason('');setNotice('Configuration saved in Project 2. It is not active in gameplay until the server game engine is completed and enabled.');
     await load();setSaving(false);
