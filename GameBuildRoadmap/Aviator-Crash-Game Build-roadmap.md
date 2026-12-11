@@ -1519,3 +1519,9 @@ Copy this block into the Work Log for each meaningful work batch:
 - [ ] Run concurrency, idempotency, insufficient-balance, cash-out-vs-crash, refund and security tests.
 - [ ] Enable both game registration records only after all server paths and tests pass; then deploy and perform a controlled end-to-end verification.
 - **Current state:** the additive Project 2 bet-record foundation is applied and verified. Real-money betting remains disabled; no wallet debit/credit was executed, no Project 1 object was changed, and no Edge Function was deployed in this step.
+
+- [x] Extend bet records for encrypted Bridge-session persistence fields and client idempotency identifiers.
+- [x] Remove the one-bet-per-slot-per-round restriction; allow a slot to place another bet after its earlier bet has been cashed out, while preventing two simultaneous active bets in the same slot.
+- [x] Add unique client request idempotency index and active-slot lookup index.
+- [x] Harden the shared Universal Gaming Bridge: for Aviator `create_session`, `wallet_authorize`, `bet_debit`, `settlement_credit` and `refund`, verify game registration is active and require `game_enabled=true`, `emergency_stop=false`, `maintenance_mode=false`.
+- [ ] Deploy and test the updated Bridge; test all operational flags against every money action.
