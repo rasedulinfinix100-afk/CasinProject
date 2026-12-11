@@ -2926,3 +2926,9 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Corrected browser Admin requests to call the Project 2 Edge Function directly while forwarding the signed-in Project 1 access token; no calls are sent to a same-named function in Project 1.
 - [x] Added shared helper `lib/aviatorAdmin.ts` and updated AdminShell access verification and Aviator Admin configuration actions to use it.
 - [ ] Build verification is pending for the latest source commit.
+
+
+- [x] Corrected the Admin browser helper to send requests to Project 2, forwarding the Project 1 access token; Project 1 remains unchanged.
+- [x] Verified Project 2 `bridge_operations_amount_check` already permits zero only for `settlement_credit`; no SQL migration was needed for this constraint.
+- [x] Updated the existing Project 2 `universal-gaming-bridge` deployment from v7 to v8 using the current main-branch source, which accepts zero-payout settlement while still requiring positive bet debits and refunds.
+- [ ] Verify latest GitHub Pages build and run authenticated Admin tests before considering the Admin Panel milestone complete.
