@@ -32,7 +32,7 @@ export default function AviatorAdminControl() {
     setLoading(true);setError('');
     const {data,error}=await aviatorAdminRequest({action:'get'});
     if(error||!data||data.error){setError(data?.error||error?.message||'Unable to load Aviator settings.');setLoading(false);return;}
-    setSettings({...defaults,...data.settings,game_enabled:false});
+    setSettings({...defaults,...data.settings});
     setAudit(Array.isArray(data.audit_history)?[...data.audit_history].reverse():[]);
     setRegistrationStatus(data.registration_status||'disabled');
     setLoading(false);
@@ -46,13 +46,13 @@ export default function AviatorAdminControl() {
     if(settings.min_crash_multiplier!==null&&(settings.min_crash_multiplier<1.01||settings.min_crash_multiplier>1000)){setError('Minimum crash multiplier must be between 1.01x and 1000x, or cleared.');return;}
     setSaving(true);setError('');setNotice('');
     const payload={
-      game_enabled:false,maintenance_mode:settings.maintenance_mode,emergency_stop:settings.emergency_stop,
+      game_enabled:settings.game_enabled,maintenance_mode:settings.maintenance_mode,emergency_stop:settings.emergency_stop,
       min_bet_bdt:Number(settings.min_bet_bdt),max_bet_bdt:Number(settings.max_bet_bdt),
       min_crash_multiplier:settings.min_crash_multiplier===null?null:Number(settings.min_crash_multiplier),
     };
     const {data,error}=await aviatorAdminRequest({action:'update',settings:payload,reason:reason.trim()});
     if(error||!data?.updated){setError(data?.error||error?.message||'Configuration was not saved.');setSaving(false);return;}
-    setReason('');setNotice('Configuration saved in Project 2. It is not active in gameplay until the server game engine is completed and enabled.');
+    setReason('');setNotice('Configuration saved in Project 2. Server demo rounds will follow these settings; real-money wallet operations remain disabled.');
     await load();setSaving(false);
   };
 
@@ -60,15 +60,15 @@ export default function AviatorAdminControl() {
     <div className="aviator-admin-control">
       <div className="aviator-admin-status">
         <div><span className="aviator-admin-eyebrow">GAME REGISTRATION</span><strong>Aviator Crash</strong><small>Game ID · 376de24c-e65a-453c-a566-46b7ce11ec4e</small></div>
-        <span className="aviator-admin-disabled">{registrationStatus.toUpperCase()} · ENGINE PENDING</span>
+        <span className="aviator-admin-disabled">WALLET BRIDGE {registrationStatus.toUpperCase()} · DEMO ONLY</span>
       </div>
-      <div className="aviator-admin-notice"><strong>Configuration staging only</strong><p>The server-side game engine is not yet connected. These values can be saved for the engine, but they do not change the current browser demo or affect player rounds. Real-money play remains disabled.</p></div>
+      <div className="aviator-admin-notice"><strong>Server-authoritative demo mode</strong><p>Game ON starts server-generated demo rounds. The Project 1 wallet adapter and both game registrations remain disabled, so this control cannot move real money. Configured minimum crash rules must be disclosed to players and included in each round proof.</p></div>
       {error&&<div className="aviator-admin-error" role="alert">{error}</div>}
       {notice&&<div className="aviator-admin-success" role="status">{notice}</div>}
 
       <section className="aviator-admin-card">
         <header><div><h2>Game Operations</h2><p>Operational switches are saved for the Project 2 engine.</p></div><span>REV {settings.revision}</span></header>
-        <div className="aviator-admin-setting-row"><div><strong>Game ON / OFF</strong><small>Locked OFF until server engine and verification tests pass.</small></div><label className="aviator-admin-switch is-locked"><input type="checkbox" checked={false} disabled/><i/></label></div>
+        <div className="aviator-admin-setting-row"><div><strong>Game ON / OFF</strong><small>Controls server-authoritative demo rounds only. Real-money wallet integration is disabled.</small></div><label className="aviator-admin-switch"><input type="checkbox" checked={settings.game_enabled} onChange={e=>update('game_enabled',e.target.checked)}/><i/></label></div>
         <div className="aviator-admin-setting-row"><div><strong>Maintenance Mode</strong><small>Prepare a no-new-play maintenance state.</small></div><label className="aviator-admin-switch"><input type="checkbox" checked={settings.maintenance_mode} onChange={e=>update('maintenance_mode',e.target.checked)}/><i/></label></div>
         <div className="aviator-admin-setting-row"><div><strong>Emergency Stop</strong><small>Prepare an immediate stop for new rounds and bets.</small></div><label className="aviator-admin-switch is-danger"><input type="checkbox" checked={settings.emergency_stop} onChange={e=>update('emergency_stop',e.target.checked)}/><i/></label></div>
       </section>
