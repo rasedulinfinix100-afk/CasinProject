@@ -98,9 +98,11 @@ Deno.serve(async (req: Request) => {
   const game = await authenticateGame(req);
   if (!game) return json({ error: "INVALID_GAME_CREDENTIAL" }, 401);
 
-  // Enforce Aviator operational controls on every session and wallet path.
-  if (game.game_key === "aviator" &&
-      ["create_session", "wallet_authorize", "bet_debit", "settlement_credit", "refund"].includes(action)) {
+  // Stop new sessions and debits when Aviator is paused, but always allow
+  // authenticated settlement/refund of an already-debited bet.
+  const requiresAviatorEnabled = action === "create_session" || action === "bet_debit" ||
+    (action === "wallet_authorize" && body.required_scope === "bet:debit");
+  if (game.game_key === "aviator" && requiresAviatorEnabled) {
     const { data: registeredGame, error: configError } = await db.from("bridge_games")
       .select("status,config").eq("id", game.id).maybeSingle();
     const settings = registeredGame?.config?.aviator ?? {};
