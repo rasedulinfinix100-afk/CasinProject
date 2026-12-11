@@ -1176,7 +1176,7 @@
 
 
 /* Owner correction: visible, gentle idle bob on the aircraft wrapper; preserve its rotation and keep motion continuous at takeoff. */
-.aviator-page:not(.animations-off) .stage-plane:not(.stage-plane-falling){
+.aviator-page:not(.animations-off) .stage-plane-idle{
   animation:aviator-plane-idle-bob 1.8s ease-in-out infinite!important;
   will-change:translate;
 }
@@ -1186,7 +1186,7 @@
 }
 /* The owner explicitly requests this subtle idle motion, including devices that prefer reduced motion. */
 @media(prefers-reduced-motion:reduce){
-  .aviator-page:not(.animations-off) .stage-plane:not(.stage-plane-falling){
+  .aviator-page:not(.animations-off) .stage-plane-idle{
     animation:aviator-plane-idle-bob 1.8s ease-in-out infinite!important;
   }
 }
@@ -1197,3 +1197,11 @@
 
 /* Owner-requested rope sag is generated in SVG geometry; keep the entire red line and fill inside the stage. */
 .flight-svg{overflow:hidden}
+
+
+/* Aircraft-tail connection and larger aircraft, tuned for the owner's marked screenshot. */
+.stage-plane{
+  width:clamp(88px,22vw,190px)!important;
+}
+/* Flight bob is calculated in GameStage.tsx so the plane and its tail trail move together. */
+.stage-plane:not(.stage-plane-idle){animation:none!important}
