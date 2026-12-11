@@ -2834,3 +2834,41 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Verify exact overlay position, wrapping, color and close behavior on Android after deployment.
 - **Scope:** Frontend UI only. Round data remains in-memory demo session state; no database, Supabase, SQL, Edge Function, Bridge, wallet or financial data changes.
 
+
+
+## Future Plan — Aviator Admin Controls & Game Operations (2026-12-11)
+
+**Status: PLANNING ONLY — no code, SQL, database, Edge Function, configuration, or deployment changes authorized or performed.**
+
+### Project boundary
+- The owner has clarified that all future game logic, game controls, game-specific configuration and gaming operations must be developed in Supabase Project 2 (CasinProject-Gaming).
+- Do not start new gaming development or make further changes in Project 1. Preserve its existing user/account and financial data and functions.
+- The currently deployed Project 1 `game-wallet-api` is an existing integration dependency recorded in the Bridge architecture. Do not modify, redeploy, remove, or replace it as part of this planning item. Any future architecture change involving this dependency requires a separate explicit decision and authorization.
+- Keep the shared Universal Gaming Bridge as the common integration layer; do not create a separate Bridge implementation for Aviator.
+
+### Owner-requested Admin multiplier configuration
+- [ ] Plan an Admin Panel control that allows an authorized Admin to set or clear a configured minimum crash-result multiplier threshold for Aviator.
+- [ ] When the setting is active, the server-side game engine must apply the approved configured rule; when the Admin clears the setting, the game must return to its normal server-generated outcome rules without relying on client-side outcome manipulation.
+- [ ] Define the exact meaning, limits, effective-round timing, and behavior of this multiplier setting before implementation. Do not silently reinterpret it as a guaranteed player payout or as a promise that every round will exceed a value.
+- [ ] Make the applicable game rule and any change to the outcome distribution clearly disclosed to players before they wager; retain server-side enforcement and a verifiable record of configuration changes.
+- [ ] Preserve independent Fairness Verification: document how configured rounds are distinguished and verified, and ensure the verification method accurately represents the active rule. Do not label configured outcomes as ordinary unmodified Provably Fair outcomes.
+- [ ] Restrict changes to authorized Admin roles, validate allowed values server-side, and record actor, timestamp, previous/new setting and reason in the Admin Audit History.
+- [ ] Complete fairness, player-disclosure, legal/compliance and security review before enabling this feature for real-money play.
+
+### Planned Aviator Admin Panel features
+- [ ] Game ON/OFF — enable or disable new rounds and betting safely.
+- [ ] Betting Limits — configure and enforce permitted minimum/maximum stakes and applicable limits server-side.
+- [ ] Emergency Stop — immediately stop new betting/round progression through a controlled server-side state and define safe handling of active bets.
+- [ ] Round History — inspect authoritative server-side round outcomes and relevant settlement references.
+- [ ] Fairness Verification — expose verifiable round proof and clearly identify any active configured outcome rule.
+- [ ] Game Statistics — show accurate round, bet, payout and operational metrics from authoritative data.
+- [ ] Admin Audit History — record security-relevant Admin changes and actions; do not store routine request logs, debug traces or unnecessary query logs.
+- [ ] Automatic Recovery — safely recover interrupted game operations with idempotency and reconciliation safeguards.
+- [ ] Player Monitoring — provide proportionate operational and fraud-risk signals without exposing secrets or unnecessary personal data.
+- [ ] Maintenance Mode — prevent new play while maintenance is active and show an appropriate player-facing status.
+
+### Implementation constraints
+- [ ] Keep game logic, Admin configuration and game operational state in Project 2.
+- [ ] Enforce all Admin permissions and game rules on trusted server-side components; never trust browser-supplied multiplier, outcome, balance or role values.
+- [ ] Use minimal necessary persistence. Store authoritative game/financial records and essential Admin audit events only; do not persist routine API/query/debug logs.
+- [ ] No real-money test, wallet mutation, schema migration, function deployment or production activation without separate explicit owner authorization.
