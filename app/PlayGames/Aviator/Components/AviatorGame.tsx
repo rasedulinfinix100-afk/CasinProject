@@ -383,7 +383,7 @@ export default function AviatorGame() {
         {engineStatus&&<div className="aviator-engine-status" role="status">{engineStatus}</div>}
         <GameStage phase={phase} multiplier={multiplier} countdown={countdown} crashAt={crashAt} flightElapsedMs={flightElapsedMs} minCrashMultiplier={currentProof?.config_snapshot?.min_crash_multiplier??null}/>
         <BettingPanel slots={slots} phase={phase} multiplier={multiplier} onAmountChange={changeAmount} onBet={placeBet} onCashout={cashout} onCancel={cancel} onAutoBetChange={toggleAutoBet} onAutoCashOutChange={toggleAutoCashOut} onAutoCashOutAtChange={setAutoCashOutAt}/>
-        <div className="aviator-mobile-feed"><BetsFeed phase={phase} multiplier={multiplier}/></div>
+        <div className="aviator-mobile-feed"><BetsFeed phase={phase} multiplier={multiplier} myItems={myBets}/></div>
         <div className="aviator-footer"><span>ROUND #{roundNumber}</span><span>{account.userId?'REAL WALLET · BDT':'SIGN IN TO BET'}</span><button onClick={()=>setTutorial(true)}>HOW TO PLAY ?</button></div>
       </div>
     </div>
