@@ -253,7 +253,7 @@ export default function AviatorGame() {
       client_request_id:requestIds.current[id],
     });
     if(error||!data?.bet){
-      if(error?.status>=400&&error.status<500&&error.status!==409)requestIds.current[id]=null;
+      if(error?.status!==undefined&&error.status>=400&&error.status<500&&error.status!==409)requestIds.current[id]=null;
       showToast(error?.message||'Bet was not confirmed. Please retry.');
       busySlots.current.delete(id);return;
     }
