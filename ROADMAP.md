@@ -3143,3 +3143,14 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Verify on the deployed Android page: one balance read per game entry, accurate local balance deltas after each successful wallet action, no extra delta on retries, and disabled/locked actions after betting closes.
 - [ ] Re-run full signed-in financial verification for debit, payout, crash loss and refund; frontend balance caching does not replace verification against Project 1 wallet ledger and Project 2 Bridge operations.
 - **Project boundary:** Frontend-only changes in Aviator components/styles/page and documentation. No Supabase schema, Edge Function, Bridge, wallet ledger or Admin configuration was changed in this update.
+
+
+## Aviator Bet button lifecycle correction — 2026-12-11
+
+- [x] Confirmed the current frontend defect in `BetSlot.tsx`: an accepted bet that remained `queued` when the round changed to `flying` could render `BET LOCKED` instead of `CASH OUT` if the bet response arrived after the phase transition. The prior phase effect only promoted queued slots at the instant the phase changed, so it missed this late-response race.
+- [x] Added an explicit per-slot `PROCESSING...` state while the bet request is awaiting server confirmation; the action is disabled during processing and does not show a false accepted state.
+- [x] On server-confirmed acceptance, derive the slot state from the latest server-stream phase: `queued` during waiting (show `CANCEL`), `active` during flight (show `CASH OUT`), or `lost` if the round has already crashed.
+- [x] Preserve server-authoritative cancellation and cash-out API calls; no client-only wallet settlement or optimistic bet acceptance was added.
+- [x] Updated the quick guide to document BET → PROCESSING → CANCEL → CASH OUT.
+- [ ] Run TypeScript/static build and GitHub Pages deployment verification; test both slots on a live browser for fast and delayed bet responses, cancellation cutoff, cashout and crash.
+- **Safety:** No Supabase schema, Edge Function, Bridge, wallet, ledger, game configuration or financial data was changed in this frontend correction.
