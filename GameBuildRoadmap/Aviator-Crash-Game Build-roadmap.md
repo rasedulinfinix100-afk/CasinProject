@@ -1500,3 +1500,22 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Shared `game-admin-access` v3 now returns the verified Auth UID with successful game-scope authorization; `aviator-admin-control` v5 consumes it.
 - [ ] Owner retest of configuration read/update and audit display pending.
 - **Real money remains disabled.**
+
+## Real-money conversion — server-side bet foundation (2026-12-11)
+
+- [x] Re-read the current root `ROADMAP.md` and this Aviator roadmap from `main` before making changes.
+- [x] Add the isolated Project 2 `public.aviator_bets` table. It records round, player Auth UID, independent slot number, BDT stake, successful Bridge debit-operation reference, bet state, cash-out multiplier/payout and settlement references.
+- [x] Add indexes for round settlement and player history.
+- [x] Enable RLS and revoke all direct `anon` / `authenticated` table access; grant table access only to `service_role`.
+- [x] Add service-role-only `aviator_record_debited_bet` RPC. It locks the round, accepts bets only while the round is waiting and before betting closes, validates the captured min/max stake, and rejects duplicate slot/debit references.
+- [x] Add service-role-only `aviator_cashout_bet` RPC. It serializes against the round, checks the authoritative server crash deadline, and atomically fixes one player's cash-out multiplier and BDT payout.
+- [x] Correct lock order to round-then-bet to avoid a cash-out/crash-settlement lock inversion.
+- [x] Verify the table, both RPC signatures and RLS-enabled flag in Project 2.
+- [ ] Implement authenticated server endpoints that create Bridge sessions and call Project 1 wallet debit/credit/refund without exposing game keys or Bridge tokens to the browser.
+- [ ] Persist/retrieve Bridge session credentials securely for delayed crash settlement; do not store raw tokens.
+- [ ] Add idempotent server settlement for cash-outs and zero-value loss settlements, including reconciliation of pending Bridge operations.
+- [ ] Make every Bridge money action enforce game registration status and Aviator game-enabled / maintenance / emergency-stop configuration.
+- [ ] Replace frontend Demo Credits and local bet/cash-out/refund state with authenticated server responses while preserving all existing UI/CSS/animations.
+- [ ] Run concurrency, idempotency, insufficient-balance, cash-out-vs-crash, refund and security tests.
+- [ ] Enable both game registration records only after all server paths and tests pass; then deploy and perform a controlled end-to-end verification.
+- **Current state:** the additive Project 2 bet-record foundation is applied and verified. Real-money betting remains disabled; no wallet debit/credit was executed, no Project 1 object was changed, and no Edge Function was deployed in this step.
