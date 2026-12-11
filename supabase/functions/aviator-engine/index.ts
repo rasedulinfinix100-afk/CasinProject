@@ -157,6 +157,17 @@ Deno.serve(async (req: Request) => {
       };
       req.signal.addEventListener("abort", () => { cancelled = true; }, { once: true });
       (async () => {
+        const { data: recentHistory } = await db.from("aviator_rounds")
+          .select("round_no,crash_multiplier")
+          .eq("phase", "crashed")
+          .order("round_no", { ascending: false })
+          .limit(25);
+        send({
+          phase: "history",
+          items: (recentHistory ?? []).map((item: { round_no: number; crash_multiplier: number }) => ({
+            id: item.round_no, multiplier: Number(item.crash_multiplier),
+          })),
+        });
         let round = await ensureRound();
         if (!round) {
           send({ phase: "disabled", message: "Aviator is currently disabled or under maintenance." });
