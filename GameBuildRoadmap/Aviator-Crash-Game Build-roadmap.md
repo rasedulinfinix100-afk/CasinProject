@@ -1587,3 +1587,9 @@ Copy this block into the Work Log for each meaningful work batch:
 
 ### Crash-loss recovery hardening — 2026-12-11
 - Project 2 Aviator Engine v9 now scans for active bets attached to already-crashed rounds whenever a new stream connection starts. Any missed zero-payout settlement is retried through the same Bridge session and idempotency key. This complements the immediate crash-time settlement call.
+ 
+### Final recovery hardening — 2026-12-11
+- Player API v5 closes definite rejected debit intents and recovers interrupted successful debits from Bridge operation status. If bet persistence cannot be completed, it retries the exact-stake refund with the same idempotency key.
+- Engine v9 retries any active bet attached to a crashed round when a stream reconnects, in addition to immediate crash-time settlement.
+- Frontend keeps the request id for retryable network/server failures and resets it for terminal 4xx rejections.
+- Game ON remains false; the two registration rows are active for owner-controlled testing. No live wallet debit, payout or refund has been executed.
