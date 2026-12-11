@@ -1,0 +1,256 @@
+import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+const P1_URL = "https://fvoufgrczbtjryguyekk.supabase.co";
+const P1_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ2b3VmZ3JjemJ0anJ5Z3V5ZWtrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3Mjg5MDIsImV4cCI6MjExMjMwNDkwMn0.OCiTdDtEmVpmDxiaadFCqxJCl_d6GR6jY7a46s76EGU";
+const P2_ANON = Deno.env.get("SUPABASE_ANON_KEY") ?? "";
+const P2_URL = Deno.env.get("SUPABASE_URL") ?? "";
+const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+const BRIDGE_URL = P2_URL + "/functions/v1/universal-gaming-bridge";
+const BALANCE_URL = P1_URL + "/functions/v1/game-wallet-player-balance";
+const cors = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Content-Type": "application/json",
+  "Cache-Control": "no-store",
+};
+const reply = (body: unknown, status=200) => new Response(JSON.stringify(body), {status,headers:cors});
+const encoder = new TextEncoder();
+const decoder = new TextDecoder();
+const b64 = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes));
+const unb64 = (value: string) => Uint8Array.from(atob(value), c => c.charCodeAt(0));
+const hexBytes = (value: string) => Uint8Array.from(value.match(/.{2}/g) ?? [], x => parseInt(x,16));
+const validUuid = (value: unknown): value is string => typeof value === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
+const validMoney = (value: unknown) => typeof value === "number" && Number.isFinite(value) && value > 0 && value <= 25000 && Math.round(value*100)===value*100;
+const db = createClient(P2_URL, SERVICE_KEY, {auth:{persistSession:false,autoRefreshToken:false}});
+type Secrets = {game_api_key:string;session_encryption_key:string};
+let secretsCache: Secrets|null = null;
+async function getSecrets(): Promise<Secrets> {
+  if (secretsCache) return secretsCache;
+  const {data,error}=await db.rpc("aviator_runtime_secrets");
+  if(error||!data?.game_api_key||!data?.session_encryption_key) throw new Error("AVIATOR_RUNTIME_SECRETS_UNAVAILABLE");
+  secretsCache=data as Secrets;
+  return secretsCache;
+}
+async function cryptKey() {
+  const s=await getSecrets();
+  return crypto.subtle.importKey("raw",hexBytes(s.session_encryption_key),{name:"AES-GCM"},false,["encrypt","decrypt"]);
+}
+async function encryptSession(token:string) {
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const key=await cryptKey();
+  const encrypted=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,encoder.encode(token));
+  return {ciphertext:b64(new Uint8Array(encrypted)),iv:b64(iv)};
+}
+async function decryptSession(ciphertext:string,ivText:string) {
+  const key=await cryptKey();
+  const clear=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(ivText)},key,unb64(ciphertext));
+  return decoder.decode(clear);
+}
+async function authenticatePlayer(token:string) {
+  if(!token||token.length<40||token.length>8192) return null;
+  const auth=createClient(P1_URL,P1_ANON,{auth:{persistSession:false,autoRefreshToken:false}});
+  const {data,error}=await auth.auth.getUser(token);
+  return error||!data.user?null:data.user;
+}
+async function bridgeCall(action:string,gameKey:string,sessionToken:string,payload:Record<string,unknown>,playerToken?:string) {
+  const headers:Record<string,string>={"Content-Type":"application/json","apikey":P2_ANON,"x-game-key":gameKey};
+  if(sessionToken) headers["x-bridge-session"]=sessionToken;
+  if(playerToken) headers.Authorization="Bearer "+playerToken;
+  const response=await fetch(BRIDGE_URL,{method:"POST",headers,body:JSON.stringify({action,...payload}),cache:"no-store"});
+  const data=await response.json().catch(()=>({error:"INVALID_BRIDGE_RESPONSE"}));
+  if(!response.ok) throw Object.assign(new Error(String(data?.error??"BRIDGE_OPERATION_FAILED")),{status:response.status,details:data});
+  return data;
+}
+async function loadGameSettings() {
+  const {data,error}=await db.from("bridge_games").select("id,status,config").eq("game_key","aviator").single();
+  if(error||!data) throw new Error("AVIATOR_REGISTRATION_UNAVAILABLE");
+  const settings=data.config?.aviator??{};
+  if(data.status!=="active"||settings.game_enabled!==true||settings.maintenance_mode===true||settings.emergency_stop===true)
+    throw Object.assign(new Error("GAME_DISABLED_OR_PAUSED"),{status:423});
+  return {gameId:data.id,settings};
+}
+async function loadBet(betId:string,userId:string) {
+  const {data,error}=await db.from("aviator_bets").select("id,round_id,round_no,player_user_id,slot_no,stake_bdt,debit_operation_id,status,cashout_multiplier,payout_bdt,settlement_operation_id,bridge_session_id,bridge_session_token_ciphertext,bridge_session_token_iv,created_at")
+    .eq("id",betId).eq("player_user_id",userId).maybeSingle();
+  if(error) throw new Error("BET_LOOKUP_FAILED");
+  if(!data) throw Object.assign(new Error("BET_NOT_FOUND"),{status:404});
+  return data;
+}
+async function settleCredit(bet:any,token:string,gameKey:string,amount:number,kind:"cashout"|"loss") {
+  const data=await bridgeCall("settlement_credit",gameKey,token,{
+    amount:amount.toFixed(2),
+    idempotency_key:"aviator:"+kind+":"+bet.id,
+    external_event_id:"aviator:"+kind+":"+bet.id,
+    related_operation_id:bet.debit_operation_id,
+  });
+  const {error}=await db.from("aviator_bets").update({
+    settlement_operation_id:data.operation_id,
+    settled_at:new Date().toISOString(),
+    settlement_claimed_at:null,
+  }).eq("id",bet.id);
+  if(error) throw new Error("BET_SETTLEMENT_FINALIZE_FAILED");
+  return data;
+}
+Deno.serve(async(req:Request)=>{
+  if(req.method==="OPTIONS") return new Response("ok",{headers:cors});
+  if(req.method!=="POST") return reply({error:"METHOD_NOT_ALLOWED"},405);
+  if(!P2_URL||!P2_ANON||!SERVICE_KEY) return reply({error:"PLAYER_API_CONFIGURATION_UNAVAILABLE"},503);
+  const body=await req.json().catch(()=>null);
+  if(!body||typeof body!=="object"||Array.isArray(body)) return reply({error:"INVALID_JSON"},400);
+  const authorization=req.headers.get("Authorization")??"";
+  const bearer=authorization.startsWith("Bearer ")?authorization.slice(7):"";
+  const internal=bearer.length>0&&bearer===SERVICE_KEY;
+  const action=String(body.action??"");
+
+  if(action==="settle_crashed_round") {
+    if(!internal) return reply({error:"INTERNAL_ONLY"},401);
+    if(!validUuid(body.round_id)) return reply({error:"INVALID_ROUND_ID"},400);
+    const {data:round,error:roundError}=await db.from("aviator_rounds").select("id,phase").eq("id",body.round_id).maybeSingle();
+    if(roundError||!round||round.phase!=="crashed") return reply({error:"ROUND_NOT_CRASHED"},409);
+    const {data:bets,error}=await db.rpc("aviator_claim_round_losses",{p_round_id:body.round_id});
+    if(error) return reply({error:"LOSS_CLAIM_FAILED"},503);
+    const s=await getSecrets();
+    let settled=0,failed=0;
+    for(const bet of (bets??[])) {
+      try {
+        const token=await decryptSession(bet.bridge_session_token_ciphertext,bet.bridge_session_token_iv);
+        const result=await settleCredit(bet,token,s.game_api_key,0,"loss");
+        if(result.status!=="succeeded") throw new Error("LOSS_SETTLEMENT_PENDING");
+        const {error:updateError}=await db.from("aviator_bets").update({status:"lost"}).eq("id",bet.id).eq("status","active");
+        if(updateError) throw new Error("LOSS_STATUS_UPDATE_FAILED");
+        settled++;
+      } catch {
+        await db.rpc("aviator_release_round_loss_claim",{p_bet_id:bet.id});
+        failed++;
+      }
+    }
+    return reply({round_id:body.round_id,claimed:(bets??[]).length,settled,failed});
+  }
+
+  if(internal) return reply({error:"UNKNOWN_INTERNAL_ACTION"},400);
+  const playerToken=bearer;
+  const user=await authenticatePlayer(playerToken);
+  if(!user) return reply({error:"SIGN_IN_REQUIRED"},401);
+  try {
+    if(action==="balance") {
+      const response=await fetch(BALANCE_URL,{method:"POST",headers:{"Content-Type":"application/json","apikey":P1_ANON,"Authorization":"Bearer "+playerToken},body:"{}",cache:"no-store"});
+      const data=await response.json().catch(()=>({error:"BALANCE_RESPONSE_INVALID"}));
+      return reply(data,response.status);
+    }
+    if(action==="history") {
+      const {data,error}=await db.from("aviator_bets")
+        .select("id,round_id,round_no,slot_no,stake_bdt,status,cashout_multiplier,payout_bdt,created_at,cashed_out_at,settled_at")
+        .eq("player_user_id",user.id).order("created_at",{ascending:false}).limit(100);
+      if(error) return reply({error:"BET_HISTORY_UNAVAILABLE"},503);
+      return reply({bets:data??[]});
+    }
+
+    const s=await getSecrets();
+    if(action==="bet") {
+      await loadGameSettings();
+      const roundId=body.round_id;
+      const slotNo=Number(body.slot_no);
+      const stake=Number(body.amount);
+      const requestId=String(body.client_request_id??"");
+      if(!validUuid(roundId)||![1,2].includes(slotNo)||!validMoney(stake)||requestId.length<8||requestId.length>128)
+        return reply({error:"INVALID_BET_INPUT"},400);
+      const {data:round,error:roundError}=await db.from("aviator_rounds").select("id,phase,betting_closes_at,config_snapshot").eq("id",roundId).maybeSingle();
+      if(roundError||!round) return reply({error:"ROUND_NOT_FOUND"},404);
+      if(round.phase!=="waiting"||Date.now()>=Date.parse(round.betting_closes_at)) return reply({error:"BETTING_CLOSED"},409);
+      const min=Number(round.config_snapshot?.min_bet_bdt??1),max=Number(round.config_snapshot?.max_bet_bdt??25000);
+      if(stake<min||stake>max) return reply({error:"BET_OUT_OF_RANGE",min_bet_bdt:min,max_bet_bdt:max},422);
+
+      let {data:intent,error:intentError}=await db.from("aviator_bet_intents").select("*").eq("player_user_id",user.id).eq("client_request_id",requestId).maybeSingle();
+      if(intentError) return reply({error:"BET_INTENT_LOOKUP_FAILED"},503);
+      if(intent?.status==="refunded"||intent?.status==="failed") return reply({error:"PREVIOUS_BET_REQUEST_TERMINAL",status:intent.status},409);
+      if(intent?.status==="recorded") {
+        const {data:existing}=await db.from("aviator_bets").select("id,round_no,slot_no,stake_bdt,status").eq("player_user_id",user.id).eq("client_request_id",requestId).maybeSingle();
+        return reply({bet:existing,replayed:true});
+      }
+      if(!intent) {
+        const session=await bridgeCall("create_session",s.game_api_key,"",{},playerToken);
+        const encrypted=await encryptSession(session.session_token);
+        const inserted=await db.from("aviator_bet_intents").insert({
+          client_request_id:requestId,player_user_id:user.id,round_id:roundId,slot_no:slotNo,stake_bdt:stake,
+          bridge_session_id:session.session_id,bridge_session_token_ciphertext:encrypted.ciphertext,bridge_session_token_iv:encrypted.iv,
+          status:"pending_debit",
+        }).select("*").single();
+        if(inserted.error) {
+          const {data:concurrent}=await db.from("aviator_bet_intents").select("*").eq("player_user_id",user.id).eq("client_request_id",requestId).maybeSingle();
+          if(!concurrent) return reply({error:"BET_INTENT_CREATE_FAILED"},503);
+          intent=concurrent;
+        } else intent=inserted.data;
+      }
+      if(intent.round_id!==roundId||Number(intent.stake_bdt)!==stake||Number(intent.slot_no)!==slotNo)
+        return reply({error:"CLIENT_REQUEST_ID_REUSED"},409);
+      const sessionToken=await decryptSession(intent.bridge_session_token_ciphertext,intent.bridge_session_token_iv);
+      let debit:any;
+      try {
+        debit=await bridgeCall("bet_debit",s.game_api_key,sessionToken,{
+          amount:stake.toFixed(2),
+          idempotency_key:"aviator:bet:"+requestId,
+          external_event_id:"aviator:bet:"+requestId,
+        });
+      } catch(error:any) {
+        return reply({error:error.message||"BET_DEBIT_FAILED",details:error.details??null},error.status??503);
+      }
+      if(debit.status!=="succeeded"||!debit.operation_id) return reply({error:"BET_DEBIT_NOT_CONFIRMED"},503);
+      await db.from("aviator_bet_intents").update({status:"debited",debit_bridge_operation_id:debit.operation_id,updated_at:new Date().toISOString()}).eq("id",intent.id);
+      const recorded=await db.rpc("aviator_record_debited_bet",{
+        p_round_id:roundId,p_player_user_id:user.id,p_slot_no:slotNo,p_stake_bdt:stake,
+        p_debit_operation_id:debit.operation_id,p_client_request_id:requestId,p_bridge_session_id:intent.bridge_session_id,
+        p_session_ciphertext:intent.bridge_session_token_ciphertext,p_session_iv:intent.bridge_session_token_iv,
+      });
+      if(recorded.error) {
+        await db.from("aviator_bet_intents").update({status:"refund_pending",error_code:recorded.error.message,updated_at:new Date().toISOString()}).eq("id",intent.id);
+        try {
+          const refund=await bridgeCall("refund",s.game_api_key,sessionToken,{
+            amount:stake.toFixed(2),idempotency_key:"aviator:bet-recovery:"+requestId,
+            external_event_id:"aviator:bet-recovery:"+requestId,related_operation_id:debit.operation_id,
+          });
+          if(refund.status==="succeeded") await db.from("aviator_bet_intents").update({status:"refunded",updated_at:new Date().toISOString()}).eq("id",intent.id);
+        } catch {}
+        return reply({error:"BET_RECORD_FAILED_REFUND_ATTEMPTED",recovery:"The server is reconciling the debit; do not submit a second bet."},503);
+      }
+      await db.from("aviator_bet_intents").update({status:"recorded",updated_at:new Date().toISOString()}).eq("id",intent.id);
+      return reply({bet:recorded.data,balance_refresh_required:true});
+    }
+
+    if(action==="cashout"||action==="cancel") {
+      const betId=body.bet_id;
+      if(!validUuid(betId)) return reply({error:"INVALID_BET_ID"},400);
+      let bet=await loadBet(betId,user.id);
+      if(bet.status==="refunded"||bet.status==="lost") return reply({error:"BET_ALREADY_TERMINAL"},409);
+      const token=await decryptSession(bet.bridge_session_token_ciphertext,bet.bridge_session_token_iv);
+      if(action==="cancel") {
+        if(bet.status!=="active") return reply({error:"BET_NOT_CANCELLABLE"},409);
+        const {data:round}=await db.from("aviator_rounds").select("phase,betting_closes_at").eq("id",bet.round_id).maybeSingle();
+        if(!round||round.phase!=="waiting"||Date.now()>=Date.parse(round.betting_closes_at)) return reply({error:"BETTING_ALREADY_CLOSED"},409);
+        const refund=await bridgeCall("refund",s.game_api_key,token,{
+          amount:Number(bet.stake_bdt).toFixed(2),idempotency_key:"aviator:cancel:"+bet.id,
+          external_event_id:"aviator:cancel:"+bet.id,related_operation_id:bet.debit_operation_id,
+        });
+        const {error:updateError}=await db.from("aviator_bets").update({status:"refunded",settlement_operation_id:refund.operation_id,settled_at:new Date().toISOString()}).eq("id",bet.id).eq("status","active");
+        if(updateError) return reply({error:"REFUND_FINALIZE_PENDING"},503);
+        return reply({bet:{...bet,status:"refunded"},operation:refund});
+      }
+
+      if(bet.status==="active") {
+        const {data:cashout,error:cashoutError}=await db.rpc("aviator_cashout_bet",{p_bet_id:bet.id,p_player_user_id:user.id});
+        if(cashoutError) {
+          bet=await loadBet(bet.id,user.id);
+          if(bet.status!=="cashed_out"||bet.settlement_operation_id) return reply({error:cashoutError.message==="ROUND_ALREADY_CRASHED"?"ROUND_ALREADY_CRASHED":"CASHOUT_REJECTED"},409);
+        } else bet=cashout;
+      }
+      if(bet.status!=="cashed_out") return reply({error:"BET_NOT_CASHED_OUT"},409);
+      if(bet.settlement_operation_id) return reply({bet,replayed:true});
+      const settlement=await settleCredit(bet,token,s.game_api_key,Number(bet.payout_bdt),"cashout");
+      return reply({bet:{...bet,settlement_operation_id:settlement.operation_id},operation:settlement});
+    }
+    return reply({error:"UNKNOWN_ACTION"},400);
+  } catch(error:any) {
+    return reply({error:error?.message||"PLAYER_API_FAILED"},error?.status??500);
+  }
+});
