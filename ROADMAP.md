@@ -2712,3 +2712,14 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Corrected the earlier interpretation of the uploaded video: rays remain fixed and monochrome; only the blue radial light behind the multiplier builds during flight.
 - [x] Removed the progress-driven black/white ray inversion and positioned the fan origin at the lower-left as in the reference.
 - [ ] Verify Build/Deploy and owner Android review.
+
+
+## Aviator menu dropdown placement — 2026-12-11
+
+- **Owner reference:** Uploaded mobile screenshot `Screenshot_20261211_140046_com.huawei.himovie.overseas.jpg`.
+- [x] Changed the menu overlay alignment from vertically centered to top-aligned so the panel opens immediately below the header menu control instead of appearing lower/centered on the page.
+- [x] Kept the existing dark panel, profile header, Sound/Music/Animation switches, menu labels, icons, row sizing and compact full-menu layout unchanged.
+- [x] Mobile panel width set to 90vw with right-side alignment matching the reference screenshot; desktop remains a compact right-aligned dropdown.
+- [x] Only `app/PlayGames/Aviator/Components/styles/aviator.css` changed; no menu actions, game stage, bets, wallet, Supabase, SQL, Edge Functions or other game behavior changed.
+- **Commit:** `d6c20da0d46d47dd79d88fd156ba7cbd5195d684`.
+- [ ] Verify GitHub Actions Build/Deploy and Android screenshot: menu should open directly beneath the header menu button, with its existing size and icon rows preserved.
