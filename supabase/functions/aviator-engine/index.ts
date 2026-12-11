@@ -107,6 +107,17 @@ async function ensureRound(): Promise<Round|null> {
   return data as Round;
 }
 
+async function reconcileStaleLosses() {
+  const { data: activeBets, error } = await db.from("aviator_bets")
+    .select("round_id").eq("status", "active").limit(200);
+  if (error || !activeBets?.length) return;
+  const roundIds = [...new Set(activeBets.map((bet: any) => String(bet.round_id)))];
+  for (const roundId of roundIds) {
+    const { data: round } = await db.from("aviator_rounds").select("phase").eq("id", roundId).maybeSingle();
+    if (round?.phase === "crashed") await settleCrashedBets(roundId);
+  }
+}
+
 async function settleCrashedBets(roundId: string) {
   if (!supabaseUrl || !serviceKey || !anonKey) return;
   for (let attempt = 0; attempt < 3; attempt++) {
@@ -200,6 +211,7 @@ Deno.serve(async (req: Request) => {
             proof_algorithm: recentHistory[0].proof_algorithm,
           } : null,
         });
+        await reconcileStaleLosses();
         let round = await ensureRound();
         if (!round) {
           send({ phase: "disabled", message: "Aviator is currently disabled or under maintenance." });
