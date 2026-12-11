@@ -1244,3 +1244,11 @@
 .stage-plane{
   transform-origin:1.2% 55.5%!important;
 }
+
+
+/* 2026-12-11 owner correction: keep the plane's SVG tail as its transform origin.
+   The inline transform first shifts the SVG tail to (0,0), then rotates around it. */
+.stage-plane{
+  transform-origin:0 0!important;
+  overflow:visible;
+}
