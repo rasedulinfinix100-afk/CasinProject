@@ -1219,3 +1219,22 @@
   animation:none!important;
   transform:none!important;
 }
+
+
+/* Crash behavior requested: fade the trail while the aircraft exits forward beyond the stage. */
+.flight-svg-crashed{
+  animation:aviator-trail-vanish .28s ease-out forwards!important;
+  transform:none!important;
+}
+.stage-plane.stage-plane-falling{
+  animation:aviator-plane-forward-exit .62s cubic-bezier(.25,.75,.35,1) forwards!important;
+  transition:none!important;
+}
+@keyframes aviator-trail-vanish{
+  from{opacity:1}
+  to{opacity:0}
+}
+@keyframes aviator-plane-forward-exit{
+  from{transform:translate3d(0,0,0) rotate(-20deg);opacity:1}
+  to{transform:translate3d(145%, -34%, 0) rotate(-20deg);opacity:0}
+}
