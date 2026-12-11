@@ -36,15 +36,20 @@ async function requireMainAdmin(req: Request) {
     user = await authResponse.json();
   } catch { return null; }
   if (!user?.id) return null;
+  // Match the established Main Admin rule used by Referral, Promo Bonus and Support:
+  // the same authenticated UID must hold active main_admin roles in BOTH
+  // deposit_admin_roles and withdrawal_admin_roles in Project 1.
+  // referral-system's admin_check performs only these two minimal role lookups;
+  // no Project 1 schema, function, data or financial logic is changed here.
   try {
-    const permissionResponse = await fetch(PROJECT1_URL + "/functions/v1/admin-user-dashboard", {
+    const permissionResponse = await fetch(PROJECT1_URL + "/functions/v1/referral-system", {
       method: "POST",
       headers: { "Content-Type": "application/json", apikey: PROJECT1_ANON_KEY, Authorization: header },
-      body: JSON.stringify({ action: "summary" }),
+      body: JSON.stringify({ action: "admin_check" }),
     });
     if (!permissionResponse.ok) return null;
     const permission = await permissionResponse.json();
-    if (permission?.admin_user_id !== user.id || permission?.permissions?.canManageRoles !== true) return null;
+    if (permission?.authorized !== true) return null;
     return { id: user.id };
   } catch { return null; }
 }
