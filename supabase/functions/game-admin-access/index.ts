@@ -16,28 +16,19 @@ async function identity(req: Request) {
   if (!auth.startsWith("Bearer ")) return null;
   const token = auth.slice(7);
   if (token.length < 40 || token.length > 8192) return null;
-  let userId: string;
+  // Verify the JWT and current Auth session directly with Project 1. Game Admin
+  // access is granted by the dedicated Project 2 registry, not by unrelated
+  // Project 1 financial-admin roles.
   try {
-    const payload = token.split(".")[1];
-    const claims = JSON.parse(atob(payload.replace(/-/g,"+").replace(/_/g,"/")));
-    if (!validUuid(claims?.sub)) return null;
-    userId = claims.sub;
+    const authClient = createClient(P1_URL, P1_PUBLISHABLE, {auth:{persistSession:false,autoRefreshToken:false}});
+    const {data,error} = await authClient.auth.getUser(token);
+    if (error || !data.user || !validUuid(data.user.id)) return null;
+    const userId = data.user.id;
+    const {data:admin,error:adminError} = await db.from("game_admins").select("*")
+      .eq("user_id",userId).eq("status","active").maybeSingle();
+    if (adminError || !admin) return null;
+    return {userId,admin};
   } catch { return null; }
-  // Project 1's own referral-system validates the signature/session and confirms
-  // both active Main Admin roles. The decoded UID is used only after that succeeds.
-  try {
-    const gate = await fetch(P1_URL + "/functions/v1/referral-system", {
-      method:"POST",
-      headers:{"Content-Type":"application/json",apikey:P1_PUBLISHABLE,Authorization:auth},
-      body:JSON.stringify({action:"admin_check"})
-    });
-    if (!gate.ok) return null;
-    const result = await gate.json();
-    if (result?.authorized !== true) return null;
-  } catch { return null; }
-  const {data:admin,error} = await db.from("game_admins").select("*").eq("user_id",userId).eq("status","active").maybeSingle();
-  if (error || !admin) return null;
-  return {userId,admin};
 }
 const hasScope = (admin:any, game:string) => admin.role === "super_admin" || admin.game_scopes?.includes("*") || admin.game_scopes?.includes(game);
 const can = (admin:any, permission:string) => admin.role === "super_admin" || admin.permissions?.[permission] === true;
