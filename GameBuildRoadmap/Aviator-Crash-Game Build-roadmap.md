@@ -1176,3 +1176,18 @@ Copy this block into the Work Log for each meaningful work batch:
 - **Commits:** `298e70dc33b61e2ecf756a99957660f789e2ab24` (fixed root, unified trajectory motion and trail fade); `c86dcf4c336c748b95155b4393eaa9c52e0dbc03` (forward crash exit); `761afd6b45f97359d628e47805212200ff794065` (precise rotated-tail anchor).
 - **Scope:** Visual trajectory and crash animation only. No multiplier, crash outcome, round timing, bets, cashout, Supabase, SQL, Edge Functions, Bridge, wallet or financial logic changed.
 - **Next exact step:** Verify deployment, then owner checks one full Android round including the late-flight wave and forward crash exit.
+
+
+## Owner clarification — kite-string trail progressively lays on stage border — 2026-12-11
+
+- **Owner's intended physical model:** The trail behaves like kite string from a fixed reel/anchor. The lower-left starting tip remains fixed at the stage's bottom border. As the aircraft and trail move downward, the string progressively contacts and rests along the bottom stage border; the contact section grows toward the aircraft. When the aircraft rises, the string lifts progressively from the aircraft side. No part of the trail may pass outside the stage.
+- [x] Replace the previous per-point weighted wave (which kept different trail sections at different vertical offsets) with one shared late-flight wave value applied to the complete trajectory.
+- [x] Keep the first point pinned at SVG `(12,486)` at all times.
+- [x] Clamp every subsequent trail point to the inner bottom stage boundary `y=486`; downward movement therefore lays the red line onto the border progressively instead of clipping it below the stage.
+- [x] Apply the same shared wave to the aircraft endpoint, maintaining the trail-to-tail relationship.
+- [x] Increase the late-flight vertical wave amplitude to 330 SVG units so the string can visibly travel down and contact the border over a substantial part of its length. Keep the smooth ramp after 70% flight progress.
+- [ ] Verify Build/Deploy and owner Android review: fixed lower-left tip, progressive border contact on down-swing, lifting on up-swing, continuous tail attachment and crash exit.
+- **Files changed:** `app/PlayGames/Aviator/Components/GameStage.tsx` and this roadmap.
+- **Commit:** `<KITE_STRING_COMMIT>` (kite-string border-contact trajectory).
+- **Scope:** Visual trajectory geometry only. No multiplier, crash outcome, round timing, bets, cashout, Supabase, SQL, Edge Functions, Bridge, wallet or financial logic changed.
+- **Next exact step:** Check the latest Actions run, then inspect a deployed Android flight recording through at least two full down/up cycles.
