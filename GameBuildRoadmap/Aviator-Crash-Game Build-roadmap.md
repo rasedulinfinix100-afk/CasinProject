@@ -1555,7 +1555,7 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Authenticated Player API deployed in Project 2 (v4): balance, bet debit, cashout, cancel/refund, bet history, and internal crash-loss settlement.
 - [x] Dedicated Project 1 balance endpoint deployed (v1), isolated from existing deposit/withdrawal and wallet functions.
 - [x] Bridge v12 deployed with fail-closed new-bet gate and settlement/refund allowed for already-debited bets during maintenance/emergency stop.
-- [x] Aviator Engine v8 deployed; crash event triggers zero-payout settlement for active bets via the same Bridge session and idempotent operation.
+- [x] Aviator Engine v9 deployed; crash event triggers zero-payout settlement for active bets via the same Bridge session and idempotent operation.
 - [x] AES-256-GCM encrypted Bridge session tokens; API key and encryption key are stored in Project 2 Vault. The same game-key hash is installed in both Project 1 and Project 2 registries.
 - [x] Added durable debit intents and serialized loss-settlement claims.
 - [x] User frontend no longer uses local `demoCredits`; wallet balance, Bet, Cashout, Cancel/Refund and personal bet history call the authenticated server API.
@@ -1583,3 +1583,7 @@ Copy this block into the Work Log for each meaningful work batch:
 - Project 2 Player API is now v4; Game Admin Access is v7. All deployed function sources match `main`.
 - The GitHub Pages build and deployment passed in Run #1379 for the complete frontend/admin UI. Run #1382 also passed after the documentation update; the newest source commit's run is still in progress.
 - No real-money debit, payout, refund or wallet ledger entry has been created. Final authenticated end-to-end verification remains the only launch gate.
+
+
+### Crash-loss recovery hardening — 2026-12-11
+- Project 2 Aviator Engine v9 now scans for active bets attached to already-crashed rounds whenever a new stream connection starts. Any missed zero-payout settlement is retried through the same Bridge session and idempotency key. This complements the immediate crash-time settlement call.
