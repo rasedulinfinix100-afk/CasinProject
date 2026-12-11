@@ -1,15 +1,27 @@
 'use client';
 
 import { useState } from 'react';
-type Props = { phase: string; multiplier: number };
-const demoBets = [{name:'Player_8***2',bet:250,at:2.31,win:577.5},{name:'Lucky_***91',bet:100,at:1.84,win:184},{name:'BD_***704',bet:500,at:0,win:0},{name:'Avi_***116',bet:200,at:3.12,win:624}];
-export default function BetsFeed({phase,multiplier}:Props) {
+
+type BetRow = {
+  id:string; round_no:number; slot_no:number; stake_bdt:number|string;
+  status:string; cashout_multiplier:number|string|null; payout_bdt:number|string;
+};
+type Props = { phase:string; multiplier:number; myItems?:BetRow[] };
+
+export default function BetsFeed({phase,multiplier,myItems=[]}:Props) {
   const [tab,setTab]=useState('ALL BETS');
+  const rows=tab==='MY BETS'?myItems:[];
   return <aside className="bets-feed">
     <div className="feed-tabs">{['ALL BETS','MY BETS','TOP'].map(t=><button type="button" key={t} className={tab===t?'active':''} onClick={()=>setTab(t)}>{t}</button>)}</div>
-    <div className="feed-heading"><strong>{tab}</strong><span>{phase==='flying'?'LIVE':'DEMO'}</span></div>
+    <div className="feed-heading"><strong>{tab}</strong><span>{phase==='flying'?'LIVE':'WAITING'}</span></div>
     <div className="feed-columns"><span>PLAYER</span><span>BET BDT</span><span>x</span><span>WIN BDT</span></div>
-    {demoBets.map((b,i)=><div className="feed-row" key={b.name}><span className="feed-player"><i>{['A','L','B','A'][i]}</i>{b.name}</span><b>{b.bet.toLocaleString('en-US')}</b><span>{b.at?b.at.toFixed(2):'—'}</span><strong className={b.win?'feed-win':''}>{b.win?b.win.toLocaleString('en-US'):'—'}</strong></div>)}
-    <div className="feed-foot"><span>DEMO DATA ONLY</span><strong>Multiplier {multiplier.toFixed(2)}x</strong></div>
+    {rows.map((bet)=><div className="feed-row" key={bet.id}>
+      <span className="feed-player"><i>Y</i>YOU · #{bet.round_no}</span>
+      <b>{Number(bet.stake_bdt).toLocaleString('en-US')}</b>
+      <span>{bet.cashout_multiplier==null?'—':Number(bet.cashout_multiplier).toFixed(2)}</span>
+      <strong className={Number(bet.payout_bdt)>0?'feed-win':''}>{bet.status==='lost'?'0':Number(bet.payout_bdt)>0?Number(bet.payout_bdt).toLocaleString('en-US'):'—'}</strong>
+    </div>)}
+    {rows.length===0&&<div className="feed-empty">{tab==='MY BETS'?'You have not placed any bets yet.':'No public player bets are available yet.'}</div>}
+    <div className="feed-foot"><span>SERVER DATA</span><strong>Multiplier {multiplier.toFixed(2)}x</strong></div>
   </aside>;
 }
