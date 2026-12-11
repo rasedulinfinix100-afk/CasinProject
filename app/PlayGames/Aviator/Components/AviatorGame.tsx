@@ -15,8 +15,8 @@ import type { BetSlotState, RoundHistoryItem, RoundPhase } from './aviator.types
 import './styles/aviator.css';
 
 const initialSlots: BetSlotState[] = [
-  {id:1,amount:100,status:'ready',cashoutAt:null,payout:0},
-  {id:2,amount:200,status:'ready',cashoutAt:null,payout:0},
+  {id:1,amount:1,status:'ready',cashoutAt:null,payout:0,autoBet:false,autoCashOut:false,autoCashOutAt:1.10},
+  {id:2,amount:1,status:'ready',cashoutAt:null,payout:0,autoBet:false,autoCashOut:false,autoCashOutAt:1.10},
 ];
 
 export default function AviatorGame() {
@@ -130,6 +130,10 @@ export default function AviatorGame() {
     setToast(`Cashed out at ${multiplier.toFixed(2)}x · Win ${win.toLocaleString('en-US')} BDT (demo)`);
     window.setTimeout(()=>setToast(''),2600);
   };
+  const toggleAutoBet=(id:1|2,enabled:boolean)=>setSlots(current=>current.map(slot=>slot.id===id?{...slot,autoBet:enabled}:slot));
+  const toggleAutoCashOut=(id:1|2,enabled:boolean)=>setSlots(current=>current.map(slot=>slot.id===id?{...slot,autoCashOut:enabled}:slot));
+  const setAutoCashOutAt=(id:1|2,value:number)=>setSlots(current=>current.map(slot=>slot.id===id?{...slot,autoCashOutAt:value}:slot));
+
   const cancel=(id:1|2)=>{
     const selected=slots.find(slot=>slot.id===id);
     if(selected?.status==='queued')setDemoCredits(value=>value+selected.amount);
@@ -140,6 +144,18 @@ export default function AviatorGame() {
     if(phase!=='flying')return;
     setSlots(current=>current.map(slot=>slot.status==='queued'?{...slot,status:'active'}:slot));
   },[phase]);
+
+  // Auto Bet repeats the configured stake once at the start of each new round.
+  useEffect(()=>{
+    if(phase!=='waiting')return;
+    slots.forEach(slot=>{if(slot.autoBet&&slot.status==='ready'&&slot.amount<=demoCredits)placeBet(slot.id);});
+  },[phase,slots,demoCredits]);
+
+  // Auto Cash Out exits an active slot as soon as its target multiplier is reached.
+  useEffect(()=>{
+    if(phase!=='flying')return;
+    slots.forEach(slot=>{if(slot.status==='active'&&slot.autoCashOut&&multiplier>=slot.autoCashOutAt)cashout(slot.id);});
+  },[phase,multiplier,slots]);
 
   return <main className={`aviator-page ${animationsEnabled?'':'animations-off'}`}>
     <AviatorHeader demoCredits={demoCredits} menuOpen={menu} chatOpen={chatOpen} onMenu={()=>{setMenu(value=>!value);setMenuPage(null);setChatOpen(false);}} onChat={()=>{setChatOpen(true);setMenu(false);setMenuPage(null);}}/>
@@ -183,7 +199,7 @@ export default function AviatorGame() {
       <div className="aviator-main">
         <RecentRounds items={history}/>
         <GameStage phase={phase} multiplier={multiplier} countdown={countdown} crashAt={crashAt} flightElapsedMs={flightElapsedMs}/>
-        <BettingPanel slots={slots} phase={phase} multiplier={multiplier} onAmountChange={changeAmount} onBet={placeBet} onCashout={cashout} onCancel={cancel}/>
+        <BettingPanel slots={slots} phase={phase} multiplier={multiplier} onAmountChange={changeAmount} onBet={placeBet} onCashout={cashout} onCancel={cancel} onAutoBetChange={toggleAutoBet} onAutoCashOutChange={toggleAutoCashOut} onAutoCashOutAtChange={setAutoCashOutAt}/>
         <div className="aviator-mobile-feed"><BetsFeed phase={phase} multiplier={multiplier}/></div>
         <div className="aviator-footer"><span>ROUND #{roundNumber}</span><span>DEMO MODE · NO REAL MONEY</span><button onClick={()=>setTutorial(true)}>HOW TO PLAY ?</button></div>
       </div>
