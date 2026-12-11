@@ -2893,3 +2893,15 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Test server-authoritative state, tampered-client requests, duplicate/idempotent requests, concurrent bets/cashouts, round crash/finalization, configured-rule disclosure, normal mode after clearing the setting, zero-payout settlement and safe recovery.
 - [ ] Update both this Master Roadmap and the dedicated Aviator roadmap after each implementation/deployment milestone.
 - **Scope protection:** no new Project 1 gaming function, SQL, schema, configuration, data mutation or deployment. No new table is authorized by this audit. No unnecessary log/query persistence.
+
+
+## Aviator Game Registration — 2026-12-11
+
+- [x] Owner explicitly authorized adding only the matching Aviator registration rows; no Project 1 function, SQL, schema, configuration or deployment change was authorized.
+- [x] Registered Project 2 `bridge_games` row for game key `aviator`, Game ID `376de24c-e65a-453c-a566-46b7ce11ec4e`, contract `1.0.0`, scopes for session, bet, settlement, operation status and refund.
+- [x] Registered the matching Project 1 `game_wallet_clients` row with the same Game ID and SHA-256 API-key hash, scopes `bet:debit`, `settlement:credit`, `refund`.
+- [x] Both registrations are explicitly **disabled**. No player sessions, wallet operations, bets or settlements were executed.
+- [x] Plaintext game credential was not written to GitHub or either database; only the SHA-256 hash is stored.
+- [ ] Add the generated plaintext credential to Project 2 Edge Function secrets as `AVIATOR_BRIDGE_GAME_KEY` before deploying server-to-server Bridge integration. Do not put it in browser code or Git.
+- [ ] Keep both registration rows disabled until Project 2 server-side game engine, Admin authorization, fairness proof, zero-payout Bridge compatibility, and end-to-end conformance tests pass.
+- **Project 1 boundary:** the only Project 1 write was the explicitly authorized `game_wallet_clients` registration row. No Project 1 function, SQL, schema, existing financial data, or deployment was changed.
