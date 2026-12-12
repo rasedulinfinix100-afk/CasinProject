@@ -1632,3 +1632,22 @@
   filter:none!important;
   cursor:not-allowed!important;
 }
+
+
+/* Exact owner-requested Aviator action colors and subtle in-round lock shade. */
+.bet-slot .slot-action.action-cancel{
+  background:#DB0F27!important;
+  border:1px solid #FF2400!important;
+  color:#fff!important;
+}
+.bet-slot .slot-action.action-cashout{
+  background:#FFBF00!important;
+  border:1px solid #FFD700!important;
+  color:#241806!important;
+}
+.bet-slot .slot-action.action-bet.round-bet-locked:disabled{
+  background-image:linear-gradient(rgba(0,0,0,.18),rgba(0,0,0,.18))!important;
+  opacity:1!important;
+  filter:none!important;
+  cursor:not-allowed!important;
+}
