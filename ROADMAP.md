@@ -3312,3 +3312,10 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] GitHub Pages build/deployment and Android end-to-end validation remain pending. No real-money test bets were placed.
 - **Behavior:** Auto Cash Out is now server-triggered from the saved target, not dependent on a phone-side threshold-crossing request. Engine checks at its existing 100ms cadence; payout is calculated at the exact configured target if that target is below the round crash multiplier.
 - **Scope:** Project 2 Aviator bet-intent/bet columns, targeted RPCs, `aviator-player-api`, `aviator-engine`, Aviator Bet UI and these roadmap entries only. Project 1 wallet/ledger and Universal Gaming Bridge implementation remain unchanged.
+
+
+## Auto Bet manual input correction — 2026-12-12
+- [x] Added a directly editable manual BDT stake input (minimum ৳1, maximum ৳25,000); it commits the validated value on blur and remains disabled only while the slot already has an accepted/queued bet.
+- [x] Fixed Auto Cash Out multiplier editing by keeping a temporary text draft while typing, allowing the existing value to be cleared/replaced; on blur it validates and rounds to two decimals (minimum 1.01x).
+- [x] Enabling Auto Bet during an active waiting countdown now arms it for the next round rather than immediately placing a bet in the current round, leaving time to configure stake and multiplier.
+- [ ] GitHub Pages build and Android manual-entry validation pending.
