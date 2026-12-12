@@ -1758,3 +1758,21 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Keep the live server stream and balance/bet synchronization active in the background; rounds are server-authoritative and must not be paused or fabricated while the user is entering the game. The current server phase is shown when the loader completes.
 - [ ] Verify build/deployment and visually test on Android: no game graphics or controls visible during the intro; game appears after readiness/minimum intro duration; delayed-round safe mode still blocks betting until a real round ID arrives.
 - **Safety:** Frontend rendering and roadmap documentation only. No SQL, RPC, Supabase Edge Function, Universal Gaming Bridge, Wallet API, wallet, ledger, financial data or game configuration changed.
+
+
+## SPRIBE loader / first-entry reliability fix — 2026-12-12
+
+### Root cause confirmed in the frontend readiness flow
+
+- The intro previously waited for wallet balance, a live round, active-bet history recovery, all three decoded audio assets, and both image-load events before it could complete.
+- The live-round fallback timer was incorrectly conditional on audio readiness and wallet success, and it only helped when no round had arrived. If a round arrived but active-bet recovery stalled, the loader could remain indefinitely.
+- The audio loader used an unbounded fetch/decode chain and constructed AudioContext outside a protective try/catch.
+
+### Corrective behavior
+
+- [x] Set a normal intro duration of 2.6 seconds and a hard maximum of 4.5 seconds. The intro now completes even if image, audio, bet-history or network events never resolve.
+- [x] Keep wallet verification separate from UI entry. A signed-in user's balance must be confirmed before betting; if verification times out or fails, show no unverified balance and reject bet attempts until a successful retry.
+- [x] Keep server round confirmation mandatory before betting. The game interface can open in safe mode while the live stream reconnects.
+- [x] Remove active-bet history and audio decoding from the loader's critical readiness gate.
+- [x] Bound audio asset loading and handle unavailable AudioContext without blocking the game interface.
+- [ ] Validate the deployed behavior on Android and confirm a failed wallet/round request never enables betting.
