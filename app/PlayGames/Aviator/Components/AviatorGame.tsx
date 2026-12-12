@@ -44,6 +44,7 @@ export default function AviatorGame() {
   const [betIds,setBetIds]=useState<Record<1|2,string|null>>({1:null,2:null});
   const [myBets,setMyBets]=useState<any[]>([]);
   const busySlots=useRef(new Set<number>());
+  const cancelAfterBetRef=useRef(new Set<number>());
   const requestIds=useRef<Record<1|2,string|null>>({1:null,2:null});
   const [tutorial,setTutorial]=useState(false);
   const [menu,setMenu]=useState(false);
@@ -278,6 +279,26 @@ export default function AviatorGame() {
   },[menu,chatOpen,roundHistoryOpen]);
 
   const changeAmount=(id:1|2,amount:number)=>setSlots(current=>current.map(slot=>slot.id===id?{...slot,amount}:slot));
+  const cancelAcceptedBet=async(id:1|2,betId:string,stake:number)=>{
+    setPendingActions(current=>({...current,[id]:'cancel'}));
+    const {data,error}=await aviatorPlayerRequest({action:'cancel',bet_id:betId});
+    if(error||!data?.bet){
+      setPendingActions(current=>({...current,[id]:null}));
+      busySlots.current.delete(id);
+      showToast(error?.code==='BETTING_ALREADY_CLOSED'?'Betting closed before cancellation was confirmed.':'Cancellation is awaiting server confirmation.');
+      void loadMyBets();
+      return false;
+    }
+    setBetIds(current=>({...current,[id]:null}));
+    setSlots(current=>current.map(slot=>slot.id===id?{...slot,status:'ready'}:slot));
+    showToast('Bet cancelled and wallet refund confirmed.');
+    applyWalletDelta(String(data.operation?.operation_id||('refund:'+betId)),Number(data.bet.stake_bdt??stake));
+    setPendingActions(current=>({...current,[id]:null}));
+    void loadMyBets();
+    busySlots.current.delete(id);
+    return true;
+  };
+
   const placeBet=async(id:1|2,terminalRetry=false)=>{
     if(busySlots.current.has(id))return;
     if(!account.userId){showToast('Please sign in before placing a BDT bet.');return;}
@@ -288,25 +309,22 @@ export default function AviatorGame() {
     if(!requestIds.current[id])requestIds.current[id]=crypto.randomUUID();
     busySlots.current.add(id);
     setPendingActions(current=>({...current,[id]:'bet'}));
-    // Optimistic UI only: show the queued/cancel state immediately. Wallet debit
-    // and accepted bet status remain server-confirmed below.
     setSlots(current=>current.map(slot=>slot.id===id?{...slot,status:'queued'}:slot));
     const {data,error}=await aviatorPlayerRequest({
       action:'bet',round_id:currentRoundId,slot_no:id,amount:selected.amount,
       client_request_id:requestIds.current[id],
     });
     if(data?.pending){
-      // Debit is confirmed but the bet row is still being reconciled.
-      // Keep the same idempotency key; a later click safely resumes recording.
+      cancelAfterBetRef.current.delete(id);
       setSlots(current=>current.map(slot=>slot.id===id?previousSlot:slot));
       setPendingActions(current=>({...current,[id]:null}));
       busySlots.current.delete(id);
-      // History recovery reconciles the same reserved request without creating
-      // a second debit, including when the countdown has since closed.
+      showToast('Bet is still being confirmed by the server.');
       void loadMyBets();
       return;
     }
     if(error||!data?.bet){
+      cancelAfterBetRef.current.delete(id);
       if(error?.code==='PREVIOUS_BET_REQUEST_TERMINAL'){
         requestIds.current[id]=null;
         setSlots(current=>current.map(slot=>slot.id===id?previousSlot:slot));
@@ -318,20 +336,27 @@ export default function AviatorGame() {
       if(error?.status!==undefined&&error.status>=400&&error.status<500&&error.status!==409){
         requestIds.current[id]=null;
       }
-      // Never expose internal settlement/recovery codes in a popup.
       setSlots(current=>current.map(slot=>slot.id===id?previousSlot:slot));
       setPendingActions(current=>({...current,[id]:null}));
-      busySlots.current.delete(id);return;
+      busySlots.current.delete(id);
+      return;
     }
     requestIds.current[id]=null;
     setBetIds(current=>({...current,[id]:data.bet.id}));
     applyWalletDelta('debit:'+String(data.bet.id),-Number(data.bet.stake_bdt??selected.amount));
     const acceptedStatus=phaseRef.current==='waiting'?'queued':phaseRef.current==='flying'?'active':'lost';
     setSlots(current=>current.map(slot=>slot.id===id?{...slot,status:acceptedStatus}:slot));
+    const cancelRequested=cancelAfterBetRef.current.delete(id);
+    if(cancelRequested&&acceptedStatus==='queued'){
+      await cancelAcceptedBet(id,String(data.bet.id),Number(data.bet.stake_bdt??selected.amount));
+      return;
+    }
     setPendingActions(current=>({...current,[id]:null}));
+    if(cancelRequested&&acceptedStatus!=='queued')showToast('Bet was accepted after betting closed; cancellation is no longer available.');
     void loadMyBets();
     busySlots.current.delete(id);
   };
+
   const cashout=async(id:1|2)=>{
     if(busySlots.current.has(id))return;
     const selected=slots.find(slot=>slot.id===id);
@@ -339,10 +364,13 @@ export default function AviatorGame() {
     if(!selected||!['active','queued'].includes(selected.status)||phase!=='flying'||!betId)return;
     busySlots.current.add(id);
     setPendingActions(current=>({...current,[id]:'cashout'}));
+    showToast('Cash out request sent · awaiting server confirmation.');
     const {data,error}=await aviatorPlayerRequest({action:'cashout',bet_id:betId});
     if(error||!data?.bet){
       setPendingActions(current=>({...current,[id]:null}));
-      busySlots.current.delete(id);return;
+      busySlots.current.delete(id);
+      void loadMyBets();
+      return;
     }
     const win=Number(data.bet.payout_bdt??0);
     const at=Number(data.bet.cashout_multiplier??multiplier);
@@ -353,26 +381,25 @@ export default function AviatorGame() {
     void loadMyBets();
     busySlots.current.delete(id);
   };
+
   const toggleAutoBet=(id:1|2,enabled:boolean)=>setSlots(current=>current.map(slot=>slot.id===id?{...slot,autoBet:enabled}:slot));
   const toggleAutoCashOut=(id:1|2,enabled:boolean)=>setSlots(current=>current.map(slot=>slot.id===id?{...slot,autoCashOut:enabled}:slot));
   const setAutoCashOutAt=(id:1|2,value:number)=>setSlots(current=>current.map(slot=>slot.id===id?{...slot,autoCashOutAt:value}:slot));
 
   const cancel=async(id:1|2)=>{
-    if(busySlots.current.has(id))return;
+    if(busySlots.current.has(id)){
+      if(pendingActions[id]==='bet'){
+        cancelAfterBetRef.current.add(id);
+        setPendingActions(current=>({...current,[id]:'cancel'}));
+        showToast('Cancel requested · waiting for bet confirmation.');
+      }
+      return;
+    }
     const selected=slots.find(slot=>slot.id===id);
     const betId=betIds[id];
     if(selected?.status!=='queued'||!betId)return;
     busySlots.current.add(id);
-    setPendingActions(current=>({...current,[id]:'cancel'}));
-    const {data,error}=await aviatorPlayerRequest({action:'cancel',bet_id:betId});
-    if(error||!data?.bet){setPendingActions(current=>({...current,[id]:null}));busySlots.current.delete(id);return;}
-    setBetIds(current=>({...current,[id]:null}));
-    setSlots(current=>current.map(slot=>slot.id===id?{...slot,status:'ready'}:slot));
-    showToast('Bet cancelled and wallet refund confirmed.');
-    applyWalletDelta(String(data.operation?.operation_id||('refund:'+betId)),Number(data.bet.stake_bdt??selected?.amount??0));
-    setPendingActions(current=>({...current,[id]:null}));
-    void loadMyBets();
-    busySlots.current.delete(id);
+    await cancelAcceptedBet(id,betId,selected.amount);
   };
 
   useEffect(()=>{
