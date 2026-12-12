@@ -33,10 +33,10 @@ export default function AviatorMultiplierExposureAdmin() {
      <div className="aviator-exposure-admin-state"><span>Required session lifetime</span><b>10 minutes</b></div>
     </section>
     <section className="aviator-exposure-admin-card"><h2>Page Credentials</h2><p>Leave a field blank to keep its current value. Existing values can never be viewed.</p>
-     <label>Page-only Username<input value={username} onChange={e=>setUsername(e.target.value)} autoComplete="off" placeholder={configured?"Enter replacement username":"Set username (4–32 characters)"}/></label>
-     <label>Page-only Password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} autoComplete="new-password" placeholder={configured?"Enter replacement password":"Set password (12+ characters)"}/></label>
-     <label>Secret PIN 1<input type="password" inputMode="numeric" value={pin1} onChange={e=>setPin1(e.target.value.replace(/\D/g,"").slice(0,16))} autoComplete="new-password" placeholder={configured?"Replace PIN 1 (8–16 digits)":"Set PIN 1 (8–16 digits)"}/></label>
-     <label>Secret PIN 2<input type="password" inputMode="numeric" value={pin2} onChange={e=>setPin2(e.target.value.replace(/\D/g,"").slice(0,16))} autoComplete="new-password" placeholder={configured?"Replace PIN 2 (8–16 digits)":"Set PIN 2 (8–16 digits)"}/></label>
+     <label>Page-only Username<input value={username} onChange={e=>setUsername(e.target.value)} autoComplete="off" maxLength={32} placeholder={configured?"Enter replacement username":"Set username"}/><small>4–32 English letters, numbers, dot (.), underscore (_) or hyphen (-).</small></label>
+     <label>Page-only Password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} autoComplete="new-password" maxLength={128} placeholder={configured?"Enter replacement password":"Set password"}/><small>12–128 characters. Leading/trailing spaces are ignored.</small></label>
+     <label>Secret PIN 1<input type="password" inputMode="numeric" value={pin1} onChange={e=>setPin1(e.target.value.replace(/\D/g,"").slice(0,16))} autoComplete="new-password" placeholder={configured?"Replace PIN 1":"Set PIN 1"}/><small>8–16 digits only.</small></label>
+     <label>Secret PIN 2<input type="password" inputMode="numeric" value={pin2} onChange={e=>setPin2(e.target.value.replace(/\D/g,"").slice(0,16))} autoComplete="new-password" placeholder={configured?"Replace PIN 2":"Set PIN 2"}/><small>8–16 digits only.</small></label>
     </section>
     <button className="aviator-exposure-admin-save" type="button" disabled={saving} onClick={()=>void save()}>{saving?"SAVING…":"SAVE SECURE SETTINGS"}</button>
    </>}
