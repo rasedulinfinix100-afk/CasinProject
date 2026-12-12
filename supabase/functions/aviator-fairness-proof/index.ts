@@ -24,7 +24,7 @@ async function sha256(value: string) {
   return toHex(await crypto.subtle.digest("SHA-256", encoder.encode(value)));
 }
 
-async function calculateBaseCrash(serverSeed: string, clientSeed: string, nonce: number) {
+async function calculateBaseCrash(serverSeed: string, clientSeed: string, nonce: number, algorithm: string, minCrash: number | null) {
   const key = await crypto.subtle.importKey(
     "raw",
     encoder.encode(serverSeed),
@@ -35,17 +35,29 @@ async function calculateBaseCrash(serverSeed: string, clientSeed: string, nonce:
   const signature = await crypto.subtle.sign(
     "HMAC",
     key,
-    encoder.encode(clientSeed + ":" + nonce + ":aviator-hmac-sha256-v1"),
+    encoder.encode(clientSeed + ":" + nonce + ":" + algorithm),
   );
   const digest = toHex(signature);
   const sampleInteger = BigInt("0x" + digest.slice(0, 13));
-  const sample = Number(sampleInteger) / 4503599627370496;
-  const base = Math.max(1, Math.min(1000, Math.floor(99 / (1 - sample)) / 100));
+  const uniform = Number(sampleInteger) / 4503599627370496;
+  let sample = uniform;
+  if (algorithm === "aviator-hmac-sha256-min-v2") {
+    if (minCrash === null) throw new Error("MISSING_MINIMUM_RULE");
+    const minimumCents = Math.round((minCrash + 0.01) * 100);
+    const lowerUniform = 1 - 99 / minimumCents;
+    sample = lowerUniform + (1 - lowerUniform) * uniform;
+  } else if (algorithm !== "aviator-hmac-sha256-v1") {
+    throw new Error("UNSUPPORTED_PROOF_ALGORITHM");
+  }
+  const raw = 99 / (1 - sample);
+  const minimumCents = algorithm === "aviator-hmac-sha256-min-v2" && minCrash !== null
+    ? Math.round((minCrash + 0.01) * 100) : 100;
+  const baseCents = Math.max(minimumCents, Math.min(100000, Math.floor(raw)));
   return {
     digest,
     sampleHex: digest.slice(0, 13),
     sampleDecimal: sampleInteger.toString(10),
-    baseCrash: Number(base.toFixed(2)),
+    baseCrash: Number((baseCents / 100).toFixed(2)),
   };
 }
 
@@ -79,22 +91,21 @@ Deno.serve(async (req: Request) => {
     if (!serverSeed || !clientSeed || !Number.isSafeInteger(nonce) || nonce < 0) {
       return json({ error: "ROUND_PROOF_INCOMPLETE" }, 422);
     }
-    if (round.proof_algorithm !== "aviator-hmac-sha256-v1") {
+    if (round.proof_algorithm !== "aviator-hmac-sha256-v1" && round.proof_algorithm !== "aviator-hmac-sha256-min-v2") {
       return json({ error: "UNSUPPORTED_PROOF_ALGORITHM", algorithm: round.proof_algorithm }, 422);
     }
 
     const committedHash = await sha256(serverSeed);
-    const calculated = await calculateBaseCrash(serverSeed, clientSeed, nonce);
+    const calculated = await calculateBaseCrash(serverSeed, clientSeed, nonce, round.proof_algorithm, round.config_snapshot?.min_crash_multiplier == null ? null : Number(round.config_snapshot.min_crash_multiplier));
     const configuredMinimum = round.config_snapshot?.min_crash_multiplier == null
       ? null
       : Number(round.config_snapshot.min_crash_multiplier);
     if (configuredMinimum !== null && (!Number.isFinite(configuredMinimum) || configuredMinimum < 1 || configuredMinimum > 1000)) {
       return json({ error: "INVALID_ROUND_RULE_SNAPSHOT" }, 422);
     }
-    const expectedFinal = Number(Math.max(
-      calculated.baseCrash,
-      configuredMinimum === null ? 1 : configuredMinimum + 0.01,
-    ).toFixed(2));
+    const expectedFinal = round.proof_algorithm === "aviator-hmac-sha256-min-v2"
+      ? calculated.baseCrash
+      : Number(Math.max(calculated.baseCrash, configuredMinimum === null ? 1 : configuredMinimum + 0.01).toFixed(2));
     const storedBase = Number(round.base_crash_multiplier);
     const storedFinal = Number(round.crash_multiplier);
     const commitmentValid = committedHash.toLowerCase() === String(round.server_seed_hash).toLowerCase();
