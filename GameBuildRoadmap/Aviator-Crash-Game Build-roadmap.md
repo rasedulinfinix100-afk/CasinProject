@@ -1875,4 +1875,4 @@ Copy this block into the Work Log for each meaningful work batch:
 - Manual Cashout uses trusted Edge ingress time; at/after cap-time it clamps to the cap timestamp/multiplier, provided the cap precedes the crash boundary.
 - Preserves the existing round-then-bet lock order, trusted crash boundary, idempotent cashout return and settlement claim reset semantics.
 - Project 2 migration applied and Admin Control Edge Function deployed ACTIVE v11. SQL arithmetic and execute grants verified. Full controlled runtime tests and frontend build/deployment remain pending; no live-money test bet was used.
-- Repository reproducibility follow-up: ensure the exact applied migration SQL is committed to `supabase/migrations/`.
+- [x] Exact applied migration SQL and service-role-only grants are committed at `supabase/migrations/20261212200603_aviator_maximum_win_gross_payout_v1.sql`.
