@@ -3344,3 +3344,13 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Connected the existing loader retry control to the failed bet-history request; when wallet/round synchronization itself is missing, retry also restarts the stream connection.
 - [ ] Verify the GitHub Pages build and deployment, then confirm on Android that a successful preload exits the intro and a failed request exposes a retry action rather than remaining silently stuck.
 - Scope: Aviator frontend loading/retry only. No Supabase schema, Edge Function, Project 1 wallet/ledger, or financial data changes.
+
+
+## Aviator live-session startup API diagnosis and fix — 2026-12-12
+- [x] Inspected Project 2 Edge logs and confirmed 10,474 internal POST requests to `aviator-player-api` were rejected with HTTP 401 `UNAUTHORIZED_API_KEY_CONFLICTS`; the engine sent a publishable/anon API key in `apikey` and a different `sb_secret` service key in `Authorization`.
+- [x] Confirmed player history requests (20-byte `{\"action\":\"history\"}` body) were returning HTTP 200 in the inspected log window; the 401s were the engine's internal crashed-round settlement calls (83-byte request body), not the player history request.
+- [x] Identified the loading delay: every new player SSE stream synchronously attempted to reconcile all historical active bets before calling `ensureRound()`; each historical round retried the rejected internal settlement request serially, delaying the first authoritative live-round event.
+- [x] Deployed Project 2 `aviator-engine` v12: removed historical stale-loss reconciliation from the player stream startup path (so old records are not silently changed by a page load) and aligned the internal settlement request's `apikey` with the same service key used in `Authorization`.
+- [x] Verified Project 2 reports `aviator-engine` ACTIVE v12. The player API remains ACTIVE v9; Universal Gaming Bridge remains ACTIVE v12 and was not changed.
+- [ ] Verify fresh post-deploy logs show no further 401 key-conflict requests and verify the owner's Android game session receives its first round event and exits the loader. Historical active test bets remain untouched.
+- Scope: Project 2 `aviator-engine` only. No Project 1 wallet/ledger, Project 2 schema, bet rows, or Universal Gaming Bridge changes.
