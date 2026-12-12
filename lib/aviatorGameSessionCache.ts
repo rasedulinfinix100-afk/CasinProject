@@ -1,3 +1,4 @@
+import { supabase } from './supabase';
 import type { BetSlotState, RoundHistoryItem } from '../app/PlayGames/Aviator/Components/aviator.types';
 
 export type AviatorGameCacheSnapshot = {
@@ -13,6 +14,16 @@ export type AviatorGameCacheSnapshot = {
 };
 
 const snapshots = new Map<string, AviatorGameCacheSnapshot>();
+let observedAuthUser: string | null | undefined;
+
+supabase.auth.onAuthStateChange((_event, session) => {
+  const nextUser = session?.user.id ?? null;
+  if (observedAuthUser !== undefined && observedAuthUser !== nextUser) {
+    if (observedAuthUser) snapshots.delete(`user:${observedAuthUser}`);
+    if (nextUser === null) snapshots.clear();
+  }
+  observedAuthUser = nextUser;
+});
 const cacheKey = (userId: string | null) => userId ? `user:${userId}` : 'guest';
 
 export function readAviatorGameCache(userId: string | null): AviatorGameCacheSnapshot | null {
