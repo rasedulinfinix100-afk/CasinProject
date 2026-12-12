@@ -1931,3 +1931,12 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Applied a narrow frontend-only type-check correction by snapshotting `String(phaseRef.current)` before comparing accepted phases. No queue behavior or unrelated game logic changed.
 - [x] Fix commit: `435eb32bd7b8d7170e20eb6fb34cf7c57854b6b6`.
 - [ ] New GitHub Actions build and Pages deployment verification pending.
+
+
+## Aviator minimum-crash conditional distribution v2 — 2026-12-13
+- [x] Owner authorized a narrow server-side correction: an Admin Minimum Crash threshold must produce a genuine conditional random distribution above the threshold, not force every below-threshold sample to the same 15.01x result.
+- [x] New version aviator-hmac-sha256-min-v2 domain-separates the HMAC input and maps the original uniform sample into the valid upper-tail interval. With Admin minimum M, the result is at least M + 0.01x and can naturally vary above it up to 1000x; the old v1 algorithm remains supported for historical proof verification and for rounds with no minimum configured.
+- [x] Each new round records its algorithm version and immutable rule snapshot. Existing/in-flight rounds and previously revealed seeds/results are not rewritten.
+- [x] Fairness verification supports both v1 and v2; the player-side independent verifier mirrors the same math. The UI discloses that the conditional minimum distribution does not retain the standard 1% house-edge claim.
+- [ ] Project 2 migration, Edge Function deployments, build verification and post-deploy proof checks pending.
+- Safety scope: Project 2 Aviator crash calculation, round proof metadata, proof verification and corresponding fairness UI only. No Project 1 objects, wallet/ledger, Universal Gaming Bridge, bet placement, Cash Out, settlement or Maximum Win behavior changed.
