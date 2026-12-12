@@ -47,7 +47,8 @@ export default function AviatorGame() {
   const [preloadState,setPreloadState]=useState({balance:false,bets:false,round:false});
   const [preloadError,setPreloadError]=useState(false);
   const [gameVisible,setGameVisible]=useState(false);
-  const [cacheHydrated,setCacheHydrated]=useState(false);
+  const [cacheHydratedUser,setCacheHydratedUser]=useState<string|null|undefined>(undefined);
+  const firstRoundSyncRef=useRef(false);
   const [sessionGeneration,setSessionGeneration]=useState(0);
   const previousCacheUser=useRef<string|null|undefined>(undefined);
   const [betIds,setBetIds]=useState<Record<1|2,string|null>>({1:null,2:null});
@@ -110,11 +111,12 @@ export default function AviatorGame() {
 
   const runCriticalPreload=useCallback(async()=>{
     setPreloadError(false);
+    firstRoundSyncRef.current=false;
     setPreloadState({balance:false,bets:false,round:false});
-    const [balanceReady,betsReady]=await Promise.all([refreshBalance(),loadMyBets()]);
-    setPreloadState(current=>({...current,balance:balanceReady,bets:betsReady}));
-    setPreloadError(!balanceReady||!betsReady);
-  },[refreshBalance,loadMyBets,sessionGeneration]);
+    const balanceReady=await refreshBalance();
+    setPreloadState(current=>({...current,balance:balanceReady}));
+    setPreloadError(!balanceReady);
+  },[refreshBalance]);
 
   useEffect(()=>{
     if(account.loading)return;
@@ -137,17 +139,17 @@ export default function AviatorGame() {
       currentRoundIdRef.current=null;
       setBalanceLoading(Boolean(account.userId));
     }
-    setCacheHydrated(true);
+    setCacheHydratedUser(account.userId);
   },[account.loading,account.userId]);
 
   useEffect(()=>{
-    if(account.loading||!cacheHydrated)return;
+    if(account.loading||cacheHydratedUser!==account.userId)return;
     if(previousCacheUser.current!==undefined&&previousCacheUser.current!==account.userId){
       clearAviatorGameCache(previousCacheUser.current);
     }
     previousCacheUser.current=account.userId;
     writeAviatorGameCache(account.userId,{balance,history,myBets,slots,currentRoundId});
-  },[account.loading,account.userId,cacheHydrated,balance,history,myBets,slots,currentRoundId]);
+  },[account.loading,account.userId,cacheHydratedUser,balance,history,myBets,slots,currentRoundId]);
 
   useEffect(()=>{
     if(account.loading)return;
@@ -191,7 +193,16 @@ export default function AviatorGame() {
         return;
       }
       setEngineStatus('');
-      setPreloadState(current=>current.round?current:{...current,round:true});
+      if(!firstRoundSyncRef.current){
+        firstRoundSyncRef.current=true;
+        setPreloadState(current=>({...current,round:true,bets:false}));
+        void loadMyBets().then(betsReady=>{
+          setPreloadState(current=>({...current,bets:betsReady}));
+          if(!betsReady)setPreloadError(true);
+        });
+      }else{
+        setPreloadState(current=>current.round?current:{...current,round:true});
+      }
       lastPhase=event.phase||'';
       if(event.round_no)setRoundNo(Number(event.round_no));
       if(event.server_seed_hash)setCurrentProof(event);
@@ -226,7 +237,7 @@ export default function AviatorGame() {
         setFlightElapsedMs(elapsed);
         setMultiplier(Number(event.multiplier)||1);
       }else if(event.phase==='crashed'){
-        if(event.round_id)setCurrentRoundId(String(event.round_id));
+        if(event.round_id){currentRoundIdRef.current=String(event.round_id);setCurrentRoundId(String(event.round_id));}
         const crashedAt=Number(event.crash_at||1);
         phaseRef.current='crashed';
         setPhase('crashed');
@@ -287,7 +298,7 @@ export default function AviatorGame() {
       if(reconnectTimer)clearTimeout(reconnectTimer);
       controller?.abort();
     };
-  },[refreshBalance,loadMyBets]);
+  },[refreshBalance,loadMyBets,sessionGeneration]);
 
   useEffect(()=>{
     if(phase!=='waiting')return;
@@ -525,8 +536,8 @@ export default function AviatorGame() {
   const criticalDataReady=!account.loading&&preloadState.balance&&preloadState.bets&&preloadState.round;
   const loaderStatus=account.loading?'Verifying your secure account…'
     :!preloadState.balance?'Synchronizing wallet balance…'
-    :!preloadState.bets?'Recovering your active bets…'
     :!preloadState.round?(engineStatus||'Connecting to the live game round…')
+    :!preloadState.bets?'Recovering your active bets…'
     :'Preparing your game session…';
   const retryPreload=()=>{void runCriticalPreload();};
 
