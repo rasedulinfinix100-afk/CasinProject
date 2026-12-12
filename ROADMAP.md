@@ -3553,3 +3553,10 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Frontend-only files: `app/PlayGames/Aviator/Components/AviatorGame.tsx` (`2474c52259bf41dd83becc909da9933aed84245e`), `BetSlot.tsx` (`255f94d3cfbdb02162bf96af72d53dfa713adb03`), and `BettingPanel.tsx` (`b391f335419d54a14e26f1821622bfc1410caa3b`).
 - [ ] GitHub Pages build/deployment and owner Android verification pending. Test: queue during flight, cancel before next round, leave queued until next waiting round, verify one server-accepted bet/one debit, test each slot independently, and confirm normal waiting-phase Bet/Auto Bet/Cash Out remain unchanged.
 - Safety boundary: no Supabase SQL/schema/data, Edge Functions, Project 1 wallet/ledger, Project 2 database, Universal Gaming Bridge, or unrelated frontend features changed.
+
+
+## Queue Bet build type-check correction — 2026-12-13
+- [x] Inspected failed GitHub Actions build logs for run `49027930289` and confirmed the Next.js bundle compiled; TypeScript failed at `AviatorGame.tsx` accepted-status comparison because control-flow narrowing treated `phaseRef.current` as `crashed` inside the async continuation.
+- [x] Applied a narrow frontend-only type-check correction by snapshotting `String(phaseRef.current)` before comparing accepted phases. No queue behavior or unrelated game logic changed.
+- [x] Fix commit: `435eb32bd7b8d7170e20eb6fb34cf7c57854b6b6`.
+- [ ] New GitHub Actions build and Pages deployment verification pending.
