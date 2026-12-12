@@ -1,6 +1,6 @@
 import type { RoundPhase } from './aviator.types';
 
-type Props = { phase: RoundPhase; multiplier: number; countdown: number; crashAt: number; flightElapsedMs: number; minCrashMultiplier?: number | null };
+type Props = { phase: RoundPhase; multiplier: number; countdown: number; countdownProgress: number; crashAt: number; flightElapsedMs: number; minCrashMultiplier?: number | null };
 const planeSrc = '/CasinProject/images/aviator-plane.svg';
 
 function flightPoint(progress: number, flightElapsedMs: number) {
@@ -28,7 +28,7 @@ function flightPoint(progress: number, flightElapsedMs: number) {
   return { x, y };
 }
 
-export default function GameStage({ phase, multiplier, countdown, crashAt, flightElapsedMs, minCrashMultiplier = null }: Props) {
+export default function GameStage({ phase, multiplier, countdown, countdownProgress, crashAt, flightElapsedMs, minCrashMultiplier = null }: Props) {
   const flightProgress = Math.max(0, Math.min(1, flightElapsedMs / 6200));
   const first = { x: 12, y: 486 };
   // Waiting aircraft and first takeoff frame share the exact same tail anchor.
@@ -54,7 +54,7 @@ export default function GameStage({ phase, multiplier, countdown, crashAt, fligh
       <div className="stage-flight-aura" style={{ opacity: phase === 'flying' ? 0.08 + radialEnergy * 0.48 : 0 }} />
       <div className="stage-grid" />
       <div className="stage-stars" />
-      {phase === 'waiting' && <div className="stage-waiting"><strong>WAITING FOR NEXT ROUND</strong><div className="waiting-track"><i style={{ width: `${((8-countdown)/8)*100}%` }} /></div><small>Next round in <b>{countdown}s</b></small>{minCrashMultiplier!==null&&<small className="stage-rule-disclosure">Disclosed rule: no crash at or below {Number(minCrashMultiplier).toFixed(2)}x</small>}</div>}
+      {phase === 'waiting' && <div className="stage-waiting"><strong>WAITING FOR NEXT ROUND</strong><div className="waiting-track"><i style={{ width: `${Math.max(0,Math.min(8,countdownProgress))/8*100}%` }} /></div><small>Next round in <b>{countdown}s</b></small>{minCrashMultiplier!==null&&<small className="stage-rule-disclosure">Disclosed rule: no crash at or below {Number(minCrashMultiplier).toFixed(2)}x</small>}</div>}
       {phase !== 'waiting' && <>
         {phase === 'flying' && <div className="stage-multiplier">{multiplier.toFixed(2)}<span>x</span></div>}
         <svg className={`flight-svg ${phase === 'crashed' ? 'flight-svg-crashed' : ''}`} viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
