@@ -8,6 +8,7 @@ import BettingPanel from './BettingPanel';
 import BetsFeed from './BetsFeed';
 import GameTutorial from './GameTutorial';
 import AviatorChat from './AviatorChat';
+import MyBetHistoryModal from './MyBetHistoryModal';
 import { useAviatorAudio } from './useAviatorAudio';
 import { useAccountState } from '../../../../lib/useAccountState';
 import { PROFILE_AVATARS, getProfileAvatarStorageKey, getProfileAvatarUrl } from '../../../../lib/profileAvatars';
@@ -40,6 +41,7 @@ export default function AviatorGame() {
   const phaseRef=useRef<RoundPhase>('waiting');
   const [history,setHistory]=useState<RoundHistoryItem[]>(initialRoundHistory);
   const [roundHistoryOpen,setRoundHistoryOpen]=useState(false);
+  const [myBetHistoryOpen,setMyBetHistoryOpen]=useState(false);
   const [balance,setBalance]=useState<number|null>(null);
   const [balanceLoading,setBalanceLoading]=useState(true);
   const [currentRoundId,setCurrentRoundId]=useState<string|null>(null);
@@ -391,11 +393,11 @@ export default function AviatorGame() {
   }, [runCriticalPreload]);
 
   useEffect(()=>{
-    if(!menu && !chatOpen && !roundHistoryOpen)return;
-    const closeOnEscape=(event:KeyboardEvent)=>{if(event.key==='Escape'){setMenu(false);setMenuPage(null);setChatOpen(false);setRoundHistoryOpen(false);}};
+    if(!menu && !chatOpen && !roundHistoryOpen && !myBetHistoryOpen)return;
+    const closeOnEscape=(event:KeyboardEvent)=>{if(event.key==='Escape'){setMenu(false);setMenuPage(null);setChatOpen(false);setRoundHistoryOpen(false);setMyBetHistoryOpen(false);}};
     window.addEventListener('keydown',closeOnEscape);
     return ()=>window.removeEventListener('keydown',closeOnEscape);
-  },[menu,chatOpen,roundHistoryOpen]);
+  },[menu,chatOpen,roundHistoryOpen,myBetHistoryOpen]);
 
   const changeAmount=(id:1|2,amount:number)=>setSlots(current=>current.map(slot=>slot.id===id?{...slot,amount}:slot));
   const cancelAcceptedBet=async(id:1|2,betId:string,stake:number)=>{
@@ -617,6 +619,7 @@ export default function AviatorGame() {
   return <main className={`aviator-page ${animationsEnabled?'':'animations-off'}`}>
     <AviatorHeader balance={balance} balanceLoading={balanceLoading} signedIn={Boolean(account.userId)} menuOpen={menu} chatOpen={chatOpen} onMenu={()=>{setMenu(value=>!value);setMenuPage(null);setChatOpen(false);}} onChat={()=>{setChatOpen(true);setMenu(false);setMenuPage(null);}}/>
     {chatOpen&&<AviatorChat onClose={()=>setChatOpen(false)}/>}
+    {myBetHistoryOpen&&<MyBetHistoryModal bets={myBets} rounds={history} onClose={()=>setMyBetHistoryOpen(false)}/>}
     {roundHistoryOpen&&<div className="aviator-round-history-backdrop" onMouseDown={()=>setRoundHistoryOpen(false)}><section className="aviator-round-history-panel" role="dialog" aria-modal="true" aria-label="Round history" onMouseDown={event=>event.stopPropagation()}><header><span>Round History</span><button type="button" aria-label="Close round history" onClick={()=>setRoundHistoryOpen(false)}>×</button></header><div className="aviator-round-history-list">{history.map(item=><span className={item.multiplier<2?'is-low':item.multiplier<10?'is-medium':'is-high'} key={item.id}>{item.multiplier.toFixed(2)}x</span>)}</div></section></div>}
     {menu&&<div className="aviator-menu-backdrop" onMouseDown={()=>{setMenu(false);setMenuPage(null);}}>
       <section id="aviator-game-menu" className="aviator-menu-panel" role="dialog" aria-modal="true" aria-label="Game menu" onMouseDown={event=>event.stopPropagation()}>
@@ -634,7 +637,7 @@ export default function AviatorGame() {
           </div>
           <nav className="aviator-menu-links" aria-label="Game options">
             <button onClick={()=>setMenuPage('free-bets')}><span>☆</span>Free Bets</button>
-            <button onClick={()=>setMenuPage('history')}><span>◴</span>My Bet History</button>
+            <button onClick={()=>{setMenu(false);setMenuPage(null);setMyBetHistoryOpen(true);}}><span>◴</span>My Bet History</button>
             <button onClick={()=>setMenuPage('limits')}><span>▣</span>Game Limits</button>
             <button onClick={()=>{setMenu(false);setTutorial(true);}}><span>?</span>How To Play</button>
             <button onClick={()=>setMenuPage('rules')}><span>▤</span>Game Rules</button>
