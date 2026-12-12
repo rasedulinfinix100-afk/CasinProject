@@ -3453,3 +3453,16 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Reduced the mobile multiplier badge vertical padding from 8px to 5px so the badge does not force the row to remain tall.
 - [x] Kept row content, values, colors, status display, data source and all game/API/financial logic unchanged.
 - [ ] Verify the updated row density on the deployed Android screen.
+
+## Aviator Provably Fair proof modal — 2026-12-12
+
+- [x] Add a dedicated Project 2 Edge Function, `aviator-fairness-proof` v1, to read proof data for one requested round from the existing `aviator_rounds` table.
+- [x] The new endpoint returns proof only after the requested round is `crashed`; it independently recomputes the SHA-256 server-seed commitment, HMAC-SHA256 base result and configured-threshold final result.
+- [x] Add separate frontend files: `app/PlayGames/Aviator/Components/FairnessPolicyModal.tsx` and `Components/styles/FairnessPolicyModal.css`.
+- [x] Wire the existing My Bet History shield marker to open the dedicated proof modal for that bet's round. This is UI-only integration; no bet, cashout, settlement, wallet or round-generation behavior was changed.
+- [x] Match the supplied reference's dark header, round/multiplier row, seed sections, dark value panels, calculation breakdown and bottom Provably Fair information strip. Display the actual Aviator algorithm (HMAC-SHA256 with SHA-256 commitment); do not label it as Combined SHA512 or invent multiple player seeds.
+- [x] No new database table, migration, RPC or stored log was added.
+- [x] No Project 1 object, file, function, secret, data or deployment was changed. Existing Project 2 Edge Functions and game/financial logic were not modified.
+- [ ] Verify the new endpoint against a real crashed round through an HTTP invocation and confirm all three verification checks return PASS.
+- [ ] Verify GitHub Actions build/deployment and visually test the shield-to-modal flow on Android.
+- Scope: one new Project 2 proof Edge Function, dedicated frontend modal/style files, and minimal shield click integration only. Existing game, Bet/Cashout, wallet, Bridge and settlement logic remain untouched.
