@@ -12,7 +12,7 @@ const reply = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: cors });
 const defaults = {
   game_enabled: false, maintenance_mode: false, emergency_stop: false,
-  min_bet_bdt: 1, max_bet_bdt: 25000, min_crash_multiplier: null, revision: 0,
+  min_bet_bdt: 1, max_bet_bdt: 25000, maximum_win_bdt: 100000, min_crash_multiplier: null, revision: 0,
 };
 const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
 const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
@@ -91,7 +91,7 @@ Deno.serve(async (req: Request) => {
   const reason = typeof body.reason === "string" ? body.reason.trim() : "";
   if (!settings || typeof settings !== "object" || Array.isArray(settings) || reason.length < 5 || reason.length > 500)
     return reply({ error: "INVALID_CONFIGURATION_REQUEST" }, 400);
-  const allowed = ["game_enabled","maintenance_mode","emergency_stop","min_bet_bdt","max_bet_bdt","min_crash_multiplier"];
+  const allowed = ["game_enabled","maintenance_mode","emergency_stop","min_bet_bdt","max_bet_bdt","maximum_win_bdt","min_crash_multiplier"];
   if (Object.keys(settings).length !== allowed.length || Object.keys(settings).some((key) => !allowed.includes(key)))
     return reply({ error: "INVALID_CONFIGURATION_FIELDS" }, 400);
   const { data, error } = await db.rpc("aviator_admin_config_update", {
