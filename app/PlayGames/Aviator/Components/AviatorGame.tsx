@@ -459,6 +459,7 @@ export default function AviatorGame() {
         if(!terminalRetry) return placeBet(id,true);
         return;
       }
+      showToast(error?.message || 'Bet was not accepted by the server. Wallet was not charged.');
       if(error?.status!==undefined&&error.status>=400&&error.status<500&&error.status!==409){
         requestIds.current[id]=null;
       }
