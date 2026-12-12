@@ -23,7 +23,7 @@ export default function AviatorMultiplierExposurePage() {
   if(r.error){setError(r.error.message);setBusy(false);return;}setRound(r.data as RoundState);setBusy(false);
  },[]);
  const submitStage1=async(e:FormEvent)=>{e.preventDefault();if(busy)return;setBusy(true);setError("");const r=await aviatorExposureRequest({action:"verify_stage1",username,password});
-  setPassword("");if(r.error){setError(r.status===429?"Too many attempts. Try again later.":r.status===404?"Page unavailable.":"Username or password is incorrect.");if(r.status===404)setStep("unavailable");setBusy(false);return;}
+  setPassword("");if(r.error){setError(r.status===423?"This credential set has already been used. Ask Main Admin to set a new Password and both PINs.":r.status===429?"Too many attempts. Try again later.":r.status===404?"Page unavailable.":"Username or password is incorrect.");if(r.status===404)setStep("unavailable");setBusy(false);return;}
   setStage1Token(String(r.data.stage1_token||""));setStep("stage2");setBusy(false);
  };
  const submitStage2=async(e:FormEvent)=>{e.preventDefault();if(busy)return;setBusy(true);setError("");const r=await aviatorExposureRequest({action:"verify_stage2",stage1_token:stage1Token,pin1,pin2});
