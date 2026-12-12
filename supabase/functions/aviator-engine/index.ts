@@ -118,6 +118,17 @@ async function reconcileStaleLosses() {
   }
 }
 
+async function settleAutoCashouts(roundId: string) {
+  if (!supabaseUrl || !serviceKey || !anonKey) return;
+  try {
+    await fetch(supabaseUrl + "/functions/v1/aviator-player-api", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "apikey": anonKey, "Authorization": "Bearer " + serviceKey },
+      body: JSON.stringify({ action: "settle_auto_cashouts", round_id: roundId }),
+    });
+  } catch {}
+}
+
 async function settleCrashedBets(roundId: string) {
   if (!supabaseUrl || !serviceKey || !anonKey) return;
   for (let attempt = 0; attempt < 3; attempt++) {
@@ -233,6 +244,8 @@ Deno.serve(async (req: Request) => {
             continue;
           }
           if (round.phase === "flying" && round.started_at) {
+            // Execute saved Auto Cash Out targets on the trusted server, before crash finalization.
+            await settleAutoCashouts(round.id);
             const elapsed = Math.max(0, now - Date.parse(round.started_at));
             const currentMultiplier = Math.exp(0.085 * elapsed / 1000);
             const crashDuration = Math.log(Number(round.crash_multiplier)) / 0.085 * 1000;
