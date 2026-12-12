@@ -3466,3 +3466,14 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Verify the new endpoint against a real crashed round through an HTTP invocation and confirm all three verification checks return PASS.
 - [ ] Verify GitHub Actions build/deployment and visually test the shield-to-modal flow on Android.
 - Scope: one new Project 2 proof Edge Function, dedicated frontend modal/style files, and minimal shield click integration only. Existing game, Bet/Cashout, wallet, Bridge and settlement logic remain untouched.
+
+## Aviator Fairness Modal full-screen and per-round proof cache — 2026-12-12
+
+- [x] Expand the dedicated Fairness modal to the full available webpage viewport using fixed positioning, 100dvh sizing, zero outer padding, no rounded outer frame, and a high overlay layer.
+- [x] Match typography and spacing to the existing Aviator mobile viewport conventions: device-width, initial scale 1, viewport-fit cover; responsive font sizes use viewport-based clamps and Manrope/Arial fallback.
+- [x] Keep proof content internally scrollable while the header and footer remain fixed within the full-screen modal.
+- [x] Cache successfully verified proof payloads in browser localStorage by immutable round ID (up to the most recent 100 round entries). Reopening a cached round reuses local data instead of calling the Edge Function again.
+- [x] Deduplicate concurrent requests for the same round in memory.
+- [x] Independently recompute SHA-256 commitment and HMAC-SHA256 result in the browser before caching or displaying cached proof as verified. Tampered or invalid cache entries are rejected and fetched again.
+- [x] Only frontend component and dedicated stylesheet changed; no Edge Function, database, Project 1, Project 2 data, game result, bet, cashout, wallet, Bridge, or settlement logic changed.
+- [ ] Verify GitHub Actions build/deployment and visually test full-screen layout and cache behavior on Android Chrome. A normal browser tab still displays browser chrome; the modal fills the available webpage viewport. Hiding browser UI requires browser/PWA fullscreen mode, not CSS.
