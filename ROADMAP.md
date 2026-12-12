@@ -3501,4 +3501,4 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Verify SECURITY DEFINER RPC execution remains limited to postgres/service_role; public, anon and authenticated do not have EXECUTE.
 - [x] Verify cap arithmetic for stakes ৳1, ৳1,000, ৳5,000, ৳10,000 and ৳25,000; all calculate a gross payout ceiling of ৳100,000 (multipliers 100000.00x, 100.00x, 20.00x, 10.00x and 4.00x respectively).
 - [ ] Complete full runtime integration tests against controlled test rounds and confirm frontend build/deployment before enabling/announcing production gameplay behavior. No real-money test bets were placed.
-- [ ] Ensure the exact migration SQL is committed in the repository before treating GitHub migration history as fully reproducible.
+- [x] Commit the exact applied SQL function definitions and grants as `supabase/migrations/20261212200603_aviator_maximum_win_gross_payout_v1.sql` for reproducibility.
