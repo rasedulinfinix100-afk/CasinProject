@@ -128,6 +128,9 @@ export default function AviatorGame() {
       setSlots(cached.slots);
       setCurrentRoundId(cached.currentRoundId);
       currentRoundIdRef.current=cached.currentRoundId;
+      setRoundNo(cached.roundNo);
+      setCurrentProof(cached.currentProof);
+      setLastProof(cached.lastProof);
       setBalanceLoading(Boolean(account.userId));
     }else{
       setBalance(null);
@@ -137,6 +140,9 @@ export default function AviatorGame() {
       setBetIds({1:null,2:null});
       setCurrentRoundId(null);
       currentRoundIdRef.current=null;
+      setRoundNo(0);
+      setCurrentProof(null);
+      setLastProof(null);
       setBalanceLoading(Boolean(account.userId));
     }
     setCacheHydratedUser(account.userId);
@@ -148,8 +154,8 @@ export default function AviatorGame() {
       clearAviatorGameCache(previousCacheUser.current);
     }
     previousCacheUser.current=account.userId;
-    writeAviatorGameCache(account.userId,{balance,history,myBets,slots,currentRoundId});
-  },[account.loading,account.userId,cacheHydratedUser,balance,history,myBets,slots,currentRoundId]);
+    writeAviatorGameCache(account.userId,{balance,history,myBets,slots,currentRoundId,roundNo,currentProof,lastProof});
+  },[account.loading,account.userId,cacheHydratedUser,balance,history,myBets,slots,currentRoundId,roundNo,currentProof,lastProof]);
 
   useEffect(()=>{
     if(account.loading)return;
