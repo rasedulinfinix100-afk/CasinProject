@@ -1903,3 +1903,12 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Frontend bet failure path now displays the API rejection message / explicit no-charge fallback rather than failing silently; commit 7e6f9917608ba2231d9be5d6416a8a93de402431.
 - [ ] Verify GitHub Pages build/deployment and owner Android test: enable Auto Bet before a new round with Auto Cash Out 1.10x; confirm one accepted bet, one debit, visible Cancel/active state, then correct cashout or loss settlement. Do not create test bets without the owner's deliberate live test.
 - Safety: Project 1, Project 2 database schema/data, Universal Gaming Bridge and wallet/ledger were not changed by this correction. The rejected attempt had no financial operation to recover.
+
+
+## Aviator Auto Bet current-round entry correction — 2026-12-13
+- [x] Owner authorized changing Auto Bet so enabling it during an authoritative waiting round immediately submits one bet for that same round while the betting countdown remains above zero.
+- [x] Removed the unconditional skip-current-round marker. Auto Bet now checks `phase === waiting` and `countdown > 0`; at countdown zero or after betting closes, it waits for the next authoritative waiting round.
+- [x] Preserved the per-slot/per-round attempted marker, so rerenders and failed requests cannot cause duplicate attempts or automatic same-round retry loops. Server remains authoritative and rejects a request if its betting window has already closed; no client-side acceptance or wallet success is fabricated.
+- [x] Frontend-only change: `app/PlayGames/Aviator/Components/AviatorGame.tsx`, commit `8b0ef755769c6b6ecdb6371c9d21511d80380244`.
+- [ ] GitHub Actions Pages build/deployment and owner Android verification remain pending. Verify enabling during an open countdown, enabling at countdown zero, both slots independently, and exactly one debit per accepted bet. Do not place live-money test bets without the owner's deliberate action.
+- Scope: no Project 1 or Project 2 database/schema/data, Edge Function, wallet/ledger, or Universal Gaming Bridge changes.
