@@ -1682,3 +1682,6 @@ Copy this block into the Work Log for each meaningful work batch:
 - [ ] Run controlled end-to-end tests for countdown race, occupied slot, repeated terminal request, timeout after debit, independent slots, cancel, cashout and ledger idempotency before declaring fully resolved.
 
 **Safety boundary:** No Project 1 schema, Wallet API, ledger, financial SQL/RPC or data was changed. Universal Gaming Bridge implementation was not modified. No live test bet/debit/refund was submitted.
+
+- [x] When a bet record is pending, trigger the existing history-recovery path using the same reservation/idempotency key; no second debit is created.
+- [ ] Latest frontend commit `4f9cc26` GitHub Actions Run #1451 is pending; wait for build/deploy completion and verify browser behavior.
