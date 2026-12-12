@@ -1616,3 +1616,11 @@
 .bet-slot .slot-action.action-cashout{
   border:1px solid #292b2e!important;
 }
+
+
+/* Exact supplied Bet-button reference: vivid solid green with pale-green outline. */
+.bet-slot .slot-action.action-bet{
+  background:#28a809!important;
+  border:1px solid #b9ff9c!important;
+  color:#fff!important;
+}
