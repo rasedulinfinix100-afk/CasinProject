@@ -237,7 +237,9 @@ export default function AviatorGame() {
     const timer=window.setInterval(()=>{
       const clock=countdownClock.current;
       const progress=Math.min(8,clock.baseProgress+Math.max(0,performance.now()-clock.tickStartedAt)/1000);
+      const remainingSeconds=Math.max(0,Math.ceil(8-progress-0.000001));
       setCountdownProgress(progress);
+      setCountdown(current=>current===remainingSeconds?current:remainingSeconds);
     },50);
     return ()=>window.clearInterval(timer);
   },[phase]);
