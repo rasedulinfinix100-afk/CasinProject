@@ -3257,3 +3257,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Verify GitHub Pages build/deployment and visually test the intro, slow-network hold, wallet/bet recovery, re-entry, BFCache restore, scroll, and reload warning on Android Chrome.
 - **Browser limitation:** web pages cannot absolutely disable the browser's own refresh/menu controls. The implementation blocks common keyboard shortcuts and invokes the browser's native unload confirmation; a user may still choose to proceed through the browser prompt.
 - **Safety:** Frontend and static assets only. No Project 1 or Project 2 SQL/RPC/migrations, `aviator-player-api` or `aviator-engine` Edge Functions, Universal Gaming Bridge, Wallet API, ledger, or financial data were changed.
+
+## SPRIBE loader hang fix from Android recording — 2026-12-12
+- [x] Reviewed user recording: wallet synchronization completed, but the loader remained at live-round connection and the Aviator UI never appeared during the recording.
+- [x] Root cause at UI level: the entire game was gated on a live round event and bet-history recovery; the UI had no bounded fallback if the live stream did not deliver a round snapshot promptly. This was a blocking dependency, not a SPRIBE animation rendering issue.
+- [x] Added a 10-second bounded live-round wait after wallet balance and audio assets are ready. If the round stream is still delayed, reveal the game in safe mode rather than leaving the full-screen loader indefinitely.
+- [x] In safe mode, show a clear live-connection warning and retry control. Existing `placeBet` server-round guard (`phase !== waiting || !currentRoundId`) keeps betting unavailable until a real round ID arrives; no fake round or wallet success is created.
+- [x] Clear safe-mode fallback and connection status whenever a fresh preload/reconnect cycle starts; hide the warning automatically after live round and active-bet recovery complete.
+- [ ] Re-test on Android Chrome with live engine available and with delayed/unavailable engine; confirm game screen appears, warning/retry works, and bet actions remain blocked until server round confirmation.
+- **Safety:** This is a frontend availability fallback only. No gaming database schema, Project 1 wallet, Project 2 financial tables, Edge Function, RPC, Universal Gaming Bridge, or ledger was changed.
