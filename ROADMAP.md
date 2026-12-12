@@ -3381,3 +3381,11 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Change only the Cancel and Cash Out button outlines to dark charcoal `#292b2e`; retain their existing state-specific fill colors, text, dimensions, disabled/processing styles and hover behavior.
 - [x] CSS-only change in `app/PlayGames/Aviator/Components/styles/aviator.css`; no React/TypeScript component, state, callback, API, wallet, Bridge, Supabase function, database, or financial logic changed.
 - [ ] Verify GitHub Actions build/Pages deployment and visually confirm Bet, Cancel and Cash Out states on Android.
+
+
+## Aviator Bet button exact reference color refinement — 2026-12-12
+
+- [x] Match the supplied close-up reference using solid green `#28a809` and pale-green border `#b9ff9c` for the Bet action only.
+- [x] Preserve the previously requested dark charcoal border `#292b2e` for Cancel and Cash Out.
+- [x] CSS-only override in `app/PlayGames/Aviator/Components/styles/aviator.css`; no button lifecycle, state, callback, amount, API, wallet, Bridge, Supabase function, database, or financial logic changed.
+- [ ] Verify GitHub Actions deployment and visually confirm on Android.
