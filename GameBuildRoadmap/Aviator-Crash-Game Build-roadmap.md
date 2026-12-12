@@ -1912,3 +1912,15 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Frontend-only change: `app/PlayGames/Aviator/Components/AviatorGame.tsx`, commit `8b0ef755769c6b6ecdb6371c9d21511d80380244`.
 - [ ] GitHub Actions Pages build/deployment and owner Android verification remain pending. Verify enabling during an open countdown, enabling at countdown zero, both slots independently, and exactly one debit per accepted bet. Do not place live-money test bets without the owner's deliberate action.
 - Scope: no Project 1 or Project 2 database/schema/data, Edge Function, wallet/ledger, or Universal Gaming Bridge changes.
+
+
+## Manual Next-Round Queue Bet — 2026-12-13
+- [x] Owner authorized a narrowly scoped manual Queue Bet behavior and explicitly instructed that all other functions remain unchanged.
+- [x] During `flying`, pressing BET now creates a local next-round queue for that slot; no bet API request and no wallet debit occur while the current round is flying.
+- [x] The queued slot displays a red CANCEL action and `WAITING FOR NEXT ROUND · CANCEL ANYTIME`; stake and Auto Cash Out inputs are locked while queued.
+- [x] Pressing CANCEL before the next round clears the local queue immediately; no refund is claimed because no bet/debit was submitted.
+- [x] On the next authoritative `waiting` event, each queued slot is submitted once through the existing `placeBet` → `aviator-player-api` path. Wallet debit still occurs only after the existing server/Bridge acceptance response. Existing request guards and cancellation-after-pending behavior are retained.
+- [x] Slot 1 and Slot 2 queues are independent. Existing Auto Bet, Auto Cash Out, manual waiting-phase Bet, Cash Out, settlement, wallet refresh/cache and round engine logic were not intentionally changed.
+- [x] Frontend-only files: `app/PlayGames/Aviator/Components/AviatorGame.tsx` (`2474c52259bf41dd83becc909da9933aed84245e`), `BetSlot.tsx` (`255f94d3cfbdb02162bf96af72d53dfa713adb03`), and `BettingPanel.tsx` (`b391f335419d54a14e26f1821622bfc1410caa3b`).
+- [ ] GitHub Pages build/deployment and owner Android verification pending. Test: queue during flight, cancel before next round, leave queued until next waiting round, verify one server-accepted bet/one debit, test each slot independently, and confirm normal waiting-phase Bet/Auto Bet/Cash Out remain unchanged.
+- Safety boundary: no Supabase SQL/schema/data, Edge Functions, Project 1 wallet/ledger, Project 2 database, Universal Gaming Bridge, or unrelated frontend features changed.
