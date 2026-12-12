@@ -14,6 +14,8 @@ import { PROFILE_AVATARS, getProfileAvatarStorageKey, getProfileAvatarUrl } from
 import { GAMING_URL, GAMING_ANON_KEY } from '../../../../lib/aviatorAdmin';
 import { aviatorPlayerRequest } from '../../../../lib/aviatorPlayer';
 import type { BetSlotState, RoundHistoryItem, RoundPhase } from './aviator.types';
+import SpribeLoadingScreen from './SpribeLoadingScreen';
+import { clearAviatorGameCache, readAviatorGameCache, writeAviatorGameCache } from '../../../../lib/aviatorGameSessionCache';
 import './styles/aviator.css';
 
 const initialSlots: BetSlotState[] = [
@@ -41,6 +43,13 @@ export default function AviatorGame() {
   const [balance,setBalance]=useState<number|null>(null);
   const [balanceLoading,setBalanceLoading]=useState(true);
   const [currentRoundId,setCurrentRoundId]=useState<string|null>(null);
+  const currentRoundIdRef=useRef<string|null>(null);
+  const [preloadState,setPreloadState]=useState({balance:false,bets:false,round:false});
+  const [preloadError,setPreloadError]=useState(false);
+  const [gameVisible,setGameVisible]=useState(false);
+  const [cacheHydrated,setCacheHydrated]=useState(false);
+  const [sessionGeneration,setSessionGeneration]=useState(0);
+  const previousCacheUser=useRef<string|null|undefined>(undefined);
   const [betIds,setBetIds]=useState<Record<1|2,string|null>>({1:null,2:null});
   const [myBets,setMyBets]=useState<any[]>([]);
   const busySlots=useRef(new Set<number>());
@@ -63,12 +72,14 @@ export default function AviatorGame() {
   const roundNumber=useMemo(()=>roundNo||history.length+1,[roundNo,history.length]);
 
   const refreshBalance=useCallback(async()=>{
-    if(!account.userId){setBalance(null);setBalanceLoading(false);return;}
+    if(!account.userId){setBalance(null);setBalanceLoading(false);return true;}
     setBalanceLoading(true);
     const {data,error}=await aviatorPlayerRequest({action:'balance'});
-    if(!error&&Number.isFinite(Number(data?.balance)))setBalance(Number(data.balance));
+    const valid=!error&&Number.isFinite(Number(data?.balance));
+    if(valid)setBalance(Number(data.balance));
     else if(error)setEngineStatus(error.message);
     setBalanceLoading(false);
+    return valid;
   },[account.userId]);
 
   const appliedWalletChanges=useRef(new Set<string>());
@@ -79,11 +90,11 @@ export default function AviatorGame() {
   },[]);
 
   const loadMyBets=useCallback(async()=>{
-    if(!account.userId){setMyBets([]);setBetIds({1:null,2:null});return;}
+    if(!account.userId){setMyBets([]);setBetIds({1:null,2:null});return true;}
     const {data,error}=await aviatorPlayerRequest({action:'history'});
-    if(error||!Array.isArray(data?.bets))return;
+    if(error||!Array.isArray(data?.bets))return false;
     setMyBets(data.bets);
-    const activeForRound=data.bets.filter((bet:any)=>bet.round_id===currentRoundId&&['active','cashed_out'].includes(bet.status));
+    const activeForRound=data.bets.filter((bet:any)=>bet.round_id===currentRoundIdRef.current&&['active','cashed_out'].includes(bet.status));
     const nextIds:Record<1|2,string|null>={1:null,2:null};
     activeForRound.forEach((bet:any)=>{const slotNo=Number(bet.slot_no) as 1|2;if(slotNo===1||slotNo===2)nextIds[slotNo]=bet.id;});
     setBetIds(nextIds);
@@ -92,12 +103,56 @@ export default function AviatorGame() {
       if(!bet)return slot;
       return {...slot,amount:Number(bet.stake_bdt),status:bet.status==='cashed_out'?'cashed':phaseRef.current==='waiting'?'queued':phaseRef.current==='flying'?'active':'lost',cashoutAt:bet.cashout_multiplier==null?null:Number(bet.cashout_multiplier),payout:Number(bet.payout_bdt??0)};
     }));
-  },[account.userId,currentRoundId]);
+    return true;
+  },[account.userId]);
 
   const showToast=(message:string)=>{setToast(message);window.setTimeout(()=>setToast(''),3000);};
 
-  useEffect(()=>{void refreshBalance();},[refreshBalance]);
-  useEffect(()=>{void loadMyBets();},[loadMyBets]);
+  const runCriticalPreload=useCallback(async()=>{
+    setPreloadError(false);
+    setPreloadState({balance:false,bets:false,round:false});
+    const [balanceReady,betsReady]=await Promise.all([refreshBalance(),loadMyBets()]);
+    setPreloadState(current=>({...current,balance:balanceReady,bets:betsReady}));
+    setPreloadError(!balanceReady||!betsReady);
+  },[refreshBalance,loadMyBets,sessionGeneration]);
+
+  useEffect(()=>{
+    if(account.loading)return;
+    const cached=readAviatorGameCache(account.userId);
+    if(cached){
+      setBalance(cached.balance);
+      setHistory(cached.history);
+      setMyBets(cached.myBets);
+      setSlots(cached.slots);
+      setCurrentRoundId(cached.currentRoundId);
+      currentRoundIdRef.current=cached.currentRoundId;
+      setBalanceLoading(Boolean(account.userId));
+    }else{
+      setBalance(null);
+      setHistory(initialRoundHistory);
+      setMyBets([]);
+      setSlots(initialSlots);
+      setBetIds({1:null,2:null});
+      setCurrentRoundId(null);
+      currentRoundIdRef.current=null;
+      setBalanceLoading(Boolean(account.userId));
+    }
+    setCacheHydrated(true);
+  },[account.loading,account.userId]);
+
+  useEffect(()=>{
+    if(account.loading||!cacheHydrated)return;
+    if(previousCacheUser.current!==undefined&&previousCacheUser.current!==account.userId){
+      clearAviatorGameCache(previousCacheUser.current);
+    }
+    previousCacheUser.current=account.userId;
+    writeAviatorGameCache(account.userId,{balance,history,myBets,slots,currentRoundId});
+  },[account.loading,account.userId,cacheHydrated,balance,history,myBets,slots,currentRoundId]);
+
+  useEffect(()=>{
+    if(account.loading)return;
+    void runCriticalPreload();
+  },[account.loading,account.userId,runCriticalPreload]);
 
   useEffect(() => {
     if (!account.userId) { setAvatar(null); return; }
@@ -136,12 +191,13 @@ export default function AviatorGame() {
         return;
       }
       setEngineStatus('');
+      setPreloadState(current=>current.round?current:{...current,round:true});
       lastPhase=event.phase||'';
       if(event.round_no)setRoundNo(Number(event.round_no));
       if(event.server_seed_hash)setCurrentProof(event);
       if(event.phase==='waiting'){
         const incomingRoundId=event.round_id?String(event.round_id):null;
-        if(incomingRoundId)setCurrentRoundId(incomingRoundId);
+        if(incomingRoundId){currentRoundIdRef.current=incomingRoundId;setCurrentRoundId(incomingRoundId);}
         const nextSecond=Math.max(0,Math.min(8,Math.floor(Number(event.countdown??8))));
         const clock=countdownClock.current;
         const newRound=Boolean(incomingRoundId&&incomingRoundId!==clock.roundId);
@@ -162,7 +218,7 @@ export default function AviatorGame() {
           ?current.map(slot=>slot.status==='lost'||slot.status==='cashed'?{...slot,status:'ready',cashoutAt:null,payout:0}:slot)
           :current);
       }else if(event.phase==='flying'){
-        if(event.round_id)setCurrentRoundId(String(event.round_id));
+        if(event.round_id){currentRoundIdRef.current=String(event.round_id);setCurrentRoundId(String(event.round_id));}
         const elapsed=Number(event.flight_elapsed_ms||0);
         flightClock.current={elapsedMs:elapsed,receivedAt:performance.now()};
         phaseRef.current='flying';
@@ -255,21 +311,47 @@ export default function AviatorGame() {
     return ()=>window.clearInterval(timer);
   },[phase]);
 
-  // Always enter/reload the game at the top. Prevent mobile browser scroll
-  // restoration from reopening the page part-way down after a refresh.
+  // Keep normal vertical scrolling, but suppress browser pull-to-refresh and
+  // warn before a full-page reload while this game session is mounted.
   useLayoutEffect(() => {
     const previousRestoration = window.history.scrollRestoration;
     window.history.scrollRestoration = 'manual';
+    document.documentElement.classList.add('aviator-session-active');
+    document.body.classList.add('aviator-session-active');
 
     const resetScroll = () => window.scrollTo(0, 0);
+    const handlePageShow = (event: PageTransitionEvent) => {
+      resetScroll();
+      if(event.persisted){
+        setGameVisible(false);
+        void runCriticalPreload();
+        setSessionGeneration(value=>value+1);
+      }
+    };
+    const guardReload = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = '';
+    };
+    const blockReloadShortcut = (event: KeyboardEvent) => {
+      const key=event.key.toLowerCase();
+      if(key==='f5'||((event.ctrlKey||event.metaKey)&&key==='r')){
+        event.preventDefault();
+      }
+    };
     resetScroll();
-    window.addEventListener('pageshow', resetScroll);
+    window.addEventListener('pageshow',handlePageShow);
+    window.addEventListener('beforeunload',guardReload);
+    window.addEventListener('keydown',blockReloadShortcut);
 
     return () => {
-      window.removeEventListener('pageshow', resetScroll);
+      window.removeEventListener('pageshow',handlePageShow);
+      window.removeEventListener('beforeunload',guardReload);
+      window.removeEventListener('keydown',blockReloadShortcut);
+      document.documentElement.classList.remove('aviator-session-active');
+      document.body.classList.remove('aviator-session-active');
       window.history.scrollRestoration = previousRestoration;
     };
-  }, []);
+  }, [runCriticalPreload]);
 
   useEffect(()=>{
     if(!menu && !chatOpen && !roundHistoryOpen)return;
@@ -440,7 +522,16 @@ export default function AviatorGame() {
     }catch{setProofStatus('Verification unavailable in this browser.');}
   };
 
+  const criticalDataReady=!account.loading&&preloadState.balance&&preloadState.bets&&preloadState.round;
+  const loaderStatus=account.loading?'Verifying your secure account…'
+    :!preloadState.balance?'Synchronizing wallet balance…'
+    :!preloadState.bets?'Recovering your active bets…'
+    :!preloadState.round?(engineStatus||'Connecting to the live game round…')
+    :'Preparing your game session…';
+  const retryPreload=()=>{void runCriticalPreload();};
+
   return <main className={`aviator-page ${animationsEnabled?'':'animations-off'}`}>
+    {!gameVisible&&<SpribeLoadingScreen ready={criticalDataReady} status={loaderStatus} error={preloadError||Boolean(engineStatus)} onRetry={retryPreload} onComplete={()=>setGameVisible(true)}/>}
     <AviatorHeader balance={balance} balanceLoading={balanceLoading} signedIn={Boolean(account.userId)} menuOpen={menu} chatOpen={chatOpen} onMenu={()=>{setMenu(value=>!value);setMenuPage(null);setChatOpen(false);}} onChat={()=>{setChatOpen(true);setMenu(false);setMenuPage(null);}}/>
     {chatOpen&&<AviatorChat onClose={()=>setChatOpen(false)}/>}
     {roundHistoryOpen&&<div className="aviator-round-history-backdrop" onMouseDown={()=>setRoundHistoryOpen(false)}><section className="aviator-round-history-panel" role="dialog" aria-modal="true" aria-label="Round history" onMouseDown={event=>event.stopPropagation()}><header><span>Round History</span><button type="button" aria-label="Close round history" onClick={()=>setRoundHistoryOpen(false)}>×</button></header><div className="aviator-round-history-list">{history.map(item=><span className={item.multiplier<2?'is-low':item.multiplier<10?'is-medium':'is-high'} key={item.id}>{item.multiplier.toFixed(2)}x</span>)}</div></section></div>}
