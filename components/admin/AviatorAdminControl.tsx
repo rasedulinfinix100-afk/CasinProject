@@ -86,12 +86,14 @@ export default function AviatorAdminControl() {
   const save=async()=>{
     if(reason.trim().length<5){setError('Please enter a reason of at least 5 characters for the Admin audit.');return;}
     if(settings.min_bet_bdt<1||settings.max_bet_bdt<settings.min_bet_bdt||settings.max_bet_bdt>25000){setError('Bet limits must be between 1 and 25,000 BDT, and maximum must be at least minimum.');return;}
-    if(settings.maximum_win_bdt<settings.max_bet_bdt||settings.maximum_win_bdt>100000000||!Number.isFinite(settings.maximum_win_bdt)||Math.round(settings.maximum_win_bdt*100)!==settings.maximum_win_bdt*100){setError('Maximum Win must be at least the Maximum Bet, at most 100,000,000 BDT, with up to 2 decimals.');return;}\n    if(settings.min_crash_multiplier!==null&&(settings.min_crash_multiplier<1.01||settings.min_crash_multiplier>999.99)){setError('No-crash-through value must be between 1.01x and 999.99x, or cleared.');return;}
+    if(settings.maximum_win_bdt<settings.max_bet_bdt||settings.maximum_win_bdt>100000000||!Number.isFinite(settings.maximum_win_bdt)||Math.round(settings.maximum_win_bdt*100)!==settings.maximum_win_bdt*100){setError('Maximum Win must be at least the Maximum Bet, at most 100,000,000 BDT, with up to 2 decimals.');return;}
+    if(settings.min_crash_multiplier!==null&&(settings.min_crash_multiplier<1.01||settings.min_crash_multiplier>999.99)){setError('No-crash-through value must be between 1.01x and 999.99x, or cleared.');return;}
     setSaving(true);setError('');setNotice('');
     const payload={
       game_enabled:settings.game_enabled,maintenance_mode:settings.maintenance_mode,emergency_stop:settings.emergency_stop,
       min_bet_bdt:Number(settings.min_bet_bdt),max_bet_bdt:Number(settings.max_bet_bdt),
-      maximum_win_bdt:Number(settings.maximum_win_bdt),\n      min_crash_multiplier:settings.min_crash_multiplier===null?null:Number(settings.min_crash_multiplier),
+      maximum_win_bdt:Number(settings.maximum_win_bdt),
+      min_crash_multiplier:settings.min_crash_multiplier===null?null:Number(settings.min_crash_multiplier),
     };
     const {data,error}=await aviatorAdminRequest({action:'update',settings:payload,reason:reason.trim()});
     if(error||!data?.updated){setError(data?.error||error?.message||'Configuration was not saved.');setSaving(false);return;}
