@@ -483,7 +483,8 @@ export default function AviatorGame() {
     requestIds.current[id]=null;
     setBetIds(current=>({...current,[id]:data.bet.id}));
     applyWalletDelta('debit:'+String(data.bet.id),-Number(data.bet.stake_bdt??selected.amount));
-    const acceptedStatus=phaseRef.current==='waiting'?'queued':phaseRef.current==='flying'?'active':'lost';
+    const acceptedPhase=String(phaseRef.current);
+    const acceptedStatus=acceptedPhase==='waiting'?'queued':acceptedPhase==='flying'?'active':'lost';
     setSlots(current=>current.map(slot=>slot.id===id?{...slot,status:acceptedStatus}:slot));
     const cancelRequested=cancelAfterBetRef.current.delete(id);
     if(cancelRequested&&acceptedStatus==='queued'){
