@@ -3624,3 +3624,11 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - **Credential flow still needs owner clarification before implementation:** confirm whether the page-only username/password is an additional first gate followed by both Secret PINs (three credential values total), or whether the two PINs themselves are the complete page login. Do not choose or implement an interpretation without confirmation.
 - Store and verify every credential only server-side using protected salted password hashes; never return existing credentials or store plaintext in frontend/browser/GitHub/logs. The separate Edge Function must enforce feature state and authorization on every request, including direct API calls.
 - No code, SQL, database objects/data, secrets, Edge Functions, deployments, or existing logic have been changed. Documentation/planning only.
+
+
+### Owner decision confirmed — four-credential two-stage access (2026-12-13)
+- [x] Owner confirmed the exact access sequence: **Stage 1:** separate Admin-managed page-only Username + Password; **Stage 2:** Secret PIN 1 + Secret PIN 2. All four values are required, in that order, before the prepared next-round multiplier is shown.
+- [x] The page-only Username/Password is independent of player accounts and ordinary site login; it must never authenticate a user to the normal site or create a player account.
+- [x] Both PINs are separately managed and replaceable by Main Admin. No existing credential may be displayed or recovered in plaintext.
+- [ ] Implement the two-stage flow only through the dedicated new Project 2 Edge Function and isolated app/Aviator/Secure/MultiplierExposed/ route, after the remaining security/session decisions and explicit implementation approval.
+- Status remains planning/documentation only; no source code, SQL, database objects/data, secrets, Edge Functions, deployments or existing logic changed.
