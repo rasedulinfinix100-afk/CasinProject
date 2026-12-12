@@ -270,7 +270,15 @@ export default function AviatorGame() {
       client_request_id:requestIds.current[id],
     });
     if(error||!data?.bet){
-      if(error?.status!==undefined&&error.status>=400&&error.status<500&&error.status!==409)requestIds.current[id]=null;
+      // A terminal intent can never be replayed: discard only that proven-dead
+      // idempotency key so the next deliberate click creates a fresh request.
+      // Keep the key for recovery-pending, 409 conflicts, and network/5xx
+      // ambiguity so a possibly completed debit is never duplicated.
+      if(error?.code==='PREVIOUS_BET_REQUEST_TERMINAL'){
+        requestIds.current[id]=null;
+      }else if(error?.status!==undefined&&error.status>=400&&error.status<500&&error.status!==409){
+        requestIds.current[id]=null;
+      }
       showToast(error?.message||'Bet was not confirmed. Please retry.');
       setSlots(current=>current.map(slot=>slot.id===id?previousSlot:slot));
       setPendingActions(current=>({...current,[id]:null}));
