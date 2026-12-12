@@ -3408,3 +3408,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Active/queued Cash Out and Cancel states, pending-action behavior, callbacks, API requests, wallet and settlement logic are unchanged.
 - [x] Narrow UI-only change in `BetSlot.tsx` and `aviator.css`; no backend, database, Edge Function, or financial logic changed.
 - [ ] Verify GitHub Actions build/deployment and Android behavior during a live round; confirm tapping the visually normal Bet button does not place a bet.
+
+
+## Aviator action-state colors and subtle locked Bet shade — 2026-12-12
+
+- [x] During a flying round, visually shade the disabled normal Bet button with a subtle translucent black overlay; keep its text and green border legible and preserve the disabled state.
+- [x] Set Cancel fill to `#DB0F27` and border to `#FF2400`.
+- [x] Set Cash Out fill to `#FFBF00` and border to `#FFD700`.
+- [x] CSS-only change in `aviator.css`; no BetSlot state, click handler, disabled condition, callback, API, wallet, Bridge, Supabase function, database, or settlement logic changed.
+- [ ] Verify GitHub Actions deployment and visually check locked Bet, Cancel, and Cash Out on Android.
