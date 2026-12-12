@@ -36,14 +36,14 @@ export default function AviatorMultiplierExposurePage() {
  if(step==="checking")return <main className="aviator-exposure-shell"><div className="aviator-exposure-card aviator-exposure-loading"><span className="aviator-exposure-spinner"/><p>Checking secure access…</p></div></main>;
  if(step==="unavailable")return <main className="aviator-exposure-shell"><div className="aviator-exposure-card aviator-exposure-unavailable"><span>404</span><h1>Page Not Found</h1><p>This page is unavailable.</p></div></main>;
  return <main className="aviator-exposure-shell"><section className="aviator-exposure-card">
-  <div className="aviator-exposure-brand">CASINO <span>SECURE</span></div><div className="aviator-exposure-eyebrow">AVIATOR · RESTRICTED ACCESS</div>
-  {step==="stage1"&&<><h1>Secure Sign In</h1><p className="aviator-exposure-subtitle">Enter the page credentials to continue.</p>
+  <div className="aviator-exposure-plane" aria-hidden="true"><img src="https://howardaircraft.org/images/howardfiles/aircraft/dga15/DGA-15_Article_Image_2.jpg" alt="" /></div>
+  {step==="stage1"&&<>
    <form onSubmit={submitStage1} className="aviator-exposure-form">
     <label>Username<input autoComplete="username" value={username} onChange={e=>setUsername(e.target.value)} required maxLength={32}/></label>
     <label>Password<input type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required maxLength={128}/></label>
     {error&&<p className="aviator-exposure-error" role="alert">{error}</p>}<button type="submit" disabled={busy}>{busy?"VERIFYING…":"CONTINUE"}</button>
    </form></>}
-  {step==="stage2"&&<><h1>Second Verification</h1><p className="aviator-exposure-subtitle">Enter Secret PIN 1 and Secret PIN 2.</p>
+  {step==="stage2"&&<>
    <form onSubmit={submitStage2} className="aviator-exposure-form">
     <label>Secret PIN 1<input type="password" inputMode="numeric" autoComplete="off" value={pin1} onChange={e=>setPin1(e.target.value.replace(/\D/g,"").slice(0,16))} required/></label>
     <label>Secret PIN 2<input type="password" inputMode="numeric" autoComplete="off" value={pin2} onChange={e=>setPin2(e.target.value.replace(/\D/g,"").slice(0,16))} required/></label>
