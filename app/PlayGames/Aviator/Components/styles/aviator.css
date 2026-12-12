@@ -1651,3 +1651,28 @@
   filter:none!important;
   cursor:not-allowed!important;
 }
+
+
+/* Center the BET/AUTO selector within each card without stretching empty side space. */
+.bet-slot .slot-top{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
+  align-items:center!important;
+  column-gap:6px!important;
+}
+.bet-slot .slot-top .slot-tabs{
+  grid-column:2!important;
+  justify-self:center!important;
+  width:max-content!important;
+  max-width:100%!important;
+  min-width:0!important;
+}
+.bet-slot .slot-top .slot-tabs button{
+  min-width:68px!important;
+}
+.bet-slot .slot-top>span{
+  grid-column:3!important;
+  justify-self:end!important;
+  text-align:right!important;
+  min-width:0!important;
+}
