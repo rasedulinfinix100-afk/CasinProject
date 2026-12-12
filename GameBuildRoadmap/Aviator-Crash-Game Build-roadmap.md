@@ -1693,3 +1693,14 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Preserve the primary action button labels and behavior, per-slot processing states, server-authoritative bet/cancel/cashout requests, wallet settlement, and all round synchronization.
 - [ ] Verify the two bet slots visually on Android after the Pages deployment.
 - **Scope:** app/PlayGames/Aviator/Components/BetSlot.tsx and roadmap documentation only. No SQL, RPC, Supabase Edge Function, Universal Gaming Bridge, wallet, ledger, or financial data changed.
+
+
+## Aviator countdown synchronization refinement — 2026-12-12
+- [x] Confirmed the countdown progress bar was receiving 10 Hz server events while a 1-second CSS width transition was being restarted; this prevented the progress segment from completing smoothly.
+- [x] Drive the progress bar from a local monotonic `performance.now()` clock between server countdown-second changes, updating the visual progress at 20 Hz.
+- [x] Re-anchor progress when the server countdown second changes or a new round/phase begins; preserve the server-provided whole-second countdown label.
+- [x] Remove the competing CSS width transition so it cannot restart on each stream event.
+- [x] Keep server round phase and betting cutoff authoritative; the local clock controls display only and does not authorize bets or wallet operations.
+- [ ] Verify the GitHub Pages build and observe several real Android rounds for smooth progress, no frozen seconds, and no skipped countdown labels.
+- [ ] Engine-side transition delay remains separately identified: crash settlement and history/recovery work precede the crash stream closing; frontend reconnect waits 1.6 seconds and then reloads history/reconciles stale bets before ensuring the next round. No Engine/Edge Function change is included in this frontend-only authorization; request separate approval before changing it.
+- **Scope:** `AviatorGame.tsx`, `GameStage.tsx`, `styles/aviator.css`, and roadmap documentation only. No SQL, RPC, Supabase Edge Function, Universal Gaming Bridge, Wallet API, ledger, financial data, or game configuration changed.
