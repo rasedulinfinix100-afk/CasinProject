@@ -35,7 +35,7 @@ export default function AviatorMultiplierExposurePage() {
 
  if(step==="checking")return <main className="aviator-exposure-shell"><div className="aviator-exposure-card aviator-exposure-loading"><span className="aviator-exposure-spinner"/><p>Checking secure access…</p></div></main>;
  if(step==="unavailable")return <main className="aviator-exposure-shell"><div className="aviator-exposure-card aviator-exposure-unavailable"><span>404</span><h1>Page Not Found</h1><p>This page is unavailable.</p></div></main>;
- return <main className="aviator-exposure-shell"><section className="aviator-exposure-card">
+ return <main className={"aviator-exposure-shell"+(step==="result"?" aviator-exposure-shell-result":"")}><section className={"aviator-exposure-card"+(step==="result"?" aviator-exposure-result-page":"")}>
   <div className="aviator-exposure-plane" aria-hidden="true"><img src="https://howardaircraft.org/images/howardfiles/aircraft/dga15/DGA-15_Article_Image_2.jpg" alt="" /></div>
   {step==="stage1"&&<>
    <form onSubmit={submitStage1} className="aviator-exposure-form">
@@ -50,9 +50,10 @@ export default function AviatorMultiplierExposurePage() {
     {error&&<p className="aviator-exposure-error" role="alert">{error}</p>}<button type="submit" disabled={busy}>{busy?"VERIFYING…":"UNLOCK MULTIPLIER"}</button>
    </form><button className="aviator-exposure-back" type="button" onClick={()=>{setStage1Token("");setPassword("");setPin1("");setPin2("");setStep("stage1");setError("");}}>Back to first stage</button>
   </>}
-  {step==="result"&&<><div className="aviator-exposure-session"><span>SESSION REMAINING</span><strong>{formatTime(remaining)}</strong></div><h1>Next Round</h1>
+  {step==="result"&&<><div className="aviator-exposure-session"><span>SESSION REMAINING</span><strong>{formatTime(remaining)}</strong></div>
+   <h1 className="aviator-exposure-next-title">Next Round</h1>
    {busy&&<p className="aviator-exposure-subtitle">Reading prepared round…</p>}
-   {!busy&&round?.prepared&&<div className="aviator-exposure-result"><span>ROUND #{round.round_no}</span><strong>{String(round.multiplier)}<small>x</small></strong><em>PREPARED · WAITING</em></div>}
+   {!busy&&round?.prepared&&<div className="aviator-exposure-result"><span>ROUND #{round.round_no}</span><div className="aviator-exposure-multiplier-ring"><strong>{String(round.multiplier)}<small>x</small></strong></div><em>PREPARED · WAITING</em></div>}
    {!busy&&round&&!round.prepared&&<div className="aviator-exposure-not-ready"><strong>Next round not prepared</strong><span>Waiting for an eligible prepared round.</span></div>}
    {error&&<p className="aviator-exposure-error" role="alert">{error}</p>}
    <button type="button" onClick={()=>void refreshRound()} disabled={busy}>{busy?"CHECKING…":"REFRESH ROUND"}</button>
