@@ -3434,3 +3434,14 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Keep the BET/AUTO selector centered in the card header.
 - [x] CSS-only presentation change; no component state, tab behavior, betting controls, callbacks, API, wallet, or game logic changed.
 - [ ] Verify GitHub Actions deployment and Android card header appearance.
+
+
+## Aviator My Bet History modal UI — 2026-12-12
+
+- [x] Add a dedicated `MyBetHistoryModal.tsx` component and separate `MyBetHistoryModal.css` stylesheet.
+- [x] Change the game-menu **My Bet History** item to close the menu and open the dedicated history modal; support close button, backdrop click and Escape.
+- [x] Match the supplied reference layout: dark header, title and close control, Date / Bet BDT / X / Cash out BDT columns, rounded history rows, multiplier color bands and shield-check marker.
+- [x] Style server-confirmed `cashed_out` rows with green fill/border and show their recorded payout; non-cashed-out rows retain the dark style and no cash-out amount.
+- [x] Reuse the already-loaded `myBets` and recent round-history state only. For non-cashed-out bets, show the corresponding recent round multiplier when it is present; show a dash when that round is not in the currently retained recent-round list. No additional history API request or data mutation was introduced.
+- [x] Scope limited to Aviator frontend presentation and the menu-to-modal UI transition. No bet, cash-out, settlement, wallet, calculation, API, database, Edge Function, Project 1 or Project 2 logic was changed.
+- [ ] Verify the GitHub Pages build/deployment and visually test modal open/close, row coloring, date/amount columns and scrolling on Android. Do not mark the UI complete until the deployed result is checked.
