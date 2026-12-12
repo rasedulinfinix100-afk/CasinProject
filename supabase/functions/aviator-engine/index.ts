@@ -120,19 +120,23 @@ async function reconcileStaleLosses() {
 
 async function settleAutoCashouts(roundId: string) {
   if (!supabaseUrl || !serviceKey || !anonKey) return;
-  try {
-    await fetch(supabaseUrl + "/functions/v1/aviator-player-api", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "apikey": anonKey, "Authorization": "Bearer " + serviceKey },
-      body: JSON.stringify({ action: "settle_auto_cashouts", round_id: roundId }),
-    });
-  } catch {}
+  const delays = [250, 750, 1500, 3000, 5000];
+  for (let attempt = 0; attempt < delays.length; attempt++) {
+    try {
+      const response = await fetch(supabaseUrl + "/functions/v1/aviator-player-api", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "apikey": serviceKey, "Authorization": "Bearer " + serviceKey },
+        body: JSON.stringify({ action: "settle_auto_cashouts", round_id: roundId }),
+      });
+      const result = await response.json().catch(() => null);
+      if (response.ok && result && Number(result.failed ?? 0) === 0) return;
+    } catch {}
+    if (attempt < delays.length - 1) await sleep(delays[attempt]);
+  }
 }
 
 async function settleCrashedBets(roundId: string) {
   if (!supabaseUrl || !serviceKey || !anonKey) return;
-  // Retry transient wallet/Bridge failures with bounded backoff. Every retry
-  // uses the same per-bet idempotency key, so it cannot duplicate a settlement.
   const delays = [250, 750, 1500, 3000, 5000];
   for (let attempt = 0; attempt < delays.length; attempt++) {
     try {
@@ -140,15 +144,15 @@ async function settleCrashedBets(roundId: string) {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "apikey": anonKey,
+          "apikey": serviceKey,
           "Authorization": "Bearer " + serviceKey,
         },
         body: JSON.stringify({ action: "settle_crashed_round", round_id: roundId }),
       });
       const result = await response.json().catch(() => null);
-      if (response.ok && result &&
-          Number(result.failed ?? 0) === 0 &&
-          Number(result.auto_failed ?? 0) === 0) return;
+      const lossesComplete = Number(result?.failed ?? 0) === 0;
+      const autoCashoutsComplete = Number(result?.auto_failed ?? 0) === 0;
+      if (response.ok && result && lossesComplete && autoCashoutsComplete) return;
     } catch {}
     if (attempt < delays.length - 1) await sleep(delays[attempt]);
   }
@@ -227,7 +231,9 @@ Deno.serve(async (req: Request) => {
             proof_algorithm: recentHistory[0].proof_algorithm,
           } : null,
         });
-        await reconcileStaleLosses();
+        // Do not reconcile every historical crashed round on player stream startup.
+        // That serial backfill delayed the first live round and repeatedly invoked
+        // the internal settlement endpoint. Historical recovery is handled separately.
         let round = await ensureRound();
         if (!round) {
           send({ phase: "disabled", message: "Aviator is currently disabled or under maintenance." });
