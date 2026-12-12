@@ -19,9 +19,19 @@ export async function aviatorPlayerRequest(body: Record<string, unknown>) {
       body: JSON.stringify(body),
     });
     const result = await response.json().catch(() => ({}));
-    if (!response.ok) return { data: result, error: { message: result?.error || "Aviator request failed.", status: response.status } };
+    if (!response.ok) return {
+      data: result,
+      error: {
+        message: result?.message || result?.error || "Aviator request failed.",
+        code: typeof result?.error === "string" ? result.error : undefined,
+        status: response.status,
+      },
+    };
     return { data: result, error: null };
   } catch {
-    return { data: null, error: { message: "Aviator server is unavailable. Please retry." } };
+    // A transport failure is ambiguous: the server may have completed the
+    // wallet operation even though the response did not reach this browser.
+    // The caller must retain its idempotency key and reconcile before retrying.
+    return { data: null, error: { message: "Aviator server is unavailable. The request status is being kept safe; please retry shortly.", code: "NETWORK_OUTCOME_UNKNOWN" } };
   }
 }
