@@ -193,6 +193,25 @@ Deno.serve(async(req:Request)=>{
   const internal=bearer.length>0&&bearer===SERVICE_KEY;
   const action=String(body.action??"");
 
+  if(action==="settle_auto_cashouts") {
+    if(!internal) return reply({error:"INTERNAL_ONLY"},401);
+    if(!validUuid(body.round_id)) return reply({error:"INVALID_ROUND_ID"},400);
+    const {data:bets,error}=await db.from("aviator_bets")
+      .select("*").eq("round_id",body.round_id).eq("status","cashed_out")
+      .not("auto_cashout_multiplier","is",null).is("settlement_operation_id",null).limit(100);
+    if(error) return reply({error:"AUTO_CASHOUT_LOOKUP_FAILED"},503);
+    const s=await getSecrets(); let settled=0,failed=0;
+    for(const bet of (bets??[])) {
+      try {
+        const token=await decryptSession(bet.bridge_session_token_ciphertext,bet.bridge_session_token_iv);
+        const result=await settleCredit(bet,token,s.game_api_key,Number(bet.payout_bdt),"cashout");
+        if(result.status!=="succeeded") throw new Error("AUTO_CASHOUT_SETTLEMENT_PENDING");
+        settled++;
+      } catch { failed++; }
+    }
+    return reply({round_id:body.round_id,settled,failed});
+  }
+
   if(action==="settle_crashed_round") {
     if(!internal) return reply({error:"INTERNAL_ONLY"},401);
     if(!validUuid(body.round_id)) return reply({error:"INVALID_ROUND_ID"},400);
@@ -242,6 +261,9 @@ Deno.serve(async(req:Request)=>{
       const slotNo=Number(body.slot_no);
       const stake=Number(body.amount);
       const requestId=String(body.client_request_id??"");
+      const autoTarget=body.auto_cashout_multiplier==null?null:Number(body.auto_cashout_multiplier);
+      if(autoTarget!==null&&(!Number.isFinite(autoTarget)||autoTarget<1.01||autoTarget>1000000||Math.round(autoTarget*100)!==autoTarget*100))
+        return reply({error:"INVALID_AUTO_CASHOUT_TARGET"},400);
       if(!validUuid(roundId)||![1,2].includes(slotNo)||!validMoney(stake)||requestId.length<8||requestId.length>128)
         return reply({error:"INVALID_BET_INPUT"},400);
 
@@ -285,6 +307,10 @@ Deno.serve(async(req:Request)=>{
       }
       if(intent.round_id!==roundId||Number(intent.stake_bdt)!==stake||Number(intent.slot_no)!==slotNo)
         return reply({error:"CLIENT_REQUEST_ID_REUSED"},409);
+      const {error:autoTargetError}=await db.rpc("aviator_set_bet_auto_cashout_intent",{
+        p_player_user_id:user.id,p_client_request_id:requestId,p_auto_cashout_multiplier:autoTarget
+      });
+      if(autoTargetError) return reply({error:"AUTO_CASHOUT_TARGET_SAVE_FAILED"},503);
       const sessionToken=await decryptSession(intent.bridge_session_token_ciphertext,intent.bridge_session_token_iv);
       let debit:any;
       try {
