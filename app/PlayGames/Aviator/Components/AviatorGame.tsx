@@ -46,7 +46,6 @@ export default function AviatorGame() {
   const currentRoundIdRef=useRef<string|null>(null);
   const [preloadState,setPreloadState]=useState({balance:false,bets:false,round:false});
   const [preloadError,setPreloadError]=useState(false);
-  const [roundSyncFallback,setRoundSyncFallback]=useState(false);
   const [gameVisible,setGameVisible]=useState(false);
   const [cacheHydratedUser,setCacheHydratedUser]=useState<string|null|undefined>(undefined);
   const firstRoundSyncRef=useRef(false);
@@ -569,7 +568,7 @@ export default function AviatorGame() {
   const criticalDataReady=!account.loading&&preloadState.balance&&preloadState.round&&preloadState.bets;
   const loaderStatus=account.loading?'Verifying your secure account…'
     :!preloadState.balance?'Synchronizing wallet balance…'
-    :!preloadState.round?(engineStatus||'Connecting to the live game round…')
+    :!preloadState.round?'Connecting to the live game round…'
     :'Preparing your game session…';
   // Keep the branded intro on screen until wallet, authoritative round,
   // and the player's bet recovery/history have all completed. Retry wallet
@@ -579,6 +578,17 @@ export default function AviatorGame() {
     const timer=window.setTimeout(()=>{void runCriticalPreload();},5000);
     return ()=>window.clearTimeout(timer);
   },[account.loading,preloadState.balance,preloadError,runCriticalPreload]);
+
+  useEffect(()=>{
+    if(account.loading||!preloadState.round||preloadState.bets||!preloadError)return;
+    const timer=window.setTimeout(()=>{
+      void loadMyBets().then(ready=>{
+        setPreloadState(current=>({...current,bets:ready}));
+        setPreloadError(!ready);
+      });
+    },5000);
+    return ()=>window.clearTimeout(timer);
+  },[account.loading,preloadState.round,preloadState.bets,preloadError,loadMyBets]);
 
   const retryPreload=()=>{void runCriticalPreload();};
 
