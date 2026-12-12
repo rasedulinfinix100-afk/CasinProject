@@ -31,17 +31,27 @@ type Round = {
   config_snapshot: Record<string, unknown>; proof_algorithm: string;
 };
 
-async function crashPoint(serverSeed: string, clientSeed: string, nonce: number) {
+async function crashPoint(serverSeed: string, clientSeed: string, nonce: number, minCrash: number | null) {
+  const algorithm = minCrash === null ? "aviator-hmac-sha256-v1" : "aviator-hmac-sha256-min-v2";
   const key = await crypto.subtle.importKey(
     "raw", encoder.encode(serverSeed), { name: "HMAC", hash: "SHA-256" }, false, ["sign"],
   );
   const signature = await crypto.subtle.sign(
-    "HMAC", key, encoder.encode(clientSeed + ":" + nonce + ":aviator-hmac-sha256-v1"),
+    "HMAC", key, encoder.encode(clientSeed + ":" + nonce + ":" + algorithm),
   );
   const digest = hex(signature);
-  const sample = Number(BigInt("0x" + digest.slice(0, 13))) / 4503599627370496;
-  const base = Math.max(1, Math.min(1000, Math.floor(99 / (1 - sample)) / 100));
-  return Number(base.toFixed(2));
+  const sampleInteger = BigInt("0x" + digest.slice(0, 13));
+  const uniform = Number(sampleInteger) / 4503599627370496;
+  let sample = uniform;
+  if (minCrash !== null) {
+    const minimumCents = Math.round((minCrash + 0.01) * 100);
+    const lowerUniform = 1 - 99 / minimumCents;
+    sample = lowerUniform + (1 - lowerUniform) * uniform;
+  }
+  const raw = 99 / (1 - sample);
+  const minimumCents = minCrash === null ? 100 : Math.round((minCrash + 0.01) * 100);
+  const baseCents = Math.max(minimumCents, Math.min(100000, Math.floor(raw)));
+  return Number((baseCents / 100).toFixed(2));
 }
 
 async function readGameSettings() {
@@ -89,8 +99,8 @@ async function ensureRound(): Promise<Round|null> {
   const nonceBytes = new Uint32Array(1);
   crypto.getRandomValues(nonceBytes);
   const nonce = nonceBytes[0];
-  const base = await crashPoint(serverSeed, clientSeed, nonce);
-  const finalCrash = Number(Math.max(base, game.minCrash === null ? 1 : game.minCrash + 0.01).toFixed(2));
+  const base = await crashPoint(serverSeed, clientSeed, nonce, game.minCrash);
+  const finalCrash = base;
   const { data, error } = await db.rpc("aviator_create_round", {
     p_server_seed: serverSeed,
     p_server_seed_hash: await sha256(serverSeed),
