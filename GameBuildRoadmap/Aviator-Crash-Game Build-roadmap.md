@@ -1810,3 +1810,12 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Fixed Auto Cash Out multiplier editing by keeping a temporary text draft while typing, allowing the existing value to be cleared/replaced; on blur it validates and rounds to two decimals (minimum 1.01x).
 - [x] Enabling Auto Bet during an active waiting countdown now arms it for the next round rather than immediately placing a bet in the current round, leaving time to configure stake and multiplier.
 - [ ] GitHub Pages build and Android manual-entry validation pending.
+
+
+## Aviator settlement reliability correction — 2026-12-12
+- [x] Identify a critical completion-order bug in `aviator-player-api`: `settleCredit()` persisted `settlement_operation_id` before verifying Bridge `status === "succeeded"`, which could mark a pending operation as finalized and prevent retry.
+- [x] Correct `settleCredit()` to require a successful Bridge response and a non-empty operation ID before persisting settlement completion; pending/error responses remain retryable under the existing idempotency key.
+- [x] Increase crash settlement retries in `aviator-engine` to five bounded backoff attempts and require both loss and auto-cashout failure counts to be zero before considering the round's settlement pass complete.
+- [ ] Deploy the updated `aviator-player-api` and `aviator-engine` Edge Functions to Project 2. Deployment was attempted but blocked by the execution safety gate; deployed versions remain unchanged until deployment succeeds.
+- [ ] Verify deployment versions and confirm a newly placed test bet settles correctly through the Bridge. Do not alter historical active test bets as part of this fix.
+- Scope protection: no Project 1 schema, wallet, ledger, or financial data changes; no historical active test bet rows changed.
