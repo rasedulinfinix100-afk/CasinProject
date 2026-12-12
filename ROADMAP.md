@@ -3567,5 +3567,7 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] New version aviator-hmac-sha256-min-v2 domain-separates the HMAC input and maps the original uniform sample into the valid upper-tail interval. With Admin minimum M, the result is at least M + 0.01x and can naturally vary above it up to 1000x; the old v1 algorithm remains supported for historical proof verification and for rounds with no minimum configured.
 - [x] Each new round records its algorithm version and immutable rule snapshot. Existing/in-flight rounds and previously revealed seeds/results are not rewritten.
 - [x] Fairness verification supports both v1 and v2; the player-side independent verifier mirrors the same math. The UI discloses that the conditional minimum distribution does not retain the standard 1% house-edge claim.
-- [ ] Project 2 migration, Edge Function deployments, build verification and post-deploy proof checks pending.
+- [x] Applied Project 2 migration `20261212213929_aviator_minimum_crash_conditional_distribution_v2`; deployed `aviator-engine` ACTIVE v14 and `aviator-fairness-proof` ACTIVE v2. Live deployed source matches GitHub `main`.
+- [x] Offline distribution test across 100,000 samples per configured threshold (1.01x, 5x, 15x, 100x, 999.99x): every result respected the minimum and results varied above it except the mathematically capped 1000x boundary.
+- [ ] GitHub Pages build/deployment and first new-round live proof verification pending.
 - Safety scope: Project 2 Aviator crash calculation, round proof metadata, proof verification and corresponding fairness UI only. No Project 1 objects, wallet/ledger, Universal Gaming Bridge, bet placement, Cash Out, settlement or Maximum Win behavior changed.
