@@ -430,6 +430,7 @@ export default function AviatorGame() {
     const {data,error}=await aviatorPlayerRequest({
       action:'bet',round_id:currentRoundId,slot_no:id,amount:selected.amount,
       client_request_id:requestIds.current[id],
+      auto_cashout_multiplier:selected.autoCashOut?selected.autoCashOutAt:null,
     });
     if(data?.pending){
       cancelAfterBetRef.current.delete(id);
