@@ -5,6 +5,7 @@ import './styles/MyBetHistoryModal.css';
 
 type BetHistoryItem = {
   id: string;
+  round_id: string;
   round_no: number;
   stake_bdt: number | string;
   status: string;
@@ -17,6 +18,7 @@ type MyBetHistoryModalProps = {
   bets: BetHistoryItem[];
   rounds: RoundHistoryItem[];
   onClose: () => void;
+  onVerifyProof: (roundId: string, roundNo: number, multiplier: number | null) => void;
 };
 
 function formatDate(value: string) {
@@ -43,7 +45,7 @@ function ShieldCheck() {
   );
 }
 
-export default function MyBetHistoryModal({ bets, rounds, onClose }: MyBetHistoryModalProps) {
+export default function MyBetHistoryModal({ bets, rounds, onClose, onVerifyProof }: MyBetHistoryModalProps) {
   const roundMultipliers = new Map(rounds.map((round) => [Number(round.id), Number(round.multiplier)]));
 
   return (
@@ -95,7 +97,7 @@ export default function MyBetHistoryModal({ bets, rounds, onClose }: MyBetHistor
                     <strong className="my-bet-history-payout">
                       {cashedOut ? formatAmount(bet.payout_bdt) : ''}
                     </strong>
-                    <span className="my-bet-history-proof"><ShieldCheck /></span>
+                    <span className="my-bet-history-proof"><button type="button" onClick={() => onVerifyProof(bet.round_id, bet.round_no, hasMultiplier ? multiplier : null)} aria-label={'Verify fairness for round ' + bet.round_no}><ShieldCheck /></button></span>
                   </div>
                 );
               })}
