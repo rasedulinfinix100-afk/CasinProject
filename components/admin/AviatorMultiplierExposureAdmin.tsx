@@ -5,10 +5,10 @@ import { aviatorExposureRequest } from "../../lib/aviatorExposure";
 import "./AviatorMultiplierExposureAdmin.css";
 
 export default function AviatorMultiplierExposureAdmin() {
- const [enabled,setEnabled]=useState(false);const [hidden,setHidden]=useState(true);const [configured,setConfigured]=useState(false);
+ const [enabled,setEnabled]=useState(false);const [hidden,setHidden]=useState(true);const [configured,setConfigured]=useState(false);const [credentialsReady,setCredentialsReady]=useState(false);
  const [username,setUsername]=useState("");const [password,setPassword]=useState("");const [pin1,setPin1]=useState("");const [pin2,setPin2]=useState("");
  const [loading,setLoading]=useState(true);const [saving,setSaving]=useState(false);const [error,setError]=useState("");const [notice,setNotice]=useState("");
- const load=useCallback(async()=>{setLoading(true);setError("");const r=await aviatorExposureRequest({action:"admin_get"},true);if(r.error){setError(r.error.message);setLoading(false);return;}setEnabled(r.data.enabled===true);setHidden(r.data.hidden!==false);setConfigured(r.data.credentials_configured===true);setLoading(false);},[]);
+ const load=useCallback(async()=>{setLoading(true);setError("");const r=await aviatorExposureRequest({action:"admin_get"},true);if(r.error){setError(r.error.message);setLoading(false);return;}setEnabled(r.data.enabled===true);setHidden(r.data.hidden!==false);setConfigured(r.data.credentials_configured===true);setCredentialsReady(r.data.credentials_ready===true);setLoading(false);},[]);
  useEffect(()=>{void load();},[load]);
  const save=async()=>{if(saving)return;setSaving(true);setError("");setNotice("");const body:Record<string,unknown>={action:"admin_save",enabled,hidden};
   const nextUsername=username.trim();
@@ -16,8 +16,11 @@ export default function AviatorMultiplierExposureAdmin() {
   if(password&& (password.trim().length<12||password.trim().length>128)){setError("Password: enter 12–128 characters. Leading/trailing spaces are ignored.");setSaving(false);return;}
   if(pin1&&!/^\\d{8,16}$/.test(pin1)){setError("Secret PIN 1: enter 8–16 digits only.");setSaving(false);return;}
   if(pin2&&!/^\\d{8,16}$/.test(pin2)){setError("Secret PIN 2: enter 8–16 digits only.");setSaving(false);return;}
-  if(nextUsername)body.username=nextUsername;if(password)body.password=password;if(pin1)body.pin1=pin1;if(pin2)body.pin2=pin2;
-  if(!configured&&(!body.username||!body.password||!body.pin1||!body.pin2)){setError("Initial setup requires all four credentials.");setSaving(false);return;}
+  const secretCount=[password,pin1,pin2].filter(Boolean).length;
+  if(secretCount!==0&&secretCount!==3){setError("Password, Secret PIN 1 and Secret PIN 2 must always be set together.");setSaving(false);return;}
+  if(!configured&&(!nextUsername||secretCount!==3)){setError("Initial setup requires Username, Password and both PINs.");setSaving(false);return;}
+  if(configured&&!credentialsReady&&secretCount!==3){setError("This credential set has already been used. Set a new Password and both PINs to enable the next session.");setSaving(false);return;}
+  if(nextUsername)body.username=nextUsername;if(password)body.password=password.trim();if(pin1)body.pin1=pin1;if(pin2)body.pin2=pin2;
   const r=await aviatorExposureRequest(body,true);if(r.error){const field=String(r.data?.field||"");const fieldNames:Record<string,string>={username:"Username",password:"Password",pin1:"Secret PIN 1",pin2:"Secret PIN 2"};setError(field&&fieldNames[field]?fieldNames[field]+" format is invalid. Check the rules shown below.":r.error.message);setSaving(false);return;}
   setUsername("");setPassword("");setPin1("");setPin2("");setNotice("Saved. Credential values are not displayed or returned.");await load();setSaving(false);
  };
@@ -30,13 +33,14 @@ export default function AviatorMultiplierExposureAdmin() {
      <label className="aviator-exposure-admin-toggle"><span><b>Enable feature</b><small>Allow the separate page to authenticate and read the prepared waiting round.</small></span><input type="checkbox" checked={enabled} onChange={e=>setEnabled(e.target.checked)}/></label>
      <label className="aviator-exposure-admin-toggle"><span><b>Hide page (404 mode)</b><small>Immediately block page access and invalidate existing sessions.</small></span><input type="checkbox" checked={hidden} onChange={e=>setHidden(e.target.checked)}/></label>
      <div className="aviator-exposure-admin-state"><span>Credential setup</span><b>{configured?"Configured":"Not configured"}</b></div>
+     <div className="aviator-exposure-admin-state"><span>Next session credentials</span><b>{!configured?"Initial setup required":credentialsReady?"Ready — one session only":"Used — new Password and PINs required"}</b></div>
      <div className="aviator-exposure-admin-state"><span>Required session lifetime</span><b>10 minutes</b></div>
     </section>
-    <section className="aviator-exposure-admin-card"><h2>Page Credentials</h2><p>Leave a field blank to keep its current value. Existing values can never be viewed.</p>
-     <label>Page-only Username<input value={username} onChange={e=>setUsername(e.target.value)} autoComplete="off" maxLength={32} placeholder={configured?"Enter replacement username":"Set username"}/><small>4–32 English letters, numbers, dot (.), underscore (_) or hyphen (-).</small></label>
-     <label>Page-only Password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} autoComplete="new-password" maxLength={128} placeholder={configured?"Enter replacement password":"Set password"}/><small>12–128 characters. Leading/trailing spaces are ignored.</small></label>
-     <label>Secret PIN 1<input type="password" inputMode="numeric" value={pin1} onChange={e=>setPin1(e.target.value.replace(/\D/g,"").slice(0,16))} autoComplete="new-password" placeholder={configured?"Replace PIN 1":"Set PIN 1"}/><small>8–16 digits only.</small></label>
-     <label>Secret PIN 2<input type="password" inputMode="numeric" value={pin2} onChange={e=>setPin2(e.target.value.replace(/\D/g,"").slice(0,16))} autoComplete="new-password" placeholder={configured?"Replace PIN 2":"Set PIN 2"}/><small>8–16 digits only.</small></label>
+    <section className="aviator-exposure-admin-card"><h2>Page Credentials</h2><p>Username stays active until Main Admin changes it. Password and both PINs must be replaced together after every successful session; the same set cannot be reused for another session.</p>
+     <label>Page-only Username<input value={username} onChange={e=>setUsername(e.target.value)} autoComplete="off" maxLength={32} placeholder={configured?"Optional: change username":"Set username"}/><small>4–32 English letters, numbers, dot (.), underscore (_) or hyphen (-). Username remains valid until changed by Admin.</small></label>
+     <label>Page-only Password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} autoComplete="new-password" maxLength={128} placeholder={configured?"Set NEW password":"Set password"}/><small>Required together with both new PINs for every next session. 12–128 characters.</small></label>
+     <label>Secret PIN 1<input type="password" inputMode="numeric" value={pin1} onChange={e=>setPin1(e.target.value.replace(/\D/g,"").slice(0,16))} autoComplete="new-password" placeholder={configured?"Set NEW PIN 1":"Set PIN 1"}/><small>Must be newly set together with Password and PIN 2. 8–16 digits.</small></label>
+     <label>Secret PIN 2<input type="password" inputMode="numeric" value={pin2} onChange={e=>setPin2(e.target.value.replace(/\D/g,"").slice(0,16))} autoComplete="new-password" placeholder={configured?"Set NEW PIN 2":"Set PIN 2"}/><small>Must be newly set together with Password and PIN 1. 8–16 digits.</small></label>
     </section>
     <button className="aviator-exposure-admin-save" type="button" disabled={saving} onClick={()=>void save()}>{saving?"SAVING…":"SAVE SECURE SETTINGS"}</button>
    </>}
