@@ -3489,3 +3489,16 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Add dedicated note styling in MyBetHistoryModal.css.
 - [x] Frontend display-only change; no Project 1 or Project 2 database/table/function, Edge Function, game result generation, Bet/Cashout, Wallet, Bridge, or settlement logic changed.
 - [ ] Verify GitHub Actions build/deployment and confirm Android shows exactly the latest 20 entries with the note below them.
+
+
+## Aviator Maximum Win — implementation status (2026-12-13)
+- [x] Add server-side gross payout ceiling configuration with default BDT 100,000; validation requires the ceiling to be at least the configured maximum bet and no more than BDT 100,000,000, with two-decimal precision.
+- [x] Snapshot the configured ceiling into newly-created rounds; configuration changes do not rewrite existing or in-flight rounds.
+- [x] Enforce the cap in the database Auto Cashout processor for every active bet, including bets without a player-selected Auto Cashout target. A lower player-selected target takes precedence.
+- [x] Enforce the same cap in trusted-ingress Manual Cashout, preserving round-then-bet row locking, crash-boundary checks, idempotency and settlement claim reset behavior.
+- [x] Add the Maximum Win control and gross-payout explanation to the Project 2 Aviator Admin Panel; include the setting in admin API validation and audit payload.
+- [x] Apply Project 2 migration `aviator_maximum_win_gross_payout_v1`; deploy `aviator-admin-control` ACTIVE v11.
+- [x] Verify SECURITY DEFINER RPC execution remains limited to postgres/service_role; public, anon and authenticated do not have EXECUTE.
+- [x] Verify cap arithmetic for stakes ৳1, ৳1,000, ৳5,000, ৳10,000 and ৳25,000; all calculate a gross payout ceiling of ৳100,000 (multipliers 100000.00x, 100.00x, 20.00x, 10.00x and 4.00x respectively).
+- [ ] Complete full runtime integration tests against controlled test rounds and confirm frontend build/deployment before enabling/announcing production gameplay behavior. No real-money test bets were placed.
+- [ ] Ensure the exact migration SQL is committed in the repository before treating GitHub migration history as fully reproducible.
