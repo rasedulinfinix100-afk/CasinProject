@@ -203,7 +203,7 @@ Deno.serve(async(req:Request)=>{
     if(!validUuid(body.round_id)) return reply({error:"INVALID_ROUND_ID"},400);
     const {data:bets,error}=await db.from("aviator_bets")
       .select("*").eq("round_id",body.round_id).eq("status","cashed_out")
-      .not("auto_cashout_multiplier","is",null).is("settlement_operation_id",null).limit(100);
+      .is("settlement_operation_id",null).limit(100);
     if(error) return reply({error:"AUTO_CASHOUT_LOOKUP_FAILED"},503);
     const s=await getSecrets(); let settled=0,failed=0;
     for(const bet of (bets??[])) {
@@ -226,7 +226,7 @@ Deno.serve(async(req:Request)=>{
     if(autoProcessError) return reply({error:"AUTO_CASHOUT_PROCESS_FAILED"},503);
     const {data:autoBets,error:autoLookupError}=await db.from("aviator_bets")
       .select("*").eq("round_id",body.round_id).eq("status","cashed_out")
-      .not("auto_cashout_multiplier","is",null).is("settlement_operation_id",null).limit(100);
+      .is("settlement_operation_id",null).limit(100);
     if(autoLookupError) return reply({error:"AUTO_CASHOUT_LOOKUP_FAILED"},503);
     const s=await getSecrets(); let autoSettled=0,autoFailed=0;
     for(const bet of (autoBets??[])) {
