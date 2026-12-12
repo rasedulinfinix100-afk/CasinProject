@@ -1600,3 +1600,11 @@
 }
 
 .aviator-engine-status button{display:inline-flex;align-items:center;justify-content:center;margin:7px 0 0 8px;padding:5px 10px;border:1px solid #64748b;border-radius:6px;background:#151f31;color:#f5f7fc;font-size:9px;font-weight:800;cursor:pointer}
+
+/* Editable manual stake and Auto Cash Out target fields */
+.slot-amount-entry{min-width:0;display:flex;flex:1;flex-direction:column;align-items:center;gap:3px}
+.slot-amount-entry small{font-size:8px;color:#aab5c7;letter-spacing:.7px}
+.slot-amount-entry input{width:100%;max-width:104px;height:27px;padding:0 4px;border:1px solid #34445d;border-radius:6px;background:#111a29;color:#f5f7fc;text-align:center;font-size:15px;font-weight:800;outline:none}
+.slot-amount-entry input:focus,.auto-cashout-value:focus{border-color:#3563eb;box-shadow:0 0 0 2px #3563eb33}
+.slot-amount-entry input:disabled{opacity:.55}
+.auto-cashout-value{caret-color:#f5f7fc}
