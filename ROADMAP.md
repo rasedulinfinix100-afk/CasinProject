@@ -3615,3 +3615,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Complete threat-model and security review, then request explicit implementation authorization before any code, SQL, secret, Edge Function or deployment change.
 - [ ] Verify the endpoint never reveals a future multiplier before the corresponding authoritative waiting-round record exists, never returns a stale/current flying round as “next”, and always displays exactly the multiplier the engine later crashes at.
 - [ ] Verify wrong PIN, one correct/one wrong PIN, disabled feature, hidden/404 mode, expired grant, replayed grant, brute-force attempts, direct API calls, malformed payloads and concurrent requests fail safely.
+
+
+### Owner clarification — isolated page credentials and Main Admin management (2026-12-13)
+- The multiplier exposure feature itself must live only in the separate route `app/Aviator/Secure/MultiplierExposed/` and its own new Project 2 Edge Function. Do not implement the multiplier-display function inside the existing GitHub Main Admin page/file or modify existing game/Admin Edge Functions.
+- The Main Admin panel is the control point for this isolated feature only: enable/disable, hide/unhide as 404, replace Secret PIN 1 and Secret PIN 2, and manage a separate page-only username/password credential.
+- The page-only username/password must never be accepted by the site's ordinary player login and must not create or represent a player account. The exposure page does not use ordinary player login.
+- **Credential flow still needs owner clarification before implementation:** confirm whether the page-only username/password is an additional first gate followed by both Secret PINs (three credential values total), or whether the two PINs themselves are the complete page login. Do not choose or implement an interpretation without confirmation.
+- Store and verify every credential only server-side using protected salted password hashes; never return existing credentials or store plaintext in frontend/browser/GitHub/logs. The separate Edge Function must enforce feature state and authorization on every request, including direct API calls.
+- No code, SQL, database objects/data, secrets, Edge Functions, deployments, or existing logic have been changed. Documentation/planning only.
