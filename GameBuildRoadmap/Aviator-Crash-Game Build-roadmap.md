@@ -1942,3 +1942,42 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Offline distribution test across 100,000 samples per configured threshold (1.01x, 5x, 15x, 100x, 999.99x): every result respected the minimum and results varied above it except the mathematically capped 1000x boundary.
 - [ ] GitHub Pages build/deployment and first new-round live proof verification pending.
 - Safety scope: Project 2 Aviator crash calculation, round proof metadata, proof verification and corresponding fairness UI only. No Project 1 objects, wallet/ledger, Universal Gaming Bridge, bet placement, Cash Out, settlement or Maximum Win behavior changed.
+
+
+## Secure Next-Round Multiplier Exposure Page — planning only (2026-12-13)
+
+**Owner requirement:** a separate route, `app/Aviator/Secure/MultiplierExposed/`, where a visitor does not need the ordinary player login but must enter both Secret PIN 1 and Secret PIN 2 before seeing the exact server-prepared crash multiplier for the next round. The Main Admin must be able to enable/disable the feature, replace both PINs, and make the page unavailable/404.
+
+### Source inspection and feasibility
+- [x] Read the current Master Roadmap and this detailed Aviator roadmap on `main`.
+- [x] Inspect current `supabase/functions/aviator-engine/index.ts`: the existing `ensureRound()` calculates the crash point server-side before calling the existing `aviator_create_round` RPC. The returned `Round` record includes `crash_multiplier` while the round is in `waiting`.
+- [x] This provides a potential read-only source for a separate Edge Function: the exact already-prepared value on the existing Project 2 `aviator_rounds` waiting-round record. A second independent multiplier calculation is not allowed.
+- [ ] Verify live Project 2 state and timing for next-round creation after a crash before implementation. If no prepared waiting round exists, the new endpoint must report that it is not ready; it must not create or advance a round.
+
+### Required isolated implementation
+- [ ] Add a dedicated frontend page under `app/Aviator/Secure/MultiplierExposed/` and one separate Project 2 Edge Function for PIN verification, access-state management and read-only retrieval of the prepared next-round multiplier.
+- [ ] The new Edge Function must return only the round number, exact stored crash multiplier and waiting/prepared status for the next eligible waiting round.
+- [ ] The same stored value must later be used by the existing `aviator-engine`; the new function must not calculate, update, regenerate or reserve any game result.
+- [ ] The endpoint must not expose server seed, client seed, nonce, commitment secrets, player records, bet data, wallet/ledger details or other internal fields.
+- [ ] Existing `aviator-engine` (recorded ACTIVE v14), `aviator-player-api`, `aviator-admin-control`, `aviator-fairness-proof`, game UI/round logic, database RPCs, Universal Gaming Bridge and Project 1 Wallet/Ledger remain unchanged.
+- [ ] Do not put the multiplier display in the existing GitHub Admin page. Main Admin controls are management-only and must not display the upcoming result.
+
+### PIN gate, hidden mode and security
+- [ ] No normal player login is required. Both independent Secret PIN 1 and Secret PIN 2 are required for each new access session.
+- [ ] Store no plaintext PIN in frontend code, GitHub, browser storage, URL, returned config or logs. Use protected server-side salted password hashes; PINs can only be replaced, never retrieved in plaintext.
+- [ ] Successful verification returns a short-lived, narrowly scoped access grant. Every read revalidates the grant and current enabled/hidden state.
+- [ ] Apply rate limiting, progressive lockout, generic error messages, constant-time verification where applicable, no-store responses, payload validation and minimal security audit records. CORS/origin restrictions are defense-in-depth only; backend authorization is mandatory.
+- [ ] If disabled or hidden/404, the frontend route and every backend action must deny access; direct API/Edge Function calls must not bypass this.
+- [ ] The feature must fail closed on missing configuration, verification errors, expired grants or backend unavailability.
+
+### Main Admin management requirements
+- [ ] Main Admin can enable/disable the feature, independently replace both PINs and switch the page to hidden/404 mode.
+- [ ] Management actions must validate the existing Main Admin permission server-side through the approved game-admin access mechanism; no client-side admin flag is trusted.
+- [ ] The location of the management controls is not finalized: either add UI-only controls to the existing Aviator Control page while keeping its existing backend function unchanged, or create a separate Main Admin management page backed by the new Edge Function. Confirm before implementation.
+- [ ] Decide PIN format/length and the duration of a successful access grant before implementation.
+
+### Test and approval gates
+- [ ] Verify that only an already-prepared waiting round is exposed; never show a current flying/crashed round as the next round.
+- [ ] Verify the displayed multiplier exactly matches the later authoritative crash result for that same round.
+- [ ] Test each PIN independently, both PINs, incorrect combinations, disabled state, hidden/404 state, expired/replayed grants, brute-force throttling, direct API calls, malformed requests and concurrent attempts.
+- [ ] **Status: planning/documentation only.** No source code, SQL, database object/data, secret, Edge Function, deployment, game logic or existing Admin function was changed for this feature.
