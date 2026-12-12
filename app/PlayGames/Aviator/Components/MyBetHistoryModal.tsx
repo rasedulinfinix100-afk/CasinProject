@@ -47,6 +47,9 @@ function ShieldCheck() {
 
 export default function MyBetHistoryModal({ bets, rounds, onClose, onVerifyProof }: MyBetHistoryModalProps) {
   const roundMultipliers = new Map(rounds.map((round) => [Number(round.id), Number(round.multiplier)]));
+  const latestTwentyBets = [...bets]
+    .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
+    .slice(0, 20);
 
   return (
     <div className="my-bet-history-backdrop" onMouseDown={onClose}>
@@ -71,9 +74,9 @@ export default function MyBetHistoryModal({ bets, rounds, onClose, onVerifyProof
             <span />
           </div>
 
-          {bets.length ? (
+          {latestTwentyBets.length ? (
             <div className="my-bet-history-rows">
-              {bets.map((bet) => {
+              {latestTwentyBets.map((bet) => {
                 const cashedOut = bet.status === 'cashed_out';
                 const date = formatDate(bet.created_at);
                 const multiplier = cashedOut
@@ -102,6 +105,9 @@ export default function MyBetHistoryModal({ bets, rounds, onClose, onVerifyProof
                 );
               })}
             </div>
+            <p className="my-bet-history-fairness-note">
+              For transparency and easy verification, this page shows your 20 most recent bet results. Each available round proof can be checked independently. Older results are not shown in this view.
+            </p>
           ) : (
             <p className="my-bet-history-empty">No bets placed yet.</p>
           )}
