@@ -1885,3 +1885,11 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Fixed both selectors to process all cashed-out, unsettled rows. Added a bounded authenticated history-recovery pass for the current player's unsettled cashouts, reusing the encrypted session and idempotent `aviator:cashout:<bet-id>` Bridge operation.
 - [ ] Project 2 `aviator-player-api` deployment and live settlement verification remain blocked/pending. GitHub source commit `80faf4cd4b59b3e88b2b3f09c5e00b96387762b5`; do not mark wallet credit complete until Bridge journal and Project 1 wallet balance confirm it.
 - Safety boundary: no Project 1 schema/SQL/function/secret/data changes; no Universal Gaming Bridge changes; no manual wallet credit or direct balance mutation.
+
+
+## Auto Bet round guard and retry-loop correction — 2026-12-13
+- [x] Fix the skip-current-round marker so it remains active for the entire authoritative waiting round when Auto Bet is enabled during countdown. The following round becomes eligible.
+- [x] Add a per-slot/per-round attempted marker so React rerenders, a failed request, or a same-round refund cannot trigger repeated Auto Bet requests in that same round.
+- [x] Preserve independent Auto Bet behavior for Slot 1 and Slot 2 and retain the existing server-side wallet validation and Auto Cash Out request payload.
+- [x] Frontend-only source change: `AviatorGame.tsx`. No API, database, Edge Function, wallet, Bridge, or settlement behavior changed.
+- [ ] Confirm successful GitHub Actions build and Pages deployment, then verify on Android: pre-countdown enable, mid-countdown enable, both slots, insufficient balance/failure, and no duplicate debit.
