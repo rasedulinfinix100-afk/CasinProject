@@ -11,9 +11,14 @@ export default function AviatorMultiplierExposureAdmin() {
  const load=useCallback(async()=>{setLoading(true);setError("");const r=await aviatorExposureRequest({action:"admin_get"},true);if(r.error){setError(r.error.message);setLoading(false);return;}setEnabled(r.data.enabled===true);setHidden(r.data.hidden!==false);setConfigured(r.data.credentials_configured===true);setLoading(false);},[]);
  useEffect(()=>{void load();},[load]);
  const save=async()=>{if(saving)return;setSaving(true);setError("");setNotice("");const body:Record<string,unknown>={action:"admin_save",enabled,hidden};
-  if(username.trim())body.username=username.trim();if(password)body.password=password;if(pin1)body.pin1=pin1;if(pin2)body.pin2=pin2;
+  const nextUsername=username.trim();
+  if(nextUsername&&!/^[A-Za-z0-9._-]{4,32}$/.test(nextUsername)){setError("Username: use 4–32 English letters, numbers, dots, underscores or hyphens only.");setSaving(false);return;}
+  if(password&& (password.trim().length<12||password.trim().length>128)){setError("Password: enter 12–128 characters. Leading/trailing spaces are ignored.");setSaving(false);return;}
+  if(pin1&&!/^\\d{8,16}$/.test(pin1)){setError("Secret PIN 1: enter 8–16 digits only.");setSaving(false);return;}
+  if(pin2&&!/^\\d{8,16}$/.test(pin2)){setError("Secret PIN 2: enter 8–16 digits only.");setSaving(false);return;}
+  if(nextUsername)body.username=nextUsername;if(password)body.password=password;if(pin1)body.pin1=pin1;if(pin2)body.pin2=pin2;
   if(!configured&&(!body.username||!body.password||!body.pin1||!body.pin2)){setError("Initial setup requires all four credentials.");setSaving(false);return;}
-  const r=await aviatorExposureRequest(body,true);if(r.error){setError(r.error.message);setSaving(false);return;}
+  const r=await aviatorExposureRequest(body,true);if(r.error){const field=String(r.data?.field||"");const fieldNames:Record<string,string>={username:"Username",password:"Password",pin1:"Secret PIN 1",pin2:"Secret PIN 2"};setError(field&&fieldNames[field]?fieldNames[field]+" format is invalid. Check the rules shown below.":r.error.message);setSaving(false);return;}
   setUsername("");setPassword("");setPin1("");setPin2("");setNotice("Saved. Credential values are not displayed or returned.");await load();setSaving(false);
  };
  return <AdminShell title="Secure Multiplier Exposure" subtitle="Separate Project 2 access and page controls · Main Admin only" requireAviatorAdmin>
