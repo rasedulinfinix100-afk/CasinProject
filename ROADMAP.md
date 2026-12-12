@@ -3660,3 +3660,11 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Owner must set the initial four credentials in Main Admin → Secure Multiplier Access, then explicitly enable the feature and unhide the page. After each successful session, set a different new Password and two different new PINs to unlock the next session; Username can remain unchanged or be changed independently by Main Admin. No credential was created or disclosed by this implementation.
 - [ ] Owner Android/browser end-to-end verification remains pending: Main Admin settings save, first four-credential flow, single-use Password/PIN consumption, 10-minute active-session expiry, rejection of consumed credentials until Admin rotates all three, persistent/changeable Username, immediate disable/hide revocation, prepared and not-prepared round states, and equality with the later authoritative crash result.
 - **Strict scope:** no Project 1 schema, data, function, secret, configuration or deployment was changed. No existing Project 2 Edge Function, game logic, wallet, Bridge, bet, cashout or settlement function was modified.
+
+
+## Secure Multiplier Exposure Login — red/white visual refresh (2026-12-13)
+
+- [x] Updated only `components/aviator/AviatorMultiplierExposurePage.css` to match the owner's first uploaded reference image's bright red gradient, white outlined fields, white rounded primary action, and curved white lower section with a dark-red accent sweep.
+- [x] Preserved the two-stage Username/Password then PIN 1/PIN 2 authentication, session timer, multiplier display, error handling, and all backend behavior.
+- [x] Kept the page's existing secure Casino wording; did not copy the third-party “Aviator Predictor Pro” brand/logo from the reference.
+- [ ] GitHub Actions static build and Pages deployment verification pending.
