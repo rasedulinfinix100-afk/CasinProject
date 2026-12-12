@@ -1624,3 +1624,11 @@
   border:1px solid #b9ff9c!important;
   color:#fff!important;
 }
+
+
+/* During a flying round, show the normal Bet button face while keeping it non-interactive. */
+.bet-slot .slot-action.action-bet.round-bet-locked:disabled{
+  opacity:1!important;
+  filter:none!important;
+  cursor:not-allowed!important;
+}
