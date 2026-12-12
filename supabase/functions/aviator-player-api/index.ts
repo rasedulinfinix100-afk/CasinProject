@@ -183,6 +183,8 @@ async function settleCredit(bet:any,token:string,gameKey:string,amount:number,ki
 Deno.serve(async(req:Request)=>{
   if(req.method==="OPTIONS") return new Response("ok",{headers:cors});
   if(req.method!=="POST") return reply({error:"METHOD_NOT_ALLOWED"},405);
+  // Trusted timestamp captured at Edge ingress, before parsing/auth/database/Bridge work.
+  const requestReceivedAt=new Date().toISOString();
   if(!P2_URL||!P2_ANON||!SERVICE_KEY) return reply({error:"PLAYER_API_CONFIGURATION_UNAVAILABLE"},503);
   const body=await req.json().catch(()=>null);
   if(!body||typeof body!=="object"||Array.isArray(body)) return reply({error:"INVALID_JSON"},400);
@@ -326,7 +328,7 @@ Deno.serve(async(req:Request)=>{
       const betId=body.bet_id;
       if(!validUuid(betId)) return reply({error:"INVALID_BET_ID"},400);
       let bet=await loadBet(betId,user.id);
-      if(bet.status==="refunded"||bet.status==="lost") return reply({error:"BET_ALREADY_TERMINAL"},409);
+      if(bet.status==="refunded") return reply({error:"BET_ALREADY_TERMINAL"},409);
       if(action==="cancel") {
         if(bet.status!=="active") return reply({error:"BET_NOT_CANCELLABLE"},409);
         const {data:round}=await db.from("aviator_rounds").select("phase,betting_closes_at").eq("id",bet.round_id).maybeSingle();
@@ -342,8 +344,10 @@ Deno.serve(async(req:Request)=>{
         return reply({bet:{...bet,status:"refunded"},operation:refund});
       }
 
-      if(bet.status==="active") {
-        const {data:cashout,error:cashoutError}=await db.rpc("aviator_cashout_bet",{p_bet_id:bet.id,p_player_user_id:user.id});
+      if(bet.status==="active"||bet.status==="lost") {
+        const {data:cashout,error:cashoutError}=await db.rpc("aviator_cashout_bet_v2",{
+          p_bet_id:bet.id,p_player_user_id:user.id,p_server_received_at:requestReceivedAt
+        });
         if(cashoutError) {
           bet=await loadBet(bet.id,user.id);
           if(bet.status!=="cashed_out"||bet.settlement_operation_id) return reply({error:cashoutError.message==="ROUND_ALREADY_CRASHED"?"ROUND_ALREADY_CRASHED":"CASHOUT_REJECTED"},409);
