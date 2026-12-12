@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import './styles/spribe-loading.css';
 
 type Props = {
@@ -16,8 +16,6 @@ const MINIMUM_INTRO_MS = 2600;
 export default function SpribeLoadingScreen({ ready, status, error = false, onRetry, onComplete }: Props) {
   const startedAt = useRef(0);
   const completeRef = useRef(onComplete);
-  const [logoLoaded, setLogoLoaded] = useState(false);
-  const [planeLoaded, setPlaneLoaded] = useState(false);
 
   useEffect(() => {
     startedAt.current = performance.now();
@@ -28,26 +26,17 @@ export default function SpribeLoadingScreen({ ready, status, error = false, onRe
     completeRef.current = onComplete;
   }, [onComplete]);
 
+  // Images are decorative only. Never let a slow/hung image request prevent
+  // the game from opening after wallet + authoritative round readiness.
   useEffect(() => {
-    let active = true;
-    const plane = new Image();
-    plane.onload = () => { if (active) setPlaneLoaded(true); };
-    plane.onerror = () => { if (active) setPlaneLoaded(true); };
-    plane.src = '/CasinProject/images/aviator-plane.svg';
-    return () => { active = false; };
-  }, []);
-
-  useEffect(() => {
-    // Never expose a half-initialized game. Keep the intro animation running
-    // until all critical data is ready and the minimum branded intro has elapsed.
-    if (!ready || !logoLoaded || !planeLoaded) return;
+    if (!ready) return;
     const elapsed = performance.now() - startedAt.current;
     const timer = window.setTimeout(
       () => completeRef.current(),
       Math.max(0, MINIMUM_INTRO_MS - elapsed),
     );
     return () => window.clearTimeout(timer);
-  }, [ready, logoLoaded, planeLoaded]);
+  }, [ready]);
 
   return (
     <section className="spribe-loader" role="status" aria-live="polite" aria-label="Preparing Aviator game">
@@ -59,8 +48,6 @@ export default function SpribeLoadingScreen({ ready, status, error = false, onRe
             className="spribe-loader-logo"
             src="/CasinProject/images/aviator/spribe-powered-by.jpg"
             alt="Powered by SPRIBE — Insightful Entertainment"
-            onLoad={() => setLogoLoaded(true)}
-            onError={() => setLogoLoaded(true)}
           />
         </div>
         <div className="spribe-loader-progress" aria-hidden="true"><i /></div>
