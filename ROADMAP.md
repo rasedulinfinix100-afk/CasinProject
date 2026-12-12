@@ -3513,3 +3513,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Added authenticated, per-player bet-history settlement recovery for up to 20 unsettled cashouts; it uses the stored encrypted Bridge session and the existing idempotent `settleCredit` path. No direct wallet-table writes were added.
 - [ ] Deploy updated `aviator-player-api` to Project 2 and verify the affected bet receives exactly one successful settlement operation and Project 1 wallet credit. Deployment attempt was blocked by platform safety checks; source is committed but not live yet.
 - [ ] Recheck balance, Bridge journal, bet settlement fields and duplicate-operation absence after deployment. Project 1 schema/data and Universal Gaming Bridge were not modified.
+
+
+## Aviator Auto Bet round-guard correction — 2026-12-13
+
+- [x] Diagnosed the client Auto Bet guard: when Auto Bet was enabled during the waiting countdown, the current round was marked to skip, but the effect cleared that marker immediately. A later render during the same countdown could then submit a bet in the round that was meant to be skipped.
+- [x] Added a per-slot, per-authoritative-round attempt guard. Auto Bet now submits at most one request per slot per round, even if the slot returns to Ready after a failed request or same-round refund; this prevents repeated request loops and duplicate attempts.
+- [x] Keep the current countdown skipped for its full duration when Auto Bet is enabled mid-countdown; the next authoritative round is eligible.
+- [x] Frontend-only change in `app/PlayGames/Aviator/Components/AviatorGame.tsx`. No Project 1 objects, wallet/ledger data, Universal Gaming Bridge, Supabase schema, Edge Functions, or historical bets changed.
+- [ ] Verify GitHub Actions build/Pages deployment and run Android tests: enable during countdown (must wait until next round), enable before countdown (must bet once), two slots independently, and failed/insufficient-balance request (must not loop or duplicate).
