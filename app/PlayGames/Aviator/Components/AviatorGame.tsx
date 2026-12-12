@@ -275,6 +275,9 @@ export default function AviatorGame() {
       setSlots(current=>current.map(slot=>slot.id===id?previousSlot:slot));
       setPendingActions(current=>({...current,[id]:null}));
       busySlots.current.delete(id);
+      // History recovery reconciles the same reserved request without creating
+      // a second debit, including when the countdown has since closed.
+      void loadMyBets();
       return;
     }
     if(error||!data?.bet){
