@@ -22,7 +22,8 @@ const b64 = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes));
 const unb64 = (value: string) => Uint8Array.from(atob(value), c => c.charCodeAt(0));
 const hexBytes = (value: string) => Uint8Array.from(value.match(/.{2}/g) ?? [], x => parseInt(x,16));
 const validUuid = (value: unknown): value is string => typeof value === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
-const validMoney = (value: unknown) => typeof value === "number" && Number.isFinite(value) && value > 0 && value <= 25000 && Math.round(value*100)===value*100;
+const hasAtMostTwoDecimals = (value: number) => Number.isFinite(value) && Number(value.toFixed(2)) === value;
+const validMoney = (value: unknown) => typeof value === "number" && Number.isFinite(value) && value > 0 && value <= 25000 && hasAtMostTwoDecimals(value);
 const db = createClient(P2_URL, SERVICE_KEY, {auth:{persistSession:false,autoRefreshToken:false}});
 type Secrets = {game_api_key:string;session_encryption_key:string};
 let secretsCache: Secrets|null = null;
@@ -299,7 +300,7 @@ Deno.serve(async(req:Request)=>{
       const stake=Number(body.amount);
       const requestId=String(body.client_request_id??"");
       const autoTarget=body.auto_cashout_multiplier==null?null:Number(body.auto_cashout_multiplier);
-      if(autoTarget!==null&&(!Number.isFinite(autoTarget)||autoTarget<1.01||autoTarget>1000000||Math.round(autoTarget*100)!==autoTarget*100))
+      if(autoTarget!==null&&(!Number.isFinite(autoTarget)||autoTarget<1.01||autoTarget>1000000||!hasAtMostTwoDecimals(autoTarget)))
         return reply({error:"INVALID_AUTO_CASHOUT_TARGET"},400);
       if(!validUuid(roundId)||![1,2].includes(slotNo)||!validMoney(stake)||requestId.length<8||requestId.length>128)
         return reply({error:"INVALID_BET_INPUT"},400);
