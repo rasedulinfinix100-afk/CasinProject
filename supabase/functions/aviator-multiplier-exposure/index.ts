@@ -247,7 +247,7 @@ Deno.serve(async (req: Request) => {
     }, 200, origin);
   }
 
-  if (action !== "verify_stage1" && action !== "verify_stage2" && action !== "read_multiplier") {
+  if (action !== "page_status" && action !== "verify_stage1" && action !== "verify_stage2" && action !== "read_multiplier") {
     return reply({ error: "NOT_FOUND" }, 404, origin);
   }
 
@@ -255,6 +255,7 @@ Deno.serve(async (req: Request) => {
   try { config = await getConfig(); }
   catch { return reply({ error: "SERVICE_UNAVAILABLE" }, 503, origin); }
   if (!isAvailable(config)) return reply({ error: "NOT_FOUND" }, 404, origin);
+  if (action === "page_status") return reply({ available: true }, 200, origin);
 
   if (action === "verify_stage1") {
     if (typeof body.username !== "string" || typeof body.password !== "string" ||
