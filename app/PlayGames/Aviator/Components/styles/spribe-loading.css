@@ -4,7 +4,7 @@
 .spribe-loader-glow-two{right:-28%;bottom:-48%;background:#8b3155;opacity:.13}
 .spribe-loader-content{width:min(100%,760px);display:flex;flex-direction:column;align-items:center;gap:27px;animation:spribe-loader-enter .8s cubic-bezier(.2,.75,.25,1) both}
 .spribe-loader-brand{width:100%;display:grid;place-items:center;animation:spribe-loader-breathe 3s ease-in-out infinite}
-.spribe-loader-logo{display:block;width:min(100%,560px);height:auto;object-fit:contain;filter:drop-shadow(0 18px 34px #0008);user-select:none;-webkit-user-drag:none}
+.spribe-loader-logo{display:block;width:min(100%,420px);height:auto;object-fit:contain;filter:drop-shadow(0 18px 34px #0008);user-select:none;-webkit-user-drag:none}
 .spribe-loader-progress{position:relative;width:min(64%,330px);height:3px;overflow:hidden;border-radius:10px;background:#29364b}
 .spribe-loader-progress i{position:absolute;inset:0 auto 0 -42%;width:42%;border-radius:10px;background:linear-gradient(90deg,#3563eb,#f5f7fc,#3563eb);box-shadow:0 0 13px #3563eb;animation:spribe-loader-sweep 1.25s ease-in-out infinite}
 .spribe-loader-status{min-height:16px;margin:0;color:#aab5c7;font:600 10px/1.5 Manrope,Arial,sans-serif;letter-spacing:1.4px;text-align:center;text-transform:uppercase}
