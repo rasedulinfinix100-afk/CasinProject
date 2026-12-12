@@ -1583,3 +1583,17 @@
 /* Bet lifecycle: server-confirmation processing state */
 .slot-action.is-processing{cursor:wait;opacity:.82;filter:saturate(.75)}
 .slot-action.is-processing span{letter-spacing:.45px}
+
+/* Final Aviator action-state colors: keep lifecycle colors above legacy slot overrides. */
+.bet-slot .slot-action.action-cancel{
+  background:linear-gradient(180deg,#ef4655,#b92335)!important;
+  color:#fff!important;
+}
+.bet-slot .slot-action.action-cashout{
+  background:linear-gradient(180deg,#ffd34d,#f2a900)!important;
+  color:#241806!important;
+}
+.bet-slot .slot-action.action-bet{
+  background:linear-gradient(180deg,#1dbd78,#10945d)!important;
+  color:#fff!important;
+}
