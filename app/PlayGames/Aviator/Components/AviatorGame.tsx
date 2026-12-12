@@ -60,7 +60,6 @@ export default function AviatorGame() {
   const busySlots=useRef(new Set<number>());
   const cancelAfterBetRef=useRef(new Set<number>());
   const requestIds=useRef<Record<1|2,string|null>>({1:null,2:null});
-  const autoBetSkipRoundRef=useRef<Record<1|2,string|null>>({1:null,2:null});
   const autoBetAttemptedRoundRef=useRef<Record<1|2,string|null>>({1:null,2:null});
   const [tutorial,setTutorial]=useState(false);
   const [menu,setMenu]=useState(false);
@@ -508,7 +507,7 @@ export default function AviatorGame() {
     busySlots.current.delete(id);
   };
 
-  const toggleAutoBet=(id:1|2,enabled:boolean)=>{if(enabled&&phaseRef.current==='waiting'&&currentRoundIdRef.current)autoBetSkipRoundRef.current[id]=currentRoundIdRef.current;setSlots(current=>current.map(slot=>slot.id===id?{...slot,autoBet:enabled}:slot));};
+  const toggleAutoBet=(id:1|2,enabled:boolean)=>setSlots(current=>current.map(slot=>slot.id===id?{...slot,autoBet:enabled}:slot));
   const toggleAutoCashOut=(id:1|2,enabled:boolean)=>setSlots(current=>current.map(slot=>slot.id===id?{...slot,autoCashOut:enabled}:slot));
   const setAutoCashOutAt=(id:1|2,value:number)=>setSlots(current=>current.map(slot=>slot.id===id?{...slot,autoCashOutAt:value}:slot));
 
@@ -533,20 +532,18 @@ export default function AviatorGame() {
     setSlots(current=>current.map(slot=>slot.status==='queued'?{...slot,status:'active'}:slot));
   },[phase]);
 
-  // Auto Bet is evaluated once per slot per authoritative round.
-  // Enabling it during the countdown arms the NEXT round; keep that round
-  // skipped for the full countdown instead of clearing the guard on first render.
-  // A failed request or a same-round refund must not create a retry loop.
+  // Auto Bet joins the current authoritative round immediately while its
+  // betting countdown is still open. At zero, it waits for the next round.
+  // The per-slot/per-round marker prevents duplicate requests and retry loops.
   useEffect(()=>{
-    if(phase!=='waiting'||!account.userId||!currentRoundId)return;
+    if(phase!=='waiting'||countdown<=0||!account.userId||!currentRoundId)return;
     slots.forEach(slot=>{
       if(!slot.autoBet||slot.status!=='ready')return;
-      if(autoBetSkipRoundRef.current[slot.id]===currentRoundId)return;
       if(autoBetAttemptedRoundRef.current[slot.id]===currentRoundId)return;
       autoBetAttemptedRoundRef.current[slot.id]=currentRoundId;
       void placeBet(slot.id);
     });
-  },[phase,slots,account.userId,currentRoundId]);
+  },[phase,countdown,slots,account.userId,currentRoundId]);
 
   // Auto Cash Out exits an active slot as soon as its target multiplier is reached.
   useEffect(()=>{
