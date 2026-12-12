@@ -1,0 +1,35 @@
+.fairness-policy-backdrop{position:fixed;inset:0;z-index:145;display:flex;align-items:center;justify-content:center;padding:12px;background:#000d}
+.fairness-policy-modal{width:min(100%,980px);max-height:96dvh;display:flex;flex-direction:column;overflow:hidden;border:1px solid #303438;border-radius:20px;background:#191a1b;color:#f5f5f5;box-shadow:0 18px 60px #000b}
+.fairness-policy-header{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 22px;background:#292b2e;border-bottom:1px solid #393b3e}
+.fairness-policy-round-title{display:flex;align-items:center;gap:14px;min-width:0;font-size:clamp(20px,4.5vw,38px);white-space:nowrap}
+.fairness-policy-round-title strong{padding:5px 14px;border-radius:30px;background:#101418;color:#42a9ef;font-size:.82em}
+.fairness-policy-round-title time{font-size:.86em}
+.fairness-policy-header>button{width:44px;height:48px;flex:0 0 44px;border:0;background:transparent;color:#aab0b5;font-size:52px;font-weight:300;line-height:1;cursor:pointer}
+.fairness-policy-scroll{min-height:0;overflow:auto;padding:28px 5.5% 24px;overscroll-behavior:contain}
+.fairness-policy-section{margin:0 0 34px}
+.fairness-policy-section-heading{display:flex;align-items:center;gap:22px;margin:0 0 22px}
+.fairness-policy-icon{width:70px;flex:0 0 70px;text-align:center;color:#f2f2f2;font-size:54px;line-height:1}
+.fairness-policy-section-heading>div{display:flex;flex-direction:column;gap:3px}
+.fairness-policy-section-heading strong{font-size:clamp(22px,4vw,36px);font-weight:500}
+.fairness-policy-section-heading small{color:#85888b;font-size:clamp(17px,3.4vw,29px);line-height:1.2}
+.fairness-field-wrap{margin:0 0 14px;padding:22px 24px;border-radius:17px;background:#111213}
+.fairness-field-label{margin:0 0 7px;color:#888d91;font-size:13px}
+.fairness-field-value{display:flex;align-items:center;gap:10px;justify-content:space-between;min-width:0;font-size:clamp(17px,3.5vw,29px);line-height:1.35;overflow-wrap:anywhere}
+.fairness-field-value span{min-width:0;overflow-wrap:anywhere}
+.fairness-field-value button{flex:0 0 34px;width:34px;height:34px;border:0;border-radius:8px;background:#292b2e;color:#d7dadd;font-size:19px;cursor:pointer}
+.fairness-policy-meta{margin:12px 0 0 92px;color:#92979b;font-size:18px}
+.fairness-policy-meta strong{color:#f2f2f2}
+.fairness-policy-rule{margin:12px 0 16px;color:#b9bec2;font-size:15px;line-height:1.5}
+.fairness-policy-verification{display:flex;flex-direction:column;gap:8px;margin:28px 0 14px;padding:20px 22px;border:1px solid #4a4d50;border-radius:15px;background:#111213}
+.fairness-policy-verification strong{font-size:22px}
+.fairness-policy-verification span{font-size:16px}
+.fairness-policy-verification small{color:#9da2a6;font-size:13px}
+.fairness-policy-verification.is-valid strong{color:#6bc34c}
+.fairness-policy-verification.is-invalid strong{color:#f06b76}
+.fairness-policy-algorithm{color:#a2a6aa;font-size:14px;text-align:center}
+.fairness-policy-state{padding:70px 12px;text-align:center;color:#c3c6c8;font-size:19px}
+.fairness-policy-state.is-error{color:#f07880}
+.fairness-policy-footer{min-height:74px;display:flex;align-items:center;justify-content:center;gap:18px;padding:12px 20px;background:#292b2e;color:#92979c;font-size:clamp(16px,3vw,27px)}
+.fairness-policy-footer a{color:#e63b59;text-decoration:none}
+@media(max-width:640px){.fairness-policy-backdrop{padding:0}.fairness-policy-modal{width:100%;max-height:100dvh;border-radius:0}.fairness-policy-header{min-height:62px;padding:0 14px}.fairness-policy-round-title{gap:8px;font-size:clamp(17px,4.5vw,24px)}.fairness-policy-round-title strong{padding:4px 9px}.fairness-policy-header>button{font-size:44px}.fairness-policy-scroll{padding:22px 5% 18px}.fairness-policy-section{margin-bottom:27px}.fairness-policy-section-heading{gap:12px;margin-bottom:15px}.fairness-policy-icon{width:54px;flex-basis:54px;font-size:42px}.fairness-policy-section-heading strong{font-size:clamp(20px,5vw,26px)}.fairness-policy-section-heading small{font-size:clamp(14px,3.7vw,19px)}.fairness-field-wrap{margin-bottom:10px;padding:15px 14px;border-radius:13px}.fairness-field-value{font-size:clamp(15px,4vw,20px)}.fairness-policy-meta{margin-left:66px;font-size:15px}.fairness-policy-footer{min-height:62px;gap:8px;padding:10px;font-size:clamp(13px,3.5vw,17px)}.fairness-policy-verification{padding:15px}.fairness-policy-verification strong{font-size:18px}.fairness-policy-verification span{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.fairness-policy-backdrop{animation:none}}
