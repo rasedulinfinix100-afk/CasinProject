@@ -75,6 +75,7 @@ export default function MyBetHistoryModal({ bets, rounds, onClose, onVerifyProof
           </div>
 
           {latestTwentyBets.length ? (
+            <>
             <div className="my-bet-history-rows">
               {latestTwentyBets.map((bet) => {
                 const cashedOut = bet.status === 'cashed_out';
@@ -108,6 +109,7 @@ export default function MyBetHistoryModal({ bets, rounds, onClose, onVerifyProof
             <p className="my-bet-history-fairness-note">
               For transparency and easy verification, this page shows your 20 most recent bet results. Each available round proof can be checked independently. Older results are not shown in this view.
             </p>
+            </>
           ) : (
             <p className="my-bet-history-empty">No bets placed yet.</p>
           )}
