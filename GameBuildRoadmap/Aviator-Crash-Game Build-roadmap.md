@@ -1893,3 +1893,13 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Preserve independent Auto Bet behavior for Slot 1 and Slot 2 and retain the existing server-side wallet validation and Auto Cash Out request payload.
 - [x] Frontend-only source change: `AviatorGame.tsx`. No API, database, Edge Function, wallet, Bridge, or settlement behavior changed.
 - [ ] Confirm successful GitHub Actions build and Pages deployment, then verify on Android: pre-countdown enable, mid-countdown enable, both slots, insufficient balance/failure, and no duplicate debit.
+
+
+## Auto Bet decimal validation failure — root cause and correction (2026-12-13)
+- [x] Matched the owner-provided recording to Project 2 logs around 2026-12-12 20:58:41 UTC. The signed-in player's aviator-player-api request returned HTTP 400 (request body 180 bytes); no bet intent, bet row, Bridge debit operation or Project 1 wallet-ledger row was created in the corresponding test window.
+- [x] Root cause in supabase/functions/aviator-player-api/index.ts: Math.round(autoTarget*100)!==autoTarget*100 used strict floating-point equality. For the UI's valid 1.10 Auto Cash Out value, JavaScript's binary representation makes 1.1*100 slightly greater than 110, so the API rejected the request before reservation/debit. The same defect could reject valid fractional BDT stakes.
+- [x] Added hasAtMostTwoDecimals(value) using Number(value.toFixed(2)) === value; applied it to both stake and Auto Cash Out validation.
+- [x] Deployed Project 2 aviator-player-api ACTIVE v12; GitHub source commit adad77c24db4e86e6b588963595b09477abce794, blob 4da0a4a9869672576f1f5bfb184a9ff752b71572.
+- [x] Frontend bet failure path now displays the API rejection message / explicit no-charge fallback rather than failing silently; commit 7e6f9917608ba2231d9be5d6416a8a93de402431.
+- [ ] Verify GitHub Pages build/deployment and owner Android test: enable Auto Bet before a new round with Auto Cash Out 1.10x; confirm one accepted bet, one debit, visible Cancel/active state, then correct cashout or loss settlement. Do not create test bets without the owner's deliberate live test.
+- Safety: Project 1, Project 2 database schema/data, Universal Gaming Bridge and wallet/ledger were not changed by this correction. The rejected attempt had no financial operation to recover.
