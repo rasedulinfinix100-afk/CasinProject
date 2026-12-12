@@ -46,14 +46,20 @@ function fromHex(value: string) {
 async function sha256(value: string) {
   return hex(new Uint8Array(await crypto.subtle.digest("SHA-256", encoder.encode(value))));
 }
+async function fingerprint(value: string) {
+  const key = await crypto.subtle.importKey(
+    "raw", encoder.encode(SERVICE_KEY), { name: "HMAC", hash: "SHA-256" }, false, ["sign"],
+  );
+  return hex(new Uint8Array(await crypto.subtle.sign("HMAC", key, encoder.encode(value))));
+}
 async function sourceFingerprint(req: Request) {
   const raw = req.headers.get("cf-connecting-ip") ||
     req.headers.get("x-real-ip") ||
     (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "unknown";
-  const key = await crypto.subtle.importKey(
-    "raw", encoder.encode(SERVICE_KEY), { name: "HMAC", hash: "SHA-256" }, false, ["sign"],
-  );
-  return hex(new Uint8Array(await crypto.subtle.sign("HMAC", key, encoder.encode(raw))));
+  return fingerprint("source:" + raw);
+}
+async function globalFingerprint() {
+  return fingerprint("global:aviator-multiplier-exposure");
 }
 async function credentialHash(value: string) {
   const salt = crypto.getRandomValues(new Uint8Array(16));
@@ -116,8 +122,10 @@ async function requireMainAdmin(req: Request) {
     return null;
   }
 }
-async function consumeAttempt(sourceHash: string) {
-  const { data, error } = await db.rpc("aviator_exposure_consume_attempt", { p_source_hash: sourceHash });
+async function consumeAttempt(sourceHash: string, maxAttempts: number) {
+  const { data, error } = await db.rpc("aviator_exposure_consume_attempt", {
+    p_source_hash: sourceHash, p_max_attempts: maxAttempts,
+  });
   if (error || !data) throw new Error("RATE_LIMIT_UNAVAILABLE");
   return data.allowed === true;
 }
@@ -263,8 +271,10 @@ Deno.serve(async (req: Request) => {
     }
     const sourceHash = await sourceFingerprint(req);
     let allowed = false;
-    try { allowed = await consumeAttempt(sourceHash); }
-    catch { return reply({ error: "SERVICE_UNAVAILABLE" }, 503, origin); }
+    try {
+      allowed = await consumeAttempt(sourceHash, 10);
+      if (allowed) allowed = await consumeAttempt(await globalFingerprint(), 100);
+    } catch { return reply({ error: "SERVICE_UNAVAILABLE" }, 503, origin); }
     if (!allowed) return reply({ error: "TOO_MANY_ATTEMPTS" }, 429, origin);
 
     const username = body.username.trim().toLowerCase();
@@ -299,8 +309,10 @@ Deno.serve(async (req: Request) => {
       .maybeSingle();
     if (claimError || !claimedStage1) return reply({ error: "ACCESS_SEQUENCE_EXPIRED" }, 401, origin);
     let allowed = false;
-    try { allowed = await consumeAttempt(sourceHash); }
-    catch { return reply({ error: "SERVICE_UNAVAILABLE" }, 503, origin); }
+    try {
+      allowed = await consumeAttempt(sourceHash, 10);
+      if (allowed) allowed = await consumeAttempt(await globalFingerprint(), 100);
+    } catch { return reply({ error: "SERVICE_UNAVAILABLE" }, 503, origin); }
     if (!allowed) return reply({ error: "TOO_MANY_ATTEMPTS" }, 429, origin);
 
     const [pin1Ok, pin2Ok] = await Promise.all([
