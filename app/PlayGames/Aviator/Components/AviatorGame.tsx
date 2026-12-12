@@ -112,6 +112,8 @@ export default function AviatorGame() {
 
   const runCriticalPreload=useCallback(async()=>{
     setPreloadError(false);
+    setRoundSyncFallback(false);
+    setEngineStatus('');
     firstRoundSyncRef.current=false;
     setPreloadState({balance:false,bets:false,round:false});
     const balanceReady=await refreshBalance();
