@@ -165,6 +165,23 @@ async function recoverIntents(userId:string,s:Secrets) {
   return {resolved,unresolved};
 }
 
+async function recoverCashoutSettlements(userId:string,s:Secrets) {
+  const {data:bets,error}=await db.from("aviator_bets").select("*")
+    .eq("player_user_id",userId).eq("status","cashed_out")
+    .is("settlement_operation_id",null).order("cashed_out_at",{ascending:true}).limit(20);
+  if(error) return {settled:0,unresolved:1};
+  let settled=0,unresolved=0;
+  for(const bet of (bets??[])) {
+    try {
+      if(!bet.debit_operation_id||!bet.bridge_session_token_ciphertext||!bet.bridge_session_token_iv)
+        throw new Error("CASHOUT_SETTLEMENT_CONTEXT_MISSING");
+      const token=await decryptSession(bet.bridge_session_token_ciphertext,bet.bridge_session_token_iv);
+      await settleCredit(bet,token,s.game_api_key,Number(bet.payout_bdt),"cashout");
+      settled++;
+    } catch { unresolved++; }
+  }
+  return {settled,unresolved};
+}
 async function settleCredit(bet:any,token:string,gameKey:string,amount:number,kind:"cashout"|"loss") {
   const idempotencyKey="aviator:"+kind+":"+bet.id;
   const data=await bridgeCall("settlement_credit",gameKey,token,{
@@ -269,11 +286,12 @@ Deno.serve(async(req:Request)=>{
     if(action==="history") {
       const s=await getSecrets();
       const recovery=await recoverIntents(user.id,s);
+      const settlementRecovery=await recoverCashoutSettlements(user.id,s);
       const {data,error}=await db.from("aviator_bets")
         .select("id,round_id,round_no,slot_no,stake_bdt,status,cashout_multiplier,payout_bdt,created_at,cashed_out_at,settled_at")
         .eq("player_user_id",user.id).order("created_at",{ascending:false}).limit(100);
       if(error) return reply({error:"BET_HISTORY_UNAVAILABLE"},503);
-      return reply({bets:data??[],recovery_pending:recovery.unresolved>0});
+      return reply({bets:data??[],recovery_pending:recovery.unresolved>0||settlementRecovery.unresolved>0,settlements_recovered:settlementRecovery.settled});
     }
     if(action==="bet") {
       const roundId=body.round_id;
