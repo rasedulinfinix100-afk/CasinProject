@@ -77,7 +77,8 @@ export default function MyBetHistoryModal({ bets, rounds, onClose }: MyBetHistor
                 const multiplier = cashedOut
                   ? Number(bet.cashout_multiplier)
                   : roundMultipliers.get(Number(bet.round_no));
-                const multiplierClass = !Number.isFinite(multiplier)
+                const hasMultiplier = typeof multiplier === 'number' && Number.isFinite(multiplier);
+                const multiplierClass = !hasMultiplier
                   ? ''
                   : multiplier < 2 ? 'is-low' : multiplier < 10 ? 'is-medium' : 'is-high';
 
@@ -89,7 +90,7 @@ export default function MyBetHistoryModal({ bets, rounds, onClose }: MyBetHistor
                     </span>
                     <strong className="my-bet-history-amount">{formatAmount(bet.stake_bdt)}</strong>
                     <span className="my-bet-history-multiplier">
-                      <strong className={multiplierClass}>{Number.isFinite(multiplier) ? `${multiplier.toFixed(2)}x` : '—'}</strong>
+                      <strong className={multiplierClass}>{hasMultiplier ? `${multiplier.toFixed(2)}x` : '—'}</strong>
                     </span>
                     <strong className="my-bet-history-payout">
                       {cashedOut ? formatAmount(bet.payout_bdt) : ''}
