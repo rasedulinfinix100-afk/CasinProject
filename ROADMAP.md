@@ -3389,3 +3389,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Preserve the previously requested dark charcoal border `#292b2e` for Cancel and Cash Out.
 - [x] CSS-only override in `app/PlayGames/Aviator/Components/styles/aviator.css`; no button lifecycle, state, callback, amount, API, wallet, Bridge, Supabase function, database, or financial logic changed.
 - [ ] Verify GitHub Actions deployment and visually confirm on Android.
+
+
+## Aviator Cash Out pending-label simplification — 2026-12-12
+
+- [x] Remove the temporary `CASHING OUT @ <multiplier>x...` label and its click-time multiplier state from `BetSlot.tsx`.
+- [x] Keep the existing Cash Out button label visible while the request is pending; suppress the extra processing visual for cash-out only.
+- [x] Preserve the existing `onCashout` callback, pending-action lock/disable behavior, server settlement, payout display, and authoritative result/round state transitions.
+- [x] UI-only component change; no API, wallet, Bridge, Supabase function, database, bet amount, or settlement logic changed.
+- [ ] Verify GitHub Actions build/deployment and Android Cash Out success/failure display.
