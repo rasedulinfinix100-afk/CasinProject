@@ -3445,3 +3445,11 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Reuse the already-loaded `myBets` and recent round-history state only. For non-cashed-out bets, show the corresponding recent round multiplier when it is present; show a dash when that round is not in the currently retained recent-round list. No additional history API request or data mutation was introduced.
 - [x] Scope limited to Aviator frontend presentation and the menu-to-modal UI transition. No bet, cash-out, settlement, wallet, calculation, API, database, Edge Function, Project 1 or Project 2 logic was changed.
 - [ ] Verify the GitHub Pages build/deployment and visually test modal open/close, row coloring, date/amount columns and scrolling on Android. Do not mark the UI complete until the deployed result is checked.
+
+
+## Aviator My Bet History mobile result row sizing — 2026-12-12
+
+- [x] Reduced the mobile result-row minimum height from 68px to 48px (approximately 29.4%, matching the requested 30% reduction).
+- [x] Reduced the mobile multiplier badge vertical padding from 8px to 5px so the badge does not force the row to remain tall.
+- [x] Kept row content, values, colors, status display, data source and all game/API/financial logic unchanged.
+- [ ] Verify the updated row density on the deployed Android screen.
