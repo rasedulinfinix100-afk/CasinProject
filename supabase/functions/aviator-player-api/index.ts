@@ -166,16 +166,17 @@ async function recoverIntents(userId:string,s:Secrets) {
 }
 
 async function settleCredit(bet:any,token:string,gameKey:string,amount:number,kind:"cashout"|"loss") {
+  const idempotencyKey="aviator:"+kind+":"+bet.id;
   const data=await bridgeCall("settlement_credit",gameKey,token,{
     amount:amount.toFixed(2),
-    idempotency_key:"aviator:"+kind+":"+bet.id,
-    external_event_id:"aviator:"+kind+":"+bet.id,
+    idempotency_key:idempotencyKey,
+    external_event_id:idempotencyKey,
     related_operation_id:bet.debit_operation_id,
   });
-  // A pending Bridge operation is NOT a completed settlement. Keep the bet
-  // eligible for a later idempotent retry; never persist its operation id here.
-  if(data?.status!=="succeeded"||!data?.operation_id)
-    throw new Error("BET_SETTLEMENT_PENDING");
+  // Only an explicitly succeeded Bridge operation with a durable operation ID
+  // may finalize this bet. Pending/failed responses remain retryable.
+  if(data?.status!=="succeeded"||typeof data?.operation_id!=="string"||!data.operation_id.trim())
+    throw new Error("BET_SETTLEMENT_NOT_CONFIRMED");
   const {error}=await db.from("aviator_bets").update({
     settlement_operation_id:data.operation_id,
     settled_at:new Date().toISOString(),
@@ -252,7 +253,7 @@ Deno.serve(async(req:Request)=>{
         failed++;
       }
     }
-    return reply({round_id:body.round_id,claimed:(bets??[]).length,settled,failed});
+    return reply({round_id:body.round_id,claimed:(bets??[]).length,auto_settled:autoSettled,auto_failed:autoFailed,settled,failed});
   }
 
   if(internal) return reply({error:"UNKNOWN_INTERNAL_ACTION"},400);
