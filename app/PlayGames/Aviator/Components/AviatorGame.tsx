@@ -534,11 +534,12 @@ export default function AviatorGame() {
     }catch{setProofStatus('Verification unavailable in this browser.');}
   };
 
-  const criticalDataReady=!account.loading&&preloadState.balance&&preloadState.bets&&preloadState.round;
+  const criticalDataReady=!account.loading&&preloadState.balance&&preloadState.bets&&preloadState.round&&audio.assetsReady;
   const loaderStatus=account.loading?'Verifying your secure account…'
     :!preloadState.balance?'Synchronizing wallet balance…'
     :!preloadState.round?(engineStatus||'Connecting to the live game round…')
     :!preloadState.bets?'Recovering your active bets…'
+    :!audio.assetsReady?'Loading game audio…'
     :'Preparing your game session…';
   const retryPreload=()=>{void runCriticalPreload();};
 
