@@ -9,6 +9,7 @@ import BetsFeed from './BetsFeed';
 import GameTutorial from './GameTutorial';
 import AviatorChat from './AviatorChat';
 import MyBetHistoryModal from './MyBetHistoryModal';
+import FairnessPolicyModal from './FairnessPolicyModal';
 import { useAviatorAudio } from './useAviatorAudio';
 import { useAccountState } from '../../../../lib/useAccountState';
 import { PROFILE_AVATARS, getProfileAvatarStorageKey, getProfileAvatarUrl } from '../../../../lib/profileAvatars';
@@ -42,6 +43,7 @@ export default function AviatorGame() {
   const [history,setHistory]=useState<RoundHistoryItem[]>(initialRoundHistory);
   const [roundHistoryOpen,setRoundHistoryOpen]=useState(false);
   const [myBetHistoryOpen,setMyBetHistoryOpen]=useState(false);
+  const [fairnessRound,setFairnessRound]=useState<{roundId:string;roundNo:number;multiplier:number|null}|null>(null);
   const [balance,setBalance]=useState<number|null>(null);
   const [balanceLoading,setBalanceLoading]=useState(true);
   const [currentRoundId,setCurrentRoundId]=useState<string|null>(null);
@@ -619,7 +621,8 @@ export default function AviatorGame() {
   return <main className={`aviator-page ${animationsEnabled?'':'animations-off'}`}>
     <AviatorHeader balance={balance} balanceLoading={balanceLoading} signedIn={Boolean(account.userId)} menuOpen={menu} chatOpen={chatOpen} onMenu={()=>{setMenu(value=>!value);setMenuPage(null);setChatOpen(false);}} onChat={()=>{setChatOpen(true);setMenu(false);setMenuPage(null);}}/>
     {chatOpen&&<AviatorChat onClose={()=>setChatOpen(false)}/>}
-    {myBetHistoryOpen&&<MyBetHistoryModal bets={myBets} rounds={history} onClose={()=>setMyBetHistoryOpen(false)}/>}
+    {myBetHistoryOpen&&<MyBetHistoryModal bets={myBets} rounds={history} onClose={()=>setMyBetHistoryOpen(false)} onVerifyProof={(roundId,roundNo,multiplier)=>setFairnessRound({roundId,roundNo,multiplier})}/>}
+    {fairnessRound&&<FairnessPolicyModal roundId={fairnessRound.roundId} roundNo={fairnessRound.roundNo} displayMultiplier={fairnessRound.multiplier} onClose={()=>setFairnessRound(null)}/>} 
     {roundHistoryOpen&&<div className="aviator-round-history-backdrop" onMouseDown={()=>setRoundHistoryOpen(false)}><section className="aviator-round-history-panel" role="dialog" aria-modal="true" aria-label="Round history" onMouseDown={event=>event.stopPropagation()}><header><span>Round History</span><button type="button" aria-label="Close round history" onClick={()=>setRoundHistoryOpen(false)}>×</button></header><div className="aviator-round-history-list">{history.map(item=><span className={item.multiplier<2?'is-low':item.multiplier<10?'is-medium':'is-high'} key={item.id}>{item.multiplier.toFixed(2)}x</span>)}</div></section></div>}
     {menu&&<div className="aviator-menu-backdrop" onMouseDown={()=>{setMenu(false);setMenuPage(null);}}>
       <section id="aviator-game-menu" className="aviator-menu-panel" role="dialog" aria-modal="true" aria-label="Game menu" onMouseDown={event=>event.stopPropagation()}>
