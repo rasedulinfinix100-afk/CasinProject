@@ -131,7 +131,10 @@ async function settleAutoCashouts(roundId: string) {
 
 async function settleCrashedBets(roundId: string) {
   if (!supabaseUrl || !serviceKey || !anonKey) return;
-  for (let attempt = 0; attempt < 3; attempt++) {
+  // Retry transient wallet/Bridge failures with bounded backoff. Every retry
+  // uses the same per-bet idempotency key, so it cannot duplicate a settlement.
+  const delays = [250, 750, 1500, 3000, 5000];
+  for (let attempt = 0; attempt < delays.length; attempt++) {
     try {
       const response = await fetch(supabaseUrl + "/functions/v1/aviator-player-api", {
         method: "POST",
@@ -143,9 +146,11 @@ async function settleCrashedBets(roundId: string) {
         body: JSON.stringify({ action: "settle_crashed_round", round_id: roundId }),
       });
       const result = await response.json().catch(() => null);
-      if (response.ok && result && Number(result.failed ?? 0) === 0) return;
+      if (response.ok && result &&
+          Number(result.failed ?? 0) === 0 &&
+          Number(result.auto_failed ?? 0) === 0) return;
     } catch {}
-    await sleep(250);
+    if (attempt < delays.length - 1) await sleep(delays[attempt]);
   }
 }
 
