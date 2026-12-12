@@ -1608,3 +1608,11 @@
 .slot-amount-entry input:focus,.auto-cashout-value:focus{border-color:#3563eb;box-shadow:0 0 0 2px #3563eb33}
 .slot-amount-entry input:disabled{opacity:.55}
 .auto-cashout-value{caret-color:#f5f7fc}
+
+
+/* Owner-requested action button border refinement — 2026-12-12 */
+/* Keep Bet's reference green outline; use a dark outline for Cancel and Cash Out only. */
+.bet-slot .slot-action.action-cancel,
+.bet-slot .slot-action.action-cashout{
+  border:1px solid #292b2e!important;
+}
