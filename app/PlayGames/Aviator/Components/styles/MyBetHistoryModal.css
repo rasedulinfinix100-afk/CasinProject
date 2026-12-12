@@ -78,3 +78,12 @@
   .my-bet-history-shield{width:20px;height:24px}
 }
 @media(prefers-reduced-motion:reduce){.my-bet-history-backdrop{animation:none}}
+
+
+/* Latest 20 result transparency note — 2026-12-12 */
+.my-bet-history-fairness-note{
+  margin:10px 12px 18px;padding:14px 16px;
+  border-top:1px solid #34373a;
+  color:#aeb4ba;font-size:clamp(11px,2.8vw,14px);
+  line-height:1.55;text-align:center;
+}
