@@ -196,8 +196,6 @@ Deno.serve(async(req:Request)=>{
   if(action==="settle_auto_cashouts") {
     if(!internal) return reply({error:"INTERNAL_ONLY"},401);
     if(!validUuid(body.round_id)) return reply({error:"INVALID_ROUND_ID"},400);
-    const {error:processError}=await db.rpc("aviator_process_auto_cashouts",{p_round_id:body.round_id});
-    if(processError) return reply({error:"AUTO_CASHOUT_PROCESS_FAILED"},503);
     const {data:bets,error}=await db.from("aviator_bets")
       .select("*").eq("round_id",body.round_id).eq("status","cashed_out")
       .not("auto_cashout_multiplier","is",null).is("settlement_operation_id",null).limit(100);
