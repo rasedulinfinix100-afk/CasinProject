@@ -3398,3 +3398,13 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Preserve the existing `onCashout` callback, pending-action lock/disable behavior, server settlement, payout display, and authoritative result/round state transitions.
 - [x] UI-only component change; no API, wallet, Bridge, Supabase function, database, bet amount, or settlement logic changed.
 - [ ] Verify GitHub Actions build/deployment and Android Cash Out success/failure display.
+
+
+## Aviator in-round idle Bet button presentation — 2026-12-12
+
+- [x] During a flying round, an unused slot now displays the normal `BET` label and stake amount instead of `WAIT FOR NEXT ROUND`.
+- [x] Preserve the reference green Bet fill and pale-green border at normal visual strength while the button is disabled.
+- [x] Keep the existing disabled condition intact for non-active slots during flight; the button remains non-interactive and cannot submit a bet.
+- [x] Active/queued Cash Out and Cancel states, pending-action behavior, callbacks, API requests, wallet and settlement logic are unchanged.
+- [x] Narrow UI-only change in `BetSlot.tsx` and `aviator.css`; no backend, database, Edge Function, or financial logic changed.
+- [ ] Verify GitHub Actions build/deployment and Android behavior during a live round; confirm tapping the visually normal Bet button does not place a bet.
