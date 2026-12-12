@@ -3154,3 +3154,11 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Updated the quick guide to document BET → PROCESSING → CANCEL → CASH OUT.
 - [ ] Run TypeScript/static build and GitHub Pages deployment verification; test both slots on a live browser for fast and delayed bet responses, cancellation cutoff, cashout and crash.
 - **Safety:** No Supabase schema, Edge Function, Bridge, wallet, ledger, game configuration or financial data was changed in this frontend correction.
+
+## Aviator BET / CANCEL / CASH OUT state verification — 2026-12-12
+
+- [x] Re-verified the current main frontend lifecycle: per-slot pending state, server-confirmed bet acceptance, queued cancellation/refund, phase-aware cashout availability, and server-confirmed payout updates.
+- [x] Confirmed the player API enforces the server round phase and betting cutoff for bet/cancel requests; cashout is settled through the server-authoritative cashout RPC and Bridge credit.
+- [x] Corrected final CSS cascade so a queued bet's CANCEL button is red and a flying bet's CASH OUT button is yellow; older legacy CSS overrides had forced both states green.
+- [ ] Verify GitHub Actions build/deployment and test both independent slots in a real browser, including countdown cancellation/re-bet, delayed bet response across flight start, cashout, crash cutoff and balance deltas.
+- **Safety:** This correction changes frontend CSS and documentation only. No Supabase schema, Edge Function, Bridge, wallet ledger, game configuration or financial data was changed.
