@@ -3285,3 +3285,15 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Add a hard deadline to the SPRIBE intro so missing network responses or image events cannot keep the loader visible indefinitely.
 - [x] Make audio loading optional and bounded; AudioContext creation failure or stalled audio requests must not block gameplay UI.
 - [ ] Verify the updated loader and safe-mode behavior in a real Android browser after GitHub Pages deployment.
+
+
+## Aviator instant-action / trusted cashout ingress verification — 2026-12-12
+- [x] Owner authorized the combined Bet / Cancel / Cash Out instant-feedback and server-verification implementation for Project 2 only.
+- [x] Project 2 additive migration applied: `20261212072718_aviator_server_received_cashout_v2`; added `public.aviator_cashout_bet_v2(p_bet_id,p_player_user_id,p_server_received_at)` without replacing the legacy RPC.
+- [x] The new RPC accepts only a timestamp supplied by the trusted Edge Function, computes the multiplier from the server round start and ingress timestamp, rejects requests received at/after the mathematical crash boundary, and calculates payout from the verified multiplier. It can recover a previously zero-settled lost bet only when the trusted ingress timestamp proves the request arrived before crash and the loss settlement operation is recorded.
+- [x] Function execution is restricted to `service_role`; read-only privilege check confirmed service_role=true, authenticated=false, anon=false.
+- [x] Updated `aviator-player-api` to stamp request ingress before JSON parsing/authentication and call the new RPC before Bridge secret retrieval/session decryption. Deployed Project 2 Edge Function version 7 (ACTIVE).
+- [x] Preserved Bridge settlement idempotency key `aviator:cashout:<bet-id>`; final payout remains credited only after Bridge confirms the server-calculated amount.
+- [ ] Still required: end-to-end Android testing for Bet, immediate Cancel, Cash Out at displayed multiplier, duplicate/retry recovery, and wallet reconciliation under controlled test conditions. No real-money test bets were placed as part of this change.
+- **Precision boundary:** this is the earliest trusted timestamp available at the Edge Function (request arrival), not the physical browser tap timestamp. A network request that reaches the server after the crash cannot safely be backdated from a client-provided time. The UI can respond immediately, but only the server-confirmed result is financially final.
+- **Scope:** Project 2 migration and `aviator-player-api` only, plus GitHub documentation. Project 1 wallet/ledger, its existing SQL/functions, and Universal Gaming Bridge implementation were not modified.
