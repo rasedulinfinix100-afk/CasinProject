@@ -143,6 +143,9 @@ async function recoverIntents(userId:string,s:Secrets) {
           continue;
         }
         await db.from("aviator_bet_intents").update({status:"recorded",debit_bridge_operation_id:operationId,updated_at:new Date().toISOString()}).eq("id",intent.id);
+        if(recorded.data?.status==="lost"&&!recorded.data?.settlement_operation_id) {
+          try { await settleCredit(recorded.data,token,s.game_api_key,0,"loss"); } catch { unresolved++; continue; }
+        }
         resolved++;
         continue;
       }
@@ -242,11 +245,9 @@ Deno.serve(async(req:Request)=>{
         return reply({error:"INVALID_BET_INPUT"},400);
       const {data:round,error:roundError}=await db.from("aviator_rounds").select("id,phase,betting_closes_at,config_snapshot").eq("id",roundId).maybeSingle();
       if(roundError||!round) return reply({error:"ROUND_NOT_FOUND"},404);
-      if(round.phase!=="waiting"||Date.now()>=Date.parse(round.betting_closes_at)) return reply({error:"BETTING_CLOSED"},409);
-      const min=Number(round.config_snapshot?.min_bet_bdt??1),max=Number(round.config_snapshot?.max_bet_bdt??25000);
-      if(stake<min||stake>max) return reply({error:"BET_OUT_OF_RANGE",min_bet_bdt:min,max_bet_bdt:max},422);
 
-      // Recovery is serialized per intent and no longer blocks an independent slot.
+      // Existing reservations may finish safely after the countdown closes.
+      // Only a brand-new request must pass the live betting window below.
       let {data:intent,error:intentError}=await db.from("aviator_bet_intents").select("*").eq("player_user_id",user.id).eq("client_request_id",requestId).maybeSingle();
       if(intentError) return reply({error:"BET_INTENT_LOOKUP_FAILED"},503);
       if(intent?.status==="refunded"||intent?.status==="failed") return reply({error:"PREVIOUS_BET_REQUEST_TERMINAL",status:intent.status},409);
@@ -255,6 +256,9 @@ Deno.serve(async(req:Request)=>{
         return reply({bet:existing,replayed:true});
       }
       if(!intent) {
+        if(round.phase!=="waiting"||Date.now()>=Date.parse(round.betting_closes_at)) return reply({error:"BETTING_CLOSED"},409);
+        const min=Number(round.config_snapshot?.min_bet_bdt??1),max=Number(round.config_snapshot?.max_bet_bdt??25000);
+        if(stake<min||stake>max) return reply({error:"BET_OUT_OF_RANGE",min_bet_bdt:min,max_bet_bdt:max},422);
         const session=await bridgeCall("create_session",s.game_api_key,"",{},playerToken);
         const encrypted=await encryptSession(session.session_token);
         const reserved=await db.rpc("aviator_reserve_bet_intent",{
