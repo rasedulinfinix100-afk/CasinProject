@@ -2042,3 +2042,12 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Added a real red propeller aircraft photograph as the login-page hero image; the image is visual-only and does not affect access, credential handling, or multiplier logic.
 - [x] Kept the existing red/white color palette, form fields, two-stage authentication, one-use credential policy, and 10-minute session behavior unchanged.
 - [ ] Verify the latest GitHub Pages build/deployment and inspect the updated page on Android.
+
+
+## Secure Multiplier Result Screen — red/white reference layout (2026-12-13)
+
+- [x] Reworked the authenticated multiplier screen to use a white canvas with a bright red curved top banner and dark-red accent edge, following the owner's supplied reference image.
+- [x] Changed the session countdown to a white, red-outlined panel; changed the Next Round heading to dark text; styled the multiplier inside a fine red multi-ring circle; changed the refresh action to a solid red button with white text.
+- [x] Changed the not-prepared state to a white/pale-pink panel with readable dark-red/gray text, preserving the exact existing state and backend response.
+- [x] Kept the aircraft photograph, 10-minute countdown, refresh/read behavior, session controls, and secure multiplier data unchanged. Removed the previous bottom authentication footer from the authenticated result view for a cleaner match.
+- [ ] Verify GitHub Actions static build/deployment and inspect the final layout on Android at the owner's screen size.
