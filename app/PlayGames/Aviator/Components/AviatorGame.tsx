@@ -572,31 +572,43 @@ export default function AviatorGame() {
   // Keep the branded intro on screen until wallet, authoritative round,
   // and the player's bet recovery/history have all completed. Retry wallet
   // verification quietly if its request temporarily fails.
+  // Keep retrying failed critical requests while the intro is visible.
+  // A repeated failure must not silently leave the player on an endless loader.
   useEffect(()=>{
     if(account.loading||preloadState.balance||!preloadError)return;
-    const timer=window.setTimeout(()=>{void runCriticalPreload();},5000);
-    return ()=>window.clearTimeout(timer);
+    const timer=window.setInterval(()=>{void runCriticalPreload();},8000);
+    return ()=>window.clearInterval(timer);
   },[account.loading,preloadState.balance,preloadError,runCriticalPreload]);
 
   useEffect(()=>{
     if(account.loading||!preloadState.round||preloadState.bets||!preloadError)return;
-    const timer=window.setTimeout(()=>{
+    const timer=window.setInterval(()=>{
       void loadMyBets().then(ready=>{
         setPreloadState(current=>({...current,bets:ready}));
         setPreloadError(!ready);
       });
-    },5000);
-    return ()=>window.clearTimeout(timer);
+    },8000);
+    return ()=>window.clearInterval(timer);
   },[account.loading,preloadState.round,preloadState.bets,preloadError,loadMyBets]);
 
-  const retryPreload=()=>{void runCriticalPreload();};
+  const retryPreload=()=>{
+    if(preloadState.round&&preloadState.balance){
+      void loadMyBets().then(ready=>{
+        setPreloadState(current=>({...current,bets:ready}));
+        setPreloadError(!ready);
+      });
+      return;
+    }
+    void runCriticalPreload();
+    setSessionGeneration(value=>value+1);
+  };
 
   // Keep the actual game UI completely unmounted during the SPRIBE intro.
   // The authoritative stream may continue syncing in the background, but no game
   // stage, multiplier animation, header or betting controls are rendered yet.
   if(!gameVisible){
     return <main className={`aviator-page ${animationsEnabled?'':'animations-off'} aviator-loading-only`}>
-      <SpribeLoadingScreen ready={criticalDataReady} status={loaderStatus} onRetry={retryPreload} onComplete={()=>setGameVisible(true)}/>
+      <SpribeLoadingScreen ready={criticalDataReady} status={loaderStatus} error={preloadError} onRetry={retryPreload} onComplete={()=>setGameVisible(true)}/>
     </main>;
   }
 
