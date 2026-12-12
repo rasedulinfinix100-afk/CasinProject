@@ -1853,3 +1853,14 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Hardened the SSE parser to recognize both LF and CRLF event separators and combine multiple data lines before JSON parsing.
 - [ ] Verify GitHub Actions build/deployment and confirm on the owner's Android browser that the loader exits when wallet + first live round are ready, even if History is delayed; verify History retries independently.
 - Scope: frontend-only Aviator startup fix. No SQL, Edge Function, wallet/ledger, Bridge, or historical bet-row changes.
+
+
+## Loader-to-game transition diagnosis — 2026-12-12
+
+- Verified the previous frontend deployment: GitHub Actions run #1548 for commit `3100d35` completed successfully.
+- Verified Project 2 Aviator runtime settings: registration active, Game ON true, maintenance false, emergency stop false.
+- Recent Bangladesh Android Chrome requests to both `aviator-player-api` and `aviator-engine` returned HTTP 200 during the reported session. This establishes that the browser reached both backend endpoints; HTTP 200 alone does not prove the client completed its UI transition.
+- Root cause found in `SpribeLoadingScreen.tsx`: the loader's `onComplete` effect required both the logo and a separately preloaded plane image to fire load/error callbacks. Decorative asset loading was incorrectly treated as a critical game prerequisite. A stalled image request could therefore leave the intro visible after wallet and round data were already ready.
+- Fix committed to `main` in `8acff70`: remove decorative image readiness from the completion gate. Preserve the 2.6-second branded intro, but transition as soon as wallet + authoritative round are ready and the minimum intro duration has elapsed.
+- Betting remains fail-closed until wallet and authoritative round readiness; this UI fix does not enable or simulate betting.
+- [ ] Await successful Actions build/deploy and verify on the owner's Android Chrome device before declaring resolved.
