@@ -111,14 +111,32 @@ export function useAviatorAudio(phase: RoundPhase) {
   }, [play]);
 
   useEffect(() => {
-    const context = new AudioContext();
-    contextRef.current = context;
+    let context: AudioContext;
+    try {
+      const AudioContextConstructor = window.AudioContext;
+      if (!AudioContextConstructor) {
+        setAssetsReady(true);
+        return;
+      }
+      context = new AudioContextConstructor();
+      contextRef.current = context;
+    } catch {
+      // Audio is optional; an unsupported browser must not block game entry.
+      setAssetsReady(true);
+      return;
+    }
     let cancelled = false;
+    const controller = new AbortController();
+    setAssetsReady(false);
+    const assetDeadline = window.setTimeout(() => {
+      controller.abort();
+      if (!cancelled) setAssetsReady(true);
+    }, 7000);
 
     const loadAudioAssets = async () => {
       await Promise.all((Object.keys(AUDIO_URLS) as AudioKey[]).map(async key => {
         try {
-          const response = await fetch(AUDIO_URLS[key]);
+          const response = await fetch(AUDIO_URLS[key], { signal: controller.signal });
           if (!response.ok) throw new Error(`Audio request failed: ${key}`);
           const data = await response.arrayBuffer();
           const decoded = await context.decodeAudioData(data);
@@ -134,10 +152,13 @@ export function useAviatorAudio(phase: RoundPhase) {
             play('crash');
           }
         } catch (error) {
-          console.error(`[Aviator audio] Could not load ${key} sound.`, error);
+          if (!controller.signal.aborted) console.error(`[Aviator audio] Could not load ${key} sound.`, error);
         }
       }));
-      if (!cancelled) setAssetsReady(true);
+      if (!cancelled) {
+        window.clearTimeout(assetDeadline);
+        setAssetsReady(true);
+      }
     };
     void loadAudioAssets();
 
@@ -146,6 +167,8 @@ export function useAviatorAudio(phase: RoundPhase) {
     window.addEventListener('keydown', handleGesture);
     return () => {
       cancelled = true;
+      window.clearTimeout(assetDeadline);
+      controller.abort();
       window.removeEventListener('pointerdown', handleGesture);
       window.removeEventListener('keydown', handleGesture);
       (Object.keys(nodesRef.current) as AudioKey[]).forEach(stop);
