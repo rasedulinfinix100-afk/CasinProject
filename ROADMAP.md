@@ -3274,3 +3274,14 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Keep the live server stream and balance/bet synchronization active in the background; rounds are server-authoritative and must not be paused or fabricated while the user is entering the game. The current server phase is shown when the loader completes.
 - [ ] Verify build/deployment and visually test on Android: no game graphics or controls visible during the intro; game appears after readiness/minimum intro duration; delayed-round safe mode still blocks betting until a real round ID arrives.
 - **Safety:** Frontend rendering and roadmap documentation only. No SQL, RPC, Supabase Edge Function, Universal Gaming Bridge, Wallet API, wallet, ledger, financial data or game configuration changed.
+
+
+## Aviator loading-screen reliability correction — 2026-12-12
+
+- [x] Identify the indefinite SPRIBE intro blockers in the client readiness gate: wallet request, live-round/active-bet recovery and audio asset loading were incorrectly treated as one mandatory gate.
+- [x] Separate financial safety from presentation readiness: wallet balance must be verified before a signed-in player can place a bet, but active-bet history and audio must not prevent the game interface from appearing.
+- [x] Add a bounded wallet verification wait; on timeout, clear the unverified balance and keep betting disabled rather than showing a stale balance or allowing a wager.
+- [x] Require a server-confirmed current round and verified wallet state before accepting a bet.
+- [x] Add a hard deadline to the SPRIBE intro so missing network responses or image events cannot keep the loader visible indefinitely.
+- [x] Make audio loading optional and bounded; AudioContext creation failure or stalled audio requests must not block gameplay UI.
+- [ ] Verify the updated loader and safe-mode behavior in a real Android browser after GitHub Pages deployment.
