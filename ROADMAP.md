@@ -3477,3 +3477,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Independently recompute SHA-256 commitment and HMAC-SHA256 result in the browser before caching or displaying cached proof as verified. Tampered or invalid cache entries are rejected and fetched again.
 - [x] Only frontend component and dedicated stylesheet changed; no Edge Function, database, Project 1, Project 2 data, game result, bet, cashout, wallet, Bridge, or settlement logic changed.
 - [ ] Verify GitHub Actions build/deployment and visually test full-screen layout and cache behavior on Android Chrome. A normal browser tab still displays browser chrome; the modal fills the available webpage viewport. Hiding browser UI requires browser/PWA fullscreen mode, not CSS.
+
+## Aviator latest 20 bet results and Fairness proof visibility — 2026-12-12
+
+- [x] Limit the My Bet History display to the 20 most recent user bet-result records, sorted by bet creation time descending.
+- [x] Keep the existing per-row Shield action and proof lookup for rows within the latest 20.
+- [x] Add a transparency note below the 20 visible rows explaining that this view intentionally shows only the latest 20 results and older results are not displayed here.
+- [x] Add dedicated note styling in MyBetHistoryModal.css.
+- [x] Frontend display-only change; no Project 1 or Project 2 database/table/function, Edge Function, game result generation, Bet/Cashout, Wallet, Bridge, or settlement logic changed.
+- [ ] Verify GitHub Actions build/deployment and confirm Android shows exactly the latest 20 entries with the note below them.
