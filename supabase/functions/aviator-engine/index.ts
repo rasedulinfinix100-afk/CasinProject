@@ -245,7 +245,8 @@ Deno.serve(async (req: Request) => {
           }
           if (round.phase === "flying" && round.started_at) {
             // Execute saved Auto Cash Out targets on the trusted server, before crash finalization.
-            await settleAutoCashouts(round.id);
+            const {data:autoCashouts,error:autoCashoutError}=await db.rpc("aviator_process_auto_cashouts",{p_round_id:round.id});
+            if(!autoCashoutError && autoCashouts?.length) void settleAutoCashouts(round.id);
             const elapsed = Math.max(0, now - Date.parse(round.started_at));
             const currentMultiplier = Math.exp(0.085 * elapsed / 1000);
             const crashDuration = Math.log(Number(round.crash_multiplier)) / 0.085 * 1000;
