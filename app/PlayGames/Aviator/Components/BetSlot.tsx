@@ -7,6 +7,10 @@ type Props = { slot: BetSlotState; phase: RoundPhase; pendingAction: 'bet'|'canc
 export default function BetSlot({ slot, phase, multiplier, pendingAction, onAmountChange, onBet, onCashout, onCancel, onAutoBetChange, onAutoCashOutChange, onAutoCashOutAtChange }: Props) {
   const [auto, setAuto] = useState(false);
   const [cashoutTapMultiplier,setCashoutTapMultiplier]=useState<number|null>(null);
+  const [amountDraft,setAmountDraft]=useState(String(slot.amount));
+  const [autoCashOutDraft,setAutoCashOutDraft]=useState(slot.autoCashOutAt.toFixed(2));
+  useEffect(()=>setAmountDraft(String(slot.amount)),[slot.amount]);
+  useEffect(()=>setAutoCashOutDraft(slot.autoCashOutAt.toFixed(2)),[slot.autoCashOutAt]);
   useEffect(()=>{if(pendingAction!=='cashout')setCashoutTapMultiplier(null);},[pendingAction,slot.status]);
   const liveReturn = slot.status === 'active' ? slot.amount * multiplier : slot.payout;
   const locked = slot.status === 'active' || slot.status === 'queued';
@@ -22,7 +26,7 @@ export default function BetSlot({ slot, phase, multiplier, pendingAction, onAmou
         <div className="slot-controls-left">
           <div className="slot-amount">
             <button type="button" aria-label="Decrease stake" onClick={()=>onAmountChange(slot.id,Math.max(1,slot.amount-1))} disabled={locked}>−</button>
-            <div><small>BET AMOUNT</small><strong>{slot.amount.toLocaleString('en-US')} <span>BDT</span></strong></div>
+            <div className="slot-amount-entry"><small>BET AMOUNT (BDT)</small><input aria-label="Manual bet amount" type="text" inputMode="numeric" value={amountDraft} disabled={locked} onChange={e=>setAmountDraft(e.target.value.replace(/[^0-9]/g,''))} onBlur={()=>{const n=Number(amountDraft);const next=Number.isFinite(n)?Math.min(25000,Math.max(1,Math.floor(n))):slot.amount;onAmountChange(slot.id,next);setAmountDraft(String(next));}} /></div>
             <button type="button" aria-label="Increase stake" onClick={()=>onAmountChange(slot.id,slot.amount+1)} disabled={locked}>＋</button>
           </div>
           <div className="slot-presets">{[1,5,10,100].map(v=><button key={v} type="button" disabled={locked} onClick={()=>onAmountChange(slot.id,v)}>{v.toLocaleString('en-US')}</button>)}</div>
@@ -40,7 +44,7 @@ export default function BetSlot({ slot, phase, multiplier, pendingAction, onAmou
       </div>
       {auto && <div className="auto-settings">
         <label className="auto-toggle"><input type="checkbox" checked={slot.autoBet} onChange={e=>onAutoBetChange(slot.id,e.target.checked)}/><span>Auto bet</span></label>
-        <label className="auto-toggle"><input type="checkbox" checked={slot.autoCashOut} disabled={locked} onChange={e=>onAutoCashOutChange(slot.id,e.target.checked)}/><span className="auto-toggle-label">Auto Cash Out</span><input className="auto-cashout-value" type="number" inputMode="decimal" min="1.01" max="1000000" step="0.01" aria-label="Auto cash out multiplier" disabled={locked} value={slot.autoCashOutAt.toFixed(2)} onChange={e=>{const n=Number(e.target.value);if(Number.isFinite(n)&&n>=1.01&&n<=1000000)onAutoCashOutAtChange(slot.id,n);}}/><button className="auto-cashout-clear" type="button" aria-label="Disable auto cash out" disabled={locked} onClick={()=>onAutoCashOutChange(slot.id,false)}>×</button></label>
+        <label className="auto-toggle"><input type="checkbox" checked={slot.autoCashOut} disabled={locked} onChange={e=>onAutoCashOutChange(slot.id,e.target.checked)}/><span className="auto-toggle-label">Auto Cash Out</span><input className="auto-cashout-value" type="number" inputMode="decimal" min="1.01" max="1000000" step="0.01" aria-label="Auto cash out multiplier" disabled={locked} value={autoCashOutDraft} onChange={e=>setAutoCashOutDraft(e.target.value.replace(/[^0-9.]/g,''))} onBlur={()=>{const n=Number(autoCashOutDraft);const next=Number.isFinite(n)?Math.min(1000000,Math.max(1.01,Math.round(n*100)/100)):slot.autoCashOutAt;onAutoCashOutAtChange(slot.id,next);setAutoCashOutDraft(next.toFixed(2));}}/><button className="auto-cashout-clear" type="button" aria-label="Disable auto cash out" disabled={locked} onClick={()=>onAutoCashOutChange(slot.id,false)}>×</button></label>
         <small>{slot.autoBet?'AUTO BET ACTIVE · REPEATS EACH ROUND':'AUTO BET OFF'}{slot.autoCashOut?' · AUTO CASH OUT ACTIVE':''}</small>
       </div>}
     </section>
