@@ -3299,3 +3299,16 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - **Scope:** Project 2 migration and `aviator-player-api` only, plus GitHub documentation. Project 1 wallet/ledger, its existing SQL/functions, and Universal Gaming Bridge implementation were not modified.
 
 - [x] Frontend BetSlot: on Cash Out tap, immediately freeze and display the tapped UI multiplier as `CASHING OUT @ <multiplier>x...` while the trusted server validation and Bridge payout continue. This is explicitly pending feedback; the confirmed multiplier/payout still comes from Project 2.
+
+
+## Server-side Auto Cash Out — 2026-12-12
+- [x] Owner authorized a narrowly scoped implementation; no unrelated functions or Project 1 objects changed.
+- [x] Applied Project 2 additive migration `20261212075422_aviator_server_side_auto_cashout_v1`: added optional `auto_cashout_multiplier` to bet intents and bets; added service-role-only intent setter and server processor RPC.
+- [x] The existing 9-argument `aviator_record_debited_bet` implementation was narrowly updated to copy the pre-registered target from the durable intent into the accepted bet. The legacy 5-argument overload was left untouched.
+- [x] Player API now validates and saves the target before Bridge debit, and processes due auto cashouts before crash-loss claims so a target reached before crash is not incorrectly settled as a loss.
+- [x] Round engine v11 checks due targets on each existing 100ms server tick before crash finalization; Bridge credit is triggered asynchronously so Bridge latency does not block multiplier/round processing. Crash recovery also processes due targets before loss claims.
+- [x] Frontend sends the slot's selected Auto Cash Out multiplier with its Bet. Auto target controls are locked while that slot has an active/queued bet, preventing UI changes that would not match the server-saved target.
+- [x] Project 2 Edge Functions ACTIVE: `aviator-player-api` v9, `aviator-engine` v11. Service-role-only RPC privileges verified; authenticated and anon execute are false.
+- [ ] GitHub Pages build/deployment and Android end-to-end validation remain pending. No real-money test bets were placed.
+- **Behavior:** Auto Cash Out is now server-triggered from the saved target, not dependent on a phone-side threshold-crossing request. Engine checks at its existing 100ms cadence; payout is calculated at the exact configured target if that target is below the round crash multiplier.
+- **Scope:** Project 2 Aviator bet-intent/bet columns, targeted RPCs, `aviator-player-api`, `aviator-engine`, Aviator Bet UI and these roadmap entries only. Project 1 wallet/ledger and Universal Gaming Bridge implementation remain unchanged.
