@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { supabase } from '../lib/supabase';
+import { clearAviatorGameCache } from '../lib/aviatorGameSessionCache';
 
 export type AccountState = {
   loading: boolean;
@@ -52,6 +53,7 @@ export function AccountStateProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<AccountState>(EMPTY);
   const requestedUser = useRef<string | null | undefined>(undefined);
   const requestVersion = useRef(0);
+  const previousAuthUser = useRef<string | null | undefined>(undefined);
 
   useEffect(() => {
     let active = true;
@@ -61,6 +63,10 @@ export function AccountStateProvider({ children }: { children: ReactNode }) {
     if (cachedAccount) setState(cachedAccount);
 
     const load = async (userId: string | null) => {
+      if (previousAuthUser.current !== undefined && previousAuthUser.current !== userId && previousAuthUser.current) {
+        clearAviatorGameCache(previousAuthUser.current);
+      }
+      previousAuthUser.current = userId;
       if (!userId) {
         if (requestedUser.current === null) return;
         requestedUser.current = null;
