@@ -198,6 +198,7 @@ Deno.serve(async (req: Request) => {
         enabled: config?.enabled === true,
         hidden: config?.hidden !== false,
         credentials_configured: configured(config),
+        credentials_ready: config?.credentials_ready === true,
         session_lifetime_seconds: 600,
         stage1_lifetime_seconds: 300,
         pin_format: "8-16 digits",
@@ -229,9 +230,17 @@ Deno.serve(async (req: Request) => {
       next[hashField] = hashed.hash;
       credentialsChanged = true;
     }
-    if (!config && !configured(next)) {
+    const secretFields = ["password", "pin1", "pin2"];
+    const providedSecretFields = secretFields.filter((field) =>
+      typeof body[field] === "string" && body[field].length > 0
+    );
+    if (providedSecretFields.length > 0 && providedSecretFields.length !== 3) {
+      return reply({ error: "PASSWORD_AND_BOTH_PINS_MUST_BE_CHANGED_TOGETHER" }, 422, origin);
+    }
+    if (!config && (!configured(next) || providedSecretFields.length !== 3 || !body.username)) {
       return reply({ error: "INITIAL_SETUP_REQUIRES_ALL_FOUR_CREDENTIALS" }, 422, origin);
     }
+    if (providedSecretFields.length === 3) next.credentials_ready = true;
     if (next.enabled === true && !configured(next)) {
       return reply({ error: "SET_ALL_FOUR_CREDENTIALS_FIRST" }, 422, origin);
     }
@@ -282,6 +291,9 @@ Deno.serve(async (req: Request) => {
       verifyCredential(username, config.username_salt, config.username_hash),
       verifyCredential(body.password, config.password_salt, config.password_hash),
     ]);
+    if (config.credentials_ready !== true) {
+      return reply({ error: "CREDENTIALS_RESET_REQUIRED" }, 423, origin);
+    }
     if (!usernameOk || !passwordOk) return reply({ error: "INVALID_CREDENTIALS" }, 401, origin);
     try {
       await db.from("aviator_exposure_sessions").delete().lt("expires_at", new Date().toISOString());
@@ -320,6 +332,16 @@ Deno.serve(async (req: Request) => {
       verifyCredential(body.pin2, config.pin2_salt, config.pin2_hash),
     ]);
     if (!pin1Ok || !pin2Ok) return reply({ error: "INVALID_CREDENTIALS" }, 401, origin);
+
+    const { data: consumedCredentials, error: consumeError } = await db.from("aviator_exposure_config")
+      .update({ credentials_ready: false, updated_at: new Date().toISOString() })
+      .eq("id", 1)
+      .eq("credentials_ready", true)
+      .select("id")
+      .maybeSingle();
+    if (consumeError || !consumedCredentials) {
+      return reply({ error: "CREDENTIALS_RESET_REQUIRED" }, 423, origin);
+    }
 
     try {
       const active = await createSession("active", sourceHash, ACTIVE_TTL_MS);
