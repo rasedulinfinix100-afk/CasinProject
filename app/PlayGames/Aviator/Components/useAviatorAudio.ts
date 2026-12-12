@@ -18,6 +18,7 @@ const DEFAULTS: Preferences = { music: true, flying: true, crash: true };
 export function useAviatorAudio(phase: RoundPhase) {
   const [preferences, setPreferences] = useState<Preferences>(DEFAULTS);
   const [ready, setReady] = useState(false);
+  const [assetsReady, setAssetsReady] = useState(false);
   const contextRef = useRef<AudioContext | null>(null);
   const buffersRef = useRef<Partial<Record<AudioKey, AudioBuffer>>>({});
   const nodesRef = useRef<Partial<Record<AudioKey, AudioNodes>>>({});
@@ -114,27 +115,31 @@ export function useAviatorAudio(phase: RoundPhase) {
     contextRef.current = context;
     let cancelled = false;
 
-    (Object.keys(AUDIO_URLS) as AudioKey[]).forEach(async key => {
-      try {
-        const response = await fetch(AUDIO_URLS[key]);
-        if (!response.ok) throw new Error(`Audio request failed: ${key}`);
-        const data = await response.arrayBuffer();
-        const decoded = await context.decodeAudioData(data);
-        if (cancelled) return;
-        buffersRef.current[key] = decoded;
-        if (key === 'music' && unlockedRef.current && preferencesRef.current.music) play('music', true);
-        if (key === 'flying' && pendingRef.current.flying && phaseRef.current === 'flying' && preferencesRef.current.flying && unlockedRef.current) {
-          pendingRef.current.flying = false;
-          play('flying');
+    const loadAudioAssets = async () => {
+      await Promise.all((Object.keys(AUDIO_URLS) as AudioKey[]).map(async key => {
+        try {
+          const response = await fetch(AUDIO_URLS[key]);
+          if (!response.ok) throw new Error(`Audio request failed: ${key}`);
+          const data = await response.arrayBuffer();
+          const decoded = await context.decodeAudioData(data);
+          if (cancelled) return;
+          buffersRef.current[key] = decoded;
+          if (key === 'music' && unlockedRef.current && preferencesRef.current.music) play('music', true);
+          if (key === 'flying' && pendingRef.current.flying && phaseRef.current === 'flying' && preferencesRef.current.flying && unlockedRef.current) {
+            pendingRef.current.flying = false;
+            play('flying');
+          }
+          if (key === 'crash' && pendingRef.current.crash && phaseRef.current === 'crashed' && preferencesRef.current.crash && unlockedRef.current) {
+            pendingRef.current.crash = false;
+            play('crash');
+          }
+        } catch (error) {
+          console.error(`[Aviator audio] Could not load ${key} sound.`, error);
         }
-        if (key === 'crash' && pendingRef.current.crash && phaseRef.current === 'crashed' && preferencesRef.current.crash && unlockedRef.current) {
-          pendingRef.current.crash = false;
-          play('crash');
-        }
-      } catch (error) {
-        console.error(`[Aviator audio] Could not load ${key} sound.`, error);
-      }
-    });
+      }));
+      if (!cancelled) setAssetsReady(true);
+    };
+    void loadAudioAssets();
 
     const handleGesture = () => { void unlock(); };
     window.addEventListener('pointerdown', handleGesture, { passive: true });
@@ -196,6 +201,7 @@ export function useAviatorAudio(phase: RoundPhase) {
   const setCrashEnabled = (value: boolean) => setPreferences(current => ({ ...current, crash: value }));
 
   return {
+    assetsReady,
     musicEnabled: preferences.music,
     flyingEnabled: preferences.flying,
     crashEnabled: preferences.crash,
