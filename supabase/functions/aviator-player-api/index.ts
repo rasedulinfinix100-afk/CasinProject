@@ -325,14 +325,14 @@ Deno.serve(async(req:Request)=>{
     if(action==="cashout"||action==="cancel") {
       const betId=body.bet_id;
       if(!validUuid(betId)) return reply({error:"INVALID_BET_ID"},400);
-      const [s,loadedBet]=await Promise.all([getSecrets(),loadBet(betId,user.id)]);
-      let bet=loadedBet;
+      let bet=await loadBet(betId,user.id);
       if(bet.status==="refunded"||bet.status==="lost") return reply({error:"BET_ALREADY_TERMINAL"},409);
-      const token=await decryptSession(bet.bridge_session_token_ciphertext,bet.bridge_session_token_iv);
       if(action==="cancel") {
         if(bet.status!=="active") return reply({error:"BET_NOT_CANCELLABLE"},409);
         const {data:round}=await db.from("aviator_rounds").select("phase,betting_closes_at").eq("id",bet.round_id).maybeSingle();
         if(!round||round.phase!=="waiting"||Date.now()>=Date.parse(round.betting_closes_at)) return reply({error:"BETTING_ALREADY_CLOSED"},409);
+        const s=await getSecrets();
+        const token=await decryptSession(bet.bridge_session_token_ciphertext,bet.bridge_session_token_iv);
         const refund=await bridgeCall("refund",s.game_api_key,token,{
           amount:Number(bet.stake_bdt).toFixed(2),idempotency_key:"aviator:cancel:"+bet.id,
           external_event_id:"aviator:cancel:"+bet.id,related_operation_id:bet.debit_operation_id,
@@ -351,6 +351,12 @@ Deno.serve(async(req:Request)=>{
       }
       if(bet.status!=="cashed_out") return reply({error:"BET_NOT_CASHED_OUT"},409);
       if(bet.settlement_operation_id) return reply({bet,replayed:true});
+      // The cashout RPC timestamps the request using the database clock. Keep
+      // secret retrieval and session decryption out of this critical section:
+      // first lock and record the server-authoritative multiplier, then prepare
+      // the Bridge settlement credentials.
+      const s=await getSecrets();
+      const token=await decryptSession(bet.bridge_session_token_ciphertext,bet.bridge_session_token_iv);
       const settlement=await settleCredit(bet,token,s.game_api_key,Number(bet.payout_bdt),"cashout");
       return reply({bet:{...bet,settlement_operation_id:settlement.operation_id},operation:settlement});
     }
