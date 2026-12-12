@@ -1,11 +1,13 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { BetSlotState, RoundPhase } from './aviator.types';
 
 type Props = { slot: BetSlotState; phase: RoundPhase; pendingAction: 'bet'|'cancel'|'cashout'|null; multiplier: number; onAmountChange: (id: 1|2, amount: number) => void; onBet: (id: 1|2) => void; onCashout: (id: 1|2) => void; onCancel: (id: 1|2) => void; onAutoBetChange:(id:1|2,enabled:boolean)=>void; onAutoCashOutChange:(id:1|2,enabled:boolean)=>void; onAutoCashOutAtChange:(id:1|2,value:number)=>void };
 export default function BetSlot({ slot, phase, multiplier, pendingAction, onAmountChange, onBet, onCashout, onCancel, onAutoBetChange, onAutoCashOutChange, onAutoCashOutAtChange }: Props) {
   const [auto, setAuto] = useState(false);
+  const [cashoutTapMultiplier,setCashoutTapMultiplier]=useState<number|null>(null);
+  useEffect(()=>{if(pendingAction!=='cashout')setCashoutTapMultiplier(null);},[pendingAction,slot.status]);
   const liveReturn = slot.status === 'active' ? slot.amount * multiplier : slot.payout;
   const locked = slot.status === 'active' || slot.status === 'queued';
   const canCashout = slot.status === 'active' || (slot.status === 'queued' && phase === 'flying');
@@ -29,10 +31,10 @@ export default function BetSlot({ slot, phase, multiplier, pendingAction, onAmou
           className={`slot-action ${pendingAction?'is-processing ':''}${canCashout?'action-cashout':slot.status==='queued'&&phase==='waiting'?'action-cancel':'action-bet'}`}
           type="button"
           aria-label={canRequestCancelWhilePlacing?'Request cancellation for bet '+slot.id:pendingAction?pendingAction+' request pending for bet '+slot.id:canCashout? 'Cash out bet '+slot.id : slot.status==='queued'&&phase==='waiting'?'Cancel queued bet '+slot.id:slot.status==='queued'?'Bet locked for current round':phase==='waiting'?'Place bet '+slot.id:'Wait for next round'}
-          onClick={()=>canCashout?onCashout(slot.id):slot.status==='queued'?onCancel(slot.id):onBet(slot.id)}
+          onClick={()=>{if(canCashout){setCashoutTapMultiplier(multiplier);onCashout(slot.id);}else if(slot.status==='queued')onCancel(slot.id);else onBet(slot.id);}}
           disabled={(Boolean(pendingAction)&&!canRequestCancelWhilePlacing)|| (canCashout?false:slot.status==='queued'?phase!=='waiting':phase!=='waiting')}
         >
-          <span>{canRequestCancelWhilePlacing?'CANCEL':pendingAction==='bet'?'PLACING BET...':pendingAction==='cancel'?'CANCELING...':pendingAction==='cashout'?'CASHING OUT...':canCashout?'CASH OUT':slot.status==='queued'?(phase==='waiting'?'CANCEL':'BET LOCKED'):phase==='waiting'?'BET':'WAIT FOR NEXT ROUND'}</span>
+          <span>{canRequestCancelWhilePlacing?'CANCEL':pendingAction==='bet'?'PLACING BET...':pendingAction==='cancel'?'CANCELING...':pendingAction==='cashout'?`CASHING OUT @ ${(cashoutTapMultiplier??multiplier).toFixed(2)}x...`:canCashout?'CASH OUT':slot.status==='queued'?(phase==='waiting'?'CANCEL':'BET LOCKED'):phase==='waiting'?'BET':'WAIT FOR NEXT ROUND'}</span>
           {slot.status!=='queued' && <small>{canCashout?liveReturn.toLocaleString('en-US',{maximumFractionDigits:2}):slot.amount.toLocaleString('en-US',{maximumFractionDigits:2})} BDT</small>}
         </button>
       </div>
