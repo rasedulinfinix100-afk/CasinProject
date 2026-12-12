@@ -562,8 +562,16 @@ export default function AviatorGame() {
 
   const retryPreload=()=>{void runCriticalPreload();};
 
+  // Keep the actual game UI completely unmounted during the SPRIBE intro.
+  // The authoritative stream may continue syncing in the background, but no game
+  // stage, multiplier animation, header or betting controls are rendered yet.
+  if(!gameVisible){
+    return <main className={`aviator-page ${animationsEnabled?'':'animations-off'} aviator-loading-only`}>
+      <SpribeLoadingScreen ready={criticalDataReady} status={loaderStatus} error={preloadError||Boolean(engineStatus)} onRetry={retryPreload} onComplete={()=>setGameVisible(true)}/>
+    </main>;
+  }
+
   return <main className={`aviator-page ${animationsEnabled?'':'animations-off'}`}>
-    {!gameVisible&&<SpribeLoadingScreen ready={criticalDataReady} status={loaderStatus} error={preloadError||Boolean(engineStatus)} onRetry={retryPreload} onComplete={()=>setGameVisible(true)}/>}
     <AviatorHeader balance={balance} balanceLoading={balanceLoading} signedIn={Boolean(account.userId)} menuOpen={menu} chatOpen={chatOpen} onMenu={()=>{setMenu(value=>!value);setMenuPage(null);setChatOpen(false);}} onChat={()=>{setChatOpen(true);setMenu(false);setMenuPage(null);}}/>
     {chatOpen&&<AviatorChat onClose={()=>setChatOpen(false)}/>}
     {roundHistoryOpen&&<div className="aviator-round-history-backdrop" onMouseDown={()=>setRoundHistoryOpen(false)}><section className="aviator-round-history-panel" role="dialog" aria-modal="true" aria-label="Round history" onMouseDown={event=>event.stopPropagation()}><header><span>Round History</span><button type="button" aria-label="Close round history" onClick={()=>setRoundHistoryOpen(false)}>×</button></header><div className="aviator-round-history-list">{history.map(item=><span className={item.multiplier<2?'is-low':item.multiplier<10?'is-medium':'is-high'} key={item.id}>{item.multiplier.toFixed(2)}x</span>)}</div></section></div>}
