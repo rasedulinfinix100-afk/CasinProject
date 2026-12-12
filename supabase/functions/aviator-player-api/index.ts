@@ -172,6 +172,10 @@ async function settleCredit(bet:any,token:string,gameKey:string,amount:number,ki
     external_event_id:"aviator:"+kind+":"+bet.id,
     related_operation_id:bet.debit_operation_id,
   });
+  // A pending Bridge operation is NOT a completed settlement. Keep the bet
+  // eligible for a later idempotent retry; never persist its operation id here.
+  if(data?.status!=="succeeded"||!data?.operation_id)
+    throw new Error("BET_SETTLEMENT_PENDING");
   const {error}=await db.from("aviator_bets").update({
     settlement_operation_id:data.operation_id,
     settled_at:new Date().toISOString(),
