@@ -1651,3 +1651,17 @@ Copy this block into the Work Log for each meaningful work batch:
 - [ ] Confirm no duplicate debit/refund/payout occurs on repeated clicks or network retries.
 
 **Safety boundary:** Frontend and roadmap files only. No Supabase schema, Edge Function, Universal Bridge, Project 1 wallet/ledger, live balance or financial data was changed. The button UI is optimistic; wallet settlement remains server-authoritative.
+
+
+## Bet request terminal-ID recovery and immediate action feedback — 2026-12-12
+
+- [x] Trace `PREVIOUS_BET_REQUEST_TERMINAL` to the player API's terminal-intent response and the frontend's retained per-slot `client_request_id` after HTTP 409.
+- [x] Clear a slot's request ID only when the server explicitly reports `PREVIOUS_BET_REQUEST_TERMINAL`; the next deliberate Bet click can then create a fresh UUID.
+- [x] Preserve the same request ID for `PREVIOUS_BET_RECOVERY_PENDING`, other HTTP 409 conflicts, server failures and network timeouts so an uncertain debit cannot be duplicated.
+- [x] Preserve the exact server error code and HTTP status in `aviatorPlayerRequest` so the UI can distinguish terminal, recovery-pending and ambiguous outcomes.
+- [x] Keep per-slot immediate pending feedback and duplicate-click lock; wallet balance and accepted bet state remain server-confirmed only.
+- [x] Keep the existing recovery, Bridge debit/refund, idempotency, cashout, cancellation and wallet settlement functions unchanged. No SQL, RPC, Supabase configuration or Project 1 financial object was modified.
+- [ ] Verify terminal-ID retry, recovery-pending preservation, ambiguous network retry, independent slots and double-click behavior in a controlled test session.
+- [ ] Verify GitHub Actions build/deployment and perform a real-browser smoke test before declaring the fix live.
+
+**Scope note:** This change fixes the proven stale terminal request-ID loop and improves error classification. It does not remove the server's financial recovery checks or promise zero network latency; doing so would risk duplicate debits or unresolved wallet operations. The UI responds immediately while settlement remains authoritative on the server.
