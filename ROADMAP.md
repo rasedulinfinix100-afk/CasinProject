@@ -3220,3 +3220,13 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Verify the GitHub Pages build and observe several real Android rounds for smooth progress, no frozen seconds, and no skipped countdown labels.
 - [ ] Engine-side transition delay remains separately identified: crash settlement and history/recovery work precede the crash stream closing; frontend reconnect waits 1.6 seconds and then reloads history/reconciles stale bets before ensuring the next round. No Engine/Edge Function change is included in this frontend-only authorization; request separate approval before changing it.
 - **Scope:** `AviatorGame.tsx`, `GameStage.tsx`, `styles/aviator.css`, and roadmap documentation only. No SQL, RPC, Supabase Edge Function, Universal Gaming Bridge, Wallet API, ledger, financial data, or game configuration changed.
+
+
+## Aviator countdown label and progress single-clock fix — 2026-12-12
+- [x] Inspected the supplied 14.77-second screen recording: the waiting countdown label remained visually static while the progress animation continued; the display was not being driven from one shared clock.
+- [x] Confirmed the engine publishes authoritative integer `countdown` values and `server_time` in its waiting events every 100 ms; its event does not currently expose the exact `betting_closes_at` timestamp.
+- [x] Frontend now derives the displayed remaining whole seconds from the same monotonic `performance.now()` progress clock: `ceil(8 - progress)`. Progress and the numeric label therefore advance from one elapsed-time source, with 50 ms visual sampling.
+- [x] Preserve server phase changes and server-side betting cutoff as the authority. The frontend clock is display-only; no client-side timer can open betting or authorize wallet operations.
+- [ ] Confirm successful Pages build and test multiple real rounds on Android, including background/resume and reconnect.
+- **Precision note:** without exposing the exact `betting_closes_at` timestamp in the engine event, the browser can synchronize to the latest server countdown-second boundary but cannot mathematically eliminate network-delivery latency. Exact absolute alignment would require a separate, explicitly approved non-SQL Edge Function event-payload change.
+- **Scope:** `app/PlayGames/Aviator/Components/AviatorGame.tsx`, `GameStage.tsx`, `styles/aviator.css`, and roadmap documentation. No SQL, RPC, Edge Function, Bridge, Wallet API, ledger, or financial data changed.
