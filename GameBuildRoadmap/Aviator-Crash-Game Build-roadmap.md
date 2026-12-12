@@ -1624,3 +1624,11 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Updated the quick guide to document BET → PROCESSING → CANCEL → CASH OUT.
 - [ ] Run TypeScript/static build and GitHub Pages deployment verification; test both slots on a live browser for fast and delayed bet responses, cancellation cutoff, cashout and crash.
 - **Safety:** No Supabase schema, Edge Function, Bridge, wallet, ledger, game configuration or financial data was changed in this frontend correction.
+
+## BET → CANCEL → CASH OUT UI state correction — 2026-12-12
+
+- [x] Re-verified independent slot handling and server-confirmed bet/cancel/cashout requests in the current frontend.
+- [x] Confirmed server rejects new bets or cancellation after the authoritative betting cutoff; cashout uses server-side round timing and settlement.
+- [x] Fixed CSS cascade conflict that had overridden both CANCEL and CASH OUT colors to green: CANCEL is now red and CASH OUT is yellow.
+- [ ] Verify latest GitHub Actions build/deployment and browser behavior for both slots, including late API responses, cancel-and-rebet before cutoff, immediate server-confirmed payout display and crash races.
+- **Safety:** No Project 1/Project 2 database, Edge Function, Bridge, wallet, ledger or game configuration was modified in this UI correction.
