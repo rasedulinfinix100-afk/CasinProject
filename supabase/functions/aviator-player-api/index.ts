@@ -85,6 +85,8 @@ async function recoverIntents(userId:string,s:Secrets) {
   if(error) return {resolved:0,unresolved:1};
   let resolved=0,unresolved=0;
   for(const intent of (intents??[])) {
+    const {data:claimed}=await db.rpc("aviator_claim_bet_intent_recovery",{p_intent_id:intent.id});
+    if(!claimed){unresolved++;continue;}
     try {
       const token=await decryptSession(intent.bridge_session_token_ciphertext,intent.bridge_session_token_iv);
       let operationId=intent.debit_bridge_operation_id as string|null;
@@ -133,14 +135,11 @@ async function recoverIntents(userId:string,s:Secrets) {
             resolved++;
             continue;
           }
-          await db.from("aviator_bet_intents").update({status:"refund_pending",error_code:recorded.error.message,updated_at:new Date().toISOString()}).eq("id",intent.id);
-          const refund=await bridgeCall("refund",s.game_api_key,token,{
-            amount:Number(intent.stake_bdt).toFixed(2),idempotency_key:"aviator:bet-recovery:"+intent.client_request_id,
-            external_event_id:"aviator:bet-recovery:"+intent.client_request_id,related_operation_id:operationId,
-          });
-          if(refund.status!=="succeeded") throw new Error("BET_RECOVERY_REFUND_PENDING");
-          await db.from("aviator_bet_intents").update({status:"refunded",updated_at:new Date().toISOString()}).eq("id",intent.id);
-          resolved++;
+          // A failed record RPC is not proof that the debit should be refunded.
+          // Keep the confirmed debit intent retryable; the next recovery pass
+          // retries the idempotent record operation instead of racing a refund.
+          await db.from("aviator_bet_intents").update({status:"debited",error_code:recorded.error.message,updated_at:new Date().toISOString()}).eq("id",intent.id);
+          unresolved++;
           continue;
         }
         await db.from("aviator_bet_intents").update({status:"recorded",debit_bridge_operation_id:operationId,updated_at:new Date().toISOString()}).eq("id",intent.id);
@@ -158,6 +157,7 @@ async function recoverIntents(userId:string,s:Secrets) {
         resolved++;
       }
     } catch { unresolved++; }
+    finally { await db.rpc("aviator_release_bet_intent_recovery",{p_intent_id:intent.id}); }
   }
   return {resolved,unresolved};
 }
@@ -246,8 +246,7 @@ Deno.serve(async(req:Request)=>{
       const min=Number(round.config_snapshot?.min_bet_bdt??1),max=Number(round.config_snapshot?.max_bet_bdt??25000);
       if(stake<min||stake>max) return reply({error:"BET_OUT_OF_RANGE",min_bet_bdt:min,max_bet_bdt:max},422);
 
-      const recovery=await recoverIntents(user.id,s);
-      if(recovery.unresolved>0) return reply({error:"PREVIOUS_BET_RECOVERY_PENDING",message:"A previous bet is being reconciled. Refresh your bet history before placing another bet."},409);
+      // Recovery is serialized per intent and no longer blocks an independent slot.
       let {data:intent,error:intentError}=await db.from("aviator_bet_intents").select("*").eq("player_user_id",user.id).eq("client_request_id",requestId).maybeSingle();
       if(intentError) return reply({error:"BET_INTENT_LOOKUP_FAILED"},503);
       if(intent?.status==="refunded"||intent?.status==="failed") return reply({error:"PREVIOUS_BET_REQUEST_TERMINAL",status:intent.status},409);
@@ -258,16 +257,16 @@ Deno.serve(async(req:Request)=>{
       if(!intent) {
         const session=await bridgeCall("create_session",s.game_api_key,"",{},playerToken);
         const encrypted=await encryptSession(session.session_token);
-        const inserted=await db.from("aviator_bet_intents").insert({
-          client_request_id:requestId,player_user_id:user.id,round_id:roundId,slot_no:slotNo,stake_bdt:stake,
-          bridge_session_id:session.session_id,bridge_session_token_ciphertext:encrypted.ciphertext,bridge_session_token_iv:encrypted.iv,
-          status:"pending_debit",
-        }).select("*").single();
-        if(inserted.error) {
-          const {data:concurrent}=await db.from("aviator_bet_intents").select("*").eq("player_user_id",user.id).eq("client_request_id",requestId).maybeSingle();
-          if(!concurrent) return reply({error:"BET_INTENT_CREATE_FAILED"},503);
-          intent=concurrent;
-        } else intent=inserted.data;
+        const reserved=await db.rpc("aviator_reserve_bet_intent",{
+          p_client_request_id:requestId,p_player_user_id:user.id,p_round_id:roundId,p_slot_no:slotNo,p_stake_bdt:stake,
+          p_bridge_session_id:session.session_id,p_session_ciphertext:encrypted.ciphertext,p_session_iv:encrypted.iv,
+        });
+        if(reserved.error||!reserved.data) {
+          const message=reserved.error?.message??"BET_RESERVATION_FAILED";
+          const status=message.includes("BETTING_CLOSED")?409:message.includes("SLOT_ALREADY_HAS_ACTIVE_BET")||message.includes("SLOT_RESERV")?409:503;
+          return reply({error:message},status);
+        }
+        intent=reserved.data;
       }
       if(intent.round_id!==roundId||Number(intent.stake_bdt)!==stake||Number(intent.slot_no)!==slotNo)
         return reply({error:"CLIENT_REQUEST_ID_REUSED"},409);
@@ -287,23 +286,24 @@ Deno.serve(async(req:Request)=>{
       }
       if(debit.status!=="succeeded"||!debit.operation_id) return reply({error:"BET_DEBIT_NOT_CONFIRMED"},503);
       await db.from("aviator_bet_intents").update({status:"debited",debit_bridge_operation_id:debit.operation_id,updated_at:new Date().toISOString()}).eq("id",intent.id);
-      const recorded=await db.rpc("aviator_record_debited_bet",{
+      let recorded=await db.rpc("aviator_record_debited_bet",{
+        p_round_id:roundId,p_player_user_id:user.id,p_slot_no:slotNo,p_stake_bdt:stake,
+        p_debit_operation_id:debit.operation_id,p_client_request_id:requestId,p_bridge_session_id:intent.bridge_session_id,
+        p_session_ciphertext:intent.bridge_session_token_ciphertext,p_session_iv:intent.bridge_session_token_iv,
+      });
+      if(recorded.error) recorded=await db.rpc("aviator_record_debited_bet",{
         p_round_id:roundId,p_player_user_id:user.id,p_slot_no:slotNo,p_stake_bdt:stake,
         p_debit_operation_id:debit.operation_id,p_client_request_id:requestId,p_bridge_session_id:intent.bridge_session_id,
         p_session_ciphertext:intent.bridge_session_token_ciphertext,p_session_iv:intent.bridge_session_token_iv,
       });
       if(recorded.error) {
-        await db.from("aviator_bet_intents").update({status:"refund_pending",error_code:recorded.error.message,updated_at:new Date().toISOString()}).eq("id",intent.id);
-        try {
-          const refund=await bridgeCall("refund",s.game_api_key,sessionToken,{
-            amount:stake.toFixed(2),idempotency_key:"aviator:bet-recovery:"+requestId,
-            external_event_id:"aviator:bet-recovery:"+requestId,related_operation_id:debit.operation_id,
-          });
-          if(refund.status==="succeeded") await db.from("aviator_bet_intents").update({status:"refunded",updated_at:new Date().toISOString()}).eq("id",intent.id);
-        } catch {}
-        return reply({error:"BET_RECORD_FAILED_REFUND_ATTEMPTED",recovery:"The server is reconciling the debit; do not submit a second bet."},503);
+        await db.from("aviator_bet_intents").update({status:"debited",debit_bridge_operation_id:debit.operation_id,error_code:recorded.error.message,updated_at:new Date().toISOString()}).eq("id",intent.id);
+        return reply({pending:true,request_id:requestId},202);
       }
       await db.from("aviator_bet_intents").update({status:"recorded",updated_at:new Date().toISOString()}).eq("id",intent.id);
+      if(recorded.data?.status==="lost"&&!recorded.data?.settlement_operation_id) {
+        try { await settleCredit(recorded.data,sessionToken,s.game_api_key,0,"loss"); } catch {}
+      }
       return reply({bet:recorded.data,balance_refresh_required:true});
     }
 
