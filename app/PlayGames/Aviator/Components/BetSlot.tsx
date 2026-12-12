@@ -23,9 +23,6 @@ export default function BetSlot({ slot, phase, multiplier, pendingAction, onAmou
             <button type="button" aria-label="Increase stake" onClick={()=>onAmountChange(slot.id,slot.amount+1)} disabled={locked}>＋</button>
           </div>
           <div className="slot-presets">{[1,5,10,100].map(v=><button key={v} type="button" disabled={locked} onClick={()=>onAmountChange(slot.id,v)}>{v.toLocaleString('en-US')}</button>)}</div>
-          {slot.status==='queued' && <small className="slot-state">Waiting for next round</small>}
-          {slot.status==='cashed' && <small className="slot-state slot-win">Cashed out · {slot.cashoutAt?.toFixed(2)}x</small>}
-          {slot.status==='lost' && <small className="slot-state slot-loss">Round lost</small>}
         </div>
         <button
           className={`slot-action ${pendingAction?'is-processing ':''}${canCashout?'action-cashout':slot.status==='queued'&&phase==='waiting'?'action-cancel':'action-bet'}`}
@@ -37,9 +34,6 @@ export default function BetSlot({ slot, phase, multiplier, pendingAction, onAmou
           <span>{pendingAction==='bet'?'PLACING BET...':pendingAction==='cancel'?'CANCELING...':pendingAction==='cashout'?'CASHING OUT...':canCashout?'CASH OUT':slot.status==='queued'?(phase==='waiting'?'CANCEL':'BET LOCKED'):phase==='waiting'?'BET':'WAIT FOR NEXT ROUND'}</span>
           {slot.status!=='queued' && <small>{canCashout?liveReturn.toLocaleString('en-US',{maximumFractionDigits:2}):slot.amount.toLocaleString('en-US',{maximumFractionDigits:2})} BDT</small>}
         </button>
-        <small className="slot-action-hint">
-          {pendingAction==='bet'?'Bet request sent · awaiting server approval':pendingAction==='cancel'?'Cancellation sent · awaiting confirmed refund':pendingAction==='cashout'?'Cash-out sent · awaiting confirmed payout':canCashout?'Tap to collect your live payout':slot.status==='queued'?(phase==='waiting'?'Queued for this round · cancel before betting closes':'Betting is closed · this bet is locked') :phase==='waiting'?'Select amount, then place this bet':'Betting closed · ready for next round'}
-        </small>
       </div>
       {auto && <div className="auto-settings">
         <label className="auto-toggle"><input type="checkbox" checked={slot.autoBet} onChange={e=>onAutoBetChange(slot.id,e.target.checked)}/><span>Auto bet</span></label>
