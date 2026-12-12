@@ -1685,3 +1685,11 @@ Copy this block into the Work Log for each meaningful work batch:
 
 - [x] When a bet record is pending, trigger the existing history-recovery path using the same reservation/idempotency key; no second debit is created.
 - [ ] Latest frontend commit `4f9cc26` GitHub Actions Run #1451 is pending; wait for build/deploy completion and verify browser behavior.
+
+
+## Aviator Bet Slot — remove secondary status copy (2026-12-12)
+- [x] Remove the extra status line below the amount presets (queued/waiting, cashed-out and lost labels).
+- [x] Remove the explanatory helper line beneath each BET/CANCEL/CASH OUT action, including pending approval/refund/payout and betting-phase guidance messages.
+- [x] Preserve the primary action button labels and behavior, per-slot processing states, server-authoritative bet/cancel/cashout requests, wallet settlement, and all round synchronization.
+- [ ] Verify the two bet slots visually on Android after the Pages deployment.
+- **Scope:** app/PlayGames/Aviator/Components/BetSlot.tsx and roadmap documentation only. No SQL, RPC, Supabase Edge Function, Universal Gaming Bridge, wallet, ledger, or financial data changed.
