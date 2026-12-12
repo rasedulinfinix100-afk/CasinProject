@@ -148,7 +148,6 @@ async function readPreparedRound() {
   const { data, error } = await db.from("aviator_rounds")
     .select("round_no,phase,crash_multiplier")
     .eq("phase", "waiting")
-    .not("crash_multiplier", "is", null)
     .order("round_no", { ascending: false })
     .limit(1)
     .maybeSingle();
@@ -173,9 +172,9 @@ Deno.serve(async (req: Request) => {
   }
   if (req.method !== "POST") return reply({ error: "NOT_FOUND" }, 404, origin);
   if (!PROJECT_URL || !SERVICE_KEY || !ANON_KEY) return reply({ error: "SERVICE_UNAVAILABLE" }, 503, origin);
-  const contentLength = Number(req.headers.get("Content-Length") || "0");
-  if (contentLength > 4096) return reply({ error: "INVALID_REQUEST" }, 413, origin);
-  const body = await req.json().catch(() => null);
+  const rawBody = await req.text().catch(() => "");
+  if (new TextEncoder().encode(rawBody).length > 4096) return reply({ error: "INVALID_REQUEST" }, 413, origin);
+  const body = (() => { try { return JSON.parse(rawBody); } catch { return null; } })();
   if (!body || typeof body !== "object" || Array.isArray(body)) return reply({ error: "INVALID_REQUEST" }, 400, origin);
   const action = typeof body.action === "string" ? body.action : "";
 
