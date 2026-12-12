@@ -300,13 +300,17 @@ export default function AviatorGame() {
           const {done,value}=await reader.read();
           if(done)break;
           buffer+=decoder.decode(value,{stream:true});
-          let boundary=buffer.indexOf('\n\n');
-          while(boundary>=0){
+          let separator=buffer.match(/\r?\n\r?\n/);
+          while(separator&&separator.index!==undefined){
+            const boundary=separator.index;
             const block=buffer.slice(0,boundary);
-            buffer=buffer.slice(boundary+2);
-            const line=block.split(/\r?\n/).find(item=>item.startsWith('data:'));
-            if(line){try{applyEvent(JSON.parse(line.slice(5).trim()));}catch{}}
-            boundary=buffer.indexOf('\n\n');
+            buffer=buffer.slice(boundary+separator[0].length);
+            const dataLines=block.split(/\r?\n/).filter(item=>item.startsWith('data:'));
+            if(dataLines.length){
+              const payload=dataLines.map(item=>item.slice(5).trimStart()).join('\n');
+              try{applyEvent(JSON.parse(payload));}catch{}
+            }
+            separator=buffer.match(/\r?\n\r?\n/);
           }
         }
       }catch{
@@ -564,14 +568,13 @@ export default function AviatorGame() {
 
   // Wallet verification is the only financial prerequisite for enabling bets.
   // Round history, active-bet recovery and audio are non-blocking for the game UI.
-  const criticalDataReady=!account.loading&&preloadState.balance&&preloadState.round&&preloadState.bets;
+  const criticalDataReady=!account.loading&&preloadState.balance&&preloadState.round;
   const loaderStatus=account.loading?'Verifying your secure account…'
     :!preloadState.balance?'Synchronizing wallet balance…'
     :!preloadState.round?'Connecting to the live game round…'
     :'Preparing your game session…';
-  // Keep the branded intro on screen until wallet, authoritative round,
-  // and the player's bet recovery/history have all completed. Retry wallet
-  // verification quietly if its request temporarily fails.
+  // Keep the branded intro until wallet and authoritative round are ready.
+  // Bet history/recovery is intentionally non-blocking and retries separately.
   // Keep retrying failed critical requests while the intro is visible.
   // A repeated failure must not silently leave the player on an endless loader.
   useEffect(()=>{
@@ -603,9 +606,8 @@ export default function AviatorGame() {
     setSessionGeneration(value=>value+1);
   };
 
-  // Keep the actual game UI completely unmounted during the SPRIBE intro.
-  // The authoritative stream may continue syncing in the background, but no game
-  // stage, multiplier animation, header or betting controls are rendered yet.
+  // Keep the game UI unmounted only until wallet verification and the first
+  // authoritative round event arrive. History recovery continues independently.
   if(!gameVisible){
     return <main className={`aviator-page ${animationsEnabled?'':'animations-off'} aviator-loading-only`}>
       <SpribeLoadingScreen ready={criticalDataReady} status={loaderStatus} error={preloadError} onRetry={retryPreload} onComplete={()=>setGameVisible(true)}/>
