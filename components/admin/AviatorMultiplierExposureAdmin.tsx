@@ -1,0 +1,40 @@
+"use client";
+import { useCallback, useEffect, useState } from "react";
+import AdminShell from "./AdminShell";
+import { aviatorExposureRequest } from "../../lib/aviatorExposure";
+import "./AviatorMultiplierExposureAdmin.css";
+
+export default function AviatorMultiplierExposureAdmin() {
+ const [enabled,setEnabled]=useState(false);const [hidden,setHidden]=useState(true);const [configured,setConfigured]=useState(false);
+ const [username,setUsername]=useState("");const [password,setPassword]=useState("");const [pin1,setPin1]=useState("");const [pin2,setPin2]=useState("");
+ const [loading,setLoading]=useState(true);const [saving,setSaving]=useState(false);const [error,setError]=useState("");const [notice,setNotice]=useState("");
+ const load=useCallback(async()=>{setLoading(true);setError("");const r=await aviatorExposureRequest({action:"admin_get"},true);if(r.error){setError(r.error.message);setLoading(false);return;}setEnabled(r.data.enabled===true);setHidden(r.data.hidden!==false);setConfigured(r.data.credentials_configured===true);setLoading(false);},[]);
+ useEffect(()=>{void load();},[load]);
+ const save=async()=>{if(saving)return;setSaving(true);setError("");setNotice("");const body:Record<string,unknown>={action:"admin_save",enabled,hidden};
+  if(username.trim())body.username=username.trim();if(password)body.password=password;if(pin1)body.pin1=pin1;if(pin2)body.pin2=pin2;
+  if(!configured&&(!body.username||!body.password||!body.pin1||!body.pin2)){setError("Initial setup requires all four credentials.");setSaving(false);return;}
+  const r=await aviatorExposureRequest(body,true);if(r.error){setError(r.error.message);setSaving(false);return;}
+  setUsername("");setPassword("");setPin1("");setPin2("");setNotice("Saved. Credential values are not displayed or returned.");await load();setSaving(false);
+ };
+ return <AdminShell title="Secure Multiplier Exposure" subtitle="Separate Project 2 access and page controls · Main Admin only" requireAviatorAdmin>
+  <div className="aviator-exposure-admin">
+   <div className="aviator-exposure-admin-banner"><strong>ISOLATED SECURE PAGE</strong><span>Dedicated Edge Function · 10-minute access session</span></div>
+   {error&&<div className="aviator-exposure-admin-error" role="alert">{error}</div>}{notice&&<div className="aviator-exposure-admin-success" role="status">{notice}</div>}
+   {loading?<div className="aviator-exposure-admin-card">Loading secure settings…</div>:<>
+    <section className="aviator-exposure-admin-card"><h2>Page Availability</h2><p>These controls affect only the separate multiplier exposure page.</p>
+     <label className="aviator-exposure-admin-toggle"><span><b>Enable feature</b><small>Allow the separate page to authenticate and read the prepared waiting round.</small></span><input type="checkbox" checked={enabled} onChange={e=>setEnabled(e.target.checked)}/></label>
+     <label className="aviator-exposure-admin-toggle"><span><b>Hide page (404 mode)</b><small>Immediately block page access and invalidate existing sessions.</small></span><input type="checkbox" checked={hidden} onChange={e=>setHidden(e.target.checked)}/></label>
+     <div className="aviator-exposure-admin-state"><span>Credential setup</span><b>{configured?"Configured":"Not configured"}</b></div>
+     <div className="aviator-exposure-admin-state"><span>Required session lifetime</span><b>10 minutes</b></div>
+    </section>
+    <section className="aviator-exposure-admin-card"><h2>Page Credentials</h2><p>Leave a field blank to keep its current value. Existing values can never be viewed.</p>
+     <label>Page-only Username<input value={username} onChange={e=>setUsername(e.target.value)} autoComplete="off" placeholder={configured?"Enter replacement username":"Set username (4–32 characters)"}/></label>
+     <label>Page-only Password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} autoComplete="new-password" placeholder={configured?"Enter replacement password":"Set password (12+ characters)"}/></label>
+     <label>Secret PIN 1<input type="password" inputMode="numeric" value={pin1} onChange={e=>setPin1(e.target.value.replace(/\D/g,"").slice(0,16))} autoComplete="new-password" placeholder={configured?"Replace PIN 1 (8–16 digits)":"Set PIN 1 (8–16 digits)"}/></label>
+     <label>Secret PIN 2<input type="password" inputMode="numeric" value={pin2} onChange={e=>setPin2(e.target.value.replace(/\D/g,"").slice(0,16))} autoComplete="new-password" placeholder={configured?"Replace PIN 2 (8–16 digits)":"Set PIN 2 (8–16 digits)"}/></label>
+    </section>
+    <button className="aviator-exposure-admin-save" type="button" disabled={saving} onClick={()=>void save()}>{saving?"SAVING…":"SAVE SECURE SETTINGS"}</button>
+   </>}
+  </div>
+ </AdminShell>;
+}
