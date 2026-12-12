@@ -226,8 +226,8 @@ Deno.serve(async(req:Request)=>{
       const data=await response.json().catch(()=>({error:"BALANCE_RESPONSE_INVALID"}));
       return reply(data,response.status);
     }
-    const s=await getSecrets();
     if(action==="history") {
+      const s=await getSecrets();
       const recovery=await recoverIntents(user.id,s);
       const {data,error}=await db.from("aviator_bets")
         .select("id,round_id,round_no,slot_no,stake_bdt,status,cashout_multiplier,payout_bdt,created_at,cashed_out_at,settled_at")
@@ -236,19 +236,28 @@ Deno.serve(async(req:Request)=>{
       return reply({bets:data??[],recovery_pending:recovery.unresolved>0});
     }
     if(action==="bet") {
-      await loadGameSettings();
       const roundId=body.round_id;
       const slotNo=Number(body.slot_no);
       const stake=Number(body.amount);
       const requestId=String(body.client_request_id??"");
       if(!validUuid(roundId)||![1,2].includes(slotNo)||!validMoney(stake)||requestId.length<8||requestId.length>128)
         return reply({error:"INVALID_BET_INPUT"},400);
-      const {data:round,error:roundError}=await db.from("aviator_rounds").select("id,phase,betting_closes_at,config_snapshot").eq("id",roundId).maybeSingle();
+
+      // These independent reads used to run serially. Run them together so
+      // settings, secrets, round eligibility and idempotency lookup do not add
+      // avoidable network round-trips to the player's critical path.
+      const [s,_settings,roundResult,intentResult]=await Promise.all([
+        getSecrets(),
+        loadGameSettings(),
+        db.from("aviator_rounds").select("id,phase,betting_closes_at,config_snapshot").eq("id",roundId).maybeSingle(),
+        db.from("aviator_bet_intents").select("*").eq("player_user_id",user.id).eq("client_request_id",requestId).maybeSingle(),
+      ]);
+      const {data:round,error:roundError}=roundResult;
       if(roundError||!round) return reply({error:"ROUND_NOT_FOUND"},404);
 
       // Existing reservations may finish safely after the countdown closes.
       // Only a brand-new request must pass the live betting window below.
-      let {data:intent,error:intentError}=await db.from("aviator_bet_intents").select("*").eq("player_user_id",user.id).eq("client_request_id",requestId).maybeSingle();
+      let {data:intent,error:intentError}=intentResult;
       if(intentError) return reply({error:"BET_INTENT_LOOKUP_FAILED"},503);
       if(intent?.status==="refunded"||intent?.status==="failed") return reply({error:"PREVIOUS_BET_REQUEST_TERMINAL",status:intent.status},409);
       if(intent?.status==="recorded") {
@@ -289,7 +298,9 @@ Deno.serve(async(req:Request)=>{
         return reply({error:error.message||"BET_DEBIT_FAILED",details:error.details??null},error.status??503);
       }
       if(debit.status!=="succeeded"||!debit.operation_id) return reply({error:"BET_DEBIT_NOT_CONFIRMED"},503);
-      await db.from("aviator_bet_intents").update({status:"debited",debit_bridge_operation_id:debit.operation_id,updated_at:new Date().toISOString()}).eq("id",intent.id);
+      // The intent is already durable as pending_debit. Record the confirmed,
+      // idempotent Bridge debit directly; only persist debited state if the
+      // record RPC fails and recovery needs the operation ID.
       let recorded=await db.rpc("aviator_record_debited_bet",{
         p_round_id:roundId,p_player_user_id:user.id,p_slot_no:slotNo,p_stake_bdt:stake,
         p_debit_operation_id:debit.operation_id,p_client_request_id:requestId,p_bridge_session_id:intent.bridge_session_id,
@@ -314,7 +325,8 @@ Deno.serve(async(req:Request)=>{
     if(action==="cashout"||action==="cancel") {
       const betId=body.bet_id;
       if(!validUuid(betId)) return reply({error:"INVALID_BET_ID"},400);
-      let bet=await loadBet(betId,user.id);
+      const [s,loadedBet]=await Promise.all([getSecrets(),loadBet(betId,user.id)]);
+      let bet=loadedBet;
       if(bet.status==="refunded"||bet.status==="lost") return reply({error:"BET_ALREADY_TERMINAL"},409);
       const token=await decryptSession(bet.bridge_session_token_ciphertext,bet.bridge_session_token_iv);
       if(action==="cancel") {
