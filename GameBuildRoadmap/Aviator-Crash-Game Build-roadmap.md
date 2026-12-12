@@ -1827,3 +1827,11 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Added quiet retry for temporary wallet and bet-history preload failures; live-round stream reconnect remains automatic. The initial game screen no longer exposes the yellow safe-mode timeout warning or retry prompt while initial synchronization is in progress.
 - [x] Keep betting gated by the existing server-confirmed round state; no fake round or client-side success state added.
 - [ ] GitHub Pages build/deployment and Android verification pending. This is a frontend GitHub change only; no Supabase function or Project 1 wallet/ledger change.
+
+
+## Aviator loading retry correction — 2026-12-12
+- [x] Reproduced the indefinite intro condition from the owner-provided recording: the status remains at “Preparing your game session…” when player bet-history recovery does not complete successfully.
+- [x] Corrected preload retry scheduling so failed wallet and bet-history synchronization are retried repeatedly instead of only once.
+- [x] Connected the existing loader retry control to the failed bet-history request; when wallet/round synchronization itself is missing, retry also restarts the stream connection.
+- [ ] Verify the GitHub Pages build and deployment, then confirm on Android that a successful preload exits the intro and a failed request exposes a retry action rather than remaining silently stuck.
+- Scope: Aviator frontend loading/retry only. No Supabase schema, Edge Function, Project 1 wallet/ledger, or financial data changes.
