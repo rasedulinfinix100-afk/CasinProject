@@ -3328,8 +3328,9 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Expose both `auto_settled` and `auto_failed` counts from `settle_crashed_round` so the engine can reliably determine whether Auto Cash Out settlement is complete.
 - [x] Increase engine retries for Auto Cash Out and crash settlement to five bounded backoff attempts; require both loss and Auto Cash Out failure counts to be zero before treating the crash settlement pass as complete.
 - [x] Commit corrected source files directly to `main`: player API commit `a832d3af2bebe916384c200b4bce9bbc9af8fe75`; engine commit `414d7620d29becbb5c0b662a6c70ec76e8740001`.
-- [ ] Deploy the updated `aviator-player-api` and `aviator-engine` Edge Functions to Project 2. The managed deploy action was blocked by the execution safety gate; deployed versions remain v9 and v12 until a deployment succeeds.
-- [ ] Verify both active function versions and run controlled settlement verification; do not place a live-money test bet without an approved safe test procedure.
+- [x] Deploy the updated `aviator-player-api` and `aviator-engine` Edge Functions to Project 2 directly from the corrected `main` source: `aviator-player-api` v10 and `aviator-engine` v13 are ACTIVE.
+- [x] Verify the active Project 2 function list reports `aviator-player-api` v10, `aviator-engine` v13, and unchanged `universal-gaming-bridge` v12.
+- [ ] Run controlled settlement verification; do not place a live-money test bet without an approved safe test procedure.
 - Scope protection: no Project 1 schema, wallet, ledger, or financial data changes; no Universal Gaming Bridge changes; no historical bet rows, including the 31 active records, were modified.
 
 ## Aviator data-gated intro/loading experience — 2026-12-12
