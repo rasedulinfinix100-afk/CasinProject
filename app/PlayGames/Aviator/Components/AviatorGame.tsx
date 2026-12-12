@@ -193,6 +193,7 @@ export default function AviatorGame() {
         return;
       }
       setEngineStatus('');
+      if(event.round_id)currentRoundIdRef.current=String(event.round_id);
       if(!firstRoundSyncRef.current){
         firstRoundSyncRef.current=true;
         setPreloadState(current=>({...current,round:true,bets:false}));
