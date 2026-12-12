@@ -3173,3 +3173,11 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Removed the post-action history request from the critical button-response path; history reconciliation runs without delaying button unlock.
 - [ ] Run TypeScript/build and GitHub Actions deployment checks; test accepted/rejected/timeout cases for both independent slots on a real browser.
 - **Safety:** No Supabase schema, Edge Function, Bridge, wallet ledger, Project 1 financial logic or live financial data was changed.
+
+
+## Aviator — Bet request recovery and instant UI feedback (2026-12-12)
+- [x] Fix frontend reuse of a server-confirmed terminal bet request ID by clearing only the matching slot's ID on `PREVIOUS_BET_REQUEST_TERMINAL`.
+- [x] Preserve idempotency keys for recovery-pending, network-ambiguous and server-error outcomes; expose server error code/status to the UI.
+- [x] Retain immediate per-slot pending feedback and duplicate-action lock; never optimistically settle wallet balance.
+- [ ] Verify targeted retry/recovery scenarios and latest GitHub Actions deployment before marking production verification complete.
+- Scope: frontend request handling only; existing Supabase recovery, Bridge, Wallet API, SQL/RPC and financial settlement logic unchanged.
