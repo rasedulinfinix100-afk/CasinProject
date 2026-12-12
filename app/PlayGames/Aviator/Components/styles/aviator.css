@@ -1598,3 +1598,5 @@
   background:linear-gradient(180deg,#1dbd78,#10945d)!important;
   color:#fff!important;
 }
+
+.aviator-engine-status button{display:inline-flex;align-items:center;justify-content:center;margin:7px 0 0 8px;padding:5px 10px;border:1px solid #64748b;border-radius:6px;background:#151f31;color:#f5f7fc;font-size:9px;font-weight:800;cursor:pointer}
