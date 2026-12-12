@@ -1998,3 +1998,11 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Main Admin manages/replaces the page-only username/password and both PINs through the isolated feature-management controls. Existing values are never revealed in plaintext.
 - [ ] Build the two-stage access flow only in the dedicated new Project 2 Edge Function and the isolated exposure route, after remaining security/session decisions and explicit implementation approval.
 - Status remains planning/documentation only; no code, SQL, database object/data, secret, Edge Function, deployment or existing game/Admin logic changed.
+
+
+### Owner decision confirmed — secure exposure session lifetime (2026-12-13)
+- [x] After successful completion of both access stages (page-only Username + Password, followed by Secret PIN 1 + Secret PIN 2), the scoped exposure session remains valid for **10 minutes**.
+- [x] The 10-minute validity period begins only after all four credentials have been successfully verified. When it expires, multiplier reads must be denied and the user must complete both stages again to obtain a new session.
+- [x] Admin disabling the feature or switching the page to hidden/unavailable must invalidate access immediately, without waiting for the 10-minute period to end. Every read must re-check current feature state and session expiry.
+- [ ] Implement this lifetime only in the dedicated new Project 2 Edge Function and isolated exposure page after all remaining decisions and explicit implementation authorization.
+- Status remains planning/documentation only. No source code, SQL, database object/data, secrets, Edge Functions, deployments or existing game/Admin logic changed.
