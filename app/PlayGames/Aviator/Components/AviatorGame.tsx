@@ -76,10 +76,23 @@ export default function AviatorGame() {
   const refreshBalance=useCallback(async()=>{
     if(!account.userId){setBalance(null);setBalanceLoading(false);return true;}
     setBalanceLoading(true);
-    const {data,error}=await aviatorPlayerRequest({action:'balance'});
-    const valid=!error&&Number.isFinite(Number(data?.balance));
-    if(valid)setBalance(Number(data.balance));
-    else if(error)setEngineStatus(error.message);
+    let timeout: number | undefined;
+    const result = await Promise.race([
+      aviatorPlayerRequest({action:'balance'}),
+      new Promise<{data:null;error:{message:string;code:string}}>(resolve => {
+        timeout = window.setTimeout(() => resolve({
+          data: null,
+          error: { message: 'Wallet verification timed out. Betting remains disabled until the balance is confirmed.', code: 'WALLET_SYNC_TIMEOUT' },
+        }), 8000);
+      }),
+    ]);
+    if (timeout !== undefined) window.clearTimeout(timeout);
+    const valid=!result.error&&Number.isFinite(Number(result.data?.balance));
+    if(valid)setBalance(Number(result.data.balance));
+    else {
+      setBalance(null);
+      setEngineStatus(result.error?.message || 'Wallet balance could not be verified. Betting is disabled.');
+    }
     setBalanceLoading(false);
     return valid;
   },[account.userId]);
@@ -405,7 +418,8 @@ export default function AviatorGame() {
   const placeBet=async(id:1|2,terminalRetry=false)=>{
     if(busySlots.current.has(id))return;
     if(!account.userId){showToast('Please sign in before placing a BDT bet.');return;}
-    if(phase!=='waiting'||!currentRoundId){showToast('Betting is closed for this round.');return;}
+    if(account.loading||!preloadState.balance||balanceLoading||balance===null){showToast('Betting is disabled until your wallet balance is verified.');return;}
+    if(!preloadState.round||phase!=='waiting'||!currentRoundId){showToast('Betting is closed until the server confirms the current round.');return;}
     const selected=slots.find(slot=>slot.id===id);
     if(!selected||selected.status==='active'||selected.status==='queued')return;
     const previousSlot=selected;
@@ -543,22 +557,22 @@ export default function AviatorGame() {
     }catch{setProofStatus('Verification unavailable in this browser.');}
   };
 
-  const criticalDataReady=!account.loading&&preloadState.balance&&audio.assetsReady&&((preloadState.round&&preloadState.bets)||roundSyncFallback);
+  // Wallet verification is the only financial prerequisite for enabling bets.
+  // Round history, active-bet recovery and audio are non-blocking for the game UI.
+  const criticalDataReady=!account.loading&&preloadState.balance;
   const loaderStatus=account.loading?'Verifying your secure account…'
     :!preloadState.balance?'Synchronizing wallet balance…'
     :!preloadState.round?(engineStatus||'Connecting to the live game round…')
-    :!preloadState.bets?'Recovering your active bets…'
-    :!audio.assetsReady?'Loading game audio…'
     :'Preparing your game session…';
   useEffect(()=>{
-    if(account.loading||!preloadState.balance||!audio.assetsReady||preloadState.round)return;
+    if(account.loading||preloadState.round)return;
     const timer=window.setTimeout(()=>setRoundSyncFallback(true),10000);
     return ()=>window.clearTimeout(timer);
-  },[account.loading,preloadState.balance,preloadState.round,audio.assetsReady]);
+  },[account.loading,preloadState.round]);
 
   useEffect(()=>{
-    if(preloadState.round&&preloadState.bets)setRoundSyncFallback(false);
-  },[preloadState.round,preloadState.bets]);
+    if(preloadState.round)setRoundSyncFallback(false);
+  },[preloadState.round]);
 
   const retryPreload=()=>{void runCriticalPreload();};
 
