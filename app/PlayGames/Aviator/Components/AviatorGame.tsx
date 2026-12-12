@@ -46,6 +46,7 @@ export default function AviatorGame() {
   const currentRoundIdRef=useRef<string|null>(null);
   const [preloadState,setPreloadState]=useState({balance:false,bets:false,round:false});
   const [preloadError,setPreloadError]=useState(false);
+  const [roundSyncFallback,setRoundSyncFallback]=useState(false);
   const [gameVisible,setGameVisible]=useState(false);
   const [cacheHydratedUser,setCacheHydratedUser]=useState<string|null|undefined>(undefined);
   const firstRoundSyncRef=useRef(false);
@@ -540,13 +541,23 @@ export default function AviatorGame() {
     }catch{setProofStatus('Verification unavailable in this browser.');}
   };
 
-  const criticalDataReady=!account.loading&&preloadState.balance&&preloadState.bets&&preloadState.round&&audio.assetsReady;
+  const criticalDataReady=!account.loading&&preloadState.balance&&audio.assetsReady&&((preloadState.round&&preloadState.bets)||roundSyncFallback);
   const loaderStatus=account.loading?'Verifying your secure account…'
     :!preloadState.balance?'Synchronizing wallet balance…'
     :!preloadState.round?(engineStatus||'Connecting to the live game round…')
     :!preloadState.bets?'Recovering your active bets…'
     :!audio.assetsReady?'Loading game audio…'
     :'Preparing your game session…';
+  useEffect(()=>{
+    if(account.loading||!preloadState.balance||!audio.assetsReady||preloadState.round)return;
+    const timer=window.setTimeout(()=>setRoundSyncFallback(true),10000);
+    return ()=>window.clearTimeout(timer);
+  },[account.loading,preloadState.balance,preloadState.round,audio.assetsReady]);
+
+  useEffect(()=>{
+    if(preloadState.round&&preloadState.bets)setRoundSyncFallback(false);
+  },[preloadState.round,preloadState.bets]);
+
   const retryPreload=()=>{void runCriticalPreload();};
 
   return <main className={`aviator-page ${animationsEnabled?'':'animations-off'}`}>
@@ -592,6 +603,10 @@ export default function AviatorGame() {
       <BetsFeed phase={phase} multiplier={multiplier} myItems={myBets}/>
       <div className="aviator-main">
         <RecentRounds items={history} onMore={()=>setRoundHistoryOpen(true)}/>
+        {roundSyncFallback&&!preloadState.round&&<div className="aviator-engine-status" role="status">
+          Live round connection is taking longer than expected. The game is open in safe mode; betting stays disabled until the server confirms a live round.
+          <button type="button" onClick={()=>{setGameVisible(false);setRoundSyncFallback(false);void runCriticalPreload();setSessionGeneration(value=>value+1);}}>Retry connection</button>
+        </div>}
         {engineStatus&&<div className="aviator-engine-status" role="status">{engineStatus}</div>}
         <GameStage phase={phase} multiplier={multiplier} countdown={countdown} countdownProgress={countdownProgress} crashAt={crashAt} flightElapsedMs={flightElapsedMs} minCrashMultiplier={currentProof?.config_snapshot?.min_crash_multiplier??null}/>
         <BettingPanel slots={slots} phase={phase} pendingActions={pendingActions} multiplier={multiplier} onAmountChange={changeAmount} onBet={placeBet} onCashout={cashout} onCancel={cancel} onAutoBetChange={toggleAutoBet} onAutoCashOutChange={toggleAutoCashOut} onAutoCashOutAtChange={setAutoCashOutAt}/>
