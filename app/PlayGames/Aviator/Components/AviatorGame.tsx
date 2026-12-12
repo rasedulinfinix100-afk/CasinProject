@@ -364,7 +364,6 @@ export default function AviatorGame() {
     if(!selected||!['active','queued'].includes(selected.status)||phase!=='flying'||!betId)return;
     busySlots.current.add(id);
     setPendingActions(current=>({...current,[id]:'cashout'}));
-    showToast('Cash out request sent · awaiting server confirmation.');
     const {data,error}=await aviatorPlayerRequest({action:'cashout',bet_id:betId});
     if(error||!data?.bet){
       setPendingActions(current=>({...current,[id]:null}));
