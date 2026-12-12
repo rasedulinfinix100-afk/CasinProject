@@ -103,14 +103,27 @@ async function independentlyVerifyProof(payload: ProofResponse): Promise<boolean
     const commitment = toHex(await crypto.subtle.digest('SHA-256', encoder.encode(proof.server_seed)));
     const key = await crypto.subtle.importKey('raw', encoder.encode(proof.server_seed),
       { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+    const algorithm = proof.algorithm;
     const signature = await crypto.subtle.sign('HMAC', key,
-      encoder.encode(proof.client_seed + ':' + proof.nonce + ':aviator-hmac-sha256-v1'));
+      encoder.encode(proof.client_seed + ':' + proof.nonce + ':' + algorithm));
     const digest = toHex(signature);
     const sampleInteger = BigInt('0x' + digest.slice(0, 13));
-    const sample = Number(sampleInteger) / 4503599627370496;
-    const base = Math.max(1, Math.min(1000, Math.floor(99 / (1 - sample)) / 100));
-    const threshold = proof.configured_min_crash_multiplier == null ? 1 : Number(proof.configured_min_crash_multiplier);
-    const finalResult = Math.max(base, threshold + 0.01);
+    const uniform = Number(sampleInteger) / 4503599627370496;
+    const threshold = proof.configured_min_crash_multiplier == null ? null : Number(proof.configured_min_crash_multiplier);
+    let sample = uniform;
+    if (algorithm === 'aviator-hmac-sha256-min-v2') {
+      if (threshold === null) return false;
+      const minimumCents = Math.round((threshold + 0.01) * 100);
+      const lowerUniform = 1 - 99 / minimumCents;
+      sample = lowerUniform + (1 - lowerUniform) * uniform;
+    } else if (algorithm !== 'aviator-hmac-sha256-v1') return false;
+    const raw = 99 / (1 - sample);
+    const minimumCents = algorithm === 'aviator-hmac-sha256-min-v2' && threshold !== null
+      ? Math.round((threshold + 0.01) * 100) : 100;
+    const base = Math.max(minimumCents, Math.min(100000, Math.floor(raw))) / 100;
+    const finalResult = algorithm === 'aviator-hmac-sha256-min-v2'
+      ? base
+      : Math.max(base, threshold === null ? 1 : threshold + 0.01);
     return commitment.toLowerCase() === proof.server_seed_hash.toLowerCase()
       && digest === proof.digest.toLowerCase()
       && digest.slice(0, 13) === proof.sample_hex.toLowerCase()
@@ -232,7 +245,7 @@ export default function FairnessPolicyModal({ roundId, roundNo, displayMultiplie
                 <span>{verification?.message || 'Verification status unavailable.'}</span>
                 <small>Commitment: {verification?.commitment_valid ? 'PASS' : 'FAIL'} · Base result: {verification?.base_result_valid ? 'PASS' : 'FAIL'} · Final result: {verification?.final_result_valid ? 'PASS' : 'FAIL'}</small>
               </div>
-              <p className="fairness-policy-algorithm">Algorithm: {proof.algorithm} · House edge: 1% · Maximum: 1000.00x</p>
+              <p className="fairness-policy-algorithm">Algorithm: {proof.algorithm} · {proof.configured_min_crash_multiplier == null ? "House edge: 1%" : "Conditional minimum distribution; standard 1% house edge does not apply"} · Maximum: 1000.00x</p>
             </>
           ) : <div className="fairness-policy-state">Proof data is unavailable for this round.</div>}
         </div>
