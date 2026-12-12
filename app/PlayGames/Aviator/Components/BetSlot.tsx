@@ -34,7 +34,7 @@ export default function BetSlot({ slot, phase, multiplier, pendingAction, onAmou
           onClick={()=>canCashout?onCashout(slot.id):slot.status==='queued'?onCancel(slot.id):onBet(slot.id)}
           disabled={Boolean(pendingAction)|| (canCashout?false:slot.status==='queued'?phase!=='waiting':phase!=='waiting')}
         >
-          <span>{pendingAction==='bet'?(phase==='waiting'?'CANCEL':'CONFIRMING...'):pendingAction==='cancel'?'CANCELING...':pendingAction==='cashout'?'CASHING OUT...':canCashout?'CASH OUT':slot.status==='queued'?(phase==='waiting'?'CANCEL':'BET LOCKED'):phase==='waiting'?'BET':'WAIT FOR NEXT ROUND'}</span>
+          <span>{pendingAction==='bet'?'PLACING BET...':pendingAction==='cancel'?'CANCELING...':pendingAction==='cashout'?'CASHING OUT...':canCashout?'CASH OUT':slot.status==='queued'?(phase==='waiting'?'CANCEL':'BET LOCKED'):phase==='waiting'?'BET':'WAIT FOR NEXT ROUND'}</span>
           {slot.status!=='queued' && <small>{canCashout?liveReturn.toLocaleString('en-US',{maximumFractionDigits:2}):slot.amount.toLocaleString('en-US',{maximumFractionDigits:2})} BDT</small>}
         </button>
         <small className="slot-action-hint">
