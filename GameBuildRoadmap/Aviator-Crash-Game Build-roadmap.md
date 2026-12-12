@@ -1876,3 +1876,12 @@ Copy this block into the Work Log for each meaningful work batch:
 - Preserves the existing round-then-bet lock order, trusted crash boundary, idempotent cashout return and settlement claim reset semantics.
 - Project 2 migration applied and Admin Control Edge Function deployed ACTIVE v11. SQL arithmetic and execute grants verified. Full controlled runtime tests and frontend build/deployment remain pending; no live-money test bet was used.
 - [x] Exact applied migration SQL and service-role-only grants are committed at `supabase/migrations/20261212200603_aviator_maximum_win_gross_payout_v1.sql`.
+
+
+## Maximum Win settlement selector repair — 2026-12-13
+
+- [x] Diagnosed Round #671 Bet `106e6823-5a47-4b92-b936-fa525f79bfab`: ৳9,000 stake, `cashed_out` at 11.11x, gross payout ৳99,990; the debit operation succeeded but settlement operation/timestamp were null.
+- [x] Root cause: `settle_auto_cashouts` and `settle_crashed_round` selected only cashed-out rows with non-null player `auto_cashout_multiplier`. Maximum Win server-generated cashouts have that field null, so they were silently omitted from settlement processing.
+- [x] Fixed both selectors to process all cashed-out, unsettled rows. Added a bounded authenticated history-recovery pass for the current player's unsettled cashouts, reusing the encrypted session and idempotent `aviator:cashout:<bet-id>` Bridge operation.
+- [ ] Project 2 `aviator-player-api` deployment and live settlement verification remain blocked/pending. GitHub source commit `80faf4cd4b59b3e88b2b3f09c5e00b96387762b5`; do not mark wallet credit complete until Bridge journal and Project 1 wallet balance confirm it.
+- Safety boundary: no Project 1 schema/SQL/function/secret/data changes; no Universal Gaming Bridge changes; no manual wallet credit or direct balance mutation.
