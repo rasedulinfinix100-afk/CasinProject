@@ -3362,3 +3362,14 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Hardened the SSE parser to recognize both LF and CRLF event separators and combine multiple data lines before JSON parsing.
 - [ ] Verify GitHub Actions build/deployment and confirm on the owner's Android browser that the loader exits when wallet + first live round are ready, even if History is delayed; verify History retries independently.
 - Scope: frontend-only Aviator startup fix. No SQL, Edge Function, wallet/ledger, Bridge, or historical bet-row changes.
+
+
+## Aviator loader diagnosis — 2026-12-12 (follow-up to 3100d35)
+
+- [x] Confirm GitHub Pages deployment for frontend commit `3100d35`: Actions run #1548 completed successfully.
+- [x] Inspect live Project 2 state: project `tvmzoquucfxtqddmftid` is ACTIVE_HEALTHY; Aviator registration is active, `game_enabled=true`, maintenance=false and emergency_stop=false.
+- [x] Inspect recent Bangladesh Android Chrome telemetry: Aviator Engine and Player API requests returned HTTP 200 during the reported session; no Project 1 wallet, ledger, Bridge or financial data was modified during diagnosis.
+- [x] Identify a frontend lifecycle defect in `SpribeLoadingScreen.tsx`: the minimum-intro completion callback was gated on logo and plane image load/error events. These decorative assets could stall independently of wallet and live-round readiness and prevent `onComplete` from mounting the game UI.
+- [x] Remove decorative image loading from the game-entry readiness gate. The intro now completes after the 2.6-second minimum once the existing wallet verification and authoritative live-round prerequisites are satisfied.
+- [ ] Verify the new fix with GitHub Actions build/deploy and a real Android Chrome session. Do not mark the user-visible issue resolved until the game UI is observed opening on-device.
+- [ ] Preserve fail-closed betting: no bet is permitted until wallet verification and authoritative round synchronization are complete.
