@@ -7,7 +7,7 @@ import './AviatorAdminControl.css';
 
 type Settings = {
   game_enabled: boolean; maintenance_mode: boolean; emergency_stop: boolean;
-  min_bet_bdt: number; max_bet_bdt: number; min_crash_multiplier: number | null;
+  min_bet_bdt: number; max_bet_bdt: number; maximum_win_bdt: number; min_crash_multiplier: number | null;
   revision: number; updated_at?: string;
 };
 type GameAdmin = {user_id:string;role:string;status:string;game_scopes:string[];permissions:Record<string,boolean>;created_at:string};
@@ -17,7 +17,7 @@ type AuditEntry = {
 };
 const defaults: Settings = {
   game_enabled:false,maintenance_mode:false,emergency_stop:false,
-  min_bet_bdt:1,max_bet_bdt:25000,min_crash_multiplier:null,revision:0,
+  min_bet_bdt:1,max_bet_bdt:25000,maximum_win_bdt:100000,min_crash_multiplier:null,revision:0,
 };
 
 export default function AviatorAdminControl() {
@@ -86,12 +86,12 @@ export default function AviatorAdminControl() {
   const save=async()=>{
     if(reason.trim().length<5){setError('Please enter a reason of at least 5 characters for the Admin audit.');return;}
     if(settings.min_bet_bdt<1||settings.max_bet_bdt<settings.min_bet_bdt||settings.max_bet_bdt>25000){setError('Bet limits must be between 1 and 25,000 BDT, and maximum must be at least minimum.');return;}
-    if(settings.min_crash_multiplier!==null&&(settings.min_crash_multiplier<1.01||settings.min_crash_multiplier>999.99)){setError('No-crash-through value must be between 1.01x and 999.99x, or cleared.');return;}
+    if(settings.maximum_win_bdt<settings.max_bet_bdt||settings.maximum_win_bdt>100000000||!Number.isFinite(settings.maximum_win_bdt)||Math.round(settings.maximum_win_bdt*100)!==settings.maximum_win_bdt*100){setError('Maximum Win must be at least the Maximum Bet, at most 100,000,000 BDT, with up to 2 decimals.');return;}\n    if(settings.min_crash_multiplier!==null&&(settings.min_crash_multiplier<1.01||settings.min_crash_multiplier>999.99)){setError('No-crash-through value must be between 1.01x and 999.99x, or cleared.');return;}
     setSaving(true);setError('');setNotice('');
     const payload={
       game_enabled:settings.game_enabled,maintenance_mode:settings.maintenance_mode,emergency_stop:settings.emergency_stop,
       min_bet_bdt:Number(settings.min_bet_bdt),max_bet_bdt:Number(settings.max_bet_bdt),
-      min_crash_multiplier:settings.min_crash_multiplier===null?null:Number(settings.min_crash_multiplier),
+      maximum_win_bdt:Number(settings.maximum_win_bdt),\n      min_crash_multiplier:settings.min_crash_multiplier===null?null:Number(settings.min_crash_multiplier),
     };
     const {data,error}=await aviatorAdminRequest({action:'update',settings:payload,reason:reason.trim()});
     if(error||!data?.updated){setError(data?.error||error?.message||'Configuration was not saved.');setSaving(false);return;}
@@ -122,6 +122,12 @@ export default function AviatorAdminControl() {
           <label>Minimum Bet (BDT)<input type="number" min="1" max="25000" step="0.01" value={settings.min_bet_bdt} onChange={e=>update('min_bet_bdt',Number(e.target.value))}/></label>
           <label>Maximum Bet (BDT)<input type="number" min="1" max="25000" step="0.01" value={settings.max_bet_bdt} onChange={e=>update('max_bet_bdt',Number(e.target.value))}/></label>
         </div>
+      </section>
+
+      <section className="aviator-admin-card">
+        <header><div><h2>Maximum Win</h2><p>Server-enforced maximum gross payout per bet, including the original stake. Applies to new rounds only.</p></div></header>
+        <label className="aviator-admin-crash-field">Maximum payout (BDT)<input type="number" min={settings.max_bet_bdt} max="100000000" step="0.01" value={settings.maximum_win_bdt} onChange={e=>update('maximum_win_bdt',Number(e.target.value))}/></label>
+        <p className="aviator-admin-warning">Example: ৳5,000 stake × 20.00x = ৳100,000 total payout. The server automatically cashes out at the cap; a lower personal Auto Cashout target still takes priority. Maximum Win must be at least the Maximum Bet.</p>
       </section>
 
       <section className="aviator-admin-card">
@@ -163,7 +169,7 @@ export default function AviatorAdminControl() {
         <header><div><h2>Admin Audit</h2><p>Configuration changes only · Last 100 entries retained.</p></div><span>{audit.length} RECORDS</span></header>
         <label className="aviator-admin-reason">Reason for this configuration change<textarea value={reason} maxLength={500} rows={2} placeholder="Explain why these settings are being changed…" onChange={e=>setReason(e.target.value)}/></label>
         <div className="aviator-admin-actions"><button type="button" onClick={()=>void load()} disabled={loading||saving}>Refresh</button><button type="button" onClick={()=>void save()} disabled={loading||saving}>{saving?'Saving…':'Save Configuration'}</button></div>
-        {audit.length>0&&<div className="aviator-admin-audit-list">{audit.slice(0,20).map((entry,index)=><article key={entry.created_at||index}><div><strong>{entry.action||'Configuration updated'}</strong><time>{entry.created_at?new Date(entry.created_at).toLocaleString('en-GB'):'—'}</time></div><p>{entry.reason||'No reason provided'}</p><small>No crash through: {entry.after?.min_crash_multiplier==null?'Normal':String(entry.after.min_crash_multiplier)+'x'} · Bet: {entry.after?.min_bet_bdt??'—'}–{entry.after?.max_bet_bdt??'—'} BDT</small></article>)}</div>}
+        {audit.length>0&&<div className="aviator-admin-audit-list">{audit.slice(0,20).map((entry,index)=><article key={entry.created_at||index}><div><strong>{entry.action||'Configuration updated'}</strong><time>{entry.created_at?new Date(entry.created_at).toLocaleString('en-GB'):'—'}</time></div><p>{entry.reason||'No reason provided'}</p><small>No crash through: {entry.after?.min_crash_multiplier==null?'Normal':String(entry.after.min_crash_multiplier)+'x'} · Bet: {entry.after?.min_bet_bdt??'—'}–{entry.after?.max_bet_bdt??'—'} BDT · Maximum Win: ৳{entry.after?.maximum_win_bdt??100000}</small></article>)}</div>}
         {audit.length===0&&!loading&&<p className="aviator-admin-empty">No configuration changes have been recorded yet.</p>}
       </section>
       {loading&&<div className="aviator-admin-loading">Loading secure server configuration…</div>}
