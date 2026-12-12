@@ -217,6 +217,21 @@ Deno.serve(async(req:Request)=>{
     if(!validUuid(body.round_id)) return reply({error:"INVALID_ROUND_ID"},400);
     const {data:round,error:roundError}=await db.from("aviator_rounds").select("id,phase").eq("id",body.round_id).maybeSingle();
     if(roundError||!round||round.phase!=="crashed") return reply({error:"ROUND_NOT_CRASHED"},409);
+    const {error:autoProcessError}=await db.rpc("aviator_process_auto_cashouts",{p_round_id:body.round_id});
+    if(autoProcessError) return reply({error:"AUTO_CASHOUT_PROCESS_FAILED"},503);
+    const {data:autoBets,error:autoLookupError}=await db.from("aviator_bets")
+      .select("*").eq("round_id",body.round_id).eq("status","cashed_out")
+      .not("auto_cashout_multiplier","is",null).is("settlement_operation_id",null).limit(100);
+    if(autoLookupError) return reply({error:"AUTO_CASHOUT_LOOKUP_FAILED"},503);
+    const s=await getSecrets(); let autoSettled=0,autoFailed=0;
+    for(const bet of (autoBets??[])) {
+      try {
+        const token=await decryptSession(bet.bridge_session_token_ciphertext,bet.bridge_session_token_iv);
+        const result=await settleCredit(bet,token,s.game_api_key,Number(bet.payout_bdt),"cashout");
+        if(result.status!=="succeeded") throw new Error("AUTO_CASHOUT_SETTLEMENT_PENDING");
+        autoSettled++;
+      } catch { autoFailed++; }
+    }
     const {data:bets,error}=await db.rpc("aviator_claim_round_losses",{p_round_id:body.round_id});
     if(error) return reply({error:"LOSS_CLAIM_FAILED"},503);
     const s=await getSecrets();
