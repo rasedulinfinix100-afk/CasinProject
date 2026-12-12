@@ -3321,14 +3321,16 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] GitHub Pages build and Android manual-entry validation pending.
 
 
-## Aviator settlement reliability correction — 2026-12-12
-- [x] Identify a critical completion-order bug in `aviator-player-api`: `settleCredit()` persisted `settlement_operation_id` before verifying Bridge `status === "succeeded"`, which could mark a pending operation as finalized and prevent retry.
-- [x] Correct `settleCredit()` to require a successful Bridge response and a non-empty operation ID before persisting settlement completion; pending/error responses remain retryable under the existing idempotency key.
-- [x] Increase crash settlement retries in `aviator-engine` to five bounded backoff attempts and require both loss and auto-cashout failure counts to be zero before considering the round's settlement pass complete.
-- [ ] Deploy the updated `aviator-player-api` and `aviator-engine` Edge Functions to Project 2. Deployment was attempted but blocked by the execution safety gate; deployed versions remain unchanged until deployment succeeds.
-- [ ] Verify deployment versions and confirm a newly placed test bet settles correctly through the Bridge. Do not alter historical active test bets as part of this fix.
-- Scope protection: no Project 1 schema, wallet, ledger, or financial data changes; no historical active test bet rows changed.
+## Aviator settlement reliability correction — 2026-12-13
 
+- [x] Re-inspected the deployed Project 2 sources: `aviator-player-api` v9 was persisting Bridge operation IDs without first requiring `status === "succeeded"` and a non-empty operation ID.
+- [x] Corrected `settleCredit()` to require explicit Bridge success and a valid operation ID before persisting settlement completion; preserve the existing per-bet idempotency key and related debit operation.
+- [x] Expose both `auto_settled` and `auto_failed` counts from `settle_crashed_round` so the engine can reliably determine whether Auto Cash Out settlement is complete.
+- [x] Increase engine retries for Auto Cash Out and crash settlement to five bounded backoff attempts; require both loss and Auto Cash Out failure counts to be zero before treating the crash settlement pass as complete.
+- [x] Commit corrected source files directly to `main`: player API commit `a832d3af2bebe916384c200b4bce9bbc9af8fe75`; engine commit `414d7620d29becbb5c0b662a6c70ec76e8740001`.
+- [ ] Deploy the updated `aviator-player-api` and `aviator-engine` Edge Functions to Project 2. The managed deploy action was blocked by the execution safety gate; deployed versions remain v9 and v12 until a deployment succeeds.
+- [ ] Verify both active function versions and run controlled settlement verification; do not place a live-money test bet without an approved safe test procedure.
+- Scope protection: no Project 1 schema, wallet, ledger, or financial data changes; no Universal Gaming Bridge changes; no historical bet rows, including the 31 active records, were modified.
 
 ## Aviator data-gated intro/loading experience — 2026-12-12
 - [x] Identified why the warning appeared: the SPRIBE loader had a hard 4.5-second deadline and could reveal the game UI after only wallet readiness, even when the authoritative live-round stream and player bet-history recovery were still pending.
