@@ -64,6 +64,87 @@ function Field({ label, value, copy = false }: { label: string; value: string; c
   );
 }
 
+
+const FAIRNESS_CACHE_KEY = 'aviator-fairness-proof-cache-v1';
+const FAIRNESS_CACHE_LIMIT = 100;
+const proofRequests = new Map<string, Promise<ProofResponse>>();
+
+function readCachedProof(roundId: string): ProofResponse | null {
+  try {
+    const cache = JSON.parse(window.localStorage.getItem(FAIRNESS_CACHE_KEY) || '{}');
+    const entry = cache?.[roundId];
+    return entry && typeof entry === 'object' ? entry as ProofResponse : null;
+  } catch { return null; }
+}
+
+function writeCachedProof(roundId: string, payload: ProofResponse) {
+  try {
+    const cache = JSON.parse(window.localStorage.getItem(FAIRNESS_CACHE_KEY) || '{}');
+    const next = cache && typeof cache === 'object' ? cache : {};
+    next[roundId] = payload;
+    const keys = Object.keys(next);
+    while (keys.length > FAIRNESS_CACHE_LIMIT) delete next[keys.shift() as string];
+    window.localStorage.setItem(FAIRNESS_CACHE_KEY, JSON.stringify(next));
+  } catch { /* Storage may be unavailable; in-memory deduplication remains active. */ }
+}
+
+async function independentlyVerifyProof(payload: ProofResponse): Promise<boolean> {
+  const proof = payload.proof;
+  const round = payload.round;
+  const serverVerification = payload.verification;
+  if (!proof || !round || !serverVerification?.verified
+    || !serverVerification.commitment_valid
+    || !serverVerification.base_result_valid
+    || !serverVerification.final_result_valid) return false;
+  try {
+    const encoder = new TextEncoder();
+    const toHex = (buffer: ArrayBuffer) =>
+      Array.from(new Uint8Array(buffer), byte => byte.toString(16).padStart(2, '0')).join('');
+    const commitment = toHex(await crypto.subtle.digest('SHA-256', encoder.encode(proof.server_seed)));
+    const key = await crypto.subtle.importKey('raw', encoder.encode(proof.server_seed),
+      { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+    const signature = await crypto.subtle.sign('HMAC', key,
+      encoder.encode(proof.client_seed + ':' + proof.nonce + ':aviator-hmac-sha256-v1'));
+    const digest = toHex(signature);
+    const sampleInteger = BigInt('0x' + digest.slice(0, 13));
+    const sample = Number(sampleInteger) / 4503599627370496;
+    const base = Math.max(1, Math.min(1000, Math.floor(99 / (1 - sample)) / 100));
+    const threshold = proof.configured_min_crash_multiplier == null ? 1 : Number(proof.configured_min_crash_multiplier);
+    const finalResult = Math.max(base, threshold + 0.01);
+    return commitment.toLowerCase() === proof.server_seed_hash.toLowerCase()
+      && digest === proof.digest.toLowerCase()
+      && digest.slice(0, 13) === proof.sample_hex.toLowerCase()
+      && sampleInteger.toString(10) === proof.sample_decimal
+      && base.toFixed(2) === Number(proof.calculated_base_crash).toFixed(2)
+      && base.toFixed(2) === Number(round.base_crash_multiplier).toFixed(2)
+      && finalResult.toFixed(2) === Number(proof.calculated_final_crash).toFixed(2)
+      && finalResult.toFixed(2) === Number(round.crash_multiplier).toFixed(2);
+  } catch { return false; }
+}
+
+async function getRoundProof(roundId: string): Promise<ProofResponse> {
+  const cached = readCachedProof(roundId);
+  if (cached && await independentlyVerifyProof(cached)) return cached;
+  const existingRequest = proofRequests.get(roundId);
+  if (existingRequest) return existingRequest;
+  const request = (async () => {
+    const response = await fetch(GAMING_URL + '/functions/v1/aviator-fairness-proof', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: GAMING_ANON_KEY },
+      cache: 'no-store',
+      body: JSON.stringify({ round_id: roundId }),
+    });
+    const payload = await response.json().catch(() => ({})) as ProofResponse;
+    if (!response.ok) throw new Error(payload?.message || payload?.error || 'Unable to load round proof.');
+    if (!await independentlyVerifyProof(payload)) throw new Error('Local verification failed. The proof was not cached.');
+    writeCachedProof(roundId, payload);
+    return payload;
+  })();
+  proofRequests.set(roundId, request);
+  try { return await request; }
+  finally { proofRequests.delete(roundId); }
+}
+
 function formatTime(value?: string) {
   if (!value) return '--:--:--';
   const date = new Date(value);
@@ -83,26 +164,15 @@ export default function FairnessPolicyModal({ roundId, roundNo, displayMultiplie
 
   useEffect(() => {
     let active = true;
-    const load = async () => {
-      setLoading(true);
-      setError('');
-      try {
-        const response = await fetch(GAMING_URL + '/functions/v1/aviator-fairness-proof', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', apikey: GAMING_ANON_KEY },
-          cache: 'no-store',
-          body: JSON.stringify({ round_id: roundId }),
-        });
-        const payload = await response.json().catch(() => ({}));
-        if (!response.ok) throw new Error(payload?.message || payload?.error || 'Unable to load round proof.');
-        if (active) setResult(payload as ProofResponse);
-      } catch (cause) {
+    setResult(null);
+    setLoading(true);
+    setError('');
+    getRoundProof(roundId)
+      .then(payload => { if (active) setResult(payload); })
+      .catch(cause => {
         if (active) setError(cause instanceof Error ? cause.message : 'Unable to load round proof.');
-      } finally {
-        if (active) setLoading(false);
-      }
-    };
-    void load();
+      })
+      .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, [roundId]);
 
