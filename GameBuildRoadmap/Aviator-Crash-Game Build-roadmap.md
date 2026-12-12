@@ -1990,3 +1990,11 @@ Copy this block into the Work Log for each meaningful work batch:
 - **Unresolved credential-flow decision:** the owner mentioned both a page-only username/password and two Secret PINs. Confirm whether access requires username + password + PIN 1 + PIN 2, or only PIN 1 + PIN 2. Implementation is blocked until this is explicit.
 - All credential checks, page-hidden state, enable/disable state and multiplier reads must be enforced by the new Edge Function; frontend route hiding/CORS alone is insufficient. Never store or return plaintext credentials.
 - Status remains planning/documentation only; no source code, SQL, database object/data, secret, Edge Function, deployment or existing game/admin logic changed.
+
+
+### Owner decision confirmed — four-credential two-stage access (2026-12-13)
+- [x] Confirmed exact gate sequence: **Stage 1:** Admin-managed page-only Username + Password; **Stage 2:** Secret PIN 1 + Secret PIN 2. All four credentials must pass in sequence.
+- [x] The page-only Username/Password is separate from player identity/authentication and must never work on the ordinary site login or create a player account.
+- [x] Main Admin manages/replaces the page-only username/password and both PINs through the isolated feature-management controls. Existing values are never revealed in plaintext.
+- [ ] Build the two-stage access flow only in the dedicated new Project 2 Edge Function and the isolated exposure route, after remaining security/session decisions and explicit implementation approval.
+- Status remains planning/documentation only; no code, SQL, database object/data, secret, Edge Function, deployment or existing game/Admin logic changed.
