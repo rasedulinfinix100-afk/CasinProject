@@ -1665,3 +1665,20 @@ Copy this block into the Work Log for each meaningful work batch:
 - [ ] Verify GitHub Actions build/deployment and perform a real-browser smoke test before declaring the fix live.
 
 **Scope note:** This change fixes the proven stale terminal request-ID loop and improves error classification. It does not remove the server's financial recovery checks or promise zero network latency; doing so would risk duplicate debits or unresolved wallet operations. The UI responds immediately while settlement remains authoritative on the server.
+
+
+## Aviator bet lifecycle hardening — 2026-12-12
+- [x] Inspect live Project 2 PostgreSQL errors: `BETTING_CLOSED` (9 occurrences), `SLOT_ALREADY_HAS_ACTIVE_BET` (2), and a duplicate Bridge refund idempotency insert (1) were confirmed in the 24-hour log window.
+- [x] Confirm root cause: wallet debit ran before final bet-record RPC; the RPC rechecked the countdown and slot state after the multi-hop wallet call, so a valid debit could fail to record and trigger refund recovery.
+- [x] Add atomic slot reservation before debit, with per-player/round/slot serialization and a partial unique reservation index.
+- [x] Allow an already-reserved request to finish recording after the countdown closes; if the round has already crashed, record it as lost and submit the zero-value loss settlement.
+- [x] Add a per-intent recovery lease so simultaneous history/bet recovery workers cannot race the same refund operation.
+- [x] Stop converting every bet-record RPC error into an immediate refund. Confirmed debits remain retryable and are reconciled using the same idempotency key.
+- [x] Remove global recovery from the new-bet critical path so one unresolved slot does not block the other independent slot.
+- [x] Frontend automatically retries one server-confirmed terminal request with a fresh ID and suppresses raw internal error-code popups for bet/cancel/cashout failures.
+- [x] Apply Project 2 migration `aviator_atomic_bet_reservation_and_recovery` and verify reservation index and recovery RPCs exist.
+- [x] Deploy Project 2 `aviator-player-api` Edge Function version 6 (version 7 source update is committed but deployment attempt was blocked; do not treat it as live).
+- [ ] Verify latest frontend GitHub Actions build/deployment and deploy the latest Edge Function source revision.
+- [ ] Run controlled end-to-end tests for countdown race, occupied slot, repeated terminal request, timeout after debit, independent slots, cancel, cashout and ledger idempotency before declaring fully resolved.
+
+**Safety boundary:** No Project 1 schema, Wallet API, ledger, financial SQL/RPC or data was changed. Universal Gaming Bridge implementation was not modified. No live test bet/debit/refund was submitted.
