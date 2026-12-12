@@ -3373,3 +3373,11 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Remove decorative image loading from the game-entry readiness gate. The intro now completes after the 2.6-second minimum once the existing wallet verification and authoritative live-round prerequisites are satisfied.
 - [ ] Verify the new fix with GitHub Actions build/deploy and a real Android Chrome session. Do not mark the user-visible issue resolved until the game UI is observed opening on-device.
 - [ ] Preserve fail-closed betting: no bet is permitted until wallet verification and authoritative round synchronization are complete.
+
+
+## Aviator Bet / Cancel / Cash Out border-only visual refinement — 2026-12-12
+
+- [x] Preserve the Bet button's supplied-reference green fill and pale-green outline.
+- [x] Change only the Cancel and Cash Out button outlines to dark charcoal `#292b2e`; retain their existing state-specific fill colors, text, dimensions, disabled/processing styles and hover behavior.
+- [x] CSS-only change in `app/PlayGames/Aviator/Components/styles/aviator.css`; no React/TypeScript component, state, callback, API, wallet, Bridge, Supabase function, database, or financial logic changed.
+- [ ] Verify GitHub Actions build/Pages deployment and visually confirm Bet, Cancel and Cash Out states on Android.
