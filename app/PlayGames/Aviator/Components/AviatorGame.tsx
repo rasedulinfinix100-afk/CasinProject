@@ -27,6 +27,8 @@ const bufferHex = (buffer: ArrayBuffer) => Array.from(new Uint8Array(buffer), va
 export default function AviatorGame() {
   const [phase,setPhase]=useState<RoundPhase>('waiting');
   const [countdown,setCountdown]=useState(8);
+  const [countdownProgress,setCountdownProgress]=useState(0);
+  const countdownClock=useRef({roundId:null as string|null,lastServerSecond:8,baseProgress:0,tickStartedAt:0});
   const [multiplier,setMultiplier]=useState(1);
   const [flightElapsedMs,setFlightElapsedMs]=useState(0);
   const flightClock=useRef({elapsedMs:0,receivedAt:0});
@@ -137,10 +139,22 @@ export default function AviatorGame() {
       if(event.round_no)setRoundNo(Number(event.round_no));
       if(event.server_seed_hash)setCurrentProof(event);
       if(event.phase==='waiting'){
-        if(event.round_id)setCurrentRoundId(String(event.round_id));
+        const incomingRoundId=event.round_id?String(event.round_id):null;
+        if(incomingRoundId)setCurrentRoundId(incomingRoundId);
+        const nextSecond=Math.max(0,Math.min(8,Math.floor(Number(event.countdown??8))));
+        const clock=countdownClock.current;
+        const newRound=Boolean(incomingRoundId&&incomingRoundId!==clock.roundId);
+        const countdownMoved=nextSecond!==clock.lastServerSecond;
+        if(newRound||phaseRef.current!=='waiting'||countdownMoved){
+          clock.roundId=incomingRoundId??clock.roundId;
+          clock.lastServerSecond=nextSecond;
+          clock.baseProgress=8-nextSecond;
+          clock.tickStartedAt=performance.now();
+          setCountdownProgress(clock.baseProgress);
+        }
         phaseRef.current='waiting';
         setPhase('waiting');
-        setCountdown(Number(event.countdown??8));
+        setCountdown(nextSecond);
         setMultiplier(1);
         setFlightElapsedMs(0);
         setSlots(current=>current.some(slot=>slot.status==='lost'||slot.status==='cashed')
@@ -217,6 +231,16 @@ export default function AviatorGame() {
       controller?.abort();
     };
   },[refreshBalance,loadMyBets]);
+
+  useEffect(()=>{
+    if(phase!=='waiting')return;
+    const timer=window.setInterval(()=>{
+      const clock=countdownClock.current;
+      const progress=Math.min(8,clock.baseProgress+Math.max(0,performance.now()-clock.tickStartedAt)/1000);
+      setCountdownProgress(progress);
+    },50);
+    return ()=>window.clearInterval(timer);
+  },[phase]);
 
   useEffect(()=>{
     if(phase!=='flying')return;
@@ -431,7 +455,7 @@ export default function AviatorGame() {
       <div className="aviator-main">
         <RecentRounds items={history} onMore={()=>setRoundHistoryOpen(true)}/>
         {engineStatus&&<div className="aviator-engine-status" role="status">{engineStatus}</div>}
-        <GameStage phase={phase} multiplier={multiplier} countdown={countdown} crashAt={crashAt} flightElapsedMs={flightElapsedMs} minCrashMultiplier={currentProof?.config_snapshot?.min_crash_multiplier??null}/>
+        <GameStage phase={phase} multiplier={multiplier} countdown={countdown} countdownProgress={countdownProgress} crashAt={crashAt} flightElapsedMs={flightElapsedMs} minCrashMultiplier={currentProof?.config_snapshot?.min_crash_multiplier??null}/>
         <BettingPanel slots={slots} phase={phase} pendingActions={pendingActions} multiplier={multiplier} onAmountChange={changeAmount} onBet={placeBet} onCashout={cashout} onCancel={cancel} onAutoBetChange={toggleAutoBet} onAutoCashOutChange={toggleAutoCashOut} onAutoCashOutAtChange={setAutoCashOutAt}/>
         <div className="aviator-mobile-feed"><BetsFeed phase={phase} multiplier={multiplier} myItems={myBets}/></div>
         <div className="aviator-footer"><span>ROUND #{roundNumber}</span><span>{account.userId?'REAL WALLET · BDT':'SIGN IN TO BET'}</span><button onClick={()=>setTutorial(true)}>HOW TO PLAY ?</button></div>
