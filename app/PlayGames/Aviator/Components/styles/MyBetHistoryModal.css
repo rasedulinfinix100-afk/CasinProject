@@ -1,0 +1,68 @@
+.my-bet-history-backdrop{
+  position:fixed;inset:0;z-index:130;display:flex;align-items:flex-start;justify-content:center;
+  padding:0;background:#000c;animation:my-bet-history-fade .16s ease-out both;
+}
+.my-bet-history-modal{
+  width:min(100%,1080px);max-height:100dvh;display:flex;flex-direction:column;overflow:hidden;
+  border:1px solid #303438;border-top:0;border-radius:0 0 15px 15px;background:#191a1b;
+  color:#f4f5f6;box-shadow:0 16px 48px #0009;
+}
+.my-bet-history-header{
+  min-height:78px;flex:0 0 78px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 22px;background:#292b2e;border-bottom:1px solid #34373a;
+}
+.my-bet-history-header h2{margin:0;color:#f1f2f3;font-size:clamp(22px,4.8vw,42px);font-weight:400;letter-spacing:.3px}
+.my-bet-history-header button{
+  width:48px;height:48px;padding:0;border:0;background:transparent;color:#9ca4aa;
+  font-size:54px;font-weight:300;line-height:42px;cursor:pointer;
+}
+.my-bet-history-scroll{min-height:0;overflow:auto;overscroll-behavior:contain}
+.my-bet-history-columns,.my-bet-history-row{
+  min-width:620px;display:grid;grid-template-columns:minmax(150px,1.35fr) minmax(90px,.8fr) minmax(90px,.75fr) minmax(150px,1.1fr) 42px;
+  align-items:center;column-gap:8px;
+}
+.my-bet-history-columns{
+  min-height:100px;padding:0 18px;color:#85888c;font-size:clamp(16px,3.2vw,28px);font-weight:400;
+}
+.my-bet-history-columns span:not(:first-child){text-align:center}
+.my-bet-history-rows{display:flex;flex-direction:column;gap:8px;padding:0 7px 16px}
+.my-bet-history-row{
+  min-height:104px;padding:8px 12px;border:2px solid transparent;border-radius:24px;
+  background:#101112;color:#aeb0b2;
+}
+.my-bet-history-row.is-cashed-out{
+  border-color:#367d12;background:#123506;color:#f3f5f0;
+}
+.my-bet-history-row.is-not-cashed-out{border-color:transparent;background:#101112}
+.my-bet-history-date{display:flex;flex-direction:column;gap:0;padding-left:5px;font-size:clamp(18px,3.5vw,30px);font-weight:400;line-height:1.16;font-variant-numeric:tabular-nums}
+.my-bet-history-date strong{font-weight:400}
+.my-bet-history-date small{font-size:inherit;color:inherit}
+.my-bet-history-amount,.my-bet-history-payout{
+  text-align:center;font-size:clamp(21px,3.8vw,34px);font-weight:400;font-variant-numeric:tabular-nums;
+}
+.my-bet-history-row.is-not-cashed-out .my-bet-history-amount{color:#85888b}
+.my-bet-history-multiplier{display:flex;justify-content:center}
+.my-bet-history-multiplier strong{
+  min-width:92px;padding:12px 13px;border-radius:28px;background:#050607;text-align:center;
+  color:#43a9ed;font-size:clamp(19px,3.4vw,29px);font-weight:800;font-variant-numeric:tabular-nums;
+}
+.my-bet-history-multiplier strong.is-low{color:#43a9ed}
+.my-bet-history-multiplier strong.is-medium{color:#a24be0}
+.my-bet-history-multiplier strong.is-high{color:#dc35b5}
+.my-bet-history-payout{color:#f3f5f0}
+.my-bet-history-proof{display:flex;align-items:center;justify-content:center}
+.my-bet-history-shield{width:38px;height:42px;fill:none;stroke:#4a9d2d;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.my-bet-history-empty{margin:26px 18px;padding:30px 12px;text-align:center;color:#85888c;font-size:15px}
+@keyframes my-bet-history-fade{from{opacity:0}to{opacity:1}}
+@media(max-width:640px){
+  .my-bet-history-header{min-height:62px;flex-basis:62px;padding:0 14px}
+  .my-bet-history-header button{width:38px;height:38px;font-size:44px}
+  .my-bet-history-columns{min-height:72px;padding:0 12px;font-size:16px}
+  .my-bet-history-rows{gap:6px;padding:0 5px 12px}
+  .my-bet-history-row{min-height:78px;padding:6px 8px;border-radius:18px;border-width:2px}
+  .my-bet-history-date{padding-left:2px;font-size:17px}
+  .my-bet-history-amount,.my-bet-history-payout{font-size:19px}
+  .my-bet-history-multiplier strong{min-width:68px;padding:9px 7px;font-size:17px}
+  .my-bet-history-shield{width:29px;height:33px}
+}
+@media(prefers-reduced-motion:reduce){.my-bet-history-backdrop{animation:none}}
