@@ -3417,3 +3417,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Set Cash Out fill to `#FFBF00` and border to `#FFD700`.
 - [x] CSS-only change in `aviator.css`; no BetSlot state, click handler, disabled condition, callback, API, wallet, Bridge, Supabase function, database, or settlement logic changed.
 - [ ] Verify GitHub Actions deployment and visually check locked Bet, Cancel, and Cash Out on Android.
+
+
+## Aviator BET/AUTO tab centering — 2026-12-12
+
+- [x] Center the BET/AUTO selector horizontally within each bet card.
+- [x] Size the selector to its two buttons rather than stretching it across the card; avoid excess blank space on either side.
+- [x] Keep the BET/AUTO controls and the right-aligned slot label in the same header row.
+- [x] CSS-only change in `aviator.css`; no component structure, tab behavior, bet controls, callbacks, API, wallet, or game logic changed.
+- [ ] Verify GitHub Actions deployment and Android card alignment.
