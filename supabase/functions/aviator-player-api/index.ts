@@ -234,7 +234,6 @@ Deno.serve(async(req:Request)=>{
     }
     const {data:bets,error}=await db.rpc("aviator_claim_round_losses",{p_round_id:body.round_id});
     if(error) return reply({error:"LOSS_CLAIM_FAILED"},503);
-    const s=await getSecrets();
     let settled=0,failed=0;
     for(const bet of (bets??[])) {
       try {
