@@ -1981,3 +1981,12 @@ Copy this block into the Work Log for each meaningful work batch:
 - [ ] Verify the displayed multiplier exactly matches the later authoritative crash result for that same round.
 - [ ] Test each PIN independently, both PINs, incorrect combinations, disabled state, hidden/404 state, expired/replayed grants, brute-force throttling, direct API calls, malformed requests and concurrent attempts.
 - [ ] **Status: planning/documentation only.** No source code, SQL, database object/data, secret, Edge Function, deployment, game logic or existing Admin function was changed for this feature.
+
+
+### Owner clarification — separate access credentials and control boundary (2026-12-13)
+- The protected multiplier-display logic belongs only to `app/Aviator/Secure/MultiplierExposed/` plus a dedicated new Project 2 Edge Function. Do not put the multiplier function in the existing GitHub Admin page/file and do not modify existing Aviator/Admin Edge Functions.
+- Main Admin remains the management authority for this isolated feature: enable/disable, hide/unhide as 404, replace Secret PIN 1 and Secret PIN 2, and manage a separate page-only username/password.
+- No ordinary player login is required or accepted for this page. The page-only username/password must not authenticate a user to the site's normal login or create a player account.
+- **Unresolved credential-flow decision:** the owner mentioned both a page-only username/password and two Secret PINs. Confirm whether access requires username + password + PIN 1 + PIN 2, or only PIN 1 + PIN 2. Implementation is blocked until this is explicit.
+- All credential checks, page-hidden state, enable/disable state and multiplier reads must be enforced by the new Edge Function; frontend route hiding/CORS alone is insufficient. Never store or return plaintext credentials.
+- Status remains planning/documentation only; no source code, SQL, database object/data, secret, Edge Function, deployment or existing game/admin logic changed.
