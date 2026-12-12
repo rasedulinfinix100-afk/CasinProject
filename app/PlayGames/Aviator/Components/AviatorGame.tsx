@@ -252,7 +252,7 @@ export default function AviatorGame() {
   },[menu,chatOpen,roundHistoryOpen]);
 
   const changeAmount=(id:1|2,amount:number)=>setSlots(current=>current.map(slot=>slot.id===id?{...slot,amount}:slot));
-  const placeBet=async(id:1|2)=>{
+  const placeBet=async(id:1|2,terminalRetry=false)=>{
     if(busySlots.current.has(id))return;
     if(!account.userId){showToast('Please sign in before placing a BDT bet.');return;}
     if(phase!=='waiting'||!currentRoundId){showToast('Betting is closed for this round.');return;}
@@ -269,17 +269,27 @@ export default function AviatorGame() {
       action:'bet',round_id:currentRoundId,slot_no:id,amount:selected.amount,
       client_request_id:requestIds.current[id],
     });
+    if(data?.pending){
+      // Debit is confirmed but the bet row is still being reconciled.
+      // Keep the same idempotency key; a later click safely resumes recording.
+      setSlots(current=>current.map(slot=>slot.id===id?previousSlot:slot));
+      setPendingActions(current=>({...current,[id]:null}));
+      busySlots.current.delete(id);
+      return;
+    }
     if(error||!data?.bet){
-      // A terminal intent can never be replayed: discard only that proven-dead
-      // idempotency key so the next deliberate click creates a fresh request.
-      // Keep the key for recovery-pending, 409 conflicts, and network/5xx
-      // ambiguity so a possibly completed debit is never duplicated.
       if(error?.code==='PREVIOUS_BET_REQUEST_TERMINAL'){
         requestIds.current[id]=null;
-      }else if(error?.status!==undefined&&error.status>=400&&error.status<500&&error.status!==409){
+        setSlots(current=>current.map(slot=>slot.id===id?previousSlot:slot));
+        setPendingActions(current=>({...current,[id]:null}));
+        busySlots.current.delete(id);
+        if(!terminalRetry) return placeBet(id,true);
+        return;
+      }
+      if(error?.status!==undefined&&error.status>=400&&error.status<500&&error.status!==409){
         requestIds.current[id]=null;
       }
-      showToast(error?.message||'Bet was not confirmed. Please retry.');
+      // Never expose internal settlement/recovery codes in a popup.
       setSlots(current=>current.map(slot=>slot.id===id?previousSlot:slot));
       setPendingActions(current=>({...current,[id]:null}));
       busySlots.current.delete(id);return;
@@ -302,7 +312,6 @@ export default function AviatorGame() {
     setPendingActions(current=>({...current,[id]:'cashout'}));
     const {data,error}=await aviatorPlayerRequest({action:'cashout',bet_id:betId});
     if(error||!data?.bet){
-      showToast(error?.message||'Cashout is not yet confirmed. Please retry.');
       setPendingActions(current=>({...current,[id]:null}));
       busySlots.current.delete(id);return;
     }
@@ -327,7 +336,7 @@ export default function AviatorGame() {
     busySlots.current.add(id);
     setPendingActions(current=>({...current,[id]:'cancel'}));
     const {data,error}=await aviatorPlayerRequest({action:'cancel',bet_id:betId});
-    if(error||!data?.bet){showToast(error?.message||'Refund is not yet confirmed.');setPendingActions(current=>({...current,[id]:null}));busySlots.current.delete(id);return;}
+    if(error||!data?.bet){setPendingActions(current=>({...current,[id]:null}));busySlots.current.delete(id);return;}
     setBetIds(current=>({...current,[id]:null}));
     setSlots(current=>current.map(slot=>slot.id===id?{...slot,status:'ready'}:slot));
     showToast('Bet cancelled and wallet refund confirmed.');
