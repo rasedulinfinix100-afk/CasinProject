@@ -225,6 +225,10 @@ Deno.serve(async (req: Request) => {
       if (typeof body[field] !== "string" || body[field].length === 0) continue;
       const value = normalize(body[field].trim());
       if (value === null) return reply({ error: "INVALID_CREDENTIAL_FORMAT", field }, 422, origin);
+      if (field !== "username" && config?.[saltField] && config?.[hashField]) {
+        const reused = await verifyCredential(value, config[saltField], config[hashField]);
+        if (reused) return reply({ error: "CREDENTIAL_MUST_BE_NEW", field }, 422, origin);
+      }
       const hashed = await credentialHash(value);
       next[saltField] = hashed.salt;
       next[hashField] = hashed.hash;
