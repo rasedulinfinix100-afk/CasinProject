@@ -3522,3 +3522,13 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Keep the current countdown skipped for its full duration when Auto Bet is enabled mid-countdown; the next authoritative round is eligible.
 - [x] Frontend-only change in `app/PlayGames/Aviator/Components/AviatorGame.tsx`. No Project 1 objects, wallet/ledger data, Universal Gaming Bridge, Supabase schema, Edge Functions, or historical bets changed.
 - [ ] Verify GitHub Actions build/Pages deployment and run Android tests: enable during countdown (must wait until next round), enable before countdown (must bet once), two slots independently, and failed/insufficient-balance request (must not loop or duplicate).
+
+
+## Aviator Auto Bet decimal-validation correction — 2026-12-13
+- [x] Diagnosed the supplied Android session against Project 2 request logs and both projects' financial records: the Auto Bet request returned HTTP 400 before creating a bet intent; no debit Bridge operation or Project 1 wallet-ledger entry existed for that attempt.
+- [x] Root cause: strict floating-point equality (Math.round(value * 100) === value * 100) incorrectly rejected valid two-decimal Auto Cash Out values such as 1.10 because JavaScript represents 1.1 × 100 with a floating-point rounding residue.
+- [x] Replaced the precision check for both stake and Auto Cash Out values with a two-decimal normalization check (Number(value.toFixed(2)) === value).
+- [x] Deployed Project 2 aviator-player-api ACTIVE v12. Project 1, its wallet/ledger, Bridge, SQL schema and financial records were not modified.
+- [x] Frontend now displays the server's rejection reason instead of silently restoring BET when a bet request fails.
+- [ ] Verify Android Auto Bet with 1.10x and confirm the debit/accepted bet/settlement lifecycle using a user-authorized live test; no real-money test bet was placed by the assistant.
+- Commits: player API adad77c24db4e86e6b588963595b09477abce794; frontend 7e6f9917608ba2231d9be5d6416a8a93de402431.
