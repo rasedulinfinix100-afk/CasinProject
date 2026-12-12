@@ -3426,3 +3426,11 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Keep the BET/AUTO controls and the right-aligned slot label in the same header row.
 - [x] CSS-only change in `aviator.css`; no component structure, tab behavior, bet controls, callbacks, API, wallet, or game logic changed.
 - [ ] Verify GitHub Actions deployment and Android card alignment.
+
+
+## Aviator Bet card slot-label removal — 2026-12-12
+
+- [x] Hide the decorative `BET 1 · FIRST SLOT` and `BET 2 · SECOND SLOT` labels from both Bet cards.
+- [x] Keep the BET/AUTO selector centered in the card header.
+- [x] CSS-only presentation change; no component state, tab behavior, betting controls, callbacks, API, wallet, or game logic changed.
+- [ ] Verify GitHub Actions deployment and Android card header appearance.
