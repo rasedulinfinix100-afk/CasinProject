@@ -1819,3 +1819,11 @@ Copy this block into the Work Log for each meaningful work batch:
 - [ ] Deploy the updated `aviator-player-api` and `aviator-engine` Edge Functions to Project 2. Deployment was attempted but blocked by the execution safety gate; deployed versions remain unchanged until deployment succeeds.
 - [ ] Verify deployment versions and confirm a newly placed test bet settles correctly through the Bridge. Do not alter historical active test bets as part of this fix.
 - Scope protection: no Project 1 schema, wallet, ledger, or financial data changes; no historical active test bet rows changed.
+
+
+## Aviator data-gated intro/loading experience — 2026-12-12
+- [x] Identified why the warning appeared: the SPRIBE loader had a hard 4.5-second deadline and could reveal the game UI after only wallet readiness, even when the authoritative live-round stream and player bet-history recovery were still pending.
+- [x] Loader now remains active for as long as required; it completes only after wallet balance, first authoritative server round event, player bet-history/recovery, and loader assets are ready, while preserving the 2.6-second minimum intro.
+- [x] Added quiet retry for temporary wallet and bet-history preload failures; live-round stream reconnect remains automatic. The initial game screen no longer exposes the yellow safe-mode timeout warning or retry prompt while initial synchronization is in progress.
+- [x] Keep betting gated by the existing server-confirmed round state; no fake round or client-side success state added.
+- [ ] GitHub Pages build/deployment and Android verification pending. This is a frontend GitHub change only; no Supabase function or Project 1 wallet/ledger change.
