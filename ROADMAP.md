@@ -3162,3 +3162,14 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Corrected final CSS cascade so a queued bet's CANCEL button is red and a flying bet's CASH OUT button is yellow; older legacy CSS overrides had forced both states green.
 - [ ] Verify GitHub Actions build/deployment and test both independent slots in a real browser, including countdown cancellation/re-bet, delayed bet response across flight start, cashout, crash cutoff and balance deltas.
 - **Safety:** This correction changes frontend CSS and documentation only. No Supabase schema, Edge Function, Bridge, wallet ledger, game configuration or financial data was changed.
+
+
+## Aviator immediate-action UI refinement — 2026-12-12
+
+- [x] Added per-slot pending action states for BET, CANCEL and CASH OUT so the control responds immediately to the click.
+- [x] BET immediately renders the queued/CANCEL visual state while the request is pending; the slot remains locked against duplicate actions until the server confirms or rejects the request.
+- [x] CANCEL and CASH OUT immediately render their in-progress labels while their server requests are processed.
+- [x] Wallet balance deltas are still applied only after the corresponding server-confirmed debit, refund or payout response; no optimistic wallet credit/debit was introduced.
+- [x] Removed the post-action history request from the critical button-response path; history reconciliation runs without delaying button unlock.
+- [ ] Run TypeScript/build and GitHub Actions deployment checks; test accepted/rejected/timeout cases for both independent slots on a real browser.
+- **Safety:** No Supabase schema, Edge Function, Bridge, wallet ledger, Project 1 financial logic or live financial data was changed.
