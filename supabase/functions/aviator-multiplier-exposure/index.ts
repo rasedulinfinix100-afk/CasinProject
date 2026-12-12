@@ -1,0 +1,322 @@
+import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+const PROJECT_URL = Deno.env.get("SUPABASE_URL") ?? "";
+const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+const ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY") ?? "";
+const ALLOWED_ORIGINS = new Set([
+  "https://rasedulinfinix100-afk.github.io",
+  "http://localhost:3000",
+]);
+const db = createClient(PROJECT_URL, SERVICE_KEY, {
+  auth: { persistSession: false, autoRefreshToken: false },
+});
+const encoder = new TextEncoder();
+const ITERATIONS = 310000;
+const STAGE1_TTL_MS = 5 * 60 * 1000;
+const ACTIVE_TTL_MS = 10 * 60 * 1000;
+
+function responseHeaders(origin: string | null) {
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+    "Cache-Control": "no-store, no-cache, must-revalidate, private",
+    "Pragma": "no-cache",
+    "Vary": "Origin",
+    "X-Content-Type-Options": "nosniff",
+  };
+  if (origin && ALLOWED_ORIGINS.has(origin)) {
+    headers["Access-Control-Allow-Origin"] = origin;
+    headers["Access-Control-Allow-Headers"] = "authorization, apikey, content-type, x-client-info";
+    headers["Access-Control-Allow-Methods"] = "POST, OPTIONS";
+    headers["Access-Control-Max-Age"] = "600";
+  }
+  return headers;
+}
+function reply(body: unknown, status = 200, origin: string | null = null) {
+  return new Response(JSON.stringify(body), { status, headers: responseHeaders(origin) });
+}
+function hex(bytes: Uint8Array) {
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+function fromHex(value: string) {
+  const out = new Uint8Array(value.length / 2);
+  for (let i = 0; i < out.length; i++) out[i] = parseInt(value.slice(i * 2, i * 2 + 2), 16);
+  return out;
+}
+async function sha256(value: string) {
+  return hex(new Uint8Array(await crypto.subtle.digest("SHA-256", encoder.encode(value))));
+}
+async function sourceFingerprint(req: Request) {
+  const raw = req.headers.get("cf-connecting-ip") ||
+    req.headers.get("x-real-ip") ||
+    (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "unknown";
+  const key = await crypto.subtle.importKey(
+    "raw", encoder.encode(SERVICE_KEY), { name: "HMAC", hash: "SHA-256" }, false, ["sign"],
+  );
+  return hex(new Uint8Array(await crypto.subtle.sign("HMAC", key, encoder.encode(raw))));
+}
+async function credentialHash(value: string) {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const key = await crypto.subtle.importKey("raw", encoder.encode(value), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits(
+    { name: "PBKDF2", hash: "SHA-256", salt, iterations: ITERATIONS }, key, 256,
+  );
+  return { salt: hex(salt), hash: hex(new Uint8Array(bits)) };
+}
+async function verifyCredential(value: string, saltHex: string, expectedHex: string) {
+  const key = await crypto.subtle.importKey("raw", encoder.encode(value), "PBKDF2", false, ["deriveBits"]);
+  const bits = new Uint8Array(await crypto.subtle.deriveBits(
+    { name: "PBKDF2", hash: "SHA-256", salt: fromHex(saltHex), iterations: ITERATIONS }, key, 256,
+  ));
+  const expected = fromHex(expectedHex);
+  if (bits.length !== expected.length) return false;
+  let diff = 0;
+  for (let i = 0; i < bits.length; i++) diff |= bits[i] ^ expected[i];
+  return diff === 0;
+}
+async function randomToken() {
+  return hex(crypto.getRandomValues(new Uint8Array(32)));
+}
+async function getConfig() {
+  const { data, error } = await db.from("aviator_exposure_config").select("*").eq("id", 1).maybeSingle();
+  if (error) throw new Error("CONFIG_READ_FAILED");
+  return data;
+}
+function configured(config: any) {
+  return !!config?.username_salt && !!config?.username_hash &&
+    !!config?.password_salt && !!config?.password_hash &&
+    !!config?.pin1_salt && !!config?.pin1_hash &&
+    !!config?.pin2_salt && !!config?.pin2_hash;
+}
+function isAvailable(config: any) {
+  return !!config && config.enabled === true && config.hidden === false && configured(config);
+}
+async function requireMainAdmin(req: Request) {
+  const authorization = req.headers.get("Authorization") ?? "";
+  if (!authorization.startsWith("Bearer ") || authorization.length > 8200) return null;
+  try {
+    const access = await fetch(PROJECT_URL + "/functions/v1/game-admin-access", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        apikey: ANON_KEY,
+        Authorization: authorization,
+      },
+      body: JSON.stringify({
+        action: "check",
+        game_key: "aviator",
+        required_permission: "manage_settings",
+      }),
+    });
+    if (!access.ok) return null;
+    const result = await access.json();
+    if (result?.authorized !== true || result?.role !== "super_admin" || !result?.user_id) return null;
+    return { id: result.user_id };
+  } catch {
+    return null;
+  }
+}
+async function consumeAttempt(sourceHash: string) {
+  const { data, error } = await db.rpc("aviator_exposure_consume_attempt", { p_source_hash: sourceHash });
+  if (error || !data) throw new Error("RATE_LIMIT_UNAVAILABLE");
+  return data.allowed === true;
+}
+async function createSession(stage: "stage1" | "active", sourceHash: string, ttlMs: number) {
+  const token = await randomToken();
+  const tokenHash = await sha256(token);
+  const expiresAt = new Date(Date.now() + ttlMs).toISOString();
+  const { error } = await db.from("aviator_exposure_sessions").insert({
+    token_hash: tokenHash, stage, source_hash: sourceHash, expires_at: expiresAt,
+  });
+  if (error) throw new Error("SESSION_CREATE_FAILED");
+  return { token, expiresAt };
+}
+async function readSession(token: string, stage: "stage1" | "active") {
+  if (!/^[a-f0-9]{64}$/.test(token)) return null;
+  const tokenHash = await sha256(token);
+  const { data, error } = await db.from("aviator_exposure_sessions")
+    .select("token_hash,stage,source_hash,expires_at,revoked_at")
+    .eq("token_hash", tokenHash).eq("stage", stage).is("revoked_at", null).maybeSingle();
+  if (error || !data || new Date(data.expires_at).getTime() <= Date.now()) return null;
+  return data;
+}
+async function invalidateAllSessions() {
+  const { error } = await db.from("aviator_exposure_sessions").delete().neq("token_hash", "");
+  if (error) throw new Error("SESSION_REVOKE_FAILED");
+}
+async function readPreparedRound() {
+  const { data, error } = await db.from("aviator_rounds")
+    .select("round_no,phase,crash_multiplier")
+    .eq("phase", "waiting")
+    .not("crash_multiplier", "is", null)
+    .order("round_no", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (error) throw new Error("ROUND_READ_FAILED");
+  if (!data || data.phase !== "waiting" || data.crash_multiplier == null) {
+    return { prepared: false, status: "not_prepared" };
+  }
+  return {
+    prepared: true,
+    status: "waiting",
+    round_no: data.round_no,
+    multiplier: data.crash_multiplier,
+  };
+}
+
+Deno.serve(async (req: Request) => {
+  const origin = req.headers.get("Origin");
+  if (origin && !ALLOWED_ORIGINS.has(origin)) return reply({ error: "NOT_FOUND" }, 404, null);
+  if (req.method === "OPTIONS") {
+    if (origin && !ALLOWED_ORIGINS.has(origin)) return new Response(null, { status: 404 });
+    return new Response(null, { status: 204, headers: responseHeaders(origin) });
+  }
+  if (req.method !== "POST") return reply({ error: "NOT_FOUND" }, 404, origin);
+  if (!PROJECT_URL || !SERVICE_KEY || !ANON_KEY) return reply({ error: "SERVICE_UNAVAILABLE" }, 503, origin);
+  const contentLength = Number(req.headers.get("Content-Length") || "0");
+  if (contentLength > 4096) return reply({ error: "INVALID_REQUEST" }, 413, origin);
+  const body = await req.json().catch(() => null);
+  if (!body || typeof body !== "object" || Array.isArray(body)) return reply({ error: "INVALID_REQUEST" }, 400, origin);
+  const action = typeof body.action === "string" ? body.action : "";
+
+  if (action === "admin_get" || action === "admin_save") {
+    const admin = await requireMainAdmin(req);
+    if (!admin) return reply({ error: "ADMIN_ACCESS_REQUIRED" }, 403, origin);
+    let config: any;
+    try { config = await getConfig(); }
+    catch { return reply({ error: "CONFIGURATION_UNAVAILABLE" }, 503, origin); }
+
+    if (action === "admin_get") {
+      return reply({
+        enabled: config?.enabled === true,
+        hidden: config?.hidden !== false,
+        credentials_configured: configured(config),
+        session_lifetime_seconds: 600,
+        stage1_lifetime_seconds: 300,
+        pin_format: "8-16 digits",
+      }, 200, origin);
+    }
+
+    const allowedKeys = new Set(["action", "enabled", "hidden", "username", "password", "pin1", "pin2"]);
+    if (Object.keys(body).some((key) => !allowedKeys.has(key))) return reply({ error: "INVALID_REQUEST" }, 400, origin);
+    if (body.enabled != null && typeof body.enabled !== "boolean") return reply({ error: "INVALID_REQUEST" }, 400, origin);
+    if (body.hidden != null && typeof body.hidden !== "boolean") return reply({ error: "INVALID_REQUEST" }, 400, origin);
+
+    const next: any = config ? { ...config } : { id: 1, enabled: false, hidden: true };
+    next.enabled = typeof body.enabled === "boolean" ? body.enabled : next.enabled;
+    next.hidden = typeof body.hidden === "boolean" ? body.hidden : next.hidden;
+    let credentialsChanged = false;
+
+    const replacements: Array<[string, string, string, (v: string) => string | null]> = [
+      ["username", "username_salt", "username_hash", (v) => /^[A-Za-z0-9._-]{4,32}$/.test(v) ? v.toLowerCase() : null],
+      ["password", "password_salt", "password_hash", (v) => v.length >= 12 && v.length <= 128 ? v : null],
+      ["pin1", "pin1_salt", "pin1_hash", (v) => /^\d{8,16}$/.test(v) ? v : null],
+      ["pin2", "pin2_salt", "pin2_hash", (v) => /^\d{8,16}$/.test(v) ? v : null],
+    ];
+    for (const [field, saltField, hashField, normalize] of replacements) {
+      if (typeof body[field] !== "string" || body[field].length === 0) continue;
+      const value = normalize(body[field].trim());
+      if (value === null) return reply({ error: "INVALID_CREDENTIAL_FORMAT", field }, 422, origin);
+      const hashed = await credentialHash(value);
+      next[saltField] = hashed.salt;
+      next[hashField] = hashed.hash;
+      credentialsChanged = true;
+    }
+    if (!config && !configured(next)) {
+      return reply({ error: "INITIAL_SETUP_REQUIRES_ALL_FOUR_CREDENTIALS" }, 422, origin);
+    }
+    if (next.enabled === true && !configured(next)) {
+      return reply({ error: "SET_ALL_FOUR_CREDENTIALS_FIRST" }, 422, origin);
+    }
+    next.updated_by = admin.id;
+    next.updated_at = new Date().toISOString();
+    const { error } = await db.from("aviator_exposure_config").upsert(next, { onConflict: "id" });
+    if (error) return reply({ error: "CONFIGURATION_SAVE_FAILED" }, 500, origin);
+    try {
+      if (credentialsChanged || next.enabled !== config?.enabled || next.hidden !== config?.hidden) {
+        await invalidateAllSessions();
+      }
+    } catch {
+      return reply({ error: "SESSION_INVALIDATION_FAILED" }, 503, origin);
+    }
+    return reply({
+      saved: true,
+      enabled: next.enabled,
+      hidden: next.hidden,
+      credentials_configured: configured(next),
+    }, 200, origin);
+  }
+
+  if (action !== "verify_stage1" && action !== "verify_stage2" && action !== "read_multiplier") {
+    return reply({ error: "NOT_FOUND" }, 404, origin);
+  }
+
+  let config: any;
+  try { config = await getConfig(); }
+  catch { return reply({ error: "SERVICE_UNAVAILABLE" }, 503, origin); }
+  if (!isAvailable(config)) return reply({ error: "NOT_FOUND" }, 404, origin);
+
+  if (action === "verify_stage1") {
+    if (typeof body.username !== "string" || typeof body.password !== "string" ||
+        body.username.length > 32 || body.password.length > 128) {
+      return reply({ error: "INVALID_CREDENTIALS" }, 401, origin);
+    }
+    const sourceHash = await sourceFingerprint(req);
+    let allowed = false;
+    try { allowed = await consumeAttempt(sourceHash); }
+    catch { return reply({ error: "SERVICE_UNAVAILABLE" }, 503, origin); }
+    if (!allowed) return reply({ error: "TOO_MANY_ATTEMPTS" }, 429, origin);
+
+    const username = body.username.trim().toLowerCase();
+    const [usernameOk, passwordOk] = await Promise.all([
+      verifyCredential(username, config.username_salt, config.username_hash),
+      verifyCredential(body.password, config.password_salt, config.password_hash),
+    ]);
+    if (!usernameOk || !passwordOk) return reply({ error: "INVALID_CREDENTIALS" }, 401, origin);
+    try {
+      const stage1 = await createSession("stage1", sourceHash, STAGE1_TTL_MS);
+      return reply({ stage1_token: stage1.token, expires_in: 300 }, 200, origin);
+    } catch {
+      return reply({ error: "SERVICE_UNAVAILABLE" }, 503, origin);
+    }
+  }
+
+  if (action === "verify_stage2") {
+    if (typeof body.stage1_token !== "string" || typeof body.pin1 !== "string" ||
+        typeof body.pin2 !== "string" || body.pin1.length > 16 || body.pin2.length > 16) {
+      return reply({ error: "INVALID_CREDENTIALS" }, 401, origin);
+    }
+    const stage1 = await readSession(body.stage1_token, "stage1");
+    if (!stage1) return reply({ error: "ACCESS_SEQUENCE_EXPIRED" }, 401, origin);
+    const sourceHash = stage1.source_hash;
+    let allowed = false;
+    try { allowed = await consumeAttempt(sourceHash); }
+    catch { return reply({ error: "SERVICE_UNAVAILABLE" }, 503, origin); }
+    if (!allowed) return reply({ error: "TOO_MANY_ATTEMPTS" }, 429, origin);
+
+    const [pin1Ok, pin2Ok] = await Promise.all([
+      verifyCredential(body.pin1, config.pin1_salt, config.pin1_hash),
+      verifyCredential(body.pin2, config.pin2_salt, config.pin2_hash),
+    ]);
+    if (!pin1Ok || !pin2Ok) return reply({ error: "INVALID_CREDENTIALS" }, 401, origin);
+
+    try {
+      const active = await createSession("active", sourceHash, ACTIVE_TTL_MS);
+      await db.from("aviator_exposure_sessions").delete().eq("token_hash", await sha256(body.stage1_token));
+      await db.from("aviator_exposure_attempts").delete().eq("source_hash", sourceHash);
+      return reply({ access_token: active.token, expires_in: 600 }, 200, origin);
+    } catch {
+      return reply({ error: "SERVICE_UNAVAILABLE" }, 503, origin);
+    }
+  }
+
+  if (typeof body.access_token !== "string") return reply({ error: "ACCESS_REQUIRED" }, 401, origin);
+  const session = await readSession(body.access_token, "active");
+  if (!session) return reply({ error: "ACCESS_EXPIRED" }, 401, origin);
+  try {
+    const round = await readPreparedRound();
+    return reply(round, 200, origin);
+  } catch {
+    return reply({ error: "ROUND_UNAVAILABLE" }, 503, origin);
+  }
+});
