@@ -1864,3 +1864,15 @@ Copy this block into the Work Log for each meaningful work batch:
 - Fix committed to `main` in `8acff70`: remove decorative image readiness from the completion gate. Preserve the 2.6-second branded intro, but transition as soon as wallet + authoritative round are ready and the minimum intro duration has elapsed.
 - Betting remains fail-closed until wallet and authoritative round readiness; this UI fix does not enable or simulate betting.
 - [ ] Await successful Actions build/deploy and verify on the owner's Android Chrome device before declaring resolved.
+
+
+## Maximum Win — server-side gross payout cap (2026-12-13)
+- Default maximum gross payout: ৳100,000, including the original stake.
+- Admin Panel controls the ceiling; allowed range is at least configured Maximum Bet and at most ৳100,000,000, with two decimal places.
+- Each new round snapshots its ceiling. Existing/in-flight rounds retain their prior snapshot and are not mutated.
+- Per-bet cap multiplier is floor(maximum_win_bdt / stake_bdt × 100) / 100. Payout is rounded down to two decimal places and clamped to the gross ceiling.
+- Server Auto Cashout evaluates every active bet. A player-selected lower Auto Cashout target wins over the global cap target.
+- Manual Cashout uses trusted Edge ingress time; at/after cap-time it clamps to the cap timestamp/multiplier, provided the cap precedes the crash boundary.
+- Preserves the existing round-then-bet lock order, trusted crash boundary, idempotent cashout return and settlement claim reset semantics.
+- Project 2 migration applied and Admin Control Edge Function deployed ACTIVE v11. SQL arithmetic and execute grants verified. Full controlled runtime tests and frontend build/deployment remain pending; no live-money test bet was used.
+- Repository reproducibility follow-up: ensure the exact applied migration SQL is committed to `supabase/migrations/`.
