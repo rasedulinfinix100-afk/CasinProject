@@ -101,7 +101,7 @@ export default function AviatorGame() {
     setBetIds(nextIds);
     setSlots(current=>current.map(slot=>{
       const bet=activeForRound.find((item:any)=>item.slot_no===slot.id);
-      if(!bet)return slot;
+      if(!bet)return slot.status==='queued'||slot.status==='active'?{...slot,status:'ready',cashoutAt:null,payout:0}:slot;
       return {...slot,amount:Number(bet.stake_bdt),status:bet.status==='cashed_out'?'cashed':phaseRef.current==='waiting'?'queued':phaseRef.current==='flying'?'active':'lost',cashoutAt:bet.cashout_multiplier==null?null:Number(bet.cashout_multiplier),payout:Number(bet.payout_bdt??0)};
     }));
     return true;
