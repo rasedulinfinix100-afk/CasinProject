@@ -6,6 +6,9 @@ export type AviatorGameCacheSnapshot = {
   myBets: any[];
   slots: BetSlotState[];
   currentRoundId: string | null;
+  roundNo: number;
+  currentProof: any;
+  lastProof: any;
   savedAt: number;
 };
 
