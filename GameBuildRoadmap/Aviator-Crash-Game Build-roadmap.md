@@ -2034,3 +2034,11 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Preserved the two-stage Username/Password then PIN 1/PIN 2 authentication, session timer, multiplier display, error handling, and all backend behavior.
 - [x] Kept the page's existing secure Casino wording; did not copy the third-party “Aviator Predictor Pro” brand/logo from the reference.
 - [ ] GitHub Actions static build and Pages deployment verification pending.
+
+
+## Secure Multiplier Exposure Login — simplified aircraft hero (2026-12-13)
+
+- [x] Removed the Casino Secure brand line, Aviator restricted-access eyebrow, Secure Sign In heading, and page-credentials subtitle from both authentication stages.
+- [x] Added a real red propeller aircraft photograph as the login-page hero image; the image is visual-only and does not affect access, credential handling, or multiplier logic.
+- [x] Kept the existing red/white color palette, form fields, two-stage authentication, one-use credential policy, and 10-minute session behavior unchanged.
+- [ ] Verify the latest GitHub Pages build/deployment and inspect the updated page on Android.
