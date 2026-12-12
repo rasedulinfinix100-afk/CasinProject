@@ -1845,3 +1845,11 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Verified Project 2 reports `aviator-engine` ACTIVE v12. The player API remains ACTIVE v9; Universal Gaming Bridge remains ACTIVE v12 and was not changed.
 - [ ] Verify fresh post-deploy logs show no further 401 key-conflict requests and verify the owner's Android game session receives its first round event and exits the loader. Historical active test bets remain untouched.
 - Scope: Project 2 `aviator-engine` only. No Project 1 wallet/ledger, Project 2 schema, bet rows, or Universal Gaming Bridge changes.
+
+
+## Aviator loader readiness correction — 2026-12-12
+- [x] Root cause confirmed in the current frontend: the loader's `criticalDataReady` incorrectly required `preloadState.bets`, even though the code's own design comment states that bet history/recovery is non-blocking. A slow or failed History request could therefore hold the entire game behind “PREPARING YOUR GAME SESSION…” after wallet and live round were ready.
+- [x] Changed the startup gate to require only authenticated account initialization, verified wallet balance, and the first authoritative live-round event. Bet-history recovery remains independent and retains its background retry path; wallet verification and round readiness remain required before betting.
+- [x] Hardened the SSE parser to recognize both LF and CRLF event separators and combine multiple data lines before JSON parsing.
+- [ ] Verify GitHub Actions build/deployment and confirm on the owner's Android browser that the loader exits when wallet + first live round are ready, even if History is delayed; verify History retries independently.
+- Scope: frontend-only Aviator startup fix. No SQL, Edge Function, wallet/ledger, Bridge, or historical bet-row changes.
