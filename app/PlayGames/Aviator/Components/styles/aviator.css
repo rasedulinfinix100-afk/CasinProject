@@ -1676,3 +1676,16 @@
   text-align:right!important;
   min-width:0!important;
 }
+
+
+/* Remove the decorative slot-number labels from the Bet card headers. */
+.bet-slot .slot-top{
+  grid-template-columns:minmax(0,1fr)!important;
+}
+.bet-slot .slot-top>span{
+  display:none!important;
+}
+.bet-slot .slot-top .slot-tabs{
+  grid-column:1!important;
+  justify-self:center!important;
+}
