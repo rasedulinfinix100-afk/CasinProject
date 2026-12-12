@@ -970,9 +970,10 @@
   .stage-plane{animation:none!important;transition:none!important}
 }
 
-/* Countdown progress: retain whole-second label but animate each one-second segment continuously */
+/* Countdown progress is driven by the synchronized local monotonic clock. */
 .waiting-track i{
-  transition:width 1s linear!important;
+  transition:none!important;
+  will-change:width;
 }
 
 
