@@ -38,6 +38,7 @@ export default function AdminDashboard(){
     <Link href="/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/User-dashboard/" className="admin-quick-link"><span className="quick-link-icon">♙</span><span><b>User Dashboard</b><small>Search and manage user records</small></span><i>›</i></Link>
     <Link href="/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Deposit-management/" className="admin-quick-link"><span className="quick-link-icon">↓</span><span><b>Deposit Management</b><small>Review Deposit requests</small></span><i>›</i></Link>
     <Link href="/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Withdrawal-management/" className="admin-quick-link"><span className="quick-link-icon">↑</span><span><b>Withdrawal Management</b><small>Review Withdrawal requests</small></span><i>›</i></Link>
+    <Link href="/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Aviator-Multiplier-Exposure/" className="admin-quick-link"><span className="quick-link-icon">✦</span><span><b>Secure Multiplier Access</b><small>Manage separate protected page</small></span><i>›</i></Link>
    </article>
   </section>
  </AdminShell>;
