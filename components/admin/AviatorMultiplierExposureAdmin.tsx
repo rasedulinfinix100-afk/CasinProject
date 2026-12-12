@@ -21,7 +21,7 @@ export default function AviatorMultiplierExposureAdmin() {
   if(!configured&&(!nextUsername||secretCount!==3)){setError("Initial setup requires Username, Password and both PINs.");setSaving(false);return;}
   if(configured&&!credentialsReady&&secretCount!==3){setError("This credential set has already been used. Set a new Password and both PINs to enable the next session.");setSaving(false);return;}
   if(nextUsername)body.username=nextUsername;if(password)body.password=password.trim();if(pin1)body.pin1=pin1;if(pin2)body.pin2=pin2;
-  const r=await aviatorExposureRequest(body,true);if(r.error){const field=String(r.data?.field||"");const fieldNames:Record<string,string>={username:"Username",password:"Password",pin1:"Secret PIN 1",pin2:"Secret PIN 2"};setError(field&&fieldNames[field]?fieldNames[field]+" format is invalid. Check the rules shown below.":r.error.message);setSaving(false);return;}
+  const r=await aviatorExposureRequest(body,true);if(r.error){const field=String(r.data?.field||"");const fieldNames:Record<string,string>={username:"Username",password:"Password",pin1:"Secret PIN 1",pin2:"Secret PIN 2"};setError(r.data?.error==="CREDENTIAL_MUST_BE_NEW"&&field&&fieldNames[field]?fieldNames[field]+" must be different from the previous session's value.":field&&fieldNames[field]?fieldNames[field]+" format is invalid. Check the rules shown below.":r.error.message);setSaving(false);return;}
   setUsername("");setPassword("");setPin1("");setPin2("");setNotice("Saved. Credential values are not displayed or returned.");await load();setSaving(false);
  };
  return <AdminShell title="Secure Multiplier Exposure" subtitle="Separate Project 2 access and page controls · Main Admin only" requireAviatorAdmin>
