@@ -1632,3 +1632,22 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Fixed CSS cascade conflict that had overridden both CANCEL and CASH OUT colors to green: CANCEL is now red and CASH OUT is yellow.
 - [ ] Verify latest GitHub Actions build/deployment and browser behavior for both slots, including late API responses, cancel-and-rebet before cutoff, immediate server-confirmed payout display and crash races.
 - **Safety:** No Project 1/Project 2 database, Edge Function, Bridge, wallet, ledger or game configuration was modified in this UI correction.
+
+
+## Immediate BET / CANCEL / CASH OUT response — 2026-12-12
+
+### Implemented on main
+- [x] Replaced the single bet-only pending flag with independent per-slot action states: `bet`, `cancel`, and `cashout`.
+- [x] On BET click, immediately show the queued red CANCEL state as a provisional UI response. Keep the slot locked against duplicate actions while the server validates the round, wallet and bet intent.
+- [x] On CANCEL click, immediately show `CANCELING...`; do not mark the refund complete or add funds until the Player API / Bridge confirms the refund.
+- [x] On CASH OUT click, immediately show `CASHING OUT...`; do not mark the bet cashed or add the payout until server-side cashout settlement is confirmed.
+- [x] If BET is rejected, restore the previous slot state and show the server error. Cancellation/cashout failures clear the pending UI state and leave the server-backed bet state available for retry/reconciliation.
+- [x] Moved the bet-history refresh out of the critical action completion path so it does not delay the button response or release of the per-slot action lock.
+- [x] Kept wallet balance updates server-confirmed only and retained idempotent operation-key deduplication.
+
+### Verification still required
+- [ ] TypeScript/static build and GitHub Actions Pages deployment must succeed.
+- [ ] Browser-test both independent slots for accepted/rejected bet, slow response, request timeout/retry, cancellation before/after betting cutoff, cashout before crash, crash race, and exact wallet delta.
+- [ ] Confirm no duplicate debit/refund/payout occurs on repeated clicks or network retries.
+
+**Safety boundary:** Frontend and roadmap files only. No Supabase schema, Edge Function, Universal Bridge, Project 1 wallet/ledger, live balance or financial data was changed. The button UI is optimistic; wallet settlement remains server-authoritative.
