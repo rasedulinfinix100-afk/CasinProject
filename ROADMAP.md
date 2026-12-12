@@ -3266,3 +3266,11 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Clear safe-mode fallback and connection status whenever a fresh preload/reconnect cycle starts; hide the warning automatically after live round and active-bet recovery complete.
 - [ ] Re-test on Android Chrome with live engine available and with delayed/unavailable engine; confirm game screen appears, warning/retry works, and bet actions remain blocked until server round confirmation.
 - **Safety:** This is a frontend availability fallback only. No gaming database schema, Project 1 wallet, Project 2 financial tables, Edge Function, RPC, Universal Gaming Bridge, or ledger was changed.
+
+
+## SPRIBE intro isolation — prevent game UI rendering behind loader — 2026-12-12
+- [x] Confirmed the loader was an overlay only: `AviatorHeader`, `GameStage`, `BettingPanel` and other game UI remained mounted and continued repainting beneath it while the live stream updated phase/multiplier state.
+- [x] Changed `AviatorGame.tsx` to render only the SPRIBE loading screen until its completion callback fires. The actual game shell, round stage, feed, chat/menu surfaces and betting controls are not mounted behind the intro.
+- [x] Keep the live server stream and balance/bet synchronization active in the background; rounds are server-authoritative and must not be paused or fabricated while the user is entering the game. The current server phase is shown when the loader completes.
+- [ ] Verify build/deployment and visually test on Android: no game graphics or controls visible during the intro; game appears after readiness/minimum intro duration; delayed-round safe mode still blocks betting until a real round ID arrives.
+- **Safety:** Frontend rendering and roadmap documentation only. No SQL, RPC, Supabase Edge Function, Universal Gaming Bridge, Wallet API, wallet, ledger, financial data or game configuration changed.
