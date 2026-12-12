@@ -12,6 +12,7 @@ type Props = {
 };
 
 const MINIMUM_INTRO_MS = 2600;
+const MAXIMUM_INTRO_MS = 4500;
 
 export default function SpribeLoadingScreen({ ready, status, error = false, onRetry, onComplete }: Props) {
   const startedAt = useRef(0);
@@ -38,11 +39,15 @@ export default function SpribeLoadingScreen({ ready, status, error = false, onRe
   }, []);
 
   useEffect(() => {
-    if (!ready || !logoLoaded || !planeLoaded) return;
+    // Finish at the normal intro duration when prerequisites are ready.
+    // A hard deadline guarantees the loader can never remain on screen forever.
     const elapsed = performance.now() - startedAt.current;
+    const deadline = ready && logoLoaded && planeLoaded
+      ? MINIMUM_INTRO_MS
+      : MAXIMUM_INTRO_MS;
     const timer = window.setTimeout(
       () => completeRef.current(),
-      Math.max(0, MINIMUM_INTRO_MS - elapsed),
+      Math.max(0, deadline - elapsed),
     );
     return () => window.clearTimeout(timer);
   }, [ready, logoLoaded, planeLoaded]);
