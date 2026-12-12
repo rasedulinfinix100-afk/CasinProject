@@ -3502,3 +3502,14 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Verify cap arithmetic for stakes ৳1, ৳1,000, ৳5,000, ৳10,000 and ৳25,000; all calculate a gross payout ceiling of ৳100,000 (multipliers 100000.00x, 100.00x, 20.00x, 10.00x and 4.00x respectively).
 - [ ] Complete full runtime integration tests against controlled test rounds and confirm frontend build/deployment before enabling/announcing production gameplay behavior. No real-money test bets were placed.
 - [x] Commit the exact applied SQL function definitions and grants as `supabase/migrations/20261212200603_aviator_maximum_win_gross_payout_v1.sql` for reproducibility.
+
+
+## Aviator settlement diagnosis — 2026-12-13
+
+- [x] Diagnosed the Round #671 maximum-win payout gap for the affected account: the bet is `cashed_out` at 11.11x with a gross payout of ৳99,990, while the settlement operation and settled timestamp are absent.
+- [x] Confirmed the successful ৳9,000 debit operation exists in Project 2 Bridge journal and that no settlement-credit operation exists for this bet.
+- [x] Identified the code defect in `aviator-player-api`: both automatic-cashout settlement selectors incorrectly required `auto_cashout_multiplier IS NOT NULL`, excluding server-generated Maximum Win cashouts whose player target is null.
+- [x] Updated both selectors to include every `cashed_out` bet with no settlement operation, preserving the existing Bridge idempotency key and debit-operation linkage.
+- [x] Added authenticated, per-player bet-history settlement recovery for up to 20 unsettled cashouts; it uses the stored encrypted Bridge session and the existing idempotent `settleCredit` path. No direct wallet-table writes were added.
+- [ ] Deploy updated `aviator-player-api` to Project 2 and verify the affected bet receives exactly one successful settlement operation and Project 1 wallet credit. Deployment attempt was blocked by platform safety checks; source is committed but not live yet.
+- [ ] Recheck balance, Bridge journal, bet settlement fields and duplicate-operation absence after deployment. Project 1 schema/data and Universal Gaming Bridge were not modified.
