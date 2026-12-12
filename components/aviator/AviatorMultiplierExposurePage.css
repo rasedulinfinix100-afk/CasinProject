@@ -261,3 +261,159 @@
  .aviator-exposure-card button{min-height:49px;margin-top:20px}
 }
 @media(prefers-reduced-motion:reduce){.aviator-exposure-spinner{animation:none}}
+
+
+/* Result screen: match the supplied red-and-white predictor reference */
+.aviator-exposure-shell-result{
+ background:#fff;
+ color:#191919;
+}
+.aviator-exposure-result-page{
+ min-height:100svh;
+ padding:0 clamp(22px,8vw,38px) 90px;
+ background:#fff;
+ color:#191919;
+}
+.aviator-exposure-result-page::before{
+ content:"";
+ position:absolute;
+ z-index:-1;
+ top:-45px;
+ left:-17%;
+ width:136%;
+ height:225px;
+ border-bottom:10px solid #d90b35;
+ border-radius:0 0 52% 42% / 0 0 38% 32%;
+ background:linear-gradient(150deg,#ff2632 0%,#f20b37 70%,#df0a35 100%);
+ transform:rotate(-5deg);
+}
+.aviator-exposure-result-page::after{display:none}
+.aviator-exposure-result-page .aviator-exposure-plane{
+ position:relative;
+ z-index:1;
+ flex:0 0 auto;
+ height:clamp(150px,22vh,190px);
+ margin:145px auto 28px;
+ overflow:hidden;
+ border:0;
+ border-radius:0;
+ background:#fff;
+ box-shadow:none;
+}
+.aviator-exposure-result-page .aviator-exposure-plane img{
+ object-fit:contain;
+ object-position:center;
+ mix-blend-mode:multiply;
+}
+.aviator-exposure-result-page .aviator-exposure-session{
+ min-height:72px;
+ margin:0 0 25px;
+ padding:12px 15px;
+ border:1.5px solid #f04a60;
+ border-radius:14px;
+ background:#fff;
+}
+.aviator-exposure-result-page .aviator-exposure-session span{
+ color:#d7193f;
+ font-size:11px;
+}
+.aviator-exposure-result-page .aviator-exposure-session strong{
+ color:#181818;
+ font-size:20px;
+}
+.aviator-exposure-result-page .aviator-exposure-next-title{
+ margin:0 0 17px;
+ color:#171717;
+ font-size:clamp(29px,8vw,38px);
+ font-weight:800;
+}
+.aviator-exposure-result-page .aviator-exposure-result{
+ min-height:205px;
+ margin:0 0 20px;
+ padding:17px 12px;
+ border:0;
+ border-radius:0;
+ background:#fff;
+ gap:10px;
+}
+.aviator-exposure-result-page .aviator-exposure-result>span{
+ color:#d7193f;
+ font-size:11px;
+}
+.aviator-exposure-multiplier-ring{
+ position:relative;
+ width:154px;
+ height:154px;
+ display:grid;
+ place-items:center;
+ border:2px solid #d7193f;
+ border-radius:50%;
+}
+.aviator-exposure-multiplier-ring::before,
+.aviator-exposure-multiplier-ring::after{
+ content:"";
+ position:absolute;
+ inset:8px;
+ border:1.5px solid #e44a61;
+ border-radius:50%;
+}
+.aviator-exposure-multiplier-ring::after{
+ inset:-8px 5px 5px -8px;
+ border-color:transparent #e44a61 #e44a61 transparent;
+ transform:rotate(32deg);
+}
+.aviator-exposure-result-page .aviator-exposure-multiplier-ring strong{
+ color:#111;
+ font-size:32px;
+ font-weight:900;
+ letter-spacing:-1px;
+}
+.aviator-exposure-result-page .aviator-exposure-multiplier-ring strong small{
+ color:#111;
+ font-size:18px;
+}
+.aviator-exposure-result-page .aviator-exposure-result em{
+ color:#d7193f;
+ font-size:10px;
+}
+.aviator-exposure-result-page .aviator-exposure-not-ready{
+ min-height:150px;
+ margin:0 0 20px;
+ padding:24px 16px;
+ border:1px solid #f1b6c0;
+ border-radius:14px;
+ background:#fff7f8;
+}
+.aviator-exposure-result-page .aviator-exposure-not-ready strong{
+ color:#c7193e;
+ font-size:18px;
+}
+.aviator-exposure-result-page .aviator-exposure-not-ready span{
+ color:#555;
+ font-size:13px;
+}
+.aviator-exposure-result-page .aviator-exposure-error{
+ color:#c7193e;
+ text-shadow:none;
+}
+.aviator-exposure-result-page button:not(.aviator-exposure-back){
+ min-height:56px;
+ margin-top:5px;
+ border:1px solid #f32636;
+ border-radius:13px;
+ background:#f32636;
+ color:#fff;
+ box-shadow:0 5px 15px rgba(215,25,63,.16);
+}
+.aviator-exposure-result-page .aviator-exposure-back{
+ color:#c7193e;
+}
+.aviator-exposure-result-page .aviator-exposure-footer{display:none}
+@media(max-height:760px){
+ .aviator-exposure-result-page{padding-bottom:75px}
+ .aviator-exposure-result-page .aviator-exposure-plane{height:135px;margin-top:128px;margin-bottom:17px}
+ .aviator-exposure-result-page .aviator-exposure-session{min-height:62px;margin-bottom:18px}
+ .aviator-exposure-result-page .aviator-exposure-result{min-height:180px;padding:8px}
+ .aviator-exposure-multiplier-ring{width:135px;height:135px}
+ .aviator-exposure-result-page .aviator-exposure-not-ready{min-height:125px;padding:18px 12px}
+}
