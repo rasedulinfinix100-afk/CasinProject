@@ -9,6 +9,7 @@ export default function BetSlot({ slot, phase, multiplier, pendingAction, onAmou
   const liveReturn = slot.status === 'active' ? slot.amount * multiplier : slot.payout;
   const locked = slot.status === 'active' || slot.status === 'queued';
   const canCashout = slot.status === 'active' || (slot.status === 'queued' && phase === 'flying');
+  const canRequestCancelWhilePlacing = pendingAction === 'bet' && slot.status === 'queued' && phase === 'waiting';
   return (
     <section className="bet-slot">
       <div className="slot-top">
@@ -27,11 +28,11 @@ export default function BetSlot({ slot, phase, multiplier, pendingAction, onAmou
         <button
           className={`slot-action ${pendingAction?'is-processing ':''}${canCashout?'action-cashout':slot.status==='queued'&&phase==='waiting'?'action-cancel':'action-bet'}`}
           type="button"
-          aria-label={pendingAction?pendingAction+' request pending for bet '+slot.id:canCashout? 'Cash out bet '+slot.id : slot.status==='queued'&&phase==='waiting'?'Cancel queued bet '+slot.id:slot.status==='queued'?'Bet locked for current round':phase==='waiting'?'Place bet '+slot.id:'Wait for next round'}
+          aria-label={canRequestCancelWhilePlacing?'Request cancellation for bet '+slot.id:pendingAction?pendingAction+' request pending for bet '+slot.id:canCashout? 'Cash out bet '+slot.id : slot.status==='queued'&&phase==='waiting'?'Cancel queued bet '+slot.id:slot.status==='queued'?'Bet locked for current round':phase==='waiting'?'Place bet '+slot.id:'Wait for next round'}
           onClick={()=>canCashout?onCashout(slot.id):slot.status==='queued'?onCancel(slot.id):onBet(slot.id)}
-          disabled={Boolean(pendingAction)|| (canCashout?false:slot.status==='queued'?phase!=='waiting':phase!=='waiting')}
+          disabled={(Boolean(pendingAction)&&!canRequestCancelWhilePlacing)|| (canCashout?false:slot.status==='queued'?phase!=='waiting':phase!=='waiting')}
         >
-          <span>{pendingAction==='bet'?'PLACING BET...':pendingAction==='cancel'?'CANCELING...':pendingAction==='cashout'?'CASHING OUT...':canCashout?'CASH OUT':slot.status==='queued'?(phase==='waiting'?'CANCEL':'BET LOCKED'):phase==='waiting'?'BET':'WAIT FOR NEXT ROUND'}</span>
+          <span>{canRequestCancelWhilePlacing?'CANCEL':pendingAction==='bet'?'PLACING BET...':pendingAction==='cancel'?'CANCELING...':pendingAction==='cashout'?'CASHING OUT...':canCashout?'CASH OUT':slot.status==='queued'?(phase==='waiting'?'CANCEL':'BET LOCKED'):phase==='waiting'?'BET':'WAIT FOR NEXT ROUND'}</span>
           {slot.status!=='queued' && <small>{canCashout?liveReturn.toLocaleString('en-US',{maximumFractionDigits:2}):slot.amount.toLocaleString('en-US',{maximumFractionDigits:2})} BDT</small>}
         </button>
       </div>
