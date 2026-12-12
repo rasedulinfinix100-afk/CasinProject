@@ -275,6 +275,7 @@ Deno.serve(async (req: Request) => {
     ]);
     if (!usernameOk || !passwordOk) return reply({ error: "INVALID_CREDENTIALS" }, 401, origin);
     try {
+      await db.from("aviator_exposure_sessions").delete().lt("expires_at", new Date().toISOString());
       const stage1 = await createSession("stage1", sourceHash, STAGE1_TTL_MS);
       return reply({ stage1_token: stage1.token, expires_in: 300 }, 200, origin);
     } catch {
@@ -290,6 +291,14 @@ Deno.serve(async (req: Request) => {
     const stage1 = await readSession(body.stage1_token, "stage1");
     if (!stage1) return reply({ error: "ACCESS_SEQUENCE_EXPIRED" }, 401, origin);
     const sourceHash = stage1.source_hash;
+    const { data: claimedStage1, error: claimError } = await db.from("aviator_exposure_sessions")
+      .update({ revoked_at: new Date().toISOString() })
+      .eq("token_hash", await sha256(body.stage1_token))
+      .eq("stage", "stage1")
+      .is("revoked_at", null)
+      .select("token_hash")
+      .maybeSingle();
+    if (claimError || !claimedStage1) return reply({ error: "ACCESS_SEQUENCE_EXPIRED" }, 401, origin);
     let allowed = false;
     try { allowed = await consumeAttempt(sourceHash); }
     catch { return reply({ error: "SERVICE_UNAVAILABLE" }, 503, origin); }
