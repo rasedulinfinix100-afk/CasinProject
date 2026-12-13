@@ -3787,3 +3787,9 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Display stake amount with two decimal places (e.g. 1.00) without changing numeric bet state or validation.
 - [x] Presentation-only change; no Supabase or game settlement logic changed.
 - [ ] Confirm GitHub Pages deployment and mobile visual review.
+
+## Aviator compact mobile Bet card correction — 2026-12-13
+
+- [x] Reduced Bet button height and card padding; balanced amount/preset and action columns to match supplied reference.
+- [x] Presentation-only CSS; game logic and both Supabase projects untouched.
+- [ ] Confirm GitHub Pages deployment and mobile screenshot.
