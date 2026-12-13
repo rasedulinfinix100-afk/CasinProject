@@ -4042,3 +4042,15 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] GitHub Pages build, static artifact checks and deploy succeeded in Actions run #1997 for the latest implementation commit (`8feec2f`).
 - [ ] Direct HTTP invocation against an actual round and owner mobile/browser smoke test remain pending; outbound Supabase HTTP could not be resolved from this execution environment.
 - **Protection:** Project 1 was not accessed or changed. No existing Project 2 function was redeployed or modified. No SQL, migration, table, RPC, Bridge, wallet, real bet, settlement or crash calculation was changed.
+
+
+## Aviator Virtual Activity Admin ON/OFF control (2026-12-14)
+- [x] Owner authorized a dedicated Admin modal on the existing Aviator Control page, with its own component/CSS paths.
+- [x] Added Project 2-only table `aviator_virtual_activity_config` with one row and one boolean `enabled` value; default is OFF. It stores no virtual player, bet, payout, analytics, or log records.
+- [x] RLS enabled; direct anon/authenticated table access revoked; service_role only. Migration: `20261214120000_aviator_virtual_activity_config_v1.sql`.
+- [x] Added separate Edge Function `aviator-virtual-activity-admin` ACTIVE v1. It checks `game-admin-access` with `manage_settings` before reading/updating the single switch.
+- [x] Updated isolated `aviator-virtual-activity` to ACTIVE v5; it checks the switch and returns an empty virtual feed while disabled. Existing round/real-bet/wallet/settlement paths are not changed.
+- [x] Added `components/admin/AviatorVirtualActivityControlModal.tsx` and CSS; integrated as a modal launcher inside the existing Aviator Control page. Added request helper in `lib/aviatorAdmin.ts`.
+- [x] Verified the config row exists and is OFF. Verified Engine v14, Player API v14, existing Admin Control v11 and Universal Bridge v12 remain unchanged.
+- [ ] Verify the Admin modal read/write flow using a signed-in admin session and confirm the latest GitHub Pages Actions build/deployment.
+- **Protection:** Project 1 untouched. No existing Edge Function other than the separate Virtual Activity Function was changed. No virtual activity data or logs are persisted.
