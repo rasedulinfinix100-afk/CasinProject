@@ -250,3 +250,14 @@
 - [x] Preserve all three button handlers, disabled states, button artwork and existing bet/spin behavior.
 - [ ] Verify the visual gap, dock placement and tap targets on Android Chrome at narrow viewport widths.
 - No API, wallet, game outcome, database, Project 1, Project 2 or Universal Bridge changes.
+
+
+## Header settings — top-down viewport panel (2026-12-14)
+
+- [x] Keep the header gear button as the entry point for Game Settings.
+- [x] Change the settings overlay to a full-width, top-aligned panel that slides downward from the top edge of the viewport.
+- [x] Add a dark blurred backdrop, rounded lower corners, sticky settings title row and viewport-height scrolling limit.
+- [x] Preserve backdrop click, close button, audio toggles, history, rules and game-limit actions.
+- [x] Respect reduced-motion preferences.
+- [ ] Verify opening/closing animation, Android viewport safe-area and scroll behavior after deployment.
+- No wallet, spin, odds, API, database, Project 1, Project 2 or Universal Bridge behavior changed.
