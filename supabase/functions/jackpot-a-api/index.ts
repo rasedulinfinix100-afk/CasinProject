@@ -109,6 +109,17 @@ async function pickSegment(seed:string,spinId:string,nonce:number,segments:any[]
   }
   throw new Error("INVALID_PUBLISHED_ODDS");
 }
+async function failSpinBeforeDebit(row:any,gameKey:string,token:string,cause:any) {
+  const {error}=await db.from("jackpot_a_spins").update({
+    status:"failed",
+    bridge_session_token_ciphertext:null,
+    bridge_session_token_iv:null,
+  }).eq("id",row.id).in("status",["pending_debit"]);
+  if(error) throw Object.assign(new Error("SPIN_FAILURE_RECORD_PENDING"),{status:503,pending:true});
+  await closeSession(gameKey,token);
+  throw Object.assign(new Error(String(cause?.message??"BET_DEBIT_REJECTED")),{status:cause?.status??422,pending:false});
+}
+
 async function reconcileSpin(row:any,gameKey:string) {
   if(row.status==="settled" || row.status==="failed") return row;
   if(!row.bridge_session_token_ciphertext||!row.bridge_session_token_iv) throw new Error("SPIN_RECOVERY_CREDENTIALS_MISSING");
@@ -119,15 +130,27 @@ async function reconcileSpin(row:any,gameKey:string) {
       const status=await bridgeCall("operation_status",gameKey,token,{idempotency_key:"jackpot_a:bet:"+row.id});
       if(status.operation?.status==="succeeded") debitId=status.operation.id;
       else if(status.operation?.status==="pending") {
-        const debit=await bridgeCall("bet_debit",gameKey,token,{amount:Number(row.stake_bdt).toFixed(2),idempotency_key:"jackpot_a:bet:"+row.id,external_event_id:"jackpot_a:bet:"+row.id});
-        if(debit.status!=="succeeded"||!debit.operation_id) throw new Error("BET_DEBIT_NOT_CONFIRMED");
-        debitId=debit.operation_id;
+        try {
+          const debit=await bridgeCall("bet_debit",gameKey,token,{amount:Number(row.stake_bdt).toFixed(2),idempotency_key:"jackpot_a:bet:"+row.id,external_event_id:"jackpot_a:bet:"+row.id});
+          if(debit.status!=="succeeded"||!debit.operation_id) throw new Error("BET_DEBIT_NOT_CONFIRMED");
+          debitId=debit.operation_id;
+        } catch(debitError:any) {
+          if(debitError.status>=400&&debitError.status<500&&debitError.status!==429) await failSpinBeforeDebit(row,gameKey,token,debitError);
+          throw debitError;
+        }
+      } else if(status.operation?.status==="failed") {
+        await failSpinBeforeDebit(row,gameKey,token,Object.assign(new Error("BET_DEBIT_REJECTED"),{status:422}));
       } else throw new Error("BET_DEBIT_UNRESOLVED");
     } catch(error:any) {
       if(error.status===404) {
-        const debit=await bridgeCall("bet_debit",gameKey,token,{amount:Number(row.stake_bdt).toFixed(2),idempotency_key:"jackpot_a:bet:"+row.id,external_event_id:"jackpot_a:bet:"+row.id});
-        if(debit.status!=="succeeded"||!debit.operation_id) throw new Error("BET_DEBIT_NOT_CONFIRMED");
-        debitId=debit.operation_id;
+        try {
+          const debit=await bridgeCall("bet_debit",gameKey,token,{amount:Number(row.stake_bdt).toFixed(2),idempotency_key:"jackpot_a:bet:"+row.id,external_event_id:"jackpot_a:bet:"+row.id});
+          if(debit.status!=="succeeded"||!debit.operation_id) throw new Error("BET_DEBIT_NOT_CONFIRMED");
+          debitId=debit.operation_id;
+        } catch(debitError:any) {
+          if(debitError.status>=400&&debitError.status<500&&debitError.status!==429) await failSpinBeforeDebit(row,gameKey,token,debitError);
+          throw debitError;
+        }
       } else throw error;
     }
     const {error}=await db.from("jackpot_a_spins").update({status:"debited",debit_operation_id:debitId}).eq("id",row.id);
@@ -268,8 +291,11 @@ Deno.serve(async(req:Request)=>{
         if(createError?.code==="23505") {
           const {data:retry}=await db.from("jackpot_a_spins").select("*").eq("player_user_id",user.id).eq("client_request_id",requestId).maybeSingle();
           if(retry) row=retry;
-          else return reply({error:"ANOTHER_SPIN_IS_BEING_RECONCILED"},409);
-        } else return reply({error:createError?.code==="23505"?"ANOTHER_SPIN_IS_BEING_RECONCILED":"SPIN_RESERVATION_FAILED"},503);
+          else {
+            const {data:pending}=await db.from("jackpot_a_spins").select("client_request_id").eq("player_user_id",user.id).in("status",["pending_debit","debited","settlement_pending"]).order("created_at",{ascending:false}).limit(1).maybeSingle();
+            return reply({error:"ANOTHER_SPIN_IS_BEING_RECONCILED",pending:Boolean(pending),pending_request_id:pending?.client_request_id??null},409);
+          }
+        } else return reply({error:"SPIN_RESERVATION_FAILED",pending:false},503);
       } else row=created;
     } else {
       const prior=Array.isArray(row.config_snapshot?.selected_segments)?row.config_snapshot.selected_segments:[];
@@ -281,6 +307,7 @@ Deno.serve(async(req:Request)=>{
     const balance=await profileBalance(token);
     return reply({spin:publicSpin(processed.row),balance_after:processed.balance_after??balance.balance});
   } catch(error:any) {
-    return reply({error:String(error?.message??"JACKPOT_A_REQUEST_FAILED"),pending:true},error?.status??503);
+    const pending=error?.pending===false?false:(error?.pending===true?true:(Number(error?.status??503)>=500));
+    return reply({error:String(error?.message??"JACKPOT_A_REQUEST_FAILED"),pending},error?.status??503);
   }
 });
