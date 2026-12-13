@@ -63,7 +63,7 @@ export default function JackpotAWheel({segments,rotation,spinning,onTransitionEn
             <path d={sectorPath(start,end)} fill={isZero?'#fffefa':segmentColors[index%segmentColors.length]} stroke="#e7a51d" strokeWidth="2.2"/>
             <path d={sectorPath(start,end)} fill="none" stroke={selected?'#fff7a0':'#fff1a2'} strokeWidth={selected?6:1.1} opacity={selected?1:.75}/>
             {selected&&<path d={sectorPath(start,end)} fill="#fff5a0" opacity=".13" pointerEvents="none"/>}
-            <text x={pos.x} y={pos.y} fill={isZero?'#080808':'#fff000'} fontSize={segment.prize_bdt>=1000?18:segment.prize_bdt>=100?19:20} fontWeight="1000" textAnchor="middle" dominantBaseline="middle" stroke={isZero?'#fff':'#4b2100'} strokeWidth={isZero?'.7':'1.1'} paintOrder="stroke" filter="url(#ja-prize-shadow)" transform={`rotate(${mid+90} ${pos.x} ${pos.y})`}>{label}</text>
+            <text x={pos.x} y={pos.y} fill={isZero?'#080808':'#fff000'} fontSize={segment.prize_bdt>=1000?18:segment.prize_bdt>=100?19:20} fontWeight="1000" textAnchor="middle" dominantBaseline="middle" stroke={isZero?'#fff':'#4b2100'} strokeWidth={isZero?'.7':'1.1'} paintOrder="stroke" filter="url(#ja-prize-shadow)" transform={`rotate(${mid+180} ${pos.x} ${pos.y})`}>{label}</text>
           </g>;
         })}
         {/* Inner hub, glossy gold metal */}
