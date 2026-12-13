@@ -707,13 +707,13 @@ export default function AviatorGame() {
     </div>}
     {menu&&menuPage==='rules'&&<AviatorGameRules onClose={()=>{setMenu(false);setMenuPage(null);}}/>}
     <div className="aviator-layout">
-      <BetsFeed phase={phase} multiplier={multiplier} myItems={myBets}/>
+      <BetsFeed phase={phase} multiplier={multiplier} myItems={myBets} avatar={avatar}/>
       <div className="aviator-main">
         <RecentRounds items={history} onMore={()=>setRoundHistoryOpen(true)}/>
         {engineStatus&&preloadState.round&&<div className="aviator-engine-status" role="status">{engineStatus}</div>}
         <GameStage phase={phase} multiplier={multiplier} countdown={countdown} countdownProgress={countdownProgress} crashAt={crashAt} flightElapsedMs={flightElapsedMs} minCrashMultiplier={currentProof?.config_snapshot?.min_crash_multiplier??null}/>
         <BettingPanel slots={slots} phase={phase} pendingActions={pendingActions} nextRoundQueued={nextRoundQueued} multiplier={multiplier} onAmountChange={changeAmount} onBet={placeBet} onCashout={cashout} onCancel={cancel} onAutoBetChange={toggleAutoBet} onAutoCashOutChange={toggleAutoCashOut} onAutoCashOutAtChange={setAutoCashOutAt}/>
-        <div className="aviator-mobile-feed"><BetsFeed phase={phase} multiplier={multiplier} myItems={myBets}/></div>
+        <div className="aviator-mobile-feed"><BetsFeed phase={phase} multiplier={multiplier} myItems={myBets} avatar={avatar}/></div>
         <div className="aviator-footer"><span>ROUND #{roundNumber}</span><span>{account.userId?'REAL WALLET · BDT':'SIGN IN TO BET'}</span><button onClick={()=>setHowToPlayOpen(true)}>HOW TO PLAY ?</button></div>
       </div>
     </div>
