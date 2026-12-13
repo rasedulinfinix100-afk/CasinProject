@@ -2171,3 +2171,11 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Stake input display now formats whole-number BDT amounts to two decimal places (for example, 1.00); numeric amount state, integer validation, min/max handling and callbacks remain unchanged.
 - [x] CSS and display formatting only. No bet/cashout/round/wallet logic, API, database, SQL, Edge Function, Bridge, Supabase Project 1 or Project 2 changes. No Supabase queries/logs created.
 - [ ] Verify mobile GitHub Pages deployment and owner screenshot.
+
+## Compact mobile Bet card reference correction — 2026-12-13
+
+- [x] Corrected prior mobile layout that allowed the Bet action to stretch to the full oversized grid height.
+- [x] Set compact mobile proportions: amount/preset column 0.78fr, Bet action 1fr; action fixed to 110px; amount row 46px; preset buttons 29px; card padding 10px.
+- [x] Both Bet slots inherit the same scoped responsive styling. Stake amount remains formatted to two decimals.
+- [x] Presentation-only CSS. BetSlot handlers, amount state/validation, bet/cashout/auto-bet behavior and API calls remain unchanged. No Supabase Project 1/2, SQL, database, Edge Function, Bridge, query or logging changes.
+- [ ] Verify deployed Android screenshot against supplied reference.
