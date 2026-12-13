@@ -3945,3 +3945,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Preserve bet calculations, spin API, wallet settlement and Bridge behavior; no database or Project 1 changes.
 - [ ] Verify Android layout, build and Pages deployment.
 - Detailed checklist: GameBuildRoadmap/Jackpot-A Build-roadmap.md.
+
+
+## Jackpot A — separate action dock above slim bottom bar (2026-12-13)
+
+- [x] Separate Undo, Spin and Double (×2) into their own action dock immediately above the bottom bar.
+- [x] Keep Balance and Total Bet / selected-row count as the only contents of the slim, full-width wheel-palette bottom bar.
+- [x] Preserve existing button actions, disabled states, bet calculations and spin integration; no backend or database changes.
+- [ ] Verify Android narrow-screen spacing and tap targets after deployment.
+- Detailed checklist: GameBuildRoadmap/Jackpot-A Build-roadmap.md.
