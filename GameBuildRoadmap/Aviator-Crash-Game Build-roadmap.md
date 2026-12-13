@@ -2226,3 +2226,19 @@ Copy this block into the Work Log for each meaningful work batch:
 - Close action clears only the notification; existing auto-dismiss behavior and all bet/wallet logic remain unchanged.
 - No Supabase, SQL, Edge Function, Bridge or financial settlement changes.
 - [ ] Verify successful GitHub Pages deployment and owner mobile screenshot after deployment.
+
+
+## Owner reference update — selected avatar and colored My Bets rows (2026-12-14)
+
+**Reference review:** Inspected the supplied mobile screenshot and the second reference showing avatar-led history rows. Also reviewed the existing `MyBetHistoryModal.tsx` and its CSS to retain the project's established dark/green history styling language. The requested target applies to the in-game `MY BETS` tab rendered by `BetsFeed.tsx`.
+
+### Implemented frontend changes
+- `BetsFeed.tsx`: accepts the existing selected avatar filename and renders its image beside each personal bet row using the existing profile avatar URL helper. If no avatar is selected, the prior `Y` fallback remains.
+- `AviatorGame.tsx`: passes the already-loaded per-user `avatar` state to both desktop and mobile BetsFeed instances. Avatar selection/storage/synchronization logic is unchanged.
+- `styles/aviator.css`: cashed-out history rows use the reference's green treatment; other outcomes retain a dark row; multiplier badges use blue/purple/magenta result bands; avatar is circular and responsive.
+- Existing history API response, bet sorting/order, bet amounts, payout values, multiplier data, and wallet/settlement logic are untouched. No database, SQL, Supabase or Edge Function changes.
+
+### Verification
+- [x] Frontend changes committed to `main`.
+- [ ] Confirm GitHub Pages build/deployment succeeds.
+- [ ] Owner mobile smoke test: change avatar, open MY BETS and confirm the same selected avatar appears on every history row; verify cashed-out and non-cashed-out row colors.
