@@ -354,3 +354,168 @@ html:has(.jackpot-a-page),body:has(.jackpot-a-page){height:100%;overflow:hidden}
 @media(prefers-reduced-motion:reduce){
  .jackpot-a-loading-wheel,.jackpot-a-loading-spin-button{animation:none}
 }
+
+
+/* Jackpot A premium data-driven loading sequence: real wheel, instant vanish, energy return. */
+.jackpot-a-loading{
+ position:fixed;
+ z-index:1000;
+ inset:0;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:11px;
+ padding:18px 14px;
+ overflow:hidden;
+ isolation:isolate;
+ background:
+  radial-gradient(ellipse 62% 46% at 50% 43%,rgba(87,18,28,.34) 0%,rgba(34,8,17,.2) 48%,transparent 78%),
+  radial-gradient(ellipse 80% 72% at 50% 50%,#100910 0%,#06050b 62%,#020207 100%);
+ color:#f5f7fc;
+ text-align:center;
+}
+.jackpot-a-loading:before{
+ content:"";
+ position:absolute;
+ z-index:-1;
+ inset:0;
+ pointer-events:none;
+ background:radial-gradient(circle at 50% 43%,rgba(255,170,63,.1),transparent 42%);
+ animation:ja-loader-ambient 3.8s ease-in-out infinite alternate;
+}
+.jackpot-a-loading-scene{
+ position:relative;
+ width:min(86vw,390px);
+ aspect-ratio:500/580;
+ display:grid;
+ place-items:center;
+ filter:drop-shadow(0 18px 32px rgba(0,0,0,.72));
+}
+.jackpot-a-loading-wheel-frame{
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ animation:ja-loader-wheel-vanish 3.8s linear infinite;
+ will-change:opacity;
+}
+.jackpot-a-loading-wheel-frame .jackpot-a-reference-shell{
+ width:100%!important;
+ max-width:none!important;
+ height:auto!important;
+ max-height:none!important;
+ aspect-ratio:500/580;
+ filter:drop-shadow(0 0 13px rgba(255,115,37,.16)) drop-shadow(0 12px 20px rgba(0,0,0,.72));
+}
+.jackpot-a-loading-wheel-frame .jackpot-a-wheel-rotor{
+ animation:ja-loader-real-wheel-spin 1.55s linear infinite!important;
+ transition:none!important;
+ will-change:transform;
+}
+.jackpot-a-loading-wheel-frame .jackpot-a-wheel-stand{
+ filter:drop-shadow(0 0 9px rgba(56,215,255,.13));
+}
+.jackpot-a-loading-wheel-frame .jackpot-a-fixed-pointer{animation:ja-loader-pointer-flash 1.1s ease-in-out infinite alternate}
+.jackpot-a-loading-sweep{
+ position:absolute;
+ z-index:8;
+ left:8%;
+ top:1%;
+ width:84%;
+ aspect-ratio:1;
+ border-radius:50%;
+ pointer-events:none;
+ opacity:0;
+ background:linear-gradient(112deg,transparent 37%,rgba(255,255,255,0) 43%,rgba(255,247,205,.9) 49%,rgba(255,255,255,.12) 53%,transparent 61%);
+ mix-blend-mode:screen;
+ clip-path:circle(49% at 50% 50%);
+ animation:ja-loader-light-sweep 3.8s linear infinite;
+}
+.jackpot-a-loading-energy{
+ position:absolute;
+ z-index:4;
+ left:50%;
+ top:42.7%;
+ width:78%;
+ aspect-ratio:1;
+ transform:translate(-50%,-50%);
+ pointer-events:none;
+ opacity:0;
+ animation:ja-loader-energy-phase 3.8s linear infinite;
+}
+.jackpot-a-loading-energy span{
+ position:absolute;
+ inset:0;
+ border:2px solid rgba(64,225,255,.88);
+ border-radius:50%;
+ box-shadow:0 0 12px rgba(51,220,255,.75),inset 0 0 14px rgba(51,220,255,.2);
+ animation:ja-loader-ring-pulse 1.15s ease-out infinite;
+}
+.jackpot-a-loading-energy span+span{
+ inset:8%;
+ border-color:rgba(255,75,205,.88);
+ box-shadow:0 0 12px rgba(255,75,205,.7),inset 0 0 14px rgba(255,75,205,.2);
+ animation-delay:.28s;
+}
+.jackpot-a-loading-sparks{
+ position:absolute;
+ z-index:9;
+ left:50%;
+ top:42.7%;
+ width:78%;
+ aspect-ratio:1;
+ transform:translate(-50%,-50%);
+ pointer-events:none;
+ opacity:0;
+ animation:ja-loader-spark-phase 3.8s linear infinite;
+}
+.jackpot-a-loading-sparks i{
+ position:absolute;
+ left:50%;
+ top:0;
+ width:5px;
+ height:5px;
+ border-radius:50%;
+ background:#fff4c5;
+ box-shadow:0 0 12px 4px rgba(255,178,68,.75);
+ animation:ja-loader-spark-burst 1s ease-out infinite;
+}
+.jackpot-a-loading-sparks i:nth-child(2){top:18%;left:88%;animation-delay:.12s;background:#5ceaff}
+.jackpot-a-loading-sparks i:nth-child(3){top:78%;left:86%;animation-delay:.24s;background:#ff68d5}
+.jackpot-a-loading-sparks i:nth-child(4){top:100%;left:48%;animation-delay:.36s}
+.jackpot-a-loading-sparks i:nth-child(5){top:70%;left:8%;animation-delay:.48s;background:#5ceaff}
+.jackpot-a-loading-sparks i:nth-child(6){top:18%;left:12%;animation-delay:.6s;background:#ff68d5}
+.jackpot-a-loading>strong{
+ font:900 14px Sora,Arial,sans-serif;
+ letter-spacing:2.5px;
+ color:#fff;
+ text-shadow:0 0 14px rgba(255,172,70,.3),0 0 22px rgba(55,218,255,.2);
+}
+.jackpot-a-loading>span{font-size:10px;letter-spacing:.45px;color:#c9c4d1}
+.jackpot-a-loading-indicator{display:flex;gap:6px;align-items:center;height:8px}
+.jackpot-a-loading-indicator i{
+ width:5px;height:5px;border-radius:50%;
+ background:#50e5ff;
+ box-shadow:0 0 8px #50e5ff;
+ animation:ja-loader-dot 1s ease-in-out infinite;
+}
+.jackpot-a-loading-indicator i:nth-child(2){background:#ed62d4;box-shadow:0 0 8px #ed62d4;animation-delay:.16s}
+.jackpot-a-loading-indicator i:nth-child(3){background:#ffc56c;box-shadow:0 0 8px #ffc56c;animation-delay:.32s}
+@keyframes ja-loader-real-wheel-spin{to{transform:rotate(360deg)}}
+@keyframes ja-loader-wheel-vanish{0%,39.9%,67%,100%{opacity:1}40%,66.9%{opacity:0}}
+@keyframes ja-loader-energy-phase{0%,39.9%,67%,100%{opacity:0}40%,66.9%{opacity:1}}
+@keyframes ja-loader-ring-pulse{0%{transform:scale(.82);opacity:.95}100%{transform:scale(1.13);opacity:0}}
+@keyframes ja-loader-light-sweep{0%,68%{opacity:0;transform:rotate(0deg)}72%{opacity:1}86%{opacity:.85;transform:rotate(360deg)}94%,100%{opacity:0;transform:rotate(500deg)}}
+@keyframes ja-loader-spark-phase{0%,39.9%,67%,100%{opacity:0}40%,66.9%{opacity:1}}
+@keyframes ja-loader-spark-burst{0%{transform:translate(0,0) scale(.6);opacity:0}20%{opacity:1}100%{transform:translate(0,-20px) scale(0);opacity:0}}
+@keyframes ja-loader-pointer-flash{from{filter:drop-shadow(0 0 2px rgba(255,206,91,.2))}to{filter:drop-shadow(0 0 10px rgba(255,206,91,.95))}}
+@keyframes ja-loader-ambient{from{opacity:.45}to{opacity:1}}
+@keyframes ja-loader-dot{0%,100%{transform:scale(.65);opacity:.45}50%{transform:scale(1.35);opacity:1}}
+@media(max-height:650px){.jackpot-a-loading-scene{width:min(72vw,calc((100svh - 105px)*.862),330px)}.jackpot-a-loading{gap:7px}}
+@media(prefers-reduced-motion:reduce){
+ .jackpot-a-loading-wheel-frame,.jackpot-a-loading-energy,.jackpot-a-loading-sparks,.jackpot-a-loading-sweep,.jackpot-a-loading-indicator i,.jackpot-a-loading:before{animation:none!important}
+ .jackpot-a-loading-wheel-frame{opacity:1}
+ .jackpot-a-loading-wheel-frame .jackpot-a-wheel-rotor{transform:rotate(0deg)!important}
+ .jackpot-a-loading-energy{display:none}
+}
