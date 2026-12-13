@@ -277,3 +277,83 @@ html:has(.jackpot-a-page),body:has(.jackpot-a-page){height:100%;overflow:hidden}
 }
 
 /* Main background reference asset is stored at public/images/jackpot-a/main-background.webp. */
+
+/* Wheel-matched bottom summary: graphite surface with the wheel's cyan/magenta neon edge. */
+.jackpot-a-wallet-bar{
+ width:min(100%,700px);
+ margin:0 auto 6px;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:8px;
+}
+.jackpot-a-wallet-bar>div{
+ min-width:0;
+ padding:8px 11px;
+ border:1px solid #343b55;
+ border-radius:10px;
+ background:linear-gradient(145deg,rgba(20,25,42,.97),rgba(5,8,17,.98));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 0 10px rgba(51,211,255,.08);
+ display:flex;
+ flex-direction:column;
+ gap:4px;
+}
+.jackpot-a-wallet-bar .jackpot-a-balance-value{border-left:2px solid #39dfff}
+.jackpot-a-wallet-bar .jackpot-a-total-value{border-right:2px solid #e84acb;text-align:right;align-items:flex-end}
+.jackpot-a-wallet-bar small{font-size:8px;letter-spacing:1.1px;color:#c2ccdf}
+.jackpot-a-wallet-bar strong{font:900 15px Sora,Arial,sans-serif;color:#fff;text-shadow:0 0 9px rgba(56,215,255,.2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jackpot-a-total-value strong{color:#ffe18b;text-shadow:0 0 9px rgba(255,204,90,.18)}
+.jackpot-a-bet-control{
+ width:min(100%,700px);
+ margin:0 auto;
+ padding:6px 10px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ border:1px solid #343b55;
+ border-radius:9px;
+ background:linear-gradient(145deg,rgba(20,25,42,.96),rgba(5,8,17,.98));
+ color:#c2ccdf;
+}
+.jackpot-a-bet-control small{font-size:8px;letter-spacing:.9px}
+.jackpot-a-bet-control input{
+ width:112px;
+ min-width:0;
+ padding:5px 7px;
+ border:1px solid #4b5877;
+ border-radius:6px;
+ outline:none;
+ background:#080d1a;
+ color:#fff;
+ text-align:right;
+ font:800 13px Sora,Arial,sans-serif;
+}
+.jackpot-a-bet-control input:focus{border-color:#39dfff;box-shadow:0 0 0 2px rgba(57,223,255,.12)}
+.jackpot-a-loading{
+ position:fixed;
+ z-index:1000;
+ inset:0;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:10px;
+ padding:22px;
+ background:radial-gradient(ellipse at 50% 45%,#122b55 0%,#050b1c 55%,#02040b 100%);
+ color:#f5f7fc;
+ text-align:center;
+}
+.jackpot-a-loading-scene{width:min(88vw,390px);filter:drop-shadow(0 15px 28px rgba(0,0,0,.55))}
+.jackpot-a-loading-art{display:block;width:100%;height:auto;overflow:visible}
+.jackpot-a-loading-wheel{transform-box:fill-box;transform-origin:50% 50%;animation:jackpot-a-loader-wheel .95s linear infinite}
+.jackpot-a-loading-spin-button{transform-box:fill-box;transform-origin:50% 50%;animation:jackpot-a-loader-press 1.1s ease-in-out infinite}
+.jackpot-a-loading strong{font:900 13px Sora,Arial,sans-serif;letter-spacing:2px;color:#fff;text-shadow:0 0 12px rgba(57,223,255,.35)}
+.jackpot-a-loading>span{font-size:10px;letter-spacing:.4px;color:#b9c7df}
+.jackpot-a-loading-track{width:min(65vw,230px);height:4px;overflow:hidden;border-radius:10px;background:#25334d;box-shadow:0 0 10px rgba(57,223,255,.16)}
+.jackpot-a-loading-track i{display:block;width:35%;height:100%;border-radius:10px;background:linear-gradient(90deg,#39dfff,#b34cff,#f34cc7);animation:jackpot-a-loader-track 1.4s ease-in-out infinite}
+@keyframes jackpot-a-loader-wheel{to{transform:rotate(360deg)}}
+@keyframes jackpot-a-loader-press{0%,100%{transform:translateY(0) scale(1)}45%{transform:translateY(4px) scale(.94)}65%{transform:translateY(0) scale(1)}}
+@keyframes jackpot-a-loader-track{0%{transform:translateX(-120%)}100%{transform:translateX(310%)}}
+@media(prefers-reduced-motion:reduce){
+ .jackpot-a-loading-wheel,.jackpot-a-loading-spin-button,.jackpot-a-loading-track i{animation:none}
+}
