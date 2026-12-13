@@ -57,7 +57,7 @@ export default function JackpotAGame() {
   const [recoveryRequired,setRecoveryRequired] = useState(false);
   const [settingsOpen,setSettingsOpen] = useState(false);
   const [musicOn,setMusicOn] = useState(false);
-  const [wheelSoundOn,setWheelSoundOn] = useState(true);
+  const [wheelSoundOn,setWheelSoundOn] = useState(false);
   const [historyOpen,setHistoryOpen] = useState(false);
   const [rulesOpen,setRulesOpen] = useState(false);
   const [limitsOpen,setLimitsOpen] = useState(false);
@@ -254,7 +254,7 @@ export default function JackpotAGame() {
         <div className="jackpot-a-edge-note">Minimum House Edge: {houseEdge.toFixed(2)}% · Maximum row RTP: {rtp.toFixed(2)}%. Published odds apply to every spin; actual outcomes vary.</div>
       </section>
       <JackpotABottomBar balance={balance} balanceLoading={balanceLoading} betAmount={betAmount} minBet={selectedMinBet} maxBet={selectedMaxBet} spinning={spinning} busy={busy||recoveryRequired} selectedCount={selectedRows.length} totalBet={totalBet} canUndo={selectedSegments.length>0} canDouble={canDouble} onBetChange={updateBet} onUndo={undoSelection} onDouble={doubleBet} onSpin={spin}/>
-      <JackpotASettings open={settingsOpen} musicOn={musicOn} wheelSoundOn={wheelSoundOn} onMusic={setMusicOn} onWheelSound={setWheelSoundOn} onHistory={()=>{setSettingsOpen(false);setHistoryOpen(true);}} onRules={()=>{setSettingsOpen(false);setRulesOpen(true);}} onLimits={()=>{setSettingsOpen(false);setLimitsOpen(true);}} onClose={()=>setSettingsOpen(false)}/>
+      <JackpotASettings open={settingsOpen} musicOn={musicOn} wheelSoundOn={wheelSoundOn} musicAvailable={config?.background_music_enabled===true} wheelSoundAvailable={config?.wheel_sound_enabled===true} onMusic={setMusicOn} onWheelSound={setWheelSoundOn} onHistory={()=>{setSettingsOpen(false);setHistoryOpen(true);}} onRules={()=>{setSettingsOpen(false);setRulesOpen(true);}} onLimits={()=>{setSettingsOpen(false);setLimitsOpen(true);}} onClose={()=>setSettingsOpen(false)}/>
       <JackpotAResult open={resultOpen} spin={result} player={player} onClose={()=>{setResultOpen(false);setLastRequestId(null);setRecoveryRequired(false);try{sessionStorage.removeItem('jackpot-a-pending-spin');}catch{}}}/>
       <JackpotAInfoModal title="MY SPIN HISTORY" open={historyOpen} onClose={()=>setHistoryOpen(false)}>
         {history.length===0 ? <p>No spin history yet.</p> : <div className="jackpot-a-history-list">{history.map(item=><div key={item.id}><span>#{String(item.id).slice(0,8)} · {Array.isArray(item.selected_segments)?item.selected_segments.length:0} rows</span><strong>{Number(item.prize_bdt)===0?'৳0':'৳'+Number(item.prize_bdt).toLocaleString('en-US')}</strong><b>Stake ৳{money(Number(item.stake_bdt))}</b><small>Payout ৳{money(Number(item.payout_bdt))}</small></div>)}</div>}
