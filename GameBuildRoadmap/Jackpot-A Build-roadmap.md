@@ -168,3 +168,10 @@
 - [x] Increase responsive wheel footprint within the available mobile viewport while preserving the compact action/balance controls.
 - [x] Add a subtle staggered breathing animation to the wheel's LED bulbs and a glossy hub highlight; no audio was added.
 - [ ] Verify the new scene on Android after Pages deployment; tune wheel size, stage light and stand contact if the owner still sees separation.
+
+## Jackpot A — Corrective visual rebuild (2026-12-13)
+
+- [x] Replace the blue-dominant detached glow treatment with a unified black, deep-burgundy and warm-gold casino environment matching the red/gold wheel and pedestal palette.
+- [x] Add wheel-face radial lighting, soft upper specular reflection, rim specular bands and warm under-stand contact reflection directly in the SVG scene.
+- [x] Replace blue floor glow with amber/red floor bounce and deepen contact shadows so the wheel/stand read as one object in the scene.
+- [ ] Confirm the deployed result on Android; no visual success claim until owner screenshot confirms the scene.
