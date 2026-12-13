@@ -2080,3 +2080,13 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Diagnosed the frontend validation regex: it was matching a literal backslash followed by `d`, rather than numeric digits. Corrected both PIN 1 and PIN 2 validators to use the digit class, matching the existing input filtering and Project 2 Edge Function validation.
 - [x] Changed only `components/admin/AviatorMultiplierExposureAdmin.tsx`; no backend, database, credentials, or session behavior changed.
 - [ ] Verify GitHub Pages deployment and retry saving both PINs from Android.
+
+
+## Android multiplier result screen — explicit typography and safe-area repair (2026-12-13)
+
+- [x] Re-inspected the owner's latest Android screenshot against the supplied red/white reference. The live view still hid the session countdown value and “Next Round” heading, rendered the not-prepared title white on pale pink, and clipped the refresh button behind the mobile browser/navigation controls.
+- [x] Replaced inherited `strong` and `h1` elements in the result view with dedicated semantic span/div classes for countdown, Next Round title, multiplier value and not-prepared title, so generic/global typography rules cannot hide them.
+- [x] Added high-specificity CSS with explicit display, visibility, opacity, foreground colors, font sizing and numeric tabular formatting for all key values.
+- [x] Increased bottom safe-area spacing and button clearance so the refresh action remains above the mobile browser/navigation overlay; preserved responsive layout for shorter screens.
+- [x] No authentication, session duration, round lookup, multiplier data, backend function, database, game logic or Project 1 code changed.
+- [ ] Verify latest GitHub Actions build and Pages deployment; owner Android screenshot confirmation remains pending.
