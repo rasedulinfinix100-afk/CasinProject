@@ -680,15 +680,26 @@ export default function AviatorGame() {
             <button onClick={()=>setMenuPage('fair')}><span>♢</span>Provably Fair Settings</button>
           </nav>
         </> : <>
-          <div className="aviator-menu-subhead"><button onClick={()=>setMenuPage(null)} aria-label="Back to menu">‹</button><strong>{menuPage==='free-bets'?'Free Bets':menuPage==='history'?'My Bet History':menuPage==='limits'?'Game Limits':menuPage==='avatar'?'Change Avatar':menuPage==='rules'?'Game Rules':'Provably Fair Settings'}</strong></div>
+          {menuPage==='limits' ? <>
+            <header className="aviator-game-limits-header">
+              <h2>GAME LIMITS</h2>
+              <button type="button" aria-label="Close game limits" onClick={()=>{setMenu(false);setMenuPage(null);}}>×</button>
+            </header>
+            <div className="aviator-game-limits-rows">
+              <div className="aviator-game-limits-row"><span>Minimum bet BDT:</span><strong>1.00</strong></div>
+              <div className="aviator-game-limits-row"><span>Maximum bet BDT:</span><strong>10,000.00</strong></div>
+              <div className="aviator-game-limits-row"><span>Maximum win for one bet BDT:</span><strong>1,000,000.00</strong></div>
+            </div>
+          </> : <>
+          <div className="aviator-menu-subhead"><button onClick={()=>setMenuPage(null)} aria-label="Back to menu">‹</button><strong>{menuPage==='free-bets'?'Free Bets':menuPage==='history'?'My Bet History':menuPage==='avatar'?'Change Avatar':menuPage==='rules'?'Game Rules':'Provably Fair Settings'}</strong></div>
           {menuPage==='avatar'&&<div className="aviator-avatar-picker">{PROFILE_AVATARS.map(filename=><button type="button" key={filename} className={avatar===filename?'selected':''} aria-label={`Select avatar ${filename}`} aria-pressed={avatar===filename} onClick={()=>{if(account.userId){try{window.localStorage.setItem(getProfileAvatarStorageKey(account.userId),filename);}catch{}}setAvatar(filename);setMenuPage(null);}}><img src={getProfileAvatarUrl(filename)} alt="" loading="lazy" /></button>)}</div>}
           {menuPage==='free-bets'&&<div className="aviator-menu-info"><strong>No Free Bets Available</strong><p>No promotional free bets are currently assigned to this account.</p></div>}
           {menuPage==='history'&&<div className="aviator-menu-history">{myBets.length?myBets.map((bet:any)=><div key={bet.id}><span>Round {bet.round_no} · {Number(bet.stake_bdt).toFixed(2)} BDT</span><strong>{bet.status==='cashed_out'?Number(bet.cashout_multiplier).toFixed(2)+'x':bet.status.toUpperCase()}</strong></div>):<p>No bets placed yet.</p>}</div>}
-          {menuPage==='limits'&&<div className="aviator-menu-info"><strong>Game Limits</strong><p>Minimum bet: ৳1 · Maximum bet: ৳25,000</p><p>Available wallet balance: {balance===null?'—':balance.toLocaleString('en-US',{maximumFractionDigits:2})} BDT</p><p>Every accepted bet is debited from your signed-in Central Wallet.</p></div>}
           {menuPage==='rules'&&<div className="aviator-menu-info"><strong>Game Rules</strong><p>Place a bet during the betting countdown. The stake is debited from your Central Wallet after the server confirms it. Cash out while the round is flying to receive the server-calculated BDT payout. If the plane crashes first, the stake is settled as a loss.</p><p>Each betting slot operates independently. A queued bet can be cancelled before betting closes and the server confirms the refund.</p></div>}
           {menuPage==='fair'&&<div className="aviator-menu-info"><strong>Server-side Provably Fair</strong><p>Each round publishes a SHA-256 server-seed commitment before betting. After the crash, the server reveals the seed so the outcome can be independently checked.</p><p>Algorithm: HMAC-SHA256 · 1% house edge · maximum 1000.00x.</p>{currentProof?.config_snapshot?.min_crash_multiplier!=null&&<p>Active disclosed rule: the server will not crash at or below {Number(currentProof.config_snapshot.min_crash_multiplier).toFixed(2)}x. This is a configured outcome rule, not the normal unmodified distribution.</p>}<p>Current commitment: {currentProof?.server_seed_hash||'Waiting for server round…'}</p><p>Client seed: {currentProof?.client_seed||'—'} · Nonce: {currentProof?.nonce??'—'}</p>{lastProof?.server_seed&&<><p>Last crash: {Number(lastProof.crash_at).toFixed(2)}x · Base result: {Number(lastProof.base_crash_at).toFixed(2)}x</p><p>Revealed server seed: {lastProof.server_seed}</p><button type="button" onClick={verifyLastRound}>Verify Last Round</button>{proofStatus&&<p>{proofStatus}</p>}</>}</div>}
+          </>}
         </>}
-        <button className="aviator-menu-close" onClick={()=>{setMenu(false);setMenuPage(null);}}>×</button>
+        {menuPage!=='limits'&&<button className="aviator-menu-close" onClick={()=>{setMenu(false);setMenuPage(null);}}>×</button>}
       </section>
     </div>}
     <div className="aviator-layout">
