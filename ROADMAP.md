@@ -3822,8 +3822,8 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Implement total debit as the sum of selected-row stakes and payout only when the server-selected outcome matches a selected prize row.
 - [x] Use Base Bet scaling: `Payout = Winning Row Bet × Segment Prize ÷ Base Bet`.
 - [x] Set transparent default odds with maximum row RTP 95.00% and minimum theoretical House Edge 5.00%; per-row min/max bet, probability and prize are Admin-configurable and server-validated.
-- [x] Add Project 2 `jackpot_a_spins`, service-role-only runtime-secret access, Admin config RPC and five additive migrations. Both registration records use one shared UUID/hash and remain disabled.
-- [x] Deploy Project 2 `jackpot-a-api` v4 and `jackpot-a-admin-control` v2. Existing Universal Gaming Bridge and existing Project 1 wallet functions remain unchanged.
+- [x] Add Project 2 `jackpot_a_spins`, service-role-only runtime-secret access, Admin config RPC, audio-availability flags and six additive migrations. Both registration records use one shared UUID/hash and remain disabled.
+- [x] Deploy Project 2 `jackpot-a-api` v4 and `jackpot-a-admin-control` v3. Existing Universal Gaming Bridge and existing Project 1 wallet functions remain unchanged.
 - [x] No wallet debit/credit or live spin was executed; the spin table and Jackpot A Bridge operation count remain zero.
 - [x] GitHub Actions Run #1840 completed the static export and Pages deployment for commit `8414d378bc7021ae00b6beea3a70c3dabedf0de5`; Jackpot A player and Admin route artifacts were verified.
 - [ ] Re-run the Pages build/deployment after the latest spin-recovery UI change.
