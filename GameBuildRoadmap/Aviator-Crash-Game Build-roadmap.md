@@ -2331,3 +2331,14 @@ Copy this block into the Work Log for each meaningful work batch:
 - **Planning/documentation only.** This entry records the owner's questions and the safe proposed architecture; it does not authorize code, UI, SQL/migrations, database objects, Edge Function changes/deployments, Bridge changes, wallet changes, or GitHub frontend implementation.
 - No implementation has been started. No Supabase data query, log query, diagnostic storage, or database write was performed for this planning entry.
 - Before implementation, obtain the owner's explicit approval of the separated DEMO ACTIVITY presentation, count-variation rules, avatar treatment, Admin controls, and exact scope. Keep Project 1 and all existing real-money logic untouched.
+
+
+## Aviator — isolated Virtual Activity implementation (2026-12-14)
+- [x] Owner authorization received for virtual participants with visible `VIRTUAL GiD` identifiers; IDs include round number and participant sequence and are not reused across rounds.
+- [x] Deployed new Project 2 function `aviator-virtual-activity` ACTIVE v2. It is read-only, round-bound and in-memory only. It reads the authoritative round phase and start time; it never creates/updates bets or rounds and never calls Bridge or wallet APIs.
+- [x] Virtual participant volume changes gradually from round to round in a deterministic illustrative 500–2,000 range. Up to 80 virtual rows are returned for display, with separate full-population virtual aggregates.
+- [x] During flight, virtual cash-outs are only marked after the server-derived live multiplier reaches each virtual target. On crash, remaining entries become virtual losses using the actual stored crash multiplier. The future crash point is not returned before crash.
+- [x] Existing ALL BETS tab now displays real rows and a separately divided, visibly marked VIRTUAL ACTIVITY group. Real PLAYERS / NOT CASHED OUT / TOTAL CASH OUT metrics remain real-only; virtual totals are separately labelled. MY BETS and TOP do not include virtual rows.
+- [x] No new database table, migration, SQL, RPC, persistent logs, telemetry, diagnostic storage or polling loop was added. Existing 5-second ALL BETS refresh cadence is reused.
+- [ ] Live invocation against a real round and mobile/browser smoke test remain pending because direct outbound HTTP invocation was unavailable in this execution environment; GitHub Pages build/deployment must also be checked.
+- **No-touch verification:** Project 1, all existing Project 2 functions (Engine v14, Player API v14, Admin Control v11, Bridge v12 and other previously checked functions), wallet/ledger, real bets, cashout, settlement and crash calculation remain unchanged.
