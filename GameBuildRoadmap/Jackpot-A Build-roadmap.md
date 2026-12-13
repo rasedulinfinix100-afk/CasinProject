@@ -197,3 +197,9 @@
 - [ ] The owner's blue starfield background PNG exists in the working upload set (`wheel_background-1.png`, 430×855) but is not yet present in the GitHub repository. It has not been wired into the live page; the page still uses CSS background layers. Do not claim otherwise.
 - [ ] Commit the exact owner-supplied PNG into `public/images/jackpot-a/` and set it as the game-stage background, preserving `cover` positioning and mobile-safe crop.
 - [ ] Verify stand finish and background on Android after deployment.
+
+## Jackpot A — Main background reference restored (2026-12-13)
+
+- [x] Added `public/images/jackpot-a/main-background.webp`, optimized from the owner's exact 430×855 background PNG.
+- [x] Restored the reference image on `.jackpot-a-main` with `background-size: cover`, centered, no-repeat.
+- [x] No existing color codes, component styling, wheel design, button assets, layout or game logic changed; only the main-stage background image reference was added.
