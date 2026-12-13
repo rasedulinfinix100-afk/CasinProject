@@ -8,6 +8,7 @@ import BettingPanel from './BettingPanel';
 import BetsFeed from './BetsFeed';
 import GameTutorial from './GameTutorial';
 import AviatorChat from './AviatorChat';
+import AviatorGameRules from './AviatorGameRules';
 import MyBetHistoryModal from './MyBetHistoryModal';
 import FairnessPolicyModal from './FairnessPolicyModal';
 import { useAviatorAudio } from './useAviatorAudio';
@@ -695,7 +696,7 @@ export default function AviatorGame() {
           {menuPage==='avatar'&&<div className="aviator-avatar-picker">{PROFILE_AVATARS.map(filename=><button type="button" key={filename} className={avatar===filename?'selected':''} aria-label={`Select avatar ${filename}`} aria-pressed={avatar===filename} onClick={()=>{if(account.userId){try{window.localStorage.setItem(getProfileAvatarStorageKey(account.userId),filename);}catch{}}setAvatar(filename);setMenuPage(null);}}><img src={getProfileAvatarUrl(filename)} alt="" loading="lazy" /></button>)}</div>}
           {menuPage==='free-bets'&&<div className="aviator-menu-info"><strong>No Free Bets Available</strong><p>No promotional free bets are currently assigned to this account.</p></div>}
           {menuPage==='history'&&<div className="aviator-menu-history">{myBets.length?myBets.map((bet:any)=><div key={bet.id}><span>Round {bet.round_no} · {Number(bet.stake_bdt).toFixed(2)} BDT</span><strong>{bet.status==='cashed_out'?Number(bet.cashout_multiplier).toFixed(2)+'x':bet.status.toUpperCase()}</strong></div>):<p>No bets placed yet.</p>}</div>}
-          {menuPage==='rules'&&<div className="aviator-menu-info"><strong>Game Rules</strong><p>Place a bet during the betting countdown. The stake is debited from your Central Wallet after the server confirms it. Cash out while the round is flying to receive the server-calculated BDT payout. If the plane crashes first, the stake is settled as a loss.</p><p>Each betting slot operates independently. A queued bet can be cancelled before betting closes and the server confirms the refund.</p></div>}
+          {menuPage==='rules'&&<AviatorGameRules onClose={()=>{setMenu(false);setMenuPage(null);}}/>}
           {menuPage==='fair'&&<div className="aviator-menu-info"><strong>Server-side Provably Fair</strong><p>Each round publishes a SHA-256 server-seed commitment before betting. After the crash, the server reveals the seed so the outcome can be independently checked.</p><p>Algorithm: HMAC-SHA256 · 1% house edge · maximum 1000.00x.</p>{currentProof?.config_snapshot?.min_crash_multiplier!=null&&<p>Active disclosed rule: the server will not crash at or below {Number(currentProof.config_snapshot.min_crash_multiplier).toFixed(2)}x. This is a configured outcome rule, not the normal unmodified distribution.</p>}<p>Current commitment: {currentProof?.server_seed_hash||'Waiting for server round…'}</p><p>Client seed: {currentProof?.client_seed||'—'} · Nonce: {currentProof?.nonce??'—'}</p>{lastProof?.server_seed&&<><p>Last crash: {Number(lastProof.crash_at).toFixed(2)}x · Base result: {Number(lastProof.base_crash_at).toFixed(2)}x</p><p>Revealed server seed: {lastProof.server_seed}</p><button type="button" onClick={verifyLastRound}>Verify Last Round</button>{proofStatus&&<p>{proofStatus}</p>}</>}</div>}
           </>}
         </>}
