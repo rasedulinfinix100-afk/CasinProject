@@ -60,6 +60,8 @@ export default function AviatorGame() {
   const previousCacheUser=useRef<string|null|undefined>(undefined);
   const [betIds,setBetIds]=useState<Record<1|2|3,string|null>>({1:null,2:null,3:null});
   const [myBets,setMyBets]=useState<any[]>([]);
+  const [allRoundBets,setAllRoundBets]=useState<any[]>([]);
+  const [allRoundSummary,setAllRoundSummary]=useState<any>(null);
   const busySlots=useRef(new Set<number>());
   const cancelAfterBetRef=useRef(new Set<number>());
   const requestIds=useRef<Record<1|2|3,string|null>>({1:null,2:null,3:null});
@@ -113,6 +115,21 @@ export default function AviatorGame() {
     appliedWalletChanges.current.add(operationKey);
     setBalance(current=>current===null?current:Math.max(0,Number((current+delta).toFixed(2))));
   },[]);
+
+  useEffect(()=>{
+    let active=true;
+    let timer:ReturnType<typeof setInterval>|null=null;
+    const load=async()=>{
+      if(!currentRoundId||!account.userId||!['waiting','flying'].includes(phase)){if(active){setAllRoundBets([]);setAllRoundSummary(null);}return;}
+      const {data,error}=await aviatorPlayerRequest({action:'public-round-bets',round_id:currentRoundId});
+      if(!active||error||!Array.isArray(data?.bets)||data.round_id!==currentRoundId)return;
+      setAllRoundBets(data.bets);
+      setAllRoundSummary(data.summary??null);
+    };
+    void load();
+    timer=window.setInterval(()=>{void load();},2500);
+    return()=>{active=false;if(timer)clearInterval(timer);};
+  },[currentRoundId,phase,account.userId]);
 
   const loadMyBets=useCallback(async()=>{
     if(!account.userId){setMyBets([]);setBetIds({1:null,2:null,3:null});return true;}
@@ -707,13 +724,13 @@ export default function AviatorGame() {
     </div>}
     {menu&&menuPage==='rules'&&<AviatorGameRules onClose={()=>{setMenu(false);setMenuPage(null);}}/>}
     <div className="aviator-layout">
-      <BetsFeed phase={phase} multiplier={multiplier} myItems={myBets} avatar={avatar}/>
+      <BetsFeed phase={phase} multiplier={multiplier} myItems={myBets} avatar={avatar} roundId={currentRoundId} allItems={allRoundBets} summary={allRoundSummary}/>
       <div className="aviator-main">
         <RecentRounds items={history} onMore={()=>setRoundHistoryOpen(true)}/>
         {engineStatus&&preloadState.round&&<div className="aviator-engine-status" role="status">{engineStatus}</div>}
         <GameStage phase={phase} multiplier={multiplier} countdown={countdown} countdownProgress={countdownProgress} crashAt={crashAt} flightElapsedMs={flightElapsedMs} minCrashMultiplier={currentProof?.config_snapshot?.min_crash_multiplier??null}/>
         <BettingPanel slots={slots} phase={phase} pendingActions={pendingActions} nextRoundQueued={nextRoundQueued} multiplier={multiplier} onAmountChange={changeAmount} onBet={placeBet} onCashout={cashout} onCancel={cancel} onAutoBetChange={toggleAutoBet} onAutoCashOutChange={toggleAutoCashOut} onAutoCashOutAtChange={setAutoCashOutAt}/>
-        <div className="aviator-mobile-feed"><BetsFeed phase={phase} multiplier={multiplier} myItems={myBets} avatar={avatar}/></div>
+        <div className="aviator-mobile-feed"><BetsFeed phase={phase} multiplier={multiplier} myItems={myBets} avatar={avatar} roundId={currentRoundId} allItems={allRoundBets} summary={allRoundSummary}/></div>
         <div className="aviator-footer"><span>ROUND #{roundNumber}</span><span>{account.userId?'REAL WALLET · BDT':'SIGN IN TO BET'}</span><button onClick={()=>setHowToPlayOpen(true)}>HOW TO PLAY ?</button></div>
       </div>
     </div>
