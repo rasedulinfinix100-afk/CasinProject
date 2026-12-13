@@ -3743,3 +3743,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Preserved the requested BDT amounts and existing menu/close interaction.
 - [x] CSS-only correction in `app/PlayGames/Aviator/Components/styles/aviator.css`; no game logic, financial logic, APIs, database, Supabase projects, SQL, Edge Functions, Bridge or secrets changed.
 - [ ] Await GitHub Actions build/deployment and owner confirmation from Android screenshot.
+
+
+## Standalone Aviator Game Rules modal — video-matched presentation (2026-12-13)
+
+- [x] Added dedicated component `app/PlayGames/Aviator/Components/AviatorGameRules.tsx`; Game Rules now renders in its own viewport-level modal rather than inside the generic menu panel.
+- [x] Preserved the English headings and explanatory text transcribed from the owner-provided reference video, including How To Play, Game Functions, Bet & Cash Out, Auto Play & Auto Cash Out, Live Bets & Statistics, In-Game Chat, Free Bets, Randomisation, Game Menu and Other.
+- [x] Added isolated `aviator-game-rules-*` styling: near-black content surface, charcoal header, light text, red chevron bullets, reference typography/spacing, scrollable content viewport, close control and top-down entrance.
+- [x] Reused the existing Game Rules menu selection and close action. No game logic, wallet, betting, cashout, round, API, database, Edge Function, Bridge or Supabase Project 1/Project 2 changes.
+- [ ] Verify GitHub Actions build and owner Android visual review. The step illustration panels are CSS approximations; confirm whether they need closer image-level matching after review.
