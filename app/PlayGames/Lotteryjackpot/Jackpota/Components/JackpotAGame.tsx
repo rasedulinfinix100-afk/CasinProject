@@ -1,7 +1,6 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { supabase } from '../../../../../lib/supabase';
 import { useAccountState } from '../../../../../lib/useAccountState';
 import { jackpotARequest } from '../../../../../lib/jackpotA';
 import JackpotAHeader from './JackpotAHeader';
@@ -65,10 +64,9 @@ export default function JackpotAGame() {
   const load = useCallback(async () => {
     if (!account.userId) { setBalance(null); setBalanceLoading(false); return; }
     setError('');
-    const [cfg,bal,profile,hist] = await Promise.all([
+    const [cfg,bal,hist] = await Promise.all([
       jackpotARequest({action:'config'}),
       jackpotARequest({action:'balance'}),
-      supabase.from('profiles').select('full_name,phone,game_id').eq('id',account.userId).maybeSingle(),
       jackpotARequest({action:'history'}),
     ]);
     if (cfg.error) setError(cfg.error.message);
@@ -79,12 +77,33 @@ export default function JackpotAGame() {
     }
     if (bal.error) { setBalance(null); setError(current => current || bal.error!.message); }
     else setBalance(Number(bal.data?.balance ?? bal.data?.wallet?.balance ?? 0));
-    if (!profile.error && profile.data) setPlayer({name:profile.data.full_name || 'Player',phone:maskPhone(profile.data.phone),gameId:profile.data.game_id || account.gameId || ''});
-    if (!hist.error && Array.isArray(hist.data?.spins)) setHistory(hist.data.spins);
+    if (!hist.error && Array.isArray(hist.data?.spins)) {
+      setHistory(hist.data.spins);
+      let savedRequestId:string|null=null;
+      try { savedRequestId=sessionStorage.getItem('jackpot-a-pending-spin'); } catch {}
+      const unresolved=hist.data.spins.find((item:any)=>item.status!=='settled'&&item.status!=='failed');
+      const requestId=savedRequestId || unresolved?.client_request_id || null;
+      if(requestId) {
+        setLastRequestId(requestId);
+    try { sessionStorage.setItem('jackpot-a-pending-spin',requestId); } catch {}
+        const recovered=await jackpotARequest({action:'spin_status',client_request_id:requestId});
+        if(!recovered.error && recovered.data?.spin?.status==='settled') {
+          const spinData=recovered.data.spin;
+          setPendingSpin(spinData);setResult(spinData);
+          const slice=360/17;const center=-90+(Number(spinData.segment_index)+0.5)*slice;
+          setRotation(((90-center)%360+360)%360);
+          setResultOpen(true);
+          if(recovered.data.balance_after!=null)setBalance(Number(recovered.data.balance_after));
+        } else if(recovered.error && recovered.error.status!==404) {
+          setError('Previous spin is being safely reconciled. Please wait before placing another bet.');
+        }
+      }
+    }
     setBalanceLoading(false);
-  },[account.userId,account.gameId]);
+  },[account.userId]);
 
   useEffect(()=>{ if(!account.loading) void load(); },[account.loading,load]);
+  useEffect(()=>{ if(account.loading)return; setPlayer({name:account.fullName||'Player',phone:maskPhone(account.phone),gameId:account.gameId||''}); },[account.loading,account.fullName,account.phone,account.gameId]);
 
   const finishAnimation = useCallback(() => {
     if (!spinning || !pendingSpin) return;
@@ -170,7 +189,7 @@ export default function JackpotAGame() {
       </section>
       <JackpotABottomBar balance={balance} balanceLoading={balanceLoading} betAmount={betAmount} minBet={minBet} maxBet={maxBet} spinning={spinning} busy={busy} onBetChange={updateBet} onUndo={undoBet} onDouble={doubleBet} onSpin={spin}/>
       <JackpotASettings open={settingsOpen} musicOn={musicOn} wheelSoundOn={wheelSoundOn} onMusic={setMusicOn} onWheelSound={setWheelSoundOn} onHistory={()=>{setSettingsOpen(false);setHistoryOpen(true);}} onRules={()=>{setSettingsOpen(false);setRulesOpen(true);}} onLimits={()=>{setSettingsOpen(false);setLimitsOpen(true);}} onClose={()=>setSettingsOpen(false)}/>
-      <JackpotAResult open={resultOpen} spin={result} player={player} onClose={()=>setResultOpen(false)}/>
+      <JackpotAResult open={resultOpen} spin={result} player={player} onClose={()=>{setResultOpen(false);try{sessionStorage.removeItem('jackpot-a-pending-spin');}catch{}}}/>
       <JackpotAInfoModal title="MY SPIN HISTORY" open={historyOpen} onClose={()=>setHistoryOpen(false)}>
         {history.length===0 ? <p>No spin history yet.</p> : <div className="jackpot-a-history-list">{history.map(item=><div key={item.id}><span>#{String(item.id).slice(0,8)}</span><strong>{Number(item.prize_bdt)===0?'৳0':'৳'+Number(item.prize_bdt).toLocaleString('en-US')}</strong><b>Bet ৳{money(Number(item.stake_bdt))}</b><small>Payout ৳{money(Number(item.payout_bdt))}</small></div>)}</div>}
       </JackpotAInfoModal>
