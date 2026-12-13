@@ -91,7 +91,7 @@ export default function JackpotAGame() {
           const spinData=recovered.data.spin;
           setPendingSpin(spinData);setResult(spinData);
           const slice=360/17;const center=-90+(Number(spinData.segment_index)+0.5)*slice;
-          setRotation(((90-center)%360+360)%360);
+          setRotation(((-90-center)%360+360)%360);
           setResultOpen(true);
           if(recovered.data.balance_after!=null)setBalance(Number(recovered.data.balance_after));
         } else if(recovered.error && recovered.error.status!==404) {
@@ -140,7 +140,7 @@ export default function JackpotAGame() {
     const idx = Number(spinData.segment_index);
     const slice = 360/17;
     const center = -90 + (idx + 0.5)*slice;
-    const targetOffset = ((90-center)%360+360)%360;
+    const targetOffset = ((-90-center)%360+360)%360;
     const nextRotation = rotation + 360*6 + targetOffset;
     setSpinning(true);
     requestAnimationFrame(()=>setRotation(nextRotation));
@@ -165,7 +165,7 @@ export default function JackpotAGame() {
     if(response.data?.spin?.status==='settled'){
       setPendingSpin(response.data.spin);
       setResult(response.data.spin);
-      const idx=Number(response.data.spin.segment_index);const slice=360/17;const center=-90+(idx+0.5)*slice;setRotation(((90-center)%360+360)%360);
+      const idx=Number(response.data.spin.segment_index);const slice=360/17;const center=-90+(idx+0.5)*slice;setRotation(((-90-center)%360+360)%360);
       setResultOpen(true);
       if(response.data.balance_after!=null)setBalance(Number(response.data.balance_after));
     }else setError('The previous spin is still being reconciled. Please wait before placing another bet.');
