@@ -125,6 +125,10 @@ export default function JackpotAGame() {
         try{sessionStorage.removeItem('jackpot-a-pending-spin');}catch{}
       }else{
         setRecoveryRequired(false);
+        if(data.recovered_spin?.status==='failed'){
+          setLastRequestId(null);setError('The previous bet was rejected before debit; no wallet funds were taken.');
+          try{sessionStorage.removeItem('jackpot-a-pending-spin');}catch{}
+        }
       }
       setBetAmount(current=>Math.min(Number(data.settings?.max_bet_bdt??10000),Math.max(Number(data.settings?.min_bet_bdt??1),current)));
     };
@@ -231,7 +235,7 @@ export default function JackpotAGame() {
     setPendingSpin(spinData);
     if (response.data.balance_after != null) {
       setBalance(Number(response.data.balance_after));
-      writeBootstrapCache(account.userId,{balance:Number(response.data.balance_after)});
+      writeBootstrapCache(playerId,{balance:Number(response.data.balance_after)});
     }
     const idx = Number(spinData.segment_index);
     const nextRotation = rotation + 360*6 + sectorOffset(idx,segments.length);
@@ -253,6 +257,7 @@ export default function JackpotAGame() {
     } else if(response.data?.spin?.status==='settled'){
       setPendingSpin(response.data.spin);
       setResult(response.data.spin);
+      setHistory(current=>[response.data.spin,...current.filter((item:any)=>item.id!==response.data.spin.id)].slice(0,50));
       setSelectedSegments((response.data.spin.selected_segments||[]).map((item:any)=>Number(item.segment_index)));
       setRecoveryRequired(false);
       setRotation(sectorOffset(Number(response.data.spin.segment_index),segments.length));
@@ -275,7 +280,7 @@ export default function JackpotAGame() {
       <JackpotABottomBar balance={balance} balanceLoading={balanceLoading} betAmount={betAmount} minBet={selectedMinBet} maxBet={selectedMaxBet} spinning={spinning} busy={busy||recoveryRequired||initialLoading} selectedCount={selectedRows.length} totalBet={totalBet} canUndo={selectedSegments.length>0} canDouble={canDouble} onBetChange={updateBet} onUndo={undoSelection} onDouble={doubleBet} onSpin={spin}/>
       {initialLoading && <JackpotALoading/>}
       <JackpotASettings open={settingsOpen} musicOn={musicOn} wheelSoundOn={wheelSoundOn} musicAvailable={config?.background_music_enabled===true} wheelSoundAvailable={config?.wheel_sound_enabled===true} onMusic={setMusicOn} onWheelSound={setWheelSoundOn} onHistory={()=>{setSettingsOpen(false);setHistoryOpen(true);}} onRules={()=>{setSettingsOpen(false);setRulesOpen(true);}} onLimits={()=>{setSettingsOpen(false);setLimitsOpen(true);}} onClose={()=>setSettingsOpen(false)}/>
-      <JackpotAResult open={resultOpen} spin={result} player={player} onClose={()=>{setResultOpen(false);setLastRequestId(null);setRecoveryRequired(false);try{sessionStorage.removeItem('jackpot-a-pending-spin');}catch{}}}/>
+      <JackpotAResult open={resultOpen} spin={result} player={player} onClose={()=>{setResultOpen(false);setLastRequestId(null);setRecoveryRequired(false);if(account.userId)writeBootstrapCache(account.userId,{recovery_pending:false,pending_request_id:null,recovered_spin:null});try{sessionStorage.removeItem('jackpot-a-pending-spin');if(account.userId)sessionStorage.removeItem(FORCE_BOOTSTRAP_PREFIX+account.userId);}catch{}}}/>
       <JackpotAInfoModal title="MY SPIN HISTORY" open={historyOpen} onClose={()=>setHistoryOpen(false)}>
         {history.length===0 ? <p>No spin history yet.</p> : <div className="jackpot-a-history-list">{history.map(item=><div key={item.id}><span>#{String(item.id).slice(0,8)} · {Array.isArray(item.selected_segments)?item.selected_segments.length:0} rows</span><strong>{Number(item.prize_bdt)===0?'৳0':'৳'+Number(item.prize_bdt).toLocaleString('en-US')}</strong><b>Stake ৳{money(Number(item.stake_bdt))}</b><small>Payout ৳{money(Number(item.payout_bdt))}</small></div>)}</div>}
       </JackpotAInfoModal>
