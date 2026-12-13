@@ -44,3 +44,25 @@
   .aviator-pf-backdrop{padding:15px 16px 16px!important}
   .aviator-menu-panel.aviator-pf-panel{width:100%!important;max-width:none!important}
 }
+
+/* Final viewport override: higher specificity than the generic menu rules in aviator.css. */
+.aviator-menu-backdrop.aviator-pf-backdrop{
+  position:fixed!important;inset:0!important;
+  width:100vw!important;height:100dvh!important;
+  padding:16px!important;margin:0!important;
+  box-sizing:border-box!important;
+  display:flex!important;align-items:stretch!important;justify-content:center!important;
+}
+.aviator-menu-backdrop.aviator-pf-backdrop>.aviator-menu-panel.aviator-pf-panel{
+  position:relative!important;
+  width:100%!important;max-width:none!important;
+  height:100%!important;max-height:none!important;min-height:0!important;
+  margin:0!important;transform:none!important;
+  overflow:hidden!important;box-sizing:border-box!important;
+}
+@media(max-width:520px){
+  .aviator-menu-backdrop.aviator-pf-backdrop{padding:16px!important}
+  .aviator-menu-backdrop.aviator-pf-backdrop>.aviator-menu-panel.aviator-pf-panel{
+    width:100%!important;max-width:none!important;
+  }
+}
