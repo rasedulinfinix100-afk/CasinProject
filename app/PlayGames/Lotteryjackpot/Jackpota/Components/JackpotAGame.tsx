@@ -125,6 +125,7 @@ export default function JackpotAGame() {
         try{sessionStorage.removeItem('jackpot-a-pending-spin');}catch{}
       }else{
         setRecoveryRequired(false);
+        try{sessionStorage.removeItem('jackpot-a-pending-spin');sessionStorage.removeItem(FORCE_BOOTSTRAP_PREFIX+userId);}catch{}
         if(data.recovered_spin?.status==='failed'){
           setLastRequestId(null);setError('The previous bet was rejected before debit; no wallet funds were taken.');
           try{sessionStorage.removeItem('jackpot-a-pending-spin');}catch{}
