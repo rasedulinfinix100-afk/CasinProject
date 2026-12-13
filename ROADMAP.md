@@ -3685,3 +3685,11 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Changed the not-prepared state to a white/pale-pink panel with readable dark-red/gray text, preserving the exact existing state and backend response.
 - [x] Kept the aircraft photograph, 10-minute countdown, refresh/read behavior, session controls, and secure multiplier data unchanged. Removed the previous bottom authentication footer from the authenticated result view for a cleaner match.
 - [ ] Verify GitHub Actions static build/deployment and inspect the final layout on Android at the owner's screen size.
+
+
+## Android multiplier page visual defect correction (2026-12-13)
+
+- [x] Owner-provided Android screenshot showed the authenticated page did not match the intended layout: countdown value was not visible, Next Round heading was missing/low-contrast, not-prepared message text was white on pale pink, and the refresh action was overlapped by fixed bottom navigation.
+- [x] Added a final isolated CSS override to force visible dark countdown digits and heading, high-contrast dark-red status heading/gray description, a controlled top red banner and aircraft image spacing, and bottom safe-area clearance for the refresh action.
+- [x] No JSX data flow, authentication, session, multiplier read, game logic, Edge Function, database or Project 1 code changed.
+- [ ] Verify fresh GitHub Pages build/deployment and Android screenshot after cache refresh.
