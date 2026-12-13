@@ -40,9 +40,11 @@ export default function AviatorVirtualActivityControlModal() {
     <section className="aviator-admin-card aviator-virtual-control-launch">
       <header>
         <div><h2>Virtual Activity</h2><p>Independent ON/OFF control · Does not change real bets or wallet operations.</p></div>
-        <span className={enabled?'is-on':'is-off'}>{loading?'…':enabled?'ON':'OFF'}</span>
+        <div className="aviator-virtual-launch-actions">
+          <span className={enabled?'is-on':'is-off'}>{loading?'…':enabled?'ON':'OFF'}</span>
+          <button type="button" onClick={()=>{setOpen(true);}}>Manage</button>
+        </div>
       </header>
-      <button type="button" onClick={()=>setOpen(true)}>Manage Virtual Activity</button>
     </section>
     {open&&<div className="aviator-virtual-modal-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget&&!saving)setOpen(false);}}>
       <section className="aviator-virtual-modal" role="dialog" aria-modal="true" aria-labelledby="aviator-virtual-modal-title">
