@@ -19,16 +19,20 @@ export default function AviatorMultiplierExposurePage() {
   const status=await aviatorExposureRequest({action:"page_status"});
   if(!active)return;
   if(status.error){setStep("unavailable");return;}
-  const savedToken=window.sessionStorage.getItem(EXPOSURE_SESSION_KEY);
-  if(!savedToken){setStep("stage1");return;}
-  const restored=await aviatorExposureRequest({action:"read_multiplier",access_token:savedToken});
+  const savedRaw=window.sessionStorage.getItem(EXPOSURE_SESSION_KEY);
+  if(!savedRaw){setStep("stage1");return;}
+  let saved:{token:string;expiresAt:number};
+  try{saved=JSON.parse(savedRaw);}catch{window.sessionStorage.removeItem(EXPOSURE_SESSION_KEY);setStep("stage1");return;}
+  if(typeof saved.token!=="string"||!Number.isFinite(saved.expiresAt)||saved.expiresAt<=Date.now()){window.sessionStorage.removeItem(EXPOSURE_SESSION_KEY);setStep("stage1");return;}
+  const restored=await aviatorExposureRequest({action:"read_multiplier",access_token:saved.token});
   if(!active)return;
   if(restored.status===404){window.sessionStorage.removeItem(EXPOSURE_SESSION_KEY);setStep("unavailable");return;}
   if(restored.status===401){window.sessionStorage.removeItem(EXPOSURE_SESSION_KEY);setStep("stage1");return;}
-  if(restored.error){setStep("stage1");setError("Could not restore the active session. Reload to retry.");return;}
-  const expiry=Date.parse(String(restored.data.session_expires_at||""));
-  if(!Number.isFinite(expiry)||expiry<=Date.now()){window.sessionStorage.removeItem(EXPOSURE_SESSION_KEY);setStep("stage1");return;}
-  setAccessToken(savedToken);setExpiresAt(expiry);setRemaining(Math.max(0,Math.ceil((expiry-Date.now())/1000)));
+  setAccessToken(saved.token);setExpiresAt(saved.expiresAt);setRemaining(Math.max(0,Math.ceil((saved.expiresAt-Date.now())/1000)));
+  if(restored.error){setRound(null);setError("Session is retained. Round service is temporarily unavailable; use Refresh Round to retry.");setStep("result");return;}
+  const serverExpiry=Date.parse(String(restored.data.session_expires_at||""));
+  if(!Number.isFinite(serverExpiry)||serverExpiry<=Date.now()){window.sessionStorage.removeItem(EXPOSURE_SESSION_KEY);setAccessToken("");setExpiresAt(null);setStep("stage1");return;}
+  setExpiresAt(serverExpiry);setRemaining(Math.max(0,Math.ceil((serverExpiry-Date.now())/1000)));
   setRound(restored.data as RoundState);setStep("result");
  })();return()=>{active=false;};},[]);
  useEffect(()=>{if(!expiresAt)return; const tick=()=>{const s=Math.max(0,Math.ceil((expiresAt-Date.now())/1000));setRemaining(s);if(s<=0){window.sessionStorage.removeItem(EXPOSURE_SESSION_KEY);setAccessToken("");setStage1Token("");setRound(null);setExpiresAt(null);setStep("stage1");setError("Access session expired. Please complete both stages again.");}};tick();const timer=window.setInterval(tick,1000);return()=>window.clearInterval(timer);},[expiresAt]);
@@ -44,7 +48,7 @@ export default function AviatorMultiplierExposurePage() {
  };
  const submitStage2=async(e:FormEvent)=>{e.preventDefault();if(busy)return;setBusy(true);setError("");const r=await aviatorExposureRequest({action:"verify_stage2",stage1_token:stage1Token,pin1,pin2});
   setPin1("");setPin2("");if(r.error){setError(r.status===429?"Too many attempts. Try again later.":r.status===404?"Page unavailable.":"PIN verification failed. Check both PINs.");if(r.status===404)setStep("unavailable");setBusy(false);return;}
-  const token=String(r.data.access_token||"");const expiry=Date.parse(String(r.data.expires_at||""));window.sessionStorage.setItem(EXPOSURE_SESSION_KEY,token);setAccessToken(token);setStage1Token("");setExpiresAt(Number.isFinite(expiry)?expiry:Date.now()+Number(r.data.expires_in||600)*1000);setRemaining(Number(r.data.expires_in||600));setStep("result");await loadRound(token);
+  const token=String(r.data.access_token||"");const expiry=Date.parse(String(r.data.expires_at||""));const validExpiry=Number.isFinite(expiry)?expiry:Date.now()+Number(r.data.expires_in||600)*1000;window.sessionStorage.setItem(EXPOSURE_SESSION_KEY,JSON.stringify({token,expiresAt:validExpiry}));setAccessToken(token);setStage1Token("");setExpiresAt(validExpiry);setRemaining(Math.max(0,Math.ceil((validExpiry-Date.now())/1000)));setStep("result");await loadRound(token);
  };
  const refreshRound=async()=>{if(accessToken&&!busy)await loadRound(accessToken);};
  const formatTime=(v:number)=>Math.floor(v/60).toString().padStart(2,"0")+":"+ (v%60).toString().padStart(2,"0");
