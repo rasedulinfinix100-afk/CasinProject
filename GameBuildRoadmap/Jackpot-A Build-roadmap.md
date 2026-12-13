@@ -125,3 +125,14 @@
 - [ ] Replace the recreated SVG button artwork with the owner's original PNG files if exact pixel-identical PNG rendering is required; current committed button artwork is SVG, not the original uploaded PNG binaries.
 - [ ] Verify the next GitHub Actions static-export and Pages deployment after this visual update.
 - Audio remains deferred; no audio assets or playback behavior were added.
+
+## Jackpot A — Compact single-screen UI revision (2026-12-13)
+
+- [x] Reorder action controls to Undo (left), Spin (center), ×2 (right); callbacks and disable guards remain connected to the existing selection/bet/spin logic.
+- [x] Remove the wheel caption, segment count/RTP topline, selected-row summary card, payout-preview card, House Edge explanatory text and persistent paused banner from the player screen.
+- [x] Keep the top bar, wheel, action row, total stake, wallet balance and per-row bet control as the primary play surface.
+- [x] Replace the fixed-bottom overlay with a compact in-flow bottom control area; constrain the game page to 100svh and hide page scrolling on mobile.
+- [x] Add a dark navy/blue starfield glow treatment behind the wheel as a temporary CSS-rendered background.
+- [ ] Integrate the exact owner-supplied wheel_background-1.png, undo_button.png, double_x2_button.png and spin_button.png binaries. The current GitHub text-file write interface did not transfer these binary uploads into repository assets; previous SVG button artwork remains in use, so do not describe the supplied PNGs as integrated yet.
+- [ ] Run the static export/build and inspect the deployed Android layout at the owner's viewport; adjust wheel and controls if any clipping/scrolling remains.
+- [ ] After exact PNG assets are added, update the bottom button image sources and background asset path, then verify image loading from GitHub Pages.
