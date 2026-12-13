@@ -19,7 +19,7 @@ export default function BetsFeed({phase,multiplier,myItems=[],avatar=null,roundI
       <div className="all-bets-live"><strong>{summary?.not_cashed_out??0}</strong><small>NOT CASHED OUT</small></div>
       <div className="all-bets-payout"><strong>৳{Number(summary?.cashout_total??0).toLocaleString('en-US',{maximumFractionDigits:2})}</strong><small>TOTAL CASH OUT</small></div>
     </div>}
-    <div className="feed-heading"><strong>{tab}</strong><span>{phase==='flying'?'LIVE':'WAITING'}</span></div>
+    <div className="feed-heading feed-heading-compact" aria-hidden="true"></div>
     <div className="feed-columns"><span>PLAYER</span><span>BET BDT</span><span>x</span><span>WIN BDT</span></div>
     {rows.map((bet:any)=>{
       const cashedOut=bet.status==='cashed_out';
@@ -34,8 +34,8 @@ export default function BetsFeed({phase,multiplier,myItems=[],avatar=null,roundI
         <strong className={cashedOut?'feed-win':''}>{bet.status==='lost'?'0':Number(bet.payout_bdt)>0?Number(bet.payout_bdt).toLocaleString('en-US'):'—'}</strong>
       </div>;
     })}
-    {rows.length===0&&<div className="feed-empty">{tab==='MY BETS'?'You have not placed any bets yet.':tab==='ALL BETS'?'No bets in this round yet.':'No top players available.'}</div>}
+    {rows.length===0&&<div className="feed-empty" aria-live="polite"></div>}
     {tab==='MY BETS'&&myItems.length>myVisible&&<button type="button" className="feed-load-more" onClick={()=>setMyVisible(n=>n+10)}>LOAD MORE · 10</button>}
-    <div className="feed-foot"><span>SERVER DATA</span><strong>Multiplier {multiplier.toFixed(2)}x</strong></div>
+    <div className="feed-foot feed-foot-compact" aria-hidden="true"></div>
   </aside>;
 }
