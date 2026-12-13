@@ -3793,3 +3793,9 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Reduced Bet button height and card padding; balanced amount/preset and action columns to match supplied reference.
 - [x] Presentation-only CSS; game logic and both Supabase projects untouched.
 - [ ] Confirm GitHub Pages deployment and mobile screenshot.
+
+## Aviator mobile Bet grid exact sizing correction — 2026-12-13
+
+- [x] Reduced mobile Bet action and left amount/preset controls to the reference proportions; compacted card padding.
+- [x] CSS only; no game logic or Supabase changes.
+- [ ] Verify deployment and mobile screenshot.
