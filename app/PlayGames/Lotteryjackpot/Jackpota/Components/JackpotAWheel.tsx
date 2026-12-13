@@ -8,6 +8,9 @@ type Props = {
   spinning: boolean;
   onTransitionEnd: () => void;
   durationMs: number;
+  selectedSegments: number[];
+  onToggleSegment: (index:number) => void;
+  disabled: boolean;
 };
 
 const CX = 250;
@@ -24,7 +27,8 @@ const sectorPath = (start: number, end: number) => {
   return `M ${CX} ${CY} L ${a.x} ${a.y} A ${R} ${R} 0 0 1 ${b.x} ${b.y} Z`;
 };
 
-export default function JackpotAWheel({ segments, rotation, spinning, onTransitionEnd, durationMs }: Props) {
+export default function JackpotAWheel({ segments, rotation, spinning, onTransitionEnd, durationMs, selectedSegments, onToggleSegment, disabled }: Props) {
+  const angle = 360 / segments.length;
   return (
     <div className="jackpot-a-wheel-shell">
       <div className="jackpot-a-pointer" aria-hidden="true" />
@@ -38,12 +42,13 @@ export default function JackpotAWheel({ segments, rotation, spinning, onTransiti
           {segments.map((segment, index) => {
             const start = -90 + index * angle;
             const end = start + angle;
+            const selected = selectedSegments.includes(segment.index);
             const mid = start + angle / 2;
             const label = segment.prize_bdt === 0 ? '৳0' : '৳' + Number(segment.prize_bdt).toLocaleString('en-US');
             const pos = polar(153, mid);
             return (
-              <g key={segment.index}>
-                <path d={sectorPath(start, end)} fill={segment.prize_bdt === 0 ? '#30394a' : index % 2 ? '#174b8e' : '#245fc0'} stroke="#e5c36b" strokeWidth="2" />
+              <g key={segment.index} role={segment.prize_bdt>0?'button':undefined} aria-pressed={selected} tabIndex={segment.prize_bdt>0&&!disabled?0:-1} onClick={()=>{if(segment.prize_bdt>0&&!disabled)onToggleSegment(segment.index);}} onKeyDown={event=>{if((event.key==='Enter'||event.key===' ')&&segment.prize_bdt>0&&!disabled){event.preventDefault();onToggleSegment(segment.index);}}} style={{cursor:segment.prize_bdt>0&&!disabled?'pointer':'default'}}>
+                <path d={sectorPath(start, end)} fill={segment.prize_bdt === 0 ? '#30394a' : index % 2 ? '#174b8e' : '#245fc0'} stroke={selected?"#fff2a6":"#e5c36b"} strokeWidth={selected?7:2} />
                 <text
                   x={pos.x}
                   y={pos.y}
