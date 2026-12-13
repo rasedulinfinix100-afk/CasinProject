@@ -189,3 +189,11 @@
 - [x] Replace it with the supplied reference direction: a wide matte-black/graphite outer band, thin multicolor neon gradient edge, and narrow inner pink/cyan/yellow gradient line.
 - [x] Preserve the existing 21-sector geometry, selection hit areas, rotation, pointer, center hub, betting and payout logic; only the perimeter artwork is changed.
 - [ ] Verify visual result on Android after GitHub Pages deployment.
+
+## Jackpot A — Black/neon pedestal integration and background PNG status (2026-12-13)
+
+- [x] Remove the legacy red/gold pedestal palette and restyle support/base in graphite black with restrained pink/cyan neon edge reflections to match the new bezel.
+- [x] Replace warm red floor bounce with restrained cyan/pink ambient reflection and deeper contact shadows.
+- [ ] The owner's blue starfield background PNG exists in the working upload set (`wheel_background-1.png`, 430×855) but is not yet present in the GitHub repository. It has not been wired into the live page; the page still uses CSS background layers. Do not claim otherwise.
+- [ ] Commit the exact owner-supplied PNG into `public/images/jackpot-a/` and set it as the game-stage background, preserving `cover` positioning and mobile-safe crop.
+- [ ] Verify stand finish and background on Android after deployment.
