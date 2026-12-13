@@ -195,3 +195,60 @@ html:has(.jackpot-a-page),body:has(.jackpot-a-page){height:100%;overflow:hidden}
 @media(prefers-reduced-motion:reduce){
  .ja-wheel-bulb,.jackpot-a-page:after{animation:none}
 }
+
+/* Jackpot A — unified warm-lit casino environment (replaces detached blue glow) */
+.jackpot-a-page{
+ background:
+  radial-gradient(ellipse 68% 48% at 50% 46%,rgba(111,15,13,.28) 0%,rgba(63,6,13,.16) 42%,transparent 76%),
+  radial-gradient(ellipse 76% 30% at 50% 82%,rgba(177,76,12,.18) 0%,rgba(90,26,9,.08) 44%,transparent 78%),
+  radial-gradient(ellipse 110% 110% at 50% 48%,#10080b 0%,#07060a 54%,#020308 100%);
+}
+.jackpot-a-page:before{
+ background:
+  radial-gradient(ellipse 54% 52% at 50% 43%,rgba(129,25,18,.23) 0%,rgba(83,12,16,.13) 44%,transparent 78%),
+  radial-gradient(ellipse 58% 17% at 50% 84%,rgba(255,132,24,.22) 0%,rgba(154,50,14,.11) 38%,transparent 76%),
+  radial-gradient(ellipse 100% 100% at 50% 50%,transparent 48%,rgba(0,0,0,.66) 100%);
+ opacity:1;
+}
+.jackpot-a-page:after{
+ background-image:
+  radial-gradient(circle at 12% 13%,rgba(255,225,160,.78) 0 1px,transparent 2px),
+  radial-gradient(circle at 87% 18%,rgba(255,172,73,.72) 0 1.5px,transparent 2.8px),
+  radial-gradient(circle at 77% 38%,rgba(255,116,57,.52) 0 1.2px,transparent 2.6px),
+  radial-gradient(circle at 17% 65%,rgba(255,196,104,.55) 0 1px,transparent 2.5px),
+  radial-gradient(circle at 91% 73%,rgba(255,230,180,.55) 0 1px,transparent 2px),
+  radial-gradient(circle at 34% 29%,rgba(255,137,54,.4) 0 1px,transparent 2px),
+  radial-gradient(circle at 64% 11%,rgba(255,192,98,.42) 0 1px,transparent 2px);
+ animation:ja-stage-twinkle 7s ease-in-out infinite alternate;
+ opacity:.72;
+}
+.jackpot-a-main{
+ background:radial-gradient(ellipse 72% 72% at 50% 45%,rgba(110,18,18,.12) 0%,rgba(42,8,13,.06) 58%,transparent 84%);
+}
+.jackpot-a-wheel-area:before{
+ width:min(116vw,650px);
+ top:43%;
+ background:radial-gradient(circle,rgba(173,42,21,.22) 0%,rgba(105,20,16,.12) 44%,rgba(0,0,0,0) 74%);
+ filter:blur(20px);
+}
+.jackpot-a-wheel-area:after{
+ width:min(92vw,500px);
+ height:42px;
+ bottom:3%;
+ background:radial-gradient(ellipse,rgba(255,152,36,.4) 0%,rgba(169,52,15,.2) 34%,rgba(57,10,12,.08) 55%,transparent 78%);
+ filter:blur(15px);
+}
+.jackpot-a-reference-shell{
+ filter:drop-shadow(0 23px 27px rgba(0,0,0,.9)) drop-shadow(0 0 16px rgba(160,35,20,.19));
+}
+.jackpot-a-wheel-stand{
+ filter:drop-shadow(0 11px 12px rgba(0,0,0,.78)) drop-shadow(0 0 13px rgba(208,70,20,.2));
+}
+.jackpot-a-wheel-rotor{
+ filter:drop-shadow(0 8px 10px rgba(0,0,0,.78)) drop-shadow(0 0 11px rgba(255,112,24,.16));
+}
+.jackpot-a-bottom-wrap{
+ background:linear-gradient(180deg,rgba(7,4,8,0) 0%,rgba(7,4,8,.78) 22%,#070509 100%);
+ box-shadow:0 -16px 34px rgba(0,0,0,.22);
+}
+@media(prefers-reduced-motion:reduce){.jackpot-a-page:after{animation:none}}
