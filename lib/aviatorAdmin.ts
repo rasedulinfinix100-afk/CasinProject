@@ -50,3 +50,28 @@ export async function aviatorAdminAccessRequest(body: Record<string, unknown>) {
     return { data: null, error: { message: 'Project 2 Game Admin service is currently unreachable.' } };
   }
 }
+
+
+export async function aviatorVirtualActivityAdminRequest(body: Record<string, unknown>) {
+  const { data, error } = await supabase.auth.getSession();
+  if (error || !data.session?.access_token) {
+    return { data: null, error: { message: 'Please sign in again to verify Aviator Admin access.' } };
+  }
+  try {
+    const response = await fetch(GAMING_URL + '/functions/v1/aviator-virtual-activity-admin', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: GAMING_ANON_KEY,
+        Authorization: 'Bearer ' + data.session.access_token,
+      },
+      cache: 'no-store',
+      body: JSON.stringify(body),
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) return { data: result, error: { message: result?.error || 'Virtual Activity Admin request failed.' } };
+    return { data: result, error: null };
+  } catch {
+    return { data: null, error: { message: 'Virtual Activity Admin service is currently unreachable.' } };
+  }
+}
