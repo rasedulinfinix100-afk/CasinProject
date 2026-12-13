@@ -673,3 +673,47 @@ html:has(.jackpot-a-page),body:has(.jackpot-a-page){height:100%;overflow:hidden}
  .jackpot-a-actions-wrap .jackpot-a-image-button img{max-height:37px!important}
  .jackpot-a-actions-wrap .jackpot-a-spin-image img{max-height:46px!important}
 }
+
+
+/* Settings panel opens downward from the top edge of the screen viewport. */
+.jackpot-a-overlay:has(.jackpot-a-settings-modal){
+ display:flex!important;
+ align-items:flex-start!important;
+ justify-content:center!important;
+ padding:0 0 env(safe-area-inset-bottom)!important;
+ overflow:hidden!important;
+}
+.jackpot-a-settings-modal{
+ width:100%!important;
+ max-width:560px!important;
+ max-height:min(82svh,720px)!important;
+ margin:0!important;
+ border-top:0!important;
+ border-radius:0 0 18px 18px!important;
+ transform-origin:top center;
+ animation:ja-settings-drop-in .38s cubic-bezier(.18,.78,.22,1) both;
+ box-shadow:0 18px 50px rgba(0,0,0,.62),0 3px 18px rgba(255,178,45,.12)!important;
+}
+.jackpot-a-overlay:has(.jackpot-a-settings-modal){
+ animation:ja-settings-backdrop-in .24s ease-out both;
+}
+.jackpot-a-settings-modal>header{
+ position:sticky;
+ top:0;
+ z-index:2;
+}
+@keyframes ja-settings-drop-in{
+ from{transform:translateY(-105%);opacity:.72}
+ to{transform:translateY(0);opacity:1}
+}
+@keyframes ja-settings-backdrop-in{
+ from{background:rgba(2,6,17,0);backdrop-filter:blur(0)}
+ to{background:rgba(2,6,17,.82);backdrop-filter:blur(4px)}
+}
+@media(max-width:560px){
+ .jackpot-a-settings-modal{max-height: min(84svh,720px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .jackpot-a-settings-modal,.jackpot-a-overlay:has(.jackpot-a-settings-modal){animation:none!important}
+ .jackpot-a-settings-modal{transform:none!important;opacity:1!important}
+}
