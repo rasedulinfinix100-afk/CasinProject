@@ -23,6 +23,7 @@
 @media(max-width:480px){.aviator-pf-header{min-height:54px;padding:0 15px}.aviator-pf-intro{padding:18px 15px}.aviator-pf-section{padding:15px}.aviator-pf-section-title{font-size:16px}.aviator-pf-description{font-size:13px}.aviator-pf-value{min-height:47px}.aviator-pf-value span{font-size:13px}.aviator-pf-footer{padding:17px 15px;font-size:13px}}
 
 /* Provably Fair reference viewport: near-full-width panel filling the available game viewport. */
+.aviator-pf-header{position:sticky;top:0;z-index:3;flex:0 0 auto}
 .aviator-pf-backdrop{
   position:fixed!important;inset:0!important;
   display:flex!important;align-items:stretch!important;justify-content:center!important;
