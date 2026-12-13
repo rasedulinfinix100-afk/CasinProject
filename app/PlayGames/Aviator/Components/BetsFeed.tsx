@@ -5,9 +5,9 @@ import { getProfileAvatarUrl } from '../../../../lib/profileAvatars';
 
 type BetRow = {id:string;round_no:number;slot_no:number;stake_bdt:number|string;status:string;cashout_multiplier:number|string|null;payout_bdt:number|string;};
 type PublicBet = BetRow & {player_label:string;avatar:string};
-type Props = {phase:string;multiplier:number;myItems?:BetRow[];avatar?:string|null;roundId?:string|null;allItems?:PublicBet[];summary?:any};
+type Props = {phase:string;multiplier:number;myItems?:BetRow[];avatar?:string|null;roundId?:string|null;allItems?:PublicBet[];summary?:any;virtualItems?:PublicBet[];virtualSummary?:any};
 
-export default function BetsFeed({phase,multiplier,myItems=[],avatar=null,roundId=null,allItems=[],summary=null}:Props) {
+export default function BetsFeed({phase,multiplier,myItems=[],avatar=null,roundId=null,allItems=[],summary=null,virtualItems=[],virtualSummary=null}:Props) {
   const [tab,setTab]=useState('ALL BETS');
   const [myVisible,setMyVisible]=useState(25);
   useEffect(()=>setMyVisible(25),[roundId,myItems.length]);
@@ -34,6 +34,24 @@ export default function BetsFeed({phase,multiplier,myItems=[],avatar=null,roundI
         <strong className={cashedOut?'feed-win':''}>{bet.status==='lost'?'0':Number(bet.payout_bdt)>0?Number(bet.payout_bdt).toLocaleString('en-US'):'—'}</strong>
       </div>;
     })}
+    {tab==='ALL BETS'&&virtualItems.length>0&&<div className="virtual-feed-divider"><span>VIRTUAL ACTIVITY</span><small>{Number(virtualSummary?.players??0).toLocaleString('en-US')} PLAYERS</small></div>}
+    {tab==='ALL BETS'&&virtualItems.map((bet:any)=>{
+      const cashedOut=bet.status==='cashed_out';
+      const mv=bet.cashout_multiplier==null?null:Number(bet.cashout_multiplier);
+      const mc=mv===null?'':mv<2?'is-low':mv<10?'is-medium':'is-high';
+      return <div className={`feed-row my-bet-feed-row virtual-feed-row ${cashedOut?'is-cashed-out':'is-not-cashed-out'}`} key={bet.id}>
+        <span className="feed-player"><i className="my-bet-avatar"><img src={getProfileAvatarUrl(bet.avatar)} alt="" loading="lazy" /></i><span>{bet.player_label} · #{bet.round_no}</span></span>
+        <b>{Number(bet.stake_bdt).toLocaleString('en-US')}</b>
+        <span className="my-bet-multiplier">{mv===null?'—':<strong className={mc}>{mv.toFixed(2)}x</strong>}</span>
+        <strong className={cashedOut?'feed-win':''}>{bet.status==='lost'?'0':Number(bet.payout_bdt)>0?Number(bet.payout_bdt).toLocaleString('en-US'):'—'}</strong>
+      </div>;
+    })}
+    {tab==='ALL BETS'&&virtualSummary&&<div className="virtual-feed-summary">
+      <span>VIRTUAL CASHED OUT <strong>{Number(virtualSummary.cashed_out??0).toLocaleString('en-US')}</strong></span>
+      <span>VIRTUAL LOST <strong>{Number(virtualSummary.lost??0).toLocaleString('en-US')}</strong></span>
+      <span>VIRTUAL CASH OUT <strong>৳{Number(virtualSummary.cashout_total??0).toLocaleString('en-US',{maximumFractionDigits:2})}</strong></span>
+      <small>Showing {Number(virtualSummary.displayed_rows??0)} of {Number(virtualSummary.total_rows??0).toLocaleString('en-US')} virtual entries</small>
+    </div>}
     {rows.length===0&&<div className="feed-empty" aria-live="polite"></div>}
     {tab==='MY BETS'&&myItems.length>myVisible&&<button type="button" className="feed-load-more" onClick={()=>setMyVisible(n=>n+10)}>LOAD MORE · 10</button>}
     <div className="feed-foot feed-foot-compact" aria-hidden="true"></div>
