@@ -9,9 +9,10 @@ export type AccountState = {
   userId: string | null;
   gameId: string | null;
   phone: string | null;
+  fullName: string | null;
 };
 
-const EMPTY: AccountState = { loading: true, userId: null, gameId: null, phone: null };
+const EMPTY: AccountState = { loading: true, userId: null, gameId: null, phone: null, fullName: null };
 const ACCOUNT_CACHE_KEY = 'casino:account-cache:v1';
 const AccountStateContext = createContext<AccountState>(EMPTY);
 
@@ -26,6 +27,7 @@ function readAccountCache(): AccountState | null {
       userId: cached.userId,
       gameId: typeof cached.gameId === 'string' ? cached.gameId : null,
       phone: typeof cached.phone === 'string' ? cached.phone : null,
+      fullName: typeof cached.fullName === 'string' ? cached.fullName : null,
     };
   } catch {
     return null;
@@ -39,6 +41,7 @@ function writeAccountCache(account: AccountState) {
       userId: account.userId,
       gameId: account.gameId,
       phone: account.phone,
+      fullName: account.fullName,
     }));
   } catch {
     // The live account state remains usable when browser storage is unavailable.
@@ -73,7 +76,7 @@ export function AccountStateProvider({ children }: { children: ReactNode }) {
         requestVersion.current += 1;
         clearAccountCache();
         cachedAccount = null;
-        if (active) setState({ loading: false, userId: null, gameId: null, phone: null });
+        if (active) setState({ loading: false, userId: null, gameId: null, phone: null, fullName: null });
         return;
       }
 
@@ -87,11 +90,11 @@ export function AccountStateProvider({ children }: { children: ReactNode }) {
       requestedUser.current = userId;
       const version = ++requestVersion.current;
       clearAccountCache();
-      if (active) setState({ loading: true, userId, gameId: null, phone: null });
+      if (active) setState({ loading: true, userId, gameId: null, phone: null, fullName: null });
 
       const { data, error } = await supabase
         .from('profiles')
-        .select('game_id, phone')
+        .select('game_id, phone, full_name')
         .eq('id', userId)
         .maybeSingle();
 
@@ -101,6 +104,7 @@ export function AccountStateProvider({ children }: { children: ReactNode }) {
         userId,
         gameId: error ? null : data?.game_id ?? null,
         phone: error ? null : data?.phone ?? null,
+        fullName: error ? null : data?.full_name ?? null,
       };
       setState(nextState);
       cachedAccount = nextState;
@@ -118,7 +122,7 @@ export function AccountStateProvider({ children }: { children: ReactNode }) {
       } else {
         requestedUser.current = null;
         clearAccountCache();
-        setState({ loading: false, userId: null, gameId: null, phone: null });
+        setState({ loading: false, userId: null, gameId: null, phone: null, fullName: null });
       }
     });
 
