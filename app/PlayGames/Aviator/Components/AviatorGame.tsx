@@ -118,7 +118,7 @@ export default function AviatorGame() {
 
   useEffect(()=>{
     let active=true;
-    let timer:ReturnType<typeof setInterval>|null=null;
+    let timer:number|null=null;
     const load=async()=>{
       if(!currentRoundId||!account.userId||!['waiting','flying'].includes(phase)){if(active){setAllRoundBets([]);setAllRoundSummary(null);}return;}
       const {data,error}=await aviatorPlayerRequest({action:'public-round-bets',round_id:currentRoundId});
