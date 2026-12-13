@@ -24,21 +24,21 @@ const hexBytes = (value: string) => Uint8Array.from(value.match(/.{2}/g) ?? [], 
 const validUuid = (v: unknown): v is string => typeof v === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(v);
 const validMoney = (v: unknown) => typeof v === "number" && Number.isFinite(v) && v>0 && v<=100000 && Math.round(v*100)===v*100;
 const db = createClient(P2_URL,SERVICE_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
-type Secrets = {game_api_key:string};
+type Secrets = {game_api_key:string;session_encryption_key:string};
 let secretCache: Secrets|null = null;
 
 async function getSecrets(): Promise<Secrets> {
   if(secretCache) return secretCache;
   const {data,error}=await db.rpc("jackpot_a_runtime_secrets");
-  if(error || !data?.game_api_key) throw new Error("JACKPOT_A_RUNTIME_SECRET_UNAVAILABLE");
-  secretCache={game_api_key:String(data.game_api_key)};
+  if(error || !data?.game_api_key || !data?.session_encryption_key) throw new Error("JACKPOT_A_RUNTIME_SECRET_UNAVAILABLE");
+  secretCache={game_api_key:String(data.game_api_key),session_encryption_key:String(data.session_encryption_key)};
   return secretCache;
 }
 
 async function encryptionKey() {
-  if(!SERVICE_KEY) throw new Error("FUNCTION_CONFIGURATION_UNAVAILABLE");
-  const digest=await crypto.subtle.digest("SHA-256",encoder.encode("jackpot-a-bridge-session-v1:"+SERVICE_KEY));
-  return crypto.subtle.importKey("raw",digest,{name:"AES-GCM"},false,["encrypt","decrypt"]);
+  const secrets=await getSecrets();
+  if(!/^[a-f0-9]{64}$/i.test(secrets.session_encryption_key)) throw new Error("JACKPOT_A_SESSION_KEY_INVALID");
+  return crypto.subtle.importKey("raw",hexBytes(secrets.session_encryption_key),{name:"AES-GCM"},false,["encrypt","decrypt"]);
 }
 async function encryptToken(token:string) {
   const iv=crypto.getRandomValues(new Uint8Array(12));
