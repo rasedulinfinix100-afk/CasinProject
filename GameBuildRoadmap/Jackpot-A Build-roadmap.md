@@ -136,3 +136,13 @@
 - [ ] Integrate the exact owner-supplied wheel_background-1.png, undo_button.png, double_x2_button.png and spin_button.png binaries. The current GitHub text-file write interface did not transfer these binary uploads into repository assets; previous SVG button artwork remains in use, so do not describe the supplied PNGs as integrated yet.
 - [ ] Run the static export/build and inspect the deployed Android layout at the owner's viewport; adjust wheel and controls if any clipping/scrolling remains.
 - [ ] After exact PNG assets are added, update the bottom button image sources and background asset path, then verify image loading from GitHub Pages.
+
+## Owner-approved exact red/gold reference wheel — 2026-12-13
+
+- [x] Rebuild the 21-sector wheel artwork in layered SVG to match the owner's latest reference: glossy red metallic bezel, twin gold trim rings, illuminated circular bulbs, white zero sectors, prize-specific vivid colors, yellow prize labels with shadow, black zero labels, gold center hub, fixed gold triangular pointer with crown bulb, and glossy red/gold pedestal.
+- [x] Keep the exact approved 21 prize/zero order and retain interactive selection only on non-zero sectors.
+- [x] Move the visual sector centers so sector index 0 is centered beneath the fixed top pointer at rest.
+- [x] Update the server-result rotation offset to use the new centered-sector geometry, so the winning server index aligns under the pointer.
+- [x] Keep the stand and pointer fixed while only the wheel disk rotates.
+- [ ] Verify the new wheel in the Android browser after a successful GitHub Pages deployment; check the pointer, all 21 tap targets, text legibility, and spin result alignment.
+- [ ] Compare the rendered wheel against the supplied reference screenshot and tune scale/spacing if needed.
