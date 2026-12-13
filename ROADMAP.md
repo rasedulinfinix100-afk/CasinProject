@@ -3910,3 +3910,5 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Add the supplied blue starfield/platform background image as `public/images/jackpot-a/main-background.webp` (optimized WebP derived from the exact uploaded 430×855 PNG).
 - [x] Set only `.jackpot-a-main` background image reference, cover sizing, centered position and no-repeat.
 - [x] Preserve all existing CSS color values, wheel, border, stand, buttons, layout and game logic; no color-token or component design changes in this update.
+
+- Jackpot A background wiring verification: `public/images/jackpot-a/main-background.webp` is committed and `jackpot-a.css` references it from `.jackpot-a-main`; no existing CSS color values were changed in this asset-only update.
