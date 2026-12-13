@@ -2220,3 +2220,74 @@
     box-sizing:border-box!important;
   }
 }
+
+
+/* Final compact reference match: slim bet card, smaller action button, balanced columns. */
+@media(max-width:520px){
+  .bet-slot{
+    padding:10px!important;
+    border-radius:22px!important;
+  }
+  .bet-slot .slot-top{
+    margin:0 0 8px!important;
+  }
+  .bet-slot .slot-controls{
+    display:grid!important;
+    grid-template-columns:minmax(0,.78fr) minmax(0,1fr)!important;
+    align-items:center!important;
+    gap:8px!important;
+  }
+  .bet-slot .slot-controls-left{
+    min-width:0!important;
+    width:100%!important;
+    height:auto!important;
+    align-self:center!important;
+  }
+  .bet-slot .slot-amount{
+    width:100%!important;
+    height:46px!important;
+    min-height:46px!important;
+    padding:0 6px!important;
+    gap:3px!important;
+    box-sizing:border-box!important;
+  }
+  .bet-slot .slot-amount>button{
+    flex:0 0 28px!important;
+    width:28px!important;
+    height:28px!important;
+    min-width:28px!important;
+    font-size:19px!important;
+  }
+  .bet-slot .slot-amount-entry input{
+    font-size:17px!important;
+  }
+  .bet-slot .slot-presets{
+    width:100%!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:5px!important;
+    margin:6px 0 0!important;
+  }
+  .bet-slot .slot-presets button{
+    width:100%!important;
+    height:29px!important;
+    min-height:29px!important;
+    padding:0 3px!important;
+    font-size:11px!important;
+    box-sizing:border-box!important;
+  }
+  .bet-slot .slot-action{
+    width:100%!important;
+    height:110px!important;
+    min-height:110px!important;
+    max-height:110px!important;
+    flex:none!important;
+    align-self:center!important;
+    padding:5px!important;
+    border-radius:20px!important;
+    font-size:19px!important;
+    box-sizing:border-box!important;
+  }
+  .bet-slot .slot-action small{
+    font-size:14px!important;
+  }
+}
