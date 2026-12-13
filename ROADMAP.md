@@ -3863,3 +3863,8 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Polish the navy/blue starfield lighting behind the wheel.
 - [ ] Confirm Android rendering and tap behavior after deployment.
 - [ ] Commit and wire the owner's supplied PNG binaries; current production references still use SVG artwork/CSS.
+## Jackpot A — Premium wheel frame and stand depth (2026-12-13)
+
+- [x] Add multi-layer metallic bevels, dark undercut and specular gold highlights to the outer rim.
+- [x] Add depth, reflective highlights and layered gold trim to the red pedestal/support.
+- [ ] Review the updated wheel on the owner's Android device after deployment.
