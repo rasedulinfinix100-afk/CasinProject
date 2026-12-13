@@ -417,3 +417,21 @@
  .aviator-exposure-multiplier-ring{width:135px;height:135px}
  .aviator-exposure-result-page .aviator-exposure-not-ready{min-height:125px;padding:18px 12px}
 }
+
+/* Final Android layout override: visible timer/status and fixed-nav clearance */
+.aviator-exposure-shell-result{display:block;min-height:100svh;overflow-x:hidden;padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+.aviator-exposure-result-page{position:relative;display:flex;width:100%;max-width:100%;min-height:100svh;height:auto;overflow:visible;box-sizing:border-box;padding:0 7vw calc(140px + env(safe-area-inset-bottom))!important;background:#fff!important}
+.aviator-exposure-result-page::before{z-index:0!important;top:0!important;left:-10%!important;width:120%!important;height:clamp(205px,29vh,255px)!important;border:0!important;border-bottom:9px solid #d90b35!important;border-radius:0 0 48% 12%/0 0 22% 10%!important;background:#f41438!important;transform:none!important;pointer-events:none}
+.aviator-exposure-result-page>*{position:relative;z-index:1}
+.aviator-exposure-result-page .aviator-exposure-plane{width:100%;height:clamp(145px,19vh,175px)!important;flex:0 0 auto;margin:clamp(145px,20vh,185px) auto 28px!important;border:0!important;border-radius:0!important;background:#fff!important;box-shadow:none!important}
+.aviator-exposure-result-page .aviator-exposure-plane img{width:100%;height:100%;object-fit:contain!important;object-position:center!important}
+.aviator-exposure-result-page .aviator-exposure-session{width:100%;min-height:76px!important;flex:0 0 auto;margin:0 0 24px!important;padding:14px 17px!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:12px;border:2px solid #e94d65!important;border-radius:17px!important;background:#fff!important;box-sizing:border-box}
+.aviator-exposure-result-page .aviator-exposure-session span{display:block!important;color:#c91e43!important;font-size:clamp(11px,3.2vw,14px)!important;line-height:1.2;font-weight:900!important;letter-spacing:1.1px!important}
+.aviator-exposure-result-page .aviator-exposure-session strong{display:block!important;flex:0 0 auto;visibility:visible!important;opacity:1!important;color:#171717!important;font-size:clamp(20px,5.5vw,25px)!important;line-height:1!important;font-weight:900!important;font-variant-numeric:tabular-nums}
+.aviator-exposure-result-page .aviator-exposure-next-title{display:block!important;visibility:visible!important;margin:0 0 20px!important;color:#151515!important;font-size:clamp(30px,8vw,38px)!important;line-height:1.15!important;font-weight:900!important}
+.aviator-exposure-result-page .aviator-exposure-not-ready{width:100%;min-height:145px!important;margin:0 0 20px!important;padding:24px 16px!important;display:grid!important;align-content:center;justify-items:center;gap:13px!important;border:2px solid #efb5c0!important;border-radius:18px!important;background:#fff8f9!important;text-align:center;box-sizing:border-box}
+.aviator-exposure-result-page .aviator-exposure-not-ready strong{display:block!important;color:#c7193e!important;font-size:clamp(17px,4.8vw,21px)!important;line-height:1.25;font-weight:900!important}
+.aviator-exposure-result-page .aviator-exposure-not-ready span{display:block!important;color:#555!important;font-size:clamp(13px,3.7vw,16px)!important;line-height:1.4}
+.aviator-exposure-result-page button:not(.aviator-exposure-back){position:relative;z-index:2;width:100%;min-height:58px!important;flex:0 0 auto;margin:5px 0 16px!important;border:0!important;border-radius:15px!important;background:#f32636!important;color:#fff!important;font-size:clamp(17px,4.5vw,20px)!important;font-weight:900!important;box-shadow:0 5px 16px rgba(215,25,63,.16)!important}
+.aviator-exposure-result-page .aviator-exposure-back{flex:0 0 auto;margin:0 0 12px!important;color:#c7193e!important}
+@media(max-height:760px){.aviator-exposure-result-page .aviator-exposure-plane{height:125px!important;margin-top:132px!important;margin-bottom:19px!important}.aviator-exposure-result-page .aviator-exposure-session{min-height:64px!important;margin-bottom:18px!important}.aviator-exposure-result-page .aviator-exposure-not-ready{min-height:120px!important;padding:17px 12px!important}}
