@@ -74,7 +74,8 @@
 - [x] Add separate Jackpot A Admin route and sidebar entry.
 - [x] Add Admin controls for Game ON/OFF, Maintenance, Emergency Stop, Base Bet, global defaults, each prize row's min/max bet, each sector's prize/probability, maximum payout, spin duration and audit reason.
 - [ ] Replace temporary CSS action glyphs with the owner's final Undo / ×2 / Spin PNG assets if supplied.
-- [ ] Connect Background Music and Wheel Sound toggles to the owner's supplied audio files; audio assets have not yet been added.
+- [x] Add Admin-controlled Background Music / Wheel Sound availability flags and disable player toggles while the flags are off.
+- [ ] Add the owner's audio files and implement/verify actual playback; the files are not yet supplied and the availability flags remain off.
 - [ ] Browser-review wheel selection targets, pointer alignment, result modal and all controls on Android, 320px–desktop, and reduced-motion settings.
 
 ## Project 2 data and security
@@ -84,7 +85,7 @@
 - [x] Persist total stake, Base Bet, selected-row bets, immutable config snapshot, server seed hash/seed, selected outcome, prize, gross payout, debit and settlement operation IDs, and encrypted Bridge-session token for recovery.
 - [x] Add service-role-only `jackpot_a_runtime_secrets` to retrieve the game API key and AES-256-GCM session-encryption key from Vault.
 - [x] Add service-role-only `jackpot_a_admin_config_update` with server-side 21-sector/order/zero-position, per-row limits, probability, maximum row RTP and payout-cap validation; keep a bounded Admin audit history in the existing game registry config.
-- [x] Apply Project 2 migrations: `20261213150000_jackpot_a_core_v1`, `20261213160000_jackpot_a_integrity_v2`, `20261213170000_jackpot_a_zero_segment_positions_v3`, `20261213180000_jackpot_a_multi_row_betting_v4`, and `20261213190000_jackpot_a_zero_index_fix_v5`.
+- [x] Apply Project 2 migrations: `20261213150000_jackpot_a_core_v1`, `20261213160000_jackpot_a_integrity_v2`, `20261213170000_jackpot_a_zero_segment_positions_v3`, `20261213180000_jackpot_a_multi_row_betting_v4`, and `20261213190000_jackpot_a_zero_index_fix_v5`, and `20261213200000_jackpot_a_audio_controls_v6`.
 - [x] Provision the Jackpot A game API key and session-encryption key in Project 2 Vault; only the key hash is stored in the two game-registration records.
 - [x] Add matching Project 2 `bridge_games` and Project 1 `game_wallet_clients` rows with the same game UUID and API-key hash.
 - [x] Verify the two registration hashes match.
@@ -97,7 +98,7 @@
 ## Edge Functions
 
 - [x] Deploy Project 2 `jackpot-a-api` v4 (player Auth, config, balance, multi-row stake validation, idempotent debit/settlement, recovery, and release of reservations after definitive pre-debit rejection).
-- [x] Deploy Project 2 `jackpot-a-admin-control` v2 (Main Admin/Game Admin permission check, config update and operations view).
+- [x] Deploy Project 2 `jackpot-a-admin-control` v3 (Main Admin/Game Admin permission check, config update and operations view).
 - [x] Reuse the existing Universal Gaming Bridge; do not create a Jackpot-specific Bridge.
 - [x] Do not change the existing Bridge, Aviator functions, Project 1 wallet API, Project 1 wallet tables or existing financial RPCs.
 - [ ] Test the deployed Edge Functions with a real signed-in player and the authorized Main Admin.
@@ -105,7 +106,7 @@
 
 ## Initial verification record — 2026-12-13
 
-- [x] Project 2 reports `jackpot-a-api` ACTIVE v3 and `jackpot-a-admin-control` ACTIVE v2.
+- [x] Project 2 reports `jackpot-a-api` ACTIVE v3 and `jackpot-a-admin-control` ACTIVE v3.
 - [x] Both game registrations use the same UUID and SHA-256 key hash; both statuses are `disabled`.
 - [x] Project 2 reports the game API key and session-encryption key are present in Vault (secret values were not returned or exposed).
 - [x] Project 2 spin table exists, RLS is enabled, spin row count is 0, and Jackpot A Bridge operation count is 0.
