@@ -1,0 +1,20 @@
+import { supabase } from './supabase';
+
+const GAMING_URL = process.env.NEXT_PUBLIC_GAMING_SUPABASE_URL || 'https://tvmzoquucfxtqddmftid.supabase.co';
+const GAMING_ANON_KEY = process.env.NEXT_PUBLIC_GAMING_SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR2bXpvcXV1Y2Z4dHFkZG1mdGlkIiwicm9sZSI6ImFub24iLCJpYXQi:';
+export async function jackpotAAdminRequest(body:Record<string,unknown>) {
+  const {data,error}=await supabase.auth.getSession();
+  const token=data.session?.access_token;
+  if(error||!token) return {data:null,error:{message:'Please sign in to verify Game Admin access.'}};
+  try {
+    const response=await fetch(GAMING_URL+'/functions/v1/jackpot-a-admin-control',{
+      method:'POST',headers:{'Content-Type':'application/json',apikey:GAMING_ANON_KEY,Authorization:'Bearer '+token},
+      cache:'no-store',body:JSON.stringify(body),
+    });
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok) return {data:result,error:{message:result?.error||'Jackpot A Admin request failed.'}};
+    return {data:result,error:null};
+  } catch {
+    return {data:null,error:{message:'Project 2 Admin service is currently unreachable.'}};
+  }
+}
