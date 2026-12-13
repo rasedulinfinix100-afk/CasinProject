@@ -3924,3 +3924,13 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Remove the post-spin history refetch; update local history and cached balance from the confirmed spin response. A new bootstrap is forced only when an interrupted/unresolved spin must be reconciled.
 - [x] Keep wallet balance reads authenticated through the existing Project 1 player-balance API. No Project 1 schema/function changes, no new DB tables/migrations, and no direct wallet writes were made.
 - [ ] Verify the new build, bootstrap response with a signed-in test player, repeat-entry cache behavior, interrupted-spin recovery, and Bottom Bar/loading animation on Android. No real-money spin or debit was performed for this UI/data-loading update.
+
+
+## Jackpot A — premium wheel loading animation update (2026-12-13)
+
+- [x] Replace the temporary cartoon loading illustration with the real Jackpot A wheel component and its approved 21 prize/zero sectors.
+- [x] Add continuous wheel rotation, an abrupt mid-rotation full-wheel vanish, pulsing cyan/magenta energy rings, particle sparks, wheel reveal and a post-reveal light sweep.
+- [x] Keep the animation presentation-only and loop it while the existing data-driven bootstrap loading state is active; no timer-based completion or additional API calls.
+- [x] Preserve the existing bootstrap/session cache, spin recovery, wallet and Universal Gaming Bridge behavior. No database migration/table or Project 1 change.
+- [ ] Verify Android visual quality, pending-bootstrap behavior, successful-bootstrap dismissal, GitHub Actions build and live Pages deployment.
+- Detailed implementation and test checklist: GameBuildRoadmap/Jackpot-A Build-roadmap.md.
