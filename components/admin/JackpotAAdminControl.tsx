@@ -6,7 +6,7 @@ import { jackpotAAdminRequest } from '../../lib/jackpotAAdmin';
 import './JackpotAAdminControl.css';
 
 type Segment={index:number;prize_bdt:number;probability_bps:number;min_bet_bdt:number;max_bet_bdt:number};
-type Settings={game_enabled:boolean;maintenance_mode:boolean;emergency_stop:boolean;base_bet_bdt:number;min_bet_bdt:number;max_bet_bdt:number;maximum_payout_bdt:number;spin_duration_ms:number;rtp_percent:number;house_edge_percent:number;revision:number;segments:Segment[]};
+type Settings={game_enabled:boolean;maintenance_mode:boolean;emergency_stop:boolean;background_music_enabled:boolean;wheel_sound_enabled:boolean;base_bet_bdt:number;min_bet_bdt:number;max_bet_bdt:number;maximum_payout_bdt:number;spin_duration_ms:number;rtp_percent:number;house_edge_percent:number;revision:number;segments:Segment[]};
 const defaultSegments:Segment[]=[
 {index:0,prize_bdt:10000,probability_bps:95,min_bet_bdt:1,max_bet_bdt:10000},
 {index:1,prize_bdt:0,probability_bps:892,min_bet_bdt:0,max_bet_bdt:0},
@@ -30,7 +30,7 @@ const defaultSegments:Segment[]=[
 {index:19,prize_bdt:0,probability_bps:891,min_bet_bdt:0,max_bet_bdt:0},
 {index:20,prize_bdt:5000,probability_bps:10,min_bet_bdt:1,max_bet_bdt:10000},
 ];
-const defaults:Settings={game_enabled:false,maintenance_mode:false,emergency_stop:false,base_bet_bdt:100,min_bet_bdt:1,max_bet_bdt:10000,maximum_payout_bdt:1000000,spin_duration_ms:7200,rtp_percent:95,house_edge_percent:5,revision:0,segments:defaultSegments};
+const defaults:Settings={game_enabled:false,maintenance_mode:false,emergency_stop:false,background_music_enabled:false,wheel_sound_enabled:false,base_bet_bdt:100,min_bet_bdt:1,max_bet_bdt:10000,maximum_payout_bdt:1000000,spin_duration_ms:7200,rtp_percent:95,house_edge_percent:5,revision:0,segments:defaultSegments};
 const money=(v:number)=>Number(v||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const zeroIndexes=[1,3,5,7,9,11,13,15,17,19];
 
@@ -71,7 +71,7 @@ export default function JackpotAAdminControl(){
   if(settings.segments.some((s,i)=>s.index!==i)){setError('Segment indexes must remain ordered from 1 to 21.');return;}
   if(settings.segments.some(s=>zeroIndexes.includes(s.index)?(s.prize_bdt!==0||s.min_bet_bdt!==0||s.max_bet_bdt!==0):(s.prize_bdt<=0||s.min_bet_bdt<settings.min_bet_bdt||s.max_bet_bdt<s.min_bet_bdt||s.max_bet_bdt>settings.max_bet_bdt))){setError('Check the per-row minimum and maximum bets. Zero rows cannot accept bets.');return;}
   setSaving(true);setError('');setNotice('');
-  const payload={game_enabled:settings.game_enabled,maintenance_mode:settings.maintenance_mode,emergency_stop:settings.emergency_stop,base_bet_bdt:Number(settings.base_bet_bdt),min_bet_bdt:Number(settings.min_bet_bdt),max_bet_bdt:Number(settings.max_bet_bdt),maximum_payout_bdt:Number(settings.maximum_payout_bdt),spin_duration_ms:Number(settings.spin_duration_ms),segments:settings.segments.map(s=>({index:s.index,prize_bdt:Number(s.prize_bdt),probability_bps:Number(s.probability_bps),min_bet_bdt:Number(s.min_bet_bdt),max_bet_bdt:Number(s.max_bet_bdt)}))};
+  const payload={game_enabled:settings.game_enabled,maintenance_mode:settings.maintenance_mode,emergency_stop:settings.emergency_stop,background_music_enabled:settings.background_music_enabled,wheel_sound_enabled:settings.wheel_sound_enabled,base_bet_bdt:Number(settings.base_bet_bdt),min_bet_bdt:Number(settings.min_bet_bdt),max_bet_bdt:Number(settings.max_bet_bdt),maximum_payout_bdt:Number(settings.maximum_payout_bdt),spin_duration_ms:Number(settings.spin_duration_ms),segments:settings.segments.map(s=>({index:s.index,prize_bdt:Number(s.prize_bdt),probability_bps:Number(s.probability_bps),min_bet_bdt:Number(s.min_bet_bdt),max_bet_bdt:Number(s.max_bet_bdt)}))};
   const result=await jackpotAAdminRequest({action:'update',settings:payload,reason:reason.trim()});
   if(result.error||!result.data?.updated){setError(result.data?.error||result.error?.message||'Settings were not saved.');setSaving(false);return;}
   setReason('');setNotice('Configuration saved. New spins use this revision; in-progress spins retain their original configuration snapshot.');await load();setSaving(false);
@@ -86,6 +86,8 @@ export default function JackpotAAdminControl(){
     <div className="jackpot-a-admin-row"><div><strong>Game ON / OFF</strong><small>Accept new real-money spins only after registration is active.</small></div><input type="checkbox" checked={settings.game_enabled} disabled={registration!=='active'} onChange={e=>update('game_enabled',e.target.checked)}/></div>
     <div className="jackpot-a-admin-row"><div><strong>Maintenance Mode</strong><small>Pause new spins; already debited spins can still settle.</small></div><input type="checkbox" checked={settings.maintenance_mode} onChange={e=>update('maintenance_mode',e.target.checked)}/></div>
     <div className="jackpot-a-admin-row"><div><strong>Emergency Stop</strong><small>Immediately reject new spins.</small></div><input type="checkbox" checked={settings.emergency_stop} onChange={e=>update('emergency_stop',e.target.checked)}/></div>
+    <div className="jackpot-a-admin-row"><div><strong>Background Music Available</strong><small>Enable only after the approved background music file is uploaded.</small></div><input type="checkbox" checked={settings.background_music_enabled} onChange={e=>update('background_music_enabled',e.target.checked)}/></div>
+    <div className="jackpot-a-admin-row"><div><strong>Wheel Sound Available</strong><small>Enable only after the approved wheel sound files are uploaded.</small></div><input type="checkbox" checked={settings.wheel_sound_enabled} onChange={e=>update('wheel_sound_enabled',e.target.checked)}/></div>
    </section>
    <section className="jackpot-a-admin-card"><header><div><h2>Base Bet & Default Limits</h2><p>Each prize row can override its own minimum and maximum stake.</p></div></header>
     <div className="jackpot-a-admin-fields">
