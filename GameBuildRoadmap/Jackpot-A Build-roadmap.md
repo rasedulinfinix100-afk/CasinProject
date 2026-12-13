@@ -146,3 +146,11 @@
 - [x] Keep the stand and pointer fixed while only the wheel disk rotates.
 - [ ] Verify the new wheel in the Android browser after a successful GitHub Pages deployment; check the pointer, all 21 tap targets, text legibility, and spin result alignment.
 - [ ] Compare the rendered wheel against the supplied reference screenshot and tune scale/spacing if needed.
+## Jackpot A — Wheel label alignment correction (2026-12-13)
+
+- [x] Rotate the 21 prize/zero labels radially so they follow each narrow wedge and no longer collide tangentially with adjacent labels.
+- [x] Correct the prize-sector palette to the supplied reference sequence: blue, orange, purple, blue, red, pink, purple, green, red, blue, brown; all ten zero wedges remain white.
+- [x] Preserve black zero labels, yellow prize labels, interactive non-zero selection, fixed pointer and stand, and server-index-to-pointer alignment.
+- [x] Refine the dark navy/blue starfield stage lighting in CSS.
+- [ ] Verify label legibility and tap-target alignment on the deployed Android page after the next successful Actions run.
+- [ ] Owner-supplied PNG binaries have not yet been committed to public assets; the page continues using the existing SVG button artwork and CSS/SVG wheel illustration. Do not claim PNG assets are live.
