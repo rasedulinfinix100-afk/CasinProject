@@ -280,6 +280,28 @@ Deno.serve(async(req:Request)=>{
   const user=await authenticatePlayer(playerToken);
   if(!user) return reply({error:"SIGN_IN_REQUIRED"},401);
   try {
+    if(action==="public-round-bets") {
+      const roundId=String(body.round_id??"");
+      if(!validUuid(roundId)) return reply({error:"INVALID_ROUND_ID"},400);
+      const {data:round,error:roundError}=await db.from("aviator_rounds").select("id,round_no,phase").eq("id",roundId).maybeSingle();
+      if(roundError||!round) return reply({error:"ROUND_NOT_FOUND"},404);
+      if(!["waiting","flying"].includes(round.phase)) return reply({round_id:round.id,round_no:round.round_no,phase:round.phase,bets:[],summary:{players:0,not_cashed_out:0,cashout_total:0,latest_players:[]}});
+      const {data,error}=await db.from("aviator_bets").select("id,player_user_id,slot_no,stake_bdt,status,cashout_multiplier,payout_bdt,created_at")
+        .eq("round_id",roundId).in("status",["active","cashed_out"]).order("stake_bdt",{ascending:false}).order("created_at",{ascending:true}).limit(250);
+      if(error) return reply({error:"PUBLIC_ROUND_BETS_UNAVAILABLE"},503);
+      const rows=data??[];
+      const playerIds=[...new Set(rows.map((bet:any)=>String(bet.player_user_id)))];
+      const openPlayers=new Set(rows.filter((bet:any)=>bet.status==="active").map((bet:any)=>String(bet.player_user_id)));
+      const cashoutTotal=rows.reduce((sum:number,bet:any)=>sum+(bet.status==="cashed_out"?Number(bet.payout_bdt||0):0),0);
+      const avatarFiles=["av-1.png","av-2.png","av-3.png","av-4.png","av-5.png","av-6.png","av-7.png","av-8.png","av-9.png","av-10.png","av-11.png","av-12.png","av-13.png","av-14.png","av-15.png","av-16.png","av-17.png","av-18.png","av-19.png","av-20.png","av-21.png","av-22.png","av-23.png","av-24.png","av-25.png","av-26.png","av-27.png","av-28.png","av-30.png","av-33.png","av-34.png","av-35.png","av-36.png","av-37.png","av-38.png","av-39.png","av-40.png","av-41.png","av-42.png","av-43.png","av-44.png","av-45.png","av-46.png","av-47.png","av-48.png","av-49.png","av-50.png","av-51.png","av-52.png","av-53.png","av-54.png","av-55.png","av-56.png","av-57.png","av-58.png","av-59.png","av-60.png","av-61.png","av-62.png","av-63.png","av-64.png","av-65.png","av-66.png","av-67.png","av-68.png","av-69.png","av-70.png","av-71.png","av-72.png"];
+      const avatarFor=(id:string)=>{let hash=0;for(let i=0;i<id.length;i++)hash=(hash*31+id.charCodeAt(i))>>>0;return avatarFiles[hash%avatarFiles.length];};
+      const playerIndex=new Map(playerIds.map((id,index)=>[id,index+1]));
+      const bets=rows.map((bet:any)=>({id:bet.id,player_label:"Player "+playerIndex.get(String(bet.player_user_id)),avatar:avatarFor(String(bet.player_user_id)),slot_no:bet.slot_no,stake_bdt:bet.stake_bdt,status:bet.status,cashout_multiplier:bet.cashout_multiplier,payout_bdt:bet.payout_bdt,created_at:bet.created_at}));
+      const latestPlayers=[...rows].sort((a:any,b:any)=>Date.parse(b.created_at)-Date.parse(a.created_at))
+        .reduce((list:any[],bet:any)=>{const id=String(bet.player_user_id);if(!list.some(x=>x.id===id)&&list.length<3)list.push({id,avatar:avatarFor(id)});return list;},[])
+        .map((item:any)=>({avatar:item.avatar}));
+      return reply({round_id:round.id,round_no:round.round_no,phase:round.phase,bets,summary:{players:playerIds.length,not_cashed_out:openPlayers.size,cashout_total:Number(cashoutTotal.toFixed(2)),latest_players:latestPlayers}});
+    }
     if(action==="balance") {
       const response=await fetch(BALANCE_URL,{method:"POST",headers:{"Content-Type":"application/json","apikey":P1_ANON,"Authorization":"Bearer "+playerToken},body:"{}",cache:"no-store"});
       const data=await response.json().catch(()=>({error:"BALANCE_RESPONSE_INVALID"}));
