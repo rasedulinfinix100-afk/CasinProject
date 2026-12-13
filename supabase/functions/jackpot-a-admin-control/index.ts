@@ -53,7 +53,7 @@ Deno.serve(async(req:Request)=>{
   const reason=typeof body.reason==="string"?body.reason.trim():"";
   if(reason.length<5||reason.length>500||!body.settings||typeof body.settings!=="object"||Array.isArray(body.settings))
     return reply({error:"INVALID_CONFIGURATION_REQUEST"},400);
-  const allowed=["game_enabled","maintenance_mode","emergency_stop","base_bet_bdt","min_bet_bdt","max_bet_bdt","maximum_payout_bdt","spin_duration_ms","segments"];
+  const allowed=["game_enabled","maintenance_mode","emergency_stop","background_music_enabled","wheel_sound_enabled","base_bet_bdt","min_bet_bdt","max_bet_bdt","maximum_payout_bdt","spin_duration_ms","segments"];
   if(Object.keys(body.settings).length!==allowed.length||Object.keys(body.settings).some(k=>!allowed.includes(k)))
     return reply({error:"INVALID_CONFIGURATION_FIELDS"},400);
   const {data,error}=await db.rpc("jackpot_a_admin_config_update",{p_admin_id:admin.id,p_settings:body.settings,p_reason:reason});
