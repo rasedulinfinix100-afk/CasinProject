@@ -2305,6 +2305,10 @@ Copy this block into the Work Log for each meaningful work batch:
 - The current Admin Control settings do not include a Demo/Virtual Activity control.
 - The detailed roadmap's logging/storage minimization rule remains mandatory: no unnecessary log queries, polling, telemetry, analytics tables, persistent diagnostic records, or duplicate event storage.
 
+### Owner's latest placement preference — 2026-12-14
+- The owner rejects a separate `DEMO ACTIVITY` tab because it would make the simulated nature obvious through a dedicated tab. The owner prefers activity to appear in the existing **ALL BETS** feed.
+- Record this as a placement preference only; it does not authorize hiding the simulated nature or presenting virtual activity as genuine customer betting. A compliant shared-feed concept would require a clear per-row `VIRTUAL`/`SIMULATED` marker and separately identified virtual subtotals/counts, with real-player totals and rankings kept real-only. The owner has not yet approved this compliant presentation.
+
 ### Safe product boundary — mandatory
 - Any simulated participant, simulated bet, simulated cash-out, simulated loss, count, stake, win or avatar must be clearly and persistently identified as **DEMO / VIRTUAL**. It must not be represented as a real customer, real wager, real wallet balance, real payout, or real social proof.
 - Do not combine virtual participants or virtual amounts into the real ALL BETS player count, NOT CASHED OUT count, TOTAL CASH OUT, real bet rows, TOP ranking, wallet, transaction history, turnover, bonus, or any financial/reporting calculation.
