@@ -62,8 +62,8 @@ export default function JackpotAWheel({segments,rotation,spinning,onTransitionEn
             style={{cursor:!isZero&&!disabled?'pointer':'default'}}>
             <path d={sectorPath(start,end)} fill={isZero?'#fffefa':segmentColors[index%segmentColors.length]} stroke="#e7a51d" strokeWidth="2.2"/>
             <path d={sectorPath(start,end)} fill="none" stroke={selected?'#fff7a0':'#fff1a2'} strokeWidth={selected?6:1.1} opacity={selected?1:.75}/>
-            <text x={pos.x} y={pos.y} fill={isZero?'#080808':'#fff000'} fontSize={segment.prize_bdt>=1000?18:segment.prize_bdt>=100?19:20} fontWeight="1000" textAnchor="middle" dominantBaseline="middle" stroke={isZero?'#fff':'#4b2100'} strokeWidth={isZero?'.7':'1.1'} paintOrder="stroke" filter="url(#ja-prize-shadow)" transform={`rotate(${mid+90} ${pos.x} ${pos.y})`}>{label}</text>
             {selected&&<path d={sectorPath(start,end)} fill="#fff5a0" opacity=".13" pointerEvents="none"/>}
+            <text x={pos.x} y={pos.y} fill={isZero?'#080808':'#fff000'} fontSize={segment.prize_bdt>=1000?18:segment.prize_bdt>=100?19:20} fontWeight="1000" textAnchor="middle" dominantBaseline="middle" stroke={isZero?'#fff':'#4b2100'} strokeWidth={isZero?'.7':'1.1'} paintOrder="stroke" filter="url(#ja-prize-shadow)" transform={`rotate(${mid+90} ${pos.x} ${pos.y})`}>{label}</text>
           </g>;
         })}
         {/* Inner hub, glossy gold metal */}
@@ -79,9 +79,9 @@ export default function JackpotAWheel({segments,rotation,spinning,onTransitionEn
     </div>
     {/* Fixed top pointer and illuminated crown bulb */}
     <svg className="jackpot-a-fixed-pointer" viewBox="0 0 100 126" aria-hidden="true">
-      <defs><linearGradient id="ja-pointer-gold" x1="0" x2="1" y1="0" y2="1"><stop stopColor="#fffbd0"/><stop offset=".25" stopColor="#fff05a"/><stop offset=".55" stopColor="#ffb600"/><stop offset=".8" stopColor="#c45b00"/><stop offset="1" stopColor="#fff19a"/></linearGradient><filter id="ja-pointer-glow"><feGaussianBlur stdDeviation="5"/></filter></defs>
+      <defs><radialGradient id="ja-pointer-bulb"><stop stopColor="#fff"/><stop offset=".42" stopColor="#fffbd0"/><stop offset=".78" stopColor="#ffd43b"/><stop offset="1" stopColor="#e87900"/></radialGradient><linearGradient id="ja-pointer-gold" x1="0" x2="1" y1="0" y2="1"><stop stopColor="#fffbd0"/><stop offset=".25" stopColor="#fff05a"/><stop offset=".55" stopColor="#ffb600"/><stop offset=".8" stopColor="#c45b00"/><stop offset="1" stopColor="#fff19a"/></linearGradient><filter id="ja-pointer-glow"><feGaussianBlur stdDeviation="5"/></filter></defs>
       <circle cx="50" cy="18" r="17" fill="#ffb900" opacity=".45" filter="url(#ja-pointer-glow)"/>
-      <circle cx="50" cy="18" r="13" fill="url(#ja-bulb)" stroke="#ffb900" strokeWidth="3"/>
+      <circle cx="50" cy="18" r="13" fill="url(#ja-pointer-bulb)" stroke="#ffb900" strokeWidth="3"/>
       <path d="M10 40 H90 L50 119 Z" fill="url(#ja-pointer-gold)" stroke="#ff8d00" strokeWidth="3"/>
       <path d="M18 44 H82 L50 101 Z" fill="#fff8b2" opacity=".34"/>
       <path d="M10 40 H90" stroke="#fff7a3" strokeWidth="4"/>
