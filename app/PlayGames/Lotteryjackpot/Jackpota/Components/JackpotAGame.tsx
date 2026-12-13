@@ -236,7 +236,7 @@ export default function JackpotAGame() {
       <JackpotAHeader onSettings={()=>setSettingsOpen(true)} gameEnabled={gameEnabled}/>
       <section className="jackpot-a-main">
         <div className="jackpot-a-wheel-area">
-          <div className="jackpot-a-topline"><span>21 PRIZE SEGMENTS</span><span>MAX ROW RTP {rtp.toFixed(2)}%</span></div>
+          <div className="jackpot-a-topline"><span>21 WHEEL SEGMENTS</span><span>MAX ROW RTP {rtp.toFixed(2)}%</span></div>
           <JackpotAWheel segments={segments} rotation={rotation} spinning={spinning} durationMs={spinDuration} selectedSegments={selectedSegments} onToggleSegment={toggleSegment} disabled={spinning||busy||recoveryRequired} onTransitionEnd={finishAnimation}/>
           <div className="jackpot-a-wheel-caption">SELECT PRIZE ROWS • VISUAL SECTOR SIZE DOES NOT REPRESENT ODDS</div>
         </div>
@@ -261,7 +261,7 @@ export default function JackpotAGame() {
       </JackpotAInfoModal>
       <JackpotAInfoModal title="GAME RULES & ODDS" open={rulesOpen} onClose={()=>setRulesOpen(false)}>
         <p>Select one or more non-zero prize rows on the wheel. Your Bet Amount applies to each selected row; Total Stake = Bet Amount × selected rows.</p><p>The wheel sectors are equal-size visual segments only. Actual outcome probabilities are the published percentages listed below; sector size does not determine the odds.</p>
-        <p>If the wheel stops on one of your selected rows, that row wins. If it stops on an unselected prize row or any ৳0 row, the spin payout is ৳0.</p>
+        <p>If the wheel stops on one of your selected rows, that row wins. If it stops on an unselected prize row or any ৳0 row, the spin payout is ৳0.</p><p>Undo removes your most recently selected row. ×2 doubles the Bet Amount on every selected row. Once Spin is submitted, the controls lock and the spin cannot be cancelled.</p>
         <p>Gross payout = winning row Bet Amount × Segment Prize ÷ Base Bet. Doubling the Bet Amount doubles the payout for the same winning row.</p>
         <p>Published maximum row RTP: <strong>{rtp.toFixed(2)}%</strong>. Minimum theoretical House Edge: <strong>{houseEdge.toFixed(2)}%</strong>. These are long-run expectations, not guarantees for an individual spin.</p>
         <div className="jackpot-a-odds-list">{segments.map(s=><div key={s.index}><span>Row {s.index+1}: ৳{Number(s.prize_bdt).toLocaleString('en-US')} · {s.prize_bdt>0?'Bet ৳'+money(Number(s.min_bet_bdt))+'–৳'+money(Number(s.max_bet_bdt)):'No bet'}</span><b>{(s.probability_bps/100).toFixed(2)}%</b></div>)}</div>
