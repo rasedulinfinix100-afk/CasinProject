@@ -2200,3 +2200,20 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Third slot is temporarily not rendered in the live UI until the matching API is safely deployed, preventing failed/unsafe real-money bet attempts.
 - [ ] After safe API deployment, enable slot 3 and verify bet debit, retry/recovery, cancel/refund, cashout/settlement, auto bet and auto cashout.
 - [x] Project 1 untouched; no logs or saved queries created.
+
+
+## Owner reference update — wide horizontal toast notifications (2026-12-14)
+
+**References:** The owner's first six screenshots show the current small centered green notifications for queued bet, cancellation, cancel pending, cash-out confirmation and sign-in validation. The seventh image is the target design reference: a long horizontal rounded green banner, with the message on the left and a distinct highlighted payout/amount panel on the right.
+
+### Implemented frontend changes
+- `AviatorGame.tsx`: retained the existing `toast` state and `showToast` timing/trigger behavior; changed only the rendered notification layout. Cash-out confirmation text is split into its multiplier/message and payout amount so the payout can be highlighted separately.
+- `styles/aviator.css`: added a wide translucent green pill/banner, thin green border, soft glow, status icon, payout capsule, entry animation, mobile sizing and reduced-motion handling.
+- All existing notification message strings continue to render; only cash-out confirmations receive the separate payout capsule.
+- No bet placement, cancel, refund, cash-out, wallet, Bridge, Supabase schema, SQL or Edge Function behavior was changed.
+
+### Verification
+- Source and CSS changes committed directly to `main`.
+- GitHub Pages workflows were created for both commits and were still running/pending at the time this entry was written.
+- [ ] Confirm both commits are included in a successful Pages deployment and review the live mobile rendering.
+- [ ] Owner mobile smoke test: trigger a queued bet, cancellation/refund and cash-out notification; confirm the banner remains legible and does not cover critical controls.
