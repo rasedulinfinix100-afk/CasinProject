@@ -658,7 +658,7 @@ export default function AviatorGame() {
     {fairnessRound&&<FairnessPolicyModal roundId={fairnessRound.roundId} roundNo={fairnessRound.roundNo} displayMultiplier={fairnessRound.multiplier} onClose={()=>setFairnessRound(null)}/>} 
     {roundHistoryOpen&&<div className="aviator-round-history-backdrop" onMouseDown={()=>setRoundHistoryOpen(false)}><section className="aviator-round-history-panel" role="dialog" aria-modal="true" aria-label="Round history" onMouseDown={event=>event.stopPropagation()}><header><span>Round History</span><button type="button" aria-label="Close round history" onClick={()=>setRoundHistoryOpen(false)}>×</button></header><div className="aviator-round-history-list">{history.map(item=><span className={item.multiplier<2?'is-low':item.multiplier<10?'is-medium':'is-high'} key={item.id}>{item.multiplier.toFixed(2)}x</span>)}</div></section></div>}
     {menu&&<div className="aviator-menu-backdrop" onMouseDown={()=>{setMenu(false);setMenuPage(null);}}>
-      <section id="aviator-game-menu" className="aviator-menu-panel" role="dialog" aria-modal="true" aria-label="Game menu" onMouseDown={event=>event.stopPropagation()}>
+      <section id="aviator-game-menu" className={menuPage==='limits'?'aviator-menu-panel aviator-game-limits-panel':'aviator-menu-panel'} role="dialog" aria-modal="true" aria-label="Game menu" onMouseDown={event=>event.stopPropagation()}>
         {menuPage===null ? <>
           <div className="aviator-menu-profile">
             <div className="aviator-menu-avatar">{avatar ? <img src={getProfileAvatarUrl(avatar)} alt="Selected avatar" /> : <span>👤</span>}</div>
