@@ -3780,3 +3780,10 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Display-only scope: no Player seed preference, manual seed input, seed-change action, or per-player seed logic.
 - [x] No game logic, API, database, SQL, Edge Function, Bridge, Supabase Project 1 or Project 2 changes; no Supabase logs or saved queries created.
 - [ ] Confirm GitHub Pages build/deployment and owner mobile visual review.
+
+## Aviator mobile bet-slot alignment — 2026-12-13
+
+- [x] Compact amount/preset column relative to Bet button; align both controls across both slots.
+- [x] Display stake amount with two decimal places (e.g. 1.00) without changing numeric bet state or validation.
+- [x] Presentation-only change; no Supabase or game settlement logic changed.
+- [ ] Confirm GitHub Pages deployment and mobile visual review.
