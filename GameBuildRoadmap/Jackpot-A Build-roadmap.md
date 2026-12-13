@@ -182,3 +182,10 @@
 - [x] Rebuild the center hub as a layered raised 3D assembly with dark socket, machined metallic collar, gold radial-gradient dome, concentric rings and glass-like specular reflection; remove the appearance of a simple flat CSS button.
 - [x] Recess each LED in a dark metallic socket with a refined lens, keeping the existing animated glow behavior.
 - [ ] Owner Android review is still required to confirm the new bezel and center hub visually match the intended modern premium direction.
+
+## Jackpot A — Minimal black neon wheel bezel (2026-12-13)
+
+- [x] Remove the previous vintage red/champagne multi-ring bezel, gold studs and perimeter bulbs.
+- [x] Replace it with the supplied reference direction: a wide matte-black/graphite outer band, thin multicolor neon gradient edge, and narrow inner pink/cyan/yellow gradient line.
+- [x] Preserve the existing 21-sector geometry, selection hit areas, rotation, pointer, center hub, betting and payout logic; only the perimeter artwork is changed.
+- [ ] Verify visual result on Android after GitHub Pages deployment.
