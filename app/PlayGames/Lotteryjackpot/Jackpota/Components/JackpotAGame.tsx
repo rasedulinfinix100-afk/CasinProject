@@ -156,7 +156,7 @@ export default function JackpotAGame() {
       <section className="jackpot-a-main">
         <div className="jackpot-a-wheel-area">
           <div className="jackpot-a-topline"><span>17 PRIZE SEGMENTS</span><span>RTP {rtp.toFixed(2)}%</span></div>
-          <JackpotAWheel segments={segments} rotation={rotation} spinning={spinning} onTransitionEnd={finishAnimation}/>
+          <JackpotAWheel segments={segments} rotation={rotation} spinning={spinning} durationMs={spinDuration} onTransitionEnd={finishAnimation}/>
           <div className="jackpot-a-wheel-caption">TRY YOUR LUCK • RESULTS SET BY SERVER</div>
         </div>
         <div className="jackpot-a-payout-preview">
