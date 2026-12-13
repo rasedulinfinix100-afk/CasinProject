@@ -2163,3 +2163,11 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Preserved existing BetSlot JSX, amount state, validation, min/max, click handlers, and preset behavior. No function or game logic changed.
 - [x] No database, SQL, Edge Function, Bridge, Supabase Project 1 or Project 2 changes; no Supabase queries/logs created.
 - [ ] Verify on mobile after GitHub Pages deployment against the reference screenshot.
+
+## Mobile bet-slot alignment refinement — 2026-12-13
+
+- [x] Narrowed the amount/preset column relative to the Bet action button on mobile (0.78fr : 1.22fr) so the left grid is compact and the right action fills the remaining width.
+- [x] Kept both Bet slots on the same responsive grid and aligned the Bet button to the full height of the amount plus preset controls.
+- [x] Stake input display now formats whole-number BDT amounts to two decimal places (for example, 1.00); numeric amount state, integer validation, min/max handling and callbacks remain unchanged.
+- [x] CSS and display formatting only. No bet/cashout/round/wallet logic, API, database, SQL, Edge Function, Bridge, Supabase Project 1 or Project 2 changes. No Supabase queries/logs created.
+- [ ] Verify mobile GitHub Pages deployment and owner screenshot.
