@@ -26,7 +26,7 @@ export default function JackpotAResult({ open, spin, player, onClose }: Props) {
           <div><small>MOBILE</small><strong>{player.phone || '—'}</strong></div>
           <div><small>GAME ID</small><strong>{player.gameId || '—'}</strong></div>
         </div>
-        <p className="jackpot-a-proof-hash">Proof hash: {String(spin.server_seed_hash || '').slice(0, 22)}…</p>
+        <p className="jackpot-a-proof-hash">Server seed hash: {String(spin.server_seed_hash || '').slice(0, 22)}…</p>
         <button className="jackpot-a-primary-button" onClick={onClose}>CONTINUE</button>
       </section>
     </div>
