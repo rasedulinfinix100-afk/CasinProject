@@ -15,8 +15,8 @@ export default function AviatorMultiplierExposureAdmin() {
   const nextUsername=username.trim();
   if(nextUsername&&!/^[A-Za-z0-9._-]{4,32}$/.test(nextUsername)){setError("Username: use 4–32 English letters, numbers, dots, underscores or hyphens only.");setSaving(false);return;}
   if(password&& (password.trim().length<12||password.trim().length>128)){setError("Password: enter 12–128 characters. Leading/trailing spaces are ignored.");setSaving(false);return;}
-  if(pin1&&!/^\\d{8,16}$/.test(pin1)){setError("Secret PIN 1: enter 8–16 digits only.");setSaving(false);return;}
-  if(pin2&&!/^\\d{8,16}$/.test(pin2)){setError("Secret PIN 2: enter 8–16 digits only.");setSaving(false);return;}
+  if(pin1&&!/^\d{8,16}$/.test(pin1)){setError("Secret PIN 1: enter 8–16 digits only.");setSaving(false);return;}
+  if(pin2&&!/^\d{8,16}$/.test(pin2)){setError("Secret PIN 2: enter 8–16 digits only.");setSaving(false);return;}
   const secretCount=[password,pin1,pin2].filter(Boolean).length;
   if(secretCount!==0&&secretCount!==3){setError("Password, Secret PIN 1 and Secret PIN 2 must always be set together.");setSaving(false);return;}
   if(!configured&&(!nextUsername||secretCount!==3)){setError("Initial setup requires Username, Password and both PINs.");setSaving(false);return;}
