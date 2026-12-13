@@ -2526,3 +2526,8 @@
  .virtual-feed-summary span{font-size:6px}
  .virtual-feed-summary strong{font-size:10px}
 }
+
+/* Keep VIRTUAL rows visually distinct from the real cashout/loss row states. */
+.my-bet-feed-row.virtual-feed-row{
+  background:#17152a!important;border:1px solid #51428b!important;color:#e5ddff!important;
+}
