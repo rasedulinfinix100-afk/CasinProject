@@ -228,3 +228,16 @@
 - [ ] Verify the visual sequence on Android Chrome and verify that it remains visible during a genuinely pending bootstrap, then disappears after successful bootstrap.
 - [ ] Run the GitHub Actions build and confirm GitHub Pages deployment before marking the redesign live.
 - Implementation files: app/PlayGames/Lotteryjackpot/Jackpota/Components/JackpotALoading.tsx and app/PlayGames/Lotteryjackpot/Jackpota/Components/styles/jackpot-a.css.
+
+
+## Bottom bar refinement — slim full-width wheel palette (2026-12-13)
+
+- [x] Remove the complete BET PER SELECTED ROW (BDT) card, label and numeric input from the player bottom bar.
+- [x] Retain Balance on the left and Total Bet with selected-row count on the right.
+- [x] Make the bottom bar a flat, edge-to-edge fixed strip attached to the bottom of the screen, including mobile safe-area padding.
+- [x] Reduce vertical thickness and compact the Undo, Spin and ×2 image controls.
+- [x] Apply a darkened color-grade derived from the wheel's actual blue, white, orange, purple, red, pink and brown segment colors; retain readable white text.
+- [x] Keep the existing bet calculation and ×2 behavior; no API, wallet, game outcome, database, Project 1, Project 2 or Universal Bridge behavior changed.
+- [ ] Verify balance/total bet alignment and button usability on Android Chrome at narrow viewport widths.
+- [ ] Confirm GitHub Actions build and GitHub Pages deployment.
+- Files: app/PlayGames/Lotteryjackpot/Jackpota/Components/JackpotABottomBar.tsx, JackpotAGame.tsx and Components/styles/jackpot-a.css.
