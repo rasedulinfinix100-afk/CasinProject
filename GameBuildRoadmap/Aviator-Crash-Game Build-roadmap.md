@@ -2280,3 +2280,10 @@ Copy this block into the Work Log for each meaningful work batch:
 - `styles/aviator.css`: compact footer and feed presentation rules added.
 - No financial or game action logic, read API behavior, database, SQL, Project 1 or Project 2 data structure changes.
 - [ ] Verify GitHub Pages deployment and mobile rendering.
+
+
+## Deployment diagnosis — GitHub Pages status failure (2026-12-14)
+- Latest UI build succeeded, static export route checks passed, and `github-pages` artifact was uploaded.
+- Deploy log shows GitHub created the deployment for commit `7c28699796146714e59b6773182b7eef38edfdef`, then returned `Deployment failed, try again later` during status polling. The same deploy-only retry returned the same response.
+- This points to a GitHub Pages deployment-service/status failure rather than TypeScript, Next.js build, or artifact creation. Official GitHub status currently reports Pages operational; transient/repository deployment-state failure remains possible.
+- [ ] Trigger a clean workflow run (fresh artifact; avoid reusing the same artifact) and verify deploy. Keep game and financial logic untouched.
