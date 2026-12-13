@@ -1755,3 +1755,65 @@
 @media(prefers-reduced-motion:reduce){
   .aviator-menu-panel.aviator-game-limits-panel{animation:none!important}
 }
+
+
+/* Game Limits modal: match the supplied casino.guru reference (compact overlay card, not a full-screen page). */
+.aviator-menu-backdrop.aviator-game-limits-backdrop{
+  position:fixed;inset:0;z-index:70;padding:clamp(90px,11.3vh,122px) 16px 24px;
+  display:flex;justify-content:center;align-items:flex-start;overflow-y:auto;
+  background:rgba(0,0,0,.78);animation:aviator-menu-fade .16s ease-out both;
+}
+.aviator-menu-panel.aviator-game-limits-panel{
+  position:relative;flex:0 0 auto;width:100%;max-width:680px;height:auto;min-height:0;
+  max-height:calc(100dvh - 140px);margin:0;padding:0;overflow-x:hidden;overflow-y:auto;
+  border:0;border-radius:12px;background:#1a1a1a;color:#f5f5f5;box-shadow:0 8px 28px #0008;
+  overscroll-behavior:contain;animation:aviator-game-limits-drop .32s cubic-bezier(.2,.75,.25,1) both;
+}
+.aviator-game-limits-header{
+  height:70px;min-height:70px;width:100%;padding:0 20px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:#292b2e;border-bottom:1px solid #36383b;
+}
+.aviator-game-limits-header h2{
+  margin:0;color:#f7f7f7;font:400 30px/1.1 Arial,sans-serif;letter-spacing:0;
+}
+.aviator-game-limits-header button{
+  flex:0 0 auto;width:34px;height:34px;padding:0;border:0;background:transparent;
+  color:#929ba2;font:700 42px/.8 Arial,sans-serif;cursor:pointer;
+}
+.aviator-game-limits-rows{
+  width:calc(100% - 64px);margin:60px 32px 58px;overflow:hidden;
+  border:2px solid #36383b;border-radius:17px;background:#1a1a1a;
+}
+.aviator-game-limits-row{
+  min-height:66px;padding:7px 10px 7px 20px;display:flex;align-items:center;
+  justify-content:space-between;gap:8px;border-bottom:2px solid #36383b;
+}
+.aviator-game-limits-row:last-child{border-bottom:0}
+.aviator-game-limits-row>span{
+  min-width:0;flex:1;color:#f5f5f5;font:400 clamp(17px,3.85vw,28px)/1.2 Arial,sans-serif;
+  white-space:nowrap;
+}
+.aviator-game-limits-row>strong{
+  flex:0 0 auto;min-width:95px;padding:7px 13px;display:inline-flex;align-items:center;
+  justify-content:center;border:2px solid #4b970d;border-radius:999px;background:#103900;
+  color:#f5f7f2;font:400 clamp(17px,3.75vw,27px)/1.15 Arial,sans-serif;white-space:nowrap;
+}
+@keyframes aviator-game-limits-drop{
+  from{opacity:.75;transform:translateY(-32px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:520px){
+  .aviator-menu-backdrop.aviator-game-limits-backdrop{padding:clamp(82px,10.5vh,112px) 12px 20px}
+  .aviator-menu-panel.aviator-game-limits-panel{width:100%;max-width:none;max-height:calc(100dvh - 110px);border-radius:11px}
+  .aviator-game-limits-header{height:64px;min-height:64px;padding:0 16px}
+  .aviator-game-limits-header h2{font-size:26px}
+  .aviator-game-limits-header button{font-size:38px}
+  .aviator-game-limits-rows{width:calc(100% - 48px);margin:48px 24px 48px;border-radius:15px}
+  .aviator-game-limits-row{min-height:60px;padding:6px 8px 6px 12px;gap:5px}
+  .aviator-game-limits-row>span{font-size:clamp(14px,3.7vw,18px);white-space:nowrap}
+  .aviator-game-limits-row>strong{min-width:84px;padding:6px 8px;font-size:clamp(14px,3.7vw,18px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .aviator-menu-panel.aviator-game-limits-panel{animation:none!important}
+}
