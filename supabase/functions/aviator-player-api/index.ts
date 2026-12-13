@@ -124,7 +124,8 @@ async function recoverIntents(userId:string,s:Secrets) {
       }
       if(intent.status==="debited"||intent.status==="pending_debit") {
         if(!operationId) throw new Error("DEBIT_OPERATION_ID_MISSING");
-        const recorded=await db.rpc("aviator_record_debited_bet",{
+        const recordRpc=intent.slot_no===3?"aviator_record_debited_bet_slot3":"aviator_record_debited_bet";
+        const recorded=await db.rpc(recordRpc,{
           p_round_id:intent.round_id,p_player_user_id:userId,p_slot_no:intent.slot_no,p_stake_bdt:Number(intent.stake_bdt),
           p_debit_operation_id:operationId,p_client_request_id:intent.client_request_id,p_bridge_session_id:intent.bridge_session_id,
           p_session_ciphertext:intent.bridge_session_token_ciphertext,p_session_iv:intent.bridge_session_token_iv,
@@ -302,7 +303,7 @@ Deno.serve(async(req:Request)=>{
       const autoTarget=body.auto_cashout_multiplier==null?null:Number(body.auto_cashout_multiplier);
       if(autoTarget!==null&&(!Number.isFinite(autoTarget)||autoTarget<1.01||autoTarget>1000000||!hasAtMostTwoDecimals(autoTarget)))
         return reply({error:"INVALID_AUTO_CASHOUT_TARGET"},400);
-      if(!validUuid(roundId)||![1,2].includes(slotNo)||!validMoney(stake)||requestId.length<8||requestId.length>128)
+      if(!validUuid(roundId)||![1,2,3].includes(slotNo)||!validMoney(stake)||requestId.length<8||requestId.length>128)
         return reply({error:"INVALID_BET_INPUT"},400);
 
       // These independent reads used to run serially. Run them together so
@@ -332,7 +333,8 @@ Deno.serve(async(req:Request)=>{
         if(stake<min||stake>max) return reply({error:"BET_OUT_OF_RANGE",min_bet_bdt:min,max_bet_bdt:max},422);
         const session=await bridgeCall("create_session",s.game_api_key,"",{},playerToken);
         const encrypted=await encryptSession(session.session_token);
-        const reserved=await db.rpc("aviator_reserve_bet_intent",{
+        const reserveRpc=slotNo===3?"aviator_reserve_bet_intent_slot3":"aviator_reserve_bet_intent";
+        const reserved=await db.rpc(reserveRpc,{
           p_client_request_id:requestId,p_player_user_id:user.id,p_round_id:roundId,p_slot_no:slotNo,p_stake_bdt:stake,
           p_bridge_session_id:session.session_id,p_session_ciphertext:encrypted.ciphertext,p_session_iv:encrypted.iv,
         });
@@ -367,12 +369,13 @@ Deno.serve(async(req:Request)=>{
       // The intent is already durable as pending_debit. Record the confirmed,
       // idempotent Bridge debit directly; only persist debited state if the
       // record RPC fails and recovery needs the operation ID.
-      let recorded=await db.rpc("aviator_record_debited_bet",{
+      const recordRpc=slotNo===3?"aviator_record_debited_bet_slot3":"aviator_record_debited_bet";
+      let recorded=await db.rpc(recordRpc,{
         p_round_id:roundId,p_player_user_id:user.id,p_slot_no:slotNo,p_stake_bdt:stake,
         p_debit_operation_id:debit.operation_id,p_client_request_id:requestId,p_bridge_session_id:intent.bridge_session_id,
         p_session_ciphertext:intent.bridge_session_token_ciphertext,p_session_iv:intent.bridge_session_token_iv,
       });
-      if(recorded.error) recorded=await db.rpc("aviator_record_debited_bet",{
+      if(recorded.error) recorded=await db.rpc(recordRpc,{
         p_round_id:roundId,p_player_user_id:user.id,p_slot_no:slotNo,p_stake_bdt:stake,
         p_debit_operation_id:debit.operation_id,p_client_request_id:requestId,p_bridge_session_id:intent.bridge_session_id,
         p_session_ciphertext:intent.bridge_session_token_ciphertext,p_session_iv:intent.bridge_session_token_iv,
