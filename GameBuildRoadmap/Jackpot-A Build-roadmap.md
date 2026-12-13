@@ -57,7 +57,7 @@
 - Total probability across all 21 sectors: 100.00%.
 - Per-row theoretical RTP = segment probability × segment prize ÷ Base Bet. The highest default row RTP is 95.00%; the minimum theoretical House Edge for any selectable row is 5.00%.
 - When multiple rows are selected, the expected RTP over the total stake is the stake-weighted average of those selected rows' RTP values and cannot exceed 95%.
-- Admin configuration is rejected if probabilities do not total exactly 100%, the ten zero sectors move/change, a prize row has invalid min/max bet, or any selectable row's RTP exceeds 95%.
+- Admin configuration is rejected if probabilities do not total exactly 100%, the ten zero sectors move/change, a prize row has invalid min/max bet, or any sector has zero probability, or any selectable row's RTP exceeds 95%.
 - House Edge is a long-run mathematical expectation, not a guarantee that the house wins every spin or that a particular player loses. Outcomes use server-side cryptographically secure randomness and the published odds.
 
 ## Repository implementation
@@ -85,7 +85,7 @@
 - [x] Persist total stake, Base Bet, selected-row bets, immutable config snapshot, server seed hash/seed, selected outcome, prize, gross payout, debit and settlement operation IDs, and encrypted Bridge-session token for recovery.
 - [x] Add service-role-only `jackpot_a_runtime_secrets` to retrieve the game API key and AES-256-GCM session-encryption key from Vault.
 - [x] Add service-role-only `jackpot_a_admin_config_update` with server-side 21-sector/order/zero-position, per-row limits, probability, maximum row RTP and payout-cap validation; keep a bounded Admin audit history in the existing game registry config.
-- [x] Apply Project 2 migrations: `20261213150000_jackpot_a_core_v1`, `20261213160000_jackpot_a_integrity_v2`, `20261213170000_jackpot_a_zero_segment_positions_v3`, `20261213180000_jackpot_a_multi_row_betting_v4`, and `20261213190000_jackpot_a_zero_index_fix_v5`, and `20261213200000_jackpot_a_audio_controls_v6`.
+- [x] Apply Project 2 migrations: `20261213150000_jackpot_a_core_v1`, `20261213160000_jackpot_a_integrity_v2`, `20261213170000_jackpot_a_zero_segment_positions_v3`, `20261213180000_jackpot_a_multi_row_betting_v4`, and `20261213190000_jackpot_a_zero_index_fix_v5`, `20261213200000_jackpot_a_audio_controls_v6`, and `20261213210000_jackpot_a_positive_odds_v7`.
 - [x] Provision the Jackpot A game API key and session-encryption key in Project 2 Vault; only the key hash is stored in the two game-registration records.
 - [x] Add matching Project 2 `bridge_games` and Project 1 `game_wallet_clients` rows with the same game UUID and API-key hash.
 - [x] Verify the two registration hashes match.
