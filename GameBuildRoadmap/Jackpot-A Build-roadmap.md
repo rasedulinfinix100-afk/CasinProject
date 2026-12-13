@@ -160,3 +160,11 @@
 - [x] Rework the red pedestal with layered shadow, sculpted support, reflective glass-like highlight and multi-tone gold edging.
 - [x] Strengthen wheel/stand contact shadow and blue stage bounce light for greater depth on mobile.
 - [ ] Verify the visual result on Android after Actions deployment; the supplied screenshot is the pre-change baseline.
+
+## Jackpot A — Immersive full-screen wheel scene (2026-12-13)
+
+- [x] Extend the navy casino environment behind the entire game stage with radial spotlight, vignette, ambient blue floor glow and subtle star twinkle, visually joining the wheel and the rest of the interface.
+- [x] Add a low-intensity blue halo and floor reflection directly behind/under the wheel stand so the artwork no longer appears to float as a detached sticker.
+- [x] Increase responsive wheel footprint within the available mobile viewport while preserving the compact action/balance controls.
+- [x] Add a subtle staggered breathing animation to the wheel's LED bulbs and a glossy hub highlight; no audio was added.
+- [ ] Verify the new scene on Android after Pages deployment; tune wheel size, stage light and stand contact if the owner still sees separation.
