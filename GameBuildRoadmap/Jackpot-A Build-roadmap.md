@@ -112,5 +112,5 @@
 - [x] Project 2 spin table exists, RLS is enabled, spin row count is 0, and Jackpot A Bridge operation count is 0.
 - [x] Initial 21-sector Admin configuration accepted; maximum row RTP 95.00% and minimum House Edge 5.00%.
 - [x] GitHub Actions Run #1840 completed the Next.js static export, verified the Jackpot A player/Admin HTML artifacts, and successfully deployed commit `8414d378bc7021ae00b6beea3a70c3dabedf0de5` to GitHub Pages (`https://rasedulinfinix100-afk.github.io/CasinProject/`).
-- [ ] Re-run the static export and Pages deployment after the final player recovery/definitive-rejection UI changes.
-- [ ] Owner Android visual review, supplied audio/PNG assets, signed-in Admin review and real-money conformance tests remain pending.
+- [x] GitHub Actions Run #1859 completed the Next.js static export, verified player/Admin route artifacts, and successfully deployed commit `bef2fd0d0bb385148a2e3b2574abade41d7d5b29` to GitHub Pages.
+- [ ] Owner Android visual review, supplied audio/PNG assets and playback integration, signed-in Admin review and real-money conformance tests remain pending.
