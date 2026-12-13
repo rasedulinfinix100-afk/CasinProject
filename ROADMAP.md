@@ -3838,3 +3838,13 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Audio remains deferred by owner request.
 - [ ] Owner Android visual review and post-change GitHub Pages deployment verification.
 - [ ] If exact uploaded-asset fidelity is required, replace the currently committed recreated SVG button artwork with the original supplied PNG binaries. No PNG binaries were added in this visual commit.
+
+## Jackpot A — Compact one-screen mobile layout (2026-12-13)
+
+- [x] Set button order to Undo left, Spin center, ×2 right, retaining existing click callbacks and safety guards.
+- [x] Remove nonessential player-screen copy/cards: wheel caption, segment/RTP topline, selected rows panel, payout preview, House Edge note and persistent paused banner.
+- [x] Keep top bar, wheel, action controls, total bet, wallet balance and per-row bet as the primary play interface.
+- [x] Fit the page into 100svh with hidden page scrolling and compact bottom controls.
+- [x] Add temporary CSS starfield/blue-glow background styling.
+- [ ] Exact owner-provided PNG assets (wheel background, Undo, ×2, Spin) are not yet present in the GitHub repository; current SVG action artwork remains active. Do not claim the uploaded PNGs are integrated.
+- [ ] Verify the new build and Android viewport after Pages deployment; replace temporary artwork/background with exact PNG assets once their binary files are committed.
