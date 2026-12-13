@@ -175,3 +175,10 @@
 - [x] Add wheel-face radial lighting, soft upper specular reflection, rim specular bands and warm under-stand contact reflection directly in the SVG scene.
 - [x] Replace blue floor glow with amber/red floor bounce and deepen contact shadows so the wheel/stand read as one object in the scene.
 - [ ] Confirm the deployed result on Android; no visual success claim until owner screenshot confirms the scene.
+
+## Jackpot A — Modern 3D bezel and sculpted center hub (2026-12-13)
+
+- [x] Replace the multi-line vintage red/gold rim appearance with a contemporary precision-machined bezel: dark titanium outer shell, broad champagne-gold bevel, deep inset red race and controlled specular arcs.
+- [x] Rebuild the center hub as a layered raised 3D assembly with dark socket, machined metallic collar, gold radial-gradient dome, concentric rings and glass-like specular reflection; remove the appearance of a simple flat CSS button.
+- [x] Recess each LED in a dark metallic socket with a refined lens, keeping the existing animated glow behavior.
+- [ ] Owner Android review is still required to confirm the new bezel and center hub visually match the intended modern premium direction.
