@@ -21,3 +21,25 @@
 .aviator-pf-status{margin:12px 0 0;color:#b8c2ce;font-size:13px;text-align:center;line-height:1.4}
 .aviator-pf-footer{padding:20px;color:#8e9298;background:#2b2c2f;font-size:14px;line-height:1.5}
 @media(max-width:480px){.aviator-pf-header{min-height:54px;padding:0 15px}.aviator-pf-intro{padding:18px 15px}.aviator-pf-section{padding:15px}.aviator-pf-section-title{font-size:16px}.aviator-pf-description{font-size:13px}.aviator-pf-value{min-height:47px}.aviator-pf-value span{font-size:13px}.aviator-pf-footer{padding:17px 15px;font-size:13px}}
+
+/* Provably Fair reference viewport: near-full-width panel filling the available game viewport. */
+.aviator-pf-backdrop{
+  position:fixed!important;inset:0!important;
+  display:flex!important;align-items:stretch!important;justify-content:center!important;
+  padding:16px!important;box-sizing:border-box!important;
+}
+.aviator-menu-panel.aviator-pf-panel{
+  width:100%!important;max-width:none!important;
+  height:100%!important;max-height:none!important;min-height:0!important;
+  margin:0!important;overflow:hidden!important;
+  border-radius:10px!important;box-sizing:border-box!important;
+  display:flex!important;flex-direction:column!important;
+}
+.aviator-menu-panel.aviator-pf-panel>.aviator-pf-settings{
+  flex:1 1 auto!important;min-height:0!important;height:100%!important;
+  max-height:none!important;overflow-y:auto!important;overscroll-behavior:contain;
+}
+@media(max-width:520px){
+  .aviator-pf-backdrop{padding:15px 16px 16px!important}
+  .aviator-menu-panel.aviator-pf-panel{width:100%!important;max-width:none!important}
+}
