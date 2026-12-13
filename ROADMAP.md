@@ -3994,3 +3994,10 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] No database table/migration, SQL write, Project 1 change, wallet operation, Bridge operation, bet/cancel/cashout logic, or persistent diagnostic logging added.
 - [ ] Verify Pages deployment and authenticated live-round behavior on mobile.
 - [ ] Follow-up: selected avatar is browser-local only; ALL BETS currently uses stable deterministic gallery avatars as placeholders, not other users' selected avatars.
+
+
+## Aviator — ALL BETS polling and deployment type fix (2026-12-14)
+- [x] Reduce the current-round read-only ALL BETS refresh interval from 2.5 seconds to 5 seconds to reduce read-query volume.
+- [x] Fix the TypeScript timer handle in `AviatorGame.tsx` to use the browser interval handle type (`number`), resolving the GitHub Pages build error at the polling interval assignment.
+- [ ] Verify the new GitHub Pages build and deployment, then perform the authenticated mobile ALL BETS / MY BETS smoke test.
+- No bet, cancel, cashout, wallet, Bridge, settlement, SQL, database, or Project 1 behavior changed.
