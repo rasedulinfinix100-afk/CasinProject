@@ -25,7 +25,7 @@ export default function JackpotASettings({ open, musicOn, wheelSoundOn, musicAva
         <button className="jackpot-a-menu-row" onClick={onHistory}>My Spin History <span>›</span></button>
         <button className="jackpot-a-menu-row" onClick={onRules}>Game Rules <span>›</span></button>
         <button className="jackpot-a-menu-row" onClick={onLimits}>Game Limit <span>›</span></button>
-        <p className="jackpot-a-asset-note">Audio controls become available only after Admin enables them and the audio assets are uploaded.</p>
+        <p className="jackpot-a-asset-note">Audio playback is not connected yet. The controls will be enabled after audio files and playback integration are completed.</p>
       </section>
     </div>
   );
