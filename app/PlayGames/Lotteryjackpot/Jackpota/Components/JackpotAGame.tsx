@@ -36,7 +36,7 @@ const defaults: JackpotSegment[] = [
 ];
 
 const money = (value: number) => value.toLocaleString('en-US', {minimumFractionDigits:2,maximumFractionDigits:2});
-const maskPhone = (value: string | null) => value ? value.replace(/(\\+?\\d{3})\\d+(\\d{2})$/, '$1••••••$2') : '—';
+const maskPhone = (value: string | null) => value ? value.replace(/(\+?\d{3})\d+(\d{2})$/, '$1••••••$2') : '—';
 const sectorOffset = (index:number,count:number) => {
   const slice=360/count;
   const center=-90+(index+0.5)*slice;
