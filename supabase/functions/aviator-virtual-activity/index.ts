@@ -53,7 +53,7 @@ function buildVirtualActivity(round: any) {
     const participantSeed = (seed ^ Math.imul(index, 0x9e3779b1)) >>> 0;
     const stake = 1 + Math.floor(random01(participantSeed ^ 0x51ed270b) * 500);
     const staysUntilCrash = random01(participantSeed ^ 0x6d2b79f5) < 0.18;
-    const target = staysUntilCrash ? 1001 : Number((1.05 + random01(participantSeed ^ 0x2c1b3c6d) * 11.95).toFixed(2));
+    const target = staysUntilCrash ? 1001 : Number((1.05 + Math.pow(random01(participantSeed ^ 0x2c1b3c6d), 3) * 2.45).toFixed(2));
     const avatar = avatarFiles[Math.floor(random01(participantSeed ^ 0x165667b1) * avatarFiles.length)];
     let status = "active";
     if (round.phase === "flying" && target <= liveMultiplier) status = "cashed_out";
