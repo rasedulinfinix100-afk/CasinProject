@@ -125,6 +125,7 @@ export default function JackpotAGame() {
     setBusy(true); setError(''); setNotice('Confirming your bet securely…');
     const requestId = typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : String(Date.now())+'-'+String(Math.random()).slice(2);
     setLastRequestId(requestId);
+    try { sessionStorage.setItem('jackpot-a-pending-spin',requestId); } catch {}
     const response = await jackpotARequest({action:'spin',amount:betAmount,client_request_id:requestId});
     setBusy(false); setNotice('');
     if (response.error || !response.data?.spin) {
@@ -164,6 +165,7 @@ export default function JackpotAGame() {
     if(response.data?.spin?.status==='settled'){
       setPendingSpin(response.data.spin);
       setResult(response.data.spin);
+      const idx=Number(response.data.spin.segment_index);const slice=360/17;const center=-90+(idx+0.5)*slice;setRotation(((90-center)%360+360)%360);
       setResultOpen(true);
       if(response.data.balance_after!=null)setBalance(Number(response.data.balance_after));
     }else setError('The previous spin is still being reconciled. Please wait before placing another bet.');
