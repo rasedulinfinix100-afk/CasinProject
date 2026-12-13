@@ -54,7 +54,7 @@ export default function JackpotAAdminControl(){
   setReason('');setNotice('Configuration saved. New spins use this revision; in-progress spins retain their original configuration snapshot.');await load();setSaving(false);
  };
  if(loading)return <AdminShell title="Jackpot A Controls" subtitle="Project 2 · Main Admin only"><div className="jackpot-a-admin-loading">Loading Jackpot A configuration…</div></AdminShell>;
- return <AdminShell title="Jackpot A Controls" subtitle="Project 2 server configuration · Main Admin only" requireAviatorAdmin>
+ return <AdminShell title="Jackpot A Controls" subtitle="Project 2 server configuration · Main Admin only" requireJackpotAAdmin>
   <div className="jackpot-a-admin">
    <section className="jackpot-a-admin-status"><div><small>GAME REGISTRATION</small><strong>Jackpot A · jackpot_a</strong><span>Bridge Game ID · a6a7f8d4-3b7a-4c29-9b5d-2e6c9f41a8b3</span></div><b className={registration==='active'?'is-active':''}>{registration.toUpperCase()}</b></section>
    <div className="jackpot-a-admin-warning"><strong>Real-money safety gate</strong><p>Registration remains disabled until the same game-key hash is provisioned in Project 2 Bridge and Project 1 Wallet API. Game ON cannot bypass this gate. Existing spins retain their saved settlement configuration.</p></div>
