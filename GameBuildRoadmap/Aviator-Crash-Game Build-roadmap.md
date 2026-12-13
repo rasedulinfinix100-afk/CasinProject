@@ -2179,3 +2179,11 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Both Bet slots inherit the same scoped responsive styling. Stake amount remains formatted to two decimals.
 - [x] Presentation-only CSS. BetSlot handlers, amount state/validation, bet/cashout/auto-bet behavior and API calls remain unchanged. No Supabase Project 1/2, SQL, database, Edge Function, Bridge, query or logging changes.
 - [ ] Verify deployed Android screenshot against supplied reference.
+
+## Reference dimension correction — 2026-12-13
+
+- [x] Corrected the previous mistaken oversized mobile sizing (110px Bet button / 46px amount / 29px presets).
+- [x] Matched the reference's compact proportions: Bet action 88px; amount pill 30px; plus/minus 22px; preset buttons 23px; card padding 9px; left/right columns 0.78:1.
+- [x] Both slots use the same dimensions. Two-decimal amount display remains.
+- [x] CSS-only correction; no bet, wallet, auto-bet, validation, server, API, database, SQL, Edge Function, Bridge or Supabase project changes.
+- [ ] Confirm GitHub Pages deployment and compare owner's mobile screenshot.
