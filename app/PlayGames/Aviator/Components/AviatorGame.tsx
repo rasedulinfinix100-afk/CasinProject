@@ -25,6 +25,7 @@ import './styles/aviator.css';
 const initialSlots: BetSlotState[] = [
   {id:1,amount:1,status:'ready',cashoutAt:null,payout:0,autoBet:false,autoCashOut:false,autoCashOutAt:1.10},
   {id:2,amount:1,status:'ready',cashoutAt:null,payout:0,autoBet:false,autoCashOut:false,autoCashOutAt:1.10},
+  {id:3,amount:1,status:'ready',cashoutAt:null,payout:0,autoBet:false,autoCashOut:false,autoCashOutAt:1.10},
 ];
 
 const initialRoundHistory: RoundHistoryItem[] = [];
@@ -40,7 +41,7 @@ export default function AviatorGame() {
   const flightClock=useRef({elapsedMs:0,receivedAt:0});
   const [crashAt,setCrashAt]=useState(2.5);
   const [slots,setSlots]=useState<BetSlotState[]>(initialSlots);
-  const [pendingActions,setPendingActions]=useState<Record<1|2,'bet'|'cancel'|'cashout'|null>>({1:null,2:null});
+  const [pendingActions,setPendingActions]=useState<Record<1|2|3,'bet'|'cancel'|'cashout'|null>>({1:null,2:null,3:null});
   const phaseRef=useRef<RoundPhase>('waiting');
   const [history,setHistory]=useState<RoundHistoryItem[]>(initialRoundHistory);
   const [roundHistoryOpen,setRoundHistoryOpen]=useState(false);
@@ -57,15 +58,15 @@ export default function AviatorGame() {
   const firstRoundSyncRef=useRef(false);
   const [sessionGeneration,setSessionGeneration]=useState(0);
   const previousCacheUser=useRef<string|null|undefined>(undefined);
-  const [betIds,setBetIds]=useState<Record<1|2,string|null>>({1:null,2:null});
+  const [betIds,setBetIds]=useState<Record<1|2|3,string|null>>({1:null,2:null,3:null});
   const [myBets,setMyBets]=useState<any[]>([]);
   const busySlots=useRef(new Set<number>());
   const cancelAfterBetRef=useRef(new Set<number>());
-  const requestIds=useRef<Record<1|2,string|null>>({1:null,2:null});
-  const autoBetAttemptedRoundRef=useRef<Record<1|2,string|null>>({1:null,2:null});
-  const [nextRoundQueued,setNextRoundQueued]=useState<Record<1|2,boolean>>({1:false,2:false});
-  const nextRoundQueuedRef=useRef<Record<1|2,boolean>>({1:false,2:false});
-  const nextRoundQueueAttemptedRef=useRef<Record<1|2,string|null>>({1:null,2:null});
+  const requestIds=useRef<Record<1|2|3,string|null>>({1:null,2:null,3:null});
+  const autoBetAttemptedRoundRef=useRef<Record<1|2|3,string|null>>({1:null,2:null,3:null});
+  const [nextRoundQueued,setNextRoundQueued]=useState<Record<1|2|3,boolean>>({1:false,2:false,3:false});
+  const nextRoundQueuedRef=useRef<Record<1|2|3,boolean>>({1:false,2:false,3:false});
+  const nextRoundQueueAttemptedRef=useRef<Record<1|2|3,string|null>>({1:null,2:null,3:null});
   const [howToPlayOpen,setHowToPlayOpen]=useState(false);
   const [menu,setMenu]=useState(false);
   const [chatOpen,setChatOpen]=useState(false);
@@ -114,13 +115,13 @@ export default function AviatorGame() {
   },[]);
 
   const loadMyBets=useCallback(async()=>{
-    if(!account.userId){setMyBets([]);setBetIds({1:null,2:null});return true;}
+    if(!account.userId){setMyBets([]);setBetIds({1:null,2:null,3:null});return true;}
     const {data,error}=await aviatorPlayerRequest({action:'history'});
     if(error||!Array.isArray(data?.bets))return false;
     setMyBets(data.bets);
     const activeForRound=data.bets.filter((bet:any)=>bet.round_id===currentRoundIdRef.current&&['active','cashed_out'].includes(bet.status));
-    const nextIds:Record<1|2,string|null>={1:null,2:null};
-    activeForRound.forEach((bet:any)=>{const slotNo=Number(bet.slot_no) as 1|2;if(slotNo===1||slotNo===2)nextIds[slotNo]=bet.id;});
+    const nextIds:Record<1|2|3,string|null>={1:null,2:null,3:null};
+    activeForRound.forEach((bet:any)=>{const slotNo=Number(bet.slot_no) as 1|2|3;if(slotNo===1||slotNo===2||slotNo===3)nextIds[slotNo]=bet.id;});
     setBetIds(nextIds);
     setSlots(current=>current.map(slot=>{
       const bet=activeForRound.find((item:any)=>item.slot_no===slot.id);
@@ -161,7 +162,7 @@ export default function AviatorGame() {
       setHistory(initialRoundHistory);
       setMyBets([]);
       setSlots(initialSlots);
-      setBetIds({1:null,2:null});
+      setBetIds({1:null,2:null,3:null});
       setCurrentRoundId(null);
       currentRoundIdRef.current=null;
       setRoundNo(0);
@@ -406,8 +407,8 @@ export default function AviatorGame() {
     return ()=>window.removeEventListener('keydown',closeOnEscape);
   },[menu,chatOpen,roundHistoryOpen,myBetHistoryOpen]);
 
-  const changeAmount=(id:1|2,amount:number)=>setSlots(current=>current.map(slot=>slot.id===id?{...slot,amount}:slot));
-  const cancelAcceptedBet=async(id:1|2,betId:string,stake:number)=>{
+  const changeAmount=(id:1|2|3,amount:number)=>setSlots(current=>current.map(slot=>slot.id===id?{...slot,amount}:slot));
+  const cancelAcceptedBet=async(id:1|2|3,betId:string,stake:number)=>{
     setPendingActions(current=>({...current,[id]:'cancel'}));
     const {data,error}=await aviatorPlayerRequest({action:'cancel',bet_id:betId});
     if(error||!data?.bet){
@@ -427,7 +428,7 @@ export default function AviatorGame() {
     return true;
   };
 
-  const placeBet=async(id:1|2,terminalRetry=false)=>{
+  const placeBet=async(id:1|2|3,terminalRetry=false)=>{
     if(phaseRef.current==='flying'){
       if(!account.userId){showToast('Please sign in before placing a BDT bet.');return;}
       if(account.loading||!preloadState.balance||balanceLoading||balance===null){showToast('Betting is disabled until your wallet balance is verified.');return;}
@@ -499,7 +500,7 @@ export default function AviatorGame() {
     busySlots.current.delete(id);
   };
 
-  const cashout=async(id:1|2)=>{
+  const cashout=async(id:1|2|3)=>{
     if(busySlots.current.has(id))return;
     const selected=slots.find(slot=>slot.id===id);
     const betId=betIds[id];
@@ -523,11 +524,11 @@ export default function AviatorGame() {
     busySlots.current.delete(id);
   };
 
-  const toggleAutoBet=(id:1|2,enabled:boolean)=>setSlots(current=>current.map(slot=>slot.id===id?{...slot,autoBet:enabled}:slot));
-  const toggleAutoCashOut=(id:1|2,enabled:boolean)=>setSlots(current=>current.map(slot=>slot.id===id?{...slot,autoCashOut:enabled}:slot));
-  const setAutoCashOutAt=(id:1|2,value:number)=>setSlots(current=>current.map(slot=>slot.id===id?{...slot,autoCashOutAt:value}:slot));
+  const toggleAutoBet=(id:1|2|3,enabled:boolean)=>setSlots(current=>current.map(slot=>slot.id===id?{...slot,autoBet:enabled}:slot));
+  const toggleAutoCashOut=(id:1|2|3,enabled:boolean)=>setSlots(current=>current.map(slot=>slot.id===id?{...slot,autoCashOut:enabled}:slot));
+  const setAutoCashOutAt=(id:1|2|3,value:number)=>setSlots(current=>current.map(slot=>slot.id===id?{...slot,autoCashOutAt:value}:slot));
 
-  const cancel=async(id:1|2)=>{
+  const cancel=async(id:1|2|3)=>{
     if(nextRoundQueuedRef.current[id]){
       nextRoundQueuedRef.current[id]=false;
       setNextRoundQueued(current=>({...current,[id]:false}));
@@ -571,7 +572,7 @@ export default function AviatorGame() {
   // authoritative waiting round opens. Until then it is local-only and cancellable.
   useEffect(()=>{
     if(phase!=='waiting'||countdown<=0||!account.userId||!currentRoundId)return;
-    ([1,2] as const).forEach(id=>{
+    ([1,2,3] as const).forEach(id=>{
       if(!nextRoundQueuedRef.current[id]||nextRoundQueueAttemptedRef.current[id]===currentRoundId)return;
       nextRoundQueueAttemptedRef.current[id]=currentRoundId;
       nextRoundQueuedRef.current[id]=false;
