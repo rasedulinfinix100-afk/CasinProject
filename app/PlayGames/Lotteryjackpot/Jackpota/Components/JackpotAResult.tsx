@@ -11,6 +11,8 @@ export default function JackpotAResult({ open, spin, player, onClose }: Props) {
   if (!open || !spin) return null;
   const prize = Number(spin.prize_bdt ?? 0);
   const payout = Number(spin.payout_bdt ?? 0);
+  const selected = Array.isArray(spin.selected_segments) && spin.selected_segments.some((item:any)=>Number(item.segment_index)===Number(spin.segment_index));
+  const won = selected && payout>0;
   return (
     <div className="jackpot-a-overlay" role="presentation">
       <section className="jackpot-a-modal jackpot-a-result-modal" role="dialog" aria-modal="true" aria-label="Spin result">
