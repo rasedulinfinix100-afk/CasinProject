@@ -127,7 +127,7 @@ export default function AviatorGame() {
       setAllRoundSummary(data.summary??null);
     };
     void load();
-    timer=window.setInterval(()=>{void load();},2500);
+    timer=window.setInterval(()=>{void load();},5000);
     return()=>{active=false;if(timer)clearInterval(timer);};
   },[currentRoundId,phase,account.userId]);
 
