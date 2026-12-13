@@ -4010,3 +4010,10 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Replace HOW TO PLAY ? footer wording with “powered by SPRIBE” (SPRIBE emphasized); retain the existing click handler/tutorial action.
 - No bet, cancel, cashout, wallet, Bridge, settlement, API, database, or Project 1 behavior changed.
 - [ ] Verify GitHub Pages build/deployment and owner mobile screenshot.
+
+
+## Aviator UI — GitHub Pages deployment retry diagnosis (2026-12-14)
+- [x] Confirm Run #1972 build and static artifact verification succeeded; only the GitHub Pages deploy job failed.
+- [x] Inspect deploy logs: GitHub accepted/created the Pages deployment for commit `7c28699796146714e59b6773182b7eef38edfdef`, then returned the generic `Deployment failed, try again later` status.
+- [x] Retry the failed deploy job once; GitHub returned the same generic deployment failure. No application build error or missing artifact was reported.
+- [ ] Trigger a clean workflow run with a fresh artifact and verify the Pages publish. Do not change game, wallet, Bridge, settlement, SQL, or database behavior to address this hosting-side failure.
