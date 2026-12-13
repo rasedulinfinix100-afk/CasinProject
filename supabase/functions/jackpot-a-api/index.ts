@@ -88,6 +88,7 @@ function publicSpin(row:any) {
     base_bet_bdt:Number(row.base_bet_bdt),segment_index:Number(row.segment_index),
     prize_bdt:Number(row.prize_bdt),payout_bdt:Number(row.payout_bdt),status:row.status,
     server_seed_hash:row.server_seed_hash,server_seed:row.status==="settled"?row.server_seed:null,
+    selected_segments:Array.isArray(row.config_snapshot?.selected_segments)?row.config_snapshot.selected_segments:[],
     nonce:Number(row.nonce),config_snapshot:row.config_snapshot,created_at:row.created_at,settled_at:row.settled_at,
   };
 }
@@ -137,7 +138,12 @@ async function reconcileSpin(row:any,gameKey:string) {
     const snapshot=row.config_snapshot;
     const picked=await pickSegment(row.server_seed,row.id,Number(row.nonce),snapshot.segments);
     const prize=Number(picked.segment.prize_bdt);
-    const payout=Number((Number(row.stake_bdt)*prize/Number(row.base_bet_bdt)).toFixed(2));
+    const winningSelection=Array.isArray(snapshot.selected_segments)
+      ? snapshot.selected_segments.find((item:any)=>Number(item.segment_index)===Number(picked.segment.index))
+      : null;
+    const payout=winningSelection
+      ? Number((Number(winningSelection.amount)*prize/Number(row.base_bet_bdt)).toFixed(2))
+      : 0;
     const {data,error}=await db.from("jackpot_a_spins").update({
       segment_index:Number(picked.segment.index),prize_bdt:prize,payout_bdt:payout,status:"settlement_pending",
     }).eq("id",row.id).select("*").single();
@@ -215,13 +221,31 @@ Deno.serve(async(req:Request)=>{
     if(action!=="spin") return reply({error:"UNKNOWN_ACTION"},400);
     if(game.registrationStatus!=="active"||settings.game_enabled!==true||settings.maintenance_mode===true||settings.emergency_stop===true)
       return reply({error:"GAME_NOT_AVAILABLE"},423);
-    const amount=Number(body.amount);
     const requestId=String(body.client_request_id??"");
-    if(!validMoney(amount)||requestId.length<8||requestId.length>128) return reply({error:"INVALID_SPIN_INPUT"},400);
-    if(amount<Number(settings.min_bet_bdt)||amount>Number(settings.max_bet_bdt)) return reply({error:"BET_OUT_OF_RANGE",min_bet_bdt:settings.min_bet_bdt,max_bet_bdt:settings.max_bet_bdt},422);
+    const rawSelections=body.selections;
+    if(requestId.length<8||requestId.length>128||!Array.isArray(rawSelections)||rawSelections.length<1||rawSelections.length>11)
+      return reply({error:"INVALID_SPIN_INPUT"},400);
     const segments=Array.isArray(settings.segments)?settings.segments:[];
-    if(segments.length!==17||segments.reduce((sum:any,s:any)=>sum+Number(s.probability_bps),0)!==10000)
+    if(segments.length!==21||segments.reduce((sum:any,s:any)=>sum+Number(s.probability_bps),0)!==10000)
       return reply({error:"PUBLISHED_ODDS_UNAVAILABLE"},503);
+    const seen=new Set<number>();
+    const selections:any[]=[];
+    for(const item of rawSelections) {
+      const index=Number(item?.segment_index);
+      const amount=Number(item?.amount);
+      const segment=segments.find((s:any)=>Number(s.index)===index);
+      if(!Number.isInteger(index)||seen.has(index)||!segment||Number(segment.prize_bdt)<=0||!validMoney(amount))
+        return reply({error:"INVALID_SELECTED_ROW_OR_BET"},422);
+      const rowMin=Number(segment.min_bet_bdt??settings.min_bet_bdt);
+      const rowMax=Number(segment.max_bet_bdt??settings.max_bet_bdt);
+      if(amount<rowMin||amount>rowMax)
+        return reply({error:"ROW_BET_OUT_OF_RANGE",segment_index:index,min_bet_bdt:rowMin,max_bet_bdt:rowMax},422);
+      seen.add(index);
+      selections.push({segment_index:index,amount:Number(amount.toFixed(2)),prize_bdt:Number(segment.prize_bdt)});
+    }
+    selections.sort((a,b)=>a.segment_index-b.segment_index);
+    const totalStake=Number(selections.reduce((sum,item)=>sum+item.amount,0).toFixed(2));
+    if(!Number.isFinite(totalStake)||totalStake<=0) return reply({error:"INVALID_TOTAL_STAKE"},422);
     const {data:existing,error:existingError}=await db.from("jackpot_a_spins").select("*")
       .eq("player_user_id",user.id).eq("client_request_id",requestId).maybeSingle();
     if(existingError) return reply({error:"SPIN_REQUEST_LOOKUP_FAILED"},503);
@@ -232,9 +256,9 @@ Deno.serve(async(req:Request)=>{
       const seedHash=hex(new Uint8Array(await crypto.subtle.digest("SHA-256",encoder.encode(seed))));
       const session=await playerSession(token,secrets.game_api_key);
       const encrypted=await encryptToken(session.session_token);
-      const snapshot={base_bet_bdt:Number(settings.base_bet_bdt),maximum_payout_bdt:Number(settings.maximum_payout_bdt),segments,rtp_percent:Number(settings.rtp_percent),house_edge_percent:Number(settings.house_edge_percent),revision:Number(settings.revision)};
+      const snapshot={base_bet_bdt:Number(settings.base_bet_bdt),maximum_payout_bdt:Number(settings.maximum_payout_bdt),segments,selected_segments:selections,rtp_percent:Number(settings.rtp_percent),house_edge_percent:Number(settings.house_edge_percent),revision:Number(settings.revision)};
       const {data:created,error:createError}=await db.from("jackpot_a_spins").insert({
-        player_user_id:user.id,client_request_id:requestId,stake_bdt:amount,base_bet_bdt:Number(settings.base_bet_bdt),
+        player_user_id:user.id,client_request_id:requestId,stake_bdt:totalStake,base_bet_bdt:Number(settings.base_bet_bdt),
         config_snapshot:snapshot,server_seed:seed,server_seed_hash:seedHash,nonce:0,
         bridge_session_id:session.session_id,bridge_session_token_ciphertext:encrypted.ciphertext,bridge_session_token_iv:encrypted.iv,
         status:"pending_debit",
@@ -247,7 +271,12 @@ Deno.serve(async(req:Request)=>{
           else return reply({error:"ANOTHER_SPIN_IS_BEING_RECONCILED"},409);
         } else return reply({error:createError?.code==="23505"?"ANOTHER_SPIN_IS_BEING_RECONCILED":"SPIN_RESERVATION_FAILED"},503);
       } else row=created;
-    } else if(Number(row.stake_bdt)!==amount) return reply({error:"CLIENT_REQUEST_ID_REUSED"},409);
+    } else {
+      const prior=Array.isArray(row.config_snapshot?.selected_segments)?row.config_snapshot.selected_segments:[];
+      const same=JSON.stringify(prior.map((x:any)=>({segment_index:Number(x.segment_index),amount:Number(x.amount)})).sort((a:any,b:any)=>a.segment_index-b.segment_index))===
+        JSON.stringify(selections.map((x:any)=>({segment_index:x.segment_index,amount:x.amount})));
+      if(!same) return reply({error:"CLIENT_REQUEST_ID_REUSED"},409);
+    }
     const processed=await reconcileSpin(row,secrets.game_api_key);
     const balance=await profileBalance(token);
     return reply({spin:publicSpin(processed.row),balance_after:processed.balance_after??balance.balance});
