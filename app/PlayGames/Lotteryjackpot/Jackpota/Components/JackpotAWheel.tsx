@@ -85,12 +85,13 @@ export default function JackpotAWheel({segments,rotation,spinning,onTransitionEn
         {/* Inner hub, glossy gold metal */}
         <circle cx="250" cy="250" r="38" fill="#7d3100" opacity=".7"/>
         <circle cx="250" cy="250" r="36" fill="url(#ja-hub)" stroke="#fff7a0" strokeWidth="3"/>
+        <ellipse cx="238" cy="237" rx="11" ry="5" fill="#fff" opacity=".38" transform="rotate(-35 238 237)"/>
         <circle cx="250" cy="250" r="28" fill="none" stroke="#a95000" strokeWidth="1.8"/>
         <circle cx="250" cy="250" r="23" fill="none" stroke="#fff3a0" strokeWidth="1.2" opacity=".8"/>
         {/* Gold studs on the inner rim */}
         {Array.from({length:21},(_,i)=>{const p=polar(211,-90+i*360/21);return <circle key={i} cx={p.x} cy={p.y} r="2.4" fill="#fff18a" stroke="#8d4500" strokeWidth="1"/>;})}
         {/* Large illuminated bulbs around the red bezel */}
-        {Array.from({length:28},(_,i)=>{const p=polar(234,-90+i*360/28);return <g key={i} filter="url(#ja-bulb-glow)"><circle cx={p.x} cy={p.y} r="10" fill="#a84a00" stroke="#ffcf24" strokeWidth="2"/><circle cx={p.x} cy={p.y} r="6.5" fill="url(#ja-bulb)"/><circle cx={p.x-1.7} cy={p.y-2} r="2" fill="#fff"/></g>;})}
+        {Array.from({length:28},(_,i)=>{const p=polar(234,-90+i*360/28);return <g key={i} className="ja-wheel-bulb" filter="url(#ja-bulb-glow)"><circle cx={p.x} cy={p.y} r="10" fill="#a84a00" stroke="#ffcf24" strokeWidth="2"/><circle cx={p.x} cy={p.y} r="6.5" fill="url(#ja-bulb)"/><circle cx={p.x-1.7} cy={p.y-2} r="2" fill="#fff"/></g>;})}
       </svg>
     </div>
     {/* Fixed top pointer and illuminated crown bulb */}
