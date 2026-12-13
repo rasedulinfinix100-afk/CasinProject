@@ -121,6 +121,11 @@ export default function JackpotAGame() {
           setRotation(sectorOffset(Number(spinData.segment_index),21));
           setResultOpen(true);
           if(recovered.data.balance_after!=null)setBalance(Number(recovered.data.balance_after));
+        } else if(!recovered.error && recovered.data?.spin?.status==='failed') {
+          setRecoveryRequired(false);
+          setError('The previous bet was rejected before debit; no wallet funds were taken.');
+          try { sessionStorage.removeItem('jackpot-a-pending-spin'); } catch {}
+          setLastRequestId(null);
         } else if(recovered.error && recovered.error.status===404) {
           setRecoveryRequired(false);
           try { sessionStorage.removeItem('jackpot-a-pending-spin'); } catch {}
@@ -186,7 +191,14 @@ export default function JackpotAGame() {
     if (response.error || !response.data?.spin) {
       setError(response.error?.message || 'Spin was not confirmed. Check the status before trying again.');
       if (response.data?.balance_after != null) setBalance(Number(response.data.balance_after));
-      if(response.data?.pending===true||response.error?.code==='NETWORK_OUTCOME_UNKNOWN'||Number(response.error?.status??0)>=500) setRecoveryRequired(true);
+      if(response.data?.pending_request_id){
+        setLastRequestId(response.data.pending_request_id);
+        try { sessionStorage.setItem('jackpot-a-pending-spin',response.data.pending_request_id); } catch {}
+      }
+      if(response.data?.pending===false){
+        setRecoveryRequired(false);setLastRequestId(null);
+        try { sessionStorage.removeItem('jackpot-a-pending-spin'); } catch {}
+      } else if(response.data?.pending===true||response.error?.code==='NETWORK_OUTCOME_UNKNOWN'||Number(response.error?.status??0)>=500) setRecoveryRequired(true);
       return;
     }
     const spinData = response.data.spin;
@@ -204,7 +216,11 @@ export default function JackpotAGame() {
     const response=await jackpotARequest({action:'spin_status',client_request_id:lastRequestId});
     setBusy(false);
     if(response.error){setError(response.error.message);setRecoveryRequired(true);return;}
-    if(response.data?.spin?.status==='settled'){
+    if(response.data?.spin?.status==='failed'){
+      setRecoveryRequired(false);setLastRequestId(null);
+      try { sessionStorage.removeItem('jackpot-a-pending-spin'); } catch {}
+      setError('The previous bet was rejected before debit; no wallet funds were taken.');
+    } else if(response.data?.spin?.status==='settled'){
       setPendingSpin(response.data.spin);
       setResult(response.data.spin);
       setSelectedSegments((response.data.spin.selected_segments||[]).map((item:any)=>Number(item.segment_index)));
