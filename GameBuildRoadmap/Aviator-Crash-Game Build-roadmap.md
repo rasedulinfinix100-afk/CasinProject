@@ -2150,3 +2150,6 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] No Player Seed preferences, manual seed input, seed-change action, or per-player seed behavior added.
 - [x] Only presentation/component integration changed. No game engine, round, bet, cashout, wallet, API, SQL, Database, Edge Function, Bridge, Supabase Project 1 or Project 2 changes. No Supabase logs or saved queries created.
 - [ ] Verify GitHub Actions build and owner mobile screenshot. Deployment/build verification has not yet been performed.
+
+- [x] Owner screenshot review found the Provably Fair panel inherited generic menu positioning rules (right-aligned, narrow width, centered/limited height). Added dedicated `aviator-pf-backdrop` and `aviator-pf-panel` viewport rules: 16px mobile inset, full available viewport height, full available width, internal scrolling, and sticky header. This isolates the Fairness modal from unrelated menu layout rules.
+- [ ] Verify the corrected viewport on the owner's mobile browser after deployment.
