@@ -6,9 +6,9 @@ import type { BetSlotState, RoundPhase } from './aviator.types';
 type Props = { slot: BetSlotState; phase: RoundPhase; pendingAction: 'bet'|'cancel'|'cashout'|null; nextRoundQueued:boolean; multiplier: number; onAmountChange: (id: 1|2, amount: number) => void; onBet: (id: 1|2) => void; onCashout: (id: 1|2) => void; onCancel: (id: 1|2) => void; onAutoBetChange:(id:1|2,enabled:boolean)=>void; onAutoCashOutChange:(id:1|2,enabled:boolean)=>void; onAutoCashOutAtChange:(id:1|2,value:number)=>void };
 export default function BetSlot({ slot, phase, multiplier, pendingAction, nextRoundQueued, onAmountChange, onBet, onCashout, onCancel, onAutoBetChange, onAutoCashOutChange, onAutoCashOutAtChange }: Props) {
   const [auto, setAuto] = useState(false);
-  const [amountDraft,setAmountDraft]=useState(String(slot.amount));
+  const [amountDraft,setAmountDraft]=useState(slot.amount.toFixed(2));
   const [autoCashOutDraft,setAutoCashOutDraft]=useState(slot.autoCashOutAt.toFixed(2));
-  useEffect(()=>setAmountDraft(String(slot.amount)),[slot.amount]);
+  useEffect(()=>setAmountDraft(slot.amount.toFixed(2)),[slot.amount]);
   useEffect(()=>setAutoCashOutDraft(slot.autoCashOutAt.toFixed(2)),[slot.autoCashOutAt]);
   const liveReturn = slot.status === 'active' ? slot.amount * multiplier : slot.payout;
   const locked = slot.status === 'active' || slot.status === 'queued' || nextRoundQueued;
@@ -25,7 +25,7 @@ export default function BetSlot({ slot, phase, multiplier, pendingAction, nextRo
         <div className="slot-controls-left">
           <div className="slot-amount">
             <button type="button" aria-label="Decrease stake" onClick={()=>onAmountChange(slot.id,Math.max(1,slot.amount-1))} disabled={locked}>−</button>
-            <div className="slot-amount-entry"><small>BET AMOUNT (BDT)</small><input aria-label="Manual bet amount" type="text" inputMode="numeric" value={amountDraft} disabled={locked} onChange={e=>setAmountDraft(e.target.value.replace(/[^0-9]/g,''))} onBlur={()=>{const n=Number(amountDraft);const next=Number.isFinite(n)?Math.min(25000,Math.max(1,Math.floor(n))):slot.amount;onAmountChange(slot.id,next);setAmountDraft(String(next));}} /></div>
+            <div className="slot-amount-entry"><small>BET AMOUNT (BDT)</small><input aria-label="Manual bet amount" type="text" inputMode="numeric" value={amountDraft} disabled={locked} onChange={e=>setAmountDraft(e.target.value.replace(/[^0-9]/g,''))} onBlur={()=>{const n=Number(amountDraft);const next=Number.isFinite(n)?Math.min(25000,Math.max(1,Math.floor(n))):slot.amount;onAmountChange(slot.id,next);setAmountDraft(next.toFixed(2));}} /></div>
             <button type="button" aria-label="Increase stake" onClick={()=>onAmountChange(slot.id,slot.amount+1)} disabled={locked}>＋</button>
           </div>
           <div className="slot-presets">{[1,5,10,100].map(v=><button key={v} type="button" disabled={locked} onClick={()=>onAmountChange(slot.id,v)}>{v.toLocaleString('en-US')}</button>)}</div>
