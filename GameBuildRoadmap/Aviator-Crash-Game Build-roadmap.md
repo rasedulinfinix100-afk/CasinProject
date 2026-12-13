@@ -2155,3 +2155,11 @@ Copy this block into the Work Log for each meaningful work batch:
 - [ ] Verify the corrected viewport on the owner's mobile browser after deployment.
 
 - [x] Follow-up viewport diagnosis: generic `.aviator-menu-backdrop` mobile padding rules had equal selector specificity and could override the Fairness-specific inset. Added higher-specificity selectors scoped to `.aviator-menu-backdrop.aviator-pf-backdrop` and its panel so generic menu width/padding cannot affect this modal.
+
+## Bet amount stepper reference update — 2026-12-13
+
+- [x] Updated only the visual CSS for the amount input and plus/minus controls in both Bet slots to match the supplied second screenshot.
+- [x] Amount field now uses a clean dark pill with centered plain amount text (no visible rectangular input border/background); plus/minus controls use circular charcoal buttons.
+- [x] Preserved existing BetSlot JSX, amount state, validation, min/max, click handlers, and preset behavior. No function or game logic changed.
+- [x] No database, SQL, Edge Function, Bridge, Supabase Project 1 or Project 2 changes; no Supabase queries/logs created.
+- [ ] Verify on mobile after GitHub Pages deployment against the reference screenshot.
