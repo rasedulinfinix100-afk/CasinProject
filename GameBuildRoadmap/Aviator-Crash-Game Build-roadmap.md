@@ -2090,3 +2090,14 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Increased bottom safe-area spacing and button clearance so the refresh action remains above the mobile browser/navigation overlay; preserved responsive layout for shorter screens.
 - [x] No authentication, session duration, round lookup, multiplier data, backend function, database, game logic or Project 1 code changed.
 - [ ] Verify latest GitHub Actions build and Pages deployment; owner Android screenshot confirmation remains pending.
+
+
+## Owner-requested Game Limits modal — reference-matched UI only (2026-12-13)
+
+- [x] Replaced the basic Game Limits text block with the owner-provided reference design: full-screen dark surface, charcoal top title bar, white GAME LIMITS title, gray close icon, a rounded gray-outlined three-row container, and green rounded value pills with white text.
+- [x] Displayed BDT values: Minimum bet BDT — 1.00; Maximum bet BDT — 10,000.00; Maximum win for one bet BDT — 1,000,000.00.
+- [x] The modal enters from the top and moves downward; the layout adapts to mobile widths.
+- [x] Reused the existing `menuPage==='limits'` selection and menu-close behavior; only the limits presentation branch and its CSS were changed.
+- [x] Files changed: `app/PlayGames/Aviator/Components/AviatorGame.tsx` and `app/PlayGames/Aviator/Components/styles/aviator.css`.
+- [x] No game functions, betting, auto-bet, cashout, wallet, round engine, API calls, data flow, Supabase Project 1 or Project 2, SQL, tables, Edge Functions, Bridge, secrets or configuration were changed.
+- [ ] Verify GitHub Actions build/deployment and compare the live Android result against the owner reference screenshot.
