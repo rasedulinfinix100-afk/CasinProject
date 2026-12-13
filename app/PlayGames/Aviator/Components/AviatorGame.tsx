@@ -658,7 +658,7 @@ export default function AviatorGame() {
     {myBetHistoryOpen&&<MyBetHistoryModal bets={myBets} rounds={history} onClose={()=>setMyBetHistoryOpen(false)} onVerifyProof={(roundId,roundNo,multiplier)=>setFairnessRound({roundId,roundNo,multiplier})}/>}
     {fairnessRound&&<FairnessPolicyModal roundId={fairnessRound.roundId} roundNo={fairnessRound.roundNo} displayMultiplier={fairnessRound.multiplier} onClose={()=>setFairnessRound(null)}/>} 
     {roundHistoryOpen&&<div className="aviator-round-history-backdrop" onMouseDown={()=>setRoundHistoryOpen(false)}><section className="aviator-round-history-panel" role="dialog" aria-modal="true" aria-label="Round history" onMouseDown={event=>event.stopPropagation()}><header><span>Round History</span><button type="button" aria-label="Close round history" onClick={()=>setRoundHistoryOpen(false)}>×</button></header><div className="aviator-round-history-list">{history.map(item=><span className={item.multiplier<2?'is-low':item.multiplier<10?'is-medium':'is-high'} key={item.id}>{item.multiplier.toFixed(2)}x</span>)}</div></section></div>}
-    {menu&&<div className={menuPage==='limits'?'aviator-menu-backdrop aviator-game-limits-backdrop':'aviator-menu-backdrop'} onMouseDown={()=>{setMenu(false);setMenuPage(null);}}>
+    {menu&&menuPage!=='rules'&&<div className={menuPage==='limits'?'aviator-menu-backdrop aviator-game-limits-backdrop':'aviator-menu-backdrop'} onMouseDown={()=>{setMenu(false);setMenuPage(null);}}>
       <section id="aviator-game-menu" className={menuPage==='limits'?'aviator-menu-panel aviator-game-limits-panel':'aviator-menu-panel'} role="dialog" aria-modal="true" aria-label="Game menu" onMouseDown={event=>event.stopPropagation()}>
         {menuPage===null ? <>
           <div className="aviator-menu-profile">
@@ -696,13 +696,14 @@ export default function AviatorGame() {
           {menuPage==='avatar'&&<div className="aviator-avatar-picker">{PROFILE_AVATARS.map(filename=><button type="button" key={filename} className={avatar===filename?'selected':''} aria-label={`Select avatar ${filename}`} aria-pressed={avatar===filename} onClick={()=>{if(account.userId){try{window.localStorage.setItem(getProfileAvatarStorageKey(account.userId),filename);}catch{}}setAvatar(filename);setMenuPage(null);}}><img src={getProfileAvatarUrl(filename)} alt="" loading="lazy" /></button>)}</div>}
           {menuPage==='free-bets'&&<div className="aviator-menu-info"><strong>No Free Bets Available</strong><p>No promotional free bets are currently assigned to this account.</p></div>}
           {menuPage==='history'&&<div className="aviator-menu-history">{myBets.length?myBets.map((bet:any)=><div key={bet.id}><span>Round {bet.round_no} · {Number(bet.stake_bdt).toFixed(2)} BDT</span><strong>{bet.status==='cashed_out'?Number(bet.cashout_multiplier).toFixed(2)+'x':bet.status.toUpperCase()}</strong></div>):<p>No bets placed yet.</p>}</div>}
-          {menuPage==='rules'&&<AviatorGameRules onClose={()=>{setMenu(false);setMenuPage(null);}}/>}
+          
           {menuPage==='fair'&&<div className="aviator-menu-info"><strong>Server-side Provably Fair</strong><p>Each round publishes a SHA-256 server-seed commitment before betting. After the crash, the server reveals the seed so the outcome can be independently checked.</p><p>Algorithm: HMAC-SHA256 · 1% house edge · maximum 1000.00x.</p>{currentProof?.config_snapshot?.min_crash_multiplier!=null&&<p>Active disclosed rule: the server will not crash at or below {Number(currentProof.config_snapshot.min_crash_multiplier).toFixed(2)}x. This is a configured outcome rule, not the normal unmodified distribution.</p>}<p>Current commitment: {currentProof?.server_seed_hash||'Waiting for server round…'}</p><p>Client seed: {currentProof?.client_seed||'—'} · Nonce: {currentProof?.nonce??'—'}</p>{lastProof?.server_seed&&<><p>Last crash: {Number(lastProof.crash_at).toFixed(2)}x · Base result: {Number(lastProof.base_crash_at).toFixed(2)}x</p><p>Revealed server seed: {lastProof.server_seed}</p><button type="button" onClick={verifyLastRound}>Verify Last Round</button>{proofStatus&&<p>{proofStatus}</p>}</>}</div>}
           </>}
         </>}
         {menuPage!=='limits'&&<button className="aviator-menu-close" onClick={()=>{setMenu(false);setMenuPage(null);}}>×</button>}
       </section>
     </div>}
+    {menu&&menuPage==='rules'&&<AviatorGameRules onClose={()=>{setMenu(false);setMenuPage(null);}}/>}
     <div className="aviator-layout">
       <BetsFeed phase={phase} multiplier={multiplier} myItems={myBets}/>
       <div className="aviator-main">
