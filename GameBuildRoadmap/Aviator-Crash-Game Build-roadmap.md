@@ -2139,3 +2139,14 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Modal now enters from above the viewport and slides down. Text and click behavior remain unchanged; Detailed Rules continues to open the separate Game Rules modal.
 - [x] No gameplay, betting, wallet, cashout, round, API, database, SQL, Edge Function, Bridge or Supabase Project 1/Project 2 changes.
 - [ ] Await successful build/deployment and Android cache-refreshed screenshot.
+
+
+## Display-only Provably Fair Settings UI — 2026-12-13
+
+- [x] Added dedicated `app/PlayGames/Aviator/Components/AviatorProvablyFairSettings.tsx` and scoped stylesheet `styles/AviatorProvablyFairSettings.css`.
+- [x] Replaced the existing basic Provably Fair menu information block with the dedicated display-only component.
+- [x] UI displays the existing current Client Seed, current Server Seed SHA256 commitment, nonce, proof algorithm, and the last revealed Server Seed when available.
+- [x] Added copy controls for displayed seed/hash values and retained the existing `verifyLastRound` handler for the existing last-round verification action.
+- [x] No Player Seed preferences, manual seed input, seed-change action, or per-player seed behavior added.
+- [x] Only presentation/component integration changed. No game engine, round, bet, cashout, wallet, API, SQL, Database, Edge Function, Bridge, Supabase Project 1 or Project 2 changes. No Supabase logs or saved queries created.
+- [ ] Verify GitHub Actions build and owner mobile screenshot. Deployment/build verification has not yet been performed.
