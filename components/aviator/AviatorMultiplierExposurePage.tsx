@@ -70,11 +70,11 @@ export default function AviatorMultiplierExposurePage() {
     {error&&<p className="aviator-exposure-error" role="alert">{error}</p>}<button type="submit" disabled={busy}>{busy?"VERIFYING…":"UNLOCK MULTIPLIER"}</button>
    </form><button className="aviator-exposure-back" type="button" onClick={()=>{setStage1Token("");setPassword("");setPin1("");setPin2("");setStep("stage1");setError("");}}>Back to first stage</button>
   </>}
-  {step==="result"&&<><div className="aviator-exposure-session"><span>SESSION REMAINING</span><strong>{formatTime(remaining)}</strong></div>
-   <h1 className="aviator-exposure-next-title">Next Round</h1>
+  {step==="result"&&<><div className="aviator-exposure-session"><span>SESSION REMAINING</span><span className="aviator-exposure-countdown">{formatTime(remaining)}</span></div>
+   <div className="aviator-exposure-next-title" role="heading" aria-level={1}>Next Round</div>
    {busy&&<p className="aviator-exposure-subtitle">Reading prepared round…</p>}
-   {!busy&&round?.prepared&&<div className="aviator-exposure-result"><span>ROUND #{round.round_no}</span><div className="aviator-exposure-multiplier-ring"><strong>{String(round.multiplier)}<small>x</small></strong></div><em>PREPARED · WAITING</em></div>}
-   {!busy&&round&&!round.prepared&&<div className="aviator-exposure-not-ready"><strong>Next round not prepared</strong><span>Waiting for an eligible prepared round.</span></div>}
+   {!busy&&round?.prepared&&<div className="aviator-exposure-result"><span>ROUND #{round.round_no}</span><div className="aviator-exposure-multiplier-ring"><span className="aviator-exposure-multiplier-value">{String(round.multiplier)}<small>x</small></span></div><em>PREPARED · WAITING</em></div>}
+   {!busy&&round&&!round.prepared&&<div className="aviator-exposure-not-ready"><span className="aviator-exposure-not-ready-title">Next round not prepared</span><span>Waiting for an eligible prepared round.</span></div>}
    {error&&<p className="aviator-exposure-error" role="alert">{error}</p>}
    <button type="button" onClick={()=>void refreshRound()} disabled={busy}>{busy?"CHECKING…":"REFRESH ROUND"}</button>
 
