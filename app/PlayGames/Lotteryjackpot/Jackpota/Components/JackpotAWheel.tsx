@@ -48,8 +48,9 @@ export default function JackpotAWheel({segments,rotation,spinning,onTransitionEn
     <div className="jackpot-a-wheel-rotor" style={{transform:`rotate(${rotation}deg)`,transitionDuration:spinning?durationMs+'ms':'0ms'}} onTransitionEnd={onTransitionEnd}>
       <svg viewBox="0 0 500 500" role="img" aria-label="21 segment Jackpot A prize wheel">
         <defs>
-          <linearGradient id="ja-rim-red" x1="0" x2="0" y1="0" y2="1"><stop stopColor="#fff0ce"/><stop offset=".08" stopColor="#ffb95a"/><stop offset=".2" stopColor="#a81718"/><stop offset=".43" stopColor="#3a080d"/><stop offset=".63" stopColor="#8d1118"/><stop offset=".82" stopColor="#f04a32"/><stop offset="1" stopColor="#26050a"/></linearGradient>
-          <linearGradient id="ja-rim-gold" x1="0" x2="1" y1="0" y2="1"><stop stopColor="#fffde8"/><stop offset=".12" stopColor="#fff0a0"/><stop offset=".26" stopColor="#c88727"/><stop offset=".43" stopColor="#fff4c0"/><stop offset=".6" stopColor="#8b4b12"/><stop offset=".78" stopColor="#f6c45b"/><stop offset=".92" stopColor="#fff8d8"/><stop offset="1" stopColor="#8a4a13"/></linearGradient>
+          <linearGradient id="ja-neon-edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ff3bba"/><stop offset=".28" stopColor="#ff4bd8"/><stop offset=".52" stopColor="#ffd84b"/><stop offset=".76" stopColor="#35d9ff"/><stop offset="1" stopColor="#b64cff"/></linearGradient>
+          <linearGradient id="ja-black-bezel" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#292a30"/><stop offset=".2" stopColor="#08090d"/><stop offset=".52" stopColor="#020307"/><stop offset=".78" stopColor="#111218"/><stop offset="1" stopColor="#333039"/></linearGradient>
+          <linearGradient id="ja-inner-neon" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#ff5bd2"/><stop offset=".34" stopColor="#f5a6ff"/><stop offset=".62" stopColor="#4ce8ff"/><stop offset="1" stopColor="#ffcb50"/></linearGradient>
           <linearGradient id="ja-titanium" x1="0" x2="0" y1="0" y2="1"><stop stopColor="#fff6df"/><stop offset=".07" stopColor="#77727a"/><stop offset=".18" stopColor="#24232b"/><stop offset=".38" stopColor="#090a10"/><stop offset=".55" stopColor="#4b4140"/><stop offset=".72" stopColor="#15141b"/><stop offset=".9" stopColor="#8d7770"/><stop offset="1" stopColor="#fff0c2"/></linearGradient>
           <linearGradient id="ja-hub-shell" x1="0" x2="1" y1="0" y2="1"><stop stopColor="#fffde2"/><stop offset=".13" stopColor="#c88a2b"/><stop offset=".28" stopColor="#4a220e"/><stop offset=".5" stopColor="#f8d36a"/><stop offset=".72" stopColor="#6d320d"/><stop offset=".88" stopColor="#f4bd42"/><stop offset="1" stopColor="#fff4b4"/></linearGradient>
           <radialGradient id="ja-hub"><stop offset="0" stopColor="#fffef0"/><stop offset=".16" stopColor="#fff3a1"/><stop offset=".34" stopColor="#ffc52c"/><stop offset=".55" stopColor="#ed8a08"/><stop offset=".72" stopColor="#9d3f08"/><stop offset=".83" stopColor="#f9c94c"/><stop offset=".94" stopColor="#6b2a08"/><stop offset="1" stopColor="#fff4b1"/></radialGradient>
@@ -62,21 +63,16 @@ export default function JackpotAWheel({segments,rotation,spinning,onTransitionEn
           <filter id="ja-bulb-glow" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
           <filter id="ja-prize-shadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.5" result="blur"/><feOffset dy="2" result="offset"/><feComponentTransfer><feFuncA type="linear" slope=".65"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
         </defs>
-        {/* Modern precision-machined 3D bezel: titanium shell, champagne-gold bevel and inset LED race */}
-        <circle cx="250" cy="250" r="248" fill="#050409" stroke="#fff0bd" strokeWidth="1.8"/>
-        <circle cx="250" cy="250" r="243" fill="url(#ja-titanium)" stroke="#17131a" strokeWidth="5"/>
-        <circle cx="250" cy="250" r="236" fill="none" stroke="#08070c" strokeWidth="8"/>
-        <circle cx="250" cy="250" r="231" fill="url(#ja-rim-red)" stroke="url(#ja-rim-gold)" strokeWidth="5"/>
-        <circle cx="250" cy="250" r="225" fill="none" stroke="#2b080c" strokeWidth="5"/>
-        <circle cx="250" cy="250" r="221" fill="none" stroke="#fff0b1" strokeWidth="2.4" opacity=".95"/>
-        <circle cx="250" cy="250" r="217" fill="none" stroke="#a75b1b" strokeWidth="2"/>
-        <circle cx="250" cy="250" r="212" fill="#25070c" stroke="#f7d47c" strokeWidth="3"/>
-        <circle cx="250" cy="250" r="207" fill="#790c15" stroke="#2a080c" strokeWidth="3"/>
-        <circle cx="250" cy="250" r="203.5" fill="none" stroke="#fff4c5" strokeWidth="1.4" opacity=".86"/>
-        <circle cx="250" cy="250" r="244" fill="none" stroke="#fff" strokeWidth="1.2" opacity=".58"/>
-        <path d="M78 169 A202 202 0 0 1 422 169" fill="none" stroke="#fff7df" strokeWidth="2.2" opacity=".62"/>
-        <path d="M91 332 A177 177 0 0 0 409 332" fill="none" stroke="#ffb85d" strokeWidth="2" opacity=".35"/>
-        {segments.map((segment,index)=>{
+        {/* Minimal modern black bezel matching the supplied neon-edged reference */}
+        <circle cx="250" cy="250" r="248" fill="#050508" stroke="url(#ja-neon-edge)" strokeWidth="3.2"/>
+        <circle cx="250" cy="250" r="244.5" fill="url(#ja-black-bezel)" stroke="#090a0f" strokeWidth="1.8"/>
+        <circle cx="250" cy="250" r="228" fill="none" stroke="#000" strokeWidth="2.5" opacity=".95"/>
+        <circle cx="250" cy="250" r="224.5" fill="none" stroke="#41414b" strokeWidth="1.1" opacity=".7"/>
+        <circle cx="250" cy="250" r="211.5" fill="none" stroke="#000" strokeWidth="2" opacity=".95"/>
+        <circle cx="250" cy="250" r="207.5" fill="none" stroke="url(#ja-inner-neon)" strokeWidth="3.2"/>
+        <circle cx="250" cy="250" r="204.5" fill="none" stroke="#fff" strokeWidth=".8" opacity=".62"/>
+        <path d="M78 169 A202 202 0 0 1 422 169" fill="none" stroke="#fff" strokeWidth="1.2" opacity=".13"/>
+                {segments.map((segment,index)=>{
           const start=-90-angle/2+index*angle,end=start+angle,mid=(start+end)/2;
           const selected=selectedSegments.includes(segment.index),pos=polar(145,mid);
           const label=segment.prize_bdt===0?'৳0':'৳'+Number(segment.prize_bdt).toLocaleString('en-US');
@@ -106,10 +102,6 @@ export default function JackpotAWheel({segments,rotation,spinning,onTransitionEn
         <ellipse cx="238" cy="235" rx="14" ry="7" fill="#fff" opacity=".62" transform="rotate(-32 238 235)"/>
         <ellipse cx="264" cy="265" rx="10" ry="4" fill="#6a2700" opacity=".22" transform="rotate(-32 264 265)"/>
         <circle cx="250" cy="250" r="48" fill="none" stroke="#fff7d4" strokeWidth="1.4" opacity=".72"/>
-        {/* Gold studs on the inner rim */}
-        {Array.from({length:21},(_,i)=>{const p=polar(211,-90+i*360/21);return <circle key={i} cx={p.x} cy={p.y} r="2.4" fill="#fff18a" stroke="#8d4500" strokeWidth="1"/>;})}
-        {/* Large illuminated bulbs around the red bezel */}
-        {Array.from({length:28},(_,i)=>{const p=polar(234,-90+i*360/28);return <g key={i} className="ja-wheel-bulb" filter="url(#ja-bulb-glow)"><circle cx={p.x} cy={p.y} r="11.2" fill="#09090e" stroke="url(#ja-rim-gold)" strokeWidth="1.7"/><circle cx={p.x} cy={p.y} r="8.5" fill="#24120c" stroke="#6b3a14" strokeWidth="1.2"/><circle cx={p.x} cy={p.y} r="6.1" fill="url(#ja-led-lens)"/><circle cx={p.x-1.8} cy={p.y-2.1} r="2.1" fill="#fff" opacity=".96"/></g>;})}
       </svg>
     </div>
     {/* Fixed top pointer and illuminated crown bulb */}
