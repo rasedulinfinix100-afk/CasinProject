@@ -267,3 +267,11 @@ html:has(.jackpot-a-page),body:has(.jackpot-a-page){height:100%;overflow:hidden}
 .jackpot-a-wheel-rotor{
  filter:drop-shadow(0 8px 10px rgba(0,0,0,.82)) drop-shadow(0 0 10px rgba(60,220,255,.13));
 }
+
+/* Use the supplied main background reference image; preserve every existing color token and component style. */
+.jackpot-a-main{
+ background-image:url('/CasinProject/images/jackpot-a/main-background.webp');
+ background-size:cover;
+ background-position:center center;
+ background-repeat:no-repeat;
+}
