@@ -2287,3 +2287,43 @@ Copy this block into the Work Log for each meaningful work batch:
 - Deploy log shows GitHub created the deployment for commit `7c28699796146714e59b6773182b7eef38edfdef`, then returned `Deployment failed, try again later` during status polling. The same deploy-only retry returned the same response.
 - This points to a GitHub Pages deployment-service/status failure rather than TypeScript, Next.js build, or artifact creation. Official GitHub status currently reports Pages operational; transient/repository deployment-state failure remains possible.
 - [ ] Trigger a clean workflow run (fresh artifact; avoid reusing the same artifact) and verify deploy. Keep game and financial logic untouched.
+
+
+## Owner discussion — transparent Virtual/Demo Activity design (2026-12-14; planning only)
+
+### Owner's requested behavior
+- The owner wants an always-available activity experience associated with each live Aviator round, rather than a repeated/fixed participant count or identical bet pattern on every round.
+- The owner described example crowd sizes ranging above 2,000 in some rounds and around 500+ in others, with gradual increases/decreases across consecutive rounds (for example, a high-count round should not abruptly fall to half in the next round). These figures are examples of the requested variation, not approved production values or real-player counts.
+- The owner wants individual simulated participants to have different virtual cash-out multipliers and some simulated participants to finish with a virtual loss, following the round lifecycle. The simulator must never influence the server-generated crash multiplier or actual game outcome.
+- The owner asked whether this activity can appear in the marked ALL BETS / summary area and whether each demo participant can have an avatar.
+
+### Verified existing structure and constraints
+- Project 2 is `CasinProject-Gaming` (`tvmzoquucfxtqddmftid`). Existing deployed functions observed during read-only review: `aviator-engine` v14, `aviator-player-api` v14, `aviator-admin-control` v11, and Universal Gaming Bridge v12.
+- `aviator-player-api` already has the authenticated, read-only `public-round-bets` action. It validates a round UUID, reads only `aviator_bets` for a round in `waiting` or `flying`, and returns real-bet rows plus distinct real-player count, players with active bets, and cashout payout total. It does not create or modify bets or wallet operations.
+- The current `public-round-bets` action requires an authenticated player token; unauthenticated visitors cannot currently use this action directly.
+- Current real ALL BETS avatar values are deterministic gallery placeholders derived from player identifiers. They are not each player's selected profile avatar: the existing avatar selection is localStorage-only and has no server-side source.
+- The current Admin Control settings do not include a Demo/Virtual Activity control.
+- The detailed roadmap's logging/storage minimization rule remains mandatory: no unnecessary log queries, polling, telemetry, analytics tables, persistent diagnostic records, or duplicate event storage.
+
+### Safe product boundary — mandatory
+- Any simulated participant, simulated bet, simulated cash-out, simulated loss, count, stake, win or avatar must be clearly and persistently identified as **DEMO / VIRTUAL**. It must not be represented as a real customer, real wager, real wallet balance, real payout, or real social proof.
+- Do not combine virtual participants or virtual amounts into the real ALL BETS player count, NOT CASHED OUT count, TOTAL CASH OUT, real bet rows, TOP ranking, wallet, transaction history, turnover, bonus, or any financial/reporting calculation.
+- Preferred presentation is a separately labelled **DEMO ACTIVITY** view/section adjacent to (not merged into) the real ALL BETS feed. If a shared visual region is later approved, real and virtual data must remain visibly and structurally segregated with persistent labels and separate totals.
+- Demo avatars may use a controlled set of generated/preset illustrations, but every row and avatar group must carry a clear DEMO/VIRTUAL marker. Never imply that a demo avatar belongs to a real registered account.
+- Virtual activity must use an isolated simulator/data path and must never insert into `aviator_bets`, call bet debit/refund/settlement APIs, create Bridge sessions, touch Project 1, or trigger any wallet/ledger/turnover operation.
+- The simulator must consume the authoritative current round ID and phase as read-only inputs. It must stop accepting new virtual entries when betting closes, finish/close its virtual entries on that same round's authoritative crash/cash-out lifecycle, then bind new activity to the next round ID. It must never create or alter a round or set/steer its crash multiplier.
+
+### Proposed round-to-round variation (not implemented)
+- If the owner later authorizes implementation, virtual activity volume may vary within admin-defined, explicitly demo-only bounds and use a gradual bounded transition between consecutive rounds rather than an abrupt fixed reset (e.g. a large example count must not automatically halve on the next round).
+- The exact count range, maximum per-round change, timing, virtual stake distribution, and simulation cadence are not yet specified or approved. Do not assume the owner's illustrative 500+/2,000+ figures are final settings.
+- Per-virtual-player outcomes may differ within the actual round lifecycle: virtual cash-outs can occur at different displayed multipliers before the authoritative crash; remaining virtual entries can be marked virtual losses at crash. These are demo outcomes only and cannot change the actual round or be mixed into real results.
+- The simulator should be event/round driven and bounded; avoid per-frame writes, high-frequency polling, verbose logs, and unnecessary persistent records. Prefer deriving/transiently serving demo activity from compact round-scoped state where technically appropriate; persistence/schema design requires a separate review and owner approval.
+
+### Admin control concept (not implemented)
+- A future isolated Admin Control section may expose Demo Activity enable/disable, round participation bounds, gradual count-change limits, virtual stake bands, and simulation behavior. Every control must be permission-checked and explicitly labelled as virtual activity.
+- Default state, retention, reset behavior, and whether the control applies globally or by round remain undecided.
+
+### Authorization and implementation status
+- **Planning/documentation only.** This entry records the owner's questions and the safe proposed architecture; it does not authorize code, UI, SQL/migrations, database objects, Edge Function changes/deployments, Bridge changes, wallet changes, or GitHub frontend implementation.
+- No implementation has been started. No Supabase data query, log query, diagnostic storage, or database write was performed for this planning entry.
+- Before implementation, obtain the owner's explicit approval of the separated DEMO ACTIVITY presentation, count-variation rules, avatar treatment, Admin controls, and exact scope. Keep Project 1 and all existing real-money logic untouched.
