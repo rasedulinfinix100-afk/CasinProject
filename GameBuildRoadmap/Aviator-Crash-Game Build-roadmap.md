@@ -2355,3 +2355,12 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Read-only verification confirmed the config row is present and disabled; existing Engine v14, Player API v14, Admin Control v11 and Universal Bridge v12 are unchanged.
 - [ ] Signed-in admin session test of ON/OFF persistence and latest Pages build/deploy verification remain.
 - **No-touch boundary:** Project 1 and existing wallet/real bet/settlement/Bridge functions remain untouched. No virtual-player rows or unnecessary logs are stored.
+
+
+## Virtual ALL BETS visual parity correction (2026-12-14)
+- [x] Owner supplied a side-by-side reference and identified the purple virtual cards as inconsistent with the real ALL BETS design.
+- [x] Removed purple row backgrounds, borders, avatar accents and multiplier backgrounds from virtual rows.
+- [x] Virtual rows now inherit the same grid, typography, avatar sizing, dark not-cashed-out row and green cashed-out row palette as real rows. The visible `VIRTUAL GiD` prefix remains.
+- [x] Virtual divider and summary changed to neutral dark styling to match the reference feed rather than a purple card treatment.
+- [ ] Confirm mobile screenshot parity after the next GitHub Pages deployment.
+- No Edge Function, database, wallet, real bet or settlement changes were made for this CSS-only correction.
