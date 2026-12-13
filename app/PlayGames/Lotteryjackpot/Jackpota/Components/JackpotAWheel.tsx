@@ -7,6 +7,7 @@ type Props = {
   rotation: number;
   spinning: boolean;
   onTransitionEnd: () => void;
+  durationMs: number;
 };
 
 const CX = 250;
@@ -23,13 +24,13 @@ const sectorPath = (start: number, end: number) => {
   return `M ${CX} ${CY} L ${a.x} ${a.y} A ${R} ${R} 0 0 1 ${b.x} ${b.y} Z`;
 };
 
-export default function JackpotAWheel({ segments, rotation, spinning, onTransitionEnd }: Props) {
+export default function JackpotAWheel({ segments, rotation, spinning, onTransitionEnd, durationMs }: Props) {
   return (
     <div className="jackpot-a-wheel-shell">
       <div className="jackpot-a-pointer" aria-hidden="true" />
       <div
         className={`jackpot-a-wheel ${spinning ? 'is-spinning' : ''}`}
-        style={{ transform: `rotate(${rotation}deg)`, transitionDuration: spinning ? '7.2s' : '0ms' }}
+        style={{ transform: `rotate(${rotation}deg)`, transitionDuration: spinning ? durationMs + 'ms' : '0ms' }}
         onTransitionEnd={onTransitionEnd}
       >
         <svg viewBox="0 0 500 500" role="img" aria-label="17 segment prize wheel">
