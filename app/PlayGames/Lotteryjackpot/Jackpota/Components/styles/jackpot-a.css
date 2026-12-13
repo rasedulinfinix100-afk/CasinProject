@@ -54,3 +54,31 @@ html:has(.jackpot-a-page),body:has(.jackpot-a-page){height:100%;overflow:hidden}
 .jackpot-a-wheel-stand{z-index:1}
 @media(max-height:700px){.jackpot-a-reference-shell{width:min(84vw,calc((100svh - 205px)*.862),450px)}.jackpot-a-fixed-pointer{width:18%;height:22%;top:-1.5%}}
 @media(min-width:700px){.jackpot-a-reference-shell{width:min(64vh,540px)}}
+
+/* Reference stage lighting and compact wheel label readability */
+.jackpot-a-page:before{
+ background:
+  radial-gradient(ellipse 62% 18% at 50% 79%,#075dff55 0%,#0642b733 35%,transparent 75%),
+  radial-gradient(ellipse 45% 45% at 50% 55%,#061d55 0%,#020817 76%),
+  linear-gradient(180deg,#020713 0%,#03112b 55%,#020817 100%);
+}
+.jackpot-a-page:after{
+ background-image:
+  radial-gradient(circle at 16% 9%,#d9edff 0 1px,transparent 2px),
+  radial-gradient(circle at 72% 5%,#168cff 0 2px,transparent 3px),
+  radial-gradient(circle at 87% 22%,#168cff 0 1px,transparent 2px),
+  radial-gradient(circle at 25% 34%,#fff 0 1px,transparent 2px),
+  radial-gradient(circle at 80% 48%,#147cff 0 2px,transparent 3px),
+  radial-gradient(circle at 10% 71%,#167dff 0 1px,transparent 2px),
+  radial-gradient(circle at 65% 81%,#fff 0 1px,transparent 2px),
+  radial-gradient(ellipse 43% 2% at 50% 81%,#00aaffaa 0%,transparent 75%);
+ opacity:.82;
+}
+.jackpot-a-reference-shell{isolation:isolate}
+.jackpot-a-wheel-rotor svg{overflow:visible}
+.jackpot-a-fixed-pointer{pointer-events:none}
+.jackpot-a-wheel-rotor g[role="button"]:focus-visible{outline:none;filter:drop-shadow(0 0 5px #fff4a0)}
+@media(max-width:380px){
+ .jackpot-a-reference-shell{width:min(89vw,calc((100svh - 218px)*.862),420px)}
+ .jackpot-a-image-actions{gap:6px}
+}
