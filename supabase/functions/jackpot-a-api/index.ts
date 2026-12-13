@@ -2,7 +2,6 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const P1_URL = "https://fvoufgrczbtjryguyekk.supabase.co";
-const P1_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ2b3VmZ3JjemJ0anJ5Z3V5ZWtrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3Mjg5MDIsImV4cCI6MjExMjMwNDkwMn0.OCiTdDtEmVpmDxiaadFCqxJCl_d6GR6jY7a46s76EGU";
 const P2_URL = Deno.env.get("SUPABASE_URL") ?? "";
 const P2_ANON = Deno.env.get("SUPABASE_ANON_KEY") ?? "";
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
@@ -10,7 +9,7 @@ const BRIDGE_URL = P2_URL + "/functions/v1/universal-gaming-bridge";
 const BALANCE_URL = P1_URL + "/functions/v1/game-wallet-player-balance";
 const cors = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info",
+  "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info, x-p1-apikey",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Content-Type": "application/json",
   "Cache-Control": "no-store",
@@ -50,9 +49,9 @@ async function decryptToken(ciphertext:string,ivText:string) {
   const clear=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(ivText)},await encryptionKey(),unb64(ciphertext));
   return decoder.decode(clear);
 }
-async function authenticatePlayer(token:string) {
+async function authenticatePlayer(token:string,p1Anon:string) {
   if(!token || token.length<40 || token.length>8192) return null;
-  const auth=createClient(P1_URL,P1_ANON,{auth:{persistSession:false,autoRefreshToken:false}});
+  const auth=createClient(P1_URL,p1Anon,{auth:{persistSession:false,autoRefreshToken:false}});
   const {data,error}=await auth.auth.getUser(token);
   return error||!data.user?null:data.user;
 }
@@ -77,8 +76,8 @@ async function playerSession(token:string,gameKey:string) {
 async function closeSession(gameKey:string,token:string) {
   try { await bridgeCall("close_session",gameKey,token,{}); } catch { /* TTL remains the bounded fallback. */ }
 }
-async function profileBalance(token:string) {
-  const response=await fetch(BALANCE_URL,{method:"POST",headers:{"Content-Type":"application/json",apikey:P1_ANON,Authorization:"Bearer "+token},body:"{}",cache:"no-store"});
+async function profileBalance(token:string,p1Anon:string) {
+  const response=await fetch(BALANCE_URL,{method:"POST",headers:{"Content-Type":"application/json",apikey:p1Anon,Authorization:"Bearer "+token},body:"{}",cache:"no-store"});
   const data=await response.json().catch(()=>({error:"BALANCE_RESPONSE_INVALID"}));
   if(!response.ok) throw Object.assign(new Error(String(data?.error??"WALLET_BALANCE_UNAVAILABLE")),{status:response.status});
   return data;
@@ -181,7 +180,7 @@ Deno.serve(async(req:Request)=>{
   if(!user) return reply({error:"SIGN_IN_REQUIRED"},401);
   const action=String(body.action??"");
   try {
-    if(action==="balance") return reply(await profileBalance(token));
+    if(action==="balance") return reply(await profileBalance(token,p1Anon));
     const game=await loadGame();
     const settings=game.settings;
     if(action==="config") return reply({registration_status:game.registrationStatus,settings:{
@@ -206,7 +205,7 @@ Deno.serve(async(req:Request)=>{
       if(data.status!=="settled"&&data.status!=="failed") {
         const secrets=await getSecrets();
         const recovered=await reconcileSpin(data,secrets.game_api_key);
-        const balance=await profileBalance(token);
+        const balance=await profileBalance(token,p1Anon);
         return reply({spin:publicSpin(recovered.row??recovered),balance_after:recovered.balance_after??balance.balance});
       }
       return reply({spin:publicSpin(data)});
