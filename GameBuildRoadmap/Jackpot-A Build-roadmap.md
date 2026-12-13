@@ -154,3 +154,9 @@
 - [x] Refine the dark navy/blue starfield stage lighting in CSS.
 - [ ] Verify label legibility and tap-target alignment on the deployed Android page after the next successful Actions run.
 - [ ] Owner-supplied PNG binaries have not yet been committed to public assets; the page continues using the existing SVG button artwork and CSS/SVG wheel illustration. Do not claim PNG assets are live.
+## Jackpot A — Premium metallic rim and pedestal refinement (2026-12-13)
+
+- [x] Deepen the outer red bezel with additional dark undercut, polished gold/chrome pinstripes and specular highlight rings.
+- [x] Rework the red pedestal with layered shadow, sculpted support, reflective glass-like highlight and multi-tone gold edging.
+- [x] Strengthen wheel/stand contact shadow and blue stage bounce light for greater depth on mobile.
+- [ ] Verify the visual result on Android after Actions deployment; the supplied screenshot is the pre-change baseline.
