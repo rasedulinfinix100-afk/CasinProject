@@ -3771,3 +3771,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Added high-specificity component-scoped styles so generic tutorial/global CSS cannot override the intended palette and sizing.
 - [x] No game functions, bet/cashout/wallet/round logic, API, SQL, database, Edge Function, Bridge, Supabase Project 1 or Project 2 changed.
 - [ ] Verify GitHub Pages deployment and owner Android screenshot after cache refresh.
+
+
+## Aviator Provably Fair Settings — display-only UI (2026-12-13)
+
+- [x] Added dedicated `AviatorProvablyFairSettings.tsx` and scoped CSS matching the supplied dark Provably Fair reference.
+- [x] Connected the menu to existing current-round and revealed-last-round proof data; copy controls and the existing last-round verification action are retained.
+- [x] Display-only scope: no Player seed preference, manual seed input, seed-change action, or per-player seed logic.
+- [x] No game logic, API, database, SQL, Edge Function, Bridge, Supabase Project 1 or Project 2 changes; no Supabase logs or saved queries created.
+- [ ] Confirm GitHub Pages build/deployment and owner mobile visual review.
