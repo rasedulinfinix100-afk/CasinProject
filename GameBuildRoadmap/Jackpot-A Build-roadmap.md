@@ -241,3 +241,12 @@
 - [ ] Verify balance/total bet alignment and button usability on Android Chrome at narrow viewport widths.
 - [ ] Confirm GitHub Actions build and GitHub Pages deployment.
 - Files: app/PlayGames/Lotteryjackpot/Jackpota/Components/JackpotABottomBar.tsx, JackpotAGame.tsx and Components/styles/jackpot-a.css.
+
+
+## Separate Jackpot A action dock above the bottom bar (2026-12-13)
+
+- [x] Move Undo, Spin and Double (×2) out of the wallet bottom bar into a separate action dock directly above it.
+- [x] Keep the slim, full-width, wheel-color-grade bottom bar limited to Balance and Total Bet / selected-row count.
+- [x] Preserve all three button handlers, disabled states, button artwork and existing bet/spin behavior.
+- [ ] Verify the visual gap, dock placement and tap targets on Android Chrome at narrow viewport widths.
+- No API, wallet, game outcome, database, Project 1, Project 2 or Universal Bridge changes.
