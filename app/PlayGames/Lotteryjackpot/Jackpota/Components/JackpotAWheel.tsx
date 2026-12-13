@@ -25,8 +25,9 @@ export default function JackpotAWheel({segments,rotation,spinning,onTransitionEn
         <radialGradient id="ja-stand-glow"><stop stopColor="#075bff" stopOpacity=".34"/><stop offset="1" stopColor="#020817" stopOpacity="0"/></radialGradient>
         <filter id="ja-stand-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
       </defs>
-      <ellipse cx="250" cy="532" rx="225" ry="42" fill="#00102c" opacity=".95" filter="url(#ja-stand-shadow)"/>
-      <ellipse cx="250" cy="520" rx="220" ry="35" fill="#005bff" opacity=".16" filter="url(#ja-stand-shadow)"/>
+      <ellipse cx="250" cy="535" rx="232" ry="39" fill="#090205" opacity=".98" filter="url(#ja-stand-shadow)"/>
+      <ellipse cx="250" cy="528" rx="205" ry="18" fill="#ff9b19" opacity=".12" filter="url(#ja-stand-shadow)"/>
+      <ellipse cx="250" cy="520" rx="218" ry="28" fill="#ff4b18" opacity=".12" filter="url(#ja-stand-shadow)"/>
       <circle cx="250" cy="270" r="310" fill="url(#ja-stand-glow)"/>
       <path d="M104 499 L158 382 Q250 342 342 382 L396 499 Z" fill="#4b0008" stroke="#ffdf45" strokeWidth="10"/>
       <path d="M112 492 L163 390 Q250 352 337 390 L388 492 Z" fill="url(#ja-stand-red)" stroke="url(#ja-stand-gold)" strokeWidth="7"/>
@@ -51,6 +52,9 @@ export default function JackpotAWheel({segments,rotation,spinning,onTransitionEn
           <linearGradient id="ja-rim-gold" x1="0" x2="0" y1="0" y2="1"><stop stopColor="#fff9b0"/><stop offset=".22" stopColor="#ffdf4a"/><stop offset=".5" stopColor="#b66b09"/><stop offset=".78" stopColor="#fff080"/><stop offset="1" stopColor="#9a4b00"/></linearGradient>
           <radialGradient id="ja-hub"><stop stopColor="#fff9b5"/><stop offset=".28" stopColor="#ffe34d"/><stop offset=".57" stopColor="#f7a900"/><stop offset=".78" stopColor="#a95000"/><stop offset=".9" stopColor="#ffdd39"/><stop offset="1" stopColor="#fff4a1"/></radialGradient>
           <radialGradient id="ja-bulb"><stop stopColor="#fff"/><stop offset=".38" stopColor="#fffed0"/><stop offset=".72" stopColor="#ffd43b"/><stop offset="1" stopColor="#e87900"/></radialGradient>
+          <radialGradient id="ja-face-light" cx="42%" cy="34%" r="76%"><stop stopColor="#fff8d7" stopOpacity=".24"/><stop offset=".42" stopColor="#ffb52b" stopOpacity=".06"/><stop offset=".82" stopColor="#29000a" stopOpacity=".13"/><stop offset="1" stopColor="#120006" stopOpacity=".36"/></radialGradient>
+          <linearGradient id="ja-face-sheen" x1="0" x2="1" y1="0" y2="1"><stop stopColor="#fff" stopOpacity=".26"/><stop offset=".34" stopColor="#fff" stopOpacity=".04"/><stop offset=".62" stopColor="#fff" stopOpacity="0"/><stop offset="1" stopColor="#3d0000" stopOpacity=".18"/></linearGradient>
+          <linearGradient id="ja-rim-specular" x1="0" x2="0" y1="0" y2="1"><stop stopColor="#fffbd0" stopOpacity=".95"/><stop offset=".13" stopColor="#fff1a0" stopOpacity=".16"/><stop offset=".45" stopColor="#4d0008" stopOpacity=".2"/><stop offset=".8" stopColor="#ffad23" stopOpacity=".3"/><stop offset="1" stopColor="#fff8b0" stopOpacity=".85"/></linearGradient>
           <filter id="ja-bulb-glow" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
           <filter id="ja-prize-shadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.5" result="blur"/><feOffset dy="2" result="offset"/><feComponentTransfer><feFuncA type="linear" slope=".65"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
         </defs>
@@ -82,6 +86,11 @@ export default function JackpotAWheel({segments,rotation,spinning,onTransitionEn
             <text x={pos.x} y={pos.y} fill={isZero?'#080808':'#fff000'} fontSize={segment.prize_bdt>=1000?18:segment.prize_bdt>=100?19:20} fontWeight="1000" textAnchor="middle" dominantBaseline="middle" stroke={isZero?'#fff':'#4b2100'} strokeWidth={isZero?'.7':'1.1'} paintOrder="stroke" filter="url(#ja-prize-shadow)" transform={`rotate(${mid+180} ${pos.x} ${pos.y})`}>{label}</text>
           </g>;
         })}
+        {/* Integrated face lighting: soft center reflection and edge falloff */}
+        <circle cx="250" cy="250" r="202" fill="url(#ja-face-light)" pointerEvents="none"/>
+        <path d="M82 175 Q250 45 418 175 Q380 93 250 82 Q120 93 82 175Z" fill="url(#ja-face-sheen)" opacity=".55" pointerEvents="none"/>
+        <circle cx="250" cy="250" r="240" fill="none" stroke="url(#ja-rim-specular)" strokeWidth="8" opacity=".72" pointerEvents="none"/>
+        <circle cx="250" cy="250" r="224" fill="none" stroke="#fff6bb" strokeWidth="1.1" opacity=".5" pointerEvents="none"/>
         {/* Inner hub, glossy gold metal */}
         <circle cx="250" cy="250" r="38" fill="#7d3100" opacity=".7"/>
         <circle cx="250" cy="250" r="36" fill="url(#ja-hub)" stroke="#fff7a0" strokeWidth="3"/>
