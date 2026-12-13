@@ -1,6 +1,6 @@
 'use client';
 
-export type JackpotSegment = { index: number; prize_bdt: number; probability_bps: number };
+export type JackpotSegment = { index: number; prize_bdt: number; probability_bps: number; min_bet_bdt:number; max_bet_bdt:number };
 
 type Props = {
   segments: JackpotSegment[];
@@ -16,7 +16,6 @@ type Props = {
 const CX = 250;
 const CY = 250;
 const R = 224;
-const angle = 360 / 17;
 const polar = (radius: number, degrees: number) => {
   const rad = degrees * Math.PI / 180;
   return { x: CX + radius * Math.cos(rad), y: CY + radius * Math.sin(rad) };
@@ -37,7 +36,7 @@ export default function JackpotAWheel({ segments, rotation, spinning, onTransiti
         style={{ transform: `rotate(${rotation}deg)`, transitionDuration: spinning ? durationMs + 'ms' : '0ms' }}
         onTransitionEnd={onTransitionEnd}
       >
-        <svg viewBox="0 0 500 500" role="img" aria-label="17 segment prize wheel">
+        <svg viewBox="0 0 500 500" role="img" aria-label="21 segment prize wheel">
           <circle cx="250" cy="250" r="239" fill="#0b1220" stroke="#d9b45b" strokeWidth="7" />
           {segments.map((segment, index) => {
             const start = -90 + index * angle;
