@@ -203,3 +203,14 @@
 - [x] Added `public/images/jackpot-a/main-background.webp`, optimized from the owner's exact 430×855 background PNG.
 - [x] Restored the reference image on `.jackpot-a-main` with `background-size: cover`, centered, no-repeat.
 - [x] No existing color codes, component styling, wheel design, button assets, layout or game logic changed; only the main-stage background image reference was added.
+
+## Jackpot A — Bottom Bar, one-shot bootstrap and data-driven loader (2026-12-13)
+
+- [x] Bottom Bar summary layout: Balance left, Total Bet right; row-count shown with Total Bet; Bet Per Selected Row remains in its own compact input.
+- [x] Bottom Bar uses dark graphite surfaces and restrained cyan/magenta accents sampled from the existing black-neon wheel finish. Wheel SVG, sector colors, wheel border, stand, action button art, game rules and payout logic are unchanged.
+- [x] Add JackpotALoading.tsx: a smiling 3D-cartoon-inspired host presses a Spin button while the illustrated prize wheel rotates. CSS animation runs only while initialLoading is true; there is no fixed-duration timer or auto-dismiss.
+- [x] Add bootstrap to Project 2 jackpot-a-api v6. One authenticated request returns game settings, Project 1 wallet balance and the player's recent spin history; any unresolved spin is reconciled through the existing idempotent Bridge flow.
+- [x] Frontend stores the bootstrap payload under a user-specific sessionStorage key. Navigating away and re-entering in the same tab restores the payload without repeating the initial config/balance/history API calls.
+- [x] A force-bootstrap marker bypasses the cache after an interrupted spin; the pending request ID is passed to bootstrap so a just-settled result can be recovered after navigation/reload.
+- [x] Removed the additional history request after spin animation; the confirmed spin is inserted into local history and the balance/cache are updated from the server response.
+- [ ] Verify deployed build and run a signed-in, non-wager bootstrap read test; verify same-tab re-entry makes no new bootstrap call; verify pending-spin recovery and Android visual behavior. No wallet debit, credit or refund was executed.
