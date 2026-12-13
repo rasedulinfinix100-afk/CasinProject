@@ -18,9 +18,9 @@ export default function AviatorMultiplierExposurePage() {
  useEffect(()=>{let active=true; void (async()=>{
   const status=await aviatorExposureRequest({action:"page_status"});
   if(!active)return;
-  if(status.error){setStep("unavailable");return;}
+  if(status.status===404){setStep("unavailable");return;}
   const savedRaw=window.sessionStorage.getItem(EXPOSURE_SESSION_KEY);
-  if(!savedRaw){setStep("stage1");return;}
+  if(!savedRaw){setStep("stage1");if(status.error)setError("Secure access service is temporarily unavailable.");return;}
   let saved:{token:string;expiresAt:number};
   try{saved=JSON.parse(savedRaw);}catch{window.sessionStorage.removeItem(EXPOSURE_SESSION_KEY);setStep("stage1");return;}
   if(typeof saved.token!=="string"||!Number.isFinite(saved.expiresAt)||saved.expiresAt<=Date.now()){window.sessionStorage.removeItem(EXPOSURE_SESSION_KEY);setStep("stage1");return;}
@@ -38,8 +38,8 @@ export default function AviatorMultiplierExposurePage() {
  useEffect(()=>{if(!expiresAt)return; const tick=()=>{const s=Math.max(0,Math.ceil((expiresAt-Date.now())/1000));setRemaining(s);if(s<=0){window.sessionStorage.removeItem(EXPOSURE_SESSION_KEY);setAccessToken("");setStage1Token("");setRound(null);setExpiresAt(null);setStep("stage1");setError("Access session expired. Please complete both stages again.");}};tick();const timer=window.setInterval(tick,1000);return()=>window.clearInterval(timer);},[expiresAt]);
 
  const loadRound=useCallback(async(token:string)=>{setBusy(true);setError("");const r=await aviatorExposureRequest({action:"read_multiplier",access_token:token});
-  if(r.status===404){setStep("unavailable");setAccessToken("");setBusy(false);return;}
-  if(r.status===401){setAccessToken("");setExpiresAt(null);setStep("stage1");setError("Access expired. Please sign in again.");setBusy(false);return;}
+  if(r.status===404){window.sessionStorage.removeItem(EXPOSURE_SESSION_KEY);setStep("unavailable");setAccessToken("");setBusy(false);return;}
+  if(r.status===401){window.sessionStorage.removeItem(EXPOSURE_SESSION_KEY);setAccessToken("");setExpiresAt(null);setStep("stage1");setError("Access expired. Please sign in again.");setBusy(false);return;}
   if(r.error){setError(r.error.message);setBusy(false);return;}const expiry=Date.parse(String(r.data.session_expires_at||""));if(Number.isFinite(expiry)){setExpiresAt(expiry);setRemaining(Math.max(0,Math.ceil((expiry-Date.now())/1000)));}setRound(r.data as RoundState);setBusy(false);
  },[]);
  const submitStage1=async(e:FormEvent)=>{e.preventDefault();if(busy)return;setBusy(true);setError("");const r=await aviatorExposureRequest({action:"verify_stage1",username,password});
