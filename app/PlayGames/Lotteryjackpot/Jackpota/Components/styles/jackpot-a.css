@@ -2,3 +2,17 @@
 
 .jackpot-a-selected-rows{width:min(100%,470px);margin:8px 0 4px;padding:9px 11px;border:1px solid #29364b;border-radius:9px;background:#111b2b}.jackpot-a-selected-heading{display:flex;justify-content:space-between;align-items:center;color:#aab5c7;font-size:8px;letter-spacing:1.2px}.jackpot-a-selected-heading b{display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:#1f51ff;color:#fff;font-size:10px}.jackpot-a-selected-rows>p{margin:7px 0 0;color:#8291a5;font-size:9px;text-align:center}.jackpot-a-selected-rows>div:last-child{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}.jackpot-a-selected-rows>div:last-child span{padding:5px 7px;border:1px solid #526d9d;border-radius:6px;background:#172c4d;color:#e7f0ff;font-size:8px}.jackpot-a-total-bet{width:min(100%,700px);margin:0 auto 6px;padding:5px 10px;display:flex;justify-content:space-between;align-items:center;border:1px solid #34445d;border-radius:7px;background:#111b2b;color:#aab5c7;font-size:8px;letter-spacing:.8px}.jackpot-a-total-bet strong{color:#f2d17c;font-size:10px}
 @media(max-height:720px){.jackpot-a-selected-rows{margin:4px 0;padding:6px 9px}.jackpot-a-selected-rows>p{margin-top:4px}}
+
+/* Jackpot A reference-wheel visual layer */
+.jackpot-a-reference-shell{width:min(91vw,510px);aspect-ratio:500/580;position:relative;display:block;filter:drop-shadow(0 16px 22px #000b)}
+.jackpot-a-wheel-stand{position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:visible}
+.jackpot-a-wheel-rotor{position:absolute;top:0;left:0;width:100%;aspect-ratio:1;z-index:2;will-change:transform;transform-origin:50% 50%;transition-property:transform;transition-timing-function:cubic-bezier(.12,.08,.18,1)}
+.jackpot-a-wheel-rotor svg{display:block;width:100%;height:100%;overflow:visible}
+.jackpot-a-fixed-pointer{position:absolute;z-index:5;top:-2.4%;left:50%;transform:translateX(-50%);width:13%;height:18%;filter:drop-shadow(0 4px 3px #000b)}
+.jackpot-a-image-actions{grid-template-columns:1fr 1fr 1.15fr;gap:7px;align-items:center}
+.jackpot-a-image-button{padding:0;border:0;background:transparent;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;cursor:pointer;filter:drop-shadow(0 3px 5px #0009);transition:transform .12s ease,filter .12s ease}
+.jackpot-a-image-button img{display:block;width:100%;height:auto;max-height:60px;object-fit:contain}
+.jackpot-a-image-button:active:not(:disabled){transform:translateY(2px) scale(.98)}
+.jackpot-a-image-button:disabled{opacity:.42;filter:grayscale(.55) drop-shadow(0 2px 3px #0008);cursor:not-allowed}
+@media(max-height:720px){.jackpot-a-reference-shell{width:min(72vw,390px)}.jackpot-a-image-button img{max-height:48px}}
+@media(min-width:700px){.jackpot-a-reference-shell{width:min(65vw,510px)}}
