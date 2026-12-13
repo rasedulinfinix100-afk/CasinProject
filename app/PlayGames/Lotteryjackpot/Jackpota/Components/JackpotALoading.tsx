@@ -52,7 +52,6 @@ export default function JackpotALoading() {
       </div>
       <strong>PREPARING YOUR WHEEL</strong>
       <span>Loading your game data securely…</span>
-      <div className="jackpot-a-loading-track"><i/></div>
     </div>
   );
 }
