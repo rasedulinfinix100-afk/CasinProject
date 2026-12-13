@@ -3734,3 +3734,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Changed only Aviator frontend presentation/markup in `app/PlayGames/Aviator/Components/AviatorGame.tsx` and `app/PlayGames/Aviator/Components/styles/aviator.css`. The existing Game Limits menu selection and close behavior were reused.
 - [x] No game function, betting/cashout/wallet/round logic, API, Supabase Project 1, Supabase Project 2, database, Edge Function, Bridge, secret or configuration was changed.
 - [ ] Verify GitHub Actions static build/deployment and owner Android visual review.
+
+
+### Game Limits reference correction — 2026-12-13
+
+- [x] Owner supplied a live-device screenshot showing the first implementation was incorrect: it rendered as a full-screen page with an oversized gap, rather than the compact centered overlay card in the reference.
+- [x] Corrected the Game Limits CSS to use a dimmed backdrop and a compact centered-width modal card with the charcoal title bar, three tightly stacked rows, green value pills, rounded corners, and top-down entrance motion.
+- [x] Preserved the requested BDT amounts and existing menu/close interaction.
+- [x] CSS-only correction in `app/PlayGames/Aviator/Components/styles/aviator.css`; no game logic, financial logic, APIs, database, Supabase projects, SQL, Edge Functions, Bridge or secrets changed.
+- [ ] Await GitHub Actions build/deployment and owner confirmation from Android screenshot.
