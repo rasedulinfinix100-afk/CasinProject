@@ -3876,3 +3876,10 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Expand the wheel responsively within the mobile screen and preserve bottom controls.
 - [x] Add a subtle asynchronous LED-bulb breathing effect and hub specular highlight; audio remains deferred.
 - [ ] Confirm Android rendering after deployment and refine based on the owner's next screenshot.
+
+## Jackpot A — Corrective scene palette and 3D face lighting (2026-12-13)
+
+- [x] Change the full-screen stage from blue neon to black/deep-burgundy with warm red and gold lighting, coordinated with the wheel and pedestal.
+- [x] Add SVG radial face shading, glossy upper reflection, metallic rim specular bands and warm pedestal contact reflection.
+- [x] Replace blue stage/floor halos with amber/red ambient floor bounce and stronger contact shadows.
+- [ ] Await Android screenshot confirmation after deployment.
