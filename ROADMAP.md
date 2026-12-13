@@ -3976,3 +3976,11 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Replace the interim one-line payout toast with the full reference composition: left-side two-line confirmation and multiplier, central green Win BDT capsule with decorative stars, and right circular dismiss control.
 - [x] Add responsive mobile sizing and preserve existing notification trigger/timeout; close control dismisses only the toast.
 - [ ] Verify latest Pages deployment and owner mobile smoke test.
+
+
+## Aviator — selected profile avatar in My Bets history (2026-12-14)
+- [x] Reuse the existing Change Avatar selection from the same per-user local profile-avatar setting.
+- [x] Display the selected avatar beside each entry in the My Bets feed.
+- [x] Style cashed-out rows green, non-cashed-out rows dark, and multiplier values with result-band colors inspired by the supplied reference.
+- [x] Keep history API/data, bet/wallet/settlement behavior, avatar picker, and all other game logic unchanged; no SQL, Edge Function or database changes.
+- [ ] Verify mobile rendering after successful Pages deployment.
