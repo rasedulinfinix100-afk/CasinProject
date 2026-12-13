@@ -3825,5 +3825,6 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Add Project 2 `jackpot_a_spins`, service-role-only runtime-secret access, Admin config RPC and five additive migrations. Both registration records use one shared UUID/hash and remain disabled.
 - [x] Deploy Project 2 `jackpot-a-api` v3 and `jackpot-a-admin-control` v2. Existing Universal Gaming Bridge and existing Project 1 wallet functions remain unchanged.
 - [x] No wallet debit/credit or live spin was executed; the spin table and Jackpot A Bridge operation count remain zero.
-- [ ] Complete final GitHub Pages build/deployment, Android visual review, audio/PNG asset integration, and signed-in multi-row debit/payout/recovery conformance tests before activating either registration or Game ON.
+- [x] GitHub Actions Run #1840 completed the static export and Pages deployment for commit `8414d378bc7021ae00b6beea3a70c3dabedf0de5`; Jackpot A player and Admin route artifacts were verified.
+- [ ] Complete owner Android visual review, supplied audio/PNG asset integration, and signed-in multi-row debit/payout/recovery conformance tests before activating either registration or Game ON.
 - [ ] Detailed specification and verification checklist: `GameBuildRoadmap/Jackpot-A Build-roadmap.md`.
