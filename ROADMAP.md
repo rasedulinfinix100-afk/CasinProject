@@ -3984,3 +3984,13 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Style cashed-out rows green, non-cashed-out rows dark, and multiplier values with result-band colors inspired by the supplied reference.
 - [x] Keep history API/data, bet/wallet/settlement behavior, avatar picker, and all other game logic unchanged; no SQL, Edge Function or database changes.
 - [ ] Verify mobile rendering after successful Pages deployment.
+
+
+## Aviator — live ALL BETS and MY BETS incremental view (2026-12-14)
+- [x] Add a separate read-only `public-round-bets` action to `aviator-player-api`; existing actions and wallet/settlement RPCs remain unchanged.
+- [x] Query only the requested active round's active/cashed-out bets; return stake-descending rows and aggregated player count, players with active bets, cashout payout total, and three latest-player avatar placeholders.
+- [x] Connect ALL BETS to the current round and refresh read-only data while waiting/flying; round changes/terminal phase clear the previous list.
+- [x] Add MY BETS initial 25-row display with +10 Load More increments (using the existing history response).
+- [x] No database table/migration, SQL write, Project 1 change, wallet operation, Bridge operation, bet/cancel/cashout logic, or persistent diagnostic logging added.
+- [ ] Verify Pages deployment and authenticated live-round behavior on mobile.
+- [ ] Follow-up: selected avatar is browser-local only; ALL BETS currently uses stable deterministic gallery avatars as placeholders, not other users' selected avatars.
