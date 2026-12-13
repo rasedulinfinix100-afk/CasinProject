@@ -1939,3 +1939,83 @@
 @media(prefers-reduced-motion:reduce){
   .aviator-game-rules-panel{animation:none!important}
 }
+
+
+/* Standalone orange How To Play card matching the owner's Android reference. */
+.aviator-how-to-play-backdrop{
+  position:fixed;inset:0;z-index:95;padding:clamp(12px,3vh,28px) 14px;
+  display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;
+  background:rgba(0,0,0,.78);animation:aviator-menu-fade .16s ease-out both;
+}
+.aviator-how-to-play-card{
+  position:relative;width:min(100%,720px);margin:0;overflow:visible;
+  border-radius:14px;background:#ffad1d;color:#70430d;
+  box-shadow:0 10px 30px #0008;
+  animation:aviator-game-rules-drop .28s cubic-bezier(.2,.75,.25,1) both;
+}
+.aviator-how-to-play-notch{
+  position:absolute;z-index:2;top:-15px;left:50%;transform:translateX(-50%);
+  width:90px;height:26px;display:flex;align-items:center;justify-content:center;
+  border-radius:0 0 9px 9px;background:#160d24;color:#aeb0bd;
+  font-size:18px;line-height:1;
+}
+.aviator-how-to-play-header{
+  min-height:70px;padding:0 20px;display:flex;align-items:center;
+  justify-content:space-between;background:#efa00a;border-bottom:2px solid #b97908;
+  border-radius:14px 14px 0 0;
+}
+.aviator-how-to-play-header h2{
+  margin:0;color:#89520b;font:400 clamp(23px,4vw,32px)/1.2 Arial,sans-serif;
+}
+.aviator-how-to-play-header button{
+  width:34px;height:38px;padding:0;border:0;background:transparent;
+  color:#80500d;font:700 38px/.8 Arial,sans-serif;cursor:pointer;
+}
+.aviator-how-to-play-steps{
+  padding:clamp(24px,5vw,48px) clamp(18px,4.5vw,34px) 28px;
+  display:flex;flex-direction:column;gap:clamp(24px,4vw,34px);
+  background:#ffb32a;
+}
+.aviator-how-to-play-step{
+  display:grid;grid-template-columns:42px 80px minmax(0,1fr);
+  align-items:center;column-gap:12px;min-height:82px;
+}
+.aviator-how-to-play-number{
+  color:#74440a;font:700 clamp(27px,4vw,36px)/1 Arial,sans-serif;
+  text-align:center;
+}
+.aviator-how-to-play-icon{
+  width:80px;height:80px;display:flex;align-items:center;justify-content:center;
+  border-radius:50%;background:#ed0644;
+}
+.aviator-how-to-play-icon svg{width:72px;height:72px;display:block}
+.aviator-how-to-play-step p{
+  margin:0;color:#71440f;font:400 clamp(17px,3.6vw,28px)/1.45 Arial,sans-serif;
+}
+.aviator-how-to-play-detailed{
+  width:100%;min-height:76px;padding:16px;border:0;border-top:1px solid #d28a0c;
+  border-radius:0 0 14px 14px;background:#f0a000;color:#71450e;
+  font:400 clamp(19px,3.7vw,27px)/1.2 Arial,sans-serif;cursor:pointer;
+  text-align:center;text-transform:none;
+}
+.aviator-how-to-play-detailed:active{background:#e89500}
+@media(max-width:520px){
+  .aviator-how-to-play-backdrop{padding:16px 14px 20px}
+  .aviator-how-to-play-card{width:100%;border-radius:12px}
+  .aviator-how-to-play-header{min-height:70px;padding:0 18px;border-radius:12px 12px 0 0}
+  .aviator-how-to-play-header h2{font-size:clamp(22px,5.2vw,27px)}
+  .aviator-how-to-play-steps{padding:clamp(28px,6vw,42px) 18px 24px;gap:28px}
+  .aviator-how-to-play-step{grid-template-columns:40px 78px minmax(0,1fr);column-gap:10px;min-height:78px}
+  .aviator-how-to-play-number{font-size:30px}
+  .aviator-how-to-play-icon{width:78px;height:78px}
+  .aviator-how-to-play-icon svg{width:70px;height:70px}
+  .aviator-how-to-play-step p{font-size:clamp(16px,4.25vw,20px);line-height:1.48}
+  .aviator-how-to-play-detailed{min-height:76px;font-size:22px}
+}
+@media(max-width:360px){
+  .aviator-how-to-play-steps{padding-left:12px;padding-right:12px}
+  .aviator-how-to-play-step{grid-template-columns:34px 66px minmax(0,1fr);column-gap:8px}
+  .aviator-how-to-play-icon{width:66px;height:66px}
+  .aviator-how-to-play-icon svg{width:60px;height:60px}
+  .aviator-how-to-play-step p{font-size:15px}
+}
