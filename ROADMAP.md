@@ -3848,3 +3848,11 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Add temporary CSS starfield/blue-glow background styling.
 - [ ] Exact owner-provided PNG assets (wheel background, Undo, ×2, Spin) are not yet present in the GitHub repository; current SVG action artwork remains active. Do not claim the uploaded PNGs are integrated.
 - [ ] Verify the new build and Android viewport after Pages deployment; replace temporary artwork/background with exact PNG assets once their binary files are committed.
+
+## Jackpot A — Owner-approved reference wheel recreation (2026-12-13)
+
+- [x] Recreate the supplied red/gold illuminated casino wheel as layered SVG artwork: red metallic rim, twin gold trim, LED bulbs, 21 multicolor/white prize wedges, yellow prize labels, black zero labels, gold hub, fixed gold pointer/crown bulb, and red/gold pedestal.
+- [x] Preserve the approved 21-sector sequence and prize-row selection rules.
+- [x] Align sector index 0 with the top pointer and adjust server-result rotation to the updated sector-center geometry.
+- [x] Keep pointer and stand stationary while the wheel disk rotates.
+- [ ] Verify the rendered result and Android tap/animation behavior after Pages deployment.
