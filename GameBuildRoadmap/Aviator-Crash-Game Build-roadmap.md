@@ -2242,3 +2242,26 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Frontend changes committed to `main`.
 - [ ] Confirm GitHub Pages build/deployment succeeds.
 - [ ] Owner mobile smoke test: change avatar, open MY BETS and confirm the same selected avatar appears on every history row; verify cashed-out and non-cashed-out row colors.
+
+
+## Owner-authorized update — ALL BETS live round and MY BETS Load More (2026-12-14)
+
+### Read-only API
+- Added the isolated `public-round-bets` action to `supabase/functions/aviator-player-api/index.ts` and deployed `aviator-player-api` version 14 (verify deployment metadata in Supabase).
+- Requires the existing authenticated player token; validates the requested round UUID and returns data only while that round is `waiting` or `flying`.
+- Reads `aviator_bets` only; no INSERT/UPDATE/DELETE, no RPC, no wallet/Bridge/settlement calls. Returns up to 250 active/cashed-out bet rows ordered by stake descending, plus distinct player count, number of players with at least one active bet, aggregate cashout payout, and three most recent distinct players.
+- Public response omits player UUIDs and uses stable gallery avatar placeholders derived from the player identifier. These are **not** the players' individually selected avatars: current Change Avatar selection exists only in each player's localStorage and has no server-side source.
+
+### Frontend
+- `BetsFeed.tsx`: ALL BETS renders live round rows and summary; MY BETS displays 25 rows initially and reveals 10 more per Load More click.
+- `AviatorGame.tsx`: polls the new read-only action every 2.5 seconds only during waiting/flying for the current round; clears ALL BETS when round changes or becomes terminal.
+- `styles/aviator.css`: styles summary and Load More control.
+- No new table, migration, SQL write, Project 1 change, existing API action change, wallet, bet, cancel, cashout, Bridge or settlement logic change.
+
+### Logging/storage discipline
+- No diagnostic/event logging, analytics table, or persistent query history was added. Only the necessary read queries execute on explicit authenticated requests and short-interval current-round refresh.
+
+### Verification pending
+- [ ] Confirm GitHub Pages deployment succeeds.
+- [ ] Validate API response and live round switching with real authenticated sessions.
+- [ ] Check summary counts against distinct player IDs and cashout payouts on mobile.
