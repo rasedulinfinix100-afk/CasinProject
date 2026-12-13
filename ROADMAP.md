@@ -3868,3 +3868,11 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Add multi-layer metallic bevels, dark undercut and specular gold highlights to the outer rim.
 - [x] Add depth, reflective highlights and layered gold trim to the red pedestal/support.
 - [ ] Review the updated wheel on the owner's Android device after deployment.
+
+## Jackpot A — Immersive stage lighting and living wheel (2026-12-13)
+
+- [x] Unify the page background with the wheel using a full-screen navy vignette, blue radial spotlight, floor glow and animated ambient stars.
+- [x] Add a halo and floor reflection around the stand to anchor the wheel visually to the screen.
+- [x] Expand the wheel responsively within the mobile screen and preserve bottom controls.
+- [x] Add a subtle asynchronous LED-bulb breathing effect and hub specular highlight; audio remains deferred.
+- [ ] Confirm Android rendering after deployment and refine based on the owner's next screenshot.
