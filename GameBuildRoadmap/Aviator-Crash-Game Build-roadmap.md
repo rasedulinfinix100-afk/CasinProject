@@ -2130,3 +2130,12 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Menu and footer How To Play entry points open the new modal. Clicking “detailed rules” closes it and opens AviatorGameRules.tsx as a separate viewport modal.
 - [x] No game/financial functions, betting, cashout, wallet, API, database, Edge Function, Bridge or Supabase Project 1/Project 2 changes.
 - [ ] Await Actions build and owner Android visual verification.
+
+
+### How To Play Android reference correction — 2026-12-13
+
+- [x] Compared the orange reference screenshot with the incorrect navy QUICK GUIDE screenshot. The target is the orange three-step card, not the old Quick Guide panel.
+- [x] Adjusted only the isolated How To Play CSS for the target Android viewport: amber/orange surfaces, brown typography, compact 39px header, red round icons, numbered rows, 51px detailed-rules footer and responsive sizing.
+- [x] Modal now enters from above the viewport and slides down. Text and click behavior remain unchanged; Detailed Rules continues to open the separate Game Rules modal.
+- [x] No gameplay, betting, wallet, cashout, round, API, database, SQL, Edge Function, Bridge or Supabase Project 1/Project 2 changes.
+- [ ] Await successful build/deployment and Android cache-refreshed screenshot.
