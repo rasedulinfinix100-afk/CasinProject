@@ -2497,3 +2497,32 @@
 .aviator-footer .aviator-powered{display:inline-flex;align-items:baseline;gap:4px;border:0;background:none;color:#aab5c7;font:500 9px Manrope,Arial,sans-serif;letter-spacing:.2px;text-transform:none;white-space:nowrap}
 .aviator-footer .aviator-powered strong{color:#f5f7fc;font:800 13px Sora,Arial,sans-serif;letter-spacing:1.2px}
 @media(max-width:520px){.aviator-footer .aviator-powered{font-size:8px}.aviator-footer .aviator-powered strong{font-size:12px}}
+
+
+/* Clearly separated VIRTUAL rows inside the existing ALL BETS feed. */
+.virtual-feed-divider{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin:12px 0 5px;padding:8px 9px;border:1px solid #51428b;border-radius:8px;
+  background:#211a3a;color:#d8c8ff;font-size:9px;font-weight:900;letter-spacing:1px;
+}
+.virtual-feed-divider small{color:#b9a8ee;font-size:8px;letter-spacing:.5px;white-space:nowrap}
+.virtual-feed-row{
+  border:1px solid #51428b!important;background:#17152a!important;color:#e5ddff!important;
+}
+.virtual-feed-row .feed-player>span{color:#d8c8ff;font-size:8px;font-weight:800;letter-spacing:.1px}
+.virtual-feed-row .my-bet-avatar{background:#302653!important;border:1px solid #6d59aa!important}
+.virtual-feed-row .my-bet-multiplier strong{background:#24203a!important}
+.virtual-feed-summary{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;
+  margin:8px 0 12px;padding:9px;border:1px solid #51428b;border-radius:9px;background:#17152a;
+}
+.virtual-feed-summary span{display:flex;flex-direction:column;gap:4px;color:#b9a8ee;font-size:7px;font-weight:800;letter-spacing:.35px;text-align:center}
+.virtual-feed-summary strong{color:#eee8ff;font-size:11px;font-variant-numeric:tabular-nums}
+.virtual-feed-summary small{grid-column:1/-1;color:#9e91c7;font-size:8px;text-align:center}
+@media(max-width:520px){
+ .virtual-feed-divider{margin:9px 0 4px;padding:7px;font-size:8px}
+ .virtual-feed-row .feed-player>span{font-size:7px}
+ .virtual-feed-summary{gap:4px;padding:7px}
+ .virtual-feed-summary span{font-size:6px}
+ .virtual-feed-summary strong{font-size:10px}
+}
