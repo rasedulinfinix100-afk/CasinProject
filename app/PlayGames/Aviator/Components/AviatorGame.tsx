@@ -717,7 +717,7 @@ export default function AviatorGame() {
         <div className="aviator-footer"><span>ROUND #{roundNumber}</span><span>{account.userId?'REAL WALLET · BDT':'SIGN IN TO BET'}</span><button onClick={()=>setHowToPlayOpen(true)}>HOW TO PLAY ?</button></div>
       </div>
     </div>
-    {toast&&<div className="aviator-toast">✓ {toast}</div>}
+    {toast&&(()=>{const cashout=toast.match(/^(Cashed out at\\s+[\\d.]+x)\\s*·\\s*Payout\\s+(.+)$/i);return <div className="aviator-toast" role="status" aria-live="polite"><span className="aviator-toast-message"><i aria-hidden="true">✓</i><span>{cashout?cashout[1]:toast}</span></span>{cashout&&<span className="aviator-toast-payout"><small>PAYOUT</small><strong>{cashout[2]}</strong></span>}</div>;})()}
     {howToPlayOpen&&<AviatorHowToPlay onClose={()=>setHowToPlayOpen(false)} onDetailedRules={()=>{setHowToPlayOpen(false);setMenu(true);setMenuPage('rules');}}/>}
   </main>;
 }
