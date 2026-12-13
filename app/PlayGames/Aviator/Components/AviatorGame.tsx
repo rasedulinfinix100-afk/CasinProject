@@ -62,6 +62,8 @@ export default function AviatorGame() {
   const [myBets,setMyBets]=useState<any[]>([]);
   const [allRoundBets,setAllRoundBets]=useState<any[]>([]);
   const [allRoundSummary,setAllRoundSummary]=useState<any>(null);
+  const [virtualRoundBets,setVirtualRoundBets]=useState<any[]>([]);
+  const [virtualRoundSummary,setVirtualRoundSummary]=useState<any>(null);
   const busySlots=useRef(new Set<number>());
   const cancelAfterBetRef=useRef(new Set<number>());
   const requestIds=useRef<Record<1|2|3,string|null>>({1:null,2:null,3:null});
@@ -120,14 +122,32 @@ export default function AviatorGame() {
     let active=true;
     let timer:number|null=null;
     const load=async()=>{
-      if(!currentRoundId||!account.userId||!['waiting','flying'].includes(phase)){if(active){setAllRoundBets([]);setAllRoundSummary(null);}return;}
-      const {data,error}=await aviatorPlayerRequest({action:'public-round-bets',round_id:currentRoundId});
-      if(!active||error||!Array.isArray(data?.bets)||data.round_id!==currentRoundId)return;
-      setAllRoundBets(data.bets);
-      setAllRoundSummary(data.summary??null);
+      if(!currentRoundId||!['waiting','flying','crashed'].includes(phase)){
+        if(active){setAllRoundBets([]);setAllRoundSummary(null);setVirtualRoundBets([]);setVirtualRoundSummary(null);}
+        return;
+      }
+      const virtualRequest=fetch(GAMING_URL+'/functions/v1/aviator-virtual-activity',{
+        method:'POST',
+        headers:{'Content-Type':'application/json',apikey:GAMING_ANON_KEY,Authorization:'Bearer '+GAMING_ANON_KEY},
+        body:JSON.stringify({round_id:currentRoundId}),
+        cache:'no-store',
+      }).then(async response=>({data:response.ok?await response.json():null})).catch(()=>({data:null}));
+      const realRequest=account.userId&&phase!=='crashed'
+        ?aviatorPlayerRequest({action:'public-round-bets',round_id:currentRoundId})
+        :Promise.resolve({data:null,error:null});
+      const [virtualResult,realResult]=await Promise.all([virtualRequest,realRequest]);
+      if(!active)return;
+      if(virtualResult.data?.round_id===currentRoundId&&Array.isArray(virtualResult.data.virtual_bets)){
+        setVirtualRoundBets(virtualResult.data.virtual_bets);
+        setVirtualRoundSummary(virtualResult.data.summary??null);
+      }
+      if(account.userId&&phase!=='crashed'&&!realResult.error&&Array.isArray(realResult.data?.bets)&&realResult.data.round_id===currentRoundId){
+        setAllRoundBets(realResult.data.bets);
+        setAllRoundSummary(realResult.data.summary??null);
+      }
     };
     void load();
-    timer=window.setInterval(()=>{void load();},5000);
+    if(['waiting','flying'].includes(phase))timer=window.setInterval(()=>{void load();},5000);
     return()=>{active=false;if(timer)clearInterval(timer);};
   },[currentRoundId,phase,account.userId]);
 
@@ -724,7 +744,7 @@ export default function AviatorGame() {
     </div>}
     {menu&&menuPage==='rules'&&<AviatorGameRules onClose={()=>{setMenu(false);setMenuPage(null);}}/>}
     <div className="aviator-layout">
-      <BetsFeed phase={phase} multiplier={multiplier} myItems={myBets} avatar={avatar} roundId={currentRoundId} allItems={allRoundBets} summary={allRoundSummary}/>
+      <BetsFeed phase={phase} multiplier={multiplier} myItems={myBets} avatar={avatar} roundId={currentRoundId} allItems={allRoundBets} summary={allRoundSummary} virtualItems={virtualRoundBets} virtualSummary={virtualRoundSummary}/>
       <div className="aviator-main">
         <RecentRounds items={history} onMore={()=>setRoundHistoryOpen(true)}/>
         {engineStatus&&preloadState.round&&<div className="aviator-engine-status" role="status">{engineStatus}</div>}
