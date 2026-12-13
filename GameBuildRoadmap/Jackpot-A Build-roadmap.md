@@ -114,3 +114,14 @@
 - [x] GitHub Actions Run #1840 completed the Next.js static export, verified the Jackpot A player/Admin HTML artifacts, and successfully deployed commit `8414d378bc7021ae00b6beea3a70c3dabedf0de5` to GitHub Pages (`https://rasedulinfinix100-afk.github.io/CasinProject/`).
 - [x] GitHub Actions Run #1859 completed the Next.js static export, verified player/Admin route artifacts, and successfully deployed commit `bef2fd0d0bb385148a2e3b2574abade41d7d5b29` to GitHub Pages.
 - [ ] Owner Android visual review, supplied audio/PNG assets and playback integration, signed-in Admin review and real-money conformance tests remain pending.
+
+## Visual reference implementation — 2026-12-13
+
+- [x] Rebuild the wheel artwork as layered SVG: dark navy star field, red metallic outer rim, gold trim and rivets, multicolor prize wedges, metallic gold center hub, fixed gold pointer and red pedestal/stand.
+- [x] Keep the 21 sector order, selection hit targets, selected-row highlight, prize labels and server-result rotation behavior unchanged.
+- [x] Replace text/CSS action controls with dedicated glossy Undo (red), ×2 Double (purple) and Spin (blue) artwork assets; each image is inside its original functional button callback.
+- [x] Keep Undo disabled with no selected row, ×2 disabled when doubling would exceed the selected rows' max bet, and Spin disabled while busy/spinning or with no selected rows.
+- [ ] Owner Android visual review of the updated reference wheel and responsive action buttons.
+- [ ] Replace the recreated SVG button artwork with the owner's original PNG files if exact pixel-identical PNG rendering is required; current committed button artwork is SVG, not the original uploaded PNG binaries.
+- [ ] Verify the next GitHub Actions static-export and Pages deployment after this visual update.
+- Audio remains deferred; no audio assets or playback behavior were added.
