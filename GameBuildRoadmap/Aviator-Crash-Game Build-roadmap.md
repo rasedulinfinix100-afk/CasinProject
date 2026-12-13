@@ -2101,3 +2101,13 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Files changed: `app/PlayGames/Aviator/Components/AviatorGame.tsx` and `app/PlayGames/Aviator/Components/styles/aviator.css`.
 - [x] No game functions, betting, auto-bet, cashout, wallet, round engine, API calls, data flow, Supabase Project 1 or Project 2, SQL, tables, Edge Functions, Bridge, secrets or configuration were changed.
 - [ ] Verify GitHub Actions build/deployment and compare the live Android result against the owner reference screenshot.
+
+
+### Game Limits screenshot review and layout correction — 2026-12-13
+
+- [x] Reviewed the owner's Android screenshot against the supplied casino.guru reference.
+- [x] Identified the mismatch: the first pass incorrectly made Game Limits a full-screen surface instead of a compact modal overlay above the dimmed game.
+- [x] Updated only the modal CSS: compact centered card, dark translucent backdrop, short charcoal header, tightly stacked bordered rows, green pill values and top-to-bottom entrance animation.
+- [x] Retained BDT values: 1.00 minimum bet, 10,000.00 maximum bet, 1,000,000.00 maximum win per bet.
+- [x] No game/betting/wallet/cashout/API or Supabase logic changed.
+- [ ] Await build/deployment and owner Android screenshot confirmation.
