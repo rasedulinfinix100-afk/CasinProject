@@ -2265,3 +2265,10 @@ Copy this block into the Work Log for each meaningful work batch:
 - [ ] Confirm GitHub Pages deployment succeeds.
 - [ ] Validate API response and live round switching with real authenticated sessions.
 - [ ] Check summary counts against distinct player IDs and cashout payouts on mobile.
+
+
+## Follow-up — reduce ALL BETS polling and fix Pages build (2026-12-14)
+- Reduced `public-round-bets` frontend refresh cadence to every 5 seconds to limit read-query volume while a signed-in player is in a live round.
+- GitHub Actions Run #1964 identified a TypeScript error: browser `window.setInterval()` returns a numeric handle, while the local timer variable was typed as Node `Timeout`. Updated the local timer variable to `number | null`; cleanup still uses `clearInterval`.
+- This is a frontend typing-only correction. Existing bet/cancel/cashout, wallet, Bridge, settlement, API action behavior and database remain unchanged.
+- [ ] Confirm successful Pages build/deployment and test live ALL BETS / MY BETS on mobile.
