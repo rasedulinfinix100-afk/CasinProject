@@ -1,0 +1,23 @@
+.aviator-pf-settings{width:100%;background:#1a1a1a;color:#f4f4f4;font-family:Arial,sans-serif;overflow:auto;max-height:calc(100dvh - 150px);border:1px solid #292929;box-sizing:border-box}
+.aviator-pf-header{min-height:58px;padding:0 20px;background:#2b2c2f;border-bottom:1px solid #383838;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.aviator-pf-header h2{margin:0;font-size:clamp(17px,4.5vw,23px);font-weight:400;letter-spacing:.15px}
+.aviator-pf-close-mark{font-size:30px;line-height:1;color:#92999e;font-weight:700}
+.aviator-pf-intro{padding:22px 20px 20px;border-bottom:1px solid #303030}
+.aviator-pf-intro p{margin:0 0 14px;color:#999;font-size:15px;line-height:1.25}
+.aviator-pf-question{color:#d51d4a;font-size:15px}
+.aviator-pf-section{padding:17px 20px 19px;border-bottom:1px solid #303030}
+.aviator-pf-section-title{display:flex;align-items:center;gap:12px;font-size:17px;color:#f3f3f3}
+.aviator-pf-section-title>span{width:30px;flex:0 0 30px;font-size:27px;line-height:1;text-align:center;color:#f1f1f1}
+.aviator-pf-description{margin:8px 0 14px;color:#999;font-size:14px;line-height:1.45}
+.aviator-pf-field{margin-top:13px}
+.aviator-pf-field-label{margin:0 0 7px;color:#929292;font-size:12px}
+.aviator-pf-value{min-height:50px;padding:0 13px 0 16px;border-radius:28px;background:#050505;display:flex;align-items:center;gap:8px;box-sizing:border-box}
+.aviator-pf-value span{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e7e7e7;font-size:14px}
+.aviator-pf-value button{flex:0 0 32px;width:32px;height:34px;border:0;background:transparent;color:#aeb3b8;font-size:22px;cursor:pointer}
+.aviator-pf-value button:disabled{opacity:.28;cursor:default}
+.aviator-pf-meta{margin-top:10px;color:#999;font-size:13px}
+.aviator-pf-meta strong{color:#ddd;font-weight:400;overflow-wrap:anywhere}
+.aviator-pf-verify{display:block;margin:16px auto 0;padding:8px 19px;border:1px solid #8be06c;border-radius:22px;background:#20a900;color:#fff;font-size:14px;cursor:pointer}
+.aviator-pf-status{margin:12px 0 0;color:#b8c2ce;font-size:13px;text-align:center;line-height:1.4}
+.aviator-pf-footer{padding:20px;color:#8e9298;background:#2b2c2f;font-size:14px;line-height:1.5}
+@media(max-width:480px){.aviator-pf-header{min-height:54px;padding:0 15px}.aviator-pf-intro{padding:18px 15px}.aviator-pf-section{padding:15px}.aviator-pf-section-title{font-size:16px}.aviator-pf-description{font-size:13px}.aviator-pf-value{min-height:47px}.aviator-pf-value span{font-size:13px}.aviator-pf-footer{padding:17px 15px;font-size:13px}}
