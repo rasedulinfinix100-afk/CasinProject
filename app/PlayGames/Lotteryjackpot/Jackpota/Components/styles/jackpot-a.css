@@ -16,3 +16,33 @@
 .jackpot-a-image-button:disabled{opacity:.42;filter:grayscale(.55) drop-shadow(0 2px 3px #0008);cursor:not-allowed}
 @media(max-height:720px){.jackpot-a-reference-shell{width:min(72vw,390px)}.jackpot-a-image-button img{max-height:48px}}
 @media(min-width:700px){.jackpot-a-reference-shell{width:min(65vw,510px)}}
+
+/* Compact one-screen Jackpot A game layout */
+html:has(.jackpot-a-page),body:has(.jackpot-a-page){height:100%;overflow:hidden}
+.jackpot-a-page{height:100svh;min-height:0;max-height:100svh;padding:0 0 env(safe-area-inset-bottom);overflow:hidden;display:flex;flex-direction:column;position:relative;background:#020817}
+.jackpot-a-page:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 63%,#06358a 0%,#031b50 25%,#020a20 58%,#01040d 100%);opacity:1}
+.jackpot-a-page:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(circle at 16% 9%,#fff 0 1px,transparent 2px),radial-gradient(circle at 72% 5%,#168cff 0 2px,transparent 3px),radial-gradient(circle at 87% 22%,#168cff 0 1px,transparent 2px),radial-gradient(circle at 25% 34%,#fff 0 1px,transparent 2px),radial-gradient(circle at 80% 48%,#147cff 0 2px,transparent 3px),radial-gradient(circle at 10% 71%,#167dff 0 1px,transparent 2px),radial-gradient(circle at 65% 81%,#fff 0 1px,transparent 2px);opacity:.7}
+.jackpot-a-header{height:48px;min-height:48px;flex:0 0 48px;background:#080f20e8;border-bottom:1px solid #153c77;padding:0 13px;z-index:4}
+.jackpot-a-brand-mark{width:29px;height:29px}
+.jackpot-a-brand strong{font-size:12px}
+.jackpot-a-brand small{display:none}
+.jackpot-a-main{position:relative;z-index:1;flex:1;min-height:0;width:100%;padding:0 8px 5px;display:flex;justify-content:center;align-items:center;overflow:hidden}
+.jackpot-a-wheel-area{width:100%;height:100%;display:flex;align-items:center;justify-content:center;min-height:0}
+.jackpot-a-reference-shell{width:min(91vw,calc((100svh - 235px)*.862),510px);height:auto;max-height:100%;aspect-ratio:500/580;flex:0 1 auto}
+.jackpot-a-wheel-stand{filter:drop-shadow(0 0 12px #006cff55)}
+.jackpot-a-bottom-wrap{position:relative;left:auto;right:auto;bottom:auto;z-index:5;flex:0 0 auto;width:100%;padding:5px 12px calc(7px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#02081700 0%,#020817ed 18%,#020817 100%)}
+.jackpot-a-image-actions{grid-template-columns:1fr 1.12fr 1fr;gap:12px;align-items:center;margin-bottom:5px}
+.jackpot-a-image-button img{max-height:min(13vw,66px);width:100%;object-fit:contain}
+.jackpot-a-spin-image img{max-height:min(18vw,84px)}
+.jackpot-a-total-bet{margin-bottom:5px;background:#101d35eF;border-color:#31518b;color:#dbeafe;padding:5px 9px}
+.jackpot-a-total-bet strong{color:#fff;font-size:10px}
+.jackpot-a-wallet-bar{gap:7px}
+.jackpot-a-wallet-bar>div,.jackpot-a-wallet-bar>label{background:#101d35f2;border-color:#31518b;padding:7px 9px;gap:3px}
+.jackpot-a-wallet-bar small{font-size:7px}
+.jackpot-a-wallet-bar strong,.jackpot-a-wallet-bar input{font-size:13px}
+.jackpot-a-message{position:absolute;z-index:10;left:10px;right:10px;bottom:calc(145px + env(safe-area-inset-bottom));width:auto;margin:0 auto;max-width:470px;box-shadow:0 6px 24px #0009}
+.jackpot-a-message:not(.is-error){display:none}
+.jackpot-a-paused,.jackpot-a-selected-rows,.jackpot-a-payout-preview,.jackpot-a-edge-note,.jackpot-a-wheel-caption,.jackpot-a-topline{display:none!important}
+@media(max-height:700px){.jackpot-a-header{height:43px;min-height:43px;flex-basis:43px}.jackpot-a-reference-shell{width:min(82vw,calc((100svh - 205px)*.862),420px)}.jackpot-a-bottom-wrap{padding-top:2px}.jackpot-a-image-actions{gap:8px}.jackpot-a-image-button img{max-height:12vw}.jackpot-a-spin-image img{max-height:16vw}.jackpot-a-wallet-bar>div,.jackpot-a-wallet-bar>label{padding:5px 8px}.jackpot-a-wallet-bar strong,.jackpot-a-wallet-bar input{font-size:12px}}
+@media(min-width:700px){.jackpot-a-main{padding-top:0}.jackpot-a-reference-shell{width:min(60vh,510px)}.jackpot-a-bottom-wrap{max-width:720px;margin:0 auto}.jackpot-a-image-button img{max-height:72px}.jackpot-a-spin-image img{max-height:88px}}
+@media(prefers-reduced-motion:reduce){.jackpot-a-wheel-rotor{transition-duration:0ms!important}}
