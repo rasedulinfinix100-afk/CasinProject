@@ -4001,3 +4001,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Fix the TypeScript timer handle in `AviatorGame.tsx` to use the browser interval handle type (`number`), resolving the GitHub Pages build error at the polling interval assignment.
 - [ ] Verify the new GitHub Pages build and deployment, then perform the authenticated mobile ALL BETS / MY BETS smoke test.
 - No bet, cancel, cashout, wallet, Bridge, settlement, SQL, database, or Project 1 behavior changed.
+
+
+## Aviator — compact feed labels and footer branding (2026-12-14)
+- [x] Hide the redundant ALL BETS section heading and WAITING/LIVE status line while keeping the ALL BETS / MY BETS / TOP tab controls and feed data behavior intact.
+- [x] Hide the empty-round placeholder copy and SERVER DATA / Multiplier footer labels without changing live data refresh, summary calculations, bet rows, or tabs.
+- [x] Replace the round-number footer label with “PROVABLY FAIR GAME”; remove the REAL WALLET · BDT / sign-in label.
+- [x] Replace HOW TO PLAY ? footer wording with “powered by SPRIBE” (SPRIBE emphasized); retain the existing click handler/tutorial action.
+- No bet, cancel, cashout, wallet, Bridge, settlement, API, database, or Project 1 behavior changed.
+- [ ] Verify GitHub Pages build/deployment and owner mobile screenshot.
