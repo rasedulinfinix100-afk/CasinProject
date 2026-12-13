@@ -3752,3 +3752,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Added isolated `aviator-game-rules-*` styling: near-black content surface, charcoal header, light text, red chevron bullets, reference typography/spacing, scrollable content viewport, close control and top-down entrance.
 - [x] Reused the existing Game Rules menu selection and close action. No game logic, wallet, betting, cashout, round, API, database, Edge Function, Bridge or Supabase Project 1/Project 2 changes.
 - [ ] Verify GitHub Actions build and owner Android visual review. The step illustration panels are CSS approximations; confirm whether they need closer image-level matching after review.
+
+
+## Standalone How To Play orange modal — screenshot-matched (2026-12-13)
+
+- [x] Added dedicated component app/PlayGames/Aviator/Components/AviatorHowToPlay.tsx using the owner's exact visible English step text: “Make a bet, or even two at same time and wait for the round to start.”; “Look after the lucky plane. Your win is bet multiplied by a coefficient of lucky plane.”; and “Cash Out before plane flies away and money is yours!”.
+- [x] Recreated the orange/yellow card, dark brown typography, numbered steps, red circular icon badges, top header/close control, and darker orange “detailed rules” footer.
+- [x] Connected both existing How To Play entry points to this modal. The “detailed rules” action closes it and opens the standalone Game Rules viewport modal.
+- [x] Only UI component, presentation CSS, and modal navigation state changed. No betting, wallet, cashout, round, API, database, SQL, Edge Function, Bridge, Supabase Project 1 or Project 2 changes.
+- [ ] Verify GitHub Actions and owner Android screenshot.
