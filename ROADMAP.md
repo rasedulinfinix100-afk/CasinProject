@@ -3829,3 +3829,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] GitHub Actions Run #1859 completed the static export and Pages deployment for commit `bef2fd0d0bb385148a2e3b2574abade41d7d5b29`, including the final 21-sector UI and per-row odds controls.
 - [ ] Complete owner Android visual review, supplied audio/PNG asset integration, and signed-in multi-row debit/payout/recovery conformance tests before activating either registration or Game ON.
 - [ ] Detailed specification and verification checklist: `GameBuildRoadmap/Jackpot-A Build-roadmap.md`.
+
+## Jackpot A — Wheel Reference Design & Action Controls (2026-12-13)
+
+- [x] Rebuild the 21-sector wheel visual with a navy star field, red metallic rim, gold edging/rivets, multicolor prize sectors, fixed gold pointer, gold center hub and red pedestal.
+- [x] Preserve the approved sector order, prize selection, server-controlled outcome and rotation-to-result behavior.
+- [x] Replace text action controls with functional glossy Undo, ×2 Double and Spin artwork buttons; existing callbacks and disabled-state guards remain in place.
+- [x] Audio remains deferred by owner request.
+- [ ] Owner Android visual review and post-change GitHub Pages deployment verification.
+- [ ] If exact uploaded-asset fidelity is required, replace the currently committed recreated SVG button artwork with the original supplied PNG binaries. No PNG binaries were added in this visual commit.
