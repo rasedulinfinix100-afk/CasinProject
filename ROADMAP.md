@@ -3693,3 +3693,16 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Added a final isolated CSS override to force visible dark countdown digits and heading, high-contrast dark-red status heading/gray description, a controlled top red banner and aircraft image spacing, and bottom safe-area clearance for the refresh action.
 - [x] No JSX data flow, authentication, session, multiplier read, game logic, Edge Function, database or Project 1 code changed.
 - [ ] Verify fresh GitHub Pages build/deployment and Android screenshot after cache refresh.
+
+
+## Secure Multiplier Exposure — Admin-managed session duration and reload persistence (2026-12-13)
+
+- [x] Added Project 2-only config field `aviator_exposure_config.session_duration_minutes`, default 10, constrained to 1–1440 minutes (1 minute to 24 hours).
+- [x] Main Admin Secure Multiplier Access now has a numeric Session duration control. Admin manually chooses the duration and can update it; the chosen value applies to newly issued sessions. Existing active sessions keep their originally issued server-side expiry.
+- [x] Dedicated `aviator-multiplier-exposure` Edge Function now reads the configured duration when issuing an active session and returns the authoritative expiry timestamp. Every multiplier read still validates the session against the server-side expiry and current feature availability.
+- [x] Authenticated-page token is held in per-tab `sessionStorage`; a normal browser refresh/reload or navigating away and back in the same tab restores the existing server session rather than requiring another login. Expired/revoked sessions are rejected by the Edge Function and the saved tab token is cleared.
+- [x] Removed the manual End Session control so the page remains authenticated until the configured session expires or Main Admin disables/hides the feature/changes credentials (which revokes sessions).
+- [x] Applied Project 2 migration `20261213010000_aviator_exposure_admin_session_duration_v6`; verified the new column exists with default 10 minutes.
+- [x] Deployed only the dedicated Project 2 Edge Function `aviator-multiplier-exposure`, now ACTIVE v10. No existing Project 2 function or Project 1 object was changed.
+- [ ] Verify GitHub Pages build/deployment and owner Android checks: Admin duration save, login, refresh persistence, expiry behavior at selected duration, and Admin disable/hide revocation.
+- **Scope:** no Project 1 access or changes; no changes to game rounds, engine, player API, Admin control, fairness proof, Universal Bridge, wallet, bets, cashout or settlement logic.
