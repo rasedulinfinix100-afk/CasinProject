@@ -132,6 +132,6 @@ begin
   return jsonb_build_object('settings',v_new,'audit_entries_retained',jsonb_array_length(v_audit));
 end;
 $function$
-
+;
 revoke all on function public.jackpot_a_admin_config_update(uuid,jsonb,text) from public, anon, authenticated;
 grant execute on function public.jackpot_a_admin_config_update(uuid,jsonb,text) to service_role;
