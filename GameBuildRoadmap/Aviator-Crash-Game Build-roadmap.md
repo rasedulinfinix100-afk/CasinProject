@@ -2072,3 +2072,11 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Deployed only the dedicated Project 2 Edge Function `aviator-multiplier-exposure`, now ACTIVE v11. No existing Project 2 function or Project 1 object was changed.
 - [ ] Verify GitHub Pages build/deployment and owner Android checks: Admin duration save, login, refresh persistence, expiry behavior at selected duration, and Admin disable/hide revocation.
 - **Scope:** no Project 1 access or changes; no changes to game rounds, engine, player API, Admin control, fairness proof, Universal Bridge, wallet, bets, cashout or settlement logic.
+
+
+## Secure Multiplier Admin PIN validation fix (2026-12-13)
+
+- [x] Owner Android screenshot showed Admin settings rejecting Secret PIN 1 with “enter 8–16 digits only” despite numeric entry.
+- [x] Diagnosed the frontend validation regex: it was matching a literal backslash followed by `d`, rather than numeric digits. Corrected both PIN 1 and PIN 2 validators to use the digit class, matching the existing input filtering and Project 2 Edge Function validation.
+- [x] Changed only `components/admin/AviatorMultiplierExposureAdmin.tsx`; no backend, database, credentials, or session behavior changed.
+- [ ] Verify GitHub Pages deployment and retry saving both PINs from Android.
