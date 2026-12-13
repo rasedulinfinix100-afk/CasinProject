@@ -3817,11 +3817,13 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 ## Jackpot A — Wheel Lottery (2026-12-13)
 
 - [x] Create a dedicated game under `app/PlayGames/Lotteryjackpot/Jackpota/` and its Admin route under `Panel/Jackpot-A/`; each UI component remains in its own file.
-- [x] Confirm the 17-sector sequence: eleven original prize amounts and six separate zero sectors at indexes 1, 4, 7, 10, 13 and 16 (zero-based).
-- [x] Implement Base Bet scaling: `Payout = Bet Amount × Segment Prize ÷ Base Bet`; ×2 doubles the actual stake and therefore doubles the server-calculated payout for the same result.
-- [x] Set a transparent initial theoretical RTP of 95.00% and House Edge of 5.00% using published segment probabilities. Admin updates are server-validated; a 95% RTP ceiling is enforced.
-- [x] Add Project 2 `jackpot_a_spins`, service-role-only runtime-secret access, Admin config RPC and three additive migrations. Both registration records use one shared UUID/hash and remain disabled.
-- [x] Deploy Project 2 `jackpot-a-api` v2 and `jackpot-a-admin-control` v2. Existing Universal Gaming Bridge and existing Project 1 wallet functions remain unchanged.
+- [x] Use the latest approved 21-sector layout: eleven original prize amounts interspersed with ten separate, non-adjacent ৳0 sectors.
+- [x] Implement player selection of one or more prize rows; one Bet Amount applies to each selected row; Undo removes the latest selection; ×2 doubles each selected row's stake and payout; submitted spins cannot be cancelled.
+- [x] Implement total debit as the sum of selected-row stakes and payout only when the server-selected outcome matches a selected prize row.
+- [x] Use Base Bet scaling: `Payout = Winning Row Bet × Segment Prize ÷ Base Bet`.
+- [x] Set transparent default odds with maximum row RTP 95.00% and minimum theoretical House Edge 5.00%; per-row min/max bet, probability and prize are Admin-configurable and server-validated.
+- [x] Add Project 2 `jackpot_a_spins`, service-role-only runtime-secret access, Admin config RPC and five additive migrations. Both registration records use one shared UUID/hash and remain disabled.
+- [x] Deploy Project 2 `jackpot-a-api` v3 and `jackpot-a-admin-control` v2. Existing Universal Gaming Bridge and existing Project 1 wallet functions remain unchanged.
 - [x] No wallet debit/credit or live spin was executed; the spin table and Jackpot A Bridge operation count remain zero.
-- [ ] Complete final GitHub Pages build/deployment, Android visual review, audio/PNG asset integration, and signed-in debit/payout/recovery conformance tests before activating either registration or Game ON.
+- [ ] Complete final GitHub Pages build/deployment, Android visual review, audio/PNG asset integration, and signed-in multi-row debit/payout/recovery conformance tests before activating either registration or Game ON.
 - [ ] Detailed specification and verification checklist: `GameBuildRoadmap/Jackpot-A Build-roadmap.md`.
