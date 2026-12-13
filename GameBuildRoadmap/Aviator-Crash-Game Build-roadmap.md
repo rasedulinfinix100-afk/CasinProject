@@ -2153,3 +2153,5 @@ Copy this block into the Work Log for each meaningful work batch:
 
 - [x] Owner screenshot review found the Provably Fair panel inherited generic menu positioning rules (right-aligned, narrow width, centered/limited height). Added dedicated `aviator-pf-backdrop` and `aviator-pf-panel` viewport rules: 16px mobile inset, full available viewport height, full available width, internal scrolling, and sticky header. This isolates the Fairness modal from unrelated menu layout rules.
 - [ ] Verify the corrected viewport on the owner's mobile browser after deployment.
+
+- [x] Follow-up viewport diagnosis: generic `.aviator-menu-backdrop` mobile padding rules had equal selector specificity and could override the Fairness-specific inset. Added higher-specificity selectors scoped to `.aviator-menu-backdrop.aviator-pf-backdrop` and its panel so generic menu width/padding cannot affect this modal.
