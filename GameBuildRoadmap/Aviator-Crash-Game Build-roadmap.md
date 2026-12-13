@@ -2335,7 +2335,7 @@ Copy this block into the Work Log for each meaningful work batch:
 
 ## Aviator — isolated Virtual Activity implementation (2026-12-14)
 - [x] Owner authorization received for virtual participants with visible `VIRTUAL GiD` identifiers; IDs include round number and participant sequence and are not reused across rounds.
-- [x] Deployed new Project 2 function `aviator-virtual-activity` ACTIVE v3. It is read-only, round-bound and in-memory only. It reads the authoritative round phase and start time; it never creates/updates bets or rounds and never calls Bridge or wallet APIs.
+- [x] Deployed new Project 2 function `aviator-virtual-activity` ACTIVE v4. It is read-only, round-bound and in-memory only. It reads the authoritative round phase and start time; it never creates/updates bets or rounds and never calls Bridge or wallet APIs.
 - [x] Virtual participant volume changes gradually from round to round in a deterministic illustrative 500–2,000 range. Up to 80 virtual rows are returned for display, with separate full-population virtual aggregates.
 - [x] During flight, virtual cash-outs are only marked after the server-derived live multiplier reaches each virtual target. On crash, a deterministic 18% virtual-loss cohort remains uncashed; other virtual cash-outs require a target below the actual stored crash multiplier. The future crash point is not returned before crash.
 - [x] Existing ALL BETS tab now displays real rows and a separately divided, visibly marked VIRTUAL ACTIVITY group. Real PLAYERS / NOT CASHED OUT / TOTAL CASH OUT metrics remain real-only; virtual totals are separately labelled. MY BETS and TOP do not include virtual rows.
