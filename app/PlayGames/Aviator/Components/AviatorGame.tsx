@@ -6,7 +6,7 @@ import RecentRounds from './RecentRounds';
 import GameStage from './GameStage';
 import BettingPanel from './BettingPanel';
 import BetsFeed from './BetsFeed';
-import GameTutorial from './GameTutorial';
+import AviatorHowToPlay from './AviatorHowToPlay';
 import AviatorChat from './AviatorChat';
 import AviatorGameRules from './AviatorGameRules';
 import MyBetHistoryModal from './MyBetHistoryModal';
@@ -65,7 +65,7 @@ export default function AviatorGame() {
   const [nextRoundQueued,setNextRoundQueued]=useState<Record<1|2,boolean>>({1:false,2:false});
   const nextRoundQueuedRef=useRef<Record<1|2,boolean>>({1:false,2:false});
   const nextRoundQueueAttemptedRef=useRef<Record<1|2,string|null>>({1:null,2:null});
-  const [tutorial,setTutorial]=useState(false);
+  const [howToPlayOpen,setHowToPlayOpen]=useState(false);
   const [menu,setMenu]=useState(false);
   const [chatOpen,setChatOpen]=useState(false);
   const [menuPage,setMenuPage]=useState<'free-bets'|'history'|'limits'|'rules'|'fair'|'avatar'|null>(null);
@@ -676,7 +676,7 @@ export default function AviatorGame() {
             <button onClick={()=>setMenuPage('free-bets')}><span>☆</span>Free Bets</button>
             <button onClick={()=>{setMenu(false);setMenuPage(null);setMyBetHistoryOpen(true);}}><span>◴</span>My Bet History</button>
             <button onClick={()=>setMenuPage('limits')}><span>▣</span>Game Limits</button>
-            <button onClick={()=>{setMenu(false);setTutorial(true);}}><span>?</span>How To Play</button>
+            <button onClick={()=>{setMenu(false);setMenuPage(null);setHowToPlayOpen(true);}}><span>?</span>How To Play</button>
             <button onClick={()=>setMenuPage('rules')}><span>▤</span>Game Rules</button>
             <button onClick={()=>setMenuPage('fair')}><span>♢</span>Provably Fair Settings</button>
           </nav>
@@ -712,10 +712,10 @@ export default function AviatorGame() {
         <GameStage phase={phase} multiplier={multiplier} countdown={countdown} countdownProgress={countdownProgress} crashAt={crashAt} flightElapsedMs={flightElapsedMs} minCrashMultiplier={currentProof?.config_snapshot?.min_crash_multiplier??null}/>
         <BettingPanel slots={slots} phase={phase} pendingActions={pendingActions} nextRoundQueued={nextRoundQueued} multiplier={multiplier} onAmountChange={changeAmount} onBet={placeBet} onCashout={cashout} onCancel={cancel} onAutoBetChange={toggleAutoBet} onAutoCashOutChange={toggleAutoCashOut} onAutoCashOutAtChange={setAutoCashOutAt}/>
         <div className="aviator-mobile-feed"><BetsFeed phase={phase} multiplier={multiplier} myItems={myBets}/></div>
-        <div className="aviator-footer"><span>ROUND #{roundNumber}</span><span>{account.userId?'REAL WALLET · BDT':'SIGN IN TO BET'}</span><button onClick={()=>setTutorial(true)}>HOW TO PLAY ?</button></div>
+        <div className="aviator-footer"><span>ROUND #{roundNumber}</span><span>{account.userId?'REAL WALLET · BDT':'SIGN IN TO BET'}</span><button onClick={()=>setHowToPlayOpen(true)}>HOW TO PLAY ?</button></div>
       </div>
     </div>
     {toast&&<div className="aviator-toast">✓ {toast}</div>}
-    <GameTutorial open={tutorial} onClose={()=>setTutorial(false)}/>
+    {howToPlayOpen&&<AviatorHowToPlay onClose={()=>setHowToPlayOpen(false)} onDetailedRules={()=>{setHowToPlayOpen(false);setMenu(true);setMenuPage('rules');}}/>}
   </main>;
 }
