@@ -2217,3 +2217,12 @@ Copy this block into the Work Log for each meaningful work batch:
 - GitHub Pages workflows were created for both commits and were still running/pending at the time this entry was written.
 - [ ] Confirm both commits are included in a successful Pages deployment and review the live mobile rendering.
 - [ ] Owner mobile smoke test: trigger a queued bet, cancellation/refund and cash-out notification; confirm the banner remains legible and does not cover critical controls.
+
+
+### Reference fidelity correction — full cash-out success pill (2026-12-14)
+- The owner supplied a live mobile screenshot and the original wide reference image. The interim banner still lacked the reference's two-line left text, separate central win capsule and right circular close button.
+- Updated `AviatorGame.tsx` to show “You have cashed out!” and the cash-out multiplier on the left, “Win BDT” and the payout amount in a separate capsule, and an × dismiss button on the right. Non-cashout messages remain inside the same pill framework.
+- Updated `styles/aviator.css` with a dark translucent green pill, green outline, watermark-style Aviator wordmark, decorative stars, lighter green payout capsule, circular close control, and mobile responsive sizing.
+- Close action clears only the notification; existing auto-dismiss behavior and all bet/wallet logic remain unchanged.
+- No Supabase, SQL, Edge Function, Bridge or financial settlement changes.
+- [ ] Verify successful GitHub Pages deployment and owner mobile screenshot after deployment.
