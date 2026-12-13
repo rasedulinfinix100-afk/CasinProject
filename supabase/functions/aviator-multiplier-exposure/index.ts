@@ -14,7 +14,6 @@ const db = createClient(PROJECT_URL, SERVICE_KEY, {
 const encoder = new TextEncoder();
 const ITERATIONS = 310000;
 const STAGE1_TTL_MS = 5 * 60 * 1000;
-const ACTIVE_TTL_MS = 10 * 60 * 1000;
 
 function responseHeaders(origin: string | null) {
   const headers: Record<string, string> = {
@@ -199,20 +198,28 @@ Deno.serve(async (req: Request) => {
         hidden: config?.hidden !== false,
         credentials_configured: configured(config),
         credentials_ready: config?.credentials_ready === true,
-        session_lifetime_seconds: 600,
+        session_duration_minutes: Number(config?.session_duration_minutes ?? 10),
+        session_lifetime_seconds: Number(config?.session_duration_minutes ?? 10) * 60,
         stage1_lifetime_seconds: 300,
         pin_format: "8-16 digits",
       }, 200, origin);
     }
 
-    const allowedKeys = new Set(["action", "enabled", "hidden", "username", "password", "pin1", "pin2"]);
+    const allowedKeys = new Set(["action", "enabled", "hidden", "username", "password", "pin1", "pin2", "session_duration_minutes"]);
     if (Object.keys(body).some((key) => !allowedKeys.has(key))) return reply({ error: "INVALID_REQUEST" }, 400, origin);
     if (body.enabled != null && typeof body.enabled !== "boolean") return reply({ error: "INVALID_REQUEST" }, 400, origin);
     if (body.hidden != null && typeof body.hidden !== "boolean") return reply({ error: "INVALID_REQUEST" }, 400, origin);
+    if (body.session_duration_minutes != null &&
+        (!Number.isInteger(body.session_duration_minutes) || body.session_duration_minutes < 1 || body.session_duration_minutes > 1440)) {
+      return reply({ error: "INVALID_SESSION_DURATION" }, 422, origin);
+    }
 
-    const next: any = config ? { ...config } : { id: 1, enabled: false, hidden: true };
+    const next: any = config ? { ...config } : { id: 1, enabled: false, hidden: true, session_duration_minutes: 10 };
     next.enabled = typeof body.enabled === "boolean" ? body.enabled : next.enabled;
     next.hidden = typeof body.hidden === "boolean" ? body.hidden : next.hidden;
+    next.session_duration_minutes = Number.isInteger(body.session_duration_minutes)
+      ? body.session_duration_minutes
+      : Number(next.session_duration_minutes ?? 10);
     let credentialsChanged = false;
 
     const replacements: Array<[string, string, string, (v: string) => string | null]> = [
@@ -264,6 +271,7 @@ Deno.serve(async (req: Request) => {
       enabled: next.enabled,
       hidden: next.hidden,
       credentials_configured: configured(next),
+      session_duration_minutes: next.session_duration_minutes,
     }, 200, origin);
   }
 
@@ -348,10 +356,15 @@ Deno.serve(async (req: Request) => {
     }
 
     try {
-      const active = await createSession("active", sourceHash, ACTIVE_TTL_MS);
+      const durationMinutes = Math.min(1440, Math.max(1, Number(config.session_duration_minutes ?? 10)));
+      const active = await createSession("active", sourceHash, durationMinutes * 60 * 1000);
       await db.from("aviator_exposure_sessions").delete().eq("token_hash", await sha256(body.stage1_token));
       await db.from("aviator_exposure_attempts").delete().eq("source_hash", sourceHash);
-      return reply({ access_token: active.token, expires_in: 600 }, 200, origin);
+      return reply({
+        access_token: active.token,
+        expires_at: active.expiresAt,
+        expires_in: Math.max(1, Math.floor((new Date(active.expiresAt).getTime() - Date.now()) / 1000)),
+      }, 200, origin);
     } catch {
       return reply({ error: "SERVICE_UNAVAILABLE" }, 503, origin);
     }
@@ -362,7 +375,7 @@ Deno.serve(async (req: Request) => {
   if (!session) return reply({ error: "ACCESS_EXPIRED" }, 401, origin);
   try {
     const round = await readPreparedRound();
-    return reply(round, 200, origin);
+    return reply({ ...round, session_expires_at: session.expires_at }, 200, origin);
   } catch {
     return reply({ error: "ROUND_UNAVAILABLE" }, 503, origin);
   }
