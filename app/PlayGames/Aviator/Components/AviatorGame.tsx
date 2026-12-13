@@ -11,6 +11,7 @@ import AviatorChat from './AviatorChat';
 import AviatorGameRules from './AviatorGameRules';
 import MyBetHistoryModal from './MyBetHistoryModal';
 import FairnessPolicyModal from './FairnessPolicyModal';
+import AviatorProvablyFairSettings from './AviatorProvablyFairSettings';
 import { useAviatorAudio } from './useAviatorAudio';
 import { useAccountState } from '../../../../lib/useAccountState';
 import { PROFILE_AVATARS, getProfileAvatarStorageKey, getProfileAvatarUrl } from '../../../../lib/profileAvatars';
@@ -697,7 +698,7 @@ export default function AviatorGame() {
           {menuPage==='free-bets'&&<div className="aviator-menu-info"><strong>No Free Bets Available</strong><p>No promotional free bets are currently assigned to this account.</p></div>}
           {menuPage==='history'&&<div className="aviator-menu-history">{myBets.length?myBets.map((bet:any)=><div key={bet.id}><span>Round {bet.round_no} · {Number(bet.stake_bdt).toFixed(2)} BDT</span><strong>{bet.status==='cashed_out'?Number(bet.cashout_multiplier).toFixed(2)+'x':bet.status.toUpperCase()}</strong></div>):<p>No bets placed yet.</p>}</div>}
           
-          {menuPage==='fair'&&<div className="aviator-menu-info"><strong>Server-side Provably Fair</strong><p>Each round publishes a SHA-256 server-seed commitment before betting. After the crash, the server reveals the seed so the outcome can be independently checked.</p><p>Algorithm: HMAC-SHA256 · 1% house edge · maximum 1000.00x.</p>{currentProof?.config_snapshot?.min_crash_multiplier!=null&&<p>Active disclosed rule: the server will not crash at or below {Number(currentProof.config_snapshot.min_crash_multiplier).toFixed(2)}x. This is a configured outcome rule, not the normal unmodified distribution.</p>}<p>Current commitment: {currentProof?.server_seed_hash||'Waiting for server round…'}</p><p>Client seed: {currentProof?.client_seed||'—'} · Nonce: {currentProof?.nonce??'—'}</p>{lastProof?.server_seed&&<><p>Last crash: {Number(lastProof.crash_at).toFixed(2)}x · Base result: {Number(lastProof.base_crash_at).toFixed(2)}x</p><p>Revealed server seed: {lastProof.server_seed}</p><button type="button" onClick={verifyLastRound}>Verify Last Round</button>{proofStatus&&<p>{proofStatus}</p>}</>}</div>}
+          {menuPage==='fair'&&<AviatorProvablyFairSettings currentProof={currentProof} lastProof={lastProof} proofStatus={proofStatus} onVerifyLastRound={verifyLastRound}/>}
           </>}
         </>}
         {menuPage!=='limits'&&<button className="aviator-menu-close" onClick={()=>{setMenu(false);setMenuPage(null);}}>×</button>}
