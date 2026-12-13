@@ -3826,6 +3826,6 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Deploy Project 2 `jackpot-a-api` v4 and `jackpot-a-admin-control` v3. Existing Universal Gaming Bridge and existing Project 1 wallet functions remain unchanged.
 - [x] No wallet debit/credit or live spin was executed; the spin table and Jackpot A Bridge operation count remain zero.
 - [x] GitHub Actions Run #1840 completed the static export and Pages deployment for commit `8414d378bc7021ae00b6beea3a70c3dabedf0de5`; Jackpot A player and Admin route artifacts were verified.
-- [ ] Re-run the Pages build/deployment after the latest spin-recovery UI change.
+- [x] GitHub Actions Run #1859 completed the static export and Pages deployment for commit `bef2fd0d0bb385148a2e3b2574abade41d7d5b29`, including the final 21-sector UI and per-row odds controls.
 - [ ] Complete owner Android visual review, supplied audio/PNG asset integration, and signed-in multi-row debit/payout/recovery conformance tests before activating either registration or Game ON.
 - [ ] Detailed specification and verification checklist: `GameBuildRoadmap/Jackpot-A Build-roadmap.md`.
