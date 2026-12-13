@@ -3897,3 +3897,10 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Implement a clean wide black graphite bezel with a thin pink/yellow/cyan gradient outer edge and a fine inner neon ring, matching the newly supplied wheel reference.
 - [x] Leave 21 sector layout and all selection/spin/settlement logic untouched.
 - [ ] Await Android screenshot review after deployment.
+
+## Jackpot A — Pedestal palette and background PNG (2026-12-13)
+
+- [x] Replace red/gold support and base with graphite black layers and pink/cyan neon edge reflections to match the wheel's black neon bezel.
+- [x] Coordinate floor bounce and shadow colors with the bezel.
+- [ ] Owner-supplied `wheel_background-1.png` (430×855) has been located in the upload workspace but has NOT yet been committed to `public/images/jackpot-a/`; current live background remains CSS gradients.
+- [ ] Commit and wire the exact PNG as the page background; verify crop and composition on Android.
