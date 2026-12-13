@@ -96,7 +96,7 @@
 
 ## Edge Functions
 
-- [x] Deploy Project 2 `jackpot-a-api` v3 (player Auth, config, balance, multi-row stake validation, idempotent debit/settlement and recovery).
+- [x] Deploy Project 2 `jackpot-a-api` v4 (player Auth, config, balance, multi-row stake validation, idempotent debit/settlement, recovery, and release of reservations after definitive pre-debit rejection).
 - [x] Deploy Project 2 `jackpot-a-admin-control` v2 (Main Admin/Game Admin permission check, config update and operations view).
 - [x] Reuse the existing Universal Gaming Bridge; do not create a Jackpot-specific Bridge.
 - [x] Do not change the existing Bridge, Aviator functions, Project 1 wallet API, Project 1 wallet tables or existing financial RPCs.
@@ -111,4 +111,5 @@
 - [x] Project 2 spin table exists, RLS is enabled, spin row count is 0, and Jackpot A Bridge operation count is 0.
 - [x] Initial 21-sector Admin configuration accepted; maximum row RTP 95.00% and minimum House Edge 5.00%.
 - [x] GitHub Actions Run #1840 completed the Next.js static export, verified the Jackpot A player/Admin HTML artifacts, and successfully deployed commit `8414d378bc7021ae00b6beea3a70c3dabedf0de5` to GitHub Pages (`https://rasedulinfinix100-afk.github.io/CasinProject/`).
+- [ ] Re-run the static export and Pages deployment after the final player recovery/definitive-rejection UI changes.
 - [ ] Owner Android visual review, supplied audio/PNG assets, signed-in Admin review and real-money conformance tests remain pending.
