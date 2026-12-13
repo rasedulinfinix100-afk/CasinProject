@@ -3912,3 +3912,15 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Preserve all existing CSS color values, wheel, border, stand, buttons, layout and game logic; no color-token or component design changes in this update.
 
 - Jackpot A background wiring verification: `public/images/jackpot-a/main-background.webp` is committed and `jackpot-a.css` references it from `.jackpot-a-main`; no existing CSS color values were changed in this asset-only update.
+
+## Jackpot A — Wheel-matched Bottom Bar and data-driven loading (2026-12-13)
+
+- [x] Rework the Bottom Bar summary so Wallet Balance is on the left and Total Bet is on the right; keep Bet Per Selected Row as a separate compact input.
+- [x] Match the Bottom Bar surfaces and neon accents to the existing black/graphite wheel bezel (cyan/magenta edge accents); do not alter wheel artwork or its color values.
+- [x] Add a smiling 3D-cartoon-inspired SVG host pressing a Spin button beside a continuously rotating wheel; show this loading scene only while initial game data is loading.
+- [x] The loader is state-driven, not timer-driven: it disappears only when the bootstrap request completes (or when cached game data is restored). No artificial timeout/progress timer is used.
+- [x] Add authenticated bootstrap action to Project 2 jackpot-a-api v6, returning config, wallet balance and spin history together; it also attempts safe reconciliation of an unresolved spin.
+- [x] Cache the bootstrap response in per-user sessionStorage for the current browser tab. Re-entering the game restores the cached data without repeating the config/balance/history API calls.
+- [x] Remove the post-spin history refetch; update local history and cached balance from the confirmed spin response. A new bootstrap is forced only when an interrupted/unresolved spin must be reconciled.
+- [x] Keep wallet balance reads authenticated through the existing Project 1 player-balance API. No Project 1 schema/function changes, no new DB tables/migrations, and no direct wallet writes were made.
+- [ ] Verify the new build, bootstrap response with a signed-in test player, repeat-entry cache behavior, interrupted-spin recovery, and Bottom Bar/loading animation on Android. No real-money spin or debit was performed for this UI/data-loading update.
