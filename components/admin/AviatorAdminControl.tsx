@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import AdminShell from './AdminShell';
 import { aviatorAdminRequest, aviatorAdminAccessRequest } from '../../lib/aviatorAdmin';
 import './AviatorAdminControl.css';
+import AviatorVirtualActivityControlModal from './AviatorVirtualActivityControlModal';
 
 type Settings = {
   game_enabled: boolean; maintenance_mode: boolean; emergency_stop: boolean;
@@ -110,6 +111,8 @@ export default function AviatorAdminControl() {
       <div className="aviator-admin-notice"><strong>Real-wallet safety gate</strong><p>New sessions and bet debits require an active game registration and Game ON. Cashout settlement and refunds remain available for already-debited bets while maintenance or emergency stop is enabled. Do not enable the game until both Project registrations and end-to-end tests are verified.</p></div>
       {error&&<div className="aviator-admin-error" role="alert">{error}</div>}
       {notice&&<div className="aviator-admin-success" role="status">{notice}</div>}
+
+      <AviatorVirtualActivityControlModal />
 
       <section className="aviator-admin-card">
         <header><div><h2>Game Operations</h2><p>Operational switches are saved for the Project 2 engine.</p></div><span>REV {settings.revision}</span></header>
