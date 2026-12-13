@@ -613,3 +613,63 @@ html:has(.jackpot-a-page),body:has(.jackpot-a-page){height:100%;overflow:hidden}
  .jackpot-a-wallet-bar strong{font-size:11px!important}
  .jackpot-a-image-actions{gap:4px!important}
 }
+
+
+/* Separate action dock: Undo / Spin / Double sits above, not inside, the slim wallet bar. */
+.jackpot-a-bottom-wrap{
+ bottom:0!important;
+ padding:4px 8px calc(4px + env(safe-area-inset-bottom))!important;
+}
+.jackpot-a-actions-wrap{
+ position:fixed!important;
+ z-index:41!important;
+ left:0!important;
+ right:0!important;
+ bottom:calc(39px + env(safe-area-inset-bottom))!important;
+ width:100%!important;
+ max-width:none!important;
+ margin:0!important;
+ padding:5px 12px 6px!important;
+ display:flex!important;
+ justify-content:center!important;
+ align-items:center!important;
+ border:0!important;
+ border-radius:0!important;
+ background:linear-gradient(180deg,rgba(5,10,22,.08),rgba(5,10,22,.72))!important;
+ pointer-events:none;
+}
+.jackpot-a-actions-wrap .jackpot-a-actions.jackpot-a-image-actions{
+ width:min(100%,430px)!important;
+ max-width:430px!important;
+ margin:0 auto!important;
+ display:grid!important;
+ grid-template-columns:1fr 1.12fr 1fr!important;
+ align-items:center!important;
+ gap:12px!important;
+ pointer-events:auto;
+}
+.jackpot-a-actions-wrap .jackpot-a-image-button{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:transparent!important;
+ border:0!important;
+ padding:0!important;
+}
+.jackpot-a-actions-wrap .jackpot-a-image-button img{
+ width:100%;
+ max-height:42px!important;
+ object-fit:contain;
+}
+.jackpot-a-actions-wrap .jackpot-a-spin-image img{max-height:52px!important}
+@media(min-width:700px){
+ .jackpot-a-actions-wrap{bottom:calc(41px + env(safe-area-inset-bottom))!important}
+ .jackpot-a-actions-wrap .jackpot-a-image-button img{max-height:46px!important}
+ .jackpot-a-actions-wrap .jackpot-a-spin-image img{max-height:56px!important}
+}
+@media(max-width:360px){
+ .jackpot-a-actions-wrap{padding-left:7px!important;padding-right:7px!important}
+ .jackpot-a-actions-wrap .jackpot-a-actions.jackpot-a-image-actions{gap:7px!important}
+ .jackpot-a-actions-wrap .jackpot-a-image-button img{max-height:37px!important}
+ .jackpot-a-actions-wrap .jackpot-a-spin-image img{max-height:46px!important}
+}
