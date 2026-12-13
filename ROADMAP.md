@@ -3799,3 +3799,16 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Reduced mobile Bet action and left amount/preset controls to the reference proportions; compacted card padding.
 - [x] CSS only; no game logic or Supabase changes.
 - [ ] Verify deployment and mobile screenshot.
+
+## Aviator third independent Bet Slot — 2026-12-13 (partially implemented; deployment gate pending)
+
+- [x] Read current master and detailed Aviator roadmaps before work; confirmed Project 2 is `CasinProject-Gaming` (`tvmzoquucfxtqddmftid`). Project 1 was not accessed for modification.
+- [x] Extended frontend slot typing, per-slot state maps, bet ID/request tracking, Auto Bet and next-round queue iteration to support slot ID 3.
+- [x] Added separate Project 2 RPCs `aviator_reserve_bet_intent_slot3` and `aviator_record_debited_bet_slot3`; original slot-1/slot-2 RPC functions were not modified.
+- [x] Expanded only the `slot_no` CHECK constraints on `aviator_bets` and `aviator_bet_intents` from (1,2) to (1,2,3). Existing rows and unique reservation indexes were retained.
+- [x] Updated repository source for `aviator-player-api` to accept slot 3 and route only slot 3 through the new RPCs, including intent recovery.
+- [x] GitHub Pages build and deployment succeeded for commit `6e4a6fe9c00f9a3a2dfc084a6dc06781be74543f` (Run #1778).
+- [ ] Supabase Edge Function deployment of the updated `aviator-player-api` is still pending: deployment was blocked by a credential-safety check because the existing source contains a hard-coded Project 1 public anon key. No attempt was made to bypass the check or modify Project 1.
+- [x] To prevent a visible but non-functional real-money third slot, removed slot 3 from the active initial UI state until the updated player API is safely deployed. Slot 1 and 2 remain available.
+- [ ] Deploy updated player API using an approved credential-safe method, then re-enable slot 3 UI and test bet, recovery, cancel, cash out, auto bet and auto cash out.
+- [x] No Project 1 schema, SQL, functions, wallet, or data changed. No log queries or saved diagnostic data were created.
