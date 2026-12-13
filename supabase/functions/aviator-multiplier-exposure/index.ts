@@ -151,6 +151,10 @@ async function invalidateAllSessions() {
   const { error } = await db.from("aviator_exposure_sessions").delete().neq("token_hash", "");
   if (error) throw new Error("SESSION_REVOKE_FAILED");
 }
+async function invalidatePendingSessions() {
+  const { error } = await db.from("aviator_exposure_sessions").delete().eq("stage", "stage1");
+  if (error) throw new Error("PENDING_SESSION_REVOKE_FAILED");
+}
 async function readPreparedRound() {
   const { data, error } = await db.from("aviator_rounds")
     .select("round_no,phase,crash_multiplier")
@@ -260,8 +264,11 @@ Deno.serve(async (req: Request) => {
     const { error } = await db.from("aviator_exposure_config").upsert(next, { onConflict: "id" });
     if (error) return reply({ error: "CONFIGURATION_SAVE_FAILED" }, 500, origin);
     try {
-      if (credentialsChanged || next.enabled !== config?.enabled || next.hidden !== config?.hidden) {
+      if (next.enabled !== config?.enabled || next.hidden !== config?.hidden) {
         await invalidateAllSessions();
+      } else if (credentialsChanged) {
+        // Credential rotation prepares the next login but does not terminate an already-issued active session.
+        await invalidatePendingSessions();
       }
     } catch {
       return reply({ error: "SESSION_INVALIDATION_FAILED" }, 503, origin);
