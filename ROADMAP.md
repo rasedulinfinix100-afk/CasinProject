@@ -3962,3 +3962,11 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Preserve existing settings actions and close behavior; add backdrop blur, sticky header, safe-area and reduced-motion handling.
 - [ ] Verify Android browser viewport animation and deployment.
 - Detailed checklist: GameBuildRoadmap/Jackpot-A Build-roadmap.md.
+
+
+## Aviator — wide success notification UI refinement (2026-12-14)
+
+- [x] Replace the compact centered Aviator toast with a wide, rounded, horizontal success banner based on the owner's seventh reference image.
+- [x] Add a responsive status-icon/message area and a distinct payout highlight for cash-out confirmations; other toast messages remain readable in the same banner.
+- [x] Keep the existing toast trigger, message content, timeout and all betting/wallet actions unchanged. No Supabase, SQL, Edge Function or financial logic changes.
+- [ ] Verify GitHub Pages deployment and inspect the live mobile layout after publish.
