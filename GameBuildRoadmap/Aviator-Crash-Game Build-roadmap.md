@@ -2187,3 +2187,16 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Both slots use the same dimensions. Two-decimal amount display remains.
 - [x] CSS-only correction; no bet, wallet, auto-bet, validation, server, API, database, SQL, Edge Function, Bridge or Supabase project changes.
 - [ ] Confirm GitHub Pages deployment and compare owner's mobile screenshot.
+
+## Third independent Bet Slot — 2026-12-13 (partial; API deployment pending)
+
+- [x] Frontend source supports a third independent slot (ID 3), including per-slot state, request IDs, pending state, bet ID, queued bet, Auto Bet and Auto Cash Out handlers.
+- [x] Added a Project 2 migration expanding only the slot number CHECK constraints on `aviator_bets` and `aviator_bet_intents` to allow 1, 2 and 3.
+- [x] Added isolated service-role-only RPCs `aviator_reserve_bet_intent_slot3` and `aviator_record_debited_bet_slot3`. Existing RPC definitions for slots 1 and 2 remain unchanged.
+- [x] Updated the repository copy of `aviator-player-api` to branch slot 3 through the new RPCs and use the slot-3 record RPC during intent recovery. Existing slot 1 and 2 calls still use the original RPCs.
+- [x] Verified live Project 2 constraints accept 1,2,3 and both new RPCs exist with execute permission only for `service_role`.
+- [x] GitHub Pages build/deployment succeeded on Run #1778.
+- [ ] Live Edge Function remains version 12; the updated player API deployment was blocked by credential-safety checks on its pre-existing hard-coded Project 1 public anon key. Do not bypass this safeguard.
+- [x] Third slot is temporarily not rendered in the live UI until the matching API is safely deployed, preventing failed/unsafe real-money bet attempts.
+- [ ] After safe API deployment, enable slot 3 and verify bet debit, retry/recovery, cancel/refund, cashout/settlement, auto bet and auto cashout.
+- [x] Project 1 untouched; no logs or saved queries created.
