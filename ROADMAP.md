@@ -3970,3 +3970,9 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Add a responsive status-icon/message area and a distinct payout highlight for cash-out confirmations; other toast messages remain readable in the same banner.
 - [x] Keep the existing toast trigger, message content, timeout and all betting/wallet actions unchanged. No Supabase, SQL, Edge Function or financial logic changes.
 - [ ] Verify GitHub Pages deployment and inspect the live mobile layout after publish.
+
+
+### Reference fidelity correction — Cash Out toast (2026-12-14)
+- [x] Replace the interim one-line payout toast with the full reference composition: left-side two-line confirmation and multiplier, central green Win BDT capsule with decorative stars, and right circular dismiss control.
+- [x] Add responsive mobile sizing and preserve existing notification trigger/timeout; close control dismisses only the toast.
+- [ ] Verify latest Pages deployment and owner mobile smoke test.
