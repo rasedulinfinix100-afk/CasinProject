@@ -2343,3 +2343,15 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] GitHub Pages build, static artifact checks and deploy succeeded in Actions run #1997 for the latest implementation commit (`8feec2f`).
 - [ ] Live invocation against a real round and owner mobile/browser smoke test remain pending because direct outbound Supabase HTTP invocation was unavailable in this execution environment.
 - **No-touch verification:** Project 1, all existing Project 2 functions (Engine v14, Player API v14, Admin Control v11, Bridge v12 and other previously checked functions), wallet/ledger, real bets, cashout, settlement and crash calculation remain unchanged.
+
+
+## Aviator Virtual Activity — Admin ON/OFF control (2026-12-14)
+- [x] Owner authorized a dedicated modal on the existing Aviator Control page, implemented in a separate component path.
+- [x] Created Project 2-only `aviator_virtual_activity_config` with one row, `enabled=false` default. It stores only the switch state and updater metadata; no simulated player/bet/payout rows or logs.
+- [x] RLS enabled; anon/authenticated table access revoked; service_role only. Migration file: `supabase/migrations/20261214120000_aviator_virtual_activity_config_v1.sql`.
+- [x] New `aviator-virtual-activity-admin` Edge Function ACTIVE v1; uses the existing Game Admin Access authorization check requiring `manage_settings`.
+- [x] `aviator-virtual-activity` deployed ACTIVE v5 and now returns no virtual rows while the setting is OFF.
+- [x] New modal component/CSS: `components/admin/AviatorVirtualActivityControlModal.tsx`, `components/admin/AviatorVirtualActivityControlModal.css`; integrated into `components/admin/AviatorAdminControl.tsx`. Request helper added to `lib/aviatorAdmin.ts`.
+- [x] Read-only verification confirmed the config row is present and disabled; existing Engine v14, Player API v14, Admin Control v11 and Universal Bridge v12 are unchanged.
+- [ ] Signed-in admin session test of ON/OFF persistence and latest Pages build/deploy verification remain.
+- **No-touch boundary:** Project 1 and existing wallet/real bet/settlement/Bridge functions remain untouched. No virtual-player rows or unnecessary logs are stored.
