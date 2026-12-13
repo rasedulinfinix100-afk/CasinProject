@@ -214,3 +214,17 @@
 - [x] A force-bootstrap marker bypasses the cache after an interrupted spin; the pending request ID is passed to bootstrap so a just-settled result can be recovered after navigation/reload.
 - [x] Removed the additional history request after spin animation; the confirmed spin is inserted into local history and the balance/cache are updated from the server response.
 - [ ] Verify deployed build and run a signed-in, non-wager bootstrap read test; verify same-tab re-entry makes no new bootstrap call; verify pending-spin recovery and Android visual behavior. No wallet debit, credit or refund was executed.
+
+
+## Loading animation redesign — premium real-wheel sequence (2026-12-13)
+
+- [x] Replace the temporary cartoon-host loader with the actual Jackpot A 21-sector wheel component (JackpotAWheel) so the loading visual uses the same approved wheel artwork, prize labels, pointer, rim and stand.
+- [x] Rotate the real wheel continuously while the loading overlay is active.
+- [x] Add a deliberately abrupt mid-rotation vanish: the complete wheel assembly becomes invisible at the animation phase boundary without easing out or slowing the wheel first.
+- [x] During the hidden phase, show two pulsing neon energy rings and brief light particles; then reveal the still-rotating wheel.
+- [x] Add a bright sweep across the wheel after reveal, plus a subtle pointer highlight and ambient loading indicators.
+- [x] Keep the animation sequence looping for as long as the existing data-driven initialLoading state remains true. The visual sequence does not control or fake data completion.
+- [x] Loading still ends only when the existing bootstrap request succeeds or a valid same-tab session cache is restored; no fixed timeout, progress timer, extra API request, database migration, Project 1 change, Bridge change, or wallet/settlement behavior was added.
+- [ ] Verify the visual sequence on Android Chrome and verify that it remains visible during a genuinely pending bootstrap, then disappears after successful bootstrap.
+- [ ] Run the GitHub Actions build and confirm GitHub Pages deployment before marking the redesign live.
+- Implementation files: app/PlayGames/Lotteryjackpot/Jackpota/Components/JackpotALoading.tsx and app/PlayGames/Lotteryjackpot/Jackpota/Components/styles/jackpot-a.css.
