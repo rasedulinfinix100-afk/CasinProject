@@ -3724,3 +3724,13 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Increased bottom safe-area spacing and button clearance so the refresh action remains above the mobile browser/navigation overlay; preserved responsive layout for shorter screens.
 - [x] No authentication, session duration, round lookup, multiplier data, backend function, database, game logic or Project 1 code changed.
 - [ ] Verify latest GitHub Actions build and Pages deployment; owner Android screenshot confirmation remains pending.
+
+
+## Aviator Game Limits reference-matched UI modal — 2026-12-13
+
+- [x] Replaced the previous plain-text Game Limits information with a full-screen modal matching the owner-provided reference: dark background, charcoal title bar, white GAME LIMITS heading, gray close icon, bordered three-row panel and green rounded value pills.
+- [x] Displayed the approved BDT limits: minimum bet ৳1.00, maximum bet ৳10,000.00 and maximum win for one bet ৳1,000,000.00.
+- [x] Added a top-to-bottom modal entrance animation and mobile-responsive sizing.
+- [x] Changed only Aviator frontend presentation/markup in `app/PlayGames/Aviator/Components/AviatorGame.tsx` and `app/PlayGames/Aviator/Components/styles/aviator.css`. The existing Game Limits menu selection and close behavior were reused.
+- [x] No game function, betting/cashout/wallet/round logic, API, Supabase Project 1, Supabase Project 2, database, Edge Function, Bridge, secret or configuration was changed.
+- [ ] Verify GitHub Actions static build/deployment and owner Android visual review.
