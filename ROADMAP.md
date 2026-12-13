@@ -3904,3 +3904,9 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Coordinate floor bounce and shadow colors with the bezel.
 - [ ] Owner-supplied `wheel_background-1.png` (430×855) has been located in the upload workspace but has NOT yet been committed to `public/images/jackpot-a/`; current live background remains CSS gradients.
 - [ ] Commit and wire the exact PNG as the page background; verify crop and composition on Android.
+
+## Jackpot A — Restore supplied main background reference image (2026-12-13)
+
+- [x] Add the supplied blue starfield/platform background image as `public/images/jackpot-a/main-background.webp` (optimized WebP derived from the exact uploaded 430×855 PNG).
+- [x] Set only `.jackpot-a-main` background image reference, cover sizing, centered position and no-repeat.
+- [x] Preserve all existing CSS color values, wheel, border, stand, buttons, layout and game logic; no color-token or component design changes in this update.
