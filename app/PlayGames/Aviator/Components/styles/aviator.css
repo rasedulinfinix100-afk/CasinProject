@@ -1817,3 +1817,125 @@
 @media(prefers-reduced-motion:reduce){
   .aviator-menu-panel.aviator-game-limits-panel{animation:none!important}
 }
+
+
+/* Standalone Game Rules modal — visual treatment reproduced from the owner's reference video. */
+.aviator-game-rules-backdrop{
+  position:fixed;inset:0;z-index:90;padding:clamp(8px,2.5vh,22px) 10px;
+  display:flex;align-items:flex-start;justify-content:center;
+  overflow:hidden;background:rgba(0,0,0,.72);
+  animation:aviator-menu-fade .16s ease-out both;
+}
+.aviator-game-rules-panel{
+  position:relative;width:min(100%,820px);height:100%;max-height:100%;
+  display:flex;flex-direction:column;overflow:hidden;
+  border:1px solid #303236;border-radius:12px;background:#1a1a1a;
+  color:#e8e8e8;box-shadow:0 12px 36px #0009;
+  animation:aviator-game-rules-drop .28s cubic-bezier(.2,.75,.25,1) both;
+}
+.aviator-game-rules-header{
+  position:relative;z-index:2;flex:0 0 54px;min-height:54px;
+  padding:0 16px;display:flex;align-items:center;justify-content:space-between;
+  background:#292b2e;border-bottom:1px solid #3a3c40;
+}
+.aviator-game-rules-header h2{
+  margin:0;color:#f3f3f3;font:400 22px/1.2 Arial,sans-serif;letter-spacing:.01em;
+}
+.aviator-game-rules-header button{
+  width:30px;height:30px;padding:0;border:0;background:transparent;
+  color:#929ba2;font:700 36px/.8 Arial,sans-serif;cursor:pointer;
+}
+.aviator-game-rules-content{
+  flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  padding:24px 24px 38px;background:#1a1a1a;
+  scrollbar-width:thin;scrollbar-color:#555 #1a1a1a;
+  font-family:Arial,sans-serif;
+}
+.aviator-game-rules-content p{
+  margin:0;color:#dedede;font-size:clamp(15px,2.35vw,21px);
+  font-weight:400;line-height:1.62;
+}
+.aviator-game-rules-intro{margin-bottom:24px!important}
+.aviator-game-rules-link{
+  margin:0 0 42px!important;color:#d51d2e!important;
+}
+.aviator-game-rules-content h3{
+  margin:0 0 24px;color:#f1f1f1;font:400 22px/1.25 Arial,sans-serif;
+}
+.aviator-game-rules-content h4{
+  margin:36px 0 18px;color:#f0f0f0;font:400 20px/1.3 Arial,sans-serif;
+}
+.aviator-game-rules-lead{padding:0 0 28px 12px}
+.aviator-game-rules-step{margin:0 0 34px}
+.aviator-game-rules-step>strong{
+  display:block;margin:0 0 18px;color:#f5f5f5;
+  font:700 34px/1 Arial,sans-serif;
+}
+.aviator-game-rules-step-visual{
+  min-height:180px;margin:0 0 14px;border:2px solid #444;
+  border-radius:24px;background:#151515;display:flex;align-items:center;
+  justify-content:center;overflow:hidden;
+}
+.aviator-game-rules-bet-visual{
+  flex-direction:column;gap:8px;color:#f4f4f4;
+  background:radial-gradient(ellipse at center,#202020 0,#121212 72%);
+}
+.aviator-game-rules-bet-visual span{
+  color:#eee;font-size:24px;
+}
+.aviator-game-rules-bet-visual b{
+  padding:12px 36px;border:2px solid #8eea76;border-radius:16px;
+  background:#16a900;color:#fff;font-size:29px;font-weight:400;
+}
+.aviator-game-rules-flight-visual{
+  color:#fff;font-size:clamp(58px,12vw,100px);font-weight:700;
+  background:repeating-conic-gradient(from 0deg at 80% 30%,#151515 0deg 9deg,#080808 10deg 18deg);
+  box-shadow:inset -100px -5px 0 -90px #e0002b;
+}
+.aviator-game-rules-cashout-visual{
+  justify-content:flex-start;padding-left:20%;
+  background:linear-gradient(155deg,#101010 45%,#17320d 46%,#17320d 68%,#460d18 69%);
+}
+.aviator-game-rules-cashout-visual b{
+  padding:10px 18px;border:2px solid #7bdc31;border-radius:10px;
+  background:#050505;color:#9cf24c;font-size:25px;
+}
+.aviator-game-rules-step>p{
+  display:flex;align-items:flex-start;gap:7px;
+  color:#f2f2f2;font-weight:700;line-height:1.45;
+}
+.aviator-game-rules-step>p b{color:#f0193a}
+.aviator-game-rules-closing{margin:28px 0 48px!important}
+.aviator-game-rules-section{margin-top:0}
+.aviator-game-rules-item{
+  display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:8px;
+  margin:0 0 13px!important;padding-left:12px;
+}
+.aviator-game-rules-item>span:first-child{
+  color:#ed1740;font:700 34px/.9 Arial,sans-serif;
+  transform:scaleX(.8);transform-origin:left top;
+}
+.aviator-game-rules-item>span:last-child{min-width:0}
+.aviator-game-rules-section+.aviator-game-rules-section{margin-top:28px}
+@keyframes aviator-game-rules-drop{
+  from{opacity:.8;transform:translateY(-26px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:520px){
+  .aviator-game-rules-backdrop{padding:8px 8px 12px}
+  .aviator-game-rules-panel{width:100%;border-radius:9px}
+  .aviator-game-rules-header{flex-basis:48px;min-height:48px;padding:0 13px}
+  .aviator-game-rules-header h2{font-size:19px}
+  .aviator-game-rules-header button{font-size:33px}
+  .aviator-game-rules-content{padding:20px 16px 32px}
+  .aviator-game-rules-content p{font-size:16px;line-height:1.58}
+  .aviator-game-rules-content h3{font-size:20px}
+  .aviator-game-rules-content h4{font-size:19px}
+  .aviator-game-rules-step>strong{font-size:31px}
+  .aviator-game-rules-step-visual{min-height:165px;border-radius:21px}
+  .aviator-game-rules-item{grid-template-columns:22px minmax(0,1fr);gap:7px;padding-left:8px}
+  .aviator-game-rules-item>span:first-child{font-size:31px}
+}
+@media(prefers-reduced-motion:reduce){
+  .aviator-game-rules-panel{animation:none!important}
+}
