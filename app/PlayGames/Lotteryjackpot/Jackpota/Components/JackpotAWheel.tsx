@@ -19,16 +19,26 @@ export default function JackpotAWheel({segments,rotation,spinning,onTransitionEn
       <defs>
         <linearGradient id="ja-stand-red" x1="0" x2="1" y1="0" y2="0"><stop stopColor="#7d0710"/><stop offset=".18" stopColor="#ed151b"/><stop offset=".5" stopColor="#ff4a36"/><stop offset=".82" stopColor="#d20b16"/><stop offset="1" stopColor="#65040c"/></linearGradient>
         <linearGradient id="ja-base-red" x1="0" x2="0" y1="0" y2="1"><stop stopColor="#ff6c4b"/><stop offset=".18" stopColor="#f51c20"/><stop offset=".65" stopColor="#c60012"/><stop offset="1" stopColor="#69000a"/></linearGradient>
-        <linearGradient id="ja-stand-gold" x1="0" x2="0" y1="0" y2="1"><stop stopColor="#fff8a2"/><stop offset=".35" stopColor="#ffc51c"/><stop offset=".72" stopColor="#a75a00"/><stop offset="1" stopColor="#ffe879"/></linearGradient>
+        <linearGradient id="ja-stand-gold" x1="0" x2="0" y1="0" y2="1"><stop stopColor="#fffde0"/><stop offset=".16" stopColor="#fff078"/><stop offset=".34" stopColor="#d98208"/><stop offset=".52" stopColor="#fff5a0"/><stop offset=".72" stopColor="#a64b00"/><stop offset=".9" stopColor="#ffd747"/><stop offset="1" stopColor="#fff8c0"/></linearGradient>
+        <linearGradient id="ja-base-glass" x1="0" x2="0" y1="0" y2="1"><stop stopColor="#ff8b75" stopOpacity=".95"/><stop offset=".18" stopColor="#ff3b35" stopOpacity=".55"/><stop offset=".48" stopColor="#d80018" stopOpacity="0"/><stop offset="1" stopColor="#5d0008" stopOpacity=".72"/></linearGradient>
+        <linearGradient id="ja-rim-chrome" x1="0" x2="1" y1="0" y2="1"><stop stopColor="#fffde1"/><stop offset=".16" stopColor="#ffc52c"/><stop offset=".3" stopColor="#8b3000"/><stop offset=".48" stopColor="#fff8a0"/><stop offset=".68" stopColor="#c36a06"/><stop offset=".84" stopColor="#fff4a0"/><stop offset="1" stopColor="#7a2300"/></linearGradient>
         <radialGradient id="ja-stand-glow"><stop stopColor="#075bff" stopOpacity=".34"/><stop offset="1" stopColor="#020817" stopOpacity="0"/></radialGradient>
         <filter id="ja-stand-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
       </defs>
-      <ellipse cx="250" cy="520" rx="210" ry="54" fill="#004bff" opacity=".12" filter="url(#ja-stand-shadow)"/>
+      <ellipse cx="250" cy="532" rx="225" ry="42" fill="#00102c" opacity=".95" filter="url(#ja-stand-shadow)"/>
+      <ellipse cx="250" cy="520" rx="220" ry="35" fill="#005bff" opacity=".16" filter="url(#ja-stand-shadow)"/>
       <circle cx="250" cy="270" r="310" fill="url(#ja-stand-glow)"/>
+      <path d="M104 499 L158 382 Q250 342 342 382 L396 499 Z" fill="#4b0008" stroke="#ffdf45" strokeWidth="10"/>
       <path d="M112 492 L163 390 Q250 352 337 390 L388 492 Z" fill="url(#ja-stand-red)" stroke="url(#ja-stand-gold)" strokeWidth="7"/>
+      <path d="M137 477 L177 402 Q250 368 323 402 L363 477" fill="none" stroke="#ff9b63" strokeWidth="7" opacity=".62"/>
+      <path d="M151 476 L187 416 Q250 386 313 416 L349 476" fill="none" stroke="#fff2a0" strokeWidth="2.2" opacity=".85"/>
       <path d="M130 486 L174 405 Q250 375 326 405 L370 486" fill="none" stroke="#ffcf32" strokeWidth="3"/>
       <path d="M142 488 L181 414 Q250 388 319 414 L358 488" fill="none" stroke="#ff8b47" strokeWidth="2" opacity=".8"/>
-      <path d="M86 490 Q250 477 414 490 L457 525 Q464 540 445 550 H55 Q36 540 43 525 Z" fill="url(#ja-base-red)" stroke="url(#ja-stand-gold)" strokeWidth="6"/>
+      <path d="M76 489 Q250 471 424 489 L465 524 Q474 548 445 559 H55 Q26 548 35 524 Z" fill="#4a0008" stroke="#7c2b00" strokeWidth="5"/>
+      <path d="M86 490 Q250 477 414 490 L457 525 Q464 540 445 550 H55 Q36 540 43 525 Z" fill="url(#ja-base-red)" stroke="url(#ja-rim-chrome)" strokeWidth="7"/>
+      <path d="M88 493 Q250 482 412 493 L447 523 Q250 536 53 523 Z" fill="url(#ja-base-glass)" opacity=".9"/>
+      <path d="M62 518 Q250 532 438 518" fill="none" stroke="#ffef8c" strokeWidth="2.2" opacity=".9"/>
+      <path d="M80 540 Q250 550 420 540" fill="none" stroke="#ff7d40" strokeWidth="2" opacity=".65"/>
       <path d="M54 519 Q250 532 446 519" fill="none" stroke="#fff6a0" strokeWidth="4"/>
       <path d="M61 541 H439" stroke="#79000a" strokeWidth="5" opacity=".75"/>
       <ellipse cx="250" cy="525" rx="190" ry="7" fill="#ffca35" opacity=".55"/>
@@ -46,10 +56,16 @@ export default function JackpotAWheel({segments,rotation,spinning,onTransitionEn
         </defs>
         {/* Deep red metallic outer rim and twin gold pinstripes */}
         <circle cx="250" cy="250" r="247" fill="#6e0008" stroke="#ffef78" strokeWidth="2"/>
+        <circle cx="250" cy="250" r="243" fill="none" stroke="#260006" strokeWidth="7"/>
         <circle cx="250" cy="250" r="241" fill="url(#ja-rim-red)" stroke="url(#ja-rim-gold)" strokeWidth="5"/>
+        <circle cx="250" cy="250" r="238" fill="none" stroke="#ffb9a0" strokeWidth="1.4" opacity=".9"/>
+        <circle cx="250" cy="250" r="233" fill="none" stroke="#7b0009" strokeWidth="2.5" opacity=".95"/>
+        <circle cx="250" cy="250" r="229" fill="none" stroke="#fff1a0" strokeWidth="1.4" opacity=".85"/>
         <circle cx="250" cy="250" r="226" fill="none" stroke="#79000a" strokeWidth="5"/>
         <circle cx="250" cy="250" r="222" fill="none" stroke="#ffec67" strokeWidth="3"/>
         <circle cx="250" cy="250" r="216" fill="none" stroke="#fff5a0" strokeWidth="1.8"/>
+        <circle cx="250" cy="250" r="214" fill="none" stroke="#ff8c4a" strokeWidth="1" opacity=".9"/>
+        <circle cx="250" cy="250" r="207" fill="none" stroke="#fff1a0" strokeWidth="1.5" opacity=".8"/>
         <circle cx="250" cy="250" r="210" fill="#9b090d" stroke="#ffcf25" strokeWidth="4"/>
         {segments.map((segment,index)=>{
           const start=-90-angle/2+index*angle,end=start+angle,mid=(start+end)/2;
