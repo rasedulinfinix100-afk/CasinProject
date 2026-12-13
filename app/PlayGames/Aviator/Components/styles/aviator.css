@@ -2487,3 +2487,13 @@
 .all-bets-live strong{color:#ffc85a}
 .all-bets-payout strong{color:#7fe05e;font-size:13px}
 .feed-load-more{display:block;width:calc(100% - 18px);margin:10px auto;padding:9px;border:1px solid #416b4a;border-radius:9px;background:#17291c;color:#b7ed9b;font-size:10px;font-weight:900;letter-spacing:.8px}
+
+
+/* Minimal Aviator feed/footer labels — owner request 2026-12-14 */
+.feed-heading-compact,.feed-foot-compact{display:none!important}
+.feed-empty:empty{display:none!important}
+.aviator-footer{justify-content:space-between}
+.aviator-footer-wallet{display:none!important}
+.aviator-footer .aviator-powered{display:inline-flex;align-items:baseline;gap:4px;border:0;background:none;color:#aab5c7;font:500 9px Manrope,Arial,sans-serif;letter-spacing:.2px;text-transform:none;white-space:nowrap}
+.aviator-footer .aviator-powered strong{color:#f5f7fc;font:800 13px Sora,Arial,sans-serif;letter-spacing:1.2px}
+@media(max-width:520px){.aviator-footer .aviator-powered{font-size:8px}.aviator-footer .aviator-powered strong{font-size:12px}}
