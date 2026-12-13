@@ -2385,3 +2385,78 @@
  .aviator-toast-payout strong{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){.aviator-toast{animation:none}}
+
+/* Exact reference-style Aviator cash-out notification pill — 2026-12-14 */
+.aviator-toast{
+ position:fixed;z-index:80;top:calc(env(safe-area-inset-top,0px) + 76px);
+ left:50%;transform:translateX(-50%);width:calc(100vw - 48px);max-width:1120px;
+ min-height:150px;display:flex;align-items:center;gap:18px;
+ padding:16px 18px 16px 24px;overflow:hidden;
+ border:3px solid #238b4d;border-radius:999px;
+ background:linear-gradient(105deg,rgba(8,45,27,.97),rgba(16,56,28,.95) 68%,rgba(12,48,27,.97));
+ color:#f4fff7;box-shadow:0 10px 32px #0008,0 0 18px #2fc36a35,inset 0 1px 0 #ffffff16;
+ backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+ animation:aviator-toast-enter .22s ease-out both;
+}
+.aviator-toast-brand{
+ position:absolute;left:9px;top:50%;transform:translateY(-50%) rotate(-8deg);
+ color:#ef304b;opacity:.11;font:italic 900 48px Georgia,serif;pointer-events:none;white-space:nowrap;
+}
+.aviator-toast-message{
+ position:relative;z-index:1;display:flex;align-items:center;gap:15px;
+ flex:1;min-width:0;padding-left:2px;
+}
+.aviator-toast-message>i{
+ width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;
+ border-radius:50%;background:linear-gradient(145deg,#42a968,#247a45);
+ color:#fff;font-size:29px;font-style:normal;font-weight:900;
+ box-shadow:0 0 0 1px #8af0ac55,inset 0 1px 0 #ffffff44;
+}
+.aviator-toast-copy{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
+.aviator-toast-copy strong{font-size:clamp(15px,2vw,25px);font-weight:650;line-height:1.2;overflow-wrap:anywhere}
+.aviator-toast-copy b{font-size:clamp(23px,3vw,34px);line-height:1.1;font-weight:850}
+.aviator-toast-win{
+ position:relative;isolation:isolate;flex:0 0 34%;min-width:180px;max-width:350px;
+ min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+ padding:10px 22px;border-radius:999px;
+ background:linear-gradient(115deg,#5e9c36,#4a862d 55%,#3d792b);
+ color:#fff;box-shadow:inset 0 1px 0 #ffffff45,0 3px 12px #0003;overflow:hidden;
+}
+.aviator-toast-win small{font-size:clamp(15px,2vw,23px);font-weight:850;line-height:1.2}
+.aviator-toast-win strong{font-size:clamp(28px,3.3vw,42px);font-weight:900;line-height:1.05}
+.aviator-toast-star{position:absolute;color:#d8f4a8;opacity:.48;font-size:36px;line-height:1}
+.star-one{left:5%;top:8%}.star-two{left:13%;bottom:5%;font-size:25px}.star-three{right:7%;top:4%;font-size:42px}
+.aviator-toast-close{
+ position:relative;z-index:2;flex:0 0 78px;width:78px;height:78px;
+ display:grid;place-items:center;border:0;border-radius:50%;
+ background:rgba(27,103,48,.55);color:#fff;font-size:58px;font-weight:300;line-height:1;
+ box-shadow:inset 0 1px 0 #ffffff12;cursor:pointer;
+}
+.aviator-toast-close:active{transform:scale(.96)}
+@keyframes aviator-toast-enter{from{opacity:0;transform:translate(-50%,-8px) scale(.985)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+@media(max-width:600px){
+ .aviator-toast{top:calc(env(safe-area-inset-top,0px) + 68px);width:calc(100vw - 28px);min-height:94px;
+  gap:7px;padding:8px 8px 8px 12px;border-width:2px}
+ .aviator-toast-brand{font-size:31px;left:4px}
+ .aviator-toast-message{gap:8px}
+ .aviator-toast-message>i{width:36px;height:36px;flex-basis:36px;font-size:21px}
+ .aviator-toast-copy{gap:2px}
+ .aviator-toast-copy strong{font-size:clamp(11px,3vw,15px)}
+ .aviator-toast-copy b{font-size:clamp(18px,5vw,25px)}
+ .aviator-toast-win{flex-basis:34%;min-width:100px;max-width:42%;min-height:68px;padding:6px 8px}
+ .aviator-toast-win small{font-size:clamp(10px,2.8vw,14px)}
+ .aviator-toast-win strong{font-size:clamp(19px,5vw,27px)}
+ .aviator-toast-star{font-size:22px}.star-two{font-size:15px}.star-three{font-size:25px}
+ .aviator-toast-close{flex-basis:42px;width:42px;height:42px;font-size:34px}
+}
+@media(max-width:360px){
+ .aviator-toast{width:calc(100vw - 18px);gap:5px;padding:7px 6px 7px 9px}
+ .aviator-toast-message{gap:6px}
+ .aviator-toast-message>i{width:30px;height:30px;flex-basis:30px;font-size:18px}
+ .aviator-toast-copy strong{font-size:10px}
+ .aviator-toast-copy b{font-size:17px}
+ .aviator-toast-win{min-width:88px;padding:5px 6px}
+ .aviator-toast-win small{font-size:9px}.aviator-toast-win strong{font-size:17px}
+ .aviator-toast-close{flex-basis:34px;width:34px;height:34px;font-size:29px}
+}
+@media(prefers-reduced-motion:reduce){.aviator-toast{animation:none}}
