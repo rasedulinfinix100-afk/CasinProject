@@ -2289,7 +2289,7 @@ Copy this block into the Work Log for each meaningful work batch:
 - [ ] Trigger a clean workflow run (fresh artifact; avoid reusing the same artifact) and verify deploy. Keep game and financial logic untouched.
 
 
-## Owner discussion — transparent Virtual/Demo Activity design (2026-12-14; planning only)
+## Owner discussion — transparent Virtual/Demo Activity design (2026-12-14; superseded by authorized implementation)
 
 ### Owner's requested behavior
 - The owner wants an always-available activity experience associated with each live Aviator round, rather than a repeated/fixed participant count or identical bet pattern on every round.
@@ -2328,9 +2328,9 @@ Copy this block into the Work Log for each meaningful work batch:
 - Default state, retention, reset behavior, and whether the control applies globally or by round remain undecided.
 
 ### Authorization and implementation status
-- **Planning/documentation only.** This entry records the owner's questions and the safe proposed architecture; it does not authorize code, UI, SQL/migrations, database objects, Edge Function changes/deployments, Bridge changes, wallet changes, or GitHub frontend implementation.
-- No implementation has been started. No Supabase data query, log query, diagnostic storage, or database write was performed for this planning entry.
-- Before implementation, obtain the owner's explicit approval of the separated DEMO ACTIVITY presentation, count-variation rules, avatar treatment, Admin controls, and exact scope. Keep Project 1 and all existing real-money logic untouched.
+- **Historical authorization status — superseded 2026-12-14.** This entry originally recorded that implementation was not authorized. The owner subsequently approved a separate read-only Virtual Activity Function with visible `VIRTUAL GiD` identifiers. Implementation and remaining verification gates are recorded in the later section `Aviator — isolated Virtual Activity implementation` below.
+- This planning entry is retained for design history; it is no longer the current implementation status.
+- The later implementation section is authoritative for current status. Keep Project 1 and all existing real-money logic untouched.
 
 
 ## Aviator — isolated Virtual Activity implementation (2026-12-14)
