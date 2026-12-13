@@ -3761,3 +3761,13 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Connected both existing How To Play entry points to this modal. The “detailed rules” action closes it and opens the standalone Game Rules viewport modal.
 - [x] Only UI component, presentation CSS, and modal navigation state changed. No betting, wallet, cashout, round, API, database, SQL, Edge Function, Bridge, Supabase Project 1 or Project 2 changes.
 - [ ] Verify GitHub Actions and owner Android screenshot.
+
+
+### How To Play exact Android reference correction — 2026-12-13
+
+- [x] Compared the owner's two Android screenshots: the second screenshot showed the obsolete navy QUICK GUIDE content rather than the requested orange HOW TO PLAY card.
+- [x] Reworked only the dedicated How To Play presentation CSS to match the first screenshot's physical mobile proportions: compact 39px header, amber body, 44px red icon badges, brown 16px instructional text, and 51px dark-orange detailed-rules footer at the 709px reference width.
+- [x] Added a top-down entrance animation from above the viewport. Existing exact three instructional sentences, numbered order, icons and Detailed Rules navigation are preserved.
+- [x] Added high-specificity component-scoped styles so generic tutorial/global CSS cannot override the intended palette and sizing.
+- [x] No game functions, bet/cashout/wallet/round logic, API, SQL, database, Edge Function, Bridge, Supabase Project 1 or Project 2 changed.
+- [ ] Verify GitHub Pages deployment and owner Android screenshot after cache refresh.
