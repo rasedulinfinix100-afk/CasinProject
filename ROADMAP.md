@@ -3934,3 +3934,14 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Preserve the existing bootstrap/session cache, spin recovery, wallet and Universal Gaming Bridge behavior. No database migration/table or Project 1 change.
 - [ ] Verify Android visual quality, pending-bootstrap behavior, successful-bootstrap dismissal, GitHub Actions build and live Pages deployment.
 - Detailed implementation and test checklist: GameBuildRoadmap/Jackpot-A Build-roadmap.md.
+
+
+## Jackpot A — slim wheel-colored bottom bar (2026-12-13)
+
+- [x] Remove the BET PER SELECTED ROW (BDT) card, label and input from the player bottom bar.
+- [x] Keep Balance left and Total Bet / selected-row count right.
+- [x] Make the bar a thin, flat, full-width fixed strip attached to the screen bottom, with safe-area support.
+- [x] Use a darkened gradient sampled from the wheel segment palette and compact the existing Undo/Spin/×2 controls.
+- [x] Preserve bet calculations, spin API, wallet settlement and Bridge behavior; no database or Project 1 changes.
+- [ ] Verify Android layout, build and Pages deployment.
+- Detailed checklist: GameBuildRoadmap/Jackpot-A Build-roadmap.md.
