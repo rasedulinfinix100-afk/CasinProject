@@ -176,7 +176,9 @@ Deno.serve(async(req:Request)=>{
   const token=auth.startsWith("Bearer ")?auth.slice(7):"";
   const body=await req.json().catch(()=>null);
   if(!body||typeof body!=="object"||Array.isArray(body)) return reply({error:"INVALID_JSON"},400);
-  const user=await authenticatePlayer(token);
+  const p1Anon=req.headers.get("x-p1-apikey")??"";
+  if(p1Anon.length<20||p1Anon.length>512) return reply({error:"PROJECT1_PUBLIC_KEY_REQUIRED"},400);
+  const user=await authenticatePlayer(token,p1Anon);
   if(!user) return reply({error:"SIGN_IN_REQUIRED"},401);
   const action=String(body.action??"");
   try {
