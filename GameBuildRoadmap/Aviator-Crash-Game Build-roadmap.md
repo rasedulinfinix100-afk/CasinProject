@@ -2111,3 +2111,13 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Retained BDT values: 1.00 minimum bet, 10,000.00 maximum bet, 1,000,000.00 maximum win per bet.
 - [x] No game/betting/wallet/cashout/API or Supabase logic changed.
 - [ ] Await build/deployment and owner Android screenshot confirmation.
+
+
+## Standalone Game Rules component — owner video reference (2026-12-13)
+
+- [x] Created dedicated `app/PlayGames/Aviator/Components/AviatorGameRules.tsx`.
+- [x] Connected the existing Game Rules menu item to render this component as a viewport-level modal, separate from the generic menu panel.
+- [x] Reproduced the visible video wording and section order: introductory Aviator description, How To Play, More details, Game Functions, Bet & Cash Out, Auto Play & Auto Cash Out, Live Bets & Statistics, In-Game Chat, Free Bets, Randomisation, Game Menu and Other.
+- [x] Added independent `aviator-game-rules-*` CSS styling in `app/PlayGames/Aviator/Components/styles/aviator.css`: dark content, charcoal header, light typography, red chevron bullets, scrollable viewport, close button and top-down entrance.
+- [x] No existing game functions, betting, cashout, wallet, round engine, API, SQL, Edge Function, Bridge, database or Supabase project was modified.
+- [ ] Build and Android visual verification pending. The instructional image panels are CSS approximations of the video illustrations; refine only if the owner requests after review.
