@@ -16,9 +16,9 @@ export default function JackpotAResult({ open, spin, player, onClose }: Props) {
       <section className="jackpot-a-modal jackpot-a-result-modal" role="dialog" aria-modal="true" aria-label="Spin result">
         <div className="jackpot-a-result-star">★</div>
         <small>JACKPOT A RESULT</small>
-        <h2>{prize === 0 ? 'BETTER LUCK NEXT TIME' : 'CONGRATULATIONS'}</h2>
+        <h2>{prize === 0 ? 'ZERO SEGMENT' : won ? 'CONGRATULATIONS' : 'UNSELECTED PRIZE ROW'}</h2>
         <strong className={`jackpot-a-result-prize ${prize === 0 ? 'is-zero' : ''}`}>{prize === 0 ? '৳0' : '৳' + prize.toLocaleString('en-US')}</strong>
-        <div className="jackpot-a-result-payout"><span>Wallet payout</span><b>৳{payout.toLocaleString('en-US', {minimumFractionDigits:2,maximumFractionDigits:2})}</b></div>
+        <div className="jackpot-a-result-payout"><span>Total stake</span><b>৳{Number(spin.stake_bdt||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</b></div><div className="jackpot-a-result-payout"><span>Wallet payout</span><b>৳{payout.toLocaleString('en-US', {minimumFractionDigits:2,maximumFractionDigits:2})}</b></div>
         <div className="jackpot-a-player-details">
           <div><small>NAME</small><strong>{player.name || 'Player'}</strong></div>
           <div><small>MOBILE</small><strong>{player.phone || '—'}</strong></div>
