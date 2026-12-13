@@ -275,3 +275,5 @@ html:has(.jackpot-a-page),body:has(.jackpot-a-page){height:100%;overflow:hidden}
  background-position:center center;
  background-repeat:no-repeat;
 }
+
+/* Main background reference asset is stored at public/images/jackpot-a/main-background.webp. */
