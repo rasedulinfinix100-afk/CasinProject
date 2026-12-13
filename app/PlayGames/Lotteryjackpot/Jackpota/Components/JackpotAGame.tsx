@@ -9,6 +9,7 @@ import JackpotABottomBar from './JackpotABottomBar';
 import JackpotASettings from './JackpotASettings';
 import JackpotAResult from './JackpotAResult';
 import JackpotAInfoModal from './JackpotAInfoModal';
+import JackpotALoading from './JackpotALoading';
 import './styles/jackpot-a.css';
 
 const defaults: JackpotSegment[] = [
@@ -43,12 +44,22 @@ const sectorOffset = (index:number,count:number) => {
   return ((-90-center)%360+360)%360;
 };
 
+const BOOTSTRAP_CACHE_PREFIX='jackpot-a-bootstrap:v1:';
+const bootstrapInFlight=new Map<string,Promise<any>>();
+function readBootstrapCache(userId:string){
+  try{const raw=sessionStorage.getItem(BOOTSTRAP_CACHE_PREFIX+userId);if(!raw)return null;const value=JSON.parse(raw);return value?.userId===userId?value:null;}catch{return null;}
+}
+function writeBootstrapCache(userId:string,patch:Record<string,unknown>){
+  try{const current=readBootstrapCache(userId)||{userId};sessionStorage.setItem(BOOTSTRAP_CACHE_PREFIX+userId,JSON.stringify({...current,...patch,userId}));}catch{}
+}
+
 export default function JackpotAGame() {
   const account = useAccountState();
   const [segments,setSegments] = useState<JackpotSegment[]>(defaults);
   const [config,setConfig] = useState<any>(null);
   const [balance,setBalance] = useState<number|null>(null);
   const [balanceLoading,setBalanceLoading] = useState(true);
+  const [initialLoading,setInitialLoading] = useState(true);
   const [betAmount,setBetAmount] = useState(100);
   const [selectedSegments,setSelectedSegments] = useState<number[]>([]);
   const [rotation,setRotation] = useState(0);
@@ -87,55 +98,63 @@ export default function JackpotAGame() {
   useEffect(()=>{setBetAmount(current=>Math.min(selectedMaxBet,Math.max(selectedMinBet,current)));},[selectedMinBet,selectedMaxBet]);
 
   const load = useCallback(async () => {
-    if (!account.userId) { setBalance(null); setBalanceLoading(false); return; }
-    setError('');
-    const [cfg,bal,hist] = await Promise.all([
-      jackpotARequest({action:'config'}),
-      jackpotARequest({action:'balance'}),
-      jackpotARequest({action:'history'}),
-    ]);
-    if (cfg.error) setError(cfg.error.message);
-    else if (cfg.data?.settings) {
-      setConfig({...cfg.data.settings,registration_status:cfg.data.registration_status});
-      if (Array.isArray(cfg.data.settings.segments)) setSegments(cfg.data.settings.segments);
-      setBetAmount(current => Math.min(Number(cfg.data.settings.max_bet_bdt ?? 10000),Math.max(Number(cfg.data.settings.min_bet_bdt ?? 1),current)));
+    if (!account.userId) {
+      setBalance(null);setBalanceLoading(false);setInitialLoading(false);setConfig(null);setHistory([]);
+      return;
     }
-    if (bal.error) { setBalance(null); setError(current => current || bal.error!.message); }
-    else setBalance(Number(bal.data?.balance ?? bal.data?.wallet?.balance ?? 0));
-    if (!hist.error && Array.isArray(hist.data?.spins)) {
-      setHistory(hist.data.spins);
-      let savedRequestId:string|null=null;
-      try { savedRequestId=sessionStorage.getItem('jackpot-a-pending-spin'); } catch {}
-      const unresolved=hist.data.spins.find((item:any)=>item.status!=='settled'&&item.status!=='failed');
-      const requestId=savedRequestId || unresolved?.client_request_id || null;
-      if(requestId) {
-        setLastRequestId(requestId);
-        setRecoveryRequired(true);
-        try { sessionStorage.setItem('jackpot-a-pending-spin',requestId); } catch {}
-        const recovered=await jackpotARequest({action:'spin_status',client_request_id:requestId});
-        if(!recovered.error && recovered.data?.spin?.status==='settled') {
-          const spinData=recovered.data.spin;
-          setPendingSpin(spinData);setResult(spinData);
-          setSelectedSegments((spinData.selected_segments||[]).map((item:any)=>Number(item.segment_index)));
-          setRecoveryRequired(false);
-          setRotation(sectorOffset(Number(spinData.segment_index),21));
-          setResultOpen(true);
-          if(recovered.data.balance_after!=null)setBalance(Number(recovered.data.balance_after));
-        } else if(!recovered.error && recovered.data?.spin?.status==='failed') {
-          setRecoveryRequired(false);
-          setError('The previous bet was rejected before debit; no wallet funds were taken.');
-          try { sessionStorage.removeItem('jackpot-a-pending-spin'); } catch {}
-          setLastRequestId(null);
-        } else if(recovered.error && recovered.error.status===404) {
-          setRecoveryRequired(false);
-          try { sessionStorage.removeItem('jackpot-a-pending-spin'); } catch {}
-          setLastRequestId(null);
-        } else if(recovered.error) {
-          setError('Previous spin is being safely reconciled. Please wait before placing another bet.');
-        }
+    const userId=account.userId;
+    const cached=readBootstrapCache(userId);
+    const applyBootstrap=(data:any)=>{
+      if(data.settings)setConfig({...data.settings,registration_status:data.registration_status});
+      if(Array.isArray(data.settings?.segments))setSegments(data.settings.segments);
+      if(data.balance!==undefined&&data.balance!==null)setBalance(Number(data.balance));
+      if(Array.isArray(data.spins))setHistory(data.spins);
+      if(data.recovery_pending&&data.pending_request_id){
+        setLastRequestId(String(data.pending_request_id));setRecoveryRequired(true);
+        try{sessionStorage.setItem('jackpot-a-pending-spin',String(data.pending_request_id));}catch{}
+        setError('Previous spin is being safely reconciled. Please check its status before another bet.');
+      }else if(data.recovered_spin?.status==='settled'){
+        const spinData=data.recovered_spin;
+        setPendingSpin(spinData);setResult(spinData);
+        setSelectedSegments((spinData.selected_segments||[]).map((item:any)=>Number(item.segment_index)));
+        setRecoveryRequired(false);setLastRequestId(null);
+        setRotation(sectorOffset(Number(spinData.segment_index),21));setResultOpen(true);
+        try{sessionStorage.removeItem('jackpot-a-pending-spin');}catch{}
+      }else{
+        setRecoveryRequired(false);
       }
+      setBetAmount(current=>Math.min(Number(data.settings?.max_bet_bdt??10000),Math.max(Number(data.settings?.min_bet_bdt??1),current)));
+    };
+    if(cached){
+      applyBootstrap(cached);setBalanceLoading(false);setInitialLoading(false);return;
     }
-    setBalanceLoading(false);
+    setInitialLoading(true);setBalanceLoading(true);setError('');
+    let request=bootstrapInFlight.get(userId);
+    if(!request){
+      request=jackpotARequest({action:'bootstrap'});
+      bootstrapInFlight.set(userId,request);
+    }
+    try{
+      const response=await request;
+      if(response.error||!response.data){
+        setError(response.error?.message||'Game data could not be loaded. Please retry.');
+        return;
+      }
+      const data=response.data;
+      applyBootstrap(data);
+      writeBootstrapCache(userId,{
+        registration_status:data.registration_status,
+        settings:data.settings,
+        balance:data.balance,
+        spins:data.spins,
+        recovery_pending:data.recovery_pending===true,
+        pending_request_id:data.pending_request_id??null,
+        recovered_spin:data.recovered_spin??null,
+      });
+    }finally{
+      if(bootstrapInFlight.get(userId)===request)bootstrapInFlight.delete(userId);
+      setBalanceLoading(false);setInitialLoading(false);
+    }
   },[account.userId]);
 
   useEffect(()=>{ if(!account.loading) void load(); },[account.loading,load]);
@@ -147,8 +166,9 @@ export default function JackpotAGame() {
     setResult(pendingSpin);
     setResultOpen(true);
     if (Number.isFinite(Number(pendingSpin.balance_after))) setBalance(Number(pendingSpin.balance_after));
-    void jackpotARequest({action:'history'}).then(r=>{if(!r.error&&Array.isArray(r.data?.spins))setHistory(r.data.spins);});
-  },[spinning,pendingSpin]);
+    setHistory(current=>[pendingSpin,...current.filter((item:any)=>item.id!==pendingSpin.id)].slice(0,50));
+    if(account.userId)writeBootstrapCache(account.userId,{balance:Number.isFinite(Number(pendingSpin.balance_after))?Number(pendingSpin.balance_after):balance,spins:[pendingSpin,...history.filter((item:any)=>item.id!==pendingSpin.id)].slice(0,50),recovery_pending:false,pending_request_id:null,recovered_spin:null});
+  },[spinning,pendingSpin,account.userId,balance,history]);
 
   const toggleSegment=(index:number)=>{
     if(spinning||busy||recoveryRequired)return;
@@ -190,7 +210,7 @@ export default function JackpotAGame() {
     setBusy(false); setNotice('');
     if (response.error || !response.data?.spin) {
       setError(response.error?.message || 'Spin was not confirmed. Check the status before trying again.');
-      if (response.data?.balance_after != null) setBalance(Number(response.data.balance_after));
+      if (response.data?.balance_after != null) {setBalance(Number(response.data.balance_after));writeBootstrapCache(account.userId,{balance:Number(response.data.balance_after)});}
       if(response.data?.pending_request_id){
         setLastRequestId(response.data.pending_request_id);
         try { sessionStorage.setItem('jackpot-a-pending-spin',response.data.pending_request_id); } catch {}
@@ -203,7 +223,10 @@ export default function JackpotAGame() {
     }
     const spinData = response.data.spin;
     setPendingSpin(spinData);
-    if (response.data.balance_after != null) setBalance(Number(response.data.balance_after));
+    if (response.data.balance_after != null) {
+      setBalance(Number(response.data.balance_after));
+      writeBootstrapCache(account.userId,{balance:Number(response.data.balance_after)});
+    }
     const idx = Number(spinData.segment_index);
     const nextRotation = rotation + 360*6 + sectorOffset(idx,segments.length);
     setSpinning(true);
@@ -227,7 +250,7 @@ export default function JackpotAGame() {
       setRecoveryRequired(false);
       setRotation(sectorOffset(Number(response.data.spin.segment_index),segments.length));
       setResultOpen(true);
-      if(response.data.balance_after!=null)setBalance(Number(response.data.balance_after));
+      if(response.data.balance_after!=null){setBalance(Number(response.data.balance_after));writeBootstrapCache(account.userId,{balance:Number(response.data.balance_after),recovery_pending:false,pending_request_id:null,recovered_spin:null});}
     }else {setRecoveryRequired(true);setError('The previous spin is still being reconciled. Please wait before placing another bet.');}
   };
 
@@ -241,7 +264,8 @@ export default function JackpotAGame() {
         {error && <div className="jackpot-a-message is-error" role="alert">{error}{lastRequestId && <button onClick={recoverPending}>CHECK SPIN STATUS</button>}</div>}
         {notice && <div className="jackpot-a-message">{notice}</div>}
       </section>
-      <JackpotABottomBar balance={balance} balanceLoading={balanceLoading} betAmount={betAmount} minBet={selectedMinBet} maxBet={selectedMaxBet} spinning={spinning} busy={busy||recoveryRequired} selectedCount={selectedRows.length} totalBet={totalBet} canUndo={selectedSegments.length>0} canDouble={canDouble} onBetChange={updateBet} onUndo={undoSelection} onDouble={doubleBet} onSpin={spin}/>
+      <JackpotABottomBar balance={balance} balanceLoading={balanceLoading} betAmount={betAmount} minBet={selectedMinBet} maxBet={selectedMaxBet} spinning={spinning} busy={busy||recoveryRequired||initialLoading} selectedCount={selectedRows.length} totalBet={totalBet} canUndo={selectedSegments.length>0} canDouble={canDouble} onBetChange={updateBet} onUndo={undoSelection} onDouble={doubleBet} onSpin={spin}/>
+      {initialLoading && <JackpotALoading/>}
       <JackpotASettings open={settingsOpen} musicOn={musicOn} wheelSoundOn={wheelSoundOn} musicAvailable={config?.background_music_enabled===true} wheelSoundAvailable={config?.wheel_sound_enabled===true} onMusic={setMusicOn} onWheelSound={setWheelSoundOn} onHistory={()=>{setSettingsOpen(false);setHistoryOpen(true);}} onRules={()=>{setSettingsOpen(false);setRulesOpen(true);}} onLimits={()=>{setSettingsOpen(false);setLimitsOpen(true);}} onClose={()=>setSettingsOpen(false)}/>
       <JackpotAResult open={resultOpen} spin={result} player={player} onClose={()=>{setResultOpen(false);setLastRequestId(null);setRecoveryRequired(false);try{sessionStorage.removeItem('jackpot-a-pending-spin');}catch{}}}/>
       <JackpotAInfoModal title="MY SPIN HISTORY" open={historyOpen} onClose={()=>setHistoryOpen(false)}>
