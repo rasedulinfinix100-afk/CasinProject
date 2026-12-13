@@ -3856,3 +3856,10 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Align sector index 0 with the top pointer and adjust server-result rotation to the updated sector-center geometry.
 - [x] Keep pointer and stand stationary while the wheel disk rotates.
 - [ ] Verify the rendered result and Android tap/animation behavior after Pages deployment.
+## Jackpot A — Prize label and palette correction (2026-12-13)
+
+- [x] Rotate the 21 prize/zero labels radially to avoid the overlap visible in the owner's Android screenshot.
+- [x] Correct prize wedge colors to match the owner's reference order while retaining white zero wedges.
+- [x] Polish the navy/blue starfield lighting behind the wheel.
+- [ ] Confirm Android rendering and tap behavior after deployment.
+- [ ] Commit and wire the owner's supplied PNG binaries; current production references still use SVG artwork/CSS.
