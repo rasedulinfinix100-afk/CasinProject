@@ -519,3 +519,97 @@ html:has(.jackpot-a-page),body:has(.jackpot-a-page){height:100%;overflow:hidden}
  .jackpot-a-loading-wheel-frame .jackpot-a-wheel-rotor{transform:rotate(0deg)!important}
  .jackpot-a-loading-energy{display:none}
 }
+
+/* Owner-requested Jackpot A slim, full-width, wheel-segment color-grade bottom bar. */
+.jackpot-a-bottom-wrap{
+ position:fixed!important;
+ z-index:40!important;
+ left:0!important;
+ right:0!important;
+ bottom:0!important;
+ width:100%!important;
+ max-width:none!important;
+ margin:0!important;
+ padding:4px 8px calc(4px + env(safe-area-inset-bottom))!important;
+ display:flex;
+ flex-direction:column;
+ gap:3px;
+ border:0!important;
+ border-radius:0!important;
+ background:
+  linear-gradient(180deg,rgba(3,5,12,.88),rgba(3,5,12,.97)),
+  linear-gradient(100deg,#0754ff 0%,#f8f7f2 9%,#ff6500 18%,#fffdf7 27%,#8a00c9 36%,#fffdf7 45%,#0788ed 54%,#fffdf7 63%,#ed1118 72%,#fffdf7 81%,#f00080 90%,#a45a08 100%)!important;
+ box-shadow:0 -2px 12px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.2)!important;
+}
+.jackpot-a-wallet-bar{
+ order:0;
+ width:100%!important;
+ max-width:none!important;
+ margin:0!important;
+ display:flex!important;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px!important;
+}
+.jackpot-a-wallet-bar>div{
+ min-width:0;
+ flex:1 1 50%;
+ display:flex;
+ flex-direction:row!important;
+ align-items:center;
+ justify-content:flex-start;
+ gap:6px!important;
+ padding:1px 3px!important;
+ border:0!important;
+ border-radius:0!important;
+ background:transparent!important;
+ box-shadow:none!important;
+}
+.jackpot-a-wallet-bar .jackpot-a-total-value{
+ justify-content:flex-end;
+ text-align:right;
+}
+.jackpot-a-wallet-bar small{
+ font-size:7px!important;
+ line-height:1.1;
+ letter-spacing:.7px!important;
+ color:#f0eaf5!important;
+ white-space:nowrap;
+}
+.jackpot-a-wallet-bar strong{
+ font:900 12px/1.15 Sora,Arial,sans-serif!important;
+ color:#fff!important;
+ text-shadow:0 1px 5px #000,0 0 7px rgba(255,255,255,.18)!important;
+}
+.jackpot-a-wallet-bar .jackpot-a-balance-value{border:0!important}
+.jackpot-a-wallet-bar .jackpot-a-total-value{border:0!important}
+.jackpot-a-actions.jackpot-a-image-actions{
+ order:1;
+ width:100%!important;
+ max-width:none!important;
+ margin:0!important;
+ display:grid;
+ grid-template-columns:1fr 1.12fr 1fr;
+ align-items:center;
+ gap:7px!important;
+}
+.jackpot-a-image-actions .jackpot-a-image-button img{
+ width:100%;
+ max-height:34px!important;
+ object-fit:contain;
+}
+.jackpot-a-image-actions .jackpot-a-spin-image img{max-height:43px!important}
+.jackpot-a-image-button{filter:drop-shadow(0 1px 3px rgba(0,0,0,.8))}
+@media(min-width:700px){
+ .jackpot-a-bottom-wrap{max-width:none!important;padding:5px 12px calc(5px + env(safe-area-inset-bottom))!important}
+ .jackpot-a-image-actions .jackpot-a-image-button img{max-height:36px!important}
+ .jackpot-a-image-actions .jackpot-a-spin-image img{max-height:46px!important}
+}
+@media(max-width:360px){
+ .jackpot-a-bottom-wrap{padding-left:5px!important;padding-right:5px!important}
+ .jackpot-a-wallet-bar{gap:3px!important}
+ .jackpot-a-wallet-bar>div{gap:4px!important}
+ .jackpot-a-wallet-bar small{font-size:6px!important;letter-spacing:.35px!important}
+ .jackpot-a-wallet-bar strong{font-size:11px!important}
+ .jackpot-a-image-actions{gap:4px!important}
+}
