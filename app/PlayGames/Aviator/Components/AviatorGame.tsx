@@ -126,6 +126,7 @@ export default function AviatorGame() {
         if(active){setAllRoundBets([]);setAllRoundSummary(null);setVirtualRoundBets([]);setVirtualRoundSummary(null);}
         return;
       }
+      if(!account.userId){setAllRoundBets([]);setAllRoundSummary(null);}
       const virtualRequest=fetch(GAMING_URL+'/functions/v1/aviator-virtual-activity',{
         method:'POST',
         headers:{'Content-Type':'application/json',apikey:GAMING_ANON_KEY,Authorization:'Bearer '+GAMING_ANON_KEY},
@@ -283,6 +284,7 @@ export default function AviatorGame() {
         const newRound=Boolean(incomingRoundId&&incomingRoundId!==clock.roundId);
         const countdownMoved=nextSecond!==clock.lastServerSecond;
         if(newRound||phaseRef.current!=='waiting'||countdownMoved){
+          if(newRound){setVirtualRoundBets([]);setVirtualRoundSummary(null);setAllRoundBets([]);setAllRoundSummary(null);}
           clock.roundId=incomingRoundId??clock.roundId;
           clock.lastServerSecond=nextSecond;
           clock.baseProgress=8-nextSecond;
