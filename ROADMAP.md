@@ -3890,3 +3890,10 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Replace the simple-looking center disc with a sculpted multi-layer 3D hub: dark socket, metal collar, raised gold dome, concentric bevels and glossy reflections.
 - [x] Rework LED bulbs as recessed metallic modules with defined lens and socket.
 - [ ] Validate final visual appearance on owner's Android device.
+
+## Jackpot A — Reference-matched minimal neon bezel (2026-12-13)
+
+- [x] Remove the previous vintage gold/red multi-ring border and perimeter LED bulbs/studs.
+- [x] Implement a clean wide black graphite bezel with a thin pink/yellow/cyan gradient outer edge and a fine inner neon ring, matching the newly supplied wheel reference.
+- [x] Leave 21 sector layout and all selection/spin/settlement logic untouched.
+- [ ] Await Android screenshot review after deployment.
