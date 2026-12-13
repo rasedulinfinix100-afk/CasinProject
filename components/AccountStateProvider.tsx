@@ -80,7 +80,7 @@ export function AccountStateProvider({ children }: { children: ReactNode }) {
         return;
       }
 
-      if (cachedAccount?.userId === userId) {
+      if (cachedAccount?.userId === userId && typeof cachedAccount.fullName === 'string') {
         requestedUser.current = userId;
         if (active) setState(cachedAccount);
         return;
