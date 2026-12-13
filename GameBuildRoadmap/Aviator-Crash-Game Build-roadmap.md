@@ -2121,3 +2121,12 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Added independent `aviator-game-rules-*` CSS styling in `app/PlayGames/Aviator/Components/styles/aviator.css`: dark content, charcoal header, light typography, red chevron bullets, scrollable viewport, close button and top-down entrance.
 - [x] No existing game functions, betting, cashout, wallet, round engine, API, SQL, Edge Function, Bridge, database or Supabase project was modified.
 - [ ] Build and Android visual verification pending. The instructional image panels are CSS approximations of the video illustrations; refine only if the owner requests after review.
+
+
+## How To Play screenshot-matched orange modal (2026-12-13)
+
+- [x] Created dedicated AviatorHowToPlay.tsx component for the orange How To Play modal.
+- [x] Kept the three instructional sentences exactly as visible in the owner's screenshot, with 01/02/03 numbering, red round icons, amber body, darker orange header/footer and dark brown text.
+- [x] Menu and footer How To Play entry points open the new modal. Clicking “detailed rules” closes it and opens AviatorGameRules.tsx as a separate viewport modal.
+- [x] No game/financial functions, betting, cashout, wallet, API, database, Edge Function, Bridge or Supabase Project 1/Project 2 changes.
+- [ ] Await Actions build and owner Android visual verification.
