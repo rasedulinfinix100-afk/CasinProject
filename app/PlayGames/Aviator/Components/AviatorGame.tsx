@@ -25,6 +25,7 @@ import './styles/aviator.css';
 const initialSlots: BetSlotState[] = [
   {id:1,amount:1,status:'ready',cashoutAt:null,payout:0,autoBet:false,autoCashOut:false,autoCashOutAt:1.10},
   {id:2,amount:1,status:'ready',cashoutAt:null,payout:0,autoBet:false,autoCashOut:false,autoCashOutAt:1.10},
+  {id:3,amount:1,status:'ready',cashoutAt:null,payout:0,autoBet:false,autoCashOut:false,autoCashOutAt:1.10},
 ];
 
 const initialRoundHistory: RoundHistoryItem[] = [];
