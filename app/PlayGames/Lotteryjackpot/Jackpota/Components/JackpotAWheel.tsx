@@ -17,30 +17,30 @@ export default function JackpotAWheel({segments,rotation,spinning,onTransitionEn
   return <div className="jackpot-a-wheel-shell jackpot-a-reference-shell">
     <svg className="jackpot-a-wheel-stand" viewBox="0 0 500 580" aria-hidden="true">
       <defs>
-        <linearGradient id="ja-stand-red" x1="0" x2="1" y1="0" y2="0"><stop stopColor="#7d0710"/><stop offset=".18" stopColor="#ed151b"/><stop offset=".5" stopColor="#ff4a36"/><stop offset=".82" stopColor="#d20b16"/><stop offset="1" stopColor="#65040c"/></linearGradient>
-        <linearGradient id="ja-base-red" x1="0" x2="0" y1="0" y2="1"><stop stopColor="#ff6c4b"/><stop offset=".18" stopColor="#f51c20"/><stop offset=".65" stopColor="#c60012"/><stop offset="1" stopColor="#69000a"/></linearGradient>
-        <linearGradient id="ja-stand-gold" x1="0" x2="0" y1="0" y2="1"><stop stopColor="#fffde0"/><stop offset=".16" stopColor="#fff078"/><stop offset=".34" stopColor="#d98208"/><stop offset=".52" stopColor="#fff5a0"/><stop offset=".72" stopColor="#a64b00"/><stop offset=".9" stopColor="#ffd747"/><stop offset="1" stopColor="#fff8c0"/></linearGradient>
-        <linearGradient id="ja-base-glass" x1="0" x2="0" y1="0" y2="1"><stop stopColor="#ff8b75" stopOpacity=".95"/><stop offset=".18" stopColor="#ff3b35" stopOpacity=".55"/><stop offset=".48" stopColor="#d80018" stopOpacity="0"/><stop offset="1" stopColor="#5d0008" stopOpacity=".72"/></linearGradient>
+        <linearGradient id="ja-stand-red" x1="0" x2="0" y1="0" y2="1"><stop stopColor="#4a4b55"/><stop offset=".12" stopColor="#171820"/><stop offset=".42" stopColor="#05060b"/><stop offset=".72" stopColor="#10121a"/><stop offset="1" stopColor="#383943"/></linearGradient>
+        <linearGradient id="ja-base-red" x1="0" x2="0" y1="0" y2="1"><stop stopColor="#555761"/><stop offset=".1" stopColor="#242630"/><stop offset=".34" stopColor="#090a10"/><stop offset=".68" stopColor="#11131c"/><stop offset=".9" stopColor="#272a34"/><stop offset="1" stopColor="#05060a"/></linearGradient>
+        <linearGradient id="ja-stand-gold" x1="0" x2="1" y1="0" y2="1"><stop stopColor="#fff0ff"/><stop offset=".22" stopColor="#ff4bd8"/><stop offset=".5" stopColor="#35d9ff"/><stop offset=".76" stopColor="#7b5cff"/><stop offset="1" stopColor="#ffb7ec"/></linearGradient>
+        <linearGradient id="ja-base-glass" x1="0" x2="1" y1="0" y2="1"><stop stopColor="#fff" stopOpacity=".26"/><stop offset=".24" stopColor="#d8d9e7" stopOpacity=".06"/><stop offset=".6" stopColor="#090a12" stopOpacity="0"/><stop offset="1" stopColor="#000" stopOpacity=".65"/></linearGradient>
         <linearGradient id="ja-rim-chrome" x1="0" x2="1" y1="0" y2="1"><stop stopColor="#fffde1"/><stop offset=".16" stopColor="#ffc52c"/><stop offset=".3" stopColor="#8b3000"/><stop offset=".48" stopColor="#fff8a0"/><stop offset=".68" stopColor="#c36a06"/><stop offset=".84" stopColor="#fff4a0"/><stop offset="1" stopColor="#7a2300"/></linearGradient>
-        <radialGradient id="ja-stand-glow"><stop stopColor="#075bff" stopOpacity=".34"/><stop offset="1" stopColor="#020817" stopOpacity="0"/></radialGradient>
+        <radialGradient id="ja-stand-glow"><stop stopColor="#36dfff" stopOpacity=".24"/><stop offset=".42" stopColor="#ed45ce" stopOpacity=".12"/><stop offset="1" stopColor="#020308" stopOpacity="0"/></radialGradient>
         <filter id="ja-stand-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
       </defs>
       <ellipse cx="250" cy="535" rx="232" ry="39" fill="#090205" opacity=".98" filter="url(#ja-stand-shadow)"/>
-      <ellipse cx="250" cy="528" rx="205" ry="18" fill="#ff9b19" opacity=".12" filter="url(#ja-stand-shadow)"/>
-      <ellipse cx="250" cy="520" rx="218" ry="28" fill="#ff4b18" opacity=".12" filter="url(#ja-stand-shadow)"/>
+      <ellipse cx="250" cy="528" rx="205" ry="18" fill="#42dfff" opacity=".14" filter="url(#ja-stand-shadow)"/>
+      <ellipse cx="250" cy="520" rx="218" ry="28" fill="#e94bcf" opacity=".10" filter="url(#ja-stand-shadow)"/>
       <circle cx="250" cy="270" r="310" fill="url(#ja-stand-glow)"/>
-      <path d="M104 499 L158 382 Q250 342 342 382 L396 499 Z" fill="#4b0008" stroke="#ffdf45" strokeWidth="10"/>
+      <path d="M104 499 L158 382 Q250 342 342 382 L396 499 Z" fill="#080910" stroke="#242631" strokeWidth="10"/>
       <path d="M112 492 L163 390 Q250 352 337 390 L388 492 Z" fill="url(#ja-stand-red)" stroke="url(#ja-stand-gold)" strokeWidth="7"/>
-      <path d="M137 477 L177 402 Q250 368 323 402 L363 477" fill="none" stroke="#ff9b63" strokeWidth="7" opacity=".62"/>
-      <path d="M151 476 L187 416 Q250 386 313 416 L349 476" fill="none" stroke="#fff2a0" strokeWidth="2.2" opacity=".85"/>
-      <path d="M130 486 L174 405 Q250 375 326 405 L370 486" fill="none" stroke="#ffcf32" strokeWidth="3"/>
-      <path d="M142 488 L181 414 Q250 388 319 414 L358 488" fill="none" stroke="#ff8b47" strokeWidth="2" opacity=".8"/>
-      <path d="M76 489 Q250 471 424 489 L465 524 Q474 548 445 559 H55 Q26 548 35 524 Z" fill="#4a0008" stroke="#7c2b00" strokeWidth="5"/>
+      <path d="M137 477 L177 402 Q250 368 323 402 L363 477" fill="none" stroke="#ff55d8" strokeWidth="3.5" opacity=".5"/>
+      <path d="M151 476 L187 416 Q250 386 313 416 L349 476" fill="none" stroke="#66eaff" strokeWidth="2.2" opacity=".82"/>
+      <path d="M130 486 L174 405 Q250 375 326 405 L370 486" fill="none" stroke="#ff58d8" strokeWidth="2.2"/>
+      <path d="M142 488 L181 414 Q250 388 319 414 L358 488" fill="none" stroke="#64e8ff" strokeWidth="1.7" opacity=".8"/>
+      <path d="M76 489 Q250 471 424 489 L465 524 Q474 548 445 559 H55 Q26 548 35 524 Z" fill="#030409" stroke="#252631" strokeWidth="5"/>
       <path d="M86 490 Q250 477 414 490 L457 525 Q464 540 445 550 H55 Q36 540 43 525 Z" fill="url(#ja-base-red)" stroke="url(#ja-rim-chrome)" strokeWidth="7"/>
       <path d="M88 493 Q250 482 412 493 L447 523 Q250 536 53 523 Z" fill="url(#ja-base-glass)" opacity=".9"/>
       <path d="M62 518 Q250 532 438 518" fill="none" stroke="#ffef8c" strokeWidth="2.2" opacity=".9"/>
-      <path d="M80 540 Q250 550 420 540" fill="none" stroke="#ff7d40" strokeWidth="2" opacity=".65"/>
-      <path d="M54 519 Q250 532 446 519" fill="none" stroke="#fff6a0" strokeWidth="4"/>
+      <path d="M80 540 Q250 550 420 540" fill="none" stroke="#56e8ff" strokeWidth="1.8" opacity=".62"/>
+      <path d="M54 519 Q250 532 446 519" fill="none" stroke="url(#ja-stand-gold)" strokeWidth="3.2"/>
       <path d="M61 541 H439" stroke="#79000a" strokeWidth="5" opacity=".75"/>
       <ellipse cx="250" cy="525" rx="190" ry="7" fill="#ffca35" opacity=".55"/>
       {Array.from({length:5},(_,i)=><ellipse key={i} cx={112+i*69} cy="520" rx="10" ry="3" fill="#fff4a4" opacity=".9" filter="url(#ja-stand-shadow)"/>)}
