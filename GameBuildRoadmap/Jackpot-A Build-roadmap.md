@@ -7,95 +7,108 @@
 - Supabase Project 2: `CasinProject-Gaming` (`tvmzoquucfxtqddmftid`)
 - Shared settlement: existing `universal-gaming-bridge` contract `1.0.0`
 - Started: 2026-12-13
-- Current status: isolated frontend, Admin interface, Project 2 spin ledger, configuration validation and both dedicated Edge Functions have been added. The game and both matching wallet/Bridge registrations remain disabled. Real-money conformance and latest GitHub Pages build verification are still required.
+- Current status: 21-sector player UI, selectable prize rows, per-row betting limits, server-side selection/payout logic, Admin interface, Project 2 spin ledger and both dedicated Edge Functions have been implemented. The game and both matching wallet/Bridge registrations remain disabled. Real-money conformance and latest GitHub Pages build verification are still required.
 
 ## Approved game rules
 
-- Wheel contains exactly 17 sectors in this order:
+- Wheel contains exactly 21 sectors in this order:
   1. ৳10,000
   2. ৳0
   3. ৳100
-  4. ৳9,000
-  5. ৳0
-  6. ৳200
-  7. ৳8,000
+  4. ৳0
+  5. ৳9,000
+  6. ৳0
+  7. ৳200
   8. ৳0
-  9. ৳300
-  10. ৳7,000
-  11. ৳0
-  12. ৳400
-  13. ৳6,000
+  9. ৳8,000
+  10. ৳0
+  11. ৳300
+  12. ৳0
+  13. ৳7,000
   14. ৳0
-  15. ৳100
-  16. ৳5,000
-  17. ৳0
-- Six zero sectors are separate and fixed at wheel indexes 1, 4, 7, 10, 13 and 16 (zero-based).
-- Eleven prize sectors retain the original amounts and order.
-- Initial Base Bet: ৳100; it is configurable in Jackpot A Admin.
-- Gross payout formula: `Payout = Bet Amount × Segment Prize ÷ Base Bet`.
-- The amount submitted to the server is the actual stake. Doubling the stake therefore doubles the same segment's payout; the client never calculates or authorizes the wallet credit.
-- Initial min/max stake: ৳1 / ৳10,000. Initial maximum payout: ৳1,000,000.
+  15. ৳400
+  16. ৳0
+  17. ৳6,000
+  18. ৳0
+  19. ৳100
+  20. ৳0
+  21. ৳5,000
+- The wheel has eleven prize sectors and ten separate, non-adjacent zero sectors. Zero sectors are fixed at zero-based indexes 1, 3, 5, 7, 9, 11, 13, 15, 17 and 19.
+- Players can select one or more non-zero prize rows by tapping their wheel sectors. Zero rows cannot be selected.
+- One Bet Amount applies to each selected row. Total Stake = Bet Amount × number of selected rows.
+- Undo removes the most recently selected row. ×2 doubles the Bet Amount on every selected row before Spin.
+- Once Spin is submitted, selection, Undo, ×2 and bet editing are locked; the spin cannot be cancelled or undone.
+- The wheel outcome is chosen by the trusted server across all 21 sectors. If it lands on one of the selected rows, only that winning row pays; if it lands on an unselected prize row or any zero row, payout is ৳0.
+- Initial Base Bet: ৳100; Admin can change it.
+- Gross payout formula: `Payout = Winning Row Bet × Segment Prize ÷ Base Bet`.
+- Doubling the Bet Amount therefore doubles the payout for the same winning row. The browser does not calculate or authorize wallet credit.
+- Initial per-prize-row min/max bet: ৳1 / ৳10,000. Admin can configure each prize row independently.
+- Initial maximum payout: ৳1,000,000.
 - Spin duration default: 7,200 ms; Admin can set 4,000–15,000 ms.
-- Every in-progress spin keeps the immutable configuration snapshot recorded when it was accepted.
+- Each accepted spin stores the selected rows and immutable configuration snapshot; a later Admin change cannot alter an in-progress spin.
 
-## Published default odds and house edge
+## Published default odds and House Edge
 
-- Default probability values are stored as integer basis points (10,000 bps = 100%).
-- Segment #1 (৳10,000): 0.50%.
-- Each of the two ৳100 sectors: 4.55%.
-- The other eight non-zero prize sectors: 0.10% each.
-- The six zero sectors: 14.94%, 14.94%, 14.93%, 14.93%, 14.93%, 14.93%.
-- Total probability: 100.00%.
-- With Base Bet ৳100, default theoretical RTP is 95.00%; published theoretical House Edge is 5.00%.
-- Admin configuration is rejected if probabilities do not total exactly 100%, if the six zero sectors are moved/changed, or if theoretical RTP exceeds 95%.
-- House Edge is a long-run mathematical expectation, not a guarantee that the house wins every spin or that a particular player loses. Results are generated server-side with cryptographically secure randomness and the published odds.
+- Default probabilities are integer basis points (10,000 bps = 100%).
+- ৳10,000 row: 0.95%.
+- Each of the two ৳100 rows: 4.55%.
+- The other eight non-zero prize rows: 0.10% each.
+- Five zero rows: 8.92% each; five zero rows: 8.91% each.
+- Total probability across all 21 sectors: 100.00%.
+- Per-row theoretical RTP = segment probability × segment prize ÷ Base Bet. The highest default row RTP is 95.00%; the minimum theoretical House Edge for any selectable row is 5.00%.
+- When multiple rows are selected, the expected RTP over the total stake is the stake-weighted average of those selected rows' RTP values and cannot exceed 95%.
+- Admin configuration is rejected if probabilities do not total exactly 100%, the ten zero sectors move/change, a prize row has invalid min/max bet, or any selectable row's RTP exceeds 95%.
+- House Edge is a long-run mathematical expectation, not a guarantee that the house wins every spin or that a particular player loses. Outcomes use server-side cryptographically secure randomness and the published odds.
 
 ## Repository implementation
 
 - [x] Add static-export player route and responsive full-screen game shell.
 - [x] Add independent Header, Wheel, Bottom Bar, Settings, Result and Information Modal components.
-- [x] Add Balance, Bet Amount, Undo, ×2 and Spin controls. Undo/amount controls are disabled while a submitted spin is being processed.
-- [x] Add published segment odds, RTP/House Edge and Game Limits presentation.
-- [x] Add My Spin History presentation and sessionStorage request-ID recovery after refresh/network interruption.
+- [x] Make all 21 sectors interactive; only the eleven prize rows can be selected.
+- [x] Add selected-row summary, bet per selected row, total stake, Undo-last-selection, ×2 and Spin.
+- [x] Validate selected-row bet ranges in the UI; use the strictest intersecting limits when multiple rows are selected.
+- [x] Lock row selection and bet controls while a submitted spin is processing.
+- [x] Add published per-row odds, maximum row RTP, minimum House Edge and Game Limits presentation.
+- [x] Add My Spin History and request-ID recovery after refresh/network interruption; unresolved requests block new stakes until reconciled.
 - [x] Extend the shared account-state provider with the existing profile Full Name field; the game does not make a separate direct Project 1 profile-table query.
 - [x] Add separate Jackpot A Admin route and sidebar entry.
-- [x] Add Admin controls for Game ON/OFF, Maintenance, Emergency Stop, Base Bet, stake limits, maximum payout, spin duration, 17 prizes, probabilities, RTP and audit reason.
+- [x] Add Admin controls for Game ON/OFF, Maintenance, Emergency Stop, Base Bet, global defaults, each prize row's min/max bet, each sector's prize/probability, maximum payout, spin duration and audit reason.
 - [ ] Replace temporary CSS action glyphs with the owner's final Undo / ×2 / Spin PNG assets if supplied.
-- [ ] Connect the Background Music and Wheel Sound toggles to the owner's supplied audio files; audio assets have not yet been added.
-- [ ] Browser-review the wheel and all modals on Android, 320px–desktop, and reduced-motion settings.
+- [ ] Connect Background Music and Wheel Sound toggles to the owner's supplied audio files; audio assets have not yet been added.
+- [ ] Browser-review wheel selection targets, pointer alignment, result modal and all controls on Android, 320px–desktop, and reduced-motion settings.
 
 ## Project 2 data and security
 
 - [x] Add `public.jackpot_a_spins` as the single dedicated spin/settlement history table. RLS is enabled; anon/authenticated table access is revoked; service_role only.
 - [x] Add unique per-player request IDs and one unresolved-spin guard per player.
-- [x] Persist stake, Base Bet, immutable config snapshot, server seed hash/seed, selected segment, prize, gross payout, debit and settlement operation IDs, and encrypted Bridge-session token for recovery.
+- [x] Persist total stake, Base Bet, selected-row bets, immutable config snapshot, server seed hash/seed, selected outcome, prize, gross payout, debit and settlement operation IDs, and encrypted Bridge-session token for recovery.
 - [x] Add service-role-only `jackpot_a_runtime_secrets` to retrieve the game API key and AES-256-GCM session-encryption key from Vault.
-- [x] Add service-role-only `jackpot_a_admin_config_update` with server-side odds/RTP/segment/limit validation and a bounded Admin audit history in the existing game registry config.
-- [x] Apply Project 2 migrations: `20261213150000_jackpot_a_core_v1`, `20261213160000_jackpot_a_integrity_v2`, and `20261213170000_jackpot_a_zero_segment_positions_v3`.
-- [x] Provision the Jackpot A game API key and session encryption key in Project 2 Vault; only the key hash is stored in the two game-registration records.
+- [x] Add service-role-only `jackpot_a_admin_config_update` with server-side 21-sector/order/zero-position, per-row limits, probability, maximum row RTP and payout-cap validation; keep a bounded Admin audit history in the existing game registry config.
+- [x] Apply Project 2 migrations: `20261213150000_jackpot_a_core_v1`, `20261213160000_jackpot_a_integrity_v2`, `20261213170000_jackpot_a_zero_segment_positions_v3`, `20261213180000_jackpot_a_multi_row_betting_v4`, and `20261213190000_jackpot_a_zero_index_fix_v5`.
+- [x] Provision the Jackpot A game API key and session-encryption key in Project 2 Vault; only the key hash is stored in the two game-registration records.
 - [x] Add matching Project 2 `bridge_games` and Project 1 `game_wallet_clients` rows with the same game UUID and API-key hash.
 - [x] Verify the two registration hashes match.
 - [ ] Keep both registrations disabled until end-to-end conformance tests pass.
 - [ ] Activate both registration rows together only after conformance testing; keep Game ON false until the owner approves live operation.
-- [ ] Verify RLS/grants, game Admin access, player Auth, wallet balance read, debit, positive payout, zero payout, duplicate request replay, ambiguous network recovery and refresh recovery.
+- [ ] Verify RLS/grants, game Admin access, player Auth, wallet balance read, multi-row total debit, selected-row payout, unselected-row/zero payout, duplicate request replay, ambiguous network recovery and refresh recovery.
 - [ ] Confirm no direct Project 1 wallet/ledger access exists in the game runtime. All monetary operations must use the shared Universal Gaming Bridge and the existing approved Project 1 wallet adapter.
 - [ ] No real-money spin, wallet debit, wallet credit or refund has been executed during initial setup; the spin table and Jackpot A Bridge operation count remain zero.
 
 ## Edge Functions
 
-- [x] Deploy Project 2 `jackpot-a-api` v2 (player Auth, config, balance, history, idempotent debit/settlement and recovery).
+- [x] Deploy Project 2 `jackpot-a-api` v3 (player Auth, config, balance, multi-row stake validation, idempotent debit/settlement and recovery).
 - [x] Deploy Project 2 `jackpot-a-admin-control` v2 (Main Admin/Game Admin permission check, config update and operations view).
 - [x] Reuse the existing Universal Gaming Bridge; do not create a Jackpot-specific Bridge.
 - [x] Do not change the existing Bridge, Aviator functions, Project 1 wallet API, Project 1 wallet tables or existing financial RPCs.
 - [ ] Test the deployed Edge Functions with a real signed-in player and the authorized Main Admin.
-- [ ] Test positive and zero payout settlement against the Project 1 wallet ledger and Project 2 Bridge journal before enabling registrations.
+- [ ] Test multi-row debit and selected-row / unselected-row / zero-row settlement against the Project 1 wallet ledger and Project 2 Bridge journal before enabling registrations.
 
 ## Initial verification record — 2026-12-13
 
-- [x] Project 2 reports both Jackpot A Edge Functions ACTIVE (v2).
+- [x] Project 2 reports `jackpot-a-api` ACTIVE v3 and `jackpot-a-admin-control` ACTIVE v2.
 - [x] Both game registrations use the same UUID and SHA-256 key hash; both statuses are `disabled`.
 - [x] Project 2 reports the game API key and session-encryption key are present in Vault (secret values were not returned or exposed).
 - [x] Project 2 spin table exists, RLS is enabled, spin row count is 0, and Jackpot A Bridge operation count is 0.
-- [x] Initial Admin configuration RPC accepted the default 17-sector configuration and computed RTP 95.00% / House Edge 5.00%.
-- [ ] Latest GitHub Actions static export and Pages deployment must complete successfully after the final Jackpot A commits.
+- [x] Initial 21-sector Admin configuration accepted; maximum row RTP 95.00% and minimum House Edge 5.00%.
+- [ ] Latest GitHub Actions static export and Pages deployment must complete successfully after the final 21-sector UI commits.
 - [ ] Owner Android visual review and real-money conformance tests remain pending.
