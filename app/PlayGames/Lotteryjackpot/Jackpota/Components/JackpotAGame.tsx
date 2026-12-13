@@ -236,22 +236,10 @@ export default function JackpotAGame() {
       <JackpotAHeader onSettings={()=>setSettingsOpen(true)} gameEnabled={gameEnabled}/>
       <section className="jackpot-a-main">
         <div className="jackpot-a-wheel-area">
-          <div className="jackpot-a-topline"><span>21 WHEEL SEGMENTS</span><span>MAX ROW RTP {rtp.toFixed(2)}%</span></div>
           <JackpotAWheel segments={segments} rotation={rotation} spinning={spinning} durationMs={spinDuration} selectedSegments={selectedSegments} onToggleSegment={toggleSegment} disabled={spinning||busy||recoveryRequired} onTransitionEnd={finishAnimation}/>
-          <div className="jackpot-a-wheel-caption">SELECT PRIZE ROWS • VISUAL SECTOR SIZE DOES NOT REPRESENT ODDS</div>
-        </div>
-        <div className="jackpot-a-selected-rows">
-          <div className="jackpot-a-selected-heading"><span>SELECTED PRIZE ROWS</span><b>{selectedRows.length}</b></div>
-          {selectedRows.length===0 ? <p>Tap any non-zero prize segment on the wheel to select it.</p> : <div>{selectedRows.map(row=><span key={row.index}>#{row.index+1} · ৳{Number(row.prize_bdt).toLocaleString('en-US')} · Bet ৳{money(betAmount)}</span>)}</div>}
-        </div>
-        <div className="jackpot-a-payout-preview">
-          <span>MAX PAYOUT IF A SELECTED ROW WINS</span><strong>৳{money(maxSelectedPayout)}</strong>
-          <small>Total stake ৳{money(totalBet)} · Bet per selected row ৳{money(betAmount)} · Base Bet ৳{money(baseBet)}</small>
         </div>
         {error && <div className="jackpot-a-message is-error" role="alert">{error}{lastRequestId && <button onClick={recoverPending}>CHECK SPIN STATUS</button>}</div>}
         {notice && <div className="jackpot-a-message">{notice}</div>}
-        {!gameEnabled && <div className="jackpot-a-paused">Jackpot A is not accepting new spins.</div>}
-        <div className="jackpot-a-edge-note">Minimum House Edge: {houseEdge.toFixed(2)}% · Maximum row RTP: {rtp.toFixed(2)}%. Published odds apply to every spin; actual outcomes vary.</div>
       </section>
       <JackpotABottomBar balance={balance} balanceLoading={balanceLoading} betAmount={betAmount} minBet={selectedMinBet} maxBet={selectedMaxBet} spinning={spinning} busy={busy||recoveryRequired} selectedCount={selectedRows.length} totalBet={totalBet} canUndo={selectedSegments.length>0} canDouble={canDouble} onBetChange={updateBet} onUndo={undoSelection} onDouble={doubleBet} onSpin={spin}/>
       <JackpotASettings open={settingsOpen} musicOn={musicOn} wheelSoundOn={wheelSoundOn} musicAvailable={config?.background_music_enabled===true} wheelSoundAvailable={config?.wheel_sound_enabled===true} onMusic={setMusicOn} onWheelSound={setWheelSoundOn} onHistory={()=>{setSettingsOpen(false);setHistoryOpen(true);}} onRules={()=>{setSettingsOpen(false);setRulesOpen(true);}} onLimits={()=>{setSettingsOpen(false);setLimitsOpen(true);}} onClose={()=>setSettingsOpen(false)}/>
