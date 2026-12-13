@@ -1,6 +1,6 @@
 # CasinProject — Master Roadmap
 
-Last reviewed: 2026-12-10 (Project 2 CasinProject-Gaming created and connection verified ACTIVE_HEALTHY; minimal logging/storage policy recorded)
+Last reviewed: 2026-12-13 (Project 2 CasinProject-Gaming created and connection verified ACTIVE_HEALTHY; minimal logging/storage policy recorded)
 Repository: https://github.com/rasedulinfinix100-afk/CasinProject
 Primary branch: `main`
 
@@ -3812,3 +3812,16 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] To prevent a visible but non-functional real-money third slot, removed slot 3 from the active initial UI state until the updated player API is safely deployed. Slot 1 and 2 remain available.
 - [ ] Deploy updated player API using an approved credential-safe method, then re-enable slot 3 UI and test bet, recovery, cancel, cash out, auto bet and auto cash out.
 - [x] No Project 1 schema, SQL, functions, wallet, or data changed. No log queries or saved diagnostic data were created.
+
+
+## Jackpot A — Wheel Lottery (2026-12-13)
+
+- [x] Create a dedicated game under `app/PlayGames/Lotteryjackpot/Jackpota/` and its Admin route under `Panel/Jackpot-A/`; each UI component remains in its own file.
+- [x] Confirm the 17-sector sequence: eleven original prize amounts and six separate zero sectors at indexes 1, 4, 7, 10, 13 and 16 (zero-based).
+- [x] Implement Base Bet scaling: `Payout = Bet Amount × Segment Prize ÷ Base Bet`; ×2 doubles the actual stake and therefore doubles the server-calculated payout for the same result.
+- [x] Set a transparent initial theoretical RTP of 95.00% and House Edge of 5.00% using published segment probabilities. Admin updates are server-validated; a 95% RTP ceiling is enforced.
+- [x] Add Project 2 `jackpot_a_spins`, service-role-only runtime-secret access, Admin config RPC and three additive migrations. Both registration records use one shared UUID/hash and remain disabled.
+- [x] Deploy Project 2 `jackpot-a-api` v2 and `jackpot-a-admin-control` v2. Existing Universal Gaming Bridge and existing Project 1 wallet functions remain unchanged.
+- [x] No wallet debit/credit or live spin was executed; the spin table and Jackpot A Bridge operation count remain zero.
+- [ ] Complete final GitHub Pages build/deployment, Android visual review, audio/PNG asset integration, and signed-in debit/payout/recovery conformance tests before activating either registration or Game ON.
+- [ ] Detailed specification and verification checklist: `GameBuildRoadmap/Jackpot-A Build-roadmap.md`.
