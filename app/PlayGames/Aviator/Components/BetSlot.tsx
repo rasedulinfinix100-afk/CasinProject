@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import type { BetSlotState, RoundPhase } from './aviator.types';
 
-type Props = { slot: BetSlotState; phase: RoundPhase; pendingAction: 'bet'|'cancel'|'cashout'|null; nextRoundQueued:boolean; multiplier: number; onAmountChange: (id: 1|2, amount: number) => void; onBet: (id: 1|2) => void; onCashout: (id: 1|2) => void; onCancel: (id: 1|2) => void; onAutoBetChange:(id:1|2,enabled:boolean)=>void; onAutoCashOutChange:(id:1|2,enabled:boolean)=>void; onAutoCashOutAtChange:(id:1|2,value:number)=>void };
+type Props = { slot: BetSlotState; phase: RoundPhase; pendingAction: 'bet'|'cancel'|'cashout'|null; nextRoundQueued:boolean; multiplier: number; onAmountChange: (id: 1|2|3, amount: number) => void; onBet: (id: 1|2|3) => void; onCashout: (id: 1|2|3) => void; onCancel: (id: 1|2|3) => void; onAutoBetChange:(id:1|2|3,enabled:boolean)=>void; onAutoCashOutChange:(id:1|2|3,enabled:boolean)=>void; onAutoCashOutAtChange:(id:1|2|3,value:number)=>void };
 export default function BetSlot({ slot, phase, multiplier, pendingAction, nextRoundQueued, onAmountChange, onBet, onCashout, onCancel, onAutoBetChange, onAutoCashOutChange, onAutoCashOutAtChange }: Props) {
   const [auto, setAuto] = useState(false);
   const [amountDraft,setAmountDraft]=useState(slot.amount.toFixed(2));
@@ -19,7 +19,7 @@ export default function BetSlot({ slot, phase, multiplier, pendingAction, nextRo
     <section className="bet-slot">
       <div className="slot-top">
         <div className="slot-tabs"><button className={!auto?'selected':''} onClick={()=>setAuto(false)} type="button">BET</button><button className={auto?'selected':''} onClick={()=>setAuto(true)} type="button">AUTO</button></div>
-        <span>BET {slot.id} · {slot.id===1?'FIRST SLOT':'SECOND SLOT'}</span>
+        <span>BET {slot.id} · {slot.id===1?'FIRST SLOT':slot.id===2?'SECOND SLOT':'THIRD SLOT'}</span>
       </div>
       <div className="slot-controls">
         <div className="slot-controls-left">
