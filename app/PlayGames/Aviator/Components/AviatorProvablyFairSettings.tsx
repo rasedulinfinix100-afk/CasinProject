@@ -21,6 +21,7 @@ type Props = {
   lastProof: ProofSnapshot;
   proofStatus: string;
   onVerifyLastRound: () => void;
+  onClose: () => void;
 };
 
 function SeedField({ label, value }: { label: string; value: string }) {
@@ -50,7 +51,7 @@ function SeedField({ label, value }: { label: string; value: string }) {
   );
 }
 
-export default function AviatorProvablyFairSettings({ currentProof, lastProof, proofStatus, onVerifyLastRound }: Props) {
+export default function AviatorProvablyFairSettings({ currentProof, lastProof, proofStatus, onVerifyLastRound, onClose }: Props) {
   const clientSeed = currentProof?.client_seed || lastProof?.client_seed || 'Waiting for server round…';
   const serverHash = currentProof?.server_seed_hash || lastProof?.server_seed_hash || 'Waiting for server round…';
   const algorithm = currentProof?.proof_algorithm || currentProof?.algorithm || lastProof?.proof_algorithm || lastProof?.algorithm || 'HMAC-SHA256';
@@ -59,7 +60,7 @@ export default function AviatorProvablyFairSettings({ currentProof, lastProof, p
     <div className="aviator-pf-settings">
       <header className="aviator-pf-header">
         <h2>PROVABLY FAIR SETTINGS</h2>
-        <span className="aviator-pf-close-mark" aria-hidden="true">×</span>
+        <button className="aviator-pf-close" type="button" onClick={onClose} aria-label="Close Provably Fair Settings">×</button>
       </header>
 
       <div className="aviator-pf-intro">
