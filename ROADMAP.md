@@ -3883,3 +3883,10 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Add SVG radial face shading, glossy upper reflection, metallic rim specular bands and warm pedestal contact reflection.
 - [x] Replace blue stage/floor halos with amber/red ambient floor bounce and stronger contact shadows.
 - [ ] Await Android screenshot confirmation after deployment.
+
+## Jackpot A — Modern 3D wheel bezel and center cap (2026-12-13)
+
+- [x] Replace the vintage multi-pinstripe border with a modern titanium-and-champagne-gold precision bezel and deep inset red lighting race.
+- [x] Replace the simple-looking center disc with a sculpted multi-layer 3D hub: dark socket, metal collar, raised gold dome, concentric bevels and glossy reflections.
+- [x] Rework LED bulbs as recessed metallic modules with defined lens and socket.
+- [ ] Validate final visual appearance on owner's Android device.
