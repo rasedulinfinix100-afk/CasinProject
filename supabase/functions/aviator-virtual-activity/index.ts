@@ -46,7 +46,7 @@ function buildVirtualActivity(round: any) {
   const elapsedMs = round.started_at ? Math.max(0, Date.now() - Date.parse(round.started_at)) : 0;
   const liveMultiplier = round.phase === "flying" ? Math.max(1, Math.exp(0.085 * elapsedMs / 1000)) : 1;
   const crashMultiplier = round.phase === "crashed" ? Number(round.crash_multiplier) : null;
-  const allRows = [];
+  const visibleRows = [];
   let cashedOut = 0, active = 0, lost = 0, payoutTotal = 0, stakeTotal = 0;
 
   for (let index = 1; index <= count; index++) {
@@ -63,13 +63,12 @@ function buildVirtualActivity(round: any) {
     else active++;
     stakeTotal += stake;
     const virtualId = "VIRTUAL GiD" + String(roundNo).padStart(7, "0") + String(index).padStart(5, "0");
-    allRows.push({
+    if (index <= 80) visibleRows.push({
       id: virtualId, round_no: roundNo, slot_no: 1, player_label: virtualId, avatar,
       stake_bdt: stake, status, cashout_multiplier: status === "cashed_out" ? target : null,
       payout_bdt: payout, activity_type: "virtual",
     });
   }
-  const visibleRows = allRows.slice(0, 80);
   return {
     round_id: round.id, round_no: roundNo, phase: round.phase, virtual_bets: visibleRows,
     summary: {
