@@ -2272,3 +2272,11 @@ Copy this block into the Work Log for each meaningful work batch:
 - GitHub Actions Run #1964 identified a TypeScript error: browser `window.setInterval()` returns a numeric handle, while the local timer variable was typed as Node `Timeout`. Updated the local timer variable to `number | null`; cleanup still uses `clearInterval`.
 - This is a frontend typing-only correction. Existing bet/cancel/cashout, wallet, Bridge, settlement, API action behavior and database remain unchanged.
 - [ ] Confirm successful Pages build/deployment and test live ALL BETS / MY BETS on mobile.
+
+
+## Owner UI refinement — compact feed and footer branding (2026-12-14)
+- `BetsFeed.tsx`: removed the redundant section title/status line and empty-round message from the visible layout; hid the SERVER DATA / live multiplier footer. ALL BETS / MY BETS / TOP tabs, live rows, summary, refresh and Load More interactions remain.
+- `AviatorGame.tsx`: footer first label now reads “PROVABLY FAIR GAME”; wallet/sign-in text is removed. HOW TO PLAY ? is replaced visually by “powered by SPRIBE”, with SPRIBE larger; the existing click handler remains attached.
+- `styles/aviator.css`: compact footer and feed presentation rules added.
+- No financial or game action logic, read API behavior, database, SQL, Project 1 or Project 2 data structure changes.
+- [ ] Verify GitHub Pages deployment and mobile rendering.
