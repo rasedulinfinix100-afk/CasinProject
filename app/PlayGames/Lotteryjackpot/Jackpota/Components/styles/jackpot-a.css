@@ -82,3 +82,116 @@ html:has(.jackpot-a-page),body:has(.jackpot-a-page){height:100%;overflow:hidden}
  .jackpot-a-reference-shell{width:min(89vw,calc((100svh - 218px)*.862),420px)}
  .jackpot-a-image-actions{gap:6px}
 }
+
+/* Immersive full-screen casino stage: make the wheel feel anchored to the scene */
+.jackpot-a-page{
+  background:
+    radial-gradient(ellipse 78% 52% at 50% 53%,rgba(9,54,139,.48) 0%,rgba(4,26,75,.3) 42%,transparent 76%),
+    radial-gradient(ellipse 95% 82% at 50% 76%,rgba(0,73,205,.22) 0%,transparent 68%),
+    linear-gradient(180deg,#020817 0%,#06152e 46%,#020714 100%);
+}
+.jackpot-a-page:before{
+  background:
+    radial-gradient(ellipse 58% 13% at 50% 82%,rgba(0,125,255,.42) 0%,rgba(0,75,205,.18) 34%,transparent 76%),
+    radial-gradient(ellipse 54% 55% at 50% 48%,rgba(12,49,117,.4) 0%,rgba(4,19,50,.2) 54%,transparent 82%),
+    radial-gradient(ellipse 100% 100% at 50% 50%,transparent 48%,rgba(0,0,0,.46) 100%);
+  opacity:1;
+}
+.jackpot-a-page:after{
+  background-image:
+    radial-gradient(circle at 11% 13%,rgba(225,242,255,.95) 0 1px,transparent 2.2px),
+    radial-gradient(circle at 87% 17%,rgba(37,147,255,.95) 0 1.8px,transparent 3px),
+    radial-gradient(circle at 76% 38%,rgba(67,163,255,.8) 0 1.4px,transparent 2.8px),
+    radial-gradient(circle at 18% 64%,rgba(30,129,255,.8) 0 1.5px,transparent 3px),
+    radial-gradient(circle at 91% 72%,rgba(255,255,255,.72) 0 1px,transparent 2px),
+    radial-gradient(circle at 34% 29%,rgba(38,113,255,.75) 0 1px,transparent 2px),
+    radial-gradient(circle at 64% 11%,rgba(38,113,255,.75) 0 1px,transparent 2px),
+    radial-gradient(ellipse 38% 1.4% at 50% 84%,rgba(0,174,255,.62) 0%,transparent 78%);
+  animation:ja-stage-twinkle 6s ease-in-out infinite alternate;
+  opacity:.9;
+}
+.jackpot-a-main{
+  background:
+    radial-gradient(ellipse 72% 67% at 50% 47%,rgba(7,46,112,.23) 0%,rgba(4,22,58,.08) 58%,transparent 82%);
+  padding:0 2px 0;
+  overflow:visible;
+}
+.jackpot-a-wheel-area{
+  position:relative;
+  isolation:isolate;
+  overflow:visible;
+  align-items:center;
+  justify-content:center;
+}
+.jackpot-a-wheel-area:before{
+  content:"";
+  position:absolute;
+  width:min(112vw,620px);
+  aspect-ratio:1;
+  left:50%;top:43%;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  z-index:-1;
+  background:radial-gradient(circle,rgba(0,94,255,.22) 0%,rgba(0,58,165,.12) 43%,transparent 72%);
+  filter:blur(16px);
+}
+.jackpot-a-wheel-area:after{
+  content:"";
+  position:absolute;
+  width:min(86vw,470px);
+  height:34px;
+  left:50%;bottom:4%;
+  transform:translateX(-50%);
+  border-radius:50%;
+  z-index:-1;
+  background:radial-gradient(ellipse,rgba(0,142,255,.58) 0%,rgba(0,76,210,.28) 36%,transparent 74%);
+  filter:blur(13px);
+}
+.jackpot-a-reference-shell{
+  width:min(97vw,calc((100svh - 205px)*.862),560px);
+  filter:drop-shadow(0 22px 25px rgba(0,0,0,.78)) drop-shadow(0 0 18px rgba(0,92,255,.22));
+  transform:translateY(-1.5%);
+}
+.jackpot-a-wheel-stand{
+  filter:drop-shadow(0 8px 9px rgba(0,0,0,.66)) drop-shadow(0 0 13px rgba(0,99,255,.22));
+}
+.jackpot-a-wheel-rotor{
+  filter:drop-shadow(0 5px 8px rgba(0,0,0,.64)) drop-shadow(0 0 8px rgba(255,93,35,.12));
+}
+.jackpot-a-wheel-rotor svg{
+  overflow:visible;
+}
+.ja-wheel-bulb{
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:ja-bulb-breathe 2.8s ease-in-out infinite;
+}
+.ja-wheel-bulb:nth-child(3n){animation-delay:-.9s}
+.ja-wheel-bulb:nth-child(3n + 1){animation-delay:-1.8s}
+.jackpot-a-fixed-pointer{
+  filter:drop-shadow(0 5px 5px rgba(0,0,0,.8)) drop-shadow(0 0 10px rgba(255,193,36,.34));
+}
+.jackpot-a-bottom-wrap{
+  background:linear-gradient(180deg,rgba(2,8,23,0) 0%,rgba(2,8,23,.76) 20%,#020817 100%);
+  box-shadow:0 -16px 34px rgba(0,0,0,.12);
+}
+@keyframes ja-bulb-breathe{
+  0%,100%{opacity:.82;filter:brightness(.92)}
+  50%{opacity:1;filter:brightness(1.28)}
+}
+@keyframes ja-stage-twinkle{
+  0%{opacity:.62}
+  50%{opacity:.96}
+  100%{opacity:.72}
+}
+@media(max-height:760px){
+ .jackpot-a-reference-shell{width:min(96vw,calc((100svh - 185px)*.862),520px);transform:translateY(-1%)}
+ .jackpot-a-wheel-area:after{bottom:2%}
+}
+@media(max-width:390px){
+ .jackpot-a-reference-shell{width:min(96vw,calc((100svh - 190px)*.862),500px)}
+ .jackpot-a-bottom-wrap{padding-left:10px;padding-right:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .ja-wheel-bulb,.jackpot-a-page:after{animation:none}
+}
