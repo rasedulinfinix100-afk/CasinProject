@@ -3954,3 +3954,11 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Preserve existing button actions, disabled states, bet calculations and spin integration; no backend or database changes.
 - [ ] Verify Android narrow-screen spacing and tap targets after deployment.
 - Detailed checklist: GameBuildRoadmap/Jackpot-A Build-roadmap.md.
+
+
+## Jackpot A — top-down settings viewport panel (2026-12-14)
+
+- [x] Header settings icon opens a full-width settings panel that animates downward from the top of the screen viewport.
+- [x] Preserve existing settings actions and close behavior; add backdrop blur, sticky header, safe-area and reduced-motion handling.
+- [ ] Verify Android browser viewport animation and deployment.
+- Detailed checklist: GameBuildRoadmap/Jackpot-A Build-roadmap.md.
