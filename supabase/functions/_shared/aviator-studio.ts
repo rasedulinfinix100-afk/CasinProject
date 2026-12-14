@@ -43,6 +43,28 @@ export async function authenticatedUser(req: Request) {
   }
 }
 
+export async function loadStudioPlayerBalance(token: string) {
+  const response = await fetch(project1Url + "/functions/v1/game-wallet-player-balance", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      apikey: project1PublishableKey,
+      Authorization: "Bearer " + token,
+    },
+    body: "{}",
+    cache: "no-store",
+  });
+  const data = await response.json().catch(() => null);
+  if (!response.ok || !Number.isFinite(Number(data?.balance))) {
+    throw new Error(data?.error ?? "STUDIO_BALANCE_UNAVAILABLE");
+  }
+  return {
+    balance: Number(data.balance),
+    currency: typeof data.currency === "string" ? data.currency : "BDT",
+    updated_at: data.updated_at ?? null,
+  };
+}
+
 export async function requireStudioAdmin(req: Request, permission: string) {
   // The existing game-admin-access endpoint validates Project 1 Auth tokens
   // itself. Do not first validate that token against Project 2 Auth.
