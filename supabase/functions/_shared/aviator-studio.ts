@@ -33,14 +33,15 @@ export async function authenticatedUser(req: Request) {
 export async function requireStudioAdmin(req: Request, permission: string) {
   const user = await authenticatedUser(req);
   if (!user) return null;
-  const { data, error } = await db.from("aviator_studio_admins")
-    .select("user_id,role,status,permissions")
-    .eq("user_id", user.id).eq("status", "active").maybeSingle();
-  if (error || !data) return null;
-  const perms = data.permissions ?? {};
-  const allowed = data.role === "studio_super_admin" || perms[permission] === true;
-  if (!allowed) return null;
-  return { ...user, role: data.role, permissions: perms };
+  const response = await fetch(supabaseUrl + "/functions/v1/game-admin-access", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", apikey: anonKey, Authorization: "Bearer " + user.token },
+    body: JSON.stringify({ action: "check", game_key: "aviator", required_permission: permission }),
+  }).catch(() => null);
+  if (!response?.ok) return null;
+  const access = await response.json().catch(() => null);
+  if (!access?.authorized || access.user_id !== user.id) return null;
+  return { ...user, role: access.role, permissions: { [permission]: true, manage_admins: access.role === "super_admin" } };
 }
 
 export async function boundedMultiplier(
@@ -73,12 +74,14 @@ export async function boundedMultiplier(
   throw new Error("RESULT_GENERATION_RETRY_LIMIT");
 }
 
+async function studioSeedKey() {
+  if (!serviceKey) throw new Error("STUDIO_SERVER_KEY_UNAVAILABLE");
+  const digest = await crypto.subtle.digest("SHA-256", encoder.encode("aviator-studio-seed-v1:" + serviceKey));
+  return crypto.subtle.importKey("raw", digest, "AES-GCM", false, ["encrypt", "decrypt"]);
+}
 export async function encryptServerSeed(seed: string) {
-  const secret = Deno.env.get("AVIATOR_STUDIO_SEED_ENCRYPTION_KEY") ?? "";
-  if (!/^[a-f0-9]{64}$/i.test(secret)) throw new Error("STUDIO_SEED_ENCRYPTION_NOT_CONFIGURED");
   const iv = crypto.getRandomValues(new Uint8Array(12));
-  const rawKey = new Uint8Array(secret.match(/.{2}/g)!.map(v => parseInt(v, 16)));
-  const key = await crypto.subtle.importKey("raw", rawKey, "AES-GCM", false, ["encrypt"]);
+  const key = await studioSeedKey();
   const encrypted = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, encoder.encode(seed));
   const toHex = (b: Uint8Array) => Array.from(b, v => v.toString(16).padStart(2, "0")).join("");
   return { ciphertext: toHex(new Uint8Array(encrypted)), iv: toHex(iv) };
@@ -93,10 +96,8 @@ export const randomHex = (length: number) => {
 };
 
 export async function decryptServerSeed(ciphertext: string, ivHex: string) {
-  const secret = Deno.env.get("AVIATOR_STUDIO_SEED_ENCRYPTION_KEY") ?? "";
-  if (!/^[a-f0-9]{64}$/i.test(secret)) throw new Error("STUDIO_SEED_ENCRYPTION_NOT_CONFIGURED");
   const fromHex = (value: string) => new Uint8Array(value.match(/.{2}/g)?.map(v => parseInt(v,16)) ?? []);
-  const key = await crypto.subtle.importKey("raw", fromHex(secret), "AES-GCM", false, ["decrypt"]);
+  const key = await studioSeedKey();
   const plain = await crypto.subtle.decrypt({name:"AES-GCM",iv:fromHex(ivHex)},key,fromHex(ciphertext));
   return new TextDecoder().decode(plain);
 }
