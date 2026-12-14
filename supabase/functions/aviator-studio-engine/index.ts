@@ -78,9 +78,10 @@ async function advanceRound(round: any) {
     const elapsed = Math.max(0, now - Date.parse(round.started_at));
     const duration = Math.log(Number(round.crash_multiplier)) / curveRate;
     if (elapsed >= duration) {
+      const crashAt = new Date(Date.parse(round.started_at) + duration).toISOString();
       const stamp = new Date().toISOString();
       const { data, error } = await db.from("aviator_studio_rounds")
-        .update({ phase: "CRASHED", crashed_at: stamp, updated_at: stamp })
+        .update({ phase: "CRASHED", crashed_at: crashAt, updated_at: stamp })
         .eq("id", round.id).eq("phase", "RUNNING").select("*").maybeSingle();
       if (error) throw new Error("STUDIO_CRASH_TRANSITION_FAILED");
       if (data) round = data;
