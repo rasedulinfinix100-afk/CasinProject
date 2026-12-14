@@ -335,7 +335,7 @@ History and recovery are included in the Player API/Engine/Admin Control where p
 
 The existing generic tables `bridge_games`, `bridge_sessions` and `bridge_operations` remain shared Bridge infrastructure. Studio may use them only through the approved generic Bridge contract and Studio's own game registration/scopes. Do not alter their schema or existing rows for Aviator/Aviator Studio during this phase. Studio-specific game configuration and operational records must remain isolated from the existing Aviator config namespace.
 
-### 11.3 Proposed Studio tables (four tables, each deliberately comprehensive)
+### 11.3 Proposed Studio tables (five tables, each deliberately comprehensive)
 
 **A. `aviator_studio_config`** — one active configuration row with revision control; expected 15+ columns:
 - id, game_enabled, maintenance_mode, emergency_stop
