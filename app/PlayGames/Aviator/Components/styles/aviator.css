@@ -558,6 +558,10 @@
 }
 .stage-avatars i:nth-child(2){background:#31515a}
 .stage-avatars i:nth-child(3){background:#54364f}
+.stage-avatars img{width:25px;height:25px;margin-left:-4px;display:block;object-fit:cover;border-radius:50%;border:1px solid #62d56c;flex:0 0 25px}
+.stage-avatars img:nth-child(2){border-color:#75aeb7}
+.stage-avatars img:nth-child(3){border-color:#b77aa6}
+
 .betting-panel{
   display:grid;
   grid-template-columns:minmax(0,1fr);
@@ -781,7 +785,7 @@
   .stage-plane{width:clamp(66px,18vw,86px)!important}
   .stage-flight-caption{left:9px!important;bottom:7px!important;font-size:8px!important}
   .stage-players{right:8px!important;bottom:8px!important;padding:4px 8px 4px 4px!important;font-size:10px!important}
-  .stage-avatars i{width:22px!important;height:22px!important}
+  .stage-avatars i,.stage-avatars img{width:22px!important;height:22px!important;flex-basis:22px!important}
   .stage-result strong{font-size:14px!important}
   .stage-result b{font-size:clamp(46px,13vw,58px)!important}
   .betting-panel{
