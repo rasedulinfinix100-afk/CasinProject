@@ -132,6 +132,65 @@ Deno.serve(async (req: Request) => {
     if(finalizeError||!refunded) return reply({error:"REFUND_FINALIZE_PENDING",bet_id:bet.id},202);
     return reply({bet:refunded});
   }
-  if(action==="cashout") return reply({error:"STUDIO_ACTION_NOT_READY"},503);
+  if (action === "cashout") {
+    const betId=String(body.bet_id??"");
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(betId)) {
+      return reply({error:"INVALID_BET_ID"},400);
+    }
+    const {data:ownedBet,error:betLookupError}=await db.from("aviator_studio_bets")
+      .select("id,player_user_id,bridge_session_id,status,debit_bridge_operation_id,stake_bdt")
+      .eq("id",betId).eq("player_user_id",user.id).maybeSingle();
+    if(betLookupError||!ownedBet) return reply({error:"BET_NOT_FOUND"},404);
+    if(ownedBet.status==="cashed_out") return reply({bet:ownedBet,replayed:true});
+    let session: {sessionId:string;sessionToken:string};
+    try { session=await ensureStudioBridgeSession(user.id,user.token); }
+    catch(e) { return reply({error:e instanceof Error?e.message:"STUDIO_SESSION_UNAVAILABLE"},503); }
+    if(session.sessionId!==ownedBet.bridge_session_id) {
+      return reply({error:"BET_BRIDGE_SESSION_MISMATCH"},409);
+    }
+    const {data:claim,error:claimError}=await db.rpc("aviator_studio_claim_cashout",{
+      p_player_user_id:user.id,p_bet_id:betId,p_target_multiplier:null,
+    });
+    if(claimError||!claim?.ok) {
+      const code=claim?.error??"CASHOUT_CLAIM_FAILED";
+      return reply({error:code,current_multiplier:claim?.current_multiplier},code==="ROUND_ALREADY_CRASHED"?409:409);
+    }
+    const bet=claim.bet;
+    if(bet.status==="cashed_out") return reply({bet,replayed:true});
+    if(bet.status!=="settlement_pending"||!bet.debit_bridge_operation_id||
+       !bet.payout_bdt||Number(bet.payout_bdt)<=0) {
+      return reply({error:"CASHOUT_STATE_INVALID"},409);
+    }
+    const idem="studio-win-"+bet.id;
+    const payload={
+      idempotency_key:idem,
+      external_event_id:"aviator-studio-win:"+bet.id,
+      amount:Number(bet.payout_bdt).toFixed(2),
+      related_operation_id:bet.debit_bridge_operation_id,
+    };
+    let operation=await studioBridgeRequest(session.sessionToken,"operation_status",{idempotency_key:idem});
+    if(!operation.ok&&operation.status===404) {
+      operation=await studioBridgeRequest(session.sessionToken,"settlement_credit",payload);
+    } else if(operation.ok&&operation.data?.operation?.status!=="succeeded") {
+      // Retry the same Bridge operation; its idempotency hash prevents a second credit.
+      operation=await studioBridgeRequest(session.sessionToken,"settlement_credit",payload);
+    }
+    const op=operation.data?.operation??operation.data;
+    const operationId=op?.operation_id??op?.id;
+    if(operationId) await db.from("aviator_studio_bets").update({
+      settlement_bridge_operation_id:operationId,updated_at:new Date().toISOString(),
+    }).eq("id",bet.id).eq("status","settlement_pending");
+    if(!operation.ok||op?.status!=="succeeded") {
+      return reply({error:"WIN_CREDIT_PENDING",status:op?.status??"unknown",bet_id:bet.id},202);
+    }
+    const {data:paid,error:finalizeError}=await db.from("aviator_studio_bets").update({
+      status:"cashed_out",settlement_bridge_operation_id:operationId,settled_at:new Date().toISOString(),
+      updated_at:new Date().toISOString(),
+    }).eq("id",bet.id).eq("status","settlement_pending")
+      .select("id,round_id,round_no,slot_no,stake_bdt,status,cashout_multiplier,payout_bdt,settled_at")
+      .maybeSingle();
+    if(finalizeError||!paid) return reply({error:"WIN_CREDIT_FINALIZE_PENDING",bet_id:bet.id},202);
+    return reply({bet:paid,replayed:Boolean(claim.replayed)});
+  }
   return reply({error:"UNKNOWN_ACTION"},400);
 });
