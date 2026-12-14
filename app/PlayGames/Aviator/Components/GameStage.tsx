@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { getProfileAvatarUrl } from '../../../../lib/profileAvatars';
 import type { RoundPhase } from './aviator.types';
 
@@ -33,12 +33,14 @@ function flightPoint(progress: number, flightElapsedMs: number) {
 export default function GameStage({ phase, multiplier, countdown, countdownProgress, crashAt, flightElapsedMs, minCrashMultiplier = null, roundId = null, virtualSummary = null, virtualAvatars = [] }: Props) {
   const virtualPlayers = Math.max(0, Number(virtualSummary?.players ?? 0));
   const [countdownPlayers, setCountdownPlayers] = useState(0);
+  const countdownProgressRef = useRef(countdownProgress);
+  countdownProgressRef.current = countdownProgress;
   useEffect(() => {
     if (phase !== 'waiting' || !roundId || virtualPlayers <= 0) {
       setCountdownPlayers(0);
       return;
     }
-    const progressAtDataArrival = Math.max(0, Math.min(8, countdownProgress));
+    const progressAtDataArrival = Math.max(0, Math.min(8, countdownProgressRef.current));
     const duration = Math.max(500, (8 - progressAtDataArrival) * 1000);
     const startedAt = performance.now();
     setCountdownPlayers(0);
