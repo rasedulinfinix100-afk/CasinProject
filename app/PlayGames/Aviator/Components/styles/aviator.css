@@ -2554,3 +2554,4 @@
  .virtual-bets-avatars img{width:27px;height:27px}
  .virtual-feed-row{grid-template-columns:minmax(0,1.5fr) minmax(48px,.8fr) minmax(42px,.45fr) minmax(58px,.8fr)!important;gap:4px!important}
 }
+/* Final Virtual Activity grid revision — deploy current main source. */
