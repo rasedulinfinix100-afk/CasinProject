@@ -2524,3 +2524,33 @@
  .virtual-feed-summary span{font-size:6px}
  .virtual-feed-summary strong{font-size:10px}
 }
+
+
+/* Match the supplied reference: summary with avatar/progress/total-win and aligned numeric columns. */
+.virtual-bets-summary{
+  display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);align-items:center;gap:12px;
+  margin:7px 0 10px;padding:10px 12px;border:1px solid #242629;border-radius:13px;background:#101112;
+}
+.virtual-bets-left{display:flex;min-width:0;flex-direction:column;gap:5px}
+.virtual-bets-avatars{display:flex;align-items:center;padding-left:2px}
+.virtual-bets-avatars img{width:31px;height:31px;object-fit:cover;border-radius:50%;border:2px solid #438b28;margin-left:-7px;background:#202326}
+.virtual-bets-avatars img:first-child{margin-left:0}
+.virtual-bets-left>strong{color:#b8bdc2;font-size:clamp(12px,2.6vw,18px);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.virtual-bets-progress{height:8px;padding:0 2px;border-radius:8px;background:#242629;overflow:hidden}
+.virtual-bets-progress i{display:block;height:100%;min-width:0;border-radius:8px;background:#4b9b0c}
+.virtual-bets-total{display:flex;min-width:0;flex-direction:column;align-items:flex-end;gap:4px}
+.virtual-bets-total strong{color:#d2d4d6;font-size:clamp(17px,4.4vw,28px);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.virtual-bets-total small{color:#92979d;font-size:clamp(10px,2.5vw,16px);white-space:nowrap}
+.virtual-feed-row{grid-template-columns:minmax(0,1.5fr) minmax(54px,.8fr) minmax(45px,.45fr) minmax(64px,.8fr)!important;gap:5px!important}
+.virtual-feed-row>b,.virtual-feed-row>strong{text-align:right;font-variant-numeric:tabular-nums}
+.virtual-feed-row>.my-bet-multiplier{justify-content:center;text-align:center}
+.virtual-feed-row .feed-player{min-width:0;overflow:hidden}
+.virtual-feed-row .feed-player>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.feed-columns{grid-template-columns:minmax(0,1.5fr) minmax(54px,.8fr) minmax(45px,.45fr) minmax(64px,.8fr)}
+.feed-columns>span:nth-child(2),.feed-columns>span:nth-child(4){text-align:right}
+.feed-columns>span:nth-child(3){text-align:center}
+@media(max-width:520px){
+ .virtual-bets-summary{gap:7px;padding:8px 9px}
+ .virtual-bets-avatars img{width:27px;height:27px}
+ .virtual-feed-row{grid-template-columns:minmax(0,1.5fr) minmax(48px,.8fr) minmax(42px,.45fr) minmax(58px,.8fr)!important;gap:4px!important}
+}
