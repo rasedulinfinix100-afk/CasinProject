@@ -2770,3 +2770,37 @@
 /* 2026-12-14: keep the aircraft stage out of the 50ms parent React render loop. */
 .stage-plane,.stage-plane-propeller{will-change:transform!important;backface-visibility:hidden;}
 .flight-svg{transform:translateZ(0);}
+
+
+/* Owner-provided AVIATOR image wordmark — header only */
+.aviator-header .aviator-brand{
+  display:flex!important;
+  flex:none!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:0!important;
+  min-width:0!important;
+  color:inherit!important;
+  font-size:initial!important;
+  line-height:1!important;
+  letter-spacing:normal!important;
+}
+.aviator-header .aviator-brand-logo{
+  display:block!important;
+  width:clamp(88px,25vw,112px)!important;
+  height:30px!important;
+  max-width:30vw!important;
+  object-fit:contain!important;
+  object-position:left center!important;
+  filter:drop-shadow(0 1px 3px rgba(230,0,55,.18));
+  user-select:none;
+  -webkit-user-drag:none;
+}
+.aviator-header .aviator-brand i{display:none!important}
+@media(max-width:520px){
+  .aviator-header .aviator-brand-logo{
+    width:clamp(82px,27vw,104px)!important;
+    height:27px!important;
+    max-width:30vw!important;
+  }
+}
