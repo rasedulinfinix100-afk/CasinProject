@@ -25,7 +25,7 @@ Deno.serve(async (req: Request) => {
   if (target === admin.id && action === "revoke") return reply({ error: "CANNOT_REVOKE_SELF" }, 400);
   if (action === "grant") {
     const role = String(body.role ?? "studio_admin");
-    const allowedRoles = ["studio_admin","studio_operator","studio_auditor"];
+    const allowedRoles = ["studio_super_admin","studio_admin","studio_operator","studio_auditor"];
     if (!allowedRoles.includes(role)) return reply({ error: "INVALID_ROLE" }, 400);
     const permissions = body.permissions && typeof body.permissions === "object" ? body.permissions : {};
     const { data: before } = await db.from("aviator_studio_admins").select("*").eq("user_id", target).maybeSingle();
