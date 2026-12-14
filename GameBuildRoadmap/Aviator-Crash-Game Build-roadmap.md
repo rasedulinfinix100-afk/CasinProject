@@ -2566,3 +2566,12 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Kept the BDT currency label styling and all balance values/loading behavior unchanged.
 - [x] CSS-only change in `app/PlayGames/Aviator/Components/styles/aviator.css`; no wallet, balance calculation, betting, round, API, Bridge, Supabase, database or financial logic changed.
 - [ ] Verify GitHub Actions build/deployment and owner mobile visual approval.
+
+
+## Header numeric balance exact Bet-green styling correction (2026-12-14)
+
+- [x] Isolated the numeric balance value in `AviatorHeader.tsx` with a dedicated presentation-only class.
+- [x] Applied the exact Bet button fill color `#28A809` to the numeric balance using a more specific CSS selector.
+- [x] Kept the `BDT` currency label styling unchanged.
+- [x] Balance formatting, source value, loading state, wallet requests and all financial/game logic remain unchanged.
+- [ ] Verify GitHub Actions build/deployment and owner mobile visual approval.
