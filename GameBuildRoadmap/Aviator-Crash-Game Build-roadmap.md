@@ -2403,3 +2403,12 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Reduced mobile virtual rows to 39px high with 27px avatars, aligned four-column grid and 6px vertical separation; cashed-out rows remain green, non-cashed-out rows dark.
 - [ ] Confirm final appearance on owner's mobile after the new Pages deployment; previous screenshots showed the old vertical summary and omitted virtual header despite successful workflow runs, so visual acceptance remains pending.
 - No Supabase functions, database, wallet, real bets, settlement or round logic changed.
+
+
+## MY BETS identity restoration (2026-12-14)
+- [x] MY BETS previously hardcoded the player label as `YOU`, hiding the authenticated player's actual Game ID.
+- [x] BetsFeed now accepts the signed-in `account.gameId` and renders it beside the bet's round number.
+- [x] MY BETS continues to use the selected avatar supplied by AviatorGame; the avatar picker/localStorage key and selection flow were not changed.
+- [x] Both desktop and mobile BetsFeed instances receive the same Game ID prop.
+- [ ] Verify after GitHub Pages deployment that the selected avatar is present in this account's existing localStorage selection and that the real Game ID renders in MY BETS.
+- No database, Supabase function, wallet, real bet, settlement or virtual activity behavior changed in this update.
