@@ -4147,3 +4147,14 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Commit: `1a11aade5b82cdd2460bbd7c1c900ef117c495aa`; verified blob SHA: `f384184125b97586b96068acbfec350f139f7510`.
 - [ ] Verify the hosted build on mobile after deployment.
 - **Restore:** re-add the `stage-flight-caption` element inside the flying-phase JSX and the `stage-live` element in the stage section.
+
+
+## Aviator — Round History overlay alignment and ellipsis pill styling (2026-12-14)
+
+- [x] Owner requested the Round History modal to cover the Previous Results strip while open, so no recent multiplier values remain visible behind/above the modal.
+- [x] Added a narrowly scoped CSS override in `app/PlayGames/Aviator/Components/styles/aviator.css`: the in-game history backdrop remains anchored to `.aviator-main`, and the history panel top offset is set to `0` so its top border aligns with the top of the recent-results strip and overlays those values.
+- [x] Restyled only `.aviator-history-more` (the existing ••• button) as a compact grey pill with centered dots, matching the supplied reference image.
+- [x] No JSX, event handlers, state, round history data, modal open/close behavior, game logic, betting, wallet, Supabase or database code changed.
+- [x] CSS commit: `844b4a63ed918f3d157972b7558eb43f1ce68456`; new CSS blob: `930a1426cec47d2c3af1c99086f97d29a2199927`.
+- [ ] Confirm the new hosted deployment and visually verify modal top alignment and ellipsis pill on mobile.
+- **Restore:** remove the final CSS block titled `Round History positioning and compact ellipsis control — 2026-12-14` from `aviator.css`; no component or logic rollback is needed.
