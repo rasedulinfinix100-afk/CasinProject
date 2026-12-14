@@ -42,6 +42,16 @@ Deno.serve(async (req: Request) => {
   const patch: Record<string,unknown> = {};
   for (const key of allowed) if (key in settings) patch[key] = settings[key];
   if (!Object.keys(patch).length) return reply({error:"NO_ALLOWED_SETTINGS"},400);
+  if (patch.game_enabled === true) {
+    const seedKey = Deno.env.get("AVIATOR_STUDIO_SEED_ENCRYPTION_KEY") ?? "";
+    const engineKey = Deno.env.get("AVIATOR_STUDIO_ENGINE_SECRET") ?? "";
+    if (!/^[a-f0-9]{64}$/i.test(seedKey) || engineKey.length < 32)
+      return reply({error:"STUDIO_SERVER_SECRETS_NOT_READY"},409);
+    const {data:registration}=await db.from("bridge_games").select("status,allowed_scopes").eq("game_key","aviator_studio").maybeSingle();
+    const required=["session:create","session:close","bet:debit","settlement:credit","refund","operation:read"];
+    if (!registration || registration.status!=="active" || !required.every(scope=>(registration.allowed_scopes??[]).includes(scope)))
+      return reply({error:"STUDIO_BRIDGE_REGISTRATION_NOT_READY"},409);
+  }
   const { data: before, error: readError } = await db.from("aviator_studio_config").select("*").eq("id",1).single();
   if (readError || !before) return reply({error:"STUDIO_CONFIG_UNAVAILABLE"},503);
   const minCrash = patch.min_crash_multiplier === undefined ? before.min_crash_multiplier : patch.min_crash_multiplier;
