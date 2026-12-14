@@ -90,3 +90,12 @@ export const randomHex = (length: number) => {
   const bytes = crypto.getRandomValues(new Uint8Array(length));
   return Array.from(bytes, v => v.toString(16).padStart(2, "0")).join("");
 };
+
+export async function decryptServerSeed(ciphertext: string, ivHex: string) {
+  const secret = Deno.env.get("AVIATOR_STUDIO_SEED_ENCRYPTION_KEY") ?? "";
+  if (!/^[a-f0-9]{64}$/i.test(secret)) throw new Error("STUDIO_SEED_ENCRYPTION_NOT_CONFIGURED");
+  const fromHex = (value: string) => new Uint8Array(value.match(/.{2}/g)?.map(v => parseInt(v,16)) ?? []);
+  const key = await crypto.subtle.importKey("raw", fromHex(secret), "AES-GCM", false, ["decrypt"]);
+  const plain = await crypto.subtle.decrypt({name:"AES-GCM",iv:fromHex(ivHex)},key,fromHex(ciphertext));
+  return new TextDecoder().decode(plain);
+}
