@@ -12,3 +12,5 @@
 @keyframes spribe-loader-dot-pulse{0%,100%{opacity:.28;transform:scale(.88);box-shadow:0 0 2px rgba(241,39,39,.2)}35%,60%{opacity:1;transform:scale(1.08);box-shadow:0 0 9px rgba(241,39,39,.8)}}
 @media(max-width:520px){.spribe-loader-logo{width:min(240px,62vw)}.spribe-loader-dots{margin-top:22px}.spribe-loader-connection p{font-size:25px}}
 @media(prefers-reduced-motion:reduce){.spribe-loader-intro,.spribe-loader-connection,.spribe-loader-dots i{animation:none}.spribe-loader-dots i{opacity:1}}
+
+.spribe-loader-error{max-width:min(90vw,360px);color:#f0a0a0;font:400 12px/1.5 Arial,Helvetica,sans-serif;text-align:center}
