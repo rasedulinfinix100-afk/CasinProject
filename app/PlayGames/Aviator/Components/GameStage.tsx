@@ -1,6 +1,8 @@
+import { useEffect, useState } from 'react';
+import { getProfileAvatarUrl } from '../../../../lib/profileAvatars';
 import type { RoundPhase } from './aviator.types';
 
-type Props = { phase: RoundPhase; multiplier: number; countdown: number; countdownProgress: number; crashAt: number; flightElapsedMs: number; minCrashMultiplier?: number | null };
+type Props = { phase: RoundPhase; multiplier: number; countdown: number; countdownProgress: number; crashAt: number; flightElapsedMs: number; minCrashMultiplier?: number | null; roundId?: string | null; virtualSummary?: { players?: number; active?: number; cashed_out?: number; lost?: number } | null; virtualAvatars?: string[] };
 const planeSrc = '/CasinProject/images/aviator-plane.svg';
 
 function flightPoint(progress: number, flightElapsedMs: number) {
@@ -28,7 +30,29 @@ function flightPoint(progress: number, flightElapsedMs: number) {
   return { x, y };
 }
 
-export default function GameStage({ phase, multiplier, countdown, countdownProgress, crashAt, flightElapsedMs, minCrashMultiplier = null }: Props) {
+export default function GameStage({ phase, multiplier, countdown, countdownProgress, crashAt, flightElapsedMs, minCrashMultiplier = null, roundId = null, virtualSummary = null, virtualAvatars = [] }: Props) {
+  const virtualPlayers = Math.max(0, Number(virtualSummary?.players ?? 0));
+  const [countdownPlayers, setCountdownPlayers] = useState(0);
+  useEffect(() => {
+    if (phase !== 'waiting' || !roundId || virtualPlayers <= 0) {
+      setCountdownPlayers(0);
+      return;
+    }
+    const progressAtDataArrival = Math.max(0, Math.min(8, countdownProgress));
+    const duration = Math.max(500, (8 - progressAtDataArrival) * 1000);
+    const startedAt = performance.now();
+    setCountdownPlayers(0);
+    const timer = window.setInterval(() => {
+      const elapsed = Math.max(0, performance.now() - startedAt);
+      const progress = Math.min(1, elapsed / duration);
+      const eased = progress * progress * (3 - 2 * progress);
+      setCountdownPlayers(Math.min(virtualPlayers, Math.floor(virtualPlayers * eased)));
+      if (progress >= 1) window.clearInterval(timer);
+    }, 80);
+    return () => window.clearInterval(timer);
+  }, [phase, roundId, virtualPlayers]);
+  const stagePlayerCount = phase === 'waiting' ? countdownPlayers : phase === 'flying' ? Math.max(0, Number(virtualSummary?.active ?? 0)) : 0;
+  const stageAvatars = virtualAvatars.slice(0, 3);
   const flightProgress = Math.max(0, Math.min(1, flightElapsedMs / 6200));
   const first = { x: 12, y: 486 };
   // Waiting aircraft and first takeoff frame share the exact same tail anchor.
@@ -73,7 +97,7 @@ export default function GameStage({ phase, multiplier, countdown, countdownProgr
       <div className={`stage-plane ${phase === 'crashed' ? 'stage-plane-falling' : ''}`} style={{ left: `${last.x / 10}%`, top: `${last.y / 5}%`, transform: 'rotate(-20deg) translate(-1.2%, -55.5%)' }}><img src={planeSrc} alt="Aviator aircraft" draggable="false"/></div>
       {phase === 'crashed' && <div className="stage-result"><strong>FLEW AWAY!</strong><b>{crashAt.toFixed(2)}x</b><span>Round finished</span></div>}
       <div className="stage-live"><i /> SERVER ROUND</div>
-      <div className="stage-players"><span className="stage-avatars"><i>A</i><i>R</i><i>M</i></span><b>1,333</b></div>
+      <div className="stage-players"><span className="stage-avatars">{stageAvatars.map((file, index) => <img key={`${roundId ?? 'round'}-${index}-${file}`} src={getProfileAvatarUrl(file)} alt="" />)}</span><b>{stagePlayerCount.toLocaleString('en-US')}</b></div>
     </section>
   );
 }
