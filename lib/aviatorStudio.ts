@@ -1,7 +1,7 @@
 import { supabase } from "./supabase";
 
 const GAMING_URL = process.env.NEXT_PUBLIC_GAMING_SUPABASE_URL || "https://tvmzoquucfxtqddmftid.supabase.co";
-const GAMING_ANON_KEY = process.env.NEXT_PUBLIC_GAMING_SUPABASE_ANON_KEY || "";
+const GAMING_ANON_KEY = process.env.NEXT_PUBLIC_GAMING_SUPABASE_ANON_KEY || "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJ0dm16b3F1dWNmeHRxZGRtZnRpZCIsInJvbGUiOiJhbm9uIiwiaWF0IjoxNzk2ODc5NjY5LCJleHAiOjIxMTI0NTU2Njl9.ttJz_XGiJnywiHVAblgR473759vzis0AECQPKyEQMIU";
 export async function aviatorStudioRequest(functionName: string, body: Record<string, unknown>) {
   const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
   const token = sessionData.session?.access_token;
