@@ -55,10 +55,12 @@ jobs:
           test -s out/User/Wallets/Withdrawal/index.html
           test -s out/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Withdrawal-management/index.html
           test -s out/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Aviator-Control/index.html
+          test -s out/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Aviator-Studio-Control/index.html
+          test -s out/PlayGames/AviatorStudio/index.html
           test -s out/images/avatars/av-1.png
           test -s out/images/avatars/av-72.png
           test -f out/.nojekyll
-          echo "Verified homepage, custom 404, account, profile, Deposit and Withdrawal player/admin routes, extracted avatars, Main Admin routes and .nojekyll."
+          echo "Verified homepage, custom 404, account, profile, Deposit and Withdrawal player/admin routes, Aviator and Aviator Studio player/Admin routes, extracted avatars, Main Admin routes and .nojekyll."
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
