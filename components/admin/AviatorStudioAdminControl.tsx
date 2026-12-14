@@ -66,7 +66,7 @@ export default function AviatorStudioAdminControl(){
     setAdminReason("");setTarget("");await load();
   };
 
-  return <AdminShell title="Aviator Studio Control" subtitle="Independent Aviator Studio game administration"><main className="studio-admin-page">
+  return <AdminShell title="Aviator Studio Control" subtitle="Independent Aviator Studio game administration" requireAviatorAdmin><main className="studio-admin-page">
     <header className="studio-admin-heading"><div><span>GAME CONTROL</span><h1>Aviator Studio</h1><p>Independent game configuration and operations.</p></div><button onClick={()=>void load()}>Refresh</button></header>
     <div className="studio-admin-status"><i className={settings.game_enabled&&!settings.maintenance_mode&&!settings.emergency_stop?"on":""}/><span>{settings.emergency_stop?"Emergency Stop":settings.maintenance_mode?"Maintenance":settings.game_enabled?"Enabled":"Disabled"}</span><small>Revision {settings.revision}</small></div>
     <nav className="studio-admin-tabs"><button className={tab==="settings"?"selected":""} onClick={()=>setTab("settings")}>Settings</button><button className={tab==="operations"?"selected":""} onClick={()=>setTab("operations")}>Operations</button><button className={tab==="admins"?"selected":""} onClick={()=>setTab("admins")}>Admin Access</button><button className={tab==="audit"?"selected":""} onClick={()=>setTab("audit")}>Audit</button></nav>
