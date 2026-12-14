@@ -4168,3 +4168,14 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - CSS commit: `19cb47ac5b87079d1deae3642a6185a414053162`; CSS blob: `aee3aeb5c3dd138f3044fab42e1e1b2a8cb8b3d8`.
 - [ ] Verify visually on the hosted mobile page after deployment.
 - **Restore:** remove the final CSS block titled `Round History: keep game header visible; compact complete ellipsis pill — 2026-12-14`; no component or logic rollback is required.
+
+
+### Follow-up correction — mobile Round History top edge and contained ellipsis dots (2026-12-14)
+
+- [x] Owner's new mobile screenshot showed two remaining issues: the Previous Results strip was still visible above/behind the Round History modal, and the third ellipsis dot overflowed the small pill.
+- [x] Added a final CSS override in `app/PlayGames/Aviator/Components/styles/aviator.css`: the fixed history backdrop starts exactly at the mobile game header bottom (`56px`), spans to the viewport bottom, has an opaque dark background to conceal the entire Previous Results strip, and uses a high stacking order. The history panel starts at the top edge of that backdrop.
+- [x] Kept the requested compact 22×16px pill, but replaced the text glyph rendering visually with a CSS-drawn centered three-dot group using one dot and two symmetric shadows; all dots remain inside the pill with clipping.
+- [x] No component JSX, modal state/events, round history values, recent-results data, betting, wallet, Supabase or database logic changed.
+- [x] CSS fix commit: `f70fa262206026e0e8a0c485f00ebaaa03393877`; blob SHA: `511399118a8419afd93db1ec38fa98b5674d2082`.
+- [ ] Verify the newly deployed mobile page: modal top edge should align with the header bottom border and fully hide Previous Results; all three dots should be centered inside the compact pill.
+- **Restore:** remove the final CSS block titled `Final mobile Round History alignment + contained three-dot control` from `aviator.css`.
