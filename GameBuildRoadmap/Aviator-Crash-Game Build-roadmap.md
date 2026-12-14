@@ -2500,3 +2500,14 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Kept the aircraft transform and both trail SVG paths on the same RAF callback. Added compositor hints for aircraft/propeller and the trail SVG.
 - [x] Did not change the server clock, multiplier formula, auto-cashout, bet placement, cashout, crash result, wallet, Bridge, Supabase, database or game settlement behavior.
 - [ ] Mobile device FPS/smoothness confirmation pending. 60 FPS is a target, not a guaranteed result on every handset.
+
+
+## Owner-approved stationary propeller hub correction (2026-12-14)
+
+- [x] Owner explicitly authorized the narrowly scoped correction in the new chat.
+- [x] Confirmed the existing 3706×1698 propeller PNG contains both rotating blades and the red center hub; the existing body PNG and propeller PNG remain unchanged.
+- [x] Added a stationary overlay in `GameStage.tsx` using the same original propeller PNG, clipped to the center-hub region and layered above the rotating propeller image. This preserves the original artwork pixels without generating or replacing source assets.
+- [x] Kept the existing blade rotation origin and 0.65-second rotation duration unchanged.
+- [x] Limited source changes to `app/PlayGames/Aviator/Components/GameStage.tsx` and `app/PlayGames/Aviator/Components/styles/aviator.css`; no other component, flight path, aircraft positioning, trail, crash, betting, cashout, wallet, Bridge, API, Supabase, database or financial logic was changed.
+- [ ] GitHub Actions build/deployment verification pending.
+- [ ] Owner mobile screenshot/video confirmation pending; visually verify the clip boundary fully covers the hub while leaving both blades free to rotate. If the clip edge needs adjustment, change only the hub clip polygon in `aviator.css`.
