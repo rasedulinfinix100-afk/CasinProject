@@ -1,8 +1,8 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
-import { db, reply, corsHeaders, randomHex, sha256, encryptServerSeed, boundedMultiplier } from "../_shared/aviator-studio.ts";
+import { db, reply, corsHeaders, serviceKey, randomHex, sha256, encryptServerSeed, boundedMultiplier } from "../_shared/aviator-studio.ts";
 
 const curveRate = 0.00006;
-const engineSecret = Deno.env.get("AVIATOR_STUDIO_ENGINE_SECRET") ?? "";
+const engineSecret = serviceKey;
 
 async function safeRound(round: any) {
   return {
@@ -114,7 +114,7 @@ Deno.serve(async (req: Request) => {
   const body = await req.json().catch(() => null);
   if (!body || typeof body !== "object" || Array.isArray(body)) return reply({ error: "INVALID_JSON" }, 400);
   const action = String(body.action ?? "state");
-  if (action === "tick" && (!engineSecret || req.headers.get("x-studio-engine-key") !== engineSecret))
+  if (action === "tick" && (!engineSecret || req.headers.get("Authorization") !== "Bearer " + engineSecret))
     return reply({ error: "ENGINE_AUTH_REQUIRED" }, 403);
   try {
     let { data: round, error } = await db.from("aviator_studio_rounds").select("*")
