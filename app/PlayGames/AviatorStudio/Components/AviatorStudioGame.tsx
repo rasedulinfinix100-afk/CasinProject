@@ -92,11 +92,13 @@ export default function AviatorStudioGame() {
     let active = true;
     let controller: AbortController | null = null;
     let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
+    let streamConnected = false;
     const connect = async () => {
       if (!active) return;
       controller = new AbortController();
       try {
         const response = await aviatorStudioStream(controller.signal);
+        streamConnected = true;
         const reader = response.body!.getReader();
         const decoder = new TextDecoder();
         let buffer = "";
@@ -126,6 +128,7 @@ export default function AviatorStudioGame() {
           setError(streamError instanceof Error ? streamError.message : "Aviator Studio live connection failed.");
         }
       } finally {
+        streamConnected = false;
         if (active) reconnectTimer = setTimeout(connect, 1500);
       }
     };
@@ -133,11 +136,13 @@ export default function AviatorStudioGame() {
     void refreshBalance();
     void connect();
     const balanceTimer = window.setInterval(() => void refreshBalance(), 15000);
+    const fallbackTimer = window.setInterval(() => { if (!streamConnected) void refresh(); }, 2000);
     return () => {
       active = false;
       controller?.abort();
       if (reconnectTimer) window.clearTimeout(reconnectTimer);
       window.clearInterval(balanceTimer);
+      window.clearInterval(fallbackTimer);
     };
   }, [account.loading, account.userId, refresh, refreshBalance]);
 
