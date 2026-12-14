@@ -2427,3 +2427,10 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Avatar picker, localStorage key, account identity, bets data and all other game logic remain unchanged.
 - [ ] Verify the avatar image on the owner's mobile device after Pages deployment.
 - No Supabase functions, database, wallet, bet, settlement or round logic changed.
+
+
+## TOP tab temporary technical notice (2026-12-14)
+- [x] Selecting TOP displays a centered red technical-status notice: "Technical Problem" and "We will solve it as soon as possible. This feature is under work."
+- [x] TOP no longer renders ALL BETS rows or the PLAYER/BET/WIN column header underneath.
+- [x] ALL BETS and MY BETS data rendering and existing game/backend logic remain unchanged.
+- [x] Frontend-only update; no database, Edge Function, wallet, bet settlement, or round logic changed.
