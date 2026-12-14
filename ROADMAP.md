@@ -4607,3 +4607,5 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Complete security, fairness test vectors, concurrency, idempotency, recovery, responsive UI and safe test-wallet E2E before enabling production play.
 
 **Implementation boundary:** This is a completed design/specification update only. No SQL, tables, RPCs, Edge Functions, Bridge settings, secrets, wallet logic, frontend files or deployments were changed.
+
+- [x] Specify the initial Studio crash algorithm deterministically: HMAC-SHA256 over round ID and nonce, first 52 digest bits, explicit 1% instant-crash rule, fixed payout distribution formula, post-settlement seed reveal and boundary test vectors.
