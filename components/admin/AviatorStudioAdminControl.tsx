@@ -39,7 +39,6 @@ export default function AviatorStudioAdminControl(){
       aviatorStudioRequest("aviator-studio-admin-control",{action:"get"}),
       aviatorStudioRequest("aviator-studio-admin-control",{action:"operations"}),
       aviatorStudioRequest("aviator-studio-admin-access",{action:"list"}),
-      aviatorStudioRequest("aviator-studio-admin-control",{action:"audit"}),
     ]);
     if(config.error||!config.data?.settings){setError(config.error?.message||"Studio Admin access is unavailable.");setLoading(false);return;}
     setSettings({...initial,...config.data.settings});
