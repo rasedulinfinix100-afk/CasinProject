@@ -40,7 +40,8 @@ export default function AviatorStudioGame() {
     setLoading(false);
   },[]);
   useEffect(()=>{
-    if(!account.userId)return;
+    if(account.loading)return;
+    if(!account.userId){setLoading(false);setError("Please sign in to view Aviator Studio.");return;}
     void refresh();
     const timer=window.setInterval(()=>void refresh(),2000);
     return()=>window.clearInterval(timer);
