@@ -5,7 +5,8 @@ import {homeCrashGamesRequest} from '../../lib/homeCrashGamesApi';
 import './CrashGameManagement.css';
 
 type Game={id:string;game_key:string;game_name:string;image_path:string;game_route:string;badge:'none'|'new'|'hot'|'popular';is_enabled:boolean;is_visible:boolean;sort_order:number};
-const blank={game_key:'',game_name:'',image_path:'/images/',game_route:'/PlayGames/',badge:'none' as const,is_enabled:true,is_visible:true,sort_order:10};
+type FormState={game_key:string;game_name:string;image_path:string;game_route:string;badge:Game['badge'];is_enabled:boolean;is_visible:boolean;sort_order:number};
+const blank:FormState={game_key:'',game_name:'',image_path:'/images/',game_route:'/PlayGames/',badge:'none',is_enabled:true,is_visible:true,sort_order:10};
 export default function CrashGameManagement(){
  const [games,setGames]=useState<Game[]>([]);const [form,setForm]=useState({...blank});const [editing,setEditing]=useState<string|null>(null);const [busy,setBusy]=useState(false);const [message,setMessage]=useState('');
  const load=useCallback(async()=>{const r=await homeCrashGamesRequest({action:'admin_list'},true);if(r.error){setMessage(r.error.message);return;}setGames(r.data?.games??[]);},[]);
