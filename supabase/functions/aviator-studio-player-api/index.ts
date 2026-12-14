@@ -9,6 +9,70 @@ Deno.serve(async (req: Request) => {
   const body = await req.json().catch(() => null);
   if (!body || typeof body !== "object" || Array.isArray(body)) return reply({ error: "INVALID_JSON" }, 400);
   const action = String(body.action ?? "");
+  if (action === "stream") {
+    const stream = new ReadableStream<Uint8Array>({
+      start(controller) {
+        let cancelled = false;
+        const encoder = new TextEncoder();
+        const send = (value: unknown) => {
+          if (!cancelled) controller.enqueue(encoder.encode("data: " + JSON.stringify(value) + "\\n\\n"));
+        };
+        const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
+        req.signal.addEventListener("abort", () => { cancelled = true; }, { once: true });
+        (async () => {
+          while (!cancelled) {
+            if (serviceKey) {
+              const tick = await fetch(supabaseUrl + "/functions/v1/aviator-studio-engine", {
+                method: "POST",
+                headers: { "Content-Type": "application/json", "apikey": serviceKey, "Authorization": "Bearer " + serviceKey },
+                body: JSON.stringify({ action: "tick" }),
+              }).catch(() => null);
+              if (!tick?.ok) send({ error: "STUDIO_ENGINE_TICK_UNAVAILABLE" });
+            }
+            const { data: round, error: roundError } = await db.from("aviator_studio_rounds")
+              .select("id,round_no,phase,betting_opens_at,betting_closes_at,started_at,crashed_at,settled_at,server_seed_hash,min_crash_multiplier,max_crash_multiplier,algorithm_version,proof_status,crash_multiplier")
+              .in("phase", ["BETTING_OPEN","BETTING_LOCKED","RUNNING","CRASHED","SETTLED"])
+              .order("round_no", { ascending: false }).limit(1).maybeSingle();
+            const { data: config, error: configError } = await db.from("aviator_studio_config")
+              .select("game_enabled,maintenance_mode,emergency_stop,min_bet_bdt,max_bet_bdt,maximum_gross_payout_bdt,min_crash_multiplier,max_crash_multiplier,betting_duration_ms,intermission_duration_ms,max_autoplay_rounds,max_auto_cashout_multiplier")
+              .eq("id", 1).single();
+            if (roundError || configError) throw new Error("STUDIO_PLAYER_STREAM_STATE_UNAVAILABLE");
+            const { data: myBets, error: betsError } = round
+              ? await db.from("aviator_studio_bets")
+                  .select("id,round_id,round_no,slot_no,client_request_id,stake_bdt,status,auto_cashout_multiplier,cashout_multiplier,payout_bdt,created_at,settled_at")
+                  .eq("player_user_id", user.id).eq("round_id", round.id)
+                  .order("created_at", { ascending: false }).limit(2)
+              : { data: [], error: null };
+            if (betsError) throw new Error("STUDIO_PLAYER_STREAM_BETS_UNAVAILABLE");
+            send({
+              round: round ?? null,
+              config: config ?? null,
+              my_bets: myBets ?? [],
+              availability: config?.game_enabled && !config?.maintenance_mode && !config?.emergency_stop ? "available" : "disabled",
+              server_time: new Date().toISOString(),
+            });
+            if (cancelled) break;
+            await sleep(900);
+          }
+          if (!cancelled) controller.close();
+        })().catch(error => {
+          send({ error: error instanceof Error ? error.message : "STUDIO_PLAYER_STREAM_FAILED" });
+          if (!cancelled) controller.close();
+        });
+      },
+      cancel() {},
+    });
+    return new Response(stream, {
+      status: 200,
+      headers: {
+        ...corsHeaders,
+        "Content-Type": "text/event-stream; charset=utf-8",
+        "Cache-Control": "no-cache, no-transform",
+        "Connection": "keep-alive",
+        "X-Accel-Buffering": "no",
+      },
+    });
+  }
   if (action === "state") {
     if (serviceKey) {
       await fetch(supabaseUrl + "/functions/v1/aviator-studio-engine", {
