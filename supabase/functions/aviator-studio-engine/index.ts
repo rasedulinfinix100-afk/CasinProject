@@ -155,7 +155,8 @@ async function advanceRound(round: any) {
     }
   }
 
-  if (round.phase === "CRASHED") {\n    const { data: settlement, error: settleError } = await db.rpc(
+  if (round.phase === "CRASHED") {
+    const { data: settlement, error: settleError } = await db.rpc(
       "aviator_studio_settle_crashed_round", { p_round_id: round.id },
     );
     if (settleError || !settlement?.ok) throw new Error("STUDIO_CRASH_SETTLEMENT_FAILED");
