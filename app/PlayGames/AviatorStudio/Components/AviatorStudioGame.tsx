@@ -48,7 +48,8 @@ export default function AviatorStudioGame() {
   const [notice, setNotice] = useState("");
   const [pendingSlot, setPendingSlot] = useState<number | null>(null);
   const [fairness, setFairness] = useState<any>(null);
-  const [fairnessLoading, setFairnessLoading] = useState(false);\n  const [clockNow, setClockNow] = useState(() => Date.now());
+  const [fairnessLoading, setFairnessLoading] = useState(false);
+  const [clockNow, setClockNow] = useState(() => Date.now());
   const autoAttempts = useRef(new Set<string>());
   const requestIds = useRef(new Map<string, string>());
 
@@ -103,10 +104,10 @@ export default function AviatorStudioGame() {
           const { done, value } = await reader.read();
           if (done) break;
           buffer += decoder.decode(value, { stream: true });
-          const frames = buffer.split("\\n\\n");
+          const frames = buffer.split("\n\n");
           buffer = frames.pop() ?? "";
           for (const frame of frames) {
-            const dataLine = frame.split("\\n").find(line => line.startsWith("data:"));
+            const dataLine = frame.split("\n").find(line => line.startsWith("data:"));
             if (!dataLine) continue;
             const payload = JSON.parse(dataLine.slice(5).trim());
             if (payload.error) {
