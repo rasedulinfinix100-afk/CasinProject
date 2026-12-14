@@ -596,3 +596,16 @@ Studio Admin authentication now follows the existing Game Admin check, but Studi
 - [ ] Complete controlled Bridge-backed integration tests for accepted Bet Debit, duplicate Bet retry, Cancel/Refund success, interrupted Refund recovery, and cancellation cutoff/race ordering. Do not enable the Bridge registration or Studio Game merely to bypass the outstanding safety gates.
 
 **Current safety state:** Studio config remains OFF; dedicated Studio Bridge registrations remain disabled; no Studio bets, sessions, or wallet operations were created during this work. This implementation is deployed but has not yet passed a live Bridge-backed end-to-end test. Cash Out/Win Credit remains fail-closed and is outside this completed first task.
+
+
+## 23. Manual Cash Out and Win Credit — 2026-12-15
+
+- [x] Added Studio-only migration `aviator_studio_cashout_recovery_v1` to make a claimed cashout resumable and return the exact persisted payout for duplicate requests.
+- [x] The claim routine serializes on the round row, checks the server-side live multiplier against the committed crash point, applies the configured maximum gross payout cap, and stores the effective multiplier and gross BDT payout once.
+- [x] Added Player API source handling for manual Cash Out: deterministic per-bet settlement idempotency key, Bridge operation-status lookup/retry, successful Bet Debit operation as `related_operation_id`, and final `cashed_out` state only after Bridge reports `succeeded`.
+- [x] Applied the migration in Project 2 only. No Project 1 wallet/API/financial logic or Universal Gaming Bridge code was modified.
+- [ ] **Deployment blocked:** Supabase deployment of Player API v4 was rejected by the platform safety checks. The currently deployed Player API remains v3; the manual Cash Out/Win Credit source is on `main` but is not live.
+- [ ] Frontend still has disabled BET controls and no manual Cash Out action/state wiring; UI integration is required before frontend testing.
+- [ ] Run Bridge-backed tests for exact multiplier payout, duplicate Cash Out requests, pending Credit recovery, concurrent Cash Out requests, and crash-vs-cashout ordering after deployment.
+
+**Safety state:** Studio remains OFF; Studio Bridge registration remains disabled; no Studio bets, player sessions or wallet operations were created. This step is implemented in source/migration but is not complete or verified until API deployment, frontend wiring and integration tests pass.
