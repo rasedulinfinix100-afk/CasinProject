@@ -45,7 +45,7 @@ export default function AviatorStudioGame() {
     void refresh();
     const timer=window.setInterval(()=>void refresh(),2000);
     return()=>window.clearInterval(timer);
-  },[account.userId,refresh]);
+  },[account.loading,account.userId,refresh]);
 
   const multiplier=useMemo(()=>{
     if(!round?.started_at||round.phase!=="RUNNING")return null;
