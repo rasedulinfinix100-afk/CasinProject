@@ -1,5 +1,5 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
-import { db, reply, corsHeaders, authenticatedUser, supabaseUrl, engineSecret } from "../_shared/aviator-studio.ts";
+import { db, reply, corsHeaders, authenticatedUser, supabaseUrl, engineSecret, serviceKey } from "../_shared/aviator-studio.ts";
 
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });
@@ -12,7 +12,7 @@ Deno.serve(async (req: Request) => {
   if (action === "state") {
     if (engineSecret) {
       await fetch(supabaseUrl + "/functions/v1/aviator-studio-engine", {
-        method: "POST", headers: { "Content-Type": "application/json", "x-studio-engine-key": engineSecret },
+        method: "POST", headers: { "Content-Type": "application/json", "apikey": serviceKey, "Authorization": "Bearer " + serviceKey, "x-studio-engine-key": engineSecret },
         body: JSON.stringify({ action: "tick" }),
       }).catch(() => null);
     }
