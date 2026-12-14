@@ -7,8 +7,8 @@ type BetRow = {id:string;round_no:number;slot_no:number;stake_bdt:number|string;
 type PublicBet = BetRow & {player_label:string;avatar:string};
 
 function formatVirtualPlayerLabel(label: string) {
-  const clean = String(label ?? '').replace(/^VIRTUAL\\s+/i, '');
-  const match = clean.match(/^(GiD)(\\d+)$/i);
+  const clean = String(label ?? '').replace(/^VIRTUAL\s+/i, '');
+  const match = clean.match(/^(GiD)(\d+)$/i);
   if (!match) return clean;
   const digits = match[2];
   if (digits.length <= 4) return match[1] + digits;
