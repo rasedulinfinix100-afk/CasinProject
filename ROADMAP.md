@@ -4120,3 +4120,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - **Unchanged:** `supabase/functions/aviator-virtual-activity/index.ts`, ID generation, Virtual Player data, avatars, bet/win/cashout logic, database/SQL, real wallet, Bridge and other game logic.
 - [ ] Verify the hosted build and the displayed masked ID on mobile after deployment.
 - **Restore:** revert the `formatVirtualPlayerLabel` helper and restore the virtual row label to `{bet.player_label}` in `BetsFeed.tsx`; no Edge Function or database change is required.
+
+
+### Follow-up verification — virtual label masking regex correction (2026-12-14)
+
+- [x] Owner reported that the visible label did not appear updated. Re-fetched `BetsFeed.tsx` and found the formatter regex had been double-escaped, so it did not match the actual `VIRTUAL ` prefix or digit sequence.
+- [x] Corrected the regex literals in `formatVirtualPlayerLabel` to `/^VIRTUAL\s+/i` and `/^(GiD)(\d+)$/i`. The virtual row still renders through this formatter; the original Edge Function label remains unchanged.
+- [x] Fix commit: `f0205468688fd05f4e2e6f58ba521a6b08168a01`; verified `BetsFeed.tsx` blob SHA: `e45e8753388b5f76a986a224c2eb86f127dbfc38`.
+- [ ] Rebuild/redeploy hosting and verify on mobile. If the old label remains after the new deployment, clear the browser cache/reload the site.
+- **Unchanged:** Virtual Activity Edge Function, ID generation, database, SQL, avatars and all betting/cashout logic.
