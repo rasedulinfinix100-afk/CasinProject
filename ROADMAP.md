@@ -4190,3 +4190,14 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] CSS correction commit: `b2250d6551887c830ba1dcf6f2fc5d487f8c734a`; blob SHA: `35e34b8dd034abec0bc1dcaaf11ba7f065a9f456`.
 - [ ] Verify after hosting deployment that the modal top edge meets the game header bottom and no Previous Results values are visible.
 - **Restore:** restore the previous `top:56px` and `inset:56px 0 0 0` values in the final Round History backdrop override.
+
+
+### Screenshot-grounded fix — exact mobile header height and centered ellipsis dots (2026-12-14)
+
+- [x] Inspected the current mobile CSS rather than guessing: the authoritative mobile override sets `.aviator-header{height:40px!important}` under `@media(max-width:520px)`.
+- [x] Corrected the Round History backdrop to start at `40px` (the actual CSS header height), not `0` or `56px`. The header remains visible; the overlay begins immediately below its bottom border and covers the Previous Results strip.
+- [x] Replaced the shadow-based ellipsis with a 14px-wide radial-gradient three-dot group, centered by the button's grid layout. Pill size is 28×18px, still substantially smaller than the original 44×32px control.
+- [x] Only the final CSS override in `app/PlayGames/Aviator/Components/styles/aviator.css` changed. No JSX, modal state, history data, header component, betting, wallet, Supabase or database logic changed.
+- [x] CSS commit: `dd1b6cfed4963bf96447620c0640b10fe6ef84b1`; blob SHA: `9fb78d8805d8db35f336ba5f2399d2a4c2c50c9c`.
+- [ ] Verify after deployment: complete game header remains visible; modal top border begins directly below it; Previous Results are hidden; three dots sit centered as a group inside the pill.
+- **Restore:** in the final CSS block, revert backdrop `top/inset` to `0`, and restore the previous `.aviator-history-more` sizing and pseudo-element declarations.
