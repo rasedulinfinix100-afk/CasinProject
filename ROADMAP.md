@@ -4138,3 +4138,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - **Unchanged:** source round number in data, Virtual Activity Edge Function, IDs, database, SQL, virtual bet/cashout behavior and real-money logic. Only the round suffix is omitted from the virtual player label display.
 - [ ] Verify the new hosted build on mobile after deployment.
 - **Restore:** add ` · #{bet.round_no}` back after `formatVirtualPlayerLabel(bet.player_label)` in the virtual row JSX.
+
+
+### Follow-up UI change — remove stage status captions (2026-12-14)
+
+- [x] Removed the visible `THE FLIGHT IS LIVE` caption shown during flight and the `SERVER ROUND` label/dot from the Aviator game stage.
+- [x] Changed only the two JSX display elements in `app/PlayGames/Aviator/Components/GameStage.tsx`; flight phase, server round state, plane movement, multiplier, countdown, round events and betting logic are unchanged.
+- [x] Commit: `1a11aade5b82cdd2460bbd7c1c900ef117c495aa`; verified blob SHA: `f384184125b97586b96068acbfec350f139f7510`.
+- [ ] Verify the hosted build on mobile after deployment.
+- **Restore:** re-add the `stage-flight-caption` element inside the flying-phase JSX and the `stage-live` element in the stage section.
