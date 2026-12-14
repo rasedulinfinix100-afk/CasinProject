@@ -4158,3 +4158,13 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] CSS commit: `844b4a63ed918f3d157972b7558eb43f1ce68456`; new CSS blob: `930a1426cec47d2c3af1c99086f97d29a2199927`.
 - [ ] Confirm the new hosted deployment and visually verify modal top alignment and ellipsis pill on mobile.
 - **Restore:** remove the final CSS block titled `Round History positioning and compact ellipsis control — 2026-12-14` from `aviator.css`; no component or logic rollback is needed.
+
+
+## Aviator — Keep header visible and reduce ellipsis button size (2026-12-14)
+
+- [x] Corrected the Round History overlay after mobile verification showed it was covering the game header. The backdrop now begins below the 56px mobile game header; the modal top border aligns with the header's bottom border and overlays the Previous results strip.
+- [x] Reduced the ellipsis control dimensions by 50% from 44×32px to 22×16px; reduced dot font size and spacing so all three dots remain centered inside one pill and cannot spill outside.
+- [x] CSS-only change in `app/PlayGames/Aviator/Components/styles/aviator.css`. No component markup, modal state/events, round history data, game, betting, wallet, Supabase or database logic changed.
+- CSS commit: `19cb47ac5b87079d1deae3642a6185a414053162`; CSS blob: `aee3aeb5c3dd138f3044fab42e1e1b2a8cb8b3d8`.
+- [ ] Verify visually on the hosted mobile page after deployment.
+- **Restore:** remove the final CSS block titled `Round History: keep game header visible; compact complete ellipsis pill — 2026-12-14`; no component or logic rollback is required.
