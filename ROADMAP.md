@@ -4709,3 +4709,14 @@ Studio remains OFF. Project 1 wallet/Auth/SQL and the existing Universal Gaming 
 - [ ] Cash Out/Win Credit, crash-loss settlement, Auto Cash Out and engine settlement recovery remain separate unfinished work.
 
 Project 1 wallet SQL/API/financial logic and the existing Universal Gaming Bridge code were not changed.
+
+
+## Aviator Studio — Manual Cash Out / Win Credit progress (2026-12-15)
+
+- [x] Project 2-only atomic cashout claim migration applied; stores the server-calculated effective multiplier and exact gross BDT payout and supports replay of an existing claim.
+- [x] Player API source updated for Bridge settlement-credit idempotency and pending-operation recovery, using the successful debit operation as the related operation.
+- [ ] Player API v4 deployment was blocked by platform safety checks; deployed version remains v3.
+- [ ] Frontend BET/Cash Out controls are not yet wired; Bridge-backed end-to-end verification is pending.
+- [ ] Do not enable Studio or its Bridge registration before deployment, frontend wiring and safety tests pass.
+
+Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge code remain unchanged. No wallet operation was executed.
