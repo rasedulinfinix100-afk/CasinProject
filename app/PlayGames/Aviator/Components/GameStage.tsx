@@ -34,10 +34,11 @@ function flightPoint(progress: number, flightElapsedMs: number) {
 export default function GameStage({ phase, multiplier, countdown, countdownProgress, crashAt, flightElapsedMs, minCrashMultiplier = null, roundId = null, virtualSummary = null, virtualAvatars = [] }: Props) {
   const virtualPlayers = Math.max(0, Number(virtualSummary?.players ?? 0));
   const planeRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLElement>(null);
+  const flightStartRef = useRef({ phase, elapsed: flightElapsedMs });
+  if (phase !== flightStartRef.current.phase) flightStartRef.current = { phase, elapsed: flightElapsedMs };
   const flightLineRef = useRef<SVGPathElement>(null);
   const flightFillRef = useRef<SVGPathElement>(null);
-  const flightSampleRef = useRef({ value: flightElapsedMs, receivedAt: performance.now() });
-  flightSampleRef.current = { value: flightElapsedMs, receivedAt: performance.now() };
   const [countdownPlayers, setCountdownPlayers] = useState(0);
   const countdownProgressRef = useRef(countdownProgress);
   countdownProgressRef.current = countdownProgress;
@@ -64,10 +65,10 @@ export default function GameStage({ phase, multiplier, countdown, countdownProgr
   useLayoutEffect(() => {
     if (phase !== 'flying') return;
     let frame = 0;
+    const startElapsed = flightStartRef.current.elapsed;
+    const startedAt = performance.now();
     const update = () => {
-      const now = performance.now();
-      const sample = flightSampleRef.current;
-      const elapsed = sample.value + Math.max(0, now - sample.receivedAt);
+      const elapsed = startElapsed + Math.max(0, performance.now() - startedAt);
       const progress = Math.max(0, Math.min(1, elapsed / 6200));
       const point = flightPoint(progress, elapsed);
       const firstPoint = { x: 12, y: 486 };
@@ -76,21 +77,17 @@ export default function GameStage({ phase, multiplier, countdown, countdownProgr
       const control2 = { x: firstPoint.x + dx * 0.88, y: point.y };
       const fmt = (value: number) => Number(value.toFixed(2));
       const path = `M ${fmt(firstPoint.x)} ${fmt(firstPoint.y)} C ${fmt(control1.x)} ${fmt(control1.y)}, ${fmt(control2.x)} ${fmt(control2.y)}, ${fmt(point.x)} ${fmt(point.y)}`;
-      if (planeRef.current) {
-        planeRef.current.style.left = `${point.x / 10}%`;
-        planeRef.current.style.top = `${point.y / 5}%`;
+      const stage = stageRef.current;
+      if (planeRef.current && stage) {
+        const x = point.x / 1000 * stage.clientWidth;
+        const y = point.y / 500 * stage.clientHeight;
+        planeRef.current.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) translate(-2.8%, -66.5%)`;
       }
       flightLineRef.current?.setAttribute('d', path);
       flightFillRef.current?.setAttribute('d', `${path} L ${fmt(point.x)} 500 L ${fmt(firstPoint.x)} 500 Z`);
       frame = window.requestAnimationFrame(update);
     };
-    const initialElapsed = flightSampleRef.current.value + Math.max(0, performance.now() - flightSampleRef.current.receivedAt);
-    const initialPoint = flightPoint(Math.max(0, Math.min(1, initialElapsed / 6200)), initialElapsed);
-    if (planeRef.current) {
-      planeRef.current.style.left = `${initialPoint.x / 10}%`;
-      planeRef.current.style.top = `${initialPoint.y / 5}%`;
-    }
-    frame = window.requestAnimationFrame(update);
+    update();
     return () => window.cancelAnimationFrame(frame);
   }, [phase]);
 
@@ -114,6 +111,7 @@ export default function GameStage({ phase, multiplier, countdown, countdownProgr
   const radialEnergy = phase === 'flying' ? Math.min(1, flightElapsedMs / 5200) : 0;
   return (
     <section
+      ref={stageRef}
       className={`aviator-stage ${phase === 'flying' ? 'stage-flying' : ''} ${phase === 'crashed' ? 'stage-crashed' : ''}`}
     >
       <div className="stage-flight-aura" style={{ opacity: phase === 'flying' ? 0.08 + radialEnergy * 0.48 : 0 }} />
@@ -134,7 +132,7 @@ export default function GameStage({ phase, multiplier, countdown, countdownProgr
         </svg>
 
       </>}
-      <div ref={planeRef} className={`stage-plane ${phase === 'crashed' ? 'stage-plane-falling' : ''}`} style={{ ...(phase === 'flying' ? {} : { left: `${last.x / 10}%`, top: `${last.y / 5}%` }), transform: 'rotate(0deg) translate(-2.8%, -66.5%)' }}>
+      <div ref={planeRef} className={`stage-plane ${phase === 'crashed' ? 'stage-plane-falling' : ''}`} style={phase === 'flying' ? { left: '0%', top: '0%' } : { left: `${last.x / 10}%`, top: `${last.y / 5}%`, transform: 'rotate(0deg) translate(-2.8%, -66.5%)' }}>
         <div className="stage-plane-art">
           <img className="stage-plane-body" src={planeBodySrc} alt="Aviator aircraft" draggable="false"/>
           <div className="stage-plane-propeller" aria-hidden="true">

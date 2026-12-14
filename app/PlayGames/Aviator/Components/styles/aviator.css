@@ -2741,3 +2741,7 @@
 @keyframes aviator-user-propeller-spin{
   to{transform:rotate(360deg)}
 }
+
+
+/* Smooth-flight follow-up: animate the aircraft on the compositor instead of recalculating left/top layout on every frame. */
+.stage-plane{will-change:transform!important;transition:none!important}

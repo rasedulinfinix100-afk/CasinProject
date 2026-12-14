@@ -4291,3 +4291,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Updated the aircraft aspect ratio to the supplied 3706:1698 canvas and adjusted the propeller rotation origin to the hub position in the high-resolution artwork. Continuous propeller CSS animation remains active in all phases.
 - [x] Kept all flight/round, betting, cashout, wallet, Bridge, Supabase, database and settlement logic unchanged in this asset-only update.
 - [ ] Owner mobile visual verification remains pending after deployment; verify the lower-edge colour fringe is gone and propeller/body alignment matches the supplied PNG.
+
+
+## Owner smooth-flight compositor correction (2026-12-14)
+
+- [x] Removed per-render resetting of the RAF clock. The flight animation now captures the server elapsed-time sample once when the phase enters `flying`, then advances from one monotonic `performance.now()` origin for the whole flight.
+- [x] Changed aircraft movement from per-frame `left`/`top` layout writes to a single `translate3d()` transform using the stage's current pixel dimensions. This keeps the aircraft on the compositor path and prevents repeated position-layout work.
+- [x] The same RAF callback continues to update both SVG trail paths and the aircraft transform from the exact same flight point, keeping the red trail attached to the aircraft.
+- [x] Propeller artwork/rotation, server round clock, multiplier calculation, betting, cashout, crash outcome, wallet, Bridge, Supabase and database behavior are unchanged.
+- [ ] Owner mobile video verification pending; do not mark smoothness as visually approved until confirmed on device.
