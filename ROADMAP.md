@@ -4433,3 +4433,15 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Preserved the existing four-position navigation, destinations, conditional Profile/Login behavior, video source, autoplay/muted/loop/playsInline attributes, and all account/authentication behavior.
 - [x] No navigation destination, React state, authentication, Profile, Balance, game, betting, wallet, API, Supabase, SQL, Project 1, Project 2 or Universal Gaming Bridge logic was changed.
 - [ ] Verify GitHub Pages build/deployment and visually confirm the card size, overlap, clipping and neighboring navigation positions on the owner's Android Chrome viewport. Do not mark visual approval complete until the owner confirms the deployed result.
+
+## Combined chronological Deposit and Referral Turnover History (2026-12-15)
+
+- [x] Owner authorized the Turnover Details frontend update and corresponding roadmap record on 2026-12-15.
+- [x] Preserve the existing Deposit Turnover card fields, totals and progress display.
+- [x] Combine Deposit Turnover records and Referral Transfer Turnover records into one history list, sorted by `created_at` ascending (oldest first) so serial numbers follow date order.
+- [x] Assign a continuous two-digit history serial across both record types; show each record's type, date/time, identifier, required/completed/remaining amounts, status and progress.
+- [x] Keep Deposit Turnover summary totals separately labelled as Deposit Turnover Summary; display active deposit, queued deposit and active referral counts.
+- [x] Consume the Referral Transfer fields already returned by the updated `withdrawal_player_turnover_details` RPC; no additional backend, SQL, table, trigger, wallet, withdrawal or financial-logic changes.
+- [ ] Verify the deployed page on Android at the owner's viewport, including date ordering, serial continuity, referral card layout and long transfer-ID wrapping.
+- [ ] Confirm the frontend function response includes the referral fields in production and complete a real-account visual check after deployment.
+
