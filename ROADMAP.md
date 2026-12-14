@@ -4636,3 +4636,7 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 
 - [x] Add Studio-only seed encryption/reveal, protect live crash result, record authoritative crash boundary, enforce intermission and gate Game ON on secret/Bridge readiness.
 - [ ] Configure Studio-only secrets and bootstrap initial Studio Super Admin; run production build/type checks and deterministic fairness/security tests before deployment.
+
+- [x] Apply Studio-only core schema and bridge-FK indexes to Project 2; verify RLS, direct grants, and empty initial data.
+- [x] Extend GitHub Pages CI artifact checks to include Aviator Studio player and Admin routes.
+- [ ] Verify the latest CI build/deploy; complete Engine scheduling, atomic wallet lifecycle, Studio secrets/Admin bootstrap and safe E2E before deploying/activating Studio functions.
