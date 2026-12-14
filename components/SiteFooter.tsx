@@ -4,10 +4,11 @@ import {usePathname} from 'next/navigation';
 import {useAccountState} from '../lib/useAccountState';
 import {useLanguage} from './LanguageProvider';
 
-function NavIcon({name}:{name:'home'|'games'|'profile'|'login'}){
+function NavIcon({name}:{name:'home'|'games'|'jackpot'|'profile'|'login'}){
   const paths={
     home:<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>,
     games:<><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M7 12h4m-2-2v4m7-2h.01m3 2h.01M8 7V5h8v2"/></>,
+    jackpot:<><circle cx="12" cy="12" r="8"/><path d="M12 4v3m0 10v3M4 12h3m10 0h3m-13.66-5.66 2.12 2.12m8.48 8.48 2.12 2.12m0-12.72-2.12 2.12m-8.48 8.48-2.12 2.12M10 12l1.4 1.4L14.5 10"/></>,
     profile:<><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></>,
     login:<><path d="M10 17l5-5-5-5m5 5H3"/><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></>
   };
@@ -29,22 +30,8 @@ export default function SiteFooter(){
     <Link className="bottom-nav-item" href="/#games">
       <NavIcon name="games"/><span>{t("Game")}</span>
     </Link>
-    <Link
-      className="bottom-nav-item aviator-footer-item"
-      href="/PlayGames/Aviator/"
-      aria-label="Open Aviator game"
-      title="Aviator"
-    >
-      <video
-        className="aviator-footer-video"
-        src="/CasinProject/videos/aviator-footer.webm"
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        aria-label="Aviator animated navigation"
-      />
+    <Link className="bottom-nav-item" href="/PlayGames/Lotteryjackpot/Jackpota/">
+      <NavIcon name="jackpot"/><span>{t("Jackpot")}</span>
     </Link>
     {!account.loading&&(account.userId
       ? <Link className={`bottom-nav-item${isProfile?' active':''}`} href={profilePath}><NavIcon name="profile"/><span>{t("Profile")}</span></Link>
