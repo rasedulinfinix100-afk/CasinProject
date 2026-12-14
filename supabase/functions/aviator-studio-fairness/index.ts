@@ -1,5 +1,5 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
-import { db, reply, corsHeaders } from "../_shared/aviator-studio.ts";
+import { db, reply, corsHeaders, decryptServerSeed, sha256, boundedMultiplier } from "../_shared/aviator-studio.ts";
 
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });
@@ -14,6 +14,22 @@ Deno.serve(async (req: Request) => {
   if(error||!round) return reply({error:"ROUND_NOT_FOUND"},404);
   if(round.phase!=="SETTLED"||round.proof_status!=="revealed")
     return reply({round_no:roundNo,proof_status:"pending",server_seed_hash:round.server_seed_hash,min_crash_multiplier:round.min_crash_multiplier,max_crash_multiplier:round.max_crash_multiplier,algorithm_version:round.algorithm_version});
-  // Seed reveal endpoint is intentionally withheld until encrypted-seed decryption and independent verifier are configured.
-  return reply({round_no:roundNo,proof_status:"reveal_pending_configuration",server_seed_hash:round.server_seed_hash,min_crash_multiplier:round.min_crash_multiplier,max_crash_multiplier:round.max_crash_multiplier,algorithm_version:round.algorithm_version,crash_multiplier:round.crash_multiplier});
+  const {data:secretRow,error:secretError}=await db.from("aviator_studio_rounds")
+    .select("id,server_seed_ciphertext,server_seed_iv").eq("round_no",roundNo).single();
+  if(secretError||!secretRow) return reply({error:"PROOF_SECRET_UNAVAILABLE"},503);
+  try {
+    const serverSeed=await decryptServerSeed(secretRow.server_seed_ciphertext,secretRow.server_seed_iv);
+    const commitment=await sha256(serverSeed);
+    const reproduced=await boundedMultiplier(serverSeed,secretRow.id,round.client_seed,Number(round.nonce),Number(round.min_crash_multiplier),Number(round.max_crash_multiplier));
+    const verified=commitment===round.server_seed_hash && reproduced===Number(round.crash_multiplier);
+    return reply({
+      round_no:roundNo,proof_status:verified?"verified":"failed",server_seed:serverSeed,
+      server_seed_hash:round.server_seed_hash,client_seed:round.client_seed,nonce:round.nonce,
+      min_crash_multiplier:round.min_crash_multiplier,max_crash_multiplier:round.max_crash_multiplier,
+      algorithm_version:round.algorithm_version,distribution_mode:round.distribution_mode,
+      crash_multiplier:round.crash_multiplier,verified,
+    },verified?200:409);
+  } catch {
+    return reply({error:"PROOF_VERIFICATION_UNAVAILABLE"},503);
+  }
 });
