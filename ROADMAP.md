@@ -4730,3 +4730,26 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [ ] Updated Studio Engine deployment is not yet live; deployed Engine remains the previous version. Runtime and Bridge-backed verification remain pending.
 - [ ] Expired/replaced Bridge sessions cannot safely be substituted for the original session; unresolved operations remain fail-closed pending approved reconciliation.
 - [ ] Keep Studio and Bridge registrations disabled until deployment and race/idempotency/recovery tests pass. Project 1 financial logic and Universal Gaming Bridge source remain unchanged.
+
+
+## Aviator Studio — Player Frontend, settlement recovery and deployment update (2026-12-15)
+
+**This update supersedes the earlier Phase 2 deployment-blocked status recorded above.**
+
+- [x] Deploy Studio Player API v7. It now exposes the existing Project 1 player-balance read endpoint through a server-side read-only action, returns the authenticated player's current-round bets, and enforces the Admin-configured Auto Cash Out maximum. Project 1 code, SQL, wallet API and financial logic were not changed.
+- [x] Deploy Studio Engine v4. It now runs server-side Auto Cash Out claims and retries pending Win Credits on every Engine tick, including while the round is still RUNNING. Existing round-lock ordering, idempotency keys, original Bridge-session requirement and crash-loss settlement are preserved.
+- [x] Deploy Studio Admin Control v4 with validation for BDT bet limits, maximum gross payout, betting/intermission durations, maximum Auto Bet rounds, Auto Cash Out multiplier limit and crash bounds.
+- [x] Deploy Studio Admin Access v2 with Studio-owned role/permission enforcement; existing Project 1 Auth and Aviator Admin gateway remains the identity-validation boundary. Studio Super Admin, Studio Admin, Studio Operator and Studio Auditor permissions are enforced separately.
+- [x] Complete the mobile-first Studio Player UI wiring: live balance, two independent bet slots, editable BDT stake, quick amounts, Bet, Cancel/Refund, Manual Cash Out/Win Credit, Auto Bet with maximum-round stop, server-side Auto Cash Out target, current-round state, My Bets history, Rules, Limits and settled-round fairness verification.
+- [x] Add deterministic Deno fairness tests: four test cases covering the published HMAC-SHA256 vector, equal bounds, reproducibility/range and invalid bounds.
+- [x] Latest GitHub Pages workflow run for code commit `6c8a63f0f76204356ab2d9156383492adaca90b5` (run #2379 / `49404752559`) passed: Deno fairness tests, Next.js production build, static route/artifact assertions and GitHub Pages deployment.
+- [x] Read-only Project 2 verification: all Studio tables retain RLS; anon/authenticated direct SELECT remains denied on protected Studio tables; Studio config remains OFF; the Studio Bridge registration remains disabled; no Studio round, bet or player-session transaction was created.
+- [x] Preserve backups under `backups/2026-12-15/aviator-studio-before/`, `aviator-studio-before-admin-auth/`, and `aviator-studio-before-final-validation/`.
+- [x] No existing Aviator or Jackpot A function, SQL/RPC, table, frontend, wallet logic, Universal Gaming Bridge implementation, or Project 1 financial/auth logic was modified.
+
+### Remaining production gates — do not mark complete
+
+- [ ] **Autonomous engine scheduler:** the Engine is currently ticked by authenticated Player API state requests. The gameplay specification requires round progression, Auto Cash Out and settlement recovery to continue independently when every browser disconnects. Project 2 is PostgreSQL 17.12 and supports the required one-second pg_cron schedule; pg_cron and pg_net are currently available but not installed. Both `cron.log_statement` and `cron.log_run` are currently ON and are postmaster settings. A one-second scheduler would create excessive statement/run logging unless these are disabled; disabling them requires a Project 2 database restart, which may briefly interrupt existing Project 2 games. Do not install/activate the autonomous scheduler or restart Project 2 without the owner's explicit approval.
+- [ ] Complete authenticated Player Frontend smoke tests and Bridge-backed debit, refund, manual/automatic cashout, crash-loss, idempotency, concurrency and recovery tests using a dedicated non-production Project 1 test account/wallet.
+- [ ] Do not enable the Studio Bridge registration or Game ON until the autonomous scheduler and safe test-account plan are approved and verified.
+- [ ] No real-money Studio debit, refund, payout or settlement has been executed in this update.
