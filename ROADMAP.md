@@ -4753,3 +4753,17 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [ ] Complete authenticated Player Frontend smoke tests and Bridge-backed debit, refund, manual/automatic cashout, crash-loss, idempotency, concurrency and recovery tests using a dedicated non-production Project 1 test account/wallet.
 - [ ] Do not enable the Studio Bridge registration or Game ON until the autonomous scheduler and safe test-account plan are approved and verified.
 - [ ] No real-money Studio debit, refund, payout or settlement has been executed in this update.
+
+
+## Aviator Studio — SSE live Engine connection update (2026-12-15)
+
+- [x] Owner authorized applying the existing Aviator's long-lived Server-Sent Events (SSE) connection pattern to Studio, while keeping Studio-specific API/Engine/SQL isolated.
+- [x] Created pre-change backups under `backups/2026-12-15/aviator-studio-before-sse/` for the Studio Player API, Studio frontend component and Studio request helper.
+- [x] Added authenticated `stream` action to `aviator-studio-player-api`; it uses the existing Project 2 service-role credential server-side to call only the Studio Engine tick, and streams Studio round/config/player-bet state to the authenticated player.
+- [x] Updated the Studio frontend to consume the SSE stream, reconnect on disconnect, locally animate the multiplier, and retain the existing state polling as a compatibility fallback until the new API version is deployed.
+- [x] Unrevealed crash multipliers are withheld from stream payloads until the round is CRASHED/SETTLED.
+- [x] No existing Aviator/Jackpot A functions, tables, RPCs, Project 1 wallet/auth/financial logic or Universal Gaming Bridge source were changed.
+- [ ] Deploy the updated Studio Player API (the deployment tool rejected the deployment request; currently deployed version remains v7 until deployment succeeds).
+- [ ] Verify authenticated SSE connection, reconnect behavior and server tick progression with Studio still OFF and Bridge registration disabled.
+- [ ] This browser-driven SSE model matches the existing Aviator's connected-client lifecycle; it does not provide guaranteed operation when every browser disconnects. A separate autonomous scheduler is only needed if that stronger requirement remains desired. No Project 2 database restart was performed or is required for this SSE approach.
+- [ ] No wallet debit, refund, credit or settlement test was executed.
