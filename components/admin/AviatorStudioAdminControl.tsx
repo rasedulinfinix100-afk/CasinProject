@@ -26,8 +26,9 @@ export default function AviatorStudioAdminControl(){
   const [saving,setSaving]=useState(false);
   const [error,setError]=useState("");
   const [notice,setNotice]=useState("");
-  const [tab,setTab]=useState<"settings"|"operations"|"admins">("settings");
+  const [tab,setTab]=useState<"settings"|"operations"|"admins"|"audit">("settings");
   const [admins,setAdmins]=useState<any[]>([]);
+  const [audit,setAudit]=useState<any[]>([]);
   const [target,setTarget]=useState("");
   const [role,setRole]=useState("studio_admin");
   const [adminReason,setAdminReason]=useState("");
@@ -38,11 +39,14 @@ export default function AviatorStudioAdminControl(){
       aviatorStudioRequest("aviator-studio-admin-control",{action:"get"}),
       aviatorStudioRequest("aviator-studio-admin-control",{action:"operations"}),
       aviatorStudioRequest("aviator-studio-admin-access",{action:"list"}),
+      aviatorStudioRequest("aviator-studio-admin-control",{action:"audit"}),
     ]);
     if(config.error||!config.data?.settings){setError(config.error?.message||"Studio Admin access is unavailable.");setLoading(false);return;}
     setSettings({...initial,...config.data.settings});
     if(!ops.error)setOperations(ops.data);
     if(!access.error)setAdmins(access.data?.admins??[]);
+    const auditResult=await aviatorStudioRequest("aviator-studio-admin-control",{action:"audit"});
+    if(!auditResult.error)setAudit(auditResult.data?.audit??[]);
     setLoading(false);
   },[]);
   useEffect(()=>{void load();},[load]);
@@ -66,7 +70,7 @@ export default function AviatorStudioAdminControl(){
   return <AdminShell><main className="studio-admin-page">
     <header className="studio-admin-heading"><div><span>GAME CONTROL</span><h1>Aviator Studio</h1><p>Independent game configuration and operations.</p></div><button onClick={()=>void load()}>Refresh</button></header>
     <div className="studio-admin-status"><i className={settings.game_enabled&&!settings.maintenance_mode&&!settings.emergency_stop?"on":""}/><span>{settings.emergency_stop?"Emergency Stop":settings.maintenance_mode?"Maintenance":settings.game_enabled?"Enabled":"Disabled"}</span><small>Revision {settings.revision}</small></div>
-    <nav className="studio-admin-tabs"><button className={tab==="settings"?"selected":""} onClick={()=>setTab("settings")}>Settings</button><button className={tab==="operations"?"selected":""} onClick={()=>setTab("operations")}>Operations</button><button className={tab==="admins"?"selected":""} onClick={()=>setTab("admins")}>Admin Access</button></nav>
+    <nav className="studio-admin-tabs"><button className={tab==="settings"?"selected":""} onClick={()=>setTab("settings")}>Settings</button><button className={tab==="operations"?"selected":""} onClick={()=>setTab("operations")}>Operations</button><button className={tab==="admins"?"selected":""} onClick={()=>setTab("admins")}>Admin Access</button><button className={tab==="audit"?"selected":""} onClick={()=>setTab("audit")}>Audit</button></nav>
     {loading?<p className="studio-admin-message">Loading Studio settings…</p>:<>
       {tab==="settings"&&<section className="studio-admin-card">
         <h2>Game Operations</h2>
@@ -96,6 +100,7 @@ export default function AviatorStudioAdminControl(){
         <button className="studio-admin-save" disabled={saving} onClick={()=>void save()}>{saving?"Saving…":"Save Studio Settings"}</button>
       </section>}
       {tab==="operations"&&<section className="studio-admin-card"><h2>Live Operations</h2><div className="studio-admin-metrics">{Object.entries(operations?.summary??{}).map(([k,v])=><div key={k}><span>{k.replaceAll("_"," ")}</span><strong>{String(v)}</strong></div>)}</div><h3>Recent Rounds</h3><div className="studio-admin-table">{(operations?.rounds??[]).map((r:any)=><div key={r.id}><b>#{r.round_no}</b><span>{r.phase}</span><strong>{r.crash_multiplier?Number(r.crash_multiplier).toFixed(2)+"x":"—"}</strong></div>)}</div><h3>Recent Bets</h3><div className="studio-admin-table">{(operations?.bets??[]).map((b:any)=><div key={b.id}><b>#{b.round_no}</b><span>Slot {b.slot_no} · ৳{b.stake_bdt}</span><strong>{b.status}</strong></div>)}</div></section>}
+      {tab==="audit"&&<section className="studio-admin-card"><h2>Admin Audit History</h2><div className="studio-admin-table">{audit.map((entry:any)=><div key={entry.id}><b>{entry.action}</b><span>{entry.reason}</span><strong>{new Date(entry.created_at).toLocaleString()}</strong></div>)}</div></section>}
       {tab==="admins"&&<section className="studio-admin-card"><h2>Studio Admin Access</h2><p className="studio-admin-help">Only a Studio Super Admin can grant or revoke Studio-specific roles.</p><div className="studio-admin-grid"><label>User UUID<input value={target} onChange={e=>setTarget(e.target.value)} placeholder="Project 1 Auth UUID"/></label><label>Role<select value={role} onChange={e=>setRole(e.target.value)}><option value="studio_admin">Studio Admin</option><option value="studio_operator">Studio Operator</option><option value="studio_auditor">Studio Auditor</option></select></label></div><label className="studio-admin-reason">Reason<textarea value={adminReason} onChange={e=>setAdminReason(e.target.value)}/></label><button className="studio-admin-save" onClick={()=>void adminAction("grant",target)}>Grant Access</button><div className="studio-admin-table">{admins.map(a=><div key={a.user_id}><b>{a.user_id.slice(0,8)}…</b><span>{a.role}</span><strong>{a.status}</strong><button onClick={()=>void adminAction("revoke",a.user_id)}>Revoke</button></div>)}</div></section>}
     </>}
     {error&&<p className="studio-admin-error">{error}</p>}{notice&&<p className="studio-admin-notice">{notice}</p>}
