@@ -173,14 +173,15 @@ export default function AviatorStudioGame() {
   }, [pendingSlot, refresh, refreshBalance]);
 
   useEffect(() => {
-    if (!round || round.phase !== "BETTING_OPEN" || !available) return;
-    slots.forEach((slot, index) => {
+    if (!round || round.phase !== "BETTING_OPEN" || !available || pendingSlot !== null) return;
+    const nextIndex = slots.findIndex((slot, index) => {
       const key = round.id + ":" + (index + 1);
       const existing = myBets.find(bet => bet.round_id === round.id && bet.slot_no === index + 1);
-      if (!slot.autoplay || existing || autoAttempts.current.has(key) || pendingSlot !== null) return;
-      autoAttempts.current.add(key);
-      void submitBet(index, true);
+      return slot.autoplay && !existing && !autoAttempts.current.has(key);
     });
+    if (nextIndex < 0) return;
+    autoAttempts.current.add(round.id + ":" + (nextIndex + 1));
+    void submitBet(nextIndex, true);
   }, [round?.id, round?.phase, available, slots, myBets, pendingSlot, submitBet]);
 
   const openModal = (value: Modal) => {
