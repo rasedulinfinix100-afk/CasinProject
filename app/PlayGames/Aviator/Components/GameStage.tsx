@@ -94,11 +94,9 @@ export default function GameStage({ phase, multiplier, countdown, countdownProgr
           <path d={trailPath} fill="none" stroke="#ff2945" strokeWidth="3.6" strokeOpacity=".98" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
 
-        {phase === 'flying' && <div className="stage-flight-caption">THE FLIGHT IS LIVE</div>}
       </>}
       <div className={`stage-plane ${phase === 'crashed' ? 'stage-plane-falling' : ''}`} style={{ left: `${last.x / 10}%`, top: `${last.y / 5}%`, transform: 'rotate(-20deg) translate(-1.2%, -55.5%)' }}><img src={planeSrc} alt="Aviator aircraft" draggable="false"/></div>
       {phase === 'crashed' && <div className="stage-result"><strong>FLEW AWAY!</strong><b>{crashAt.toFixed(2)}x</b><span>Round finished</span></div>}
-      <div className="stage-live"><i /> SERVER ROUND</div>
       <div className="stage-players"><span className="stage-avatars">{stageAvatars.map((file, index) => <img key={`${roundId ?? 'round'}-${index}-${file}`} src={getProfileAvatarUrl(file)} alt="" />)}</span><b>{stagePlayerCount.toLocaleString('en-US')}</b></div>
     </section>
   );
