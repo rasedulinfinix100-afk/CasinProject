@@ -11,7 +11,7 @@ export default function BetsFeed({phase,multiplier,myItems=[],avatar=null,player
   const [tab,setTab]=useState('ALL BETS');
   const [myVisible,setMyVisible]=useState(25);
   useEffect(()=>setMyVisible(25),[roundId,myItems.length]);
-  const rows=tab==='MY BETS'?myItems.slice(0,myVisible):allItems;
+  const rows=tab==='MY BETS'?myItems.slice(0,myVisible):tab==='ALL BETS'?allItems:[];
   return <aside className="bets-feed">
     <div className="feed-tabs">{['ALL BETS','MY BETS','TOP'].map(t=><button type="button" key={t} className={tab===t?'active':''} onClick={()=>setTab(t)}>{t}</button>)}</div>
     {tab==='ALL BETS'&&<div className="all-bets-summary">
@@ -20,7 +20,8 @@ export default function BetsFeed({phase,multiplier,myItems=[],avatar=null,player
       <div className="all-bets-payout"><strong>৳{Number(summary?.cashout_total??0).toLocaleString('en-US',{maximumFractionDigits:2})}</strong><small>TOTAL CASH OUT</small></div>
     </div>}
     <div className="feed-heading feed-heading-compact" aria-hidden="true"></div>
-    <div className="feed-columns"><span>PLAYER</span><span>BET BDT</span><span>x</span><span>WIN BDT</span></div>
+    {tab!=='TOP'&&<div className="feed-columns"><span>PLAYER</span><span>BET BDT</span><span>x</span><span>WIN BDT</span></div>}
+    {tab==='TOP'&&<div className="top-technical-message">Technical Problem<br/>We will solve it as soon as possible. This feature is under work.</div>}
     {rows.map((bet:any)=>{
       const cashedOut=bet.status==='cashed_out';
       const mv=bet.cashout_multiplier==null?null:Number(bet.cashout_multiplier);
