@@ -4261,3 +4261,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Modal data is sourced only from the existing client state. The existing operations response provides up to 50 recent bets and 20 recent rounds; the existing Admin response provides its returned audit history. No new API action, query, polling, or storage was added.
 - [x] Changed only `components/admin/AviatorAdminControl.tsx` and `components/admin/AviatorAdminControl.css`. No Edge Function, API contract, Supabase function, SQL, migration, database, Project 1/Project 2 data, wallet, Bridge, game or bet logic was changed.
 - [ ] Verify GitHub Pages build/deployment and visually test the Aviator Control page at mobile/tablet widths, including opening/closing all three history modals.
+
+
+## Aviator Admin Audit — show records only inside the history modal (2026-12-14)
+
+- [x] Removed the inline Admin Audit record list and empty-state record message from the page body. Audit entries are now rendered only inside the full-screen modal opened by the Audit History icon.
+- [x] Kept the existing audit loading, refresh, configuration save, and modal data source unchanged; no new API request, query, or database operation.
+- [x] Kept the record count and history icon aligned on one row on compact screens.
+- [x] Changed only `components/admin/AviatorAdminControl.tsx` and `components/admin/AviatorAdminControl.css`. No backend, SQL, Supabase, wallet, Bridge, or game logic changes.
+- [ ] Verify deployed mobile view: audit entries must remain hidden until the history icon is tapped.
