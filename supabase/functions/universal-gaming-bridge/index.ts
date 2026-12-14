@@ -4,6 +4,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 const BRIDGE_VERSION = "1.0.0";
 const PROJECT1_URL = "https://fvoufgrczbtjryguyekk.supabase.co";
 const PROJECT1_WALLET_API = "https://fvoufgrczbtjryguyekk.supabase.co/functions/v1/game-wallet-api";
+const PROJECT1_REFERRAL_TURNOVER_API = "https://fvoufgrczbtjryguyekk.supabase.co/functions/v1/referral-turnover-processor";
 const PROJECT1_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ2b3VmZ3JjemJ0anJ5Z3V5ZWtrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3Mjg5MDIsImV4cCI6MjExMjMwNDkwMn0.OCiTdDtEmVpmDxiaadFCqxJCl_d6GR6jY7a46s76EGU";
 const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info, x-game-key, x-bridge-session",
@@ -72,6 +73,21 @@ async function authenticateSession(req: Request, gameId: string) {
 function hasScope(game: { allowed_scopes: string[] }, scope: string) {
   return Array.isArray(game.allowed_scopes) && game.allowed_scopes.includes(scope);
 }
+
+async function processReferralTurnover(gameKey: string, bridgeSession: string, operationId: string) {
+  try {
+    const response = await fetch(PROJECT1_REFERRAL_TURNOVER_API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "apikey": PROJECT1_ANON_KEY,
+        "x-game-key": gameKey, "x-bridge-session": bridgeSession },
+      body: JSON.stringify({ action: "process_settlement", operation_id: operationId }),
+    });
+    const payload = await response.json().catch(() => null);
+    return { ok: response.ok && payload?.success === true, status: response.status, payload };
+  } catch {
+    return { ok: false, status: 503, payload: { error: "REFERRAL_TURNOVER_API_UNAVAILABLE" } };
+  }
+}
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });
   if (req.method !== "POST") return json({ error: "METHOD_NOT_ALLOWED" }, 405);
@@ -111,6 +127,35 @@ Deno.serve(async (req: Request) => {
         settings.maintenance_mode === true) {
       return json({ error: "GAME_NOT_AVAILABLE", code: "GAME_DISABLED_OR_PAUSED" }, 423);
     }
+  }
+
+  if (action === "referral_turnover_verify") {
+    if (!hasScope(game, "settlement:credit")) return json({ error: "SCOPE_DENIED" }, 403);
+    const session = await authenticateSession(req, game.id);
+    if (!session) return json({ error: "INVALID_OR_EXPIRED_SESSION" }, 401);
+    const operationId = String(body.operation_id ?? "");
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(operationId)) {
+      return json({ error: "INVALID_OPERATION_ID" }, 400);
+    }
+    const { data: settlement, error: settlementError } = await db.from("bridge_operations")
+      .select("id,operation_type,status,game_id,session_id,player_user_id,amount,related_operation_id")
+      .eq("id", operationId).maybeSingle();
+    if (settlementError || !settlement || settlement.operation_type !== "settlement_credit" ||
+        settlement.status !== "succeeded" || settlement.game_id !== game.id ||
+        settlement.session_id !== session.id || settlement.player_user_id !== session.player_user_id ||
+        !settlement.related_operation_id) return json({ error: "SUCCESSFUL_SETTLEMENT_NOT_FOUND" }, 404);
+    const { data: bet, error: betError } = await db.from("bridge_operations")
+      .select("id,operation_type,status,game_id,session_id,player_user_id,amount,wallet_ledger_reference")
+      .eq("id", settlement.related_operation_id).maybeSingle();
+    if (betError || !bet || bet.operation_type !== "bet_debit" || bet.status !== "succeeded" ||
+        bet.game_id !== game.id || bet.session_id !== session.id ||
+        bet.player_user_id !== session.player_user_id || !bet.wallet_ledger_reference) {
+      return json({ error: "SUCCESSFUL_RELATED_BET_NOT_FOUND" }, 409);
+    }
+    return json({ verified: true, user_id: session.player_user_id,
+      event_key: "bridge:" + game.id + ":" + settlement.id + ":referral-turnover",
+      stake_amount: bet.amount, returned_amount: settlement.amount,
+      source_bet_ledger_id: bet.wallet_ledger_reference });
   }
 
   if (action === "wallet_authorize") {
@@ -240,6 +285,14 @@ Deno.serve(async (req: Request) => {
       return json({ error: "IDEMPOTENCY_KEY_REUSED_WITH_DIFFERENT_PAYLOAD" }, 409);
     }
     if (existing.status === "succeeded") {
+      if (opType === "settlement_credit") {
+        const referral = await processReferralTurnover(req.headers.get("x-game-key") ?? "",
+          req.headers.get("x-bridge-session") ?? "", existing.id);
+        if (!referral.ok) return json({ operation_id: existing.id, status: "succeeded", result: existing.result,
+          referral_turnover: { status: "retry_required", details: referral.payload }, replayed: true }, 503);
+        return json({ operation_id: existing.id, status: existing.status, result: existing.result,
+          referral_turnover: referral.payload?.referral_turnover ?? null, replayed: true });
+      }
       return json({ operation_id: existing.id, status: existing.status, result: existing.result, replayed: true });
     }
     operationId = existing.id;
@@ -306,5 +359,13 @@ Deno.serve(async (req: Request) => {
   if (updateError) {
     return json({ operation_id: operationId, status: "pending", error: "BRIDGE_OPERATION_FINALIZE_FAILED" }, 503);
   }
-  return json({ operation_id: operationId, status: "succeeded", result: walletOperation, replayed: Boolean(existing) });
+  let referralTurnover: unknown = null;
+  if (opType === "settlement_credit") {
+    const referral = await processReferralTurnover(gameKey, bridgeSession, operationId);
+    if (!referral.ok) return json({ operation_id: operationId, status: "succeeded", result: walletOperation,
+      referral_turnover: { status: "retry_required", details: referral.payload }, replayed: Boolean(existing) }, 503);
+    referralTurnover = referral.payload?.referral_turnover ?? null;
+  }
+  return json({ operation_id: operationId, status: "succeeded", result: walletOperation,
+    referral_turnover: referralTurnover, replayed: Boolean(existing) });
 });
