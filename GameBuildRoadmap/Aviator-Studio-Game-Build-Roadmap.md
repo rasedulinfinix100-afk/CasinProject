@@ -229,7 +229,7 @@ Status: complete design baseline for Phase 2 planning. Values below are Studio d
 - Proposed curve presentation: `M(t) = floor(100 * exp(0.00006 * elapsed_ms)) / 100`, where elapsed time is measured by the server. The client interpolates visually but cannot determine the outcome.
 - Crash distribution v1: fixed 1% house edge. Generate a cryptographically secure 32-byte server seed per round and publish SHA-256(server_seed) before betting opens. Compute HMAC-SHA256 with server_seed as the key and UTF-8 message `aviator-studio-crash-v1|<round_id>|<nonce>`. Interpret the first 13 hexadecimal digest characters as an unsigned 52-bit integer `r` (0 through 2^52−1). If `r mod 100 = 0`, crash at 1.00x. Otherwise calculate `crash = max(1.00, floor((99 * 2^52 / (2^52 - r)) * 100) / 100)`. Store the algorithm version and nonce in the round record. Publish the seed only after the round is irreversibly settled. The implementation must include fixed test vectors for boundary values (r=0, r=1, r=2^52−1, and r mod 100 = 0) and independent verifier tests before real bets are enabled.
 - A server-seed hash is committed before betting opens. After the round settles, the seed is revealed with round ID, client seed/nonce and algorithm version so a verifier can reproduce the crash result.
-- The algorithm and 1% edge are fixed for the initial Studio release. They are not adjustable by ordinary Admin settings.
+- The distribution algorithm is fixed and versioned for the initial Studio release. No house edge or RTP target is applied or promised.
 - Admins may configure an optional minimum crash multiplier and/or maximum crash multiplier for future rounds only. Both values, including an unset state, must be shown to players in the Rules/Fairness screen before betting opens and included in that round's immutable public config snapshot/proof. The server enforces the bounds; Admin never supplies the actual result. A maximum cap can be applied to the base distribution by capping outcomes above the configured maximum at that maximum, with exact crash/cashout boundary ordering specified and tested. A minimum floor above 1.00x is mathematically incompatible with a guaranteed 1% house edge: if the round cannot crash before (for example) 10.00x, a player who cashes out at 10.00x is guaranteed at least a 10x gross return. Therefore the initial 1% house-edge guarantee applies only when the minimum is unset or 1.00x. The system must reject enabling a minimum above 1.00x while claiming the 1% guarantee, unless the owner explicitly chooses to suspend/change the 1% guarantee and the changed RTP is disclosed. No hidden override, forced per-player outcome or Admin-selected exact crash point is allowed.
 - Any future algorithm or RTP change requires a new version, disclosure, independent verification and a separate owner-approved roadmap change.
 
@@ -350,7 +350,7 @@ The existing generic tables `bridge_games`, `bridge_sessions` and `bridge_operat
 - betting_opens_at, betting_closes_at, started_at, crashed_at, settled_at
 - server_seed_ciphertext, server_seed_iv, server_seed_hash
 - client_seed, nonce, crash_multiplier
-- algorithm_version, house_edge_bps, min_crash_multiplier, max_crash_multiplier, config_snapshot
+- algorithm_version, distribution_mode, min_crash_multiplier, max_crash_multiplier, config_snapshot
 - proof_status, created_at, updated_at
 
 Server seed is encrypted at rest and never returned before settlement/reveal. Public read policies expose only safe commitment/proof fields for eligible rounds.
@@ -401,7 +401,7 @@ The five Studio tables above are the complete initial logical model. Do not add 
 
 ## 13. Decisions and items explicitly not included
 
-- No Admin-selected exact next-round multiplier, hidden result exposure, forced outcome or player-specific result. Optional min/max crash bounds are permitted only as disclosed, server-enforced future-round configuration; a minimum above 1.00x suspends the guaranteed 1% house-edge claim unless the owner separately changes and discloses the RTP policy.
+- No Admin-selected exact next-round multiplier, hidden result exposure, forced outcome or player-specific result. Optional min/max crash bounds are disclosed and server-enforced for future rounds. No house-edge or RTP guarantee is claimed.
 - No fake/demo activity represented as genuine player activity.
 - No Free Bets/promo credits until a real promotional-credit policy and funding/settlement rules are separately specified.
 - No separate tables for 4–5 fields, quick amounts, UI preferences, history cache, stats, autoplay or fairness proof.
@@ -419,5 +419,30 @@ Owner confirmed that Admin-configured Minimum/Maximum Crash Multiplier values mu
 - The configured minimum and maximum (including whether each is unset), algorithm version and relevant RTP mode are snapshotted per round and publicly disclosed before betting opens.
 - Any bound change is reason-required and recorded in Studio Admin Audit.
 - Maximum cap behavior: outcomes above the configured maximum are capped at that maximum; cashout/crash boundary ordering must be deterministic and covered by fairness test vectors.
-- Critical mathematical compatibility rule: a minimum crash floor greater than 1.00x cannot coexist with a guaranteed 1% house edge. If minimum is 10.00x, a cashout at 10.00x is guaranteed before the crash, yielding at least 10x gross return. Therefore baseline 1% house-edge mode permits minimum unset or 1.00x only. If the owner wants a higher minimum, the game must explicitly switch to a separately disclosed RTP mode and must not claim a 1% house edge. The Admin UI/API must prevent an undisclosed or contradictory combination.
+- House edge and RTP target are removed entirely at the owner's instruction. No 1% adjustment, minimum restriction or RTP claim is permitted. A minimum of 10.00x or other configured value is allowed when it does not exceed the configured maximum.
 - Owner has confirmed public disclosure. The exact policy for whether a minimum above 1.00x may be enabled with a separately disclosed non-1% RTP remains a decision before implementation.
+
+
+## 15. Owner decision — house edge removed; proceed with bounded server-side result (2026-12-15)
+
+Owner explicitly rejected and cancelled the 1% house-edge model. This decision supersedes every earlier 1% house-edge/RTP reference in this roadmap.
+
+### Result algorithm v1
+- All outcomes are generated and finalized server-side. The browser only renders the multiplier/curve and submits player actions.
+- No house-edge adjustment, 1% instant-crash rule, RTP target, expected-return promise or hidden probability manipulation is used.
+- Defaults when Admin leaves a bound unset: minimum 1.00x and maximum 1000.00x. Admin may set minimum only, maximum only, both, or neither.
+- Validate: 1.00 <= minimum <= maximum <= 1000.00 (BDT game safety ceiling expressed as multiplier cap); reject invalid or inverted intervals.
+- Convert bounds to integer hundredths: min_units = round(min_x * 100), max_units = round(max_x * 100).
+- For each round, commit SHA-256(server_seed) before betting opens. After round settlement reveal server_seed, round ID, client seed, nonce, algorithm version and the exact bound snapshot.
+- Derive deterministic HMAC-SHA256 candidate blocks from server_seed as key and the message `aviator-studio-bounded-v1|<round_id>|<client_seed>|<nonce>|<counter>`.
+- Use unbiased rejection sampling to select an integer uniformly from [min_units, max_units], avoiding modulo bias; crash multiplier = selected_units / 100.
+- The server stores the selected crash multiplier before/at the authoritative crash transition. Players can independently reproduce the selection after seed reveal.
+- If minimum equals maximum, the result is necessarily that exact value; this must be visibly disclosed before betting opens.
+- The Admin-configured bounds apply only to future rounds and are included in the immutable round config snapshot and public Rules/Fairness display before betting opens.
+- A maximum cap is not applied after the draw as a hidden post-processing step; the draw range itself is bounded by the published interval.
+- Cashout is accepted only if the server atomically records it before the crash transition. At the crash multiplier itself, the crash transition wins; no cashout at or after the crash point is accepted.
+- This algorithm is a uniform bounded multiplier draw, not a traditional crash-game probability curve. Do not describe it as having a house edge or RTP guarantee.
+
+### Phase 2 authorization
+- Owner has instructed to proceed with the next implementation phase. Create only Studio-owned files, SQL migrations and Edge Functions; do not modify existing Aviator/Jackpot A code, shared Bridge implementation/configuration or Project 1 wallet/auth/financial logic.
+- Before real-money activation, independently test deterministic reproducibility, unbiased range selection, bounds, cashout/crash race ordering, idempotency, recovery and all public disclosures. Keep Studio disabled until the separate Bridge registration/contract readiness and safe end-to-end checks are approved.
