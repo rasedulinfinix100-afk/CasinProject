@@ -4455,3 +4455,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Kept the existing WebM asset, muted autoplay, looping and playsInline behavior, and preserved all other navigation/account behavior.
 - [x] No game, betting, wallet, authentication, profile, balance, API, Supabase, SQL or financial logic changed.
 - [ ] Verify the new size and no-label layout on the owner's Android Chrome viewport after GitHub Pages deployment.
+
+## Combined Deposit + Referral Turnover Summary (2026-12-15)
+
+- [x] Owner confirmed the combined summary behavior: the top summary must include both Deposit Turnover and Referral Transfer Turnover.
+- [x] Updated `components/wallet/TurnoverDetailsPage.tsx` so Total Required = Deposit Required Total + Referral Required Total; Completed = Deposit Completed Total + Referral Completed Total; Remaining = Deposit Remaining Total + Referral Remaining Total.
+- [x] Renamed the summary heading to `TOTAL TURNOVER SUMMARY · DEPOSIT + REFERRAL` so the figures are not mistaken for deposit-only values.
+- [x] Kept the combined chronological history cards and all per-record values unchanged. No backend, Supabase function, SQL, table, trigger, wallet, withdrawal or financial logic was modified for this summary display change.
+- [ ] Verify the deployed page shows the combined remaining value (expected ৳320.00 for the previously audited data) and confirm the totals on the owner's Android viewport.
+
