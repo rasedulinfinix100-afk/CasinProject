@@ -4464,3 +4464,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Kept the combined chronological history cards and all per-record values unchanged. No backend, Supabase function, SQL, table, trigger, wallet, withdrawal or financial logic was modified for this summary display change.
 - [ ] Verify the deployed page shows the combined remaining value (expected ৳320.00 for the previously audited data) and confirm the totals on the owner's Android viewport.
 
+## Combined Deposit + Referral + Promo Turnover History (2026-12-15)
+
+- [x] Owner requested Promo Code turnover records to appear in the same Turnover Details history as Deposit and Referral Transfer records.
+- [x] Updated `components/wallet/TurnoverDetailsPage.tsx` to load authenticated Promo Bonus player status from the existing `promo-bonus-api` action `player_status`, alongside the existing Withdrawal turnover details request.
+- [x] Merge Promo turnover records into the existing chronological history and continuous serial numbering using each Promo turnover's `created_at`; display Promo Code, date/time, status, required, completed, remaining and progress.
+- [x] Include Promo turnover required/completed totals and active/queued remaining amounts in the combined top summary with Deposit and Referral totals.
+- [x] Keep this as a frontend-only integration. No Supabase SQL, RPC, Edge Function, database table, trigger, wallet, withdrawal or game-settlement logic changed. This does not implement or claim the pending trusted game-settlement integration; Promo progress still depends on that integration being completed separately.
+- [ ] Verify the live Android page loads Promo Bonus status and displays combined totals, chronological ordering and serial continuity after deployment.
+
