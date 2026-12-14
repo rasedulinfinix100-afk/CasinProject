@@ -1,5 +1,5 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
-import { db, reply, corsHeaders, authenticatedUser, supabaseUrl, serviceKey, ensureStudioBridgeSession, studioBridgeRequest } from "../_shared/aviator-studio.ts";
+import { db, reply, corsHeaders, authenticatedUser, supabaseUrl, serviceKey, ensureStudioBridgeSession, studioBridgeRequest, loadStudioPlayerBalance } from "../_shared/aviator-studio.ts";
 
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });
@@ -25,7 +25,25 @@ Deno.serve(async (req: Request) => {
       publicRound = { ...round, crash_multiplier: terminal?.crash_multiplier ?? null };
     }
     const { data: config } = await db.from("aviator_studio_config").select("game_enabled,maintenance_mode,emergency_stop,min_bet_bdt,max_bet_bdt,maximum_gross_payout_bdt,betting_duration_ms,intermission_duration_ms").eq("id",1).single();
-    return reply({round:publicRound,config,availability:config?.game_enabled&&!config?.maintenance_mode&&!config?.emergency_stop?"available":"disabled"});
+    const { data: myBets, error: myBetsError } = round
+      ? await db.from("aviator_studio_bets")
+          .select("id,round_id,round_no,slot_no,client_request_id,stake_bdt,status,auto_cashout_multiplier,cashout_multiplier,payout_bdt,created_at,settled_at")
+          .eq("player_user_id", user.id).eq("round_id", round.id).order("created_at", { ascending: false }).limit(2)
+      : { data: [], error: null };
+    if (myBetsError) return reply({ error: "STUDIO_PLAYER_STATE_UNAVAILABLE" }, 503);
+    return reply({
+      round: publicRound,
+      config,
+      my_bets: myBets ?? [],
+      availability: config?.game_enabled && !config?.maintenance_mode && !config?.emergency_stop ? "available" : "disabled",
+    });
+  }
+  if (action === "balance") {
+    try {
+      return reply(await loadStudioPlayerBalance(user.token));
+    } catch (error) {
+      return reply({ error: error instanceof Error ? error.message : "STUDIO_BALANCE_UNAVAILABLE" }, 503);
+    }
   }
   if (action === "history") {
     const { data, error } = await db.from("aviator_studio_bets").select("id,round_no,slot_no,stake_bdt,status,cashout_multiplier,payout_bdt,created_at,settled_at")
