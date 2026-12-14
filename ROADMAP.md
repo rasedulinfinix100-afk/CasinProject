@@ -4524,3 +4524,23 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Updated only the root `tsconfig.json` exclusion list to add `backups`, leaving all backup contents unchanged.
 - [x] No Supabase Edge Function, SQL, RPC, table, trigger, API, wallet, authentication, referral, deposit, withdrawal, Aviator, Jackpot or game logic was changed or redeployed.
 - [ ] Verify the next GitHub Actions run passes TypeScript/build and completes GitHub Pages deployment. If a different build error appears, diagnose it separately before making any additional changes.
+
+
+## Homepage Crash Games grid + separate Jackpot navigation — 2026-12-15
+
+- [x] Owner explicitly authorized a three-column homepage Crash Games grid, Admin Panel management, and NEW, HOT, POPULAR badges, while requiring all existing functions and logic to remain unchanged.
+- [x] Re-read the latest main ROADMAP.md, Landing Page, footer, Admin Sidebar/Shell, current Aviator route/assets, existing banner API and Universal Gaming Bridge documentation before implementation.
+- [x] Confirmed the existing Crash category currently contains Aviator; Lotteryjackpot is a separate category and is not included in the Crash Games grid.
+- [x] Backed up the pre-change LandingPage.tsx, SiteFooter.tsx, AdminSidebar.tsx, and complete master roadmap under backups/2026-12-15/crash-games-before/.
+- [x] Added the isolated Project 2 table public.home_crash_games, with RLS enabled and direct anon/authenticated table privileges revoked. The table stores only game tile metadata, badge, visibility/enabled flags and sort order; no game, wallet or betting state.
+- [x] Seeded the existing Aviator tile using the repository's existing /images/aviator-header-logo.png asset. No new game registration or Bridge credentials were created.
+- [x] Added migration file supabase/migrations/20261215130000_create_home_crash_games.sql.
+- [x] Deployed a new isolated Project 2 Edge Function home-crash-games-api ACTIVE v1. Public listing returns visible tiles; Admin create/update/delete/list requires a valid Project 1 Auth user and an active Project 2 game_admins record with manage_settings and crash_games or wildcard scope.
+- [x] Added lib/homeCrashGamesApi.ts, components/HomeCrashGames.tsx, and components/HomeCrashGames.css. Homepage displays the 3-column grid below the banner; disabled games remain visible but cannot be opened.
+- [x] Added Admin UI components/admin/CrashGameManagement.tsx and stylesheet, plus route /Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Crash-Game-Management/ and Admin Sidebar entry. Admin controls game key/name, local image path, route, badge, sort order, visibility and link enablement.
+- [x] Replaced the footer's Aviator WebM shortcut position with a dedicated Jackpot link to /PlayGames/Lotteryjackpot/Jackpota/; the existing Game link remains /#games. Profile/Login conditional behavior is preserved.
+- [x] No Project 1 objects, existing Project 2 Edge Functions, Universal Gaming Bridge, game registration, Aviator/Jackpot game mechanics, betting, settlement, wallet/ledger, auth/profile or financial logic were changed or redeployed.
+- [x] No analytics/event table, impression/click tracking, periodic polling or extra logging was added.
+- [ ] Verify public home-crash-games-api list response and Admin authenticated CRUD from the live site.
+- [ ] Verify GitHub Actions build and GitHub Pages deployment; test 3-column grid, footer Jackpot route and Admin route on Android/mobile and desktop.
+- [ ] Owner to provide/choose image assets for additional Crash Games before adding those tiles. Existing Aviator tile uses the current logo asset.
