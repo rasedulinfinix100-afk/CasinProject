@@ -16,7 +16,6 @@ export default function AviatorHeader({ balance, balanceLoading, signedIn, onMen
       <a className="aviator-brand" href="/CasinProject/PlayGames/Aviator/" aria-label="Aviator home">
         <img className="aviator-brand-logo" src="/CasinProject/images/aviator-header-logo.png" alt="AVIATOR" />
       </a>
-      <span className="aviator-header-chevron" aria-hidden="true">▼</span>
       <div className="aviator-header-right">
         <div className="aviator-balance">
           <small>{signedIn ? "WALLET BALANCE" : "SIGN IN REQUIRED"}</small>
