@@ -13,9 +13,8 @@ type Props = {
 export default function AviatorHeader({ balance, balanceLoading, signedIn, onMenu, onChat, menuOpen = false, chatOpen = false }: Props) {
   return (
     <header className="aviator-header">
-      <a className="aviator-brand" href="/CasinProject/PlayGames/Aviator/">
-        <span>AVIATOR</span>
-        <i>LIVE</i>
+      <a className="aviator-brand" href="/CasinProject/PlayGames/Aviator/" aria-label="Aviator home">
+        <img className="aviator-brand-logo" src="/CasinProject/images/aviator-header-logo.png" alt="AVIATOR" />
       </a>
       <span className="aviator-header-chevron" aria-hidden="true">▼</span>
       <div className="aviator-header-right">
