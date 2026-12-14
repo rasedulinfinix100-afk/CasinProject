@@ -23,6 +23,11 @@ export default function TurnoverDetailsPage(){
   setData(result as Payload);setLoading(false);
  },[router]);
  useEffect(()=>{void load();const {data:sub}=supabase.auth.onAuthStateChange((_e,s)=>{if(!s)router.replace('/User/Account/login/');});return()=>sub.subscription.unsubscribe();},[load,router]);
+ const combinedSummary=useMemo(()=>({
+  required:(data?.required_total||0)+(data?.referral_transfer_required_total||0),
+  completed:(data?.completed_total||0)+(data?.referral_transfer_completed_total||0),
+  remaining:(data?.remaining_total||0)+(data?.referral_transfer_remaining_total||0)
+ }),[data]);
  const history=useMemo<HistoryEntry[]>(()=>{
   if(!data)return [];
   const deposits:HistoryEntry[]=(data.items||[]).map(deposit=>({kind:'deposit',date:deposit.created_at,deposit}));
@@ -34,11 +39,11 @@ export default function TurnoverDetailsPage(){
   <section className="turnover-content">
    <div className="turnover-intro"><b>Turnover History</b><p>Deposit and Referral Transfer records are listed together in chronological order, from oldest to newest.</p></div>
    {loading?<div className="turnover-state">Loading turnover details…</div>:error?<div className="turnover-state error">{error}<button onClick={()=>void load()}>Retry</button></div>:!history.length?<div className="turnover-state">No turnover history found.</div>:<>
-    <div className="turnover-summary-title">DEPOSIT TURNOVER SUMMARY</div>
+    <div className="turnover-summary-title">TOTAL TURNOVER SUMMARY · DEPOSIT + REFERRAL</div>
     <div className="turnover-summary">
-     <div><span>Total Required</span><b>{money(data?.required_total||0)}</b></div>
-     <div><span>Completed</span><b>{money(data?.completed_total||0)}</b></div>
-     <div><span>Remaining</span><b>{money(data?.remaining_total||0)}</b></div>
+     <div><span>Total Required</span><b>{money(combinedSummary.required)}</b></div>
+     <div><span>Completed</span><b>{money(combinedSummary.completed)}</b></div>
+     <div><span>Remaining</span><b>{money(combinedSummary.remaining)}</b></div>
     </div>
     <div className="turnover-queue"><span>Active Deposits: <b>{data?.active_count||0}</b></span><span>Queued: <b>{data?.queued_count||0}</b></span><span>Referral Active: <b>{data?.referral_transfer_active_count||0}</b></span></div>
     {history.map((entry,index)=>{
