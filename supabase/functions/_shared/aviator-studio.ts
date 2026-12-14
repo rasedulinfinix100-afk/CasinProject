@@ -178,3 +178,14 @@ export async function studioBridgeRequest(sessionToken: string, action: string, 
   const data = await response.json().catch(() => null);
   return { ok: response.ok, status: response.status, data };
 }
+
+export async function loadStudioBridgeSession(userId: string) {
+  const { data, error } = await db.from("aviator_studio_player_sessions")
+    .select("bridge_session_id,token_ciphertext,token_iv,expires_at")
+    .eq("player_user_id", userId).maybeSingle();
+  if (error || !data || Date.parse(data.expires_at) <= Date.now() + 5000) return null;
+  try {
+    return { sessionId: data.bridge_session_id as string,
+      sessionToken: await decryptBridgeSessionToken(data.token_ciphertext, data.token_iv) };
+  } catch { return null; }
+}
