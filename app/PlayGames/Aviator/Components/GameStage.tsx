@@ -31,7 +31,7 @@ function flightPoint(progress: number, flightElapsedMs: number) {
   return { x, y };
 }
 
-export default function GameStage({ phase, multiplier, countdown, countdownProgress, crashAt, flightElapsedMs, minCrashMultiplier = null, roundId = null, virtualSummary = null, virtualAvatars = [] }: Props) {
+function GameStage({ phase, multiplier, countdown, countdownProgress, crashAt, flightElapsedMs, minCrashMultiplier = null, roundId = null, virtualSummary = null, virtualAvatars = [] }: Props) {
   const virtualPlayers = Math.max(0, Number(virtualSummary?.players ?? 0));
   const planeRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLElement>(null);
