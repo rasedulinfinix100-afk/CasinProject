@@ -4201,3 +4201,15 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] CSS commit: `dd1b6cfed4963bf96447620c0640b10fe6ef84b1`; blob SHA: `9fb78d8805d8db35f336ba5f2399d2a4c2c50c9c`.
 - [ ] Verify after deployment: complete game header remains visible; modal top border begins directly below it; Previous Results are hidden; three dots sit centered as a group inside the pill.
 - **Restore:** in the final CSS block, revert backdrop `top/inset` to `0`, and restore the previous `.aviator-history-more` sizing and pseudo-element declarations.
+
+
+### UI color consistency fix — Recent Results and Round History multipliers (2026-12-14)
+
+- [x] Compared the actual class assignment in `RecentRounds.tsx` with the Round History modal JSX in `AviatorGame.tsx`: both use the same thresholds (below 2 = low, 2 to below 10 = medium, 10 and above = high).
+- [x] Identified the real mismatch in CSS hex colors, not the multiplier classification logic:
+  - Recent Results: low `#39a9ed`, medium `#b35be3`, high `#ed54b6`.
+  - Round History previously used different shades: low `#43aeea`, medium `#9652d7`, high `#d52bb7`.
+- [x] Updated only the three `.aviator-round-history-list` color rules in `app/PlayGames/Aviator/Components/styles/aviator.css` to use the exact Recent Results palette. No thresholds, data, components, game or wallet logic changed.
+- [x] CSS commit: `867a093fc768534225b2f3158c9d3fac7a69c6c8`; blob SHA: `a01f5325af919b5ef21cf44cf583c111402e7e6e`.
+- [ ] Verify after hosting deployment that the same multiplier has visually identical color in both the Recent Results strip and Round History modal.
+- **Restore:** revert the three modal color values to `#43aeea`, `#9652d7`, and `#d52bb7`.
