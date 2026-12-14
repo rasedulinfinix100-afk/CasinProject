@@ -2851,3 +2851,12 @@
 html body .aviator-header .aviator-balance strong .aviator-balance-amount{
   color:#28A809!important;
 }
+
+
+/* Owner request: enlarge both header balance amount and BDT label visually by 7%. */
+.aviator-header .aviator-balance strong .aviator-balance-amount,
+.aviator-header .aviator-balance strong > span:not(.aviator-balance-amount){
+  display:inline-block!important;
+  transform:scale(1.07);
+  transform-origin:right center;
+}
