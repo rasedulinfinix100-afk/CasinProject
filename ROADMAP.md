@@ -4682,3 +4682,18 @@ Last update: 2026-12-15. Studio-specific progress and acceptance criteria are ma
 - [ ] Verify engine deployment and latest frontend CI; wallet lifecycle, Bridge registration/credential, recovery and fairness/concurrency/E2E gates remain open.
 
 Studio remains OFF. Project 1 wallet/Auth/SQL and the existing Universal Gaming Bridge are unchanged.
+
+
+## Aviator Studio — dedicated Bridge identity provisioned (2026-12-15)
+
+- [x] Read the current Project 2 Universal Gaming Bridge v13 implementation and verified its generic contract: `create_session`, `bet_debit`, `settlement_credit`, `refund`, `operation_status`, and `close_session`. No Bridge source or existing game registration was changed.
+- [x] Created a dedicated `aviator_studio` Bridge registration in Project 2 with a new random credential; only its SHA-256 hash is stored in `bridge_games`, and the plaintext credential is stored in Project 2 Vault.
+- [x] Created the matching Project 1 `game_wallet_clients` allowlist row using the same Game ID and hash. This is registration/configuration data only; no Project 1 SQL, wallet API, RPC, ledger or financial logic was modified.
+- [x] Both registration rows are deliberately `disabled`; required scopes are recorded but no new session or wallet operation is permitted.
+- [x] Added and applied the Project 2-only service-role runtime-secret accessor `aviator_studio_runtime_secrets()` so Studio server functions can retrieve the dedicated key without exposing it to the browser or GitHub.
+- [ ] Wire the Studio Player API to the Bridge contract using the Vault-held key and encrypted session-token persistence.
+- [ ] Implement Studio-only atomic bet reservation, cancel/refund, cashout, crash-loss settlement, auto-cashout and interrupted-operation recovery.
+- [ ] Run Deno fairness tests, independent proof checks, race/idempotency tests and safe test-account E2E.
+- [ ] Deploy updated money-capable functions only after source/security review; keep both registrations and Studio Game OFF until all gates pass.
+
+**Current state:** Studio Bridge identity is provisioned but disabled. No Studio Bridge session, bet, debit, refund, payout or settlement has been executed. Project 1 financial logic and the existing Universal Gaming Bridge implementation remain unchanged.
