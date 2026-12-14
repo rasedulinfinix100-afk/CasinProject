@@ -4720,3 +4720,13 @@ Project 1 wallet SQL/API/financial logic and the existing Universal Gaming Bridg
 - [ ] Do not enable Studio or its Bridge registration before deployment, frontend wiring and safety tests pass.
 
 Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge code remain unchanged. No wallet operation was executed.
+
+
+## Aviator Studio — Crash Loss Settlement and Pending Win Recovery (2026-12-15)
+
+- [x] Add and apply Project 2-only atomic crash-loss settlement routine; debit-confirmed accepted bets become lost after the crash boundary.
+- [x] Serialize crash-loss settlement against manual Cash Out using the same round-row lock; the first authoritative server transition determines the result.
+- [x] Commit Studio Engine source for retrying pending Win Credit with the original Bridge session and deterministic idempotency key; only mark cashed_out after Bridge success.
+- [ ] Updated Studio Engine deployment is not yet live; deployed Engine remains the previous version. Runtime and Bridge-backed verification remain pending.
+- [ ] Expired/replaced Bridge sessions cannot safely be substituted for the original session; unresolved operations remain fail-closed pending approved reconciliation.
+- [ ] Keep Studio and Bridge registrations disabled until deployment and race/idempotency/recovery tests pass. Project 1 financial logic and Universal Gaming Bridge source remain unchanged.
