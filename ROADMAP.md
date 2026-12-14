@@ -4544,3 +4544,17 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Verify public home-crash-games-api list response and Admin authenticated CRUD from the live site.
 - [ ] Verify GitHub Actions build and GitHub Pages deployment; test 3-column grid, footer Jackpot route and Admin route on Android/mobile and desktop.
 - [ ] Owner to provide/choose image assets for additional Crash Games before adding those tiles. Existing Aviator tile uses the current logo asset.
+
+
+## Crash Games image + video media paths — 2026-12-15
+
+- [x] Owner requested that Crash Games tiles support both image paths and public video paths such as /videos/aviator-footer.webm.
+- [x] Backed up the Admin UI, Home Crash Games component, media migration and master roadmap under backups/2026-12-15/crash-games-media-before/.
+- [x] Added public.home_crash_games.media_type with allowed values image/video; existing rows default to image and retain their current path.
+- [x] Added migration supabase/migrations/20261215133000_add_home_crash_games_media_type.sql.
+- [x] Updated isolated home-crash-games-api to ACTIVE v3. Admin validation permits image paths under /images/ with supported image extensions, or video paths under /videos/ with mp4/webm/ogg extensions; path traversal is rejected. Public list includes media_type.
+- [x] Admin Crash Game Management now lets admins select Image or Video and enter the matching public path; existing entries remain image by default. Admin list previews videos muted.
+- [x] Home Crash Games tiles render selected videos with autoplay, muted, loop and playsInline; images retain image rendering.
+- [x] Confirmed public/videos/aviator-footer.webm exists in the repository. The stored path format for this file is /videos/aviator-footer.webm (public/ is the filesystem directory, not part of the browser URL).
+- [ ] Verify GitHub Actions build and Pages deployment after media type update; test both image and video cards in browser and Admin save/edit.
+- [ ] No existing game logic, Bridge, wallet, betting or settlement functions changed.
