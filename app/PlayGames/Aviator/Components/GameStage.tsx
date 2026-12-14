@@ -140,6 +140,9 @@ export default function GameStage({ phase, multiplier, countdown, countdownProgr
           <div className="stage-plane-propeller" aria-hidden="true">
             <img src={planePropellerSrc} alt="" draggable="false"/>
           </div>
+          <div className="stage-plane-hub" aria-hidden="true">
+            <img src={planePropellerSrc} alt="" draggable="false"/>
+          </div>
         </div>
       </div>
       {phase === 'crashed' && <div className="stage-result"><strong>FLEW AWAY!</strong><b>{crashAt.toFixed(2)}x</b><span>Round finished</span></div>}
