@@ -2557,3 +2557,12 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Matched the visible spacing around the progress bar so the Aviator logo above and UFC logo below have a balanced gap.
 - [x] CSS-only adjustment in `app/PlayGames/Aviator/Components/styles/aviator.css`; no countdown timing, progress calculation, round, betting, cashout, wallet, API, Bridge, Supabase, database, SQL or financial logic changed.
 - [ ] Verify GitHub Actions build/deployment and owner mobile visual approval.
+
+
+## Aviator header balance color matches Bet button (2026-12-14)
+
+- [x] Checked the effective Bet button CSS; the exact solid button background is `#28a809` (with a separate pale-green border `#b9ff9c`).
+- [x] Changed only the header balance amount text to `#28a809`, matching the Bet button fill color exactly.
+- [x] Kept the BDT currency label styling and all balance values/loading behavior unchanged.
+- [x] CSS-only change in `app/PlayGames/Aviator/Components/styles/aviator.css`; no wallet, balance calculation, betting, round, API, Bridge, Supabase, database or financial logic changed.
+- [ ] Verify GitHub Actions build/deployment and owner mobile visual approval.
