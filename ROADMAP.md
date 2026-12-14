@@ -4345,3 +4345,14 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Kept the loader's full-screen background, timing, sequential animation behavior, ready gate, retry action and error handling unchanged.
 - [x] No React component, game readiness, round, wallet, bet/cashout, audio, API, Supabase, database, SQL, Project 1, Project 2 or Universal Gaming Bridge logic changed.
 - [ ] Verify hosted mobile appearance after deployment.
+
+
+## Aviator countdown partner artwork (2026-12-14)
+
+- [x] Replaced the countdown-only `WAITING FOR NEXT ROUND` and `Next round in ...` labels with the owner-uploaded UFC and Aviator transparent PNG artwork and an `OFFICIAL PARTNERS` caption.
+- [x] Kept the existing countdown progress bar and its server-driven `countdownProgress` width calculation unchanged.
+- [x] The partner artwork is rendered only while the existing `phase === 'waiting'` condition is active; the existing flying and crashed branches remain unchanged.
+- [x] Used the owner-uploaded assets at `public/images/aviator/ufc-logo.png` and `public/images/aviator/aviator-partner-logo.png`.
+- [x] Source changes are limited to `app/PlayGames/Aviator/Components/GameStage.tsx` (waiting-phase presentation only) and appended countdown-specific rules in `app/PlayGames/Aviator/Components/styles/aviator.css`.
+- [x] No countdown timing, round state, flight animation, betting, cashout, wallet, API, Bridge, Supabase, database, SQL, Project 1 or Project 2 logic was changed.
+- [ ] Verify GitHub Actions build/deployment and owner mobile visual approval.
