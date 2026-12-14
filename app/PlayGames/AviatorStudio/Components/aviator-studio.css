@@ -21,3 +21,10 @@
 .studio-proof-result code{display:block;overflow-wrap:anywhere;word-break:break-all;color:#b9f2a7;font-size:11px}
 .studio-proof-result p{overflow-wrap:anywhere}
 @media(max-width:380px){.studio-history-row{font-size:11px}.studio-history-row span{font-size:10px}}
+
+.studio-amount-input{width:calc(100% - 84px);min-width:48px;background:transparent;border:0;outline:0;color:#fff;text-align:center;font-size:19px;font-weight:600;font-variant-numeric:tabular-nums;padding:4px 0}
+.studio-amount-input::-webkit-inner-spin-button,.studio-amount-input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.studio-amount-input[type=number]{appearance:textfield;-moz-appearance:textfield}
+.studio-amount-input:disabled{opacity:.7}
+.studio-light .studio-amount-input{color:#111}
+@media(max-width:380px){.studio-amount-input{font-size:17px;width:calc(100% - 76px)}}
