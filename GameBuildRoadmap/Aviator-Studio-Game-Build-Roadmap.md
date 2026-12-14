@@ -658,3 +658,20 @@ This section supersedes the earlier Phase 2 statuses in sections 22–24 where l
 - [ ] Complete authenticated Player Frontend and Bridge-backed tests using a dedicated non-production Project 1 test account/wallet. Use BDT 1.00 controlled stakes; do not use live player funds.
 - [ ] Do not enable either Studio Bridge registration or Studio Game ON until scheduler, security, fairness, concurrency, idempotency, recovery and safe-wallet E2E gates pass.
 - [ ] No real-money Studio wallet operation has been executed.
+
+
+## 26. Apply the existing Aviator live-stream pattern to Studio — 2026-12-15
+
+### Implementation on GitHub main
+- [x] Owner explicitly approved applying the existing Aviator's long-lived SSE stream pattern to Aviator Studio.
+- [x] Backups created before edits under `backups/2026-12-15/aviator-studio-before-sse/` for Player API, frontend component and request helper.
+- [x] Added authenticated `action: "stream"` to Studio Player API. The server-side stream advances only the Studio Engine using Project 2's existing service-role credential and publishes Studio-only round/config/current-player-bet snapshots.
+- [x] Updated Studio frontend to consume the stream, reconnect after interruption, keep the multiplier visually smooth using a client-side display clock, and fall back to existing state polling if the stream endpoint is not yet deployed.
+- [x] The stream withholds the pre-generated crash multiplier until the round is CRASHED/SETTLED.
+- [x] No existing Aviator or Jackpot A code/SQL/RPC/function, Project 1 wallet/auth/financial logic, or Universal Gaming Bridge source was changed.
+
+### Deployment and verification gates
+- [ ] Supabase deployment of the updated Player API was rejected by the deployment tool; deployed Player API remains v7. Do not claim SSE is live until a successful deployment reports the new version.
+- [ ] Verify the authenticated SSE stream and reconnect/fallback behavior with Studio OFF and Bridge registration disabled before enabling gameplay.
+- [ ] This intentionally follows the existing Aviator's connected-browser stream model. If all browsers disconnect, the stream stops; autonomous background operation would still require a separate scheduler. The SSE approach itself does not require a Project 2 database restart, and no restart was performed.
+- [ ] No Bridge-backed wallet operation or real-money test was executed.
