@@ -72,6 +72,9 @@ Deno.serve(async (req: Request) => {
     });
     if(reserveError||!reservation?.ok) return reply({error:reservation?.error??"BET_RESERVATION_FAILED"},reservation?.error==="GAME_NOT_AVAILABLE"?423:409);
     const bet=reservation.bet;
+    if (bet.bridge_session_id !== session.sessionId) {
+      return reply({ error: "BET_BRIDGE_SESSION_MISMATCH" }, 409);
+    }
     if(bet.status==="accepted") return reply({bet,replayed:true});
     const idem="studio-bet-"+bet.id;
     // Recover an interrupted debit before attempting the exact same idempotent request.
@@ -117,6 +120,9 @@ Deno.serve(async (req: Request) => {
     });
     if(claimError||!claim?.ok) return reply({error:claim?.error??"CANCEL_CLAIM_FAILED"},409);
     const bet=claim.bet;
+    if (bet.bridge_session_id !== session.sessionId) {
+      return reply({ error: "BET_BRIDGE_SESSION_MISMATCH" }, 409);
+    }
     if(bet.status==="refunded") return reply({bet,replayed:true});
     if(bet.status!=="cancel_pending"||!bet.debit_bridge_operation_id) {
       return reply({error:"CANCEL_STATE_INVALID"},409);
