@@ -4179,3 +4179,14 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] CSS fix commit: `f70fa262206026e0e8a0c485f00ebaaa03393877`; blob SHA: `511399118a8419afd93db1ec38fa98b5674d2082`.
 - [ ] Verify the newly deployed mobile page: modal top edge should align with the header bottom border and fully hide Previous Results; all three dots should be centered inside the compact pill.
 - **Restore:** remove the final CSS block titled `Final mobile Round History alignment + contained three-dot control` from `aviator.css`.
+
+
+### Final correction — remove remaining Round History backdrop top offset (2026-12-14)
+
+- [x] Latest owner screenshot confirmed the Previous Results strip was still visible because the final mobile backdrop retained `top:56px` / `inset:56px 0 0 0`.
+- [x] Removed that remaining offset: the Round History backdrop now uses `inset:0` and the panel uses `top:0`, allowing the overlay to start at the actual top edge of its containing game area and cover the Previous Results strip.
+- [x] Preserved the compact three-dot pill CSS exactly; no other visual or functional changes included.
+- [x] Only `app/PlayGames/Aviator/Components/styles/aviator.css` changed. Modal JSX/state, header, round history data, betting, wallet, Supabase and database untouched.
+- [x] CSS correction commit: `b2250d6551887c830ba1dcf6f2fc5d487f8c734a`; blob SHA: `35e34b8dd034abec0bc1dcaaf11ba7f065a9f456`.
+- [ ] Verify after hosting deployment that the modal top edge meets the game header bottom and no Previous Results values are visible.
+- **Restore:** restore the previous `top:56px` and `inset:56px 0 0 0` values in the final Round History backdrop override.
