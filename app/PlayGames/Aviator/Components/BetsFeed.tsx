@@ -54,12 +54,6 @@ export default function BetsFeed({phase,multiplier,myItems=[],avatar=null,roundI
         <strong className={cashedOut?'feed-win':''}>{bet.status==='lost'?'0':Number(bet.payout_bdt)>0?Number(bet.payout_bdt).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—'}</strong>
       </div>;
     })}
-    {tab==='ALL BETS'&&virtualSummary&&<div className="virtual-feed-summary">
-      <span>VIRTUAL CASHED OUT <strong>{Number(virtualSummary.cashed_out??0).toLocaleString('en-US')}</strong></span>
-      <span>VIRTUAL LOST <strong>{Number(virtualSummary.lost??0).toLocaleString('en-US')}</strong></span>
-      <span>VIRTUAL CASH OUT <strong>৳{Number(virtualSummary.cashout_total??0).toLocaleString('en-US',{maximumFractionDigits:2})}</strong></span>
-      <small>Showing {Number(virtualSummary.displayed_rows??0)} of {Number(virtualSummary.total_rows??0).toLocaleString('en-US')} virtual entries</small>
-    </div>}
     {rows.length===0&&<div className="feed-empty" aria-live="polite"></div>}
     {tab==='MY BETS'&&myItems.length>myVisible&&<button type="button" className="feed-load-more" onClick={()=>setMyVisible(n=>n+10)}>LOAD MORE · 10</button>}
     <div className="feed-foot feed-foot-compact" aria-hidden="true"></div>
