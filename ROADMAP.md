@@ -4224,3 +4224,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] The previous `public/images/aviator-plane.svg` file remains in the repository and is not deleted.
 - [ ] Verify on the hosted mobile page that the PNG body is crisp, the propeller center stays aligned, and the propeller continues spinning in every phase.
 - **Restore:** revert the aircraft JSX/constants and PNG tail offset in `GameStage.tsx`; remove the final CSS block titled `Owner-provided PNG aircraft layers`; delete the two new PNG layer files. The original SVG file remains available for restoring the previous aircraft.
+
+
+## Owner-approved propeller visibility correction (2026-12-14)
+
+- [x] Owner reviewed the first mobile deployment and reported that the rotating propeller did not visually match the supplied reference image.
+- [x] Reconfirmed that the two PNG layers recompose to the supplied still artwork; the mobile screenshot showed the original 0.14-second rotation was visually too fast at the rendered aircraft size, making the two blades appear as thin streaks.
+- [x] Reduced the continuous CSS rotation rate from one full turn every 0.14 seconds to one full turn every 0.65 seconds so both blades remain visually readable while rotating.
+- [x] Kept the source PNG artwork, body/propeller layer geometry, rotation center, aircraft dimensions, flight movement, trail, crash behavior, and all game/backend logic unchanged.
+- [ ] Await owner confirmation from a fresh mobile screenshot/video after this deployment; do not mark final visual approval complete until then.
