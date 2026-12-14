@@ -4558,3 +4558,14 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Confirmed public/videos/aviator-footer.webm exists in the repository. The stored path format for this file is /videos/aviator-footer.webm (public/ is the filesystem directory, not part of the browser URL).
 - [ ] Verify GitHub Actions build and Pages deployment after media type update; test both image and video cards in browser and Admin save/edit.
 - [ ] No existing game logic, Bridge, wallet, betting or settlement functions changed.
+
+## Crash Games media URL basePath correction — 2026-12-15
+
+- [x] Owner authorized correction after Android screenshot showed a black video preview despite the Crash Game record saving successfully.
+- [x] Confirmed Next.js static export uses `basePath: '/CasinProject'`; database media paths remain root-relative public paths (for example `/videos/aviator-footer.webm`), but browser requests on GitHub Pages must include the repository base path.
+- [x] Backed up the pre-change Homepage Crash Games component, Admin Crash Game Management component, and master roadmap under `backups/2026-12-15/crash-games-basepath-before/`.
+- [x] Added shared `lib/publicAssetUrl.ts` to prefix local public media paths with `/CasinProject` exactly once while leaving absolute URLs and already-prefixed paths unchanged.
+- [x] Applied the helper to both Homepage Crash Games image/video sources and Admin list image/video previews. The saved database path format and API contract are unchanged.
+- [x] No Project 1 objects, Project 2 Edge Functions, Universal Gaming Bridge, game routes, game mechanics, wallet, betting, settlement, or financial logic changed.
+- [ ] Verify GitHub Actions build and GitHub Pages deployment after this correction.
+- [ ] Verify the live asset URL `/CasinProject/videos/aviator-footer.webm`, Admin preview, and Homepage video tile in Android Chrome.
