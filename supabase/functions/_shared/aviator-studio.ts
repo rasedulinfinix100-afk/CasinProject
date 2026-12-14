@@ -159,6 +159,12 @@ export async function ensureStudioBridgeSession(userId: string, playerToken: str
       throw new Error("STUDIO_SESSION_DECRYPT_FAILED");
     }
   }
+  // Never replace an expired/missing session while an operation still depends on it.
+  const { data: unresolvedBets, error: unresolvedError } = await db.from("aviator_studio_bets")
+    .select("id").eq("player_user_id", userId)
+    .in("status", ["pending_debit", "accepted", "cancel_pending", "settlement_pending"]).limit(1);
+  if (unresolvedError) throw new Error("STUDIO_SESSION_RECOVERY_LOOKUP_FAILED");
+  if ((unresolvedBets ?? []).length > 0) throw new Error("STUDIO_SESSION_RECONCILIATION_REQUIRED");
   const gameKey = await studioBridgeCredential();
   const response = await fetch(bridgeUrl, {
     method: "POST",
