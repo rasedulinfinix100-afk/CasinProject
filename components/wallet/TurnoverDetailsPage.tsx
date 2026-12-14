@@ -31,8 +31,6 @@ export default function TurnoverDetailsPage(){
  },[router]);
  useEffect(()=>{void load();const {data:sub}=supabase.auth.onAuthStateChange((_e,s)=>{if(!s)router.replace('/User/Account/login/');});return()=>sub.subscription.unsubscribe();},[load,router]);
  const combinedSummary=useMemo(()=>({
-  required:(data?.required_total||0)+(data?.referral_transfer_required_total||0),
-  completed:(data?.completed_total||0)+(data?.referral_transfer_completed_total||0),
   remaining:(data?.remaining_total||0)+(data?.referral_transfer_remaining_total||0)+(data?.promo_turnover_items||[]).reduce((sum,item)=>sum+(item.status==='active'||item.status==='queued'?Number(item.remaining||0):0),0),
   required:(data?.required_total||0)+(data?.referral_transfer_required_total||0)+(data?.promo_turnover_items||[]).reduce((sum,item)=>sum+Number(item.required||0),0),
   completed:(data?.completed_total||0)+(data?.referral_transfer_completed_total||0)+(data?.promo_turnover_items||[]).reduce((sum,item)=>sum+Number(item.completed||0),0)
