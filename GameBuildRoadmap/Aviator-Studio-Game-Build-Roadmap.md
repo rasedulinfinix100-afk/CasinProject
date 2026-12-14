@@ -446,3 +446,35 @@ Owner explicitly rejected and cancelled the 1% house-edge model. This decision s
 ### Phase 2 authorization
 - Owner has instructed to proceed with the next implementation phase. Create only Studio-owned files, SQL migrations and Edge Functions; do not modify existing Aviator/Jackpot A code, shared Bridge implementation/configuration or Project 1 wallet/auth/financial logic.
 - Before real-money activation, independently test deterministic reproducibility, unbiased range selection, bounds, cashout/crash race ordering, idempotency, recovery and all public disclosures. Keep Studio disabled until the separate Bridge registration/contract readiness and safe end-to-end checks are approved.
+
+
+## 16. Phase 2 implementation progress — 2026-12-15
+
+### Created on GitHub main (not deployed)
+- [x] Studio-only migration file: `supabase/migrations/20261215010000_aviator_studio_core_v1.sql`.
+- [x] Five comprehensive Studio tables defined in the new migration; no table is created solely for 4–5 columns.
+- [x] RLS enabled and direct anon/authenticated table grants revoked on the five new Studio tables; only the Studio audit identity sequence receives an explicit service-role sequence grant.
+- [x] Studio-only server helper: `supabase/functions/_shared/aviator-studio.ts`, including Auth/admin checks, seed encryption/decryption, SHA-256 and bounded HMAC rejection-sampling result generation.
+- [x] Five independent function entrypoints created: `aviator-studio-engine`, `aviator-studio-player-api`, `aviator-studio-admin-control`, `aviator-studio-admin-access`, `aviator-studio-fairness`.
+- [x] Player API does not return the crash multiplier while a round is open/locked/running.
+- [x] Real bet/cancel/cashout requests fail closed with `STUDIO_BRIDGE_NOT_REGISTERED`; no debit/credit is attempted.
+- [x] Admin cannot enable Studio unless the seed encryption key, engine secret and active Studio Bridge registration/scopes are present.
+- [x] Player UI shell created at `app/PlayGames/AviatorStudio/` with two independent bet panels, amount controls, menu, Rules, Limits and disabled wallet actions.
+- [x] Independent Admin UI created at `app/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Aviator-Studio-Control/`.
+- [x] Studio frontend request helper created at `lib/aviatorStudio.ts`.
+- [ ] Run TypeScript/Next production build and fix all compiler/runtime issues.
+- [ ] Run SQL migration in an isolated test project and verify RLS, indexes, constraints and rollback plan.
+- [ ] Implement/verify atomic bet reservation, cancel, cashout, refund and settlement routines after the generic Bridge registration/contract is approved.
+- [ ] Complete a proper Admin bootstrap procedure and verify first Super Admin setup.
+- [ ] Configure required Studio-only secrets; do not reuse or expose Project 1/Project 2 service keys in the browser.
+- [ ] Deploy the five Studio Edge Functions only after build, security and migration tests pass.
+- [ ] Complete independent fairness test vectors, crash/cashout concurrency, idempotency, recovery and safe test-wallet E2E.
+- [ ] Obtain separate approval before creating the `aviator_studio` Bridge registration/scopes; do not modify the existing Bridge function or Project 1 wallet logic.
+
+### Explicit current state
+- Source files and migration are committed to GitHub `main` only.
+- The migration has not been applied to Supabase.
+- No new Edge Function has been deployed.
+- No existing function, table, SQL, RPC, Bridge configuration, Project 1 wallet/auth/financial logic or existing game frontend was modified.
+- No live wallet transactions, test bets, or unnecessary database log queries were run.
+- Studio remains disabled and real-money betting is unavailable until all gates above are completed.
