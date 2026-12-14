@@ -117,12 +117,20 @@ Deno.serve(async (req: Request) => {
   if (action === "tick" && (!engineSecret || req.headers.get("Authorization") !== "Bearer " + engineSecret))
     return reply({ error: "ENGINE_AUTH_REQUIRED" }, 403);
   try {
+    let shouldAdvance = action === "tick";
+    if (shouldAdvance) {
+      const { data: leaseAcquired, error: leaseError } = await db.rpc(
+        "aviator_studio_try_acquire_engine_lease", { p_lease_ms: 900 },
+      );
+      if (leaseError) throw new Error("STUDIO_ENGINE_LEASE_FAILED");
+      shouldAdvance = leaseAcquired === true;
+    }
     let { data: round, error } = await db.from("aviator_studio_rounds").select("*")
       .in("phase", ["BETTING_OPEN","BETTING_LOCKED","RUNNING","CRASHED"])
       .order("round_no", { ascending: false }).limit(1).maybeSingle();
     if (error) throw new Error("STUDIO_ROUND_LOOKUP_FAILED");
-    if (!round && action === "tick") round = await createRound();
-    if (round && action === "tick") round = await advanceRound(round);
+    if (!round && shouldAdvance) round = await createRound();
+    if (round && shouldAdvance) round = await advanceRound(round);
     if (!round) return reply({ round: null, availability: "disabled" });
     const elapsed = round.started_at ? Math.max(0, Date.now() - Date.parse(round.started_at)) : 0;
     const liveMultiplier = round.phase === "RUNNING"
