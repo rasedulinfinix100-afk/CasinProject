@@ -3,6 +3,7 @@ import {useCallback,useEffect,useState} from 'react';
 import AdminShell from './AdminShell';
 import {homeCrashGamesRequest} from '../../lib/homeCrashGamesApi';
 import './CrashGameManagement.css';
+import { publicAssetUrl } from '../../lib/publicAssetUrl';
 
 type Game={id:string;game_key:string;game_name:string;image_path:string;media_type:'image'|'video';game_route:string;badge:'none'|'new'|'hot'|'popular';is_enabled:boolean;is_visible:boolean;sort_order:number};
 type FormState={game_key:string;game_name:string;image_path:string;media_type:'image'|'video';game_route:string;badge:Game['badge'];is_enabled:boolean;is_visible:boolean;sort_order:number};
@@ -26,6 +27,6 @@ export default function CrashGameManagement(){
  <div className="crash-admin-checks"><label><input type="checkbox" checked={form.is_visible} onChange={e=>setForm({...form,is_visible:e.target.checked})}/> Show on Home</label><label><input type="checkbox" checked={form.is_enabled} onChange={e=>setForm({...form,is_enabled:e.target.checked})}/> Enable game link</label></div>
  <div className="crash-admin-actions"><button disabled={busy}>{busy?'Saving…':editing?'Save Changes':'Add Game'}</button>{editing&&<button type="button" className="secondary" onClick={()=>{setEditing(null);setForm({...blank});}}>Cancel</button>}</div>
  {message&&<p role="status">{message}</p>}</form>
- <section className="crash-admin-list"><h2>Crash Games ({games.length})</h2>{games.map(g=><article key={g.id}>{g.media_type==='video'?<video src={g.image_path} muted loop playsInline preload="metadata"/>:<img src={g.image_path} alt=""/>}<div className="crash-admin-info"><strong>{g.game_name}</strong><small>{g.game_key} · {g.badge.toUpperCase()} · Order {g.sort_order}</small><small>{g.is_visible?'Visible':'Hidden'} · {g.is_enabled?'Enabled':'Disabled'}</small></div><button type="button" onClick={()=>edit(g)}>Edit</button><button type="button" className="danger" onClick={()=>void remove(g.id)}>Delete</button></article>)}</section>
+ <section className="crash-admin-list"><h2>Crash Games ({games.length})</h2>{games.map(g=><article key={g.id}>{g.media_type==='video'?<video src={publicAssetUrl(g.image_path)} muted loop playsInline preload="metadata"/>:<img src={g.image_path} alt=""/>}<div className="crash-admin-info"><strong>{g.game_name}</strong><small>{g.game_key} · {g.badge.toUpperCase()} · Order {g.sort_order}</small><small>{g.is_visible?'Visible':'Hidden'} · {g.is_enabled?'Enabled':'Disabled'}</small></div><button type="button" onClick={()=>edit(g)}>Edit</button><button type="button" className="danger" onClick={()=>void remove(g.id)}>Delete</button></article>)}</section>
  </div></AdminShell>;
 }
