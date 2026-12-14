@@ -66,8 +66,8 @@ export async function loadStudioPlayerBalance(token: string) {
 }
 
 export async function requireStudioAdmin(req: Request, permission: string) {
-  // The existing game-admin-access endpoint validates Project 1 Auth tokens
-  // itself. Do not first validate that token against Project 2 Auth.
+  // Validate the Project 1 identity through the existing Admin authentication
+  // gateway, then enforce the independent Studio role/permission registry.
   const header = req.headers.get("Authorization") ?? "";
   if (!header.startsWith("Bearer ")) return null;
   const token = header.slice(7);
@@ -75,13 +75,59 @@ export async function requireStudioAdmin(req: Request, permission: string) {
   const response = await fetch(supabaseUrl + "/functions/v1/game-admin-access", {
     method: "POST",
     headers: { "Content-Type": "application/json", apikey: anonKey, Authorization: "Bearer " + token },
-    body: JSON.stringify({ action: "check", game_key: "aviator", required_permission: permission }),
+    body: JSON.stringify({ action: "check", game_key: "aviator", required_permission: "view_operations" }),
   }).catch(() => null);
   if (!response?.ok) return null;
   const access = await response.json().catch(() => null);
   if (!access?.authorized || typeof access.user_id !== "string") return null;
-  return { id: access.user_id, token, role: access.role,
-    permissions: { [permission]: true, manage_admins: access.role === "super_admin" } };
+
+  const { data: existing, error: lookupError } = await db.from("aviator_studio_admins")
+    .select("user_id,role,status,permissions").eq("user_id", access.user_id).maybeSingle();
+  if (lookupError) return null;
+  let studioAdmin = existing;
+
+  // The existing Aviator Super Admin becomes the initial Studio Super Admin
+  // once, without a separate UUID or owner-managed bootstrap secret.
+  if (!studioAdmin && access.role === "super_admin") {
+    const { data: inserted } = await db.from("aviator_studio_admins").insert({
+      user_id: access.user_id,
+      role: "studio_super_admin",
+      status: "active",
+      permissions: {
+        manage_settings: true, manage_game_state: true, view_operations: true,
+        view_audit: true, manage_admins: true,
+      },
+      created_by: access.user_id,
+      note: "Initial Studio Super Admin bootstrap from existing Aviator Super Admin",
+      updated_at: new Date().toISOString(),
+    }).select("user_id,role,status,permissions").maybeSingle();
+    if (inserted) {
+      await db.from("aviator_studio_admin_audit").insert({
+        actor_user_id: access.user_id,
+        target_user_id: access.user_id,
+        action: "studio_super_admin_bootstrap",
+        before_state: null,
+        after_state: inserted,
+        reason: "Initial Studio Super Admin bootstrap from existing Aviator Super Admin",
+      });
+      studioAdmin = inserted;
+    } else {
+      const { data: raced } = await db.from("aviator_studio_admins")
+        .select("user_id,role,status,permissions").eq("user_id", access.user_id).maybeSingle();
+      studioAdmin = raced;
+    }
+  }
+
+  if (!studioAdmin || studioAdmin.status !== "active") return null;
+  const granted = studioAdmin.role === "studio_super_admin" ||
+    studioAdmin.permissions?.[permission] === true;
+  if (!granted) return null;
+  return {
+    id: access.user_id,
+    token,
+    role: studioAdmin.role,
+    permissions: studioAdmin.permissions ?? {},
+  };
 }
 
 export { boundedMultiplier } from "./aviator-studio-fairness-core.ts";
