@@ -2845,3 +2845,9 @@
 .aviator-header .aviator-balance strong{
   color:#28a809!important;
 }
+
+
+/* Force exact Bet green on the numeric header balance only. */
+html body .aviator-header .aviator-balance strong .aviator-balance-amount{
+  color:#28A809!important;
+}
