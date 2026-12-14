@@ -4640,3 +4640,16 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Apply Studio-only core schema and bridge-FK indexes to Project 2; verify RLS, direct grants, and empty initial data.
 - [x] Extend GitHub Pages CI artifact checks to include Aviator Studio player and Admin routes.
 - [ ] Verify the latest CI build/deploy; complete Engine scheduling, atomic wallet lifecycle, Studio secrets/Admin bootstrap and safe E2E before deploying/activating Studio functions.
+
+
+## Aviator Studio — owner-approved independent game
+
+Last update: 2026-12-15. Studio-specific progress and acceptance criteria are maintained in `GameBuildRoadmap/Aviator-Studio-Game-Build-Roadmap.md`.
+
+- Owner confirmed: use the existing Universal Gaming Bridge for all games; do not create another Bridge.
+- Owner confirmed: reuse the existing Aviator Admin authentication pattern; do not request a new Auth UUID bootstrap or owner-managed Studio secrets.
+- Implemented in source on `main`: Studio Admin authorization now checks the existing `game-admin-access` service using the current signed-in Project 1 Auth token and existing Aviator game-admin scope/permission; Studio Admin route uses the existing AdminShell access gate.
+- Implemented in source on `main`: removed separate Studio engine-secret requirement; server-side engine invocation uses the Project 2 service-role credential internally. Seed encryption key is derived server-side from the existing Project 2 service-role credential; key rotation requires a migration plan.
+- Project 2 already has the five Studio tables and two Studio migrations applied (see feature roadmap); no Studio bets or wallet transactions were created.
+- NOT COMPLETE: Studio Edge Functions are not deployed; no `aviator_studio` Bridge registration exists; bet/cancel/cashout/refund/settlement/recovery remain fail-closed or unimplemented; engine tick throttling, fairness vectors, concurrency/idempotency and safe-wallet E2E remain pending.
+- Studio must remain disabled. Do not claim production-ready or money-enabled until every feature-roadmap acceptance gate passes.
