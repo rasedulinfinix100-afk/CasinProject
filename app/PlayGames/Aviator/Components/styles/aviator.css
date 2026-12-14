@@ -2718,7 +2718,7 @@
 
 
 /* Owner-provided PNG aircraft layers. The propeller rotates continuously in every round phase. */
-.stage-plane{aspect-ratio:927 / 425!important;height:auto!important}
+.stage-plane{aspect-ratio:3706 / 1698!important;height:auto!important}
 .stage-plane-art{position:relative;width:100%;height:100%;overflow:visible}
 .stage-plane-art>.stage-plane-body{
   position:absolute!important;inset:0!important;
@@ -2727,7 +2727,7 @@
 }
 .stage-plane-propeller{
   position:absolute;inset:0;
-  transform-origin:91.2% 52.7%;
+  transform-origin:89.9% 51.2%;
   animation:aviator-user-propeller-spin .65s linear infinite!important;
   will-change:transform;
   backface-visibility:hidden;

@@ -2472,3 +2472,12 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Moved the flight animation setup to `useLayoutEffect`, so the initial server-clock position is written before paint.
 - [x] While flying, React no longer supplies `left`, `top`, or SVG `d` attributes; the dedicated `requestAnimationFrame` loop exclusively owns those live presentation values. Waiting/crash rendering remains unchanged.
 - [ ] Owner must re-check the next deployed mobile recording for continuous motion. The PNG's source artwork/asset-resolution cleanup remains a separate visual issue and is not claimed fixed by this code-only correction.
+
+
+## Owner high-resolution Aviator aircraft asset activation (2026-12-14)
+
+- [x] Owner uploaded both high-resolution PNG layers to `public/images/`; verified GitHub file sizes: body 3,219,363 bytes and propeller 3,076,749 bytes (both 3706×1698 RGBA PNGs). The earlier 2-byte placeholder files have been replaced by actual image data.
+- [x] Updated `GameStage.tsx` to use `/CasinProject/images/aviator-plane-hq-body.png` and `/CasinProject/images/aviator-plane-hq-propeller.png` instead of the earlier 160×73 low-resolution layers.
+- [x] Updated the aircraft aspect ratio to the supplied 3706:1698 canvas and adjusted the propeller rotation origin to the hub position in the high-resolution artwork. Continuous propeller CSS animation remains active in all phases.
+- [x] Kept all flight/round, betting, cashout, wallet, Bridge, Supabase, database and settlement logic unchanged in this asset-only update.
+- [ ] Owner mobile visual verification remains pending after deployment; verify the lower-edge colour fringe is gone and propeller/body alignment matches the supplied PNG.

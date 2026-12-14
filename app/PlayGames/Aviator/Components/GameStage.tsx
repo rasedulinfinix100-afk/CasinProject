@@ -3,8 +3,8 @@ import { getProfileAvatarUrl } from '../../../../lib/profileAvatars';
 import type { RoundPhase } from './aviator.types';
 
 type Props = { phase: RoundPhase; multiplier: number; countdown: number; countdownProgress: number; crashAt: number; flightElapsedMs: number; minCrashMultiplier?: number | null; roundId?: string | null; virtualSummary?: { players?: number; active?: number; cashed_out?: number; lost?: number } | null; virtualAvatars?: string[] };
-const planeBodySrc = '/CasinProject/images/aviator-plane-user-body.png';
-const planePropellerSrc = '/CasinProject/images/aviator-plane-user-propeller.png';
+const planeBodySrc = '/CasinProject/images/aviator-plane-hq-body.png';
+const planePropellerSrc = '/CasinProject/images/aviator-plane-hq-propeller.png';
 
 function flightPoint(progress: number, flightElapsedMs: number) {
   const p = Math.max(0, Math.min(1, progress));

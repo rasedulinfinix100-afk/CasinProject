@@ -4282,3 +4282,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Preserved the existing retry callback and now keeps the actual error detail visible when retry is required.
 - [x] Changed only `app/PlayGames/Aviator/Components/SpribeLoadingScreen.tsx` and `app/PlayGames/Aviator/Components/styles/spribe-loading.css`. `AviatorGame.tsx`, readiness/preload logic, wallet, bet/cashout, round/engine logic, APIs, Supabase functions, database, SQL, Project 1, Project 2 and Universal Gaming Bridge were not changed.
 - [ ] Verify GitHub Pages deployment and owner mobile visual approval for logo size/position, sequential red dots and persistent Connection state.
+
+
+## Owner high-resolution Aviator aircraft asset activation (2026-12-14)
+
+- [x] Owner uploaded both high-resolution PNG layers to `public/images/`; verified GitHub file sizes: body 3,219,363 bytes and propeller 3,076,749 bytes (both 3706×1698 RGBA PNGs). The earlier 2-byte placeholder files have been replaced by actual image data.
+- [x] Updated `GameStage.tsx` to use `/CasinProject/images/aviator-plane-hq-body.png` and `/CasinProject/images/aviator-plane-hq-propeller.png` instead of the earlier 160×73 low-resolution layers.
+- [x] Updated the aircraft aspect ratio to the supplied 3706:1698 canvas and adjusted the propeller rotation origin to the hub position in the high-resolution artwork. Continuous propeller CSS animation remains active in all phases.
+- [x] Kept all flight/round, betting, cashout, wallet, Bridge, Supabase, database and settlement logic unchanged in this asset-only update.
+- [ ] Owner mobile visual verification remains pending after deployment; verify the lower-edge colour fringe is gone and propeller/body alignment matches the supplied PNG.
