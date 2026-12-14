@@ -4328,3 +4328,11 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Added a CSS-only final alignment override in `app/PlayGames/Aviator/Components/styles/aviator.css`: the existing pill uses flex centering, and its three-dot pseudo-element is anchored at 50%/50% with translate centering.
 - [x] Preserved the existing pill dimensions, appearance, click handler, history modal behavior, and all game/betting/wallet/audio/Supabase logic.
 - [ ] Verify the hosted mobile appearance after deployment.
+
+
+## Aviator — reduce centered round-history dots by 40% (2026-12-14)
+
+- [x] Owner requested the three dots inside the Previous Results history pill to be 40% smaller than their current size.
+- [x] Applied a CSS-only override in `app/PlayGames/Aviator/Components/styles/aviator.css`, reducing the pseudo-element dimensions and each dot's diameter/spacing to 60% while retaining exact horizontal and vertical centering.
+- [x] Kept the pill dimensions, color, button click handler, history modal behavior, and all game, betting, wallet, audio, Supabase and database logic unchanged.
+- [ ] Verify hosted mobile appearance after deployment.
