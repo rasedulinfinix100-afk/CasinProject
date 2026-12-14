@@ -9,8 +9,8 @@ create table if not exists public.aviator_studio_config (
   min_bet_bdt numeric(12,2) not null default 1.00 check (min_bet_bdt >= 1.00),
   max_bet_bdt numeric(12,2) not null default 10000.00 check (max_bet_bdt >= min_bet_bdt),
   maximum_gross_payout_bdt numeric(14,2) not null default 1000000.00 check (maximum_gross_payout_bdt > 0),
-  default_min_crash_multiplier numeric(10,2) not null default 1.00 check (default_min_crash_multiplier >= 1.00),
-  default_max_crash_multiplier numeric(10,2) not null default 1000.00 check (default_max_crash_multiplier >= default_min_crash_multiplier and default_max_crash_multiplier <= 1000.00),
+  min_crash_multiplier numeric(10,2) check (min_crash_multiplier is null or min_crash_multiplier between 1.00 and 1000.00),
+  max_crash_multiplier numeric(10,2) check (max_crash_multiplier is null or max_crash_multiplier between 1.00 and 1000.00),
   distribution_mode text not null default 'uniform_bounded_v1' check (distribution_mode = 'uniform_bounded_v1'),
   betting_duration_ms integer not null default 8000 check (betting_duration_ms between 3000 and 30000),
   intermission_duration_ms integer not null default 2000 check (intermission_duration_ms between 1000 and 15000),
@@ -22,7 +22,8 @@ create table if not exists public.aviator_studio_config (
   update_reason text,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  check (min_bet_bdt <= max_bet_bdt)
+  check (min_bet_bdt <= max_bet_bdt),
+  check (coalesce(min_crash_multiplier, 1.00) <= coalesce(max_crash_multiplier, 1000.00))
 );
 
 create table if not exists public.aviator_studio_rounds (
@@ -106,6 +107,10 @@ create table if not exists public.aviator_studio_admin_audit (
   request_id text,
   created_at timestamptz not null default now()
 );
+
+create unique index if not exists aviator_studio_one_active_round_idx
+  on public.aviator_studio_rounds ((true))
+  where phase in ('BETTING_OPEN','BETTING_LOCKED','RUNNING','CRASHED');
 
 create index if not exists aviator_studio_rounds_phase_round_idx
   on public.aviator_studio_rounds (phase, round_no desc);
