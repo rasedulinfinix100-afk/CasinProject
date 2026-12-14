@@ -2364,3 +2364,15 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Virtual divider and summary changed to neutral dark styling to match the reference feed rather than a purple card treatment.
 - [ ] Confirm mobile screenshot parity after the next GitHub Pages deployment.
 - No Edge Function, database, wallet, real bet or settlement changes were made for this CSS-only correction.
+
+
+## Maximum Win — production-state verification (2026-12-14)
+- [x] Re-read the Master Roadmap and this detailed roadmap on `main`; verified the existing applied Project 2 migration `20261212200603_aviator_maximum_win_gross_payout_v1`. No duplicate migration was applied.
+- [x] Verified Project 2 configuration: default/current gross payout ceiling ৳100,000, maximum bet ৳10,000. The Admin Control UI already has the Maximum Win numeric setting, default ৳100,000, including-stake explanation and audit display.
+- [x] Compared deployed Edge Function source byte-for-byte with `main`: `aviator-admin-control` v11, `aviator-player-api` v14, and `aviator-engine` v14 all match their respective GitHub files.
+- [x] Read-only arithmetic test passed for stakes ৳1, ৳1,000, ৳5,000, ৳10,000 and ৳25,000; the gross payout cap is never above ৳100,000. Database audit found zero recorded cashed-out payouts above the corresponding round snapshot ceiling.
+- [x] Verified anon/authenticated EXECUTE denied and service_role EXECUTE allowed for `aviator_cashout_bet_v2`, `aviator_process_auto_cashouts`, and `aviator_admin_config_update`.
+- [x] Reviewed atomicity: both manual and automatic cashout serialize on the round row before bet rows; cashout payout is stored before the existing idempotent Bridge settlement. Lower player Auto Cashout target takes precedence; the server cap applies when no lower target exists. Player API settlement and recovery include server-generated cashouts whose player target is null.
+- [x] GitHub Pages workflow for current main commit `960dfa227072cb2797808b73d17736785459c2d4` succeeded in run [`49174147266`](https://github.com/rasedulinfinix100-afk/CasinProject/actions/runs/49174147266).
+- [ ] Controlled transactional runtime tests remain pending: manual cap, auto cap with null target, lower target priority, crash-before-cap, and idempotent settlement/recovery. They were not run against live records; Project 2 currently contains 31 active bet rows and this audit made no data or financial writes.
+- Deployment: not redeployed because the deployed versions already match current source. Project 1, Universal Gaming Bridge, historical bets and in-flight round data were not changed.
