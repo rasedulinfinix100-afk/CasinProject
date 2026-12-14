@@ -105,7 +105,7 @@ export default function BetsFeed({phase,multiplier,countdownProgress=0,myItems=[
       const mv=bet.cashout_multiplier==null?null:Number(bet.cashout_multiplier);
       const mc=mv===null?'':mv<2?'is-low':mv<10?'is-medium':'is-high';
       return <div className={`feed-row my-bet-feed-row virtual-feed-row ${cashedOut?'is-cashed-out':'is-not-cashed-out'}`} key={bet.id}>
-        <span className="feed-player"><i className="my-bet-avatar"><img src={getProfileAvatarUrl(bet.avatar)} alt="" loading="lazy" /></i><span>{formatVirtualPlayerLabel(bet.player_label)} · #{bet.round_no}</span></span>
+        <span className="feed-player"><i className="my-bet-avatar"><img src={getProfileAvatarUrl(bet.avatar)} alt="" loading="lazy" /></i><span>{formatVirtualPlayerLabel(bet.player_label)}</span></span>
         <b>{Number(bet.stake_bdt).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</b>
         <span className="my-bet-multiplier">{mv===null?'—':<strong className={mc}>{mv.toFixed(2)}x</strong>}</span>
         <strong className={cashedOut?'feed-win':''}>{bet.status==='lost'?'0':Number(bet.payout_bdt)>0?Number(bet.payout_bdt).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—'}</strong>
