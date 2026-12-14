@@ -4491,3 +4491,27 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Verify GitHub Actions static build and GitHub Pages deployment; test the homepage and Admin route on Android/mobile and desktop.
 - [ ] Owner to place desired local image files under `public/images/` and enter their exact `/images/filename.ext` paths in Banner Management; verify each chosen file exists in the deployed static site.
 
+
+
+## Referral Transfer Turnover — game settlement processor integration (2026-12-15)
+
+**Owner authorization:** The owner explicitly authorized an isolated Referral Turnover Processor and the minimal additional Universal Gaming Bridge connection, while preserving all existing wallet, Bridge, referral, and financial behavior.
+
+- [x] Re-read the current master roadmap and relevant Universal Gaming Bridge documentation before implementation.
+- [x] Back up the live Project 2 Universal Gaming Bridge v12 `index.ts` before deployment: `backups/2026-12-15/universal-gaming-bridge-project2-live-v12.index.ts`.
+- [x] Back up the main-branch Bridge source: `backups/2026-12-15/universal-gaming-bridge-main-before-referral.index.ts`.
+- [x] Back up the complete pre-change master roadmap: `backups/2026-12-15/ROADMAP-before-referral-turnover-integration.md`.
+- [x] Add the isolated Project 1 table `public.referral_transfer_turnover_events` with unique event key and restricted service-role access.
+- [x] Add the isolated atomic RPC `public.referral_transfer_process_game_turnover(...)`; it locks the player's wallet row and oldest active Referral Transfer Turnover, records each event once, updates completed/remaining/status and activates the next queued row when applicable.
+- [x] Deploy the new Project 1 Edge Function `referral-turnover-processor` (ACTIVE v1; `verify_jwt=false`, protected by authenticated game key + Bridge session and a Bridge-side verification of the successful settlement record).
+- [x] Add only an additional settlement callback and read-only verification action to the existing Project 2 Universal Gaming Bridge; deploy ACTIVE v13. The callback runs only after a successful `settlement_credit`; replaying a succeeded settlement retries the Referral callback without repeating wallet settlement.
+- [x] Contribution rule: settled net loss = `max(original bet stake - returned payout, 0)`. A fully losing bet with zero return contributes its full stake; a win/no-net-loss contributes zero.
+- [x] Preserve Project 1 `game_wallet_apply_operation()`, `game-wallet-api`, existing Referral/Deposit/Withdrawal functions, and existing Bridge wallet authentication/debit/credit logic without replacing or editing them.
+- [x] Do not share Project 1 service-role credentials with Project 2.
+- [x] Update `supabase/UNIVERSAL_GAMING_BRIDGE.md` with the callback contract, retry behavior, security checks and remaining test gate.
+- [ ] Run controlled test cases (full loss, win, duplicate settlement replay, multiple active/queued referral turnovers, callback retry) using a dedicated non-production test account; do not use a live player's funds for testing.
+- [ ] Verify the previously observed active ৳320 Referral Transfer Turnover progresses only from confirmed loss settlements and that withdrawal remains blocked until completion.
+- [ ] Confirm withdrawal unblocks after Referral Turnover completion through the existing read/status functions; do not change withdrawal enforcement logic.
+- [ ] After tests, verify Project 1 existing protected functions and Universal Bridge normal session/bet/settlement paths remain operational.
+
+**Deployment status:** Project 1 additive migration and `referral-turnover-processor` v1 are deployed; Project 2 Universal Gaming Bridge v13 is deployed. Source and roadmap are committed to `main`. This is implementation/deployment status only; end-to-end financial behavior remains unverified until the controlled test gate passes.
