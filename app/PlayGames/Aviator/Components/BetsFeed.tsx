@@ -28,7 +28,7 @@ export default function BetsFeed({phase,multiplier,myItems=[],avatar=null,player
       const player=tab==='MY BETS'?(playerId||'YOU'):bet.player_label;
       const image=tab==='MY BETS'?avatar:bet.avatar;
       return <div className={`feed-row my-bet-feed-row ${cashedOut?'is-cashed-out':'is-not-cashed-out'}`} key={bet.id}>
-        <span className="feed-player"><i className="my-bet-avatar">{image?<img src={getProfileAvatarUrl(image)} alt="" />:player.slice(0,1)}</i><span>{player} · #{bet.round_no}</span></span>
+        <span className="feed-player"><i className="my-bet-avatar">{image?<img src={getProfileAvatarUrl(image)} alt="" />:player.slice(0,1)}</i><span>{player}</span></span>
         <b>{Number(bet.stake_bdt).toLocaleString('en-US')}</b>
         <span className="my-bet-multiplier">{mv===null?'—':<strong className={mc}>{mv.toFixed(2)}x</strong>}</span>
         <strong className={cashedOut?'feed-win':''}>{bet.status==='lost'?'0':Number(bet.payout_bdt)>0?Number(bet.payout_bdt).toLocaleString('en-US'):'—'}</strong>
