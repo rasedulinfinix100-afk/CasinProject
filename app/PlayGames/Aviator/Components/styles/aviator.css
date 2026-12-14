@@ -2660,11 +2660,11 @@
 /* Final mobile Round History alignment + contained three-dot control */
 .aviator-round-history-backdrop{
   position:fixed!important;
-  top:56px!important;
+  top:0!important;
   right:0!important;
   bottom:0!important;
   left:0!important;
-  inset:56px 0 0 0!important;
+  inset:0!important;
   z-index:1000!important;
   display:block!important;
   padding:0!important;
@@ -2711,6 +2711,6 @@
   box-shadow:-6px 0 0 #aeb7c2,6px 0 0 #aeb7c2!important;
 }
 @media(max-width:520px){
-  .aviator-round-history-backdrop{top:56px!important;inset:56px 0 0 0!important}
+  .aviator-round-history-backdrop{top:0!important;inset:0!important}
   .aviator-round-history-panel{top:0!important}
 }
