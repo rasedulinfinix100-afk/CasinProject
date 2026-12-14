@@ -111,6 +111,7 @@ Primary branch: `main`
 
 ### Footer functions
 - [x] Fixed bottom navigation with Home, Games, Jackpot and a conditional fourth item.
+- [x] Swapped the second and third footer navigation positions: Jackpot now occupies the former Games position, and Games occupies the former Jackpot position; each item retains its matching icon and destination.
 - [x] Signed in: fourth item is Profile.
 - [x] Signed out: fourth item is Login.
 - [x] Implement the Profile destination route at `/User/Account/Profiles/` with UI components and separate stylesheets.
