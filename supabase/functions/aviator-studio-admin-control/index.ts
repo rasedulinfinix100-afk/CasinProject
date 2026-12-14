@@ -57,7 +57,26 @@ Deno.serve(async (req: Request) => {
   if (Number(minCrash ?? 1)>Number(maxCrash ?? 1000)) return reply({error:"MIN_CRASH_EXCEEDS_MAX"},400);
   if (patch.min_bet_bdt !== undefined && Number(patch.min_bet_bdt)<1) return reply({error:"INVALID_MIN_BET"},400);
   if (patch.max_bet_bdt !== undefined && Number(patch.max_bet_bdt)>10000) return reply({error:"INVALID_MAX_BET"},400);
-  if (patch.maximum_gross_payout_bdt !== undefined && Number(patch.maximum_gross_payout_bdt)>1000000) return reply({error:"INVALID_MAX_PAYOUT"},400);
+  const effectiveMinBet = Number(patch.min_bet_bdt ?? before.min_bet_bdt);
+  const effectiveMaxBet = Number(patch.max_bet_bdt ?? before.max_bet_bdt);
+  const effectivePayout = Number(patch.maximum_gross_payout_bdt ?? before.maximum_gross_payout_bdt);
+  if (!Number.isFinite(effectiveMinBet) || effectiveMinBet < 1 || effectiveMinBet > 10000 ||
+      !Number.isFinite(effectiveMaxBet) || effectiveMaxBet < 1 || effectiveMaxBet > 10000 ||
+      effectiveMinBet > effectiveMaxBet) return reply({error:"INVALID_BET_LIMITS"},400);
+  if (!Number.isFinite(effectivePayout) || effectivePayout < effectiveMaxBet || effectivePayout > 1000000)
+    return reply({error:"INVALID_MAX_PAYOUT"},400);
+  const bettingDuration = Number(patch.betting_duration_ms ?? before.betting_duration_ms);
+  const intermissionDuration = Number(patch.intermission_duration_ms ?? before.intermission_duration_ms);
+  const autoplayRounds = Number(patch.max_autoplay_rounds ?? before.max_autoplay_rounds);
+  const autoCashoutMax = Number(patch.max_auto_cashout_multiplier ?? before.max_auto_cashout_multiplier);
+  if (!Number.isInteger(bettingDuration) || bettingDuration < 3000 || bettingDuration > 30000)
+    return reply({error:"INVALID_BETTING_DURATION"},400);
+  if (!Number.isInteger(intermissionDuration) || intermissionDuration < 1000 || intermissionDuration > 15000)
+    return reply({error:"INVALID_INTERMISSION_DURATION"},400);
+  if (!Number.isInteger(autoplayRounds) || autoplayRounds < 1 || autoplayRounds > 100)
+    return reply({error:"INVALID_MAX_AUTOPLAY_ROUNDS"},400);
+  if (!Number.isFinite(autoCashoutMax) || autoCashoutMax < 1.01 || autoCashoutMax > 1000)
+    return reply({error:"INVALID_MAX_AUTO_CASHOUT_MULTIPLIER"},400);
   const { data: after, error } = await db.from("aviator_studio_config")
     .update({...patch, revision:Number(before.revision)+1, updated_by:admin.id, update_reason:reason, updated_at:new Date().toISOString()})
     .eq("id",1).eq("revision",before.revision).select("*").maybeSingle();
