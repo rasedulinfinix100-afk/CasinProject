@@ -2585,3 +2585,29 @@
 .virtual-feed-row{animation:virtual-bet-row-enter .24s ease-out both}
 .virtual-bets-progress i{transition:width .55s cubic-bezier(.22,.61,.36,1)}
 @media(prefers-reduced-motion:reduce){.virtual-feed-row{animation:none}.virtual-bets-progress i{transition:none}}
+
+
+/* Round History positioning and compact ellipsis control — 2026-12-14 */
+.aviator-round-history-backdrop{inset:0!important}
+.aviator-round-history-panel{top:0!important}
+.aviator-history-more{
+  flex:0 0 44px!important;
+  width:44px!important;
+  height:32px!important;
+  display:grid!important;
+  place-items:center!important;
+  border:1px solid #3b4046!important;
+  border-radius:999px!important;
+  background:#303438!important;
+  color:#aeb7c2!important;
+  font-size:14px!important;
+  font-weight:800!important;
+  letter-spacing:2px!important;
+  line-height:1!important;
+  box-shadow:inset 0 1px 0 #ffffff0a!important;
+}
+.aviator-history-more:active{background:#3a3f45!important}
+@media(max-width:420px){
+  .aviator-round-history-panel{top:0!important}
+  .aviator-history-more{flex-basis:42px!important;width:42px!important;height:31px!important}
+}
