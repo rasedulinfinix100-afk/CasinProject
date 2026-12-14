@@ -2376,3 +2376,12 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] GitHub Pages workflow for current main commit `960dfa227072cb2797808b73d17736785459c2d4` succeeded in run [`49174147266`](https://github.com/rasedulinfinix100-afk/CasinProject/actions/runs/49174147266).
 - [ ] Controlled transactional runtime tests remain pending: manual cap, auto cap with null target, lower target priority, crash-before-cap, and idempotent settlement/recovery. They were not run against live records; Project 2 currently contains 31 active bet rows and this audit made no data or financial writes.
 - Deployment: not redeployed because the deployed versions already match current source. Project 1, Universal Gaming Bridge, historical bets and in-flight round data were not changed.
+
+
+## Virtual ALL BETS amount alignment and summary refinement (2026-12-14)
+- [x] Added a compact Virtual Activity summary matching the supplied reference composition: three avatar previews, cashed-out/total virtual bets with a progress bar, and total virtual win amount.
+- [x] Reworked Virtual Bet BDT and Win BDT columns to right-align numeric values; multiplier remains centered. Header labels align to their corresponding columns.
+- [x] Virtual stake and payout values now display two decimal places for consistent currency formatting.
+- [x] Removed the duplicate virtual totals panel beneath the list; the summary appears above the virtual rows.
+- [ ] Verify the final mobile screenshot after the Pages deployment.
+- No Supabase function, database, wallet, real-bet, settlement, or round logic was changed.
