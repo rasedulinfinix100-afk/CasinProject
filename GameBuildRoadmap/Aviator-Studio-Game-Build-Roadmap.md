@@ -565,3 +565,20 @@ Studio Admin authentication now follows the existing Game Admin check, but Studi
 - [ ] Finish atomic wallet lifecycle, dedicated Bridge registration/credential, recovery, fairness vectors, concurrency/race tests and safe account E2E before enabling Studio money actions.
 
 **Safety:** Studio remains disabled. This change does not touch Project 1, the existing Universal Gaming Bridge, or any existing Aviator/Jackpot A logic. No bet or wallet operation was generated.
+
+
+## 21. Dedicated Studio Bridge identity provisioned — 2026-12-15
+
+- [x] Re-read the current master and Studio feature roadmaps before integration work.
+- [x] Read the live Project 2 Universal Gaming Bridge v13 source and confirm the generic contract actions and required scopes.
+- [x] Create a dedicated random `aviator_studio` API credential; plaintext is stored only in Project 2 Vault, not GitHub or browser code.
+- [x] Create Project 2 `bridge_games` registration with Game ID `88ecf6e5-2674-4037-9962-769d3c015ef1`, matching credential hash, and scopes `session:create`, `session:close`, `bet:debit`, `settlement:credit`, `refund`, `operation:read`.
+- [x] Create the matching Project 1 `game_wallet_clients` registration row with the same Game ID and credential hash. This is a new allowlist row only; no Project 1 SQL, wallet function, RPC, ledger or financial logic was changed.
+- [x] Keep both registration rows disabled; no wallet operation or Bridge session was invoked.
+- [x] Add and apply Project 2 migration `20261215030000_aviator_studio_bridge_secret_rpc_v1.sql`, exposing the Vault-held credential only through service-role-only `aviator_studio_runtime_secrets()`.
+- [ ] Wire Studio Player API session creation, token encryption, bet debit and operation-status recovery.
+- [ ] Implement and verify atomic cancel/refund, manual/automatic cashout, crash-loss settlement and retry/reconciliation.
+- [ ] Complete fairness Deno execution, independent verification, concurrency/idempotency/race tests and safe test-account E2E.
+- [ ] Deploy the updated Studio functions and run final Admin/player browser tests. Do not enable Game ON until all gates pass.
+
+**Safety status:** Project 2 registration is disabled; Project 1 matching allowlist row is disabled; Studio config remains `game_enabled=false`. No Studio session, bet, debit, refund, credit or settlement has been executed. The deployed Universal Gaming Bridge v13 source and existing game registrations are unchanged.
