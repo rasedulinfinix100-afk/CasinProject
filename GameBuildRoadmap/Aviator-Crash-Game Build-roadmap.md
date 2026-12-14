@@ -2549,3 +2549,11 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Kept logo placement, progress-bar width/height, countdown rendering, and all game behavior unchanged.
 - [x] CSS-only change in `app/PlayGames/Aviator/Components/styles/aviator.css`; no component, round, betting, cashout, wallet, API, Bridge, Supabase, database, SQL or financial logic changed.
 - [ ] Verify GitHub Actions build/deployment and owner mobile visual approval.
+
+
+## Countdown logo spacing alignment (2026-12-14)
+
+- [x] Lowered the Aviator partner logo slightly toward the countdown progress bar.
+- [x] Matched the visible spacing around the progress bar so the Aviator logo above and UFC logo below have a balanced gap.
+- [x] CSS-only adjustment in `app/PlayGames/Aviator/Components/styles/aviator.css`; no countdown timing, progress calculation, round, betting, cashout, wallet, API, Bridge, Supabase, database, SQL or financial logic changed.
+- [ ] Verify GitHub Actions build/deployment and owner mobile visual approval.
