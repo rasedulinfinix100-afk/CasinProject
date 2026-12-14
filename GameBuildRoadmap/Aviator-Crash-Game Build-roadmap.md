@@ -2445,3 +2445,12 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] No betting, wallet, virtual-player, API, Supabase, database, or settlement logic was changed. The previous `public/images/aviator-plane.svg` asset remains untouched.
 - [ ] Owner to verify the deployed animation on mobile, including propeller alignment and continuous spinning while the aircraft is stationary.
 - **Restore:** restore the previous SVG source and single-image JSX in `GameStage.tsx`, restore the previous tail offset `translate(-1.2%, -55.5%)`, remove the appended PNG-propeller CSS block, and remove the two new PNG layer assets.
+
+
+## Owner-approved propeller visibility correction (2026-12-14)
+
+- [x] Owner reviewed the first mobile deployment and reported that the rotating propeller did not visually match the supplied reference image.
+- [x] Reconfirmed that the two PNG layers recompose to the supplied still artwork; the mobile screenshot showed the original 0.14-second rotation was visually too fast at the rendered aircraft size, making the two blades appear as thin streaks.
+- [x] Reduced the continuous CSS rotation rate from one full turn every 0.14 seconds to one full turn every 0.65 seconds so both blades remain visually readable while rotating.
+- [x] Kept the source PNG artwork, body/propeller layer geometry, rotation center, aircraft dimensions, flight movement, trail, crash behavior, and all game/backend logic unchanged.
+- [ ] Await owner confirmation from a fresh mobile screenshot/video after this deployment; do not mark final visual approval complete until then.
