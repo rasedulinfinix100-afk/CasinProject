@@ -26,3 +26,51 @@
 .aviator-admin-permissions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
 .aviator-admin-permissions label{display:flex;align-items:center;gap:7px;color:#C4CEDC;font-size:10px;text-transform:capitalize}
 .aviator-admin-permissions input{accent-color:#3563EB}
+
+
+/* Compact viewport fit — scoped to Aviator Control only */
+.admin-shell:has(.aviator-admin-control){width:100%;max-width:100%;min-width:0;overflow-x:clip}
+.admin-shell:has(.aviator-admin-control) .admin-main{min-width:0;width:100%}
+.admin-shell:has(.aviator-admin-control) .admin-page-content{width:100%;max-width:1280px;min-width:0;box-sizing:border-box}
+.aviator-admin-control,.aviator-admin-control *{box-sizing:border-box}
+.aviator-admin-control{width:100%;max-width:100%;min-width:0}
+.aviator-admin-control .aviator-admin-card{min-width:0}
+.aviator-admin-history-launchers{display:flex;align-items:center;gap:9px;margin:15px 0 8px}
+.aviator-admin-history-launchers h3{margin:0!important}
+.aviator-admin-history-icon{width:34px;height:32px;flex:none;display:inline-grid;place-items:center;border:1px solid #34445C;border-radius:8px;background:#101A2A;color:#79CBE4;cursor:pointer}
+.aviator-admin-history-icon svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.aviator-admin-history-icon:focus-visible,.aviator-admin-history-close:focus-visible{outline:2px solid #79CBE4;outline-offset:2px}
+.aviator-admin-audit-heading-actions{display:flex;align-items:center;gap:9px}
+.aviator-admin-history-modal{position:fixed;inset:0;z-index:300;display:flex;width:100%;height:100%;height:100dvh;background:#070B14;color:#F5F7FC}
+.aviator-admin-history-panel{display:flex;flex-direction:column;width:100%;height:100%;min-width:0;background:#0B1525}
+.aviator-admin-history-panel>header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 18px 15px;border-bottom:1px solid #29364B;background:#101A2A}
+.aviator-admin-history-panel>header h2{margin:5px 0 0;font-size:18px}
+.aviator-admin-history-panel>header p{margin:5px 0 0;color:#AAB5C7;font-size:11px;line-height:1.45}
+.aviator-admin-history-close{width:38px;height:38px;flex:none;border:1px solid #34445C;border-radius:10px;background:#0B1525;color:#F5F7FC;font-size:27px;line-height:1;cursor:pointer}
+.aviator-admin-history-body{flex:1;min-height:0;overflow:auto;padding:14px}
+.aviator-admin-history-body .aviator-admin-table-wrap{overflow:auto}
+.aviator-admin-history-body .aviator-admin-table-wrap table{min-width:600px}
+.aviator-admin-history-body .aviator-admin-audit-list{margin:0}
+.aviator-admin-history-body .aviator-admin-audit-list article{padding:13px}
+.aviator-admin-history-body .aviator-admin-audit-list strong{font-size:12px}
+.aviator-admin-history-body .aviator-admin-audit-list time,.aviator-admin-history-body .aviator-admin-audit-list small{font-size:10px}
+.aviator-admin-history-body .aviator-admin-audit-list p{font-size:11px}
+@media(max-width:900px){
+ .admin-shell:has(.aviator-admin-control) .admin-sidebar{position:relative;inset:auto;width:100%;height:auto;padding:10px 12px;border-right:0;border-bottom:1px solid rgba(163,184,207,.11)}
+ .admin-shell:has(.aviator-admin-control) .admin-brand{padding:0 2px 9px}
+ .admin-shell:has(.aviator-admin-control) .admin-brand-mark{width:29px;height:29px}
+ .admin-shell:has(.aviator-admin-control) .admin-side-label,.admin-shell:has(.aviator-admin-control) .admin-sidebar-bottom{display:none}
+ .admin-shell:has(.aviator-admin-control) .admin-side-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .admin-shell:has(.aviator-admin-control) .admin-side-link{min-height:37px;justify-content:center;padding:0 7px;font-size:10px}
+ .admin-shell:has(.aviator-admin-control) .admin-side-link i{right:5px;width:3px;height:17px;border-radius:4px}
+ .admin-shell:has(.aviator-admin-control) .admin-main{margin-left:0;width:100%;min-width:0}
+ .admin-shell:has(.aviator-admin-control) .admin-page-content{width:100%;padding:14px 12px 22px}
+ .admin-shell:has(.aviator-admin-control) .admin-topbar{padding:13px 14px}
+ .admin-shell:has(.aviator-admin-control) .admin-footer{padding:11px 14px}
+}
+@media(max-width:520px){
+ .aviator-admin-history-panel>header{padding:14px 13px}
+ .aviator-admin-history-panel>header h2{font-size:16px}
+ .aviator-admin-history-body{padding:10px}
+ .aviator-admin-history-icon{width:32px;height:30px}
+}
