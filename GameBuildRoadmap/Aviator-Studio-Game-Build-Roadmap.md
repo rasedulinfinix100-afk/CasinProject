@@ -582,3 +582,17 @@ Studio Admin authentication now follows the existing Game Admin check, but Studi
 - [ ] Deploy the updated Studio functions and run final Admin/player browser tests. Do not enable Game ON until all gates pass.
 
 **Safety status:** Project 2 registration is disabled; Project 1 matching allowlist row is disabled; Studio config remains `game_enabled=false`. No Studio session, bet, debit, refund, credit or settlement has been executed. The deployed Universal Gaming Bridge v13 source and existing game registrations are unchanged.
+
+
+## 22. Studio Bet Debit Recovery and Cancel/Refund — 2026-12-15
+
+- [x] Player API resumes an interrupted Bet Debit by checking the same Bridge idempotency key and retrying only the exact same operation payload; it never creates a second debit for the same Studio bet.
+- [x] Player API claims cancellation through the Studio-only atomic routine and sends the refund through the existing Universal Gaming Bridge using the successful debit operation ID as `related_operation_id`.
+- [x] Persist the Bridge refund operation ID and finalize a bet as `refunded` only after the Bridge reports `succeeded`; pending/failed responses remain resumable and are never reported as refunded.
+- [x] Updated `aviator_studio_claim_cancel` so an existing `cancel_pending` claim can be resumed after an interrupted request, without reopening the betting cutoff or issuing another claim.
+- [x] Applied Project 2-only migration `aviator_studio_cancel_recovery_v2` (version `20261214212636`). Project 1 SQL/wallet logic and the deployed Universal Gaming Bridge implementation were not changed.
+- [x] Deployed `aviator-studio-player-api` version 3 with the Bet Debit recovery and Cancel/Refund path.
+- [ ] Verify the GitHub Pages workflow for the migration-source commit.
+- [ ] Complete controlled Bridge-backed integration tests for accepted Bet Debit, duplicate Bet retry, Cancel/Refund success, interrupted Refund recovery, and cancellation cutoff/race ordering. Do not enable the Bridge registration or Studio Game merely to bypass the outstanding safety gates.
+
+**Current safety state:** Studio config remains OFF; dedicated Studio Bridge registrations remain disabled; no Studio bets, sessions, or wallet operations were created during this work. This implementation is deployed but has not yet passed a live Bridge-backed end-to-end test. Cash Out/Win Credit remains fail-closed and is outside this completed first task.
