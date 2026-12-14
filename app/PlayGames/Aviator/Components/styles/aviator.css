@@ -2804,3 +2804,20 @@
     max-width:30vw!important;
   }
 }
+
+
+/* Owner mobile feedback: center the three history dots precisely inside the pill. */
+.aviator-history-more{
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+.aviator-history-more::before{
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
+  transform:translate(-50%,-50%)!important;
+  flex:none!important;
+  margin:0!important;
+}
