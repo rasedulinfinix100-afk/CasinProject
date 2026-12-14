@@ -4401,3 +4401,11 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Kept the `BDT` currency label styling unchanged.
 - [x] Balance formatting, source value, loading state, wallet requests and all financial/game logic remain unchanged.
 - [ ] Verify GitHub Actions build/deployment and owner mobile visual approval.
+
+
+## Aviator header balance typography +7% (2026-12-14)
+
+- [x] Increased the visible size of both the numeric wallet balance and the BDT label by 7% using presentation-only CSS scaling.
+- [x] Preserved the exact numeric balance color `#28A809` and the existing BDT text color.
+- [x] No balance values, formatting, wallet requests, betting, round, API, Bridge, Supabase, database, SQL or financial logic changed.
+- [ ] Verify GitHub Actions build/deployment and owner mobile visual approval.
