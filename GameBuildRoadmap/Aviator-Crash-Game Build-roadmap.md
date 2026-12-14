@@ -2419,3 +2419,11 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Kept real MY BETS row identity, selected avatar, stake, multiplier and payout data unchanged; only presentation CSS changed.
 - [ ] Verify the final mobile screenshot after Pages deployment.
 - No Supabase functions, database, wallet, real bet, settlement or round logic changed.
+
+
+## MY BETS avatar visibility fallback (2026-12-14)
+- [x] MY BETS now uses the signed-in player's saved avatar when present.
+- [x] When this browser has no saved avatar selection for the account, MY BETS displays the first existing profile-avatar asset instead of the plain Game ID initial.
+- [x] Avatar picker, localStorage key, account identity, bets data and all other game logic remain unchanged.
+- [ ] Verify the avatar image on the owner's mobile device after Pages deployment.
+- No Supabase functions, database, wallet, bet, settlement or round logic changed.
