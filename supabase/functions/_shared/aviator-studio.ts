@@ -12,6 +12,7 @@ export const reply = (body: unknown, status = 200) =>
 export const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
 export const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
 export const anonKey = Deno.env.get("SUPABASE_ANON_KEY") ?? "";
+export const engineSecret = Deno.env.get("AVIATOR_STUDIO_ENGINE_SECRET") ?? "";
 export const db = createClient(supabaseUrl, serviceKey, {
   auth: { persistSession: false, autoRefreshToken: false },
 });
