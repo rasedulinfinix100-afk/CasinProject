@@ -18,6 +18,7 @@ const items = [
   { label: 'Support Management', href: root + 'Support-management/', icon: 'users' },
   { label: 'Aviator Controls', href: root + 'Aviator-Control/', icon: 'shield' },
   { label: 'Jackpot A Controls', href: root + 'Jackpot-A/', icon: 'shield' },
+  { label: 'Banner Management', href: root + 'Banner-Management/', icon: 'grid' },
 ];
 
 function Icon({ name }: { name: string }) {
