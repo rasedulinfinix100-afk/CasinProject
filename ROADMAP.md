@@ -4411,3 +4411,16 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Preserved the exact numeric balance color `#28A809` and the existing BDT text color.
 - [x] No balance values, formatting, wallet requests, betting, round, API, Bridge, Supabase, database, SQL or financial logic changed.
 - [ ] Verify GitHub Actions build/deployment and owner mobile visual approval.
+
+## Withdrawal turnover visibility — Referral Transfer Turnover (2026-12-15)
+
+- [x] Owner explicitly authorized the narrowly scoped update to the two existing Project 1 player-read RPCs and the corresponding roadmap record on 2026-12-15. This is a new, specific exception to the default Project 1 protection rule; it does not authorize edits to any other existing Project 1 object.
+- [x] Updated `public.withdrawal_player_history(uuid)` to detect active Referral Transfer Turnover rows (`status='active'` and `remaining_amount > 0`) in addition to the existing active/queued Deposit Turnover check.
+- [x] Preserved the existing response fields and Deposit Turnover payload. Added `referral_transfer_blocking_turnovers`; `turnover_blocked` is now true when either Deposit Turnover or Referral Transfer Turnover blocks withdrawal.
+- [x] Updated `public.withdrawal_player_turnover_details(uuid)` while preserving all existing Deposit Turnover fields and calculations. Added `referral_transfer_items`, `referral_transfer_active_count`, `referral_transfer_required_total`, `referral_transfer_completed_total`, and `referral_transfer_remaining_total`.
+- [x] Preserved both functions' existing signatures, return type, `SECURITY DEFINER` setting and `search_path`; no tables, columns, triggers, policies, Edge Functions, wallet/debit/credit logic, withdrawal create/review/process functions, referral transfer logic, or other financial logic were changed.
+- [x] Verified both updated RPCs by calling them for the previously audited account. The history response correctly reports `turnover_blocked: true` and a referral blocking row with required ৳320, completed ৳0, remaining ৳320. The turnover-details response exposes the same referral requirement and retains the existing deposit-turnover result fields.
+- [x] Verified the Deposit Turnover portion of the returned details is intact; at verification time it reported no active/queued deposit turnover, while Referral Transfer Turnover remained active. This is why the combined withdrawal block remains true.
+- [ ] Frontend consumer must be checked to confirm it displays the new referral fields and uses the combined `turnover_blocked` value. No frontend changes were included in this authorization.
+- [ ] Re-test the withdrawal UI after frontend integration; the existing create/process/review enforcement functions remain unchanged and continue to own the actual withdrawal decision.
+
