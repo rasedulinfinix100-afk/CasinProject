@@ -609,3 +609,15 @@ Studio Admin authentication now follows the existing Game Admin check, but Studi
 - [ ] Run Bridge-backed tests for exact multiplier payout, duplicate Cash Out requests, pending Credit recovery, concurrent Cash Out requests, and crash-vs-cashout ordering after deployment.
 
 **Safety state:** Studio remains OFF; Studio Bridge registration remains disabled; no Studio bets, player sessions or wallet operations were created. This step is implemented in source/migration but is not complete or verified until API deployment, frontend wiring and integration tests pass.
+
+
+## 24. Crash Loss Settlement and Pending Win Recovery — 2026-12-15
+
+- [x] Add Project 2-only atomic routine `aviator_studio_settle_crashed_round`: it locks the crashed round, converts only debit-confirmed `accepted` bets to `lost`, and leaves cashout/refund/debit pending states untouched.
+- [x] Use the same round-row lock order as manual Cash Out, so a Cash Out claim that wins the lock while the round is RUNNING is persisted first; once the crash transition wins, later Cash Out claims are rejected and the accepted bet is settled as lost.
+- [x] Extend the Studio Engine source to retry `settlement_pending` win credits using the original Bridge session, persisted payout, successful debit operation reference and deterministic `studio-win-<bet-id>` idempotency key. Finalize `cashed_out` only after Bridge reports `succeeded`.
+- [x] Apply the isolated Project 2 migration `aviator_studio_crash_loss_settlement_v1`; no Project 1 SQL, wallet logic or Universal Gaming Bridge source was changed.
+- [ ] **Deployment blocked:** the Studio Engine source update is committed on `main`, but the deployed Engine remains the prior version. Do not claim crash-loss settlement or pending-credit recovery is live until the updated Engine is deployed through the approved deployment path.
+- [ ] Pending Bridge operations tied to expired/replaced sessions remain fail-closed for manual reconciliation; do not create a new session and attempt to reuse an operation from a different Bridge session.
+- [ ] Verify the race ordering, loss-only state transition, repeated engine ticks, successful/pending/failed Bridge credit recovery, idempotent replay and round finalization with safe Bridge-backed tests before enabling Studio.
+- [ ] Studio and both Bridge registrations remain disabled; no real debit, credit, refund or settlement was executed during this implementation.
