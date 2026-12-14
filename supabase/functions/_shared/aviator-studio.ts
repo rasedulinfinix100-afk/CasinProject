@@ -92,3 +92,89 @@ export async function decryptServerSeed(ciphertext: string, ivHex: string) {
   const plain = await crypto.subtle.decrypt({name:"AES-GCM",iv:fromHex(ivHex)},key,fromHex(ciphertext));
   return new TextDecoder().decode(plain);
 }
+
+
+const bridgeUrl = supabaseUrl + "/functions/v1/universal-gaming-bridge";
+async function studioBridgeCredential(): Promise<string> {
+  const { data, error } = await db.rpc("aviator_studio_runtime_secrets");
+  const key = data?.game_api_key;
+  if (error || typeof key !== "string" || key.length < 32) throw new Error("STUDIO_BRIDGE_CREDENTIAL_UNAVAILABLE");
+  return key;
+}
+async function studioSessionKey() {
+  if (!serviceKey) throw new Error("STUDIO_SERVER_KEY_UNAVAILABLE");
+  const digest = await crypto.subtle.digest("SHA-256", encoder.encode("aviator-studio-bridge-session-v1:" + serviceKey));
+  return crypto.subtle.importKey("raw", digest, "AES-GCM", false, ["encrypt", "decrypt"]);
+}
+function bytesToHex(bytes: Uint8Array) {
+  return Array.from(bytes, value => value.toString(16).padStart(2, "0")).join("");
+}
+function hexToBytes(value: string) {
+  if (!/^(?:[a-f0-9]{2})+$/i.test(value)) throw new Error("STUDIO_SESSION_CIPHERTEXT_INVALID");
+  return new Uint8Array(value.match(/.{2}/g)!.map(pair => parseInt(pair, 16)));
+}
+async function encryptBridgeSessionToken(token: string) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const key = await studioSessionKey();
+  const cipher = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, encoder.encode(token));
+  return { token_ciphertext: bytesToHex(new Uint8Array(cipher)), token_iv: bytesToHex(iv) };
+}
+async function decryptBridgeSessionToken(ciphertext: string, ivHex: string) {
+  const key = await studioSessionKey();
+  const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: hexToBytes(ivHex) }, key, hexToBytes(ciphertext));
+  return new TextDecoder().decode(plain);
+}
+export async function ensureStudioBridgeSession(userId: string, playerToken: string) {
+  const { data: cached, error: lookupError } = await db.from("aviator_studio_player_sessions")
+    .select("bridge_session_id,token_ciphertext,token_iv,expires_at")
+    .eq("player_user_id", userId).maybeSingle();
+  if (lookupError) throw new Error("STUDIO_SESSION_LOOKUP_FAILED");
+  if (cached && Date.parse(cached.expires_at) > Date.now() + 60000) {
+    try {
+      const sessionToken = await decryptBridgeSessionToken(cached.token_ciphertext, cached.token_iv);
+      return { sessionId: cached.bridge_session_id as string, sessionToken };
+    } catch {
+      throw new Error("STUDIO_SESSION_DECRYPT_FAILED");
+    }
+  }
+  const gameKey = await studioBridgeCredential();
+  const response = await fetch(bridgeUrl, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "x-game-key": gameKey, "Authorization": "Bearer " + playerToken },
+    body: JSON.stringify({ action: "create_session", ttl_seconds: 3600 }),
+  });
+  const payload = await response.json().catch(() => null);
+  if (!response.ok || typeof payload?.session_id !== "string" ||
+      typeof payload?.session_token !== "string" || typeof payload?.expires_at !== "string") {
+    throw new Error(payload?.error ?? "STUDIO_BRIDGE_SESSION_CREATE_FAILED");
+  }
+  const encrypted = await encryptBridgeSessionToken(payload.session_token);
+  const { error: saveError } = await db.from("aviator_studio_player_sessions").upsert({
+    player_user_id: userId,
+    bridge_session_id: payload.session_id,
+    token_ciphertext: encrypted.token_ciphertext,
+    token_iv: encrypted.token_iv,
+    expires_at: payload.expires_at,
+    updated_at: new Date().toISOString(),
+  }, { onConflict: "player_user_id" });
+  if (saveError) {
+    await fetch(bridgeUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-game-key": gameKey,
+        "x-bridge-session": payload.session_token },
+      body: JSON.stringify({ action: "close_session" }),
+    }).catch(() => null);
+    throw new Error("STUDIO_SESSION_PERSIST_FAILED");
+  }
+  return { sessionId: payload.session_id as string, sessionToken: payload.session_token as string };
+}
+export async function studioBridgeRequest(sessionToken: string, action: string, payload: Record<string, unknown>) {
+  const gameKey = await studioBridgeCredential();
+  const response = await fetch(bridgeUrl, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "x-game-key": gameKey, "x-bridge-session": sessionToken },
+    body: JSON.stringify({ action, ...payload }),
+  });
+  const data = await response.json().catch(() => null);
+  return { ok: response.ok, status: response.status, data };
+}
