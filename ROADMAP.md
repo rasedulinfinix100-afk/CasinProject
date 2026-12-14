@@ -4366,3 +4366,11 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Reduced the progress bar width for compact mobile presentation; retained the existing server-driven `countdownProgress` width calculation and timing.
 - [x] Changes remain limited to the waiting-phase presentation in `GameStage.tsx` and countdown-only CSS in `aviator.css`; no round, betting, cashout, wallet, API, Bridge, Supabase, database or financial logic changed.
 - [ ] Verify GitHub Actions build/deployment and owner mobile visual approval.
+
+
+## Aviator countdown partner logo size refinement (2026-12-14)
+
+- [x] Increased the Aviator partner logo and the UFC logo below the countdown progress bar by approximately 20%, including responsive mobile dimensions.
+- [x] Kept logo placement, progress-bar width/height, countdown rendering, and all game behavior unchanged.
+- [x] CSS-only change in `app/PlayGames/Aviator/Components/styles/aviator.css`; no component, round, betting, cashout, wallet, API, Bridge, Supabase, database, SQL or financial logic changed.
+- [ ] Verify GitHub Actions build/deployment and owner mobile visual approval.
