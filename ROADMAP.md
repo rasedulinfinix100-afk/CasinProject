@@ -4587,3 +4587,23 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Implement the approved mobile-first UI from the supplied references.
 - [ ] Complete isolation, security, idempotency, recovery, responsive UI, build and safe-environment E2E tests before production enablement.
 - [x] Read-only review completed without changing existing source code, functions, SQL, tables, RPCs, Bridge, secrets or deployments; no test transactions or unnecessary log queries were generated.
+
+
+## Aviator Studio gameplay, betting, Admin and database design finalized — 2026-12-15
+
+- [x] Define the independent Studio round lifecycle: BETTING_OPEN, BETTING_LOCKED, RUNNING, CRASHED, SETTLED.
+- [x] Define two independent betting slots, default BDT 150 stake, quick amounts 200/500/1,000/2,000, minimum BDT 1, maximum BDT 10,000, maximum gross payout BDT 1,000,000.
+- [x] Define bet acceptance, cancellation cutoff, manual/automatic cashout, autoplay stop conditions, duplicate-request idempotency and disconnect behavior.
+- [x] Define the server-authoritative multiplier presentation and a proposed deterministic HMAC-SHA256 crash-result algorithm with a fixed initial 1% house edge; require algorithm test vectors and independent fairness verification before real-money enablement.
+- [x] Define Admin Control sections: registration/safety, game switches, limits, round timing, autoplay safety, live operations, recent bets/rounds, Studio Admin roles/permissions and audit.
+- [x] Define five independent Studio Edge Functions: engine, player API, admin control, admin access and fairness. History/recovery are kept inside these boundaries unless implementation evidence justifies more functions.
+- [x] Define five Studio-owned comprehensive tables: `aviator_studio_config`, `aviator_studio_rounds`, `aviator_studio_bets`, `aviator_studio_admins`, `aviator_studio_admin_audit`.
+- [x] Enforce owner rule: do not create any table solely for 4–5 columns; do not create separate tiny tables for history, autoplay, quick amounts, UI settings, fairness proofs or statistics.
+- [x] Define RLS, idempotency, constraints, bounded indexes, immutable per-round config snapshots, server-only secret storage and Studio-prefixed atomic routines as design requirements.
+- [x] Explicitly exclude Admin-forced crash multipliers, hidden result exposure, fabricated activity and Free Bets until a genuine promo-credit policy is approved.
+- [x] Update and verify the detailed Aviator Studio roadmap on `main`.
+- [ ] Owner confirmation of the proposed default betting limits, 8-second betting window, 2-second intermission and fixed 1% initial house edge before implementation.
+- [ ] Separate explicit authorization for Studio SQL migration, Edge Function creation/deployment, Bridge game registration/scopes and frontend/Admin implementation.
+- [ ] Complete security, fairness test vectors, concurrency, idempotency, recovery, responsive UI and safe test-wallet E2E before enabling production play.
+
+**Implementation boundary:** This is a completed design/specification update only. No SQL, tables, RPCs, Edge Functions, Bridge settings, secrets, wallet logic, frontend files or deployments were changed.
