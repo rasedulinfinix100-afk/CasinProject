@@ -2385,3 +2385,11 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Removed the duplicate virtual totals panel beneath the list; the summary appears above the virtual rows.
 - [ ] Verify the final mobile screenshot after the Pages deployment.
 - No Supabase function, database, wallet, real-bet, settlement, or round logic was changed.
+
+
+## Virtual ALL BETS reference spacing and column-header update (2026-12-14)
+- [x] Rebuilt the virtual summary layout: avatar previews and Total win BDT share the top line; cashed-out/total Bets sits below; progress bar spans the full summary width.
+- [x] Added a separate flat, slim column header directly below the virtual summary, aligned with the virtual player rows (PLAYER / BET BDT / X / WIN BDT).
+- [x] Added visible vertical separation and rounded card corners between virtual player rows to match the supplied reference.
+- [ ] Verify final mobile viewport after GitHub Pages deployment.
+- No Supabase functions, database, real player bet data, wallet, settlement or round logic changed.
