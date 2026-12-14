@@ -45,7 +45,6 @@ export default function SiteFooter(){
         preload="metadata"
         aria-label="Aviator animated navigation"
       />
-      <span>Aviator</span>
     </Link>
     {!account.loading&&(account.userId
       ? <Link className={`bottom-nav-item${isProfile?' active':''}`} href={profilePath}><NavIcon name="profile"/><span>{t("Profile")}</span></Link>
@@ -95,10 +94,10 @@ export default function SiteFooter(){
         position: absolute;
         z-index: 3;
         left: 50%;
-        bottom: 22px;
+        bottom: 6px;
         transform: translateX(-50%);
-        width: clamp(96px, 25vw, 180px);
-        height: clamp(96px, 25vw, 180px);
+        width: clamp(88px, 16vw, 120px);
+        height: clamp(88px, 16vw, 120px);
         max-width: none;
         object-fit: cover;
         border: 4px solid #29364B;
@@ -107,17 +106,10 @@ export default function SiteFooter(){
         box-shadow: 0 5px 16px rgba(0, 0, 0, .42);
         pointer-events: none;
       }
-      html[data-theme-scope="player"] .aviator-footer-item span {
-        position: relative;
-        z-index: 4;
-        font-size: 10px;
-        line-height: 1.1;
-        margin-bottom: 1px;
-      }
       @media (max-width: 380px) {
         html[data-theme-scope="player"] .aviator-footer-video {
-          width: 96px;
-          height: 96px;
+          width: 88px;
+          height: 88px;
         }
       }
       html[data-theme-scope="player"] .bottom-nav-item:focus-visible {
