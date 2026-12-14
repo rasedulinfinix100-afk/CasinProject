@@ -4270,3 +4270,15 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Kept the record count and history icon aligned on one row on compact screens.
 - [x] Changed only `components/admin/AviatorAdminControl.tsx` and `components/admin/AviatorAdminControl.css`. No backend, SQL, Supabase, wallet, Bridge, or game logic changes.
 - [ ] Verify deployed mobile view: audit entries must remain hidden until the history icon is tapped.
+
+
+## Aviator loading screen — reference-matched logo, sequential dots and connection state (2026-12-14)
+
+- [x] Replaced the gradient/glow loading backdrop with a solid black full-screen background.
+- [x] Reduced the existing powered-by SPRIBE artwork to a compact centered mobile-sized logo (maximum 240px wide).
+- [x] Added two small red dots below the logo; the dots pulse sequentially with a half-cycle offset to match the supplied reference video.
+- [x] After 1,000ms, the logo/dot intro is replaced by centered white `Connection...` text. The text remains visible while the existing readiness gate is pending.
+- [x] Preserved the existing 2,600ms minimum intro completion timing and the existing `ready`-gated completion callback. Game UI is still revealed only after wallet verification and the authoritative first round are ready, plus the original minimum intro duration.
+- [x] Preserved the existing retry callback and now keeps the actual error detail visible when retry is required.
+- [x] Changed only `app/PlayGames/Aviator/Components/SpribeLoadingScreen.tsx` and `app/PlayGames/Aviator/Components/styles/spribe-loading.css`. `AviatorGame.tsx`, readiness/preload logic, wallet, bet/cashout, round/engine logic, APIs, Supabase functions, database, SQL, Project 1, Project 2 and Universal Gaming Bridge were not changed.
+- [ ] Verify GitHub Pages deployment and owner mobile visual approval for logo size/position, sequential red dots and persistent Connection state.
