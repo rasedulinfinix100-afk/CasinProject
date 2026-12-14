@@ -4445,3 +4445,13 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Verify the deployed page on Android at the owner's viewport, including date ordering, serial continuity, referral card layout and long transfer-ID wrapping.
 - [ ] Confirm the frontend function response includes the referral fields in production and complete a real-account visual check after deployment.
 
+
+
+## Aviator footer WebM — smaller card, no text label (2026-12-15)
+
+- [x] Owner reviewed the deployed Android screenshot and requested a smaller WebM preview card; the previous 16%-25% viewport sizing was visibly too large.
+- [x] Reduced the responsive preview card to `clamp(88px, 16vw, 120px)` (88px on narrow screens), retaining the centered overlap above the footer.
+- [x] Removed the visible “Aviator” text label beneath the WebM card, as requested. The navigation link still opens the Aviator game and retains its accessible label/title.
+- [x] Kept the existing WebM asset, muted autoplay, looping and playsInline behavior, and preserved all other navigation/account behavior.
+- [x] No game, betting, wallet, authentication, profile, balance, API, Supabase, SQL or financial logic changed.
+- [ ] Verify the new size and no-label layout on the owner's Android Chrome viewport after GitHub Pages deployment.
