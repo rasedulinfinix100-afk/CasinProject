@@ -4697,3 +4697,15 @@ Studio remains OFF. Project 1 wallet/Auth/SQL and the existing Universal Gaming 
 - [ ] Deploy updated money-capable functions only after source/security review; keep both registrations and Studio Game OFF until all gates pass.
 
 **Current state:** Studio Bridge identity is provisioned but disabled. No Studio Bridge session, bet, debit, refund, payout or settlement has been executed. Project 1 financial logic and the existing Universal Gaming Bridge implementation remain unchanged.
+
+
+## Aviator Studio — Bet Debit Recovery and Cancel/Refund implementation update (2026-12-15)
+
+- [x] Implemented Player API recovery for interrupted Bet Debit using Bridge operation status and the original idempotency key/payload.
+- [x] Implemented Studio-only atomic cancellation claim recovery and Bridge Refund with the original successful Bet Debit operation as the required related operation.
+- [x] Refund is finalized only after Bridge status is `succeeded`; pending states remain retryable.
+- [x] Applied Project 2-only migration `aviator_studio_cancel_recovery_v2` and deployed `aviator-studio-player-api` version 3.
+- [ ] Bridge-backed end-to-end tests and GitHub Pages workflow verification remain pending. Studio and both Studio Bridge registration rows remain disabled; no wallet operation was executed.
+- [ ] Cash Out/Win Credit, crash-loss settlement, Auto Cash Out and engine settlement recovery remain separate unfinished work.
+
+Project 1 wallet SQL/API/financial logic and the existing Universal Gaming Bridge code were not changed.
