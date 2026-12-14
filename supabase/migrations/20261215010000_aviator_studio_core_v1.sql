@@ -138,7 +138,7 @@ revoke all on public.aviator_studio_config, public.aviator_studio_rounds,
 grant all on public.aviator_studio_config, public.aviator_studio_rounds,
   public.aviator_studio_bets, public.aviator_studio_admins,
   public.aviator_studio_admin_audit to service_role;
-grant usage, select on all sequences in schema public to service_role;
+grant usage, select on sequence public.aviator_studio_admin_audit_id_seq to service_role;
 
 insert into public.aviator_studio_config (id)
 values (1)
