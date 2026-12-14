@@ -18,5 +18,5 @@ create index if not exists home_crash_games_public_order_idx
   on public.home_crash_games (is_visible, sort_order, created_at desc);
 insert into public.home_crash_games
   (game_key, game_name, image_path, game_route, badge, is_enabled, is_visible, sort_order)
-values ('aviator', 'Aviator', '/images/aviator-header-logo.png', '/PlayGames/Aviator/', 'popular', true, true, 10)
+values ('aviator', 'Aviator', '/images/aviator-header-logo.png', '/PlayGames/Aviator/', 'none', true, true, 10)
 on conflict (game_key) do nothing;
