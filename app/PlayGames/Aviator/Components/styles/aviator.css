@@ -2745,3 +2745,8 @@
 
 /* Smooth-flight follow-up: animate the aircraft on the compositor instead of recalculating left/top layout on every frame. */
 .stage-plane{will-change:transform!important;transition:none!important}
+
+
+/* 2026-12-14: keep the aircraft stage out of the 50ms parent React render loop. */
+.stage-plane,.stage-plane-propeller{will-change:transform!important;backface-visibility:hidden;}
+.flight-svg{transform:translateZ(0);}

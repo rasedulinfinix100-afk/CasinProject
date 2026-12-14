@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { memo, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { getProfileAvatarUrl } from '../../../../lib/profileAvatars';
 import type { RoundPhase } from './aviator.types';
 
@@ -39,6 +39,7 @@ export default function GameStage({ phase, multiplier, countdown, countdownProgr
   if (phase !== flightStartRef.current.phase) flightStartRef.current = { phase, elapsed: flightElapsedMs };
   const flightLineRef = useRef<SVGPathElement>(null);
   const flightFillRef = useRef<SVGPathElement>(null);
+  const multiplierTextRef = useRef<HTMLDivElement>(null);
   const [countdownPlayers, setCountdownPlayers] = useState(0);
   const countdownProgressRef = useRef(countdownProgress);
   countdownProgressRef.current = countdownProgress;
@@ -71,6 +72,7 @@ export default function GameStage({ phase, multiplier, countdown, countdownProgr
       const elapsed = startElapsed + Math.max(0, performance.now() - startedAt);
       const progress = Math.max(0, Math.min(1, elapsed / 6200));
       const point = flightPoint(progress, elapsed);
+      if (multiplierTextRef.current) multiplierTextRef.current.textContent = Math.exp(0.085 * elapsed / 1000).toFixed(2);
       const firstPoint = { x: 12, y: 486 };
       const dx = point.x - firstPoint.x;
       const control1 = { x: firstPoint.x + dx * 0.28, y: firstPoint.y };
@@ -119,7 +121,7 @@ export default function GameStage({ phase, multiplier, countdown, countdownProgr
       <div className="stage-stars" />
       {phase === 'waiting' && <div className="stage-waiting"><strong>WAITING FOR NEXT ROUND</strong><div className="waiting-track"><i style={{ width: `${Math.max(0,Math.min(8,countdownProgress))/8*100}%` }} /></div><small>Next round in <b>{countdown}s</b></small>{minCrashMultiplier!==null&&<small className="stage-rule-disclosure">Disclosed rule: no crash at or below {Number(minCrashMultiplier).toFixed(2)}x</small>}</div>}
       {phase !== 'waiting' && <>
-        {phase === 'flying' && <div className="stage-multiplier">{multiplier.toFixed(2)}<span>x</span></div>}
+        {phase === 'flying' && <div ref={multiplierTextRef} className="stage-multiplier">{multiplier.toFixed(2)}<span>x</span></div>}
         <svg className={`flight-svg ${phase === 'crashed' ? 'flight-svg-crashed' : ''}`} viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <linearGradient id="flightFill" x1="0" y1="0" x2="0" y2="1">
@@ -145,3 +147,19 @@ export default function GameStage({ phase, multiplier, countdown, countdownProgr
     </section>
   );
 }
+
+function areStagePropsEqual(previous: Props, next: Props) {
+  const sameAvatars = previous.virtualAvatars === next.virtualAvatars ||
+    (previous.virtualAvatars.length === next.virtualAvatars.length &&
+      previous.virtualAvatars.every((avatar, index) => avatar === next.virtualAvatars[index]));
+  return previous.phase === next.phase &&
+    previous.countdown === next.countdown &&
+    previous.countdownProgress === next.countdownProgress &&
+    previous.crashAt === next.crashAt &&
+    previous.minCrashMultiplier === next.minCrashMultiplier &&
+    previous.roundId === next.roundId &&
+    previous.virtualSummary === next.virtualSummary &&
+    sameAvatars;
+}
+
+export default memo(GameStage, areStagePropsEqual);

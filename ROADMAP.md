@@ -4300,3 +4300,13 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] The same RAF callback continues to update both SVG trail paths and the aircraft transform from the exact same flight point, keeping the red trail attached to the aircraft.
 - [x] Propeller artwork/rotation, server round clock, multiplier calculation, betting, cashout, crash outcome, wallet, Bridge, Supabase and database behavior are unchanged.
 - [ ] Owner mobile video verification pending; do not mark smoothness as visually approved until confirmed on device.
+
+
+## Owner-approved Aviator animation performance pass (2026-12-14)
+
+- [x] Profiled the current component update path: the parent updates `multiplier` and `flightElapsedMs` every 50ms, which previously caused the entire `GameStage` React subtree (including SVG, aircraft and avatar markup) to reconcile 20 times per second while a separate RAF was already animating it.
+- [x] Memoized `GameStage` against stable visual/round props while intentionally ignoring only the high-frequency `multiplier` and `flightElapsedMs` props during an unchanged phase. Phase, countdown, round ID, crash result, virtual-player summary and avatar changes still update normally.
+- [x] Updated the visible stage multiplier text directly in the existing RAF callback using the same elapsed-time clock, so it continues to animate without forcing a React subtree render every 50ms.
+- [x] Kept the aircraft transform and both trail SVG paths on the same RAF callback. Added compositor hints for aircraft/propeller and the trail SVG.
+- [x] Did not change the server clock, multiplier formula, auto-cashout, bet placement, cashout, crash result, wallet, Bridge, Supabase, database or game settlement behavior.
+- [ ] Mobile device FPS/smoothness confirmation pending. 60 FPS is a target, not a guaranteed result on every handset.
