@@ -27,7 +27,7 @@ export default function AviatorStudioAdminControl(){
   const [error,setError]=useState("");
   const [notice,setNotice]=useState("");
   const [tab,setTab]=useState<"settings"|"operations"|"admins"|"audit">("settings");
-  const [admins,setAdmins]=useState<any[]>([]);\n  const [adminRole,setAdminRole]=useState("");
+  const [admins,setAdmins]=useState<any[]>([]);\n  const [adminRole,setAdminRole]=useState("");\n  const [adminRole,setAdminRole]=useState("");
   const [audit,setAudit]=useState<any[]>([]);
   const [target,setTarget]=useState("");
   const [role,setRole]=useState("studio_admin");
@@ -35,13 +35,14 @@ export default function AviatorStudioAdminControl(){
 
   const load=useCallback(async()=>{
     setLoading(true);setError("");
-    const [config,ops,access]=await Promise.all([
+    const [config,ops,access,adminCheck]=await Promise.all([
       aviatorStudioRequest("aviator-studio-admin-control",{action:"get"}),
       aviatorStudioRequest("aviator-studio-admin-control",{action:"operations"}),
       aviatorStudioRequest("aviator-studio-admin-access",{action:"list"}),
+      aviatorStudioRequest("aviator-studio-admin-access",{action:"check"}),
     ]);
     if(config.error||!config.data?.settings){setError(config.error?.message||"Studio Admin access is unavailable.");setLoading(false);return;}
-    setSettings({...initial,...config.data.settings});\n    setAdminRole(String(config.data?.admin_access?.role ?? ""));
+    setSettings({...initial,...config.data.settings});\n    setAdminRole(adminCheck.error ? "" : String(adminCheck.data?.role ?? ""));\n    setAdminRole(String(config.data?.admin_access?.role ?? ""));
     if(!ops.error)setOperations(ops.data);
     if(!access.error)setAdmins(access.data?.admins??[]);
     const auditResult=await aviatorStudioRequest("aviator-studio-admin-control",{action:"audit"});
@@ -69,7 +70,7 @@ export default function AviatorStudioAdminControl(){
   return <AdminShell title="Aviator Studio Control" subtitle="Independent Aviator Studio game administration" requireAviatorAdmin><main className="studio-admin-page">
     <header className="studio-admin-heading"><div><span>GAME CONTROL</span><h1>Aviator Studio</h1><p>Independent game configuration and operations.</p></div><button onClick={()=>void load()}>Refresh</button></header>
     <div className="studio-admin-status"><i className={settings.game_enabled&&!settings.maintenance_mode&&!settings.emergency_stop?"on":""}/><span>{settings.emergency_stop?"Emergency Stop":settings.maintenance_mode?"Maintenance":settings.game_enabled?"Enabled":"Disabled"}</span><small>Revision {settings.revision}</small></div>
-    <nav className="studio-admin-tabs"><button className={tab==="settings"?"selected":""} onClick={()=>setTab("settings")}>Settings</button><button className={tab==="operations"?"selected":""} onClick={()=>setTab("operations")}>Operations</button>{adminRole==="studio_super_admin"&&<button className={tab==="admins"?"selected":""} onClick={()=>setTab("admins")}>Admin Access</button>}<button className={tab==="audit"?"selected":""} onClick={()=>setTab("audit")}>Audit</button></nav>
+    <nav className="studio-admin-tabs"><button className={tab==="settings"?"selected":""} onClick={()=>setTab("settings")}>Settings</button><button className={tab==="operations"?"selected":""} onClick={()=>setTab("operations")}>Operations</button>{adminRole==="studio_super_admin"&&{adminRole==="super_admin"&&<button className={tab==="admins"?"selected":""} onClick={()=>setTab("admins")}>Admin Access</button>}}<button className={tab==="audit"?"selected":""} onClick={()=>setTab("audit")}>Audit</button></nav>
     {loading?<p className="studio-admin-message">Loading Studio settings…</p>:<>
       {tab==="settings"&&<section className="studio-admin-card">
         <h2>Game Operations</h2>
