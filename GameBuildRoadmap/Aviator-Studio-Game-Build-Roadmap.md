@@ -508,3 +508,23 @@ Owner explicitly rejected and cancelled the 1% house-edge model. This decision s
 - Project 2 schema only has been extended with Studio-owned tables/indexes.
 - No existing Project 2 function, existing game table, Universal Bridge code/config, or Project 1 resource was changed.
 - No Studio Edge Function has been deployed; no Studio bet, round, admin or audit data has been generated.
+
+
+## 18. Owner authorization — reuse existing Admin authentication and no manually managed Studio secrets (2026-12-15)
+
+The owner confirmed that Studio must follow the existing Aviator Admin authentication pattern and must not require a separately supplied Auth UUID or owner-managed Studio secrets.
+
+- [x] Read-only inspected Project 2 `game-admin-access` v7 and the existing AdminShell access check. Existing flow validates the Project 1 Auth access token, then checks the Project 2 `game_admins` registry, game scope and requested permission.
+- [x] Updated Studio Admin authorization helper to call the existing `game-admin-access` check for the existing `aviator` admin scope and the requested permission. No new owner UUID bootstrap is needed.
+- [x] Updated Studio Admin page to use the existing AdminShell `requireAviatorAdmin` gate.
+- [x] Removed the one-time `AVIATOR_STUDIO_BOOTSTRAP_ADMIN_USER_ID` bootstrap requirement.
+- [x] Removed the separately managed `AVIATOR_STUDIO_ENGINE_SECRET` dependency; internal tick requests use the existing Project 2 service-role credential server-to-server only.
+- [x] Changed Studio server-seed encryption to derive its AES-256 key from the existing Project 2 service-role credential; no new manually entered seed key is required. **Operational note:** rotating the Project 2 service-role key requires a planned seed-encryption key-version migration before rotation; do not rotate it while unsettled Studio seeds exist.
+- [ ] Run build and deploy verification for the latest commits.
+- [ ] Complete server-side bet/cancel/cashout/refund/settlement and recovery; player money actions remain fail-closed.
+- [ ] Implement a lease/throttle for engine ticks before enabling repeated player polling to invoke the engine.
+- [ ] Register `aviator_studio` as a new game in the existing Universal Gaming Bridge without changing the Bridge function or existing game registrations.
+- [ ] Run deterministic fairness, concurrency, idempotency and safe test-wallet end-to-end tests.
+
+### Explicit current availability
+Studio Admin authentication now follows the existing Game Admin check, but Studio Edge Functions have not yet been deployed. Player bet/cancel/cashout are still deliberately disabled, no Studio Bridge game registration exists, and the game must remain OFF. The static frontend build/deploy must pass before the owner is asked to check the published route.
