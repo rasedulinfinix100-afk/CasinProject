@@ -4233,3 +4233,13 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Reduced the continuous CSS rotation rate from one full turn every 0.14 seconds to one full turn every 0.65 seconds so both blades remain visually readable while rotating.
 - [x] Kept the source PNG artwork, body/propeller layer geometry, rotation center, aircraft dimensions, flight movement, trail, crash behavior, and all game/backend logic unchanged.
 - [ ] Await owner confirmation from a fresh mobile screenshot/video after this deployment; do not mark final visual approval complete until then.
+
+
+## Owner reference-plane and smooth-flight correction (2026-12-14)
+
+- [x] Reviewed the owner's original 927×425 transparent PNG and the deployed two-layer reconstruction. The aircraft source artwork itself already contains its upward nose angle; the previous `rotate(-20deg)` visibly over-tilted it away from the reference. Removed that extra rotation and aligned the trail to the PNG's rear-tail tip.
+- [x] Kept the owner-provided red aircraft artwork and the separately rotating front propeller layers; the propeller remains continuously animated.
+- [x] Diagnosed the stop-start movement as the entire large Aviator React tree and SVG being re-rendered on a 16ms timer. Reduced React state sampling to 50ms and moved aircraft position plus both SVG trail paths to a dedicated `requestAnimationFrame` loop in `GameStage`, interpolating from the latest server clock sample for continuous frame-by-frame motion.
+- [x] Kept server round timing as the authoritative clock; the animation interpolates presentation only. Betting, multiplier formula, cashout, crash outcome, trail shape formula, wallet, Bridge, Supabase and database behavior are unchanged.
+- [ ] Owner mobile verification pending: confirm the aircraft silhouette/angle matches the supplied PNG and flight movement no longer stutters. Do not mark visual approval complete before this check.
+- **Restore:** revert the `GameStage.tsx` JSX/RAF additions and tail transform to the previous version; restore the flight timer in `AviatorGame.tsx` to 16ms. The original PNG layers and propeller animation remain separately committed.

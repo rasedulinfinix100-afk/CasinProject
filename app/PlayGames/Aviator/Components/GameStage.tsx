@@ -33,6 +33,11 @@ function flightPoint(progress: number, flightElapsedMs: number) {
 
 export default function GameStage({ phase, multiplier, countdown, countdownProgress, crashAt, flightElapsedMs, minCrashMultiplier = null, roundId = null, virtualSummary = null, virtualAvatars = [] }: Props) {
   const virtualPlayers = Math.max(0, Number(virtualSummary?.players ?? 0));
+  const planeRef = useRef<HTMLDivElement>(null);
+  const flightLineRef = useRef<SVGPathElement>(null);
+  const flightFillRef = useRef<SVGPathElement>(null);
+  const flightSampleRef = useRef({ value: flightElapsedMs, receivedAt: performance.now() });
+  flightSampleRef.current = { value: flightElapsedMs, receivedAt: performance.now() };
   const [countdownPlayers, setCountdownPlayers] = useState(0);
   const countdownProgressRef = useRef(countdownProgress);
   countdownProgressRef.current = countdownProgress;
@@ -56,6 +61,33 @@ export default function GameStage({ phase, multiplier, countdown, countdownProgr
   }, [phase, roundId, virtualPlayers]);
   const stagePlayerCount = phase === 'waiting' ? countdownPlayers : phase === 'flying' ? Math.max(0, Number(virtualSummary?.active ?? 0)) : 0;
   const stageAvatars = virtualAvatars.slice(0, 3);
+  useEffect(() => {
+    if (phase !== 'flying') return;
+    let frame = 0;
+    const update = () => {
+      const now = performance.now();
+      const sample = flightSampleRef.current;
+      const elapsed = sample.value + Math.max(0, now - sample.receivedAt);
+      const progress = Math.max(0, Math.min(1, elapsed / 6200));
+      const point = flightPoint(progress, elapsed);
+      const firstPoint = { x: 12, y: 486 };
+      const dx = point.x - firstPoint.x;
+      const control1 = { x: firstPoint.x + dx * 0.28, y: firstPoint.y };
+      const control2 = { x: firstPoint.x + dx * 0.88, y: point.y };
+      const fmt = (value: number) => Number(value.toFixed(2));
+      const path = `M ${fmt(firstPoint.x)} ${fmt(firstPoint.y)} C ${fmt(control1.x)} ${fmt(control1.y)}, ${fmt(control2.x)} ${fmt(control2.y)}, ${fmt(point.x)} ${fmt(point.y)}`;
+      if (planeRef.current) {
+        planeRef.current.style.left = `${point.x / 10}%`;
+        planeRef.current.style.top = `${point.y / 5}%`;
+      }
+      flightLineRef.current?.setAttribute('d', path);
+      flightFillRef.current?.setAttribute('d', `${path} L ${fmt(point.x)} 500 L ${fmt(firstPoint.x)} 500 Z`);
+      frame = window.requestAnimationFrame(update);
+    };
+    frame = window.requestAnimationFrame(update);
+    return () => window.cancelAnimationFrame(frame);
+  }, [phase]);
+
   const flightProgress = Math.max(0, Math.min(1, flightElapsedMs / 6200));
   const first = { x: 12, y: 486 };
   // Waiting aircraft and first takeoff frame share the exact same tail anchor.
@@ -91,12 +123,12 @@ export default function GameStage({ phase, multiplier, countdown, countdownProgr
               <stop offset="100%" stopColor="#c8102e" stopOpacity=".16"/>
             </linearGradient>
           </defs>
-          <path d={`${trailPath} L ${n(trailEnd.x)} 500 L ${n(first.x)} 500 Z`} fill="url(#flightFill)"/>
-          <path d={trailPath} fill="none" stroke="#ff2945" strokeWidth="3.6" strokeOpacity=".98" strokeLinecap="round" strokeLinejoin="round"/>
+          <path ref={flightFillRef} d={`${trailPath} L ${n(trailEnd.x)} 500 L ${n(first.x)} 500 Z`} fill="url(#flightFill)"/>
+          <path ref={flightLineRef} d={trailPath} fill="none" stroke="#ff2945" strokeWidth="3.6" strokeOpacity=".98" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
 
       </>}
-      <div className={`stage-plane ${phase === 'crashed' ? 'stage-plane-falling' : ''}`} style={{ left: `${last.x / 10}%`, top: `${last.y / 5}%`, transform: 'rotate(-20deg) translate(-2.8%, -63.5%)' }}>
+      <div ref={planeRef} className={`stage-plane ${phase === 'crashed' ? 'stage-plane-falling' : ''}`} style={{ left: `${last.x / 10}%`, top: `${last.y / 5}%`, transform: 'rotate(0deg) translate(-2.8%, -66.5%)' }}>
         <div className="stage-plane-art">
           <img className="stage-plane-body" src={planeBodySrc} alt="Aviator aircraft" draggable="false"/>
           <div className="stage-plane-propeller" aria-hidden="true">

@@ -393,7 +393,7 @@ export default function AviatorGame() {
       const elapsed=flightClock.current.elapsedMs+Math.max(0,performance.now()-flightClock.current.receivedAt);
       setFlightElapsedMs(elapsed);
       setMultiplier(Math.exp(0.085*elapsed/1000));
-    },16);
+    },50);
     return ()=>window.clearInterval(timer);
   },[phase]);
 
