@@ -10,12 +10,12 @@ Deno.serve(async (req: Request) => {
   if (!body || typeof body !== "object" || Array.isArray(body)) return reply({ error: "INVALID_JSON" }, 400);
   const action = String(body.action ?? "");
   if (action === "stream") {
-    const stream = new ReadableStream<Uint8Array>({
+    let cancelled = false;\n    const stream = new ReadableStream<Uint8Array>({
       start(controller) {
         let cancelled = false;
         const encoder = new TextEncoder();
         const send = (value: unknown) => {
-          if (!cancelled) controller.enqueue(encoder.encode("data: " + JSON.stringify(value) + "\\n\\n"));
+          if (!cancelled) controller.enqueue(encoder.encode("data: " + JSON.stringify(value) + "\n\n"));
         };
         const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
         req.signal.addEventListener("abort", () => { cancelled = true; }, { once: true });
@@ -60,7 +60,7 @@ Deno.serve(async (req: Request) => {
           if (!cancelled) controller.close();
         });
       },
-      cancel() {},
+      cancel() { cancelled = true; },
     });
     return new Response(stream, {
       status: 200,
