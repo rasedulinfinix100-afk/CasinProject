@@ -58,6 +58,7 @@ export default function SpribeLoadingScreen({ ready, status, error = false, onRe
       ) : (
         <div className="spribe-loader-connection">
           <p>Connection...</p>
+          {error && <span className="spribe-loader-error">{status}</span>}
           {error && (
             <button className="spribe-loader-retry" type="button" onClick={onRetry}>
               Retry data synchronization
