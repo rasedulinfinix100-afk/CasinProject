@@ -4515,3 +4515,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] After tests, verify Project 1 existing protected functions and Universal Bridge normal session/bet/settlement paths remain operational.
 
 **Deployment status:** Project 1 additive migration and `referral-turnover-processor` v1 are deployed; Project 2 Universal Gaming Bridge v13 is deployed. Source and roadmap are committed to `main`. This is implementation/deployment status only; end-to-end financial behavior remains unverified until the controlled test gate passes.
+
+
+## GitHub Pages build failure — preserved Supabase backups excluded from TypeScript compilation (2026-12-15)
+
+- [x] Investigated failed GitHub Actions Pages run #2202 and retrieved the build log. The Next.js build compiled application code but TypeScript failed on the Deno-only import `npm:@supabase/supabase-js@2` inside `backups/2026-12-15/universal-gaming-bridge-main-before-referral.index.ts`.
+- [x] Confirmed this is a frontend TypeScript include-scope issue; the backup files are not application modules and must remain preserved.
+- [x] Updated only the root `tsconfig.json` exclusion list to add `backups`, leaving all backup contents unchanged.
+- [x] No Supabase Edge Function, SQL, RPC, table, trigger, API, wallet, authentication, referral, deposit, withdrawal, Aviator, Jackpot or game logic was changed or redeployed.
+- [ ] Verify the next GitHub Actions run passes TypeScript/build and completes GitHub Pages deployment. If a different build error appears, diagnose it separately before making any additional changes.
