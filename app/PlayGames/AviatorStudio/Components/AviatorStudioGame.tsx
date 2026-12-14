@@ -286,7 +286,7 @@ export default function AviatorStudioGame() {
           <div className="studio-bet-top">
             <div className="studio-amount-control">
               <button disabled={locked} onClick={() => changeAmount(index, -1)} aria-label="Decrease bet">−</button>
-              <strong>{money(slot.amount)}</strong>
+              <input className="studio-amount-input" type="number" min="1" max="10000" step="0.01" value={slot.amount} disabled={locked} aria-label="Bet amount BDT" onChange={event => updateSlot(index, { amount: Math.max(1, Math.min(10000, Math.round((Number(event.target.value) || 1) * 100) / 100)) })} />
               <button disabled={locked} onClick={() => changeAmount(index, 1)} aria-label="Increase bet">＋</button>
             </div>
             <button
