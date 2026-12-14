@@ -7,7 +7,7 @@ Deno.serve(async (req: Request) => {
   const body = await req.json().catch(() => null);
   if (!body || typeof body !== "object" || Array.isArray(body)) return reply({ error: "INVALID_JSON" }, 400);
   const action = String(body.action ?? "");
-  const permission = action === "update" ? "manage_settings" : "view_operations";
+  const permission = action === "update" ? "manage_settings" : action === "audit" ? "view_audit" : "view_operations";
   const admin = await requireStudioAdmin(req, permission);
   if (!admin) return reply({ error: "STUDIO_ADMIN_PERMISSION_REQUIRED" }, 403);
   if (action === "get") {
