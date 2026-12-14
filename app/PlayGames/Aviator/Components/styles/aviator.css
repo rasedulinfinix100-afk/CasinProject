@@ -2530,3 +2530,7 @@
 .virtual-feed-row .my-bet-multiplier{display:flex;justify-content:center;min-width:0}
 .virtual-feed-row .my-bet-multiplier strong{display:inline-block;padding:3px 4px!important;border-radius:14px;background:#101114!important;font-size:9px!important;line-height:1.1;white-space:nowrap}
 @media(min-width:521px){.virtual-feed-columns,.virtual-feed-row{grid-template-columns:minmax(0,1.5fr) minmax(58px,.8fr) minmax(42px,.42fr) minmax(66px,.8fr)!important}.virtual-feed-row{height:44px!important;min-height:44px!important;max-height:44px!important}}
+
+/* MY BETS: keep player identity clean and align payout to the far-right edge. */
+.my-bet-feed-row>strong:last-child{justify-self:stretch!important;text-align:right!important;padding-right:2px!important;font-variant-numeric:tabular-nums}
+.my-bet-feed-row>.my-bet-multiplier{justify-self:center!important}
