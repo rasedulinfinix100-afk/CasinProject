@@ -62,6 +62,38 @@ async function createRound() {
   return data;
 }
 
+async function settleWinCredit(bet: any) {
+  if (!bet.bridge_session_id || !bet.debit_bridge_operation_id || Number(bet.payout_bdt) <= 0) return false;
+  const session = await loadStudioBridgeSession(bet.player_user_id);
+  if (!session || session.sessionId !== bet.bridge_session_id) return false;
+  const idempotencyKey = "studio-win-" + bet.id;
+  const payload = {
+    idempotency_key: idempotencyKey,
+    external_event_id: "aviator-studio-win:" + bet.id,
+    amount: Number(bet.payout_bdt).toFixed(2),
+    related_operation_id: bet.debit_bridge_operation_id,
+  };
+  let operation = await studioBridgeRequest(session.sessionToken, "operation_status", { idempotency_key: idempotencyKey });
+  if (!operation.ok && operation.status === 404) {
+    operation = await studioBridgeRequest(session.sessionToken, "settlement_credit", payload);
+  } else if (operation.ok && operation.data?.operation?.status !== "succeeded") {
+    operation = await studioBridgeRequest(session.sessionToken, "settlement_credit", payload);
+  }
+  const op = operation.data?.operation ?? operation.data;
+  const operationId = op?.operation_id ?? op?.id;
+  if (operationId) {
+    await db.from("aviator_studio_bets").update({
+      settlement_bridge_operation_id: operationId, updated_at: new Date().toISOString(),
+    }).eq("id", bet.id).eq("status", "settlement_pending");
+  }
+  if (!operation.ok || op?.status !== "succeeded") return false;
+  const { data: paid, error } = await db.from("aviator_studio_bets").update({
+    status: "cashed_out", settlement_bridge_operation_id: operationId,
+    settled_at: new Date().toISOString(), updated_at: new Date().toISOString(),
+  }).eq("id", bet.id).eq("status", "settlement_pending").select("id").maybeSingle();
+  return !error && Boolean(paid);
+}
+
 async function advanceRound(round: any) {
   const now = Date.now();
   if (round.phase === "BETTING_OPEN" && now >= Date.parse(round.betting_closes_at)) {
@@ -91,46 +123,36 @@ async function advanceRound(round: any) {
       if (data) round = data;
     }
   }
+  if (round.phase === "RUNNING" && round.started_at) {
+    const elapsed = Math.max(0, Date.now() - Date.parse(round.started_at));
+    const liveMultiplier = Math.floor(Math.exp(curveRate * elapsed) * 100) / 100;
+    const { data: autoBets, error: autoError } = await db.from("aviator_studio_bets")
+      .select("id,player_user_id,bridge_session_id,debit_bridge_operation_id,stake_bdt,auto_cashout_multiplier,payout_bdt,status")
+      .eq("round_id", round.id).eq("status", "accepted")
+      .not("auto_cashout_multiplier", "is", null).limit(100);
+    if (autoError) throw new Error("STUDIO_AUTO_CASHOUT_LOOKUP_FAILED");
+    for (const candidate of autoBets ?? []) {
+      const target = Number(candidate.auto_cashout_multiplier);
+      if (!Number.isFinite(target) || target < 1.01 || liveMultiplier < target) continue;
+      const { data: claim, error: claimError } = await db.rpc("aviator_studio_claim_cashout", {
+        p_player_user_id: candidate.player_user_id,
+        p_bet_id: candidate.id,
+        p_target_multiplier: target,
+      });
+      if (claimError || !claim?.ok || claim.bet?.status !== "settlement_pending") continue;
+      await settleWinCredit(claim.bet);
+    }
+  }
+
   if (round.phase === "CRASHED") {
-    // Recover already-claimed cashout credits with their original Bridge
-    // session and deterministic idempotency key before finalizing the round.
+    // Recover all previously claimed Win Credits with their original Bridge session.
     const { data: pendingWins, error: pendingError } = await db.from("aviator_studio_bets")
       .select("id,player_user_id,bridge_session_id,debit_bridge_operation_id,payout_bdt")
       .eq("round_id", round.id).eq("status", "settlement_pending")
       .not("settlement_claimed_at", "is", null).limit(100);
     if (pendingError) throw new Error("STUDIO_PENDING_WIN_LOOKUP_FAILED");
     for (const bet of pendingWins ?? []) {
-      if (!bet.bridge_session_id || !bet.debit_bridge_operation_id || Number(bet.payout_bdt) <= 0) continue;
-      const session = await loadStudioBridgeSession(bet.player_user_id);
-      if (!session || session.sessionId !== bet.bridge_session_id) continue;
-      const idempotencyKey = "studio-win-" + bet.id;
-      const payload = {
-        idempotency_key: idempotencyKey,
-        external_event_id: "aviator-studio-win:" + bet.id,
-        amount: Number(bet.payout_bdt).toFixed(2),
-        related_operation_id: bet.debit_bridge_operation_id,
-      };
-      let operation = await studioBridgeRequest(session.sessionToken, "operation_status", {
-        idempotency_key: idempotencyKey,
-      });
-      if (!operation.ok && operation.status === 404) {
-        operation = await studioBridgeRequest(session.sessionToken, "settlement_credit", payload);
-      } else if (operation.ok && operation.data?.operation?.status !== "succeeded") {
-        operation = await studioBridgeRequest(session.sessionToken, "settlement_credit", payload);
-      }
-      const op = operation.data?.operation ?? operation.data;
-      const operationId = op?.operation_id ?? op?.id;
-      if (operationId) {
-        await db.from("aviator_studio_bets").update({
-          settlement_bridge_operation_id: operationId, updated_at: new Date().toISOString(),
-        }).eq("id", bet.id).eq("status", "settlement_pending");
-      }
-      if (operation.ok && op?.status === "succeeded") {
-        await db.from("aviator_studio_bets").update({
-          status: "cashed_out", settlement_bridge_operation_id: operationId,
-          settled_at: new Date().toISOString(), updated_at: new Date().toISOString(),
-        }).eq("id", bet.id).eq("status", "settlement_pending");
-      }
+      await settleWinCredit(bet);
     }
     const { data: settlement, error: settleError } = await db.rpc(
       "aviator_studio_settle_crashed_round", { p_round_id: round.id },
