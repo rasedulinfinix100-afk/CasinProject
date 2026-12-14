@@ -4356,3 +4356,13 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Source changes are limited to `app/PlayGames/Aviator/Components/GameStage.tsx` (waiting-phase presentation only) and appended countdown-specific rules in `app/PlayGames/Aviator/Components/styles/aviator.css`.
 - [x] No countdown timing, round state, flight animation, betting, cashout, wallet, API, Bridge, Supabase, database, SQL, Project 1 or Project 2 logic was changed.
 - [ ] Verify GitHub Actions build/deployment and owner mobile visual approval.
+
+
+## Aviator countdown partner layout refinement (2026-12-14)
+
+- [x] Removed the separate `OFFICIAL PARTNERS` caption from the waiting/countdown presentation.
+- [x] Kept the Aviator partner artwork centered above the countdown progress bar.
+- [x] Moved the owner-provided `ufc-logo.png` to a centered position directly below the progress bar.
+- [x] Reduced the progress bar width for compact mobile presentation; retained the existing server-driven `countdownProgress` width calculation and timing.
+- [x] Changes remain limited to the waiting-phase presentation in `GameStage.tsx` and countdown-only CSS in `aviator.css`; no round, betting, cashout, wallet, API, Bridge, Supabase, database or financial logic changed.
+- [ ] Verify GitHub Actions build/deployment and owner mobile visual approval.
