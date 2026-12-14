@@ -16,12 +16,12 @@ type Bet = {
   stake_bdt: number; status: string; auto_cashout_multiplier?: number | null;
   cashout_multiplier?: number | null; payout_bdt?: number | null; created_at: string; settled_at?: string | null;
 };
-type Slot = { amount: number; autoplay: boolean; autoCashout: boolean; target: number };
+type Slot = { amount: number; autoplay: boolean; autoCashout: boolean; target: number; autoRoundsPlayed: number };
 type Modal = "rules" | "limits" | "bets" | "free" | "fairness" | null;
 const quickAmounts = [200, 500, 1000, 2000];
 const initialSlots: Slot[] = [
-  { amount: 150, autoplay: false, autoCashout: false, target: 2 },
-  { amount: 150, autoplay: false, autoCashout: false, target: 2 },
+  { amount: 150, autoplay: false, autoCashout: false, target: 2, autoRoundsPlayed: 0 },
+  { amount: 150, autoplay: false, autoCashout: false, target: 2, autoRoundsPlayed: 0 },
 ];
 const activeStatuses = new Set(["pending_debit", "accepted", "cancel_pending", "settlement_pending"]);
 const money = (value: number | null | undefined) =>
@@ -146,10 +146,16 @@ export default function AviatorStudioGame() {
     } else {
       requestIds.current.delete(key);
       setNotice("BET ACCEPTED · " + money(Number(result.data?.bet?.stake_bdt ?? slot.amount)) + " BDT");
+      if (automatic) {
+        const played = slot.autoRoundsPlayed + 1;
+        const maximum = Math.max(1, Number(config?.max_autoplay_rounds ?? 20));
+        updateSlot(index, { autoRoundsPlayed: played, autoplay: played < maximum });
+        if (played >= maximum) setNotice("AUTO BET STOPPED · MAXIMUM " + maximum + " ROUNDS REACHED");
+      }
     }
     await Promise.all([refresh(), refreshBalance()]);
     setPendingSlot(null);
-  }, [round, available, pendingSlot, myBets, slots, refresh, refreshBalance]);
+  }, [round, available, pendingSlot, myBets, slots, config, refresh, refreshBalance]);
 
   const cancelBet = useCallback(async (bet: Bet, index: number) => {
     if (pendingSlot !== null) return;
@@ -230,6 +236,14 @@ export default function AviatorStudioGame() {
     return true;
   };
 
+  const roundCountdown = round?.phase === "BETTING_OPEN"
+    ? Math.max(0, Math.ceil((Date.parse(round.betting_closes_at) - Date.now()) / 1000))
+    : round?.phase === "BETTING_LOCKED" && round.started_at
+      ? Math.max(0, Math.ceil((Date.parse(round.started_at) - Date.now()) / 1000))
+      : null;
+  const phaseLabel = round?.phase === "BETTING_OPEN" ? "BETTING OPEN · " + roundCountdown + "s"
+    : round?.phase === "BETTING_LOCKED" ? "ROUND STARTING"
+    : round?.phase ?? (loading ? "CONNECTING" : "WAITING");
   const currentBounds = round
     ? `${Number(round.min_crash_multiplier).toFixed(2)}x – ${Number(round.max_crash_multiplier).toFixed(2)}x`
     : `${Number(config?.min_crash_multiplier ?? 1).toFixed(2)}x – ${Number(config?.max_crash_multiplier ?? 1000).toFixed(2)}x`;
@@ -242,12 +256,12 @@ export default function AviatorStudioGame() {
     </header>
     <div className="studio-history-strip">
       <span>ROUND {round?.round_no ?? "—"}</span>
-      <span>{round?.phase ?? (loading ? "CONNECTING" : "WAITING")}</span>
+      <span>{phaseLabel}</span>
       <span>{round?.proof_status === "verified" ? "FAIRNESS VERIFIED" : "PROVABLY FAIR"}</span>
     </div>
     <section className="studio-stage">
       <div className="studio-stars" />
-      <div className="studio-stage-status">{loading ? "CONNECTING" : round?.phase ?? "WAITING"}</div>
+      <div className="studio-stage-status">{loading ? "CONNECTING" : phaseLabel}</div>
       <div className="studio-multiplier">
         {multiplier != null ? formatMultiplier(multiplier) :
           round?.phase === "CRASHED" || round?.phase === "SETTLED" ? formatMultiplier(round.crash_multiplier) : "1.00x"}
@@ -290,12 +304,12 @@ export default function AviatorStudioGame() {
           )}</div>
           <div className="studio-auto-row">
             <button disabled={locked} className={slot.autoplay ? "active" : ""}
-              onClick={() => updateSlot(index, { autoplay: !slot.autoplay })}>◉ Autoplay {slot.autoplay ? "ON" : "OFF"}</button>
+              onClick={() => updateSlot(index, { autoplay: !slot.autoplay, autoRoundsPlayed: slot.autoplay ? slot.autoRoundsPlayed : 0 })}>◉ Autoplay {slot.autoplay ? "ON" : "OFF"}</button>
             <button disabled={locked} className={slot.autoCashout ? "active" : ""}
               onClick={() => updateSlot(index, { autoCashout: !slot.autoCashout })}>Auto Cash Out {slot.autoCashout ? slot.target.toFixed(2) + "x" : "OFF"}</button>
           </div>
-          {slot.autoCashout && <label className="studio-target">Target multiplier
-            <input type="number" min="1.01" max="1000" step="0.01" value={slot.target}
+          {slot.autoplay && <div className="studio-auto-progress">AUTO BET {slot.autoRoundsPlayed} / {Number(config?.max_autoplay_rounds ?? 20)} ROUNDS</div>}\n          {slot.autoCashout && <label className="studio-target">Target multiplier
+            <input type="number" min="1.01" max={Number(config?.max_auto_cashout_multiplier ?? 1000)} step="0.01" value={slot.target}
               disabled={locked}
               onChange={event => updateSlot(index, { target: Math.max(1.01, Math.min(1000, Number(event.target.value) || 1.01)) })} />
           </label>}
