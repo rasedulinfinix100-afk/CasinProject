@@ -24,7 +24,7 @@ Deno.serve(async (req: Request) => {
       const { data: terminal } = await db.from("aviator_studio_rounds").select("crash_multiplier").eq("id",round.id).single();
       publicRound = { ...round, crash_multiplier: terminal?.crash_multiplier ?? null };
     }
-    const { data: config } = await db.from("aviator_studio_config").select("game_enabled,maintenance_mode,emergency_stop,min_bet_bdt,max_bet_bdt,maximum_gross_payout_bdt,min_crash_multiplier,max_crash_multiplier,betting_duration_ms,intermission_duration_ms").eq("id",1).single();
+    const { data: config } = await db.from("aviator_studio_config").select("game_enabled,maintenance_mode,emergency_stop,min_bet_bdt,max_bet_bdt,maximum_gross_payout_bdt,min_crash_multiplier,max_crash_multiplier,betting_duration_ms,intermission_duration_ms,max_autoplay_rounds,max_auto_cashout_multiplier").eq("id",1).single();
     const { data: myBets, error: myBetsError } = round
       ? await db.from("aviator_studio_bets")
           .select("id,round_id,round_no,slot_no,client_request_id,stake_bdt,status,auto_cashout_multiplier,cashout_multiplier,payout_bdt,created_at,settled_at")
@@ -62,6 +62,14 @@ Deno.serve(async (req: Request) => {
         !Number.isFinite(stake) || stake <= 0 || Math.round(stake*100)!==stake*100 ||
         (autoCashout!==null && (!Number.isFinite(autoCashout)||autoCashout<1.01||autoCashout>1000))) {
       return reply({error:"INVALID_BET_REQUEST"},400);
+    }
+    if (autoCashout !== null) {
+      const { data: autoConfig, error: autoConfigError } = await db.from("aviator_studio_config")
+        .select("max_auto_cashout_multiplier").eq("id", 1).single();
+      if (autoConfigError || !autoConfig) return reply({ error: "STUDIO_CONFIG_UNAVAILABLE" }, 503);
+      if (autoCashout > Number(autoConfig.max_auto_cashout_multiplier ?? 1000)) {
+        return reply({ error: "AUTO_CASHOUT_LIMIT_EXCEEDED" }, 400);
+      }
     }
     let session: {sessionId:string;sessionToken:string};
     try { session = await ensureStudioBridgeSession(user.id,user.token); }
