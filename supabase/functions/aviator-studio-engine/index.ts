@@ -1,0 +1,129 @@
+import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import { db, reply, corsHeaders, randomHex, sha256, encryptServerSeed, boundedMultiplier } from "../_shared/aviator-studio.ts";
+
+const curveRate = 0.00006;
+const engineSecret = Deno.env.get("AVIATOR_STUDIO_ENGINE_SECRET") ?? "";
+
+async function safeRound(round: any) {
+  return {
+    id: round.id, round_no: round.round_no, phase: round.phase,
+    betting_opens_at: round.betting_opens_at, betting_closes_at: round.betting_closes_at,
+    started_at: round.started_at, crashed_at: round.crashed_at, settled_at: round.settled_at,
+    server_seed_hash: round.server_seed_hash, algorithm_version: round.algorithm_version,
+    min_crash_multiplier: round.min_crash_multiplier, max_crash_multiplier: round.max_crash_multiplier,
+    crash_multiplier: round.phase === "CRASHED" || round.phase === "SETTLED" ? round.crash_multiplier : null,
+    proof_status: round.proof_status,
+  };
+}
+
+async function createRound() {
+  const { data: config, error: configError } = await db.from("aviator_studio_config")
+    .select("*").eq("id", 1).single();
+  if (configError || !config) throw new Error("STUDIO_CONFIG_UNAVAILABLE");
+  if (!config.game_enabled || config.maintenance_mode || config.emergency_stop) return null;
+  const seed = randomHex(32);
+  const encrypted = await encryptServerSeed(seed);
+  const clientSeed = randomHex(16);
+  const nonceBytes = crypto.getRandomValues(new Uint32Array(1));
+  const nonce = nonceBytes[0];
+  const minimum = Number(config.min_crash_multiplier ?? 1);
+  const maximum = Number(config.max_crash_multiplier ?? 1000);
+  const roundId = crypto.randomUUID();
+  const crash = await boundedMultiplier(seed, roundId, clientSeed, nonce, minimum, maximum);
+  const now = new Date();
+  const closes = new Date(now.getTime() + Number(config.betting_duration_ms));
+  const { data, error } = await db.from("aviator_studio_rounds").insert({
+    id: roundId, phase: "BETTING_OPEN", betting_opens_at: now.toISOString(),
+    betting_closes_at: closes.toISOString(), server_seed_ciphertext: encrypted.ciphertext,
+    server_seed_iv: encrypted.iv, server_seed_hash: await sha256(seed), client_seed: clientSeed,
+    nonce, crash_multiplier: crash, min_crash_multiplier: minimum, max_crash_multiplier: maximum,
+    algorithm_version: "aviator-studio-bounded-v1", distribution_mode: "uniform_bounded_v1",
+    config_snapshot: {
+      min_bet_bdt: config.min_bet_bdt, max_bet_bdt: config.max_bet_bdt,
+      maximum_gross_payout_bdt: config.maximum_gross_payout_bdt,
+      min_crash_multiplier: config.min_crash_multiplier,
+      max_crash_multiplier: config.max_crash_multiplier,
+      effective_min_crash_multiplier: minimum, effective_max_crash_multiplier: maximum,
+      distribution_mode: "uniform_bounded_v1", house_edge: null, rtp_target: null,
+      revision: config.revision,
+    },
+  }).select("*").single();
+  if (error || !data) {
+    const { data: active } = await db.from("aviator_studio_rounds").select("*")
+      .in("phase", ["BETTING_OPEN","BETTING_LOCKED","RUNNING","CRASHED"])
+      .order("round_no", { ascending: false }).limit(1).maybeSingle();
+    if (active) return active;
+    throw new Error("STUDIO_ROUND_CREATE_FAILED");
+  }
+  return data;
+}
+
+async function advanceRound(round: any) {
+  const now = Date.now();
+  if (round.phase === "BETTING_OPEN" && now >= Date.parse(round.betting_closes_at)) {
+    const { data, error } = await db.from("aviator_studio_rounds")
+      .update({ phase: "BETTING_LOCKED", updated_at: new Date().toISOString() })
+      .eq("id", round.id).eq("phase", "BETTING_OPEN").select("*").maybeSingle();
+    if (error) throw new Error("STUDIO_LOCK_FAILED");
+    if (data) round = data;
+  }
+  if (round.phase === "BETTING_LOCKED") {
+    const { data, error } = await db.from("aviator_studio_rounds")
+      .update({ phase: "RUNNING", started_at: new Date().toISOString(), updated_at: new Date().toISOString() })
+      .eq("id", round.id).eq("phase", "BETTING_LOCKED").select("*").maybeSingle();
+    if (error) throw new Error("STUDIO_START_FAILED");
+    if (data) round = data;
+  }
+  if (round.phase === "RUNNING" && round.started_at) {
+    const elapsed = Math.max(0, now - Date.parse(round.started_at));
+    const duration = Math.log(Number(round.crash_multiplier)) / curveRate;
+    if (elapsed >= duration) {
+      const stamp = new Date().toISOString();
+      const { data, error } = await db.from("aviator_studio_rounds")
+        .update({ phase: "CRASHED", crashed_at: stamp, updated_at: stamp })
+        .eq("id", round.id).eq("phase", "RUNNING").select("*").maybeSingle();
+      if (error) throw new Error("STUDIO_CRASH_TRANSITION_FAILED");
+      if (data) round = data;
+    }
+  }
+  if (round.phase === "CRASHED") {
+    const { count, error } = await db.from("aviator_studio_bets")
+      .select("id", { count: "exact", head: true }).eq("round_id", round.id)
+      .in("status", ["accepted","settlement_pending","cancel_pending","pending_debit"]);
+    if (error) throw new Error("STUDIO_SETTLEMENT_CHECK_FAILED");
+    if ((count ?? 0) === 0) {
+      const { data, error: settleError } = await db.from("aviator_studio_rounds")
+        .update({ phase: "SETTLED", settled_at: new Date().toISOString(), proof_status: "revealed", updated_at: new Date().toISOString() })
+        .eq("id", round.id).eq("phase", "CRASHED").select("*").maybeSingle();
+      if (settleError) throw new Error("STUDIO_EMPTY_ROUND_SETTLE_FAILED");
+      if (data) round = data;
+    }
+  }
+  return round;
+}
+
+Deno.serve(async (req: Request) => {
+  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });
+  if (req.method !== "POST") return reply({ error: "METHOD_NOT_ALLOWED" }, 405);
+  if (!Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")) return reply({ error: "FUNCTION_CONFIGURATION_UNAVAILABLE" }, 503);
+  const body = await req.json().catch(() => null);
+  if (!body || typeof body !== "object" || Array.isArray(body)) return reply({ error: "INVALID_JSON" }, 400);
+  const action = String(body.action ?? "state");
+  if (action === "tick" && (!engineSecret || req.headers.get("x-studio-engine-key") !== engineSecret))
+    return reply({ error: "ENGINE_AUTH_REQUIRED" }, 403);
+  try {
+    let { data: round, error } = await db.from("aviator_studio_rounds").select("*")
+      .in("phase", ["BETTING_OPEN","BETTING_LOCKED","RUNNING","CRASHED"])
+      .order("round_no", { ascending: false }).limit(1).maybeSingle();
+    if (error) throw new Error("STUDIO_ROUND_LOOKUP_FAILED");
+    if (!round && action === "tick") round = await createRound();
+    if (round && action === "tick") round = await advanceRound(round);
+    if (!round) return reply({ round: null, availability: "disabled" });
+    const elapsed = round.started_at ? Math.max(0, Date.now() - Date.parse(round.started_at)) : 0;
+    const liveMultiplier = round.phase === "RUNNING"
+      ? Math.floor(Math.exp(curveRate * elapsed) * 100) / 100 : 1;
+    return reply({ round: await safeRound(round), live_multiplier: liveMultiplier });
+  } catch (error) {
+    return reply({ error: error instanceof Error ? error.message : "STUDIO_ENGINE_ERROR" }, 503);
+  }
+});
