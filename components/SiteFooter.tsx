@@ -77,24 +77,48 @@ export default function SiteFooter(){
       html[data-theme-scope="player"] .bottom-nav-item.active svg {
         color: #F5F7FC !important;
       }
+      /* Let the Aviator preview rise above the footer's top border. */
+      html[data-theme-scope="player"] .bottom-nav {
+        overflow: visible;
+        isolation: isolate;
+      }
       html[data-theme-scope="player"] .aviator-footer-item {
+        position: relative;
+        z-index: 2;
         gap: 2px;
-        justify-content: center;
-        overflow: hidden;
+        justify-content: flex-end;
+        overflow: visible;
+        padding-top: 0;
       }
       html[data-theme-scope="player"] .aviator-footer-video {
         display: block;
-        width: 43px;
-        height: 43px;
-        max-width: 100%;
-        object-fit: contain;
-        border-radius: 9px;
-        background: #29364B;
+        position: absolute;
+        z-index: 3;
+        left: 50%;
+        bottom: 28px;
+        transform: translateX(-50%);
+        width: clamp(112px, 25vw, 180px);
+        height: clamp(112px, 25vw, 180px);
+        max-width: none;
+        object-fit: cover;
+        border: 4px solid #29364B;
+        border-radius: 12px;
+        background: #080D18;
+        box-shadow: 0 5px 16px rgba(0, 0, 0, .42);
         pointer-events: none;
       }
       html[data-theme-scope="player"] .aviator-footer-item span {
-        font-size: 9px;
+        position: relative;
+        z-index: 4;
+        font-size: 10px;
         line-height: 1.1;
+        margin-bottom: 1px;
+      }
+      @media (max-width: 380px) {
+        html[data-theme-scope="player"] .aviator-footer-video {
+          width: 112px;
+          height: 112px;
+        }
       }
       html[data-theme-scope="player"] .bottom-nav-item:focus-visible {
         outline: 2px solid #64748B !important;
