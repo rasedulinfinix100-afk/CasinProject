@@ -95,10 +95,10 @@ export default function SiteFooter(){
         position: absolute;
         z-index: 3;
         left: 50%;
-        bottom: 28px;
+        bottom: 22px;
         transform: translateX(-50%);
-        width: clamp(112px, 25vw, 180px);
-        height: clamp(112px, 25vw, 180px);
+        width: clamp(96px, 25vw, 180px);
+        height: clamp(96px, 25vw, 180px);
         max-width: none;
         object-fit: cover;
         border: 4px solid #29364B;
@@ -116,8 +116,8 @@ export default function SiteFooter(){
       }
       @media (max-width: 380px) {
         html[data-theme-scope="player"] .aviator-footer-video {
-          width: 112px;
-          height: 112px;
+          width: 96px;
+          height: 96px;
         }
       }
       html[data-theme-scope="player"] .bottom-nav-item:focus-visible {
