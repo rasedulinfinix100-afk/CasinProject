@@ -1,4 +1,4 @@
-import { boundedMultiplier } from "./aviator-studio.ts";
+import { boundedMultiplier } from "./aviator-studio-fairness-core.ts";
 
 Deno.test("Aviator Studio bounded HMAC deterministic vector", async () => {
   const actual = await boundedMultiplier(
