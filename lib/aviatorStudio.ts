@@ -19,3 +19,21 @@ export async function aviatorStudioRequest(functionName: string, body: Record<st
     return { data: null, error: { message: "Aviator Studio server is unavailable." } };
   }
 }
+
+export async function aviatorStudioStream(signal: AbortSignal) {
+  const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+  const token = sessionData.session?.access_token;
+  if (sessionError || !token) throw new Error("Please sign in to continue.");
+  const response = await fetch(`${GAMING_URL}/functions/v1/aviator-studio-player-api`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", apikey: GAMING_ANON_KEY, Authorization: "Bearer " + token },
+    cache: "no-store",
+    body: JSON.stringify({ action: "stream" }),
+    signal,
+  });
+  if (!response.ok || !response.body) {
+    const payload = await response.json().catch(() => ({}));
+    throw new Error(payload?.error || "Aviator Studio live connection failed.");
+  }
+  return response;
+}
