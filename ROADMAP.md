@@ -4473,3 +4473,21 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Keep this as a frontend-only integration. No Supabase SQL, RPC, Edge Function, database table, trigger, wallet, withdrawal or game-settlement logic changed. This does not implement or claim the pending trusted game-settlement integration; Promo progress still depends on that integration being completed separately.
 - [ ] Verify the live Android page loads Promo Bonus status and displays combined totals, chronological ordering and serial continuity after deployment.
 
+
+## Home Page Banner Management — 2026-12-15
+
+- [x] Owner explicitly authorized implementation of multiple homepage banners, Admin Panel management, HTTPS image URLs, and local `public/images/` paths, with the strict requirement that existing functions and financial/game logic remain unchanged.
+- [x] Read the current master roadmap and inspected the Landing Page, Admin Sidebar, Admin Shell, Project 2 table/RLS inventory, existing Project 2 Edge Function inventory, and the existing Project 2 Game Admin authorization implementation before changes.
+- [x] Confirmed Project 2 is `tvmzoquucfxtqddmftid`; existing public tables had RLS enabled. No Storage bucket existed and no bucket was created.
+- [x] Created only the new Project 2 table `public.home_banners`; RLS is enabled, direct `anon`/`authenticated` table privileges are revoked, and the new Edge Function uses the Project 2 service role for data access.
+- [x] Added `supabase/migrations/20261215120000_create_home_banners.sql` to document the additive schema.
+- [x] Deployed a new isolated Project 2 Edge Function `home-banner-api` (version 1). It provides public listing and authenticated Admin list/create/update/delete/status/reorder actions. Admin authorization validates the Project 1 Auth session and the existing Project 2 `game_admins` registry with the `manage_settings` permission; no existing authorization function was edited.
+- [x] Added `lib/homeBannerApi.ts`, `components/HomeBanner.tsx`, and its stylesheet. The homepage now renders a multiple-banner carousel with automatic rotation and selectable indicators.
+- [x] Added the separate Admin route `/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Banner-Management/` and its management component/styles. Admin can add multiple banners, choose HTTPS URL or local image path, preview, set alt text/click destination, schedule start/end, enable/disable, edit/delete, and reorder.
+- [x] Local image paths are restricted to `/images/` with supported image extensions (JPG/JPEG/PNG/WEBP/GIF/AVIF); external image URLs must use HTTPS. Internal click destinations may use site-relative paths; external click destinations must use HTTPS.
+- [x] No Storage bucket, analytics table, event log, or additional audit-log table was created. No intentional banner impression/click logging or recurring polling was added.
+- [x] No existing Project 1 SQL/table/function, Project 2 existing Edge Function, wallet/ledger, game settlement, Aviator, Jackpot A, referral, promo, deposit, withdrawal, authentication or profile logic was modified or redeployed.
+- [ ] Verify the new Edge Function with a live public-list request and authenticated Admin CRUD/reorder requests.
+- [ ] Verify GitHub Actions static build and GitHub Pages deployment; test the homepage and Admin route on Android/mobile and desktop.
+- [ ] Owner to place desired local image files under `public/images/` and enter their exact `/images/filename.ext` paths in Banner Management; verify each chosen file exists in the deployed static site.
+
