@@ -5,6 +5,15 @@ import { PROFILE_AVATARS, getProfileAvatarUrl } from '../../../../lib/profileAva
 
 type BetRow = {id:string;round_no:number;slot_no:number;stake_bdt:number|string;status:string;cashout_multiplier:number|string|null;payout_bdt:number|string;};
 type PublicBet = BetRow & {player_label:string;avatar:string};
+
+function formatVirtualPlayerLabel(label: string) {
+  const clean = String(label ?? '').replace(/^VIRTUAL\\s+/i, '');
+  const match = clean.match(/^(GiD)(\\d+)$/i);
+  if (!match) return clean;
+  const digits = match[2];
+  if (digits.length <= 4) return match[1] + digits;
+  return match[1] + digits.slice(0, 2) + '***' + digits.slice(-2);
+}
 type Props = {phase:string;multiplier:number;countdownProgress?:number;myItems?:BetRow[];avatar?:string|null;playerId?:string|null;roundId?:string|null;allItems?:PublicBet[];summary?:any;virtualItems?:PublicBet[];virtualSummary?:any};
 
 export default function BetsFeed({phase,multiplier,countdownProgress=0,myItems=[],avatar=null,playerId=null,roundId=null,allItems=[],summary=null,virtualItems=[],virtualSummary=null}:Props) {
@@ -96,7 +105,7 @@ export default function BetsFeed({phase,multiplier,countdownProgress=0,myItems=[
       const mv=bet.cashout_multiplier==null?null:Number(bet.cashout_multiplier);
       const mc=mv===null?'':mv<2?'is-low':mv<10?'is-medium':'is-high';
       return <div className={`feed-row my-bet-feed-row virtual-feed-row ${cashedOut?'is-cashed-out':'is-not-cashed-out'}`} key={bet.id}>
-        <span className="feed-player"><i className="my-bet-avatar"><img src={getProfileAvatarUrl(bet.avatar)} alt="" loading="lazy" /></i><span>{bet.player_label} · #{bet.round_no}</span></span>
+        <span className="feed-player"><i className="my-bet-avatar"><img src={getProfileAvatarUrl(bet.avatar)} alt="" loading="lazy" /></i><span>{formatVirtualPlayerLabel(bet.player_label)} · #{bet.round_no}</span></span>
         <b>{Number(bet.stake_bdt).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</b>
         <span className="my-bet-multiplier">{mv===null?'—':<strong className={mc}>{mv.toFixed(2)}x</strong>}</span>
         <strong className={cashedOut?'feed-win':''}>{bet.status==='lost'?'0':Number(bet.payout_bdt)>0?Number(bet.payout_bdt).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—'}</strong>
