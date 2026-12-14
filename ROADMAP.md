@@ -4594,7 +4594,7 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Define the independent Studio round lifecycle: BETTING_OPEN, BETTING_LOCKED, RUNNING, CRASHED, SETTLED.
 - [x] Define two independent betting slots, default BDT 150 stake, quick amounts 200/500/1,000/2,000, minimum BDT 1, maximum BDT 10,000, maximum gross payout BDT 1,000,000.
 - [x] Define bet acceptance, cancellation cutoff, manual/automatic cashout, autoplay stop conditions, duplicate-request idempotency and disconnect behavior.
-- [x] Define the server-authoritative multiplier presentation and a proposed deterministic HMAC-SHA256 crash-result algorithm with a fixed initial 1% house edge; require algorithm test vectors and independent fairness verification before real-money enablement.
+- [x] Define server-authoritative bounded crash results using a verifiable HMAC-SHA256 uniform-range algorithm; owner explicitly rejected house edge/RTP targeting.
 - [x] Define Admin Control sections: registration/safety, game switches, limits, round timing, autoplay safety, live operations, recent bets/rounds, Studio Admin roles/permissions and audit.
 - [x] Define five independent Studio Edge Functions: engine, player API, admin control, admin access and fairness. History/recovery are kept inside these boundaries unless implementation evidence justifies more functions.
 - [x] Define five Studio-owned comprehensive tables: `aviator_studio_config`, `aviator_studio_rounds`, `aviator_studio_bets`, `aviator_studio_admins`, `aviator_studio_admin_audit`.
@@ -4602,20 +4602,31 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Define RLS, idempotency, constraints, bounded indexes, immutable per-round config snapshots, server-only secret storage and Studio-prefixed atomic routines as design requirements.
 - [x] Explicitly exclude Admin-forced crash multipliers, hidden result exposure, fabricated activity and Free Bets until a genuine promo-credit policy is approved.
 - [x] Update and verify the detailed Aviator Studio roadmap on `main`.
-- [ ] Owner confirmation of the proposed default betting limits, 8-second betting window, 2-second intermission and fixed 1% initial house edge before implementation.
+- [ ] Owner confirmation of the proposed default betting limits, 8-second betting window, 2-second intermission and default crash bounds before implementation.
 - [ ] Separate explicit authorization for Studio SQL migration, Edge Function creation/deployment, Bridge game registration/scopes and frontend/Admin implementation.
 - [ ] Complete security, fairness test vectors, concurrency, idempotency, recovery, responsive UI and safe test-wallet E2E before enabling production play.
 
 **Implementation boundary:** This is a completed design/specification update only. No SQL, tables, RPCs, Edge Functions, Bridge settings, secrets, wallet logic, frontend files or deployments were changed.
 
-- [x] Specify the initial Studio crash algorithm deterministically: HMAC-SHA256 over round ID and nonce, first 52 digest bits, explicit 1% instant-crash rule, fixed payout distribution formula, post-settlement seed reveal and boundary test vectors.
+- [x] Specify the bounded uniform HMAC-SHA256 result algorithm with unbiased rejection sampling, post-settlement seed reveal and boundary test vectors; no house-edge adjustment.
 
 
 ## Aviator Studio — owner-confirmed Admin crash bounds and public disclosure (2026-12-15)
 
-- [x] Owner confirmed crash outcomes are server-side and baseline house edge is 1%.
+- [x] Owner confirmed crash outcomes are server-side and rejected the 1% house-edge model.
 - [x] Owner confirmed Admin-configured Minimum/Maximum Crash Multiplier must be disclosed to players in Rules/Fairness.
 - [x] Record optional minimum-only, maximum-only or combined crash bounds, applying only to future rounds and snapshotting the settings before betting opens.
 - [x] Require the server to generate/enforce the result; Admin may set bounds but cannot choose exact outcomes or edit live rounds.
-- [x] Record mathematical compatibility restriction: minimum crash floor above 1.00x cannot preserve a guaranteed 1% house edge. Baseline 1% mode must reject minimum above 1.00x; any alternative RTP mode requires explicit owner decision and player disclosure.
-- [ ] Confirm whether a minimum above 1.00x may be enabled only by switching to a separately disclosed non-1% RTP mode, before implementation.
+- [x] Remove house-edge/RTP guarantees; allow disclosed Admin minimum/maximum bounds within the server's validated multiplier range.
+- [x] Owner rejected house edge; minimum above 1.00x is allowed within the configured maximum.
+
+
+## Aviator Studio — house edge rejected and Phase 2 authorized (2026-12-15)
+
+- [x] Owner explicitly rejected/cancelled the 1% house-edge setting; do not implement any house-edge adjustment, RTP target or 1% instant-crash rule in Aviator Studio.
+- [x] Use server-generated HMAC-SHA256 bounded uniform multiplier results with unbiased rejection sampling; commit seed before betting and reveal after settlement for independent verification.
+- [x] Default unset bounds: minimum 1.00x, maximum 1000.00x; Admin may configure minimum, maximum, both or neither, within validated limits.
+- [x] Publish the effective bounds, including unset/default values, in Rules/Fairness before each round accepts bets; snapshot them immutably per round.
+- [x] Owner instructed to proceed with Phase 2 implementation of Studio-owned code, migration and frontend/Admin components only.
+- [ ] Create and test Studio-only migration/RPCs and five new Edge Functions; no existing Aviator/Jackpot A functions or Project 1 financial logic may be changed.
+- [ ] Build Studio user frontend and independent Admin control UI; keep game disabled until security and safe integration tests pass.
