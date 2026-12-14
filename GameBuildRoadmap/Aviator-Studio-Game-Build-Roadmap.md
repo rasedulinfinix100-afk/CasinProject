@@ -401,7 +401,7 @@ The five Studio tables above are the complete initial logical model. Do not add 
 
 ## 13. Decisions and items explicitly not included
 
-- No Admin-selected exact next-round multiplier, hidden result exposure, forced outcome or player-specific result. Optional min/max crash bounds are disclosed and server-enforced for future rounds. No house-edge or RTP guarantee is claimed.
+- No Admin-selected exact next-round multiplier, hidden result exposure, forced outcome or player-specific result. Optional min/max crash bounds are disclosed and server-enforced for future rounds. House edge and RTP are not configured or promised.
 - No fake/demo activity represented as genuine player activity.
 - No Free Bets/promo credits until a real promotional-credit policy and funding/settlement rules are separately specified.
 - No separate tables for 4–5 fields, quick amounts, UI preferences, history cache, stats, autoplay or fairness proof.
