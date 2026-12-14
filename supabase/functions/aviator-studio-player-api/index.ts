@@ -56,9 +56,21 @@ Deno.serve(async (req: Request) => {
     const bet=reservation.bet;
     if(bet.status==="accepted") return reply({bet,replayed:true});
     const idem="studio-bet-"+bet.id;
-    const operation=await studioBridgeRequest(session.sessionToken,"bet_debit",{
-      idempotency_key:idem,external_event_id:"aviator-studio-bet:"+bet.id,amount:Number(bet.stake_bdt).toFixed(2),
-    });
+    // Recover an interrupted debit before attempting the exact same idempotent request.
+    let operation=await studioBridgeRequest(session.sessionToken,"operation_status",{idempotency_key:idem});
+    if (!operation.ok && operation.status===404) {
+      operation=await studioBridgeRequest(session.sessionToken,"bet_debit",{
+        idempotency_key:idem,external_event_id:"aviator-studio-bet:"+bet.id,amount:Number(bet.stake_bdt).toFixed(2),
+      });
+    } else if (operation.ok && operation.data?.operation?.status!=="succeeded") {
+      // Bridge retries the same operation ID/request hash; never create a second debit.
+      operation=await studioBridgeRequest(session.sessionToken,"bet_debit",{
+        idempotency_key:idem,external_event_id:"aviator-studio-bet:"+bet.id,amount:Number(bet.stake_bdt).toFixed(2),
+      });
+    }
+    if (operation.ok && operation.data?.operation) {
+      operation={...operation,data:{...operation.data.operation,operation_id:operation.data.operation.id}};
+    }
     const operationId=operation.data?.operation_id;
     if(operationId) {
       await db.from("aviator_studio_bets").update({
@@ -74,8 +86,52 @@ Deno.serve(async (req: Request) => {
     if(acceptError||!accepted) return reply({error:"BET_FINALIZE_PENDING",bet_id:bet.id},202);
     return reply({bet:accepted});
   }
-  if (["cancel","cashout"].includes(action)) {
-    return reply({error:"STUDIO_ACTION_NOT_READY",message:"This action remains fail-closed until its atomic settlement path is deployed."},503);
+  if (action === "cancel") {
+    const betId=String(body.bet_id??"");
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(betId)) {
+      return reply({error:"INVALID_BET_ID"},400);
+    }
+    let session: {sessionId:string;sessionToken:string};
+    try { session=await ensureStudioBridgeSession(user.id,user.token); }
+    catch(e) { return reply({error:e instanceof Error?e.message:"STUDIO_SESSION_UNAVAILABLE"},503); }
+    const {data:claim,error:claimError}=await db.rpc("aviator_studio_claim_cancel",{
+      p_player_user_id:user.id,p_bet_id:betId,
+    });
+    if(claimError||!claim?.ok) return reply({error:claim?.error??"CANCEL_CLAIM_FAILED"},409);
+    const bet=claim.bet;
+    if(bet.status==="refunded") return reply({bet,replayed:true});
+    if(bet.status!=="cancel_pending"||!bet.debit_bridge_operation_id) {
+      return reply({error:"CANCEL_STATE_INVALID"},409);
+    }
+    const idem="studio-refund-"+bet.id;
+    let operation=await studioBridgeRequest(session.sessionToken,"operation_status",{idempotency_key:idem});
+    if(!operation.ok&&operation.status===404) {
+      operation=await studioBridgeRequest(session.sessionToken,"refund",{
+        idempotency_key:idem,external_event_id:"aviator-studio-refund:"+bet.id,
+        amount:Number(bet.stake_bdt).toFixed(2),related_operation_id:bet.debit_bridge_operation_id,
+      });
+    } else if(operation.ok&&operation.data?.operation?.status!=="succeeded") {
+      operation=await studioBridgeRequest(session.sessionToken,"refund",{
+        idempotency_key:idem,external_event_id:"aviator-studio-refund:"+bet.id,
+        amount:Number(bet.stake_bdt).toFixed(2),related_operation_id:bet.debit_bridge_operation_id,
+      });
+    }
+    const op=operation.data?.operation??operation.data;
+    const operationId=op?.operation_id??op?.id;
+    if(operationId) await db.from("aviator_studio_bets").update({
+      refund_bridge_operation_id:operationId,updated_at:new Date().toISOString(),
+    }).eq("id",bet.id).eq("status","cancel_pending");
+    if(!operation.ok||op?.status!=="succeeded") {
+      return reply({error:"REFUND_PENDING",status:op?.status??"unknown",bet_id:bet.id},202);
+    }
+    const {data:refunded,error:finalizeError}=await db.from("aviator_studio_bets").update({
+      status:"refunded",refund_bridge_operation_id:operationId,settled_at:new Date().toISOString(),
+      updated_at:new Date().toISOString(),
+    }).eq("id",bet.id).eq("status","cancel_pending")
+      .select("id,round_id,round_no,slot_no,stake_bdt,status,settled_at").maybeSingle();
+    if(finalizeError||!refunded) return reply({error:"REFUND_FINALIZE_PENDING",bet_id:bet.id},202);
+    return reply({bet:refunded});
   }
+  if(action==="cashout") return reply({error:"STUDIO_ACTION_NOT_READY"},503);
   return reply({error:"UNKNOWN_ACTION"},400);
 });
