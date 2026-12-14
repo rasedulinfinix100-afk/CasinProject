@@ -66,5 +66,5 @@ export default function SpribeLoadingScreen({ ready, status, error = false, onRe
         </div>
       )}
     </section>
-
+  );
 }
