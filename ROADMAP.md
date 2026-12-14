@@ -4336,3 +4336,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Applied a CSS-only override in `app/PlayGames/Aviator/Components/styles/aviator.css`, reducing the pseudo-element dimensions and each dot's diameter/spacing to 60% while retaining exact horizontal and vertical centering.
 - [x] Kept the pill dimensions, color, button click handler, history modal behavior, and all game, betting, wallet, audio, Supabase and database logic unchanged.
 - [ ] Verify hosted mobile appearance after deployment.
+
+
+## Aviator loading screen — reduce intro animation and Connection text by 50% (2026-12-14)
+
+- [x] Owner supplied a mobile recording and requested the loader intro animation group and `Connection...` text to be 50% smaller.
+- [x] CSS-only sizing override in `app/PlayGames/Aviator/Components/styles/spribe-loading.css`: SPRIBE logo maximum width/height, sequential red-dot diameter/spacing, and the Connection text font size are each reduced to 50% of their previous values.
+- [x] Kept the loader's full-screen background, timing, sequential animation behavior, ready gate, retry action and error handling unchanged.
+- [x] No React component, game readiness, round, wallet, bet/cashout, audio, API, Supabase, database, SQL, Project 1, Project 2 or Universal Gaming Bridge logic changed.
+- [ ] Verify hosted mobile appearance after deployment.
