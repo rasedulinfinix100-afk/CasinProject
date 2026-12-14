@@ -2832,11 +2832,9 @@
 
 
 /* Countdown partner artwork — visual-only presentation. */
-.stage-partner-logos{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,22px);width:min(78%,390px);min-height:clamp(54px,12vw,76px)}
-.stage-partner-logos img{display:block;max-width:42%;max-height:clamp(48px,11vw,72px);width:auto;height:auto;object-fit:contain}
-.stage-partner-logos .stage-partner-ufc{width:clamp(86px,23vw,142px)}
-.stage-partner-logos .stage-partner-aviator{width:clamp(94px,25vw,154px)}
-.stage-partner-divider{display:block;flex:0 0 1px;height:clamp(48px,10vw,68px);background:rgba(245,247,252,.72)}
-.stage-waiting>strong{font-size:clamp(15px,2.4vw,22px);font-weight:800;letter-spacing:1.2px;line-height:1.2;text-align:center}
-.stage-waiting .waiting-track{margin-top:2px;width:min(58%,390px);height:7px}
-@media(max-width:420px){.stage-partner-logos{width:82%;gap:12px}.stage-partner-logos .stage-partner-ufc{width:clamp(78px,22vw,108px)}.stage-partner-logos .stage-partner-aviator{width:clamp(88px,25vw,122px)}.stage-waiting .waiting-track{width:56%}}
+.stage-partner-logos{display:flex;align-items:center;justify-content:center;width:min(50%,260px);min-height:clamp(58px,12vw,76px)}
+.stage-partner-logos img{display:block;max-width:100%;max-height:clamp(52px,11vw,72px);width:auto;height:auto;object-fit:contain}
+.stage-partner-logos .stage-partner-aviator{width:clamp(100px,28vw,154px)}
+.stage-waiting .waiting-track{margin-top:0;width:min(38%,260px);height:7px}
+.stage-partner-ufc-below{display:block;width:clamp(88px,20vw,126px);max-height:54px;height:auto;object-fit:contain;margin-top:-2px}
+@media(max-width:420px){.stage-partner-logos{width:58%;min-height:58px}.stage-partner-logos .stage-partner-aviator{width:clamp(96px,28vw,118px)}.stage-waiting .waiting-track{width:42%;height:6px}.stage-partner-ufc-below{width:clamp(82px,22vw,104px);max-height:46px}}
