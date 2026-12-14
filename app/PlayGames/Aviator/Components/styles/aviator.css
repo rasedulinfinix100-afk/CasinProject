@@ -2821,3 +2821,11 @@
   flex:none!important;
   margin:0!important;
 }
+
+
+/* Owner follow-up: reduce the three centered history dots by a further 40%. */
+.aviator-history-more::before{
+  width:8.4px!important;
+  height:2.4px!important;
+  background:radial-gradient(circle at 1.2px 1.2px,#aeb7c2 1.08px,transparent 1.2px) 0 0/3.6px 2.4px repeat-x!important;
+}
