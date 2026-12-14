@@ -553,3 +553,15 @@ Studio Admin authentication now follows the existing Game Admin check, but Studi
 - No Studio Edge Function has been deployed, no `aviator_studio` Bridge registration has been created, and no player bet, round or wallet operation has been generated.
 - Project 1 wallet/Auth/SQL and the deployed Universal Gaming Bridge function remain unchanged.
 - Studio remains OFF. The remaining unchecked items are genuine implementation and test gates, not completed work.
+
+
+## 20. Studio engine lease/throttle — 2026-12-15
+
+- [x] Added Studio-only `engine_lease_until` field to the existing singleton config row; no extra table was created.
+- [x] Added service-role-only atomic `aviator_studio_try_acquire_engine_lease(integer)` routine with a bounded 250–5000 ms lease duration.
+- [x] Updated the Studio engine to acquire a 900 ms lease before round creation/phase advancement. Concurrent player state polls can still read current state but cannot all advance the round engine.
+- [x] Applied Project 2 migration `aviator_studio_engine_lease_v1` successfully.
+- [ ] Verify the Studio engine deployment and the latest GitHub Pages workflow.
+- [ ] Finish atomic wallet lifecycle, dedicated Bridge registration/credential, recovery, fairness vectors, concurrency/race tests and safe account E2E before enabling Studio money actions.
+
+**Safety:** Studio remains disabled. This change does not touch Project 1, the existing Universal Gaming Bridge, or any existing Aviator/Jackpot A logic. No bet or wallet operation was generated.
