@@ -110,10 +110,12 @@ Primary branch: `main`
 - [ ] Connect the bell to a real notification feed/unread count; current click only displays “No new notifications”.
 
 ### Footer functions
-- [x] Fixed bottom navigation with Home, Games, Jackpot and a conditional fourth item.
-- [x] Swapped the second and third footer navigation positions: Jackpot now occupies the former Games position, and Games occupies the former Jackpot position; each item retains its matching icon and destination.
-- [x] Signed in: fourth item is Profile.
-- [x] Signed out: fourth item is Login.
+- [x] Fixed bottom navigation with four positions: Home, Game, Aviator WebM and the existing conditional fourth item.
+- [x] Set the second position to Game (`/#games`) and replaced the Jackpot item in the third position with a muted, looping, inline Aviator WebM navigation link to `/PlayGames/Aviator/`.
+- [x] Preserve the existing fourth-position authentication rule without changes: signed in shows Profile; signed out shows Login; loading retains its placeholder.
+- [ ] Add the approved final animation asset at `public/videos/aviator-footer.webm`; the Footer references its deployed public URL, but the binary asset is not yet present in the repository.
+- [ ] Verify WebM autoplay/loop and Aviator navigation on Android and desktop after the animation asset is committed and Pages deploys.
+- [ ] Verify all footer destinations and mobile safe-area behavior on the deployed site.
 - [x] Implement the Profile destination route at `/User/Account/Profiles/` with UI components and separate stylesheets.
 - [ ] Implement Games and Jackpot destinations/sections; current links point to `/#games` and `/#jackpot`, but those sections are not yet present.
 - [ ] Verify all navigation destinations and mobile safe-area behavior on the deployed site.
