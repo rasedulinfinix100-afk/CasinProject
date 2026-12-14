@@ -2570,3 +2570,8 @@
 
 /* Hide only the Virtual Activity heading bar; preserve all virtual bet rows and logic. */
 .virtual-feed-divider{display:none!important}
+
+
+/* Hide only the real All Bets summary and its column headings. Keep all virtual UI untouched. */
+.all-bets-summary,
+.feed-columns{display:none!important}
