@@ -110,6 +110,17 @@ async function advanceRound(round: any) {
     if (error) throw new Error("STUDIO_START_FAILED");
     if (data) round = data;
   }
+  // Retry any previously claimed Win Credit on every tick, not only after crash.
+  // This keeps manual/automatic cashout settlement recovery independent of the round phase.
+  const { data: pendingWins, error: pendingError } = await db.from("aviator_studio_bets")
+    .select("id,player_user_id,bridge_session_id,debit_bridge_operation_id,payout_bdt")
+    .eq("round_id", round.id).eq("status", "settlement_pending")
+    .not("settlement_claimed_at", "is", null).limit(100);
+  if (pendingError) throw new Error("STUDIO_PENDING_WIN_LOOKUP_FAILED");
+  for (const bet of pendingWins ?? []) {
+    await settleWinCredit(bet);
+  }
+
   if (round.phase === "RUNNING" && round.started_at) {
     const elapsed = Math.max(0, now - Date.parse(round.started_at));
     const duration = Math.log(Number(round.crash_multiplier)) / curveRate;
@@ -144,17 +155,7 @@ async function advanceRound(round: any) {
     }
   }
 
-  if (round.phase === "CRASHED") {
-    // Recover all previously claimed Win Credits with their original Bridge session.
-    const { data: pendingWins, error: pendingError } = await db.from("aviator_studio_bets")
-      .select("id,player_user_id,bridge_session_id,debit_bridge_operation_id,payout_bdt")
-      .eq("round_id", round.id).eq("status", "settlement_pending")
-      .not("settlement_claimed_at", "is", null).limit(100);
-    if (pendingError) throw new Error("STUDIO_PENDING_WIN_LOOKUP_FAILED");
-    for (const bet of pendingWins ?? []) {
-      await settleWinCredit(bet);
-    }
-    const { data: settlement, error: settleError } = await db.rpc(
+  if (round.phase === "CRASHED") {\n    const { data: settlement, error: settleError } = await db.rpc(
       "aviator_studio_settle_crashed_round", { p_round_id: round.id },
     );
     if (settleError || !settlement?.ok) throw new Error("STUDIO_CRASH_SETTLEMENT_FAILED");
