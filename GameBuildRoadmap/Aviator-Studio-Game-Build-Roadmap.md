@@ -528,3 +528,28 @@ The owner confirmed that Studio must follow the existing Aviator Admin authentic
 
 ### Explicit current availability
 Studio Admin authentication now follows the existing Game Admin check, but Studio Edge Functions have not yet been deployed. Player bet/cancel/cashout are still deliberately disabled, no Studio Bridge game registration exists, and the game must remain OFF. The static frontend build/deploy must pass before the owner is asked to check the published route.
+
+
+## 19. Owner-authorized continuation and Auth correction — 2026-12-15
+
+- [x] Owner explicitly authorized continuing the remaining Aviator Studio work.
+- [x] Re-read the latest master roadmap and this feature roadmap from `main` before making changes.
+- [x] Read-only verified the deployed Project 2 `game-admin-access` v7 contract: it validates Project 1 Auth bearer tokens itself, then checks the existing Project 2 `game_admins` registry, game scope and requested permission.
+- [x] Corrected Studio `requireStudioAdmin` so it forwards the Project 1 bearer token directly to `game-admin-access`, instead of incorrectly validating it first against Project 2 Auth. Commit: `4d417525b5f3a2c47505f506325684bbc4df26e6`.
+- [x] Corrected Studio player `authenticatedUser` to validate player sessions against Project 1 Auth (the issuer), not Project 2 Auth. It uses the existing Project 1 publishable key and does not expose any service-role credential. Commit: `fcf9fe226b227c4d5cc22774d11c971686773dab`.
+- [x] Confirmed Project 2 has no `aviator_studio` Bridge registration; only existing `aviator` (active) and `jackpot_a` (disabled) registrations were present. Existing Bridge v13 already forwards approved money operations to Project 1 `game-wallet-api`; the Bridge implementation itself was not modified.
+- [ ] Verify GitHub Actions build/deploy for commit `fcf9fe226b227c4d5cc22774d11c971686773dab`.
+- [ ] Add a Studio-only engine lease/throttle so per-player state polling cannot drive unbounded round-engine database work.
+- [ ] Complete server-authoritative atomic bet reservation, cancellation/refund, manual and automatic cashout, loss settlement, idempotency and interrupted-operation recovery using only the generic Bridge contract.
+- [ ] Create and securely provision the dedicated `aviator_studio` Bridge registration/credential and required scopes; do not reuse the existing Aviator API key and do not alter Bridge function code or existing registrations.
+- [ ] Deploy Studio Edge Functions only after the above server workflows are implemented and reviewed.
+- [ ] Verify HMAC rejection-sampling test vectors and independent proof reproduction; verify round/cashout race ordering, duplicate requests, concurrency and recovery.
+- [ ] Run safe end-to-end tests only with a dedicated non-production Project 1 test account/wallet; no live player funds and no real-money tests.
+- [ ] Verify Studio UI/Admin routes and all player/admin actions on mobile and desktop. Keep Studio OFF until every gate passes.
+
+### Current verified status
+- The two Auth issuer-validation defects above have been corrected in source on `main`.
+- GitHub Actions for the latest helper correction was pending at the time of this update.
+- No Studio Edge Function has been deployed, no `aviator_studio` Bridge registration has been created, and no player bet, round or wallet operation has been generated.
+- Project 1 wallet/Auth/SQL and the deployed Universal Gaming Bridge function remain unchanged.
+- Studio remains OFF. The remaining unchecked items are genuine implementation and test gates, not completed work.
