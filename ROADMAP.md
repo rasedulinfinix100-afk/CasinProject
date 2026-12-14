@@ -4628,5 +4628,8 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Default unset bounds: minimum 1.00x, maximum 1000.00x; Admin may configure minimum, maximum, both or neither, within validated limits.
 - [x] Publish the effective bounds, including unset/default values, in Rules/Fairness before each round accepts bets; snapshot them immutably per round.
 - [x] Owner instructed to proceed with Phase 2 implementation of Studio-owned code, migration and frontend/Admin components only.
-- [ ] Create and test Studio-only migration/RPCs and five new Edge Functions; no existing Aviator/Jackpot A functions or Project 1 financial logic may be changed.
-- [ ] Build Studio user frontend and independent Admin control UI; keep game disabled until security and safe integration tests pass.
+- [x] Create Studio-only migration source and five independent Edge Function entrypoints on GitHub main (not deployed; testing remains pending).
+- [x] Create Studio user frontend shell and independent Admin control UI on GitHub main (build/testing pending); keep game disabled until security and safe integration tests pass.
+
+- [x] Add Studio-only migration, five independent Edge Function source entrypoints, shared Studio helper, player frontend shell and Studio Admin control UI to GitHub main; no existing game/Bridge/Project 1 files changed.
+- [ ] Build, migration, RLS, function deployment, Bridge registration, atomic money-operation and safe end-to-end tests remain pending; Studio is not enabled.
