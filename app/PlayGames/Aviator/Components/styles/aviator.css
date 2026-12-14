@@ -2579,3 +2579,9 @@
 /* Hide only the real All Bets summary and its column headings. Keep all virtual UI untouched. */
 .all-bets-summary,
 .feed-columns{display:none!important}
+
+/* Virtual activity rows enter progressively during the round countdown. */
+@keyframes virtual-bet-row-enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.virtual-feed-row{animation:virtual-bet-row-enter .24s ease-out both}
+.virtual-bets-progress i{transition:width .55s cubic-bezier(.22,.61,.36,1)}
+@media(prefers-reduced-motion:reduce){.virtual-feed-row{animation:none}.virtual-bets-progress i{transition:none}}
