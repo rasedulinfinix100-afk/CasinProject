@@ -4633,3 +4633,6 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 
 - [x] Add Studio-only migration, five independent Edge Function source entrypoints, shared Studio helper, player frontend shell and Studio Admin control UI to GitHub main; no existing game/Bridge/Project 1 files changed.
 - [ ] Build, migration, RLS, function deployment, Bridge registration, atomic money-operation and safe end-to-end tests remain pending; Studio is not enabled.
+
+- [x] Add Studio-only seed encryption/reveal, protect live crash result, record authoritative crash boundary, enforce intermission and gate Game ON on secret/Bridge readiness.
+- [ ] Configure Studio-only secrets and bootstrap initial Studio Super Admin; run production build/type checks and deterministic fairness/security tests before deployment.
