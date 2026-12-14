@@ -4129,3 +4129,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Fix commit: `f0205468688fd05f4e2e6f58ba521a6b08168a01`; verified `BetsFeed.tsx` blob SHA: `e45e8753388b5f76a986a224c2eb86f127dbfc38`.
 - [ ] Rebuild/redeploy hosting and verify on mobile. If the old label remains after the new deployment, clear the browser cache/reload the site.
 - **Unchanged:** Virtual Activity Edge Function, ID generation, database, SQL, avatars and all betting/cashout logic.
+
+
+### Follow-up UI change — remove virtual player round suffix (2026-12-14)
+
+- [x] In `app/PlayGames/Aviator/Components/BetsFeed.tsx`, removed only the visible `· #${bet.round_no}` suffix from each virtual-player row. The masked player label remains (for example, `GiD00***01`); avatar, bet, multiplier, win and row behavior are unchanged.
+- [x] Commit: `fb23794d416e6b39af977f615e639eef08a8e5fc`; verified blob SHA: `44dd9694948a9319d60bddc2c7f986bc852fba46`.
+- **Unchanged:** source round number in data, Virtual Activity Edge Function, IDs, database, SQL, virtual bet/cashout behavior and real-money logic. Only the round suffix is omitted from the virtual player label display.
+- [ ] Verify the new hosted build on mobile after deployment.
+- **Restore:** add ` · #{bet.round_no}` back after `formatVirtualPlayerLabel(bet.player_label)` in the virtual row JSX.
