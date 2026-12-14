@@ -4243,3 +4243,11 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Kept server round timing as the authoritative clock; the animation interpolates presentation only. Betting, multiplier formula, cashout, crash outcome, trail shape formula, wallet, Bridge, Supabase and database behavior are unchanged.
 - [ ] Owner mobile verification pending: confirm the aircraft silhouette/angle matches the supplied PNG and flight movement no longer stutters. Do not mark visual approval complete before this check.
 - **Restore:** revert the `GameStage.tsx` JSX/RAF additions and tail transform to the previous version; restore the flight timer in `AviatorGame.tsx` to 16ms. The original PNG layers and propeller animation remain separately committed.
+
+
+## Owner video follow-up — prevent React from overwriting RAF flight frames (2026-12-14)
+
+- [x] Inspected the owner's 13.9-second mobile recording. Identified a concrete stutter source in the previous RAF patch: each 50ms React render was re-applying stale inline plane coordinates and SVG path data after the animation frame loop had already advanced them.
+- [x] Moved the flight animation setup to `useLayoutEffect`, so the initial server-clock position is written before paint.
+- [x] While flying, React no longer supplies `left`, `top`, or SVG `d` attributes; the dedicated `requestAnimationFrame` loop exclusively owns those live presentation values. Waiting/crash rendering remains unchanged.
+- [ ] Owner must re-check the next deployed mobile recording for continuous motion. The PNG's source artwork/asset-resolution cleanup remains a separate visual issue and is not claimed fixed by this code-only correction.

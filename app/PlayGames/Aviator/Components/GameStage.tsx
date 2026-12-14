@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { getProfileAvatarUrl } from '../../../../lib/profileAvatars';
 import type { RoundPhase } from './aviator.types';
 
@@ -61,7 +61,7 @@ export default function GameStage({ phase, multiplier, countdown, countdownProgr
   }, [phase, roundId, virtualPlayers]);
   const stagePlayerCount = phase === 'waiting' ? countdownPlayers : phase === 'flying' ? Math.max(0, Number(virtualSummary?.active ?? 0)) : 0;
   const stageAvatars = virtualAvatars.slice(0, 3);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (phase !== 'flying') return;
     let frame = 0;
     const update = () => {
@@ -84,6 +84,12 @@ export default function GameStage({ phase, multiplier, countdown, countdownProgr
       flightFillRef.current?.setAttribute('d', `${path} L ${fmt(point.x)} 500 L ${fmt(firstPoint.x)} 500 Z`);
       frame = window.requestAnimationFrame(update);
     };
+    const initialElapsed = flightSampleRef.current.value + Math.max(0, performance.now() - flightSampleRef.current.receivedAt);
+    const initialPoint = flightPoint(Math.max(0, Math.min(1, initialElapsed / 6200)), initialElapsed);
+    if (planeRef.current) {
+      planeRef.current.style.left = `${initialPoint.x / 10}%`;
+      planeRef.current.style.top = `${initialPoint.y / 5}%`;
+    }
     frame = window.requestAnimationFrame(update);
     return () => window.cancelAnimationFrame(frame);
   }, [phase]);
@@ -123,12 +129,12 @@ export default function GameStage({ phase, multiplier, countdown, countdownProgr
               <stop offset="100%" stopColor="#c8102e" stopOpacity=".16"/>
             </linearGradient>
           </defs>
-          <path ref={flightFillRef} d={`${trailPath} L ${n(trailEnd.x)} 500 L ${n(first.x)} 500 Z`} fill="url(#flightFill)"/>
-          <path ref={flightLineRef} d={trailPath} fill="none" stroke="#ff2945" strokeWidth="3.6" strokeOpacity=".98" strokeLinecap="round" strokeLinejoin="round"/>
+          <path ref={flightFillRef} d={phase === 'flying' ? undefined : `${trailPath} L ${n(trailEnd.x)} 500 L ${n(first.x)} 500 Z`} fill="url(#flightFill)"/>
+          <path ref={flightLineRef} d={phase === 'flying' ? undefined : trailPath} fill="none" stroke="#ff2945" strokeWidth="3.6" strokeOpacity=".98" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
 
       </>}
-      <div ref={planeRef} className={`stage-plane ${phase === 'crashed' ? 'stage-plane-falling' : ''}`} style={{ left: `${last.x / 10}%`, top: `${last.y / 5}%`, transform: 'rotate(0deg) translate(-2.8%, -66.5%)' }}>
+      <div ref={planeRef} className={`stage-plane ${phase === 'crashed' ? 'stage-plane-falling' : ''}`} style={{ ...(phase === 'flying' ? {} : { left: `${last.x / 10}%`, top: `${last.y / 5}%` }), transform: 'rotate(0deg) translate(-2.8%, -66.5%)' }}>
         <div className="stage-plane-art">
           <img className="stage-plane-body" src={planeBodySrc} alt="Aviator aircraft" draggable="false"/>
           <div className="stage-plane-propeller" aria-hidden="true">
