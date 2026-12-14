@@ -66,8 +66,8 @@ export async function loadStudioPlayerBalance(token: string) {
 }
 
 export async function requireStudioAdmin(req: Request, permission: string) {
-  // The existing game-admin-access endpoint validates Project 1 Auth tokens
-  // itself. Do not first validate that token against Project 2 Auth.
+  // Existing Admin gateway validates the Project 1 identity and Aviator admin scope.
+  // Studio permissions are then enforced independently by the Studio-owned registry.
   const header = req.headers.get("Authorization") ?? "";
   if (!header.startsWith("Bearer ")) return null;
   const token = header.slice(7);
@@ -75,13 +75,25 @@ export async function requireStudioAdmin(req: Request, permission: string) {
   const response = await fetch(supabaseUrl + "/functions/v1/game-admin-access", {
     method: "POST",
     headers: { "Content-Type": "application/json", apikey: anonKey, Authorization: "Bearer " + token },
-    body: JSON.stringify({ action: "check", game_key: "aviator", required_permission: permission }),
+    body: JSON.stringify({ action: "check", game_key: "aviator", required_permission: "view_operations" }),
   }).catch(() => null);
   if (!response?.ok) return null;
   const access = await response.json().catch(() => null);
   if (!access?.authorized || typeof access.user_id !== "string") return null;
-  return { id: access.user_id, token, role: access.role,
-    permissions: { [permission]: true, manage_admins: access.role === "super_admin" } };
+
+  const { data: studioAdmin, error } = await db.from("aviator_studio_admins")
+    .select("user_id,role,status,permissions")
+    .eq("user_id", access.user_id).maybeSingle();
+  if (error || !studioAdmin || studioAdmin.status !== "active") return null;
+  const granted = studioAdmin.role === "studio_super_admin" ||
+    studioAdmin.permissions?.[permission] === true;
+  if (!granted) return null;
+  return {
+    id: access.user_id,
+    token,
+    role: studioAdmin.role,
+    permissions: studioAdmin.permissions ?? {},
+  };
 }
 
 export { boundedMultiplier } from "./aviator-studio-fairness-core.ts";
