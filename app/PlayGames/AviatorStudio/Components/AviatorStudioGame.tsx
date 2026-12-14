@@ -300,7 +300,7 @@ export default function AviatorStudioGame() {
               onChange={event => updateSlot(index, { target: Math.max(1.01, Math.min(1000, Number(event.target.value) || 1.01)) })} />
           </label>}
           {bet && <div className="studio-bet-state">
-            {bet.status.toUpperCase().replaceAll("_", " ")}
+            {bet.status.toUpperCase().replace(/_/g, " ")}
             {bet.status === "cashed_out" && ` · ${formatMultiplier(bet.cashout_multiplier)} · WIN ${money(bet.payout_bdt)} BDT`}
             {bet.status === "lost" && " · LOST"}
             {bet.status === "refunded" && ` · REFUNDED ${money(bet.stake_bdt)} BDT`}
@@ -360,7 +360,7 @@ export default function AviatorStudioGame() {
           {!historyLoading && history.length === 0 && <p>No Aviator Studio bets yet.</p>}
           {history.map(bet => <article className="studio-history-row" key={bet.id}>
             <div><strong>ROUND #{bet.round_no} · SLOT {bet.slot_no}</strong><span>{new Date(bet.created_at).toLocaleString()}</span></div>
-            <div><span>BET BDT {money(bet.stake_bdt)}</span><b className={bet.status === "cashed_out" ? "won" : bet.status === "lost" ? "lost" : ""}>{bet.status.toUpperCase().replaceAll("_", " ")}</b></div>
+            <div><span>BET BDT {money(bet.stake_bdt)}</span><b className={bet.status === "cashed_out" ? "won" : bet.status === "lost" ? "lost" : ""}>{bet.status.toUpperCase().replace(/_/g, " ")}</b></div>
             <div><span>{bet.cashout_multiplier ? formatMultiplier(bet.cashout_multiplier) : "—"}</span><strong>{bet.status === "cashed_out" ? "WIN " + money(bet.payout_bdt) : bet.status === "refunded" ? "REFUND " + money(bet.stake_bdt) : "—"} BDT</strong></div>
             {["cashed_out", "lost"].includes(bet.status) && <button className="studio-proof-button" onClick={() => void verifyFairness(bet.round_no)}>VERIFY FAIRNESS</button>}
           </article>)}
