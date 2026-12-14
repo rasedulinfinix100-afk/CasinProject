@@ -4424,3 +4424,12 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [ ] Frontend consumer must be checked to confirm it displays the new referral fields and uses the combined `turnover_blocked` value. No frontend changes were included in this authorization.
 - [ ] Re-test the withdrawal UI after frontend integration; the existing create/process/review enforcement functions remain unchanged and continue to own the actual withdrawal decision.
 
+
+
+## Aviator footer WebM — reference-matched overlapping card (2026-12-15)
+
+- [x] Owner clarified that the Aviator WebM must appear as a large preview card overlapping upward across the footer's top border, matching the second supplied reference screenshot; the previous small 43px inline thumbnail was not the requested design.
+- [x] Updated only the Aviator footer presentation in `components/SiteFooter.tsx`: the footer allows visible overflow, and the muted looping WebM is positioned as a centered, responsive card above the bar with a frame, rounded corners and shadow. The Aviator label remains below the card within its navigation position.
+- [x] Preserved the existing four-position navigation, destinations, conditional Profile/Login behavior, video source, autoplay/muted/loop/playsInline attributes, and all account/authentication behavior.
+- [x] No navigation destination, React state, authentication, Profile, Balance, game, betting, wallet, API, Supabase, SQL, Project 1, Project 2 or Universal Gaming Bridge logic was changed.
+- [ ] Verify GitHub Pages build/deployment and visually confirm the card size, overlap, clipping and neighboring navigation positions on the owner's Android Chrome viewport. Do not mark visual approval complete until the owner confirms the deployed result.
