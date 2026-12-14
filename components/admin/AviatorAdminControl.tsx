@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import AdminShell from './AdminShell';
 import { aviatorAdminRequest, aviatorAdminAccessRequest } from '../../lib/aviatorAdmin';
 import './AviatorAdminControl.css';
@@ -192,16 +193,16 @@ export default function AviatorAdminControl() {
         {audit.length===0&&!loading&&<p className="aviator-admin-empty">No configuration changes have been recorded yet.</p>}
       </section>
       {loading&&<div className="aviator-admin-loading">Loading secure server configuration…</div>}
-      {historyView&&<div className="aviator-admin-history-modal" role="dialog" aria-modal="true" aria-labelledby="aviator-history-title">
-        <div className="aviator-admin-history-panel">
+      {historyView&&typeof document!=='undefined'&&createPortal(<div className="aviator-admin-history-modal" role="dialog" aria-modal="true" aria-labelledby="aviator-history-title" onClick={(event)=>{if(event.target===event.currentTarget)setHistoryView(null);}}>
+        <div className="aviator-admin-history-panel" onClick={(event)=>event.stopPropagation()}>
           <header><div><span className="aviator-admin-eyebrow">AVIATOR CONTROL CENTER</span><h2 id="aviator-history-title">{historyView==='bets'?'Recent Bet History':historyView==='rounds'?'Recent Round History':'Admin Audit History'}</h2><p>{historyView==='bets'?'Latest 50 bet records available from the existing operations response.':historyView==='rounds'?'Latest 20 round records available from the existing operations response.':'Configuration audit entries currently loaded in this Admin session.'}</p></div><button type="button" className="aviator-admin-history-close" aria-label="Close history" onClick={()=>setHistoryView(null)}>×</button></header>
           <div className="aviator-admin-history-body">
-            {historyView==='bets'&&<div className="aviator-admin-table-wrap"><table><thead><tr><th>Round</th><th>Slot</th><th>Stake</th><th>Status</th><th>Payout</th></tr></thead><tbody>{operations?.bets.map((bet:any)=><tr key={bet.id}><td>#{bet.round_no}</td><td>{bet.slot_no}</td><td>৳{Number(bet.stake_bdt).toFixed(2)}</td><td>{bet.status}</td><td>৳{Number(bet.payout_bdt??0).toFixed(2)}</td></tr>)}</tbody></table>{!operationsLoading&&operations?.bets.length===0&&<p className="aviator-admin-empty">No bets have been recorded.</p>}</div>}
-            {historyView==='rounds'&&<div className="aviator-admin-table-wrap"><table><thead><tr><th>Round</th><th>Phase</th><th>Crash</th><th>Created</th></tr></thead><tbody>{operations?.rounds.map((round:any)=><tr key={round.id}><td>#{round.round_no}</td><td>{round.phase}</td><td>{round.crash_multiplier==null?'—':Number(round.crash_multiplier).toFixed(2)+'x'}</td><td>{new Date(round.created_at).toLocaleString('en-GB')}</td></tr>)}</tbody></table>{!operationsLoading&&operations?.rounds.length===0&&<p className="aviator-admin-empty">No rounds have been generated.</p>}</div>}
+            {historyView==='bets'&&<div className="aviator-admin-table-wrap"><table><thead><tr><th>Round</th><th>Slot</th><th>Stake</th><th>Status</th><th>Payout</th></tr></thead><tbody>{(Array.isArray(operations?.bets)?operations.bets:[]).map((bet:any)=><tr key={bet.id}><td>#{bet.round_no}</td><td>{bet.slot_no}</td><td>৳{Number(bet.stake_bdt).toFixed(2)}</td><td>{bet.status}</td><td>৳{Number(bet.payout_bdt??0).toFixed(2)}</td></tr>)}</tbody></table>{!operationsLoading&&operations?.bets.length===0&&<p className="aviator-admin-empty">No bets have been recorded.</p>}</div>}
+            {historyView==='rounds'&&<div className="aviator-admin-table-wrap"><table><thead><tr><th>Round</th><th>Phase</th><th>Crash</th><th>Created</th></tr></thead><tbody>{(Array.isArray(operations?.rounds)?operations.rounds:[]).map((round:any)=><tr key={round.id}><td>#{round.round_no}</td><td>{round.phase}</td><td>{round.crash_multiplier==null?'—':Number(round.crash_multiplier).toFixed(2)+'x'}</td><td>{new Date(round.created_at).toLocaleString('en-GB')}</td></tr>)}</tbody></table>{!operationsLoading&&operations?.rounds.length===0&&<p className="aviator-admin-empty">No rounds have been generated.</p>}</div>}
             {historyView==='audit'&&<div className="aviator-admin-audit-list">{audit.map((entry,index)=><article key={entry.created_at||index}><div><strong>{entry.action||'Configuration updated'}</strong><time>{entry.created_at?new Date(entry.created_at).toLocaleString('en-GB'):'—'}</time></div><p>{entry.reason||'No reason provided'}</p><small>No crash through: {entry.after?.min_crash_multiplier==null?'Normal':String(entry.after.min_crash_multiplier)+'x'} · Bet: {entry.after?.min_bet_bdt??'—'}–{entry.after?.max_bet_bdt??'—'} BDT · Maximum Win: ৳{entry.after?.maximum_win_bdt??100000}</small></article>)}{audit.length===0&&!loading&&<p className="aviator-admin-empty">No configuration changes have been recorded yet.</p>}</div>}
           </div>
         </div>
-      </div>}
+      </div>,document.body)}
 
     </div>
   </AdminShell>;
