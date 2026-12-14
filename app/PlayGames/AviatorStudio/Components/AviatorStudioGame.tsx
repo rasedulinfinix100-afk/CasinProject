@@ -311,7 +311,7 @@ export default function AviatorStudioGame() {
           {slot.autoplay && <div className="studio-auto-progress">AUTO BET {slot.autoRoundsPlayed} / {Number(config?.max_autoplay_rounds ?? 20)} ROUNDS</div>}\n          {slot.autoCashout && <label className="studio-target">Target multiplier
             <input type="number" min="1.01" max={Number(config?.max_auto_cashout_multiplier ?? 1000)} step="0.01" value={slot.target}
               disabled={locked}
-              onChange={event => updateSlot(index, { target: Math.max(1.01, Math.min(1000, Number(event.target.value) || 1.01)) })} />
+              onChange={event => updateSlot(index, { target: Math.max(1.01, Math.min(Number(config?.max_auto_cashout_multiplier ?? 1000), Number(event.target.value) || 1.01)) })} />
           </label>}
           {bet && <div className="studio-bet-state">
             {bet.status.toUpperCase().replace(/_/g, " ")}
