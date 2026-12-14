@@ -4320,3 +4320,11 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Changed only `public/images/aviator-header-logo.png`, `app/PlayGames/Aviator/Components/AviatorHeader.tsx`, and the appended header-specific rules in `app/PlayGames/Aviator/Components/styles/aviator.css`.
 - [x] Header balance, menu, chat controls and handlers remain unchanged. No game, round, wallet, betting, cashout, Bridge, API, Supabase, database or financial logic was changed.
 - [ ] Verify deployed header appearance on the owner's mobile viewport.
+
+
+## Aviator — center round-history ellipsis dots inside pill (2026-12-14)
+
+- [x] Owner mobile screenshot showed the three dots in the Previous Results history pill should be precisely centered horizontally and vertically.
+- [x] Added a CSS-only final alignment override in `app/PlayGames/Aviator/Components/styles/aviator.css`: the existing pill uses flex centering, and its three-dot pseudo-element is anchored at 50%/50% with translate centering.
+- [x] Preserved the existing pill dimensions, appearance, click handler, history modal behavior, and all game/betting/wallet/audio/Supabase logic.
+- [ ] Verify the hosted mobile appearance after deployment.
