@@ -4251,3 +4251,13 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Moved the flight animation setup to `useLayoutEffect`, so the initial server-clock position is written before paint.
 - [x] While flying, React no longer supplies `left`, `top`, or SVG `d` attributes; the dedicated `requestAnimationFrame` loop exclusively owns those live presentation values. Waiting/crash rendering remains unchanged.
 - [ ] Owner must re-check the next deployed mobile recording for continuous motion. The PNG's source artwork/asset-resolution cleanup remains a separate visual issue and is not claimed fixed by this code-only correction.
+
+
+## Aviator Admin Control — responsive layout and on-demand full-screen history (2026-12-14)
+
+- [x] Scoped the compact viewport layout correction to the Aviator Control page: at widths up to 900px, the admin navigation becomes a compact two-column section and the content area uses the full available width without the desktop sidebar offset. Added width/min-width/box-sizing safeguards to prevent cards and controls from overflowing the viewport.
+- [x] Removed the always-visible Recent Bets and Recent Rounds tables from the Live Game Operations page. Each heading now has a history icon; clicking opens a full-screen modal containing the already-loaded records. Closing the modal or pressing Escape returns to the page with the history hidden.
+- [x] Added a history icon beside Admin Audit. Its full-screen modal displays the audit entries already loaded by the existing Admin configuration request. Audit entries are not shown in the page body until the icon is selected.
+- [x] Modal data is sourced only from the existing client state. The existing operations response provides up to 50 recent bets and 20 recent rounds; the existing Admin response provides its returned audit history. No new API action, query, polling, or storage was added.
+- [x] Changed only `components/admin/AviatorAdminControl.tsx` and `components/admin/AviatorAdminControl.css`. No Edge Function, API contract, Supabase function, SQL, migration, database, Project 1/Project 2 data, wallet, Bridge, game or bet logic was changed.
+- [ ] Verify GitHub Pages build/deployment and visually test the Aviator Control page at mobile/tablet widths, including opening/closing all three history modals.
