@@ -17,6 +17,7 @@ const items = [
   { label: 'Promo Bonus', href: root + 'Promo-Bonus/', icon: 'shield' },
   { label: 'Support Management', href: root + 'Support-management/', icon: 'users' },
   { label: 'Aviator Controls', href: root + 'Aviator-Control/', icon: 'shield' },
+  { label: 'Aviator Studio Control', href: root + 'Aviator-Studio-Control/', icon: 'shield' },
   { label: 'Jackpot A Controls', href: root + 'Jackpot-A/', icon: 'shield' },
   { label: 'Banner Management', href: root + 'Banner-Management/', icon: 'grid' },
   { label: 'Crash Game Management', href: root + 'Crash-Game-Management/', icon: 'grid' },
