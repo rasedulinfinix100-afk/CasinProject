@@ -2534,3 +2534,30 @@
 /* MY BETS: keep player identity clean and align payout to the far-right edge. */
 .my-bet-feed-row>strong:last-child{justify-self:stretch!important;text-align:right!important;padding-right:2px!important;font-variant-numeric:tabular-nums}
 .my-bet-feed-row>.my-bet-multiplier{justify-self:center!important}
+
+
+/* Match MY BETS cards to the compact Virtual Activity row dimensions and grid. */
+.my-bet-feed-row:not(.virtual-feed-row){
+ display:grid!important;
+ grid-template-columns:minmax(0,1.5fr) minmax(46px,.8fr) minmax(32px,.42fr) minmax(52px,.8fr)!important;
+ align-items:center!important;
+ gap:3px!important;
+ box-sizing:border-box!important;
+ height:39px!important;
+ min-height:39px!important;
+ max-height:39px!important;
+ margin:0 0 6px!important;
+ padding:3px 7px!important;
+ overflow:hidden!important;
+ border-radius:13px!important;
+}
+.my-bet-feed-row:not(.virtual-feed-row) .feed-player{display:flex!important;align-items:center!important;gap:5px!important;min-width:0!important;overflow:hidden!important}
+.my-bet-feed-row:not(.virtual-feed-row) .my-bet-avatar{width:27px!important;height:27px!important;flex:0 0 27px!important}
+.my-bet-feed-row:not(.virtual-feed-row) .feed-player>span{min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:8px!important;line-height:1.1!important}
+.my-bet-feed-row:not(.virtual-feed-row)>b,.my-bet-feed-row:not(.virtual-feed-row)>strong{min-width:0!important;overflow:hidden!important;white-space:nowrap!important;text-align:right!important;font-size:9px!important;line-height:1.1!important;font-variant-numeric:tabular-nums!important}
+.my-bet-feed-row:not(.virtual-feed-row)>.my-bet-multiplier{display:flex!important;justify-content:center!important;min-width:0!important}
+.my-bet-feed-row:not(.virtual-feed-row) .my-bet-multiplier strong{padding:3px 4px!important;border-radius:14px!important;font-size:9px!important;line-height:1.1!important;white-space:nowrap!important}
+@media(min-width:521px){
+ .my-bet-feed-row:not(.virtual-feed-row){grid-template-columns:minmax(0,1.5fr) minmax(58px,.8fr) minmax(42px,.42fr) minmax(66px,.8fr)!important;height:44px!important;min-height:44px!important;max-height:44px!important}
+}
+
