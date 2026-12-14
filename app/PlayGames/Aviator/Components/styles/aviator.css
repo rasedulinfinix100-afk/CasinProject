@@ -2728,7 +2728,7 @@
 .stage-plane-propeller{
   position:absolute;inset:0;
   transform-origin:91.2% 52.7%;
-  animation:aviator-user-propeller-spin .14s linear infinite!important;
+  animation:aviator-user-propeller-spin .65s linear infinite!important;
   will-change:transform;
   backface-visibility:hidden;
   pointer-events:none;
