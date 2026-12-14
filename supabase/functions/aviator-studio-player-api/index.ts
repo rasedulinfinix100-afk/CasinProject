@@ -10,9 +10,9 @@ Deno.serve(async (req: Request) => {
   if (!body || typeof body !== "object" || Array.isArray(body)) return reply({ error: "INVALID_JSON" }, 400);
   const action = String(body.action ?? "");
   if (action === "stream") {
-    let cancelled = false;\n    const stream = new ReadableStream<Uint8Array>({
+    let cancelled = false;
+    const stream = new ReadableStream<Uint8Array>({
       start(controller) {
-        let cancelled = false;
         const encoder = new TextEncoder();
         const send = (value: unknown) => {
           if (!cancelled) controller.enqueue(encoder.encode("data: " + JSON.stringify(value) + "\n\n"));
@@ -44,8 +44,12 @@ Deno.serve(async (req: Request) => {
                   .order("created_at", { ascending: false }).limit(2)
               : { data: [], error: null };
             if (betsError) throw new Error("STUDIO_PLAYER_STREAM_BETS_UNAVAILABLE");
+            const publicRound = round ? {
+              ...round,
+              crash_multiplier: round.phase === "CRASHED" || round.phase === "SETTLED" ? round.crash_multiplier : null,
+            } : null;
             send({
-              round: round ?? null,
+              round: publicRound,
               config: config ?? null,
               my_bets: myBets ?? [],
               availability: config?.game_enabled && !config?.maintenance_mode && !config?.emergency_stop ? "available" : "disabled",
