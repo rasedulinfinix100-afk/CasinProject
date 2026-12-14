@@ -35,14 +35,17 @@ export default function BetsFeed({phase,multiplier,myItems=[],avatar=null,roundI
       </div>;
     })}
     {tab==='ALL BETS'&&virtualItems.length>0&&<div className="virtual-feed-divider"><span>VIRTUAL ACTIVITY</span><small>{Number(virtualSummary?.players??0).toLocaleString('en-US')} PLAYERS</small></div>}
-    {tab==='ALL BETS'&&virtualItems.length>0&&<div className="virtual-bets-summary">
-      <div className="virtual-bets-left">
+    {tab==='ALL BETS'&&virtualItems.length>0&&<>
+    <div className="virtual-bets-summary">
+      <div className="virtual-bets-top">
         <div className="virtual-bets-avatars">{virtualItems.slice(0,3).map((p:any,i:number)=><img key={p.id??i} src={getProfileAvatarUrl(p.avatar)} alt="" loading="lazy" />)}</div>
-        <strong>{Number(virtualSummary?.cashed_out??0).toLocaleString('en-US')}/{Number(virtualSummary?.players??0).toLocaleString('en-US')} Bets</strong>
-        <div className="virtual-bets-progress"><i style={{width:`${Math.min(100,Number(virtualSummary?.players)>0?Number(virtualSummary?.cashed_out??0)/Number(virtualSummary.players)*100:0)}%`}} /></div>
+        <div className="virtual-bets-total"><strong>{Number(virtualSummary?.cashout_total??0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</strong><small>Total win BDT</small></div>
       </div>
-      <div className="virtual-bets-total"><strong>{Number(virtualSummary?.cashout_total??0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</strong><small>Total win BDT</small></div>
-    </div>}
+      <strong className="virtual-bets-count">{Number(virtualSummary?.cashed_out??0).toLocaleString('en-US')}/{Number(virtualSummary?.players??0).toLocaleString('en-US')} Bets</strong>
+      <div className="virtual-bets-progress"><i style={{width:`${Math.min(100,Number(virtualSummary?.players)>0?Number(virtualSummary?.cashed_out??0)/Number(virtualSummary.players)*100:0)}%`}} /></div>
+    </div>
+    <div className="virtual-feed-columns"><span>PLAYER</span><span>BET BDT</span><span>X</span><span>WIN BDT</span></div>
+    </>}
     {tab==='ALL BETS'&&virtualItems.map((bet:any)=>{
       const cashedOut=bet.status==='cashed_out';
       const mv=bet.cashout_multiplier==null?null:Number(bet.cashout_multiplier);
