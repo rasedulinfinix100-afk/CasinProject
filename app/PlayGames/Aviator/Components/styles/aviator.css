@@ -2561,3 +2561,8 @@
  .my-bet-feed-row:not(.virtual-feed-row){grid-template-columns:minmax(0,1.5fr) minmax(58px,.8fr) minmax(42px,.42fr) minmax(66px,.8fr)!important;height:44px!important;min-height:44px!important;max-height:44px!important}
 }
 
+
+
+/* TOP tab temporary technical notice */
+.top-technical-message{min-height:116px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:22px 12px;color:#ff3b4f;text-align:center;font-size:13px;font-weight:800;line-height:1.55;letter-spacing:.2px}
+@media(max-width:520px){.top-technical-message{min-height:105px;padding:18px 8px;font-size:12px}}
