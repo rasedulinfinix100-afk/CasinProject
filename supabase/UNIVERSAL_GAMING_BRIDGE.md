@@ -107,3 +107,18 @@ The current Aviator registrations in both Project 2 `bridge_games` and Project 1
 
 ### Admin recovery monitoring — 2026-12-11
 - Aviator Admin Control v10 now reports pending debit/record/refund recovery intents alongside active, cashed-out, lost and refunded bet counts. The Admin Panel shows this as a separate Recovery Pending metric.
+
+
+## Referral Transfer Turnover settlement integration — 2026-12-15
+
+- Project 1 owns the isolated `referral-turnover-processor` Edge Function and the additive `referral_transfer_turnover_events` event table / `referral_transfer_process_game_turnover(...)` RPC.
+- Project 2's single `universal-gaming-bridge` invokes the processor only after a `settlement_credit` operation has been finalized as succeeded.
+- The processor does not trust client-supplied stake, payout or player identity. It asks the Bridge to verify the successful settlement and its related successful bet for the authenticated game/session, then uses the verified bet stake, settlement return amount and player UUID.
+- Contribution is settled net loss: `greatest(stake_amount - returned_amount, 0)`. A full losing bet (zero return) contributes its full stake; a win / zero net loss contributes nothing.
+- Event keys are deterministic per game + successful settlement operation; the new event table enforces uniqueness and the RPC applies each event atomically at most once.
+- If the processor is unavailable after wallet settlement succeeds, the Bridge reports the wallet operation as succeeded and the Referral Turnover callback as retry-required (HTTP 503). Replaying the same settlement request retries the isolated processor; wallet settlement idempotency prevents a second debit/credit.
+- Existing Project 1 `game_wallet_apply_operation()`, `game-wallet-api`, Referral functions and the Project 2 Bridge's existing wallet/auth/debit/credit logic are not replaced. The Bridge source change is limited to the additional verification and processor callback path.
+- Project 1 service-role credentials are not shared with Project 2.
+- Backups before implementation are stored under `backups/2026-12-15/`: live Bridge v12 source, main-branch Bridge source and pre-change master roadmap.
+- Deployed Project 1 processor: ACTIVE v1. Deployed Project 2 Universal Bridge: ACTIVE v13.
+- Pending: run a controlled non-production loss/win/idempotency test and verify the existing ৳320 active referral turnover progresses correctly before declaring the feature fully verified.
