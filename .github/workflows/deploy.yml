@@ -33,6 +33,10 @@ jobs:
           unzip -o public/images/avatars/avtar.zip -d public/images/avatars
           test -s public/images/avatars/av-1.png
           test -s public/images/avatars/av-72.png
+      - name: Setup Deno
+        uses: denoland/setup-deno@v2
+      - name: Verify Aviator Studio fairness vectors
+        run: deno test supabase/functions/_shared/aviator-studio-fairness-core.test.ts
       - name: Install dependencies
         run: npm install
       - name: Build Next.js static export
