@@ -74,3 +74,13 @@
  .aviator-admin-history-body{padding:10px}
  .aviator-admin-history-icon{width:32px;height:30px}
 }
+
+/* Keep the audit record count and history control on one line */
+.aviator-admin-audit-heading-actions{flex:none;display:flex;align-items:center;justify-content:flex-end;gap:9px;white-space:nowrap}
+.aviator-admin-audit-heading-actions>span{color:#AAB5C7;font-size:9px;font-weight:800;white-space:nowrap}
+.aviator-admin-audit-heading-actions .aviator-admin-history-icon{flex:none}
+@media(max-width:520px){
+ .aviator-admin-card>header:has(.aviator-admin-audit-heading-actions){align-items:center;gap:8px}
+ .aviator-admin-audit-heading-actions{gap:7px}
+ .aviator-admin-audit-heading-actions>span{font-size:8px}
+}
