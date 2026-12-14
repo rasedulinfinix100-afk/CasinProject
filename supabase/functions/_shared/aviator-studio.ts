@@ -12,6 +12,8 @@ export const reply = (body: unknown, status = 200) =>
 export const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
 export const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
 export const anonKey = Deno.env.get("SUPABASE_ANON_KEY") ?? "";
+const project1Url = "https://fvoufgrczbtjryguyekk.supabase.co";
+const project1PublishableKey = "sb_publishable_DmR9YH1jYVCPF-MsV6UNNg_BPuY6Msd";
 // Studio internal engine calls use the existing Project 2 service-role credential; no extra owner-managed secret is required.
 export const db = createClient(supabaseUrl, serviceKey, {
   auth: { persistSession: false, autoRefreshToken: false },
@@ -25,9 +27,20 @@ export async function authenticatedUser(req: Request) {
   const header = req.headers.get("Authorization") ?? "";
   if (!header.startsWith("Bearer ")) return null;
   const token = header.slice(7);
-  const { data, error } = await authDb.auth.getUser(token);
-  if (error || !data.user) return null;
-  return { id: data.user.id, token };
+  if (token.length < 40 || token.length > 8192) return null;
+  try {
+    // Player sessions are issued by Project 1 (Central User System), not
+    // Project 2. Validate the bearer token against its issuing Auth service.
+    const response = await fetch(project1Url + "/auth/v1/user", {
+      headers: { apikey: project1PublishableKey, Authorization: "Bearer " + token },
+    });
+    if (!response.ok) return null;
+    const user = await response.json().catch(() => null);
+    if (!user || typeof user.id !== "string") return null;
+    return { id: user.id, token };
+  } catch {
+    return null;
+  }
 }
 
 export async function requireStudioAdmin(req: Request, permission: string) {
