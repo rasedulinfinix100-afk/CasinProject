@@ -478,3 +478,16 @@ Owner explicitly rejected and cancelled the 1% house-edge model. This decision s
 - No existing function, table, SQL, RPC, Bridge configuration, Project 1 wallet/auth/financial logic or existing game frontend was modified.
 - No live wallet transactions, test bets, or unnecessary database log queries were run.
 - Studio remains disabled and real-money betting is unavailable until all gates above are completed.
+
+
+### Follow-up hardening notes
+- [x] Use a dedicated Studio-only helper and AES-256-GCM seed encryption; seed reveal is available only after the round is settled and the fairness endpoint independently reproduces the commitment/result.
+- [x] Keep the live crash multiplier out of the Player API response until the round is crashed/settled.
+- [x] Record the crash boundary timestamp from the server start time and deterministic curve duration, not from delayed polling time.
+- [x] Enforce configured intermission before creating the next round.
+- [x] Prevent Admin Game ON until Studio-only seed/engine secrets and an active Studio Bridge registration with required scopes exist.
+- [x] Remove duplicate Admin audit fetch from the Admin UI.
+- [ ] Add and verify a first-Super-Admin bootstrap procedure using the one-time Studio bootstrap identity secret.
+- [ ] Configure Studio-only secrets: `AVIATOR_STUDIO_SEED_ENCRYPTION_KEY` (32-byte hex), `AVIATOR_STUDIO_ENGINE_SECRET` (high-entropy secret), and `AVIATOR_STUDIO_BOOTSTRAP_ADMIN_USER_ID` (authorized initial Project 1 Auth UUID). Secret values must never be committed to GitHub.
+- [ ] Verify the HMAC rejection-sampling implementation with deterministic vectors and cross-check an independent verifier implementation.
+- [ ] Run the production build and Edge Function type checks in the project CI/runtime before deployment.
