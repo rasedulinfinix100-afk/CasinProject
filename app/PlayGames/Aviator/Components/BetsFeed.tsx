@@ -35,15 +35,23 @@ export default function BetsFeed({phase,multiplier,myItems=[],avatar=null,roundI
       </div>;
     })}
     {tab==='ALL BETS'&&virtualItems.length>0&&<div className="virtual-feed-divider"><span>VIRTUAL ACTIVITY</span><small>{Number(virtualSummary?.players??0).toLocaleString('en-US')} PLAYERS</small></div>}
+    {tab==='ALL BETS'&&virtualItems.length>0&&<div className="virtual-bets-summary">
+      <div className="virtual-bets-left">
+        <div className="virtual-bets-avatars">{virtualItems.slice(0,3).map((p:any,i:number)=><img key={p.id??i} src={getProfileAvatarUrl(p.avatar)} alt="" loading="lazy" />)}</div>
+        <strong>{Number(virtualSummary?.cashed_out??0).toLocaleString('en-US')}/{Number(virtualSummary?.players??0).toLocaleString('en-US')} Bets</strong>
+        <div className="virtual-bets-progress"><i style={{width:`${Math.min(100,Number(virtualSummary?.players)>0?Number(virtualSummary?.cashed_out??0)/Number(virtualSummary.players)*100:0)}%`}} /></div>
+      </div>
+      <div className="virtual-bets-total"><strong>{Number(virtualSummary?.cashout_total??0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</strong><small>Total win BDT</small></div>
+    </div>}
     {tab==='ALL BETS'&&virtualItems.map((bet:any)=>{
       const cashedOut=bet.status==='cashed_out';
       const mv=bet.cashout_multiplier==null?null:Number(bet.cashout_multiplier);
       const mc=mv===null?'':mv<2?'is-low':mv<10?'is-medium':'is-high';
       return <div className={`feed-row my-bet-feed-row virtual-feed-row ${cashedOut?'is-cashed-out':'is-not-cashed-out'}`} key={bet.id}>
         <span className="feed-player"><i className="my-bet-avatar"><img src={getProfileAvatarUrl(bet.avatar)} alt="" loading="lazy" /></i><span>{bet.player_label} · #{bet.round_no}</span></span>
-        <b>{Number(bet.stake_bdt).toLocaleString('en-US')}</b>
+        <b>{Number(bet.stake_bdt).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</b>
         <span className="my-bet-multiplier">{mv===null?'—':<strong className={mc}>{mv.toFixed(2)}x</strong>}</span>
-        <strong className={cashedOut?'feed-win':''}>{bet.status==='lost'?'0':Number(bet.payout_bdt)>0?Number(bet.payout_bdt).toLocaleString('en-US'):'—'}</strong>
+        <strong className={cashedOut?'feed-win':''}>{bet.status==='lost'?'0':Number(bet.payout_bdt)>0?Number(bet.payout_bdt).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—'}</strong>
       </div>;
     })}
     {tab==='ALL BETS'&&virtualSummary&&<div className="virtual-feed-summary">
