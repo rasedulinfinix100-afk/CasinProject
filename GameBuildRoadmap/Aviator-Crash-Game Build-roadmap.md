@@ -2412,3 +2412,10 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Both desktop and mobile BetsFeed instances receive the same Game ID prop.
 - [ ] Verify after GitHub Pages deployment that the selected avatar is present in this account's existing localStorage selection and that the real Game ID renders in MY BETS.
 - No database, Supabase function, wallet, real bet, settlement or virtual activity behavior changed in this update.
+
+
+## MY BETS compact row parity with Virtual Activity (2026-12-14)
+- [x] Matched authenticated MY BETS row height, minimum/maximum height, avatar size, padding, corner radius, inter-row spacing and four-column grid to the compact Virtual Activity row dimensions.
+- [x] Kept real MY BETS row identity, selected avatar, stake, multiplier and payout data unchanged; only presentation CSS changed.
+- [ ] Verify the final mobile screenshot after Pages deployment.
+- No Supabase functions, database, wallet, real bet, settlement or round logic changed.
