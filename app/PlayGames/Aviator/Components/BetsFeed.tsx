@@ -5,9 +5,9 @@ import { getProfileAvatarUrl } from '../../../../lib/profileAvatars';
 
 type BetRow = {id:string;round_no:number;slot_no:number;stake_bdt:number|string;status:string;cashout_multiplier:number|string|null;payout_bdt:number|string;};
 type PublicBet = BetRow & {player_label:string;avatar:string};
-type Props = {phase:string;multiplier:number;myItems?:BetRow[];avatar?:string|null;roundId?:string|null;allItems?:PublicBet[];summary?:any;virtualItems?:PublicBet[];virtualSummary?:any};
+type Props = {phase:string;multiplier:number;myItems?:BetRow[];avatar?:string|null;playerId?:string|null;roundId?:string|null;allItems?:PublicBet[];summary?:any;virtualItems?:PublicBet[];virtualSummary?:any};
 
-export default function BetsFeed({phase,multiplier,myItems=[],avatar=null,roundId=null,allItems=[],summary=null,virtualItems=[],virtualSummary=null}:Props) {
+export default function BetsFeed({phase,multiplier,myItems=[],avatar=null,playerId=null,roundId=null,allItems=[],summary=null,virtualItems=[],virtualSummary=null}:Props) {
   const [tab,setTab]=useState('ALL BETS');
   const [myVisible,setMyVisible]=useState(25);
   useEffect(()=>setMyVisible(25),[roundId,myItems.length]);
@@ -25,7 +25,7 @@ export default function BetsFeed({phase,multiplier,myItems=[],avatar=null,roundI
       const cashedOut=bet.status==='cashed_out';
       const mv=bet.cashout_multiplier==null?null:Number(bet.cashout_multiplier);
       const mc=mv===null?'':mv<2?'is-low':mv<10?'is-medium':'is-high';
-      const player=tab==='MY BETS'?'YOU':bet.player_label;
+      const player=tab==='MY BETS'?(playerId||'YOU'):bet.player_label;
       const image=tab==='MY BETS'?avatar:bet.avatar;
       return <div className={`feed-row my-bet-feed-row ${cashedOut?'is-cashed-out':'is-not-cashed-out'}`} key={bet.id}>
         <span className="feed-player"><i className="my-bet-avatar">{image?<img src={getProfileAvatarUrl(image)} alt="" />:player.slice(0,1)}</i><span>{player} · #{bet.round_no}</span></span>
