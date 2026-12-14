@@ -67,6 +67,8 @@ export function useAviatorAudio(phase: RoundPhase) {
     const context = contextRef.current;
     const buffer = buffersRef.current[key];
     if (!context || context.state !== 'running' || !buffer || !preferencesRef.current[key]) return;
+    // Background music is a single persistent loop; never restart it on every touch/unlock.
+    if (key === 'music' && loop && nodesRef.current.music) return;
     if (key === 'music') stop('music');
     if (key === 'flying') stop('flying');
     if (key === 'crash') stop('crash');
@@ -163,12 +165,33 @@ export function useAviatorAudio(phase: RoundPhase) {
     void loadAudioAssets();
 
     const handleGesture = () => { void unlock(); };
+    const pauseAudioWhenHidden = () => {
+      if (document.visibilityState === 'hidden') {
+        if (context.state === 'running') void context.suspend().catch(() => {});
+      } else if (unlockedRef.current && context.state === 'suspended') {
+        void context.resume().catch(() => {});
+      }
+    };
+    const pauseAudioOnPageHide = () => {
+      if (context.state === 'running') void context.suspend().catch(() => {});
+    };
+    const resumeAudioOnPageShow = () => {
+      if (unlockedRef.current && document.visibilityState === 'visible' && context.state === 'suspended') {
+        void context.resume().catch(() => {});
+      }
+    };
+    document.addEventListener('visibilitychange', pauseAudioWhenHidden);
+    window.addEventListener('pagehide', pauseAudioOnPageHide);
+    window.addEventListener('pageshow', resumeAudioOnPageShow);
     window.addEventListener('pointerdown', handleGesture, { passive: true });
     window.addEventListener('keydown', handleGesture);
     return () => {
       cancelled = true;
       window.clearTimeout(assetDeadline);
       controller.abort();
+      document.removeEventListener('visibilitychange', pauseAudioWhenHidden);
+      window.removeEventListener('pagehide', pauseAudioOnPageHide);
+      window.removeEventListener('pageshow', resumeAudioOnPageShow);
       window.removeEventListener('pointerdown', handleGesture);
       window.removeEventListener('keydown', handleGesture);
       (Object.keys(nodesRef.current) as AudioKey[]).forEach(stop);
