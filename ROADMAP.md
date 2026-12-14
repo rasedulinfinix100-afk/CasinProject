@@ -4110,3 +4110,13 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - **Protected / unchanged:** `supabase/functions/aviator-virtual-activity/index.ts` remains unchanged (blob `034c6e5da55b7d371b3b668915d8e04b44cdf7cb`). No Supabase Edge Function deployment, database writes, SQL, migrations, Project 1/Project 2 schema/data, real wallet, real bet/cashout/settlement or Universal Gaming Bridge changes were made.
 - [ ] Verify the hosted build and visually test the complete countdown-to-flight transition on mobile; deployment status has not yet been confirmed.
 - **Restoration:** revert only the three files listed above to their pre-flow versions/commits to remove this enhancement. Do not change the Virtual Activity Edge Function or database. Previously documented visibility CSS switches for the real-player summary/headers and Virtual Activity divider remain independent.
+
+
+## Aviator — Virtual player label privacy/display formatting (2026-12-14)
+
+- [x] Frontend-only display update in `app/PlayGames/Aviator/Components/BetsFeed.tsx`: remove the visible `VIRTUAL ` prefix from virtual player labels and mask the middle eight ID digits as `***`, retaining the `GiD` prefix, the first two digits, and the last two digits. Example: `VIRTUAL GiD000142400000` displays as `GiD00***00` (round suffix `· #round_no` remains displayed).
+- [x] Formatting is applied only when rendering the virtual-player label in the All Bets list. The original `player_label` data is not changed.
+- [x] Commit: `0bb5af14ab6fd4fd39d07d8c87db8a2ae5f23c33`; verified current `BetsFeed.tsx` blob SHA: `50579abd98cb1eaa381bb8eae0ed7b2506f326ae`.
+- **Unchanged:** `supabase/functions/aviator-virtual-activity/index.ts`, ID generation, Virtual Player data, avatars, bet/win/cashout logic, database/SQL, real wallet, Bridge and other game logic.
+- [ ] Verify the hosted build and the displayed masked ID on mobile after deployment.
+- **Restore:** revert the `formatVirtualPlayerLabel` helper and restore the virtual row label to `{bet.player_label}` in `BetsFeed.tsx`; no Edge Function or database change is required.
