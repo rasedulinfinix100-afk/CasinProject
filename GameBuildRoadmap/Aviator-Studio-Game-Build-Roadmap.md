@@ -491,3 +491,20 @@ Owner explicitly rejected and cancelled the 1% house-edge model. This decision s
 - [ ] Configure Studio-only secrets: `AVIATOR_STUDIO_SEED_ENCRYPTION_KEY` (32-byte hex), `AVIATOR_STUDIO_ENGINE_SECRET` (high-entropy secret), and `AVIATOR_STUDIO_BOOTSTRAP_ADMIN_USER_ID` (authorized initial Project 1 Auth UUID). Secret values must never be committed to GitHub.
 - [ ] Verify the HMAC rejection-sampling implementation with deterministic vectors and cross-check an independent verifier implementation.
 - [ ] Run the production build and Edge Function type checks in the project CI/runtime before deployment.
+
+
+## 17. Database application and CI verification — 2026-12-15
+
+- [x] Applied `aviator_studio_core_v1` to Project 2 (`tvmzoquucfxtqddmftid`); Supabase recorded migration version `20261214202339`.
+- [x] Applied `aviator_studio_fk_indexes_v1`; Supabase recorded migration version `20261214202423`.
+- [x] Verified all five Studio tables exist, RLS is enabled, config has exactly one default row, and rounds/bets/admin/audit tables have zero rows.
+- [x] Verified `anon` and `authenticated` have no direct SELECT privilege on Studio bets; `service_role` has required server-side access.
+- [x] Added CI route assertions for both Aviator Studio Player and Admin static-export pages.
+- [ ] Latest GitHub Pages build/deploy run `49384440580` is pending; wait for and inspect its result.
+- [ ] Do not deploy Studio Edge Functions until engine scheduling is protected from per-player request amplification, atomic bet/cashout/refund/settlement and recovery are implemented, required secrets are configured, and a one-time initial Studio Super Admin bootstrap is completed.
+- [ ] Do not activate the game or create the `aviator_studio` Bridge registration until the above controls and an approved safe-wallet test plan are ready.
+
+### Safety status
+- Project 2 schema only has been extended with Studio-owned tables/indexes.
+- No existing Project 2 function, existing game table, Universal Bridge code/config, or Project 1 resource was changed.
+- No Studio Edge Function has been deployed; no Studio bet, round, admin or audit data has been generated.
