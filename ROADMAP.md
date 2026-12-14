@@ -4569,3 +4569,21 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] No Project 1 objects, Project 2 Edge Functions, Universal Gaming Bridge, game routes, game mechanics, wallet, betting, settlement, or financial logic changed.
 - [ ] Verify GitHub Actions build and GitHub Pages deployment after this correction.
 - [ ] Verify the live asset URL `/CasinProject/videos/aviator-footer.webm`, Admin preview, and Homepage video tile in Android Chrome.
+
+
+## Aviator Studio — independent new game (2026-12-15)
+
+- [x] Record the owner-provided Android screenshots as the Aviator Studio frontend visual reference.
+- [x] Record the required frontend paths: `app/PlayGames/AviatorStudio/` and `app/PlayGames/AviatorStudio/Components/`.
+- [x] Complete a read-only reference audit of the existing Aviator Admin Control, its admin-access pattern, operational controls, history, role/permission management and audit approach.
+- [x] Record the separate Aviator secure multiplier-exposure control pattern for reference only.
+- [x] Establish the isolation rule: no existing Aviator or other game-specific functions, APIs, tables, RPCs, components or admin-access functions may be reused by Aviator Studio.
+- [x] Establish that Studio must have independent Edge Function `index.ts` entrypoints, independent admin authorization and independent game data/configuration.
+- [x] Record the Universal Gaming Bridge as the only planned shared generic integration, subject to separate Studio registration/integration authorization; no Bridge or Project 1 change is authorized here.
+- [x] Add the separate detailed roadmap: `GameBuildRoadmap/Aviator-Studio-Game-Build-Roadmap.md`.
+- [ ] Finalize Studio gameplay rules, result algorithm, fairness model, bet/cashout behavior and limits with the owner.
+- [ ] Design the minimum Studio-only database schema and security policies.
+- [ ] Implement and test Studio-only Edge Functions; do not modify existing game functions.
+- [ ] Implement the approved mobile-first UI from the supplied references.
+- [ ] Complete isolation, security, idempotency, recovery, responsive UI, build and safe-environment E2E tests before production enablement.
+- [x] Read-only review completed without changing existing source code, functions, SQL, tables, RPCs, Bridge, secrets or deployments; no test transactions or unnecessary log queries were generated.
