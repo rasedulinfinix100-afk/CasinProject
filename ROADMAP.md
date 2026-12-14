@@ -4310,3 +4310,13 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Kept the aircraft transform and both trail SVG paths on the same RAF callback. Added compositor hints for aircraft/propeller and the trail SVG.
 - [x] Did not change the server clock, multiplier formula, auto-cashout, bet placement, cashout, crash result, wallet, Bridge, Supabase, database or game settlement behavior.
 - [ ] Mobile device FPS/smoothness confirmation pending. 60 FPS is a target, not a guaranteed result on every handset.
+
+
+## Aviator header — owner-provided image logo (2026-12-14)
+
+- [x] Added the supplied AVIATOR artwork as `public/images/aviator-header-logo.png`; cropped the transparent canvas padding and optimized the asset for the compact game header.
+- [x] Replaced only the header's text wordmark and LIVE tag with the supplied image, retaining the existing Aviator home link.
+- [x] Added header-scoped image sizing/alignment rules for mobile and larger viewports.
+- [x] Changed only `public/images/aviator-header-logo.png`, `app/PlayGames/Aviator/Components/AviatorHeader.tsx`, and the appended header-specific rules in `app/PlayGames/Aviator/Components/styles/aviator.css`.
+- [x] Header balance, menu, chat controls and handlers remain unchanged. No game, round, wallet, betting, cashout, Bridge, API, Supabase, database or financial logic was changed.
+- [ ] Verify deployed header appearance on the owner's mobile viewport.
