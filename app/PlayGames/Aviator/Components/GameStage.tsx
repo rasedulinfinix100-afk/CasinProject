@@ -152,9 +152,11 @@ function GameStage({ phase, multiplier, countdown, countdownProgress, crashAt, f
 }
 
 function areStagePropsEqual(previous: Props, next: Props) {
-  const sameAvatars = previous.virtualAvatars === next.virtualAvatars ||
-    (previous.virtualAvatars.length === next.virtualAvatars.length &&
-      previous.virtualAvatars.every((avatar, index) => avatar === next.virtualAvatars[index]));
+  const previousAvatars = previous.virtualAvatars ?? [];
+  const nextAvatars = next.virtualAvatars ?? [];
+  const sameAvatars = previousAvatars === nextAvatars ||
+    (previousAvatars.length === nextAvatars.length &&
+      previousAvatars.every((avatar, index) => avatar === nextAvatars[index]));
   return previous.phase === next.phase &&
     previous.countdown === next.countdown &&
     previous.countdownProgress === next.countdownProgress &&
