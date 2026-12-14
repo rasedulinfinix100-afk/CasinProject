@@ -230,7 +230,7 @@ Status: complete design baseline for Phase 2 planning. Values below are Studio d
 - Crash distribution v1: fixed 1% house edge. Generate a cryptographically secure 32-byte server seed per round and publish SHA-256(server_seed) before betting opens. Compute HMAC-SHA256 with server_seed as the key and UTF-8 message `aviator-studio-crash-v1|<round_id>|<nonce>`. Interpret the first 13 hexadecimal digest characters as an unsigned 52-bit integer `r` (0 through 2^52−1). If `r mod 100 = 0`, crash at 1.00x. Otherwise calculate `crash = max(1.00, floor((99 * 2^52 / (2^52 - r)) * 100) / 100)`. Store the algorithm version and nonce in the round record. Publish the seed only after the round is irreversibly settled. The implementation must include fixed test vectors for boundary values (r=0, r=1, r=2^52−1, and r mod 100 = 0) and independent verifier tests before real bets are enabled.
 - A server-seed hash is committed before betting opens. After the round settles, the seed is revealed with round ID, client seed/nonce and algorithm version so a verifier can reproduce the crash result.
 - The algorithm and 1% edge are fixed for the initial Studio release. They are not adjustable by ordinary Admin settings.
-- Admins cannot set, preview, force, edit or secretly expose the next crash multiplier. No hidden no-crash-through override, forced outcome or per-player outcome adjustment is part of this specification.
+- Admins may configure an optional minimum crash multiplier and/or maximum crash multiplier for future rounds only. Both values, including an unset state, must be shown to players in the Rules/Fairness screen before betting opens and included in that round's immutable public config snapshot/proof. The server enforces the bounds; Admin never supplies the actual result. A maximum cap can be applied to the base distribution by capping outcomes above the configured maximum at that maximum, with exact crash/cashout boundary ordering specified and tested. A minimum floor above 1.00x is mathematically incompatible with a guaranteed 1% house edge: if the round cannot crash before (for example) 10.00x, a player who cashes out at 10.00x is guaranteed at least a 10x gross return. Therefore the initial 1% house-edge guarantee applies only when the minimum is unset or 1.00x. The system must reject enabling a minimum above 1.00x while claiming the 1% guarantee, unless the owner explicitly chooses to suspend/change the 1% guarantee and the changed RTP is disclosed. No hidden override, forced per-player outcome or Admin-selected exact crash point is allowed.
 - Any future algorithm or RTP change requires a new version, disclosure, independent verification and a separate owner-approved roadmap change.
 
 ### 8.5 Payout and wallet rules
@@ -283,7 +283,7 @@ Mirror the existing Admin Control information architecture, not its functions, A
 - Studio Admin authorization validates the current Project 1 Auth user identity and then checks the Studio-owned admin registry. It must not call existing `game-admin-access` or rely on existing `game_admins` rows.
 - Game ON/OFF, maintenance and emergency stop may prevent new rounds/bets, but must not abandon already-debited bets. Existing cashouts, refunds and settlement recovery must remain available.
 - Emergency Stop must stop new betting safely and preserve settlement/refund/recovery paths.
-- Admin cannot edit a live round's crash point, force cashout, change an individual player's result or modify fairness seeds.
+- Admin cannot edit a live round's crash point, force cashout, change an individual player's result or modify fairness seeds. Crash-bound changes apply only to future rounds and must be disclosed to players before betting opens.
 
 ## 10. Independent Aviator Studio Edge Functions — minimum set
 
@@ -342,7 +342,7 @@ The existing generic tables `bridge_games`, `bridge_sessions` and `bridge_operat
 - min_bet_bdt, max_bet_bdt, maximum_gross_payout_bdt
 - betting_duration_ms, intermission_duration_ms
 - max_autoplay_rounds, max_auto_cashout_multiplier
-- algorithm_version, house_edge_bps (fixed at 100 for initial release; not Admin-editable)
+- algorithm_version, house_edge_bps (fixed at 100 for baseline mode), min_crash_multiplier (nullable; default 1.00), max_crash_multiplier (nullable; default unset), bounds_mode, rtp_disclosure_mode
 - revision, updated_by, update_reason, created_at, updated_at
 
 **B. `aviator_studio_rounds`** — authoritative round and fairness record; expected 18+ columns:
@@ -350,7 +350,7 @@ The existing generic tables `bridge_games`, `bridge_sessions` and `bridge_operat
 - betting_opens_at, betting_closes_at, started_at, crashed_at, settled_at
 - server_seed_ciphertext, server_seed_iv, server_seed_hash
 - client_seed, nonce, crash_multiplier
-- algorithm_version, house_edge_bps, config_snapshot
+- algorithm_version, house_edge_bps, min_crash_multiplier, max_crash_multiplier, config_snapshot
 - proof_status, created_at, updated_at
 
 Server seed is encrypted at rest and never returned before settlement/reveal. Public read policies expose only safe commitment/proof fields for eligible rounds.
@@ -401,9 +401,23 @@ The five Studio tables above are the complete initial logical model. Do not add 
 
 ## 13. Decisions and items explicitly not included
 
-- No Admin-controlled next-round multiplier, hidden result exposure, forced outcome or player-specific result.
+- No Admin-selected exact next-round multiplier, hidden result exposure, forced outcome or player-specific result. Optional min/max crash bounds are permitted only as disclosed, server-enforced future-round configuration; a minimum above 1.00x suspends the guaranteed 1% house-edge claim unless the owner separately changes and discloses the RTP policy.
 - No fake/demo activity represented as genuine player activity.
 - No Free Bets/promo credits until a real promotional-credit policy and funding/settlement rules are separately specified.
 - No separate tables for 4–5 fields, quick amounts, UI preferences, history cache, stats, autoplay or fairness proof.
 - No real-money production enablement before approved Bridge registration and end-to-end reconciliation tests.
 - No existing Aviator/Jackpot A source, function, schema, RPC or UI reuse.
+
+
+## 14. Owner-confirmed Admin crash-bound control — 2026-12-15
+
+Owner confirmed that Admin-configured Minimum/Maximum Crash Multiplier values must be publicly visible to players in the Rules or Fairness page.
+
+- Admin may set Minimum only, Maximum only, both, or neither (unset).
+- Bounds apply to future rounds only; they cannot modify a round after betting opens.
+- The server generates and enforces the result. Admin settings constrain the permitted result range but do not select the exact result.
+- The configured minimum and maximum (including whether each is unset), algorithm version and relevant RTP mode are snapshotted per round and publicly disclosed before betting opens.
+- Any bound change is reason-required and recorded in Studio Admin Audit.
+- Maximum cap behavior: outcomes above the configured maximum are capped at that maximum; cashout/crash boundary ordering must be deterministic and covered by fairness test vectors.
+- Critical mathematical compatibility rule: a minimum crash floor greater than 1.00x cannot coexist with a guaranteed 1% house edge. If minimum is 10.00x, a cashout at 10.00x is guaranteed before the crash, yielding at least 10x gross return. Therefore baseline 1% house-edge mode permits minimum unset or 1.00x only. If the owner wants a higher minimum, the game must explicitly switch to a separately disclosed RTP mode and must not claim a 1% house edge. The Admin UI/API must prevent an undisclosed or contradictory combination.
+- Owner has confirmed public disclosure. The exact policy for whether a minimum above 1.00x may be enabled with a separately disclosed non-1% RTP remains a decision before implementation.
