@@ -21,6 +21,10 @@ async function createRound() {
     .select("*").eq("id", 1).single();
   if (configError || !config) throw new Error("STUDIO_CONFIG_UNAVAILABLE");
   if (!config.game_enabled || config.maintenance_mode || config.emergency_stop) return null;
+  const {data:lastSettled}=await db.from("aviator_studio_rounds").select("settled_at")
+    .eq("phase","SETTLED").order("round_no",{ascending:false}).limit(1).maybeSingle();
+  if (lastSettled?.settled_at && Date.now() < Date.parse(lastSettled.settled_at) + Number(config.intermission_duration_ms))
+    return null;
   const seed = randomHex(32);
   const encrypted = await encryptServerSeed(seed);
   const clientSeed = randomHex(16);
