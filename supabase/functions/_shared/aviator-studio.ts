@@ -31,17 +31,22 @@ export async function authenticatedUser(req: Request) {
 }
 
 export async function requireStudioAdmin(req: Request, permission: string) {
-  const user = await authenticatedUser(req);
-  if (!user) return null;
+  // The existing game-admin-access endpoint validates Project 1 Auth tokens
+  // itself. Do not first validate that token against Project 2 Auth.
+  const header = req.headers.get("Authorization") ?? "";
+  if (!header.startsWith("Bearer ")) return null;
+  const token = header.slice(7);
+  if (token.length < 40 || token.length > 8192) return null;
   const response = await fetch(supabaseUrl + "/functions/v1/game-admin-access", {
     method: "POST",
-    headers: { "Content-Type": "application/json", apikey: anonKey, Authorization: "Bearer " + user.token },
+    headers: { "Content-Type": "application/json", apikey: anonKey, Authorization: "Bearer " + token },
     body: JSON.stringify({ action: "check", game_key: "aviator", required_permission: permission }),
   }).catch(() => null);
   if (!response?.ok) return null;
   const access = await response.json().catch(() => null);
-  if (!access?.authorized || access.user_id !== user.id) return null;
-  return { ...user, role: access.role, permissions: { [permission]: true, manage_admins: access.role === "super_admin" } };
+  if (!access?.authorized || typeof access.user_id !== "string") return null;
+  return { id: access.user_id, token, role: access.role,
+    permissions: { [permission]: true, manage_admins: access.role === "super_admin" } };
 }
 
 export async function boundedMultiplier(
