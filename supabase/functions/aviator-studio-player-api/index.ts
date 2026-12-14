@@ -1,5 +1,5 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
-import { db, reply, corsHeaders, authenticatedUser, supabaseUrl, serviceKey } from "../_shared/aviator-studio.ts";
+import { db, reply, corsHeaders, authenticatedUser, supabaseUrl, serviceKey, ensureStudioBridgeSession, studioBridgeRequest } from "../_shared/aviator-studio.ts";
 
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });
@@ -33,8 +33,49 @@ Deno.serve(async (req: Request) => {
     if (error) return reply({error:"STUDIO_HISTORY_UNAVAILABLE"},503);
     return reply({bets:data??[]});
   }
-  if (["bet","cancel","cashout"].includes(action)) {
-    return reply({error:"STUDIO_BRIDGE_NOT_REGISTERED",message:"Aviator Studio wallet integration is not enabled yet. No debit or credit was attempted."},503);
+  if (action === "bet") {
+    const roundId = String(body.round_id ?? "");
+    const slotNo = Number(body.slot_no);
+    const requestId = String(body.client_request_id ?? "");
+    const stake = Number(body.stake_bdt);
+    const autoCashout = body.auto_cashout_multiplier == null ? null : Number(body.auto_cashout_multiplier);
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(roundId) ||
+        ![1,2].includes(slotNo) || requestId.length < 8 || requestId.length > 128 ||
+        !Number.isFinite(stake) || stake <= 0 || Math.round(stake*100)!==stake*100 ||
+        (autoCashout!==null && (!Number.isFinite(autoCashout)||autoCashout<1.01||autoCashout>1000))) {
+      return reply({error:"INVALID_BET_REQUEST"},400);
+    }
+    let session: {sessionId:string;sessionToken:string};
+    try { session = await ensureStudioBridgeSession(user.id,user.token); }
+    catch (e) { return reply({error:e instanceof Error?e.message:"STUDIO_SESSION_UNAVAILABLE"},503); }
+    const {data: reservation,error:reserveError}=await db.rpc("aviator_studio_reserve_bet",{
+      p_player_user_id:user.id,p_round_id:roundId,p_slot_no:slotNo,p_client_request_id:requestId,
+      p_stake_bdt:stake,p_auto_cashout_multiplier:autoCashout,p_bridge_session_id:session.sessionId,
+    });
+    if(reserveError||!reservation?.ok) return reply({error:reservation?.error??"BET_RESERVATION_FAILED"},reservation?.error==="GAME_NOT_AVAILABLE"?423:409);
+    const bet=reservation.bet;
+    if(bet.status==="accepted") return reply({bet,replayed:true});
+    const idem="studio-bet-"+bet.id;
+    const operation=await studioBridgeRequest(session.sessionToken,"bet_debit",{
+      idempotency_key:idem,external_event_id:"aviator-studio-bet:"+bet.id,amount:Number(bet.stake_bdt).toFixed(2),
+    });
+    const operationId=operation.data?.operation_id;
+    if(operationId) {
+      await db.from("aviator_studio_bets").update({
+        debit_bridge_operation_id:operationId,updated_at:new Date().toISOString(),
+      }).eq("id",bet.id).eq("status","pending_debit");
+    }
+    if(!operation.ok||operation.data?.status!=="succeeded") {
+      return reply({error:"BET_DEBIT_PENDING",status:operation.data?.status??"unknown",bet_id:bet.id},202);
+    }
+    const {data:accepted,error:acceptError}=await db.from("aviator_studio_bets").update({
+      status:"accepted",debit_bridge_operation_id:operationId,updated_at:new Date().toISOString(),
+    }).eq("id",bet.id).eq("status","pending_debit").select("id,round_id,round_no,slot_no,stake_bdt,status,auto_cashout_multiplier").maybeSingle();
+    if(acceptError||!accepted) return reply({error:"BET_FINALIZE_PENDING",bet_id:bet.id},202);
+    return reply({bet:accepted});
+  }
+  if (["cancel","cashout"].includes(action)) {
+    return reply({error:"STUDIO_ACTION_NOT_READY",message:"This action remains fail-closed until its atomic settlement path is deployed."},503);
   }
   return reply({error:"UNKNOWN_ACTION"},400);
 });
