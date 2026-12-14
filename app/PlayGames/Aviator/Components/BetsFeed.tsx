@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { getProfileAvatarUrl } from '../../../../lib/profileAvatars';
+import { PROFILE_AVATARS, getProfileAvatarUrl } from '../../../../lib/profileAvatars';
 
 type BetRow = {id:string;round_no:number;slot_no:number;stake_bdt:number|string;status:string;cashout_multiplier:number|string|null;payout_bdt:number|string;};
 type PublicBet = BetRow & {player_label:string;avatar:string};
@@ -26,7 +26,7 @@ export default function BetsFeed({phase,multiplier,myItems=[],avatar=null,player
       const mv=bet.cashout_multiplier==null?null:Number(bet.cashout_multiplier);
       const mc=mv===null?'':mv<2?'is-low':mv<10?'is-medium':'is-high';
       const player=tab==='MY BETS'?(playerId||'YOU'):bet.player_label;
-      const image=tab==='MY BETS'?avatar:bet.avatar;
+      const image=tab==='MY BETS'?(avatar||PROFILE_AVATARS[0]):bet.avatar;
       return <div className={`feed-row my-bet-feed-row ${cashedOut?'is-cashed-out':'is-not-cashed-out'}`} key={bet.id}>
         <span className="feed-player"><i className="my-bet-avatar">{image?<img src={getProfileAvatarUrl(image)} alt="" />:player.slice(0,1)}</i><span>{player}</span></span>
         <b>{Number(bet.stake_bdt).toLocaleString('en-US')}</b>
