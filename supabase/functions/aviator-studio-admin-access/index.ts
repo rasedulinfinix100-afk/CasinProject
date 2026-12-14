@@ -7,26 +7,6 @@ Deno.serve(async (req: Request) => {
   const body = await req.json().catch(() => null);
   if (!body || typeof body !== "object" || Array.isArray(body)) return reply({ error: "INVALID_JSON" }, 400);
   const action = String(body.action ?? "");
-  if (action === "bootstrap") {
-    const user = await authenticatedUser(req);
-    const bootstrapId = Deno.env.get("AVIATOR_STUDIO_BOOTSTRAP_ADMIN_USER_ID") ?? "";
-    if (!user || user.id !== bootstrapId) return reply({ error: "BOOTSTRAP_NOT_AUTHORIZED" }, 403);
-    const { count, error } = await db.from("aviator_studio_admins").select("user_id", { count: "exact", head: true });
-    if (error || (count ?? 0) > 0) return reply({ error: "BOOTSTRAP_ALREADY_USED" }, 409);
-    const reason = typeof body.reason === "string" ? body.reason.trim() : "";
-    if (reason.length < 5 || reason.length > 500) return reply({ error: "REASON_REQUIRED" }, 400);
-    const { error: insertError } = await db.from("aviator_studio_admins").insert({
-      user_id: user.id, role: "studio_super_admin",
-      permissions: { manage_settings: true, manage_game_state: true, view_operations: true, view_audit: true, manage_admins: true },
-      created_by: user.id, note: reason,
-    });
-    if (insertError) return reply({ error: "BOOTSTRAP_FAILED" }, 503);
-    await db.from("aviator_studio_admin_audit").insert({
-      actor_user_id: user.id, target_user_id: user.id, action: "admin_grant",
-      after_state: { role: "studio_super_admin" }, reason,
-    });
-    return reply({ authorized: true, bootstrapped: true });
-  }
   const admin = await requireStudioAdmin(req, action === "list" ? "manage_admins" : "manage_admins");
   if (!admin) return reply({ error: "STUDIO_ADMIN_PERMISSION_REQUIRED" }, 403);
   if (action === "check") return reply({ authorized: true, user_id: admin.id, role: admin.role, permissions: admin.permissions });
