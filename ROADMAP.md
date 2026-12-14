@@ -4653,3 +4653,22 @@ Last update: 2026-12-15. Studio-specific progress and acceptance criteria are ma
 - Project 2 already has the five Studio tables and two Studio migrations applied (see feature roadmap); no Studio bets or wallet transactions were created.
 - NOT COMPLETE: Studio Edge Functions are not deployed; no `aviator_studio` Bridge registration exists; bet/cancel/cashout/refund/settlement/recovery remain fail-closed or unimplemented; engine tick throttling, fairness vectors, concurrency/idempotency and safe-wallet E2E remain pending.
 - Studio must remain disabled. Do not claim production-ready or money-enabled until every feature-roadmap acceptance gate passes.
+
+
+## Aviator Studio continuation — Auth validation fixes and remaining gates (2026-12-15)
+
+- [x] Owner authorized continuing the remaining Studio implementation.
+- [x] Re-read the latest master and Studio feature roadmaps before this work.
+- [x] Fixed Studio Admin token validation to delegate Project 1 bearer-token validation directly to the existing Project 2 `game-admin-access` endpoint; it no longer attempts to validate a Project 1 token against Project 2 Auth.
+- [x] Fixed Studio player-session validation to verify the bearer token against its issuing Project 1 Auth service.
+- [x] Confirmed the existing Universal Gaming Bridge v13 forwards authorized debit/credit/refund operations to Project 1 `game-wallet-api`; no Bridge function code was modified.
+- [x] Confirmed there is currently no `aviator_studio` row in Project 2 `bridge_games`; existing `aviator` and `jackpot_a` registrations were left unchanged.
+- [ ] Verify GitHub Actions build/deployment for the two Auth corrections.
+- [ ] Implement and review Studio-only engine lease/throttle, atomic bet/cancel/refund/cashout/settlement, idempotency and recovery before deploying money-capable player APIs.
+- [ ] Create a dedicated Studio Bridge registration and credential with only the required scopes; never reuse the existing Aviator key.
+- [ ] Deploy Studio Edge Functions only after the server workflows and security checks pass.
+- [ ] Complete deterministic fairness, concurrency, crash/cashout race, duplicate/replay and recovery tests.
+- [ ] Complete safe end-to-end tests using a dedicated non-production Project 1 test account/wallet; do not test with live player funds.
+- [ ] Verify mobile/desktop player and Admin behavior. Studio must remain OFF until all gates pass.
+
+**Verified status:** Auth corrections are committed to `main` (helper commits `4d417525b5f3a2c47505f506325684bbc4df26e6` and `fcf9fe226b227c4d5cc22774d11c971686773dab`). No Studio Edge Function deployment, Studio Bridge registration, bet, round, or wallet transaction has been performed. Project 1 wallet/Auth/SQL and the existing Universal Gaming Bridge implementation remain unchanged. Studio is not production-ready or money-enabled.
