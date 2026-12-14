@@ -4609,3 +4609,13 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 **Implementation boundary:** This is a completed design/specification update only. No SQL, tables, RPCs, Edge Functions, Bridge settings, secrets, wallet logic, frontend files or deployments were changed.
 
 - [x] Specify the initial Studio crash algorithm deterministically: HMAC-SHA256 over round ID and nonce, first 52 digest bits, explicit 1% instant-crash rule, fixed payout distribution formula, post-settlement seed reveal and boundary test vectors.
+
+
+## Aviator Studio — owner-confirmed Admin crash bounds and public disclosure (2026-12-15)
+
+- [x] Owner confirmed crash outcomes are server-side and baseline house edge is 1%.
+- [x] Owner confirmed Admin-configured Minimum/Maximum Crash Multiplier must be disclosed to players in Rules/Fairness.
+- [x] Record optional minimum-only, maximum-only or combined crash bounds, applying only to future rounds and snapshotting the settings before betting opens.
+- [x] Require the server to generate/enforce the result; Admin may set bounds but cannot choose exact outcomes or edit live rounds.
+- [x] Record mathematical compatibility restriction: minimum crash floor above 1.00x cannot preserve a guaranteed 1% house edge. Baseline 1% mode must reject minimum above 1.00x; any alternative RTP mode requires explicit owner decision and player disclosure.
+- [ ] Confirm whether a minimum above 1.00x may be enabled only by switching to a separately disclosed non-1% RTP mode, before implementation.
