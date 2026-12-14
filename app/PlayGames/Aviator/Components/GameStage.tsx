@@ -3,7 +3,8 @@ import { getProfileAvatarUrl } from '../../../../lib/profileAvatars';
 import type { RoundPhase } from './aviator.types';
 
 type Props = { phase: RoundPhase; multiplier: number; countdown: number; countdownProgress: number; crashAt: number; flightElapsedMs: number; minCrashMultiplier?: number | null; roundId?: string | null; virtualSummary?: { players?: number; active?: number; cashed_out?: number; lost?: number } | null; virtualAvatars?: string[] };
-const planeSrc = '/CasinProject/images/aviator-plane.svg';
+const planeBodySrc = '/CasinProject/images/aviator-plane-user-body.png';
+const planePropellerSrc = '/CasinProject/images/aviator-plane-user-propeller.png';
 
 function flightPoint(progress: number, flightElapsedMs: number) {
   const p = Math.max(0, Math.min(1, progress));
@@ -60,8 +61,8 @@ export default function GameStage({ phase, multiplier, countdown, countdownProgr
   // Waiting aircraft and first takeoff frame share the exact same tail anchor.
   const last = phase === 'waiting' ? first : flightPoint(flightProgress, flightElapsedMs);
 
-  // The SVG aircraft's rear-tail tip is its (1.2%, 55.5%) artwork coordinate.
-  // 'last' is now that exact tail coordinate in stage SVG space, not the plane-box center.
+  // The owner-provided PNG aircraft's rear-tail tip is anchored at approximately (2.8%, 63.5%) of the artwork.
+  // 'last' remains the trail attachment coordinate in stage space, not the plane-box center.
   const trailEnd = { x: last.x, y: last.y };
   const dx = trailEnd.x - first.x;
 
@@ -95,7 +96,14 @@ export default function GameStage({ phase, multiplier, countdown, countdownProgr
         </svg>
 
       </>}
-      <div className={`stage-plane ${phase === 'crashed' ? 'stage-plane-falling' : ''}`} style={{ left: `${last.x / 10}%`, top: `${last.y / 5}%`, transform: 'rotate(-20deg) translate(-1.2%, -55.5%)' }}><img src={planeSrc} alt="Aviator aircraft" draggable="false"/></div>
+      <div className={`stage-plane ${phase === 'crashed' ? 'stage-plane-falling' : ''}`} style={{ left: `${last.x / 10}%`, top: `${last.y / 5}%`, transform: 'rotate(-20deg) translate(-2.8%, -63.5%)' }}>
+        <div className="stage-plane-art">
+          <img className="stage-plane-body" src={planeBodySrc} alt="Aviator aircraft" draggable="false"/>
+          <div className="stage-plane-propeller" aria-hidden="true">
+            <img src={planePropellerSrc} alt="" draggable="false"/>
+          </div>
+        </div>
+      </div>
       {phase === 'crashed' && <div className="stage-result"><strong>FLEW AWAY!</strong><b>{crashAt.toFixed(2)}x</b><span>Round finished</span></div>}
       <div className="stage-players"><span className="stage-avatars">{stageAvatars.map((file, index) => <img key={`${roundId ?? 'round'}-${index}-${file}`} src={getProfileAvatarUrl(file)} alt="" />)}</span><b>{stagePlayerCount.toLocaleString('en-US')}</b></div>
     </section>

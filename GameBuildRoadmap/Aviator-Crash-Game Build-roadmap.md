@@ -2434,3 +2434,14 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] TOP no longer renders ALL BETS rows or the PLAYER/BET/WIN column header underneath.
 - [x] ALL BETS and MY BETS data rendering and existing game/backend logic remain unchanged.
 - [x] Frontend-only update; no database, Edge Function, wallet, bet settlement, or round logic changed.
+
+
+## Owner-provided PNG aircraft with always-spinning propeller (2026-12-14)
+
+- [x] Added the owner's airplane artwork as transparent PNG layers in `public/images/aviator-plane-user-body.png` and `public/images/aviator-plane-user-propeller.png`.
+- [x] Separated the front propeller from the supplied image while preserving the airplane body, red color, black outlines, and X marking. The body and propeller layers share the same canvas and recompose to the original artwork before rotation.
+- [x] Added a dedicated `.stage-plane-propeller` CSS layer with `transform-origin: 91.2% 52.7%` and a continuous 360-degree linear animation every 0.14 seconds. It runs in waiting/countdown, flying, and crashed phases; crash movement remains on the outer aircraft wrapper.
+- [x] Updated `GameStage.tsx` to render the PNG body and propeller layers and aligned the aircraft's trail attachment to the supplied PNG's rear-tail artwork coordinate. Existing round phase, multiplier, countdown, flight-point, trail, and crash calculations remain unchanged.
+- [x] No betting, wallet, virtual-player, API, Supabase, database, or settlement logic was changed. The previous `public/images/aviator-plane.svg` asset remains untouched.
+- [ ] Owner to verify the deployed animation on mobile, including propeller alignment and continuous spinning while the aircraft is stationary.
+- **Restore:** restore the previous SVG source and single-image JSX in `GameStage.tsx`, restore the previous tail offset `translate(-1.2%, -55.5%)`, remove the appended PNG-propeller CSS block, and remove the two new PNG layer assets.

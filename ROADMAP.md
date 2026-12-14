@@ -4213,3 +4213,14 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] CSS commit: `867a093fc768534225b2f3158c9d3fac7a69c6c8`; blob SHA: `a01f5325af919b5ef21cf44cf583c111402e7e6e`.
 - [ ] Verify after hosting deployment that the same multiplier has visually identical color in both the Recent Results strip and Round History modal.
 - **Restore:** revert the three modal color values to `#43aeea`, `#9652d7`, and `#d52bb7`.
+
+
+## Aviator — Owner-provided PNG aircraft and continuous propeller (2026-12-14)
+
+- [x] Replaced the rendered aircraft artwork in `GameStage.tsx` with two transparent PNG layers derived from the owner's supplied airplane image: `public/images/aviator-plane-user-body.png` and `public/images/aviator-plane-user-propeller.png`.
+- [x] The original design, red finish, black outlines, and X marking are retained; only the front propeller was separated into its own layer. The two layers reconstruct the supplied image in its unrotated state before display scaling.
+- [x] The front propeller rotates continuously at a constant CSS animation speed (one full turn every 0.14 seconds), including while waiting, during countdown, in flight, and after crash.
+- [x] Updated only the aircraft rendering markup and its PNG tail attachment offset in `GameStage.tsx`, plus a dedicated CSS layer/rotation block in `aviator.css`. Existing flight timing, flight path calculations, trail generation, crash sequence, betting, wallet, virtual activity, Supabase, and database logic are unchanged.
+- [x] The previous `public/images/aviator-plane.svg` file remains in the repository and is not deleted.
+- [ ] Verify on the hosted mobile page that the PNG body is crisp, the propeller center stays aligned, and the propeller continues spinning in every phase.
+- **Restore:** revert the aircraft JSX/constants and PNG tail offset in `GameStage.tsx`; remove the final CSS block titled `Owner-provided PNG aircraft layers`; delete the two new PNG layer files. The original SVG file remains available for restoring the previous aircraft.
