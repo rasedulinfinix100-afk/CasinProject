@@ -746,13 +746,13 @@ export default function AviatorGame() {
     </div>}
     {menu&&menuPage==='rules'&&<AviatorGameRules onClose={()=>{setMenu(false);setMenuPage(null);}}/>}
     <div className="aviator-layout">
-      <BetsFeed phase={phase} multiplier={multiplier} myItems={myBets} avatar={avatar} playerId={account.gameId||null} roundId={currentRoundId} allItems={allRoundBets} summary={allRoundSummary} virtualItems={virtualRoundBets} virtualSummary={virtualRoundSummary}/>
+      <BetsFeed phase={phase} multiplier={multiplier} countdownProgress={countdownProgress} myItems={myBets} avatar={avatar} playerId={account.gameId||null} roundId={currentRoundId} allItems={allRoundBets} summary={allRoundSummary} virtualItems={virtualRoundBets} virtualSummary={virtualRoundSummary}/>
       <div className="aviator-main">
         <RecentRounds items={history} onMore={()=>setRoundHistoryOpen(true)}/>
         {engineStatus&&preloadState.round&&<div className="aviator-engine-status" role="status">{engineStatus}</div>}
         <GameStage phase={phase} multiplier={multiplier} countdown={countdown} countdownProgress={countdownProgress} crashAt={crashAt} flightElapsedMs={flightElapsedMs} minCrashMultiplier={currentProof?.config_snapshot?.min_crash_multiplier??null} roundId={currentRoundId} virtualSummary={virtualRoundSummary} virtualAvatars={virtualRoundBets.slice(0,3).map((bet:any)=>bet.avatar)}/>
         <BettingPanel slots={slots} phase={phase} pendingActions={pendingActions} nextRoundQueued={nextRoundQueued} multiplier={multiplier} onAmountChange={changeAmount} onBet={placeBet} onCashout={cashout} onCancel={cancel} onAutoBetChange={toggleAutoBet} onAutoCashOutChange={toggleAutoCashOut} onAutoCashOutAtChange={setAutoCashOutAt}/>
-        <div className="aviator-mobile-feed"><BetsFeed phase={phase} multiplier={multiplier} myItems={myBets} avatar={avatar} playerId={account.gameId||null} roundId={currentRoundId} allItems={allRoundBets} summary={allRoundSummary} virtualItems={virtualRoundBets} virtualSummary={virtualRoundSummary}/></div>
+        <div className="aviator-mobile-feed"><BetsFeed phase={phase} multiplier={multiplier} countdownProgress={countdownProgress} myItems={myBets} avatar={avatar} playerId={account.gameId||null} roundId={currentRoundId} allItems={allRoundBets} summary={allRoundSummary} virtualItems={virtualRoundBets} virtualSummary={virtualRoundSummary}/></div>
         <div className="aviator-footer"><span>PROVABLY FAIR GAME</span><span className="aviator-footer-wallet" aria-hidden="true"></span><button className="aviator-powered" onClick={()=>setHowToPlayOpen(true)}><span>powered by</span><strong>SPRIBE</strong></button></div>
       </div>
     </div>
