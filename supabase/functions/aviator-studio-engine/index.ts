@@ -1,5 +1,5 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
-import { db, reply, corsHeaders, serviceKey, randomHex, sha256, encryptServerSeed, boundedMultiplier } from "../_shared/aviator-studio.ts";
+import { db, reply, corsHeaders, serviceKey, randomHex, sha256, encryptServerSeed, boundedMultiplier, loadStudioBridgeSession, studioBridgeRequest } from "../_shared/aviator-studio.ts";
 
 const curveRate = 0.00006;
 const engineSecret = serviceKey;
@@ -92,16 +92,54 @@ async function advanceRound(round: any) {
     }
   }
   if (round.phase === "CRASHED") {
-    const { count, error } = await db.from("aviator_studio_bets")
-      .select("id", { count: "exact", head: true }).eq("round_id", round.id)
-      .in("status", ["accepted","settlement_pending","cancel_pending","pending_debit"]);
-    if (error) throw new Error("STUDIO_SETTLEMENT_CHECK_FAILED");
-    if ((count ?? 0) === 0) {
-      const { data, error: settleError } = await db.from("aviator_studio_rounds")
-        .update({ phase: "SETTLED", settled_at: new Date().toISOString(), proof_status: "revealed", updated_at: new Date().toISOString() })
-        .eq("id", round.id).eq("phase", "CRASHED").select("*").maybeSingle();
-      if (settleError) throw new Error("STUDIO_EMPTY_ROUND_SETTLE_FAILED");
-      if (data) round = data;
+    // Recover already-claimed cashout credits with their original Bridge
+    // session and deterministic idempotency key before finalizing the round.
+    const { data: pendingWins, error: pendingError } = await db.from("aviator_studio_bets")
+      .select("id,player_user_id,bridge_session_id,debit_bridge_operation_id,payout_bdt")
+      .eq("round_id", round.id).eq("status", "settlement_pending")
+      .not("settlement_claimed_at", "is", null).limit(100);
+    if (pendingError) throw new Error("STUDIO_PENDING_WIN_LOOKUP_FAILED");
+    for (const bet of pendingWins ?? []) {
+      if (!bet.bridge_session_id || !bet.debit_bridge_operation_id || Number(bet.payout_bdt) <= 0) continue;
+      const session = await loadStudioBridgeSession(bet.player_user_id);
+      if (!session || session.sessionId !== bet.bridge_session_id) continue;
+      const idempotencyKey = "studio-win-" + bet.id;
+      const payload = {
+        idempotency_key: idempotencyKey,
+        external_event_id: "aviator-studio-win:" + bet.id,
+        amount: Number(bet.payout_bdt).toFixed(2),
+        related_operation_id: bet.debit_bridge_operation_id,
+      };
+      let operation = await studioBridgeRequest(session.sessionToken, "operation_status", {
+        idempotency_key: idempotencyKey,
+      });
+      if (!operation.ok && operation.status === 404) {
+        operation = await studioBridgeRequest(session.sessionToken, "settlement_credit", payload);
+      } else if (operation.ok && operation.data?.operation?.status !== "succeeded") {
+        operation = await studioBridgeRequest(session.sessionToken, "settlement_credit", payload);
+      }
+      const op = operation.data?.operation ?? operation.data;
+      const operationId = op?.operation_id ?? op?.id;
+      if (operationId) {
+        await db.from("aviator_studio_bets").update({
+          settlement_bridge_operation_id: operationId, updated_at: new Date().toISOString(),
+        }).eq("id", bet.id).eq("status", "settlement_pending");
+      }
+      if (operation.ok && op?.status === "succeeded") {
+        await db.from("aviator_studio_bets").update({
+          status: "cashed_out", settlement_bridge_operation_id: operationId,
+          settled_at: new Date().toISOString(), updated_at: new Date().toISOString(),
+        }).eq("id", bet.id).eq("status", "settlement_pending");
+      }
+    }
+    const { data: settlement, error: settleError } = await db.rpc(
+      "aviator_studio_settle_crashed_round", { p_round_id: round.id },
+    );
+    if (settleError || !settlement?.ok) throw new Error("STUDIO_CRASH_SETTLEMENT_FAILED");
+    if (settlement.remaining_count === 0) {
+      const { data: settled } = await db.from("aviator_studio_rounds").select("*")
+        .eq("id", round.id).eq("phase", "SETTLED").maybeSingle();
+      if (settled) round = settled;
     }
   }
   return round;
