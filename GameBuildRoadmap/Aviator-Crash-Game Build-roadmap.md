@@ -2393,3 +2393,13 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Added visible vertical separation and rounded card corners between virtual player rows to match the supplied reference.
 - [ ] Verify final mobile viewport after GitHub Pages deployment.
 - No Supabase functions, database, real player bet data, wallet, settlement or round logic changed.
+
+
+## Virtual Activity mobile grid root-cause correction (2026-12-14)
+- [x] Root cause identified: multiple appended Virtual Activity CSS blocks defined the same summary, header and row selectors with conflicting layouts and dimensions. Repeated override patches made the active mobile layout difficult to reason about.
+- [x] Removed the accumulated Virtual Activity CSS tail and replaced it with one canonical style block.
+- [x] Rebuilt the summary as one compact horizontal top line (avatars left, total amount right), second line (Bets left, Total win BDT right), and a thin full-width progress bar.
+- [x] Kept a dedicated flat PLAYER / BET BDT / X / WIN BDT header immediately below the summary.
+- [x] Reduced mobile virtual rows to 39px high with 27px avatars, aligned four-column grid and 6px vertical separation; cashed-out rows remain green, non-cashed-out rows dark.
+- [ ] Confirm final appearance on owner's mobile after the new Pages deployment; previous screenshots showed the old vertical summary and omitted virtual header despite successful workflow runs, so visual acceptance remains pending.
+- No Supabase functions, database, wallet, real bets, settlement or round logic changed.
