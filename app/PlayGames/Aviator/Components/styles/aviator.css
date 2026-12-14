@@ -2660,11 +2660,11 @@
 /* Final mobile Round History alignment + contained three-dot control */
 .aviator-round-history-backdrop{
   position:fixed!important;
-  top:0!important;
+  top:40px!important;
   right:0!important;
   bottom:0!important;
   left:0!important;
-  inset:0!important;
+  inset:40px 0 0 0!important;
   z-index:1000!important;
   display:block!important;
   padding:0!important;
@@ -2681,11 +2681,11 @@
   margin:0!important;
 }
 .aviator-history-more{
-  flex:0 0 22px!important;
-  width:22px!important;
-  min-width:22px!important;
-  height:16px!important;
-  min-height:16px!important;
+  flex:0 0 28px!important;
+  width:28px!important;
+  min-width:28px!important;
+  height:18px!important;
+  min-height:18px!important;
   box-sizing:border-box!important;
   display:grid!important;
   grid-template-columns:1fr!important;
@@ -2704,13 +2704,13 @@
 .aviator-history-more::before{
   content:""!important;
   display:block!important;
-  width:3px!important;
-  height:3px!important;
-  border-radius:50%!important;
-  background:#aeb7c2!important;
-  box-shadow:-6px 0 0 #aeb7c2,6px 0 0 #aeb7c2!important;
+  width:14px!important;
+  height:4px!important;
+  border-radius:0!important;
+  background:radial-gradient(circle at 2px 2px,#aeb7c2 1.8px,transparent 2px) 0 0/6px 4px repeat-x!important;
+  box-shadow:none!important;
 }
 @media(max-width:520px){
-  .aviator-round-history-backdrop{top:0!important;inset:0!important}
+  .aviator-round-history-backdrop{top:40px!important;inset:40px 0 0 0!important}
   .aviator-round-history-panel{top:0!important}
 }
