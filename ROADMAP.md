@@ -4672,3 +4672,13 @@ Last update: 2026-12-15. Studio-specific progress and acceptance criteria are ma
 - [ ] Verify mobile/desktop player and Admin behavior. Studio must remain OFF until all gates pass.
 
 **Verified status:** Auth corrections are committed to `main` (helper commits `4d417525b5f3a2c47505f506325684bbc4df26e6` and `fcf9fe226b227c4d5cc22774d11c971686773dab`). No Studio Edge Function deployment, Studio Bridge registration, bet, round, or wallet transaction has been performed. Project 1 wallet/Auth/SQL and the existing Universal Gaming Bridge implementation remain unchanged. Studio is not production-ready or money-enabled.
+
+
+## Aviator Studio — engine tick lease hardening (2026-12-15)
+
+- [x] Re-read current master and Studio feature roadmaps before implementation.
+- [x] Added Studio-only lease timestamp to the existing Studio config singleton and a service-role-only atomic lease RPC; applied migration to Project 2.
+- [x] Updated Studio engine to throttle round mutations to one tick per 900 ms while allowing read-only state responses.
+- [ ] Verify engine deployment and latest frontend CI; wallet lifecycle, Bridge registration/credential, recovery and fairness/concurrency/E2E gates remain open.
+
+Studio remains OFF. Project 1 wallet/Auth/SQL and the existing Universal Gaming Bridge are unchanged.
