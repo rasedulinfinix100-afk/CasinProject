@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useAccountState } from "../../../../lib/useAccountState";
-import { aviatorStudioRequest } from "../../../../lib/aviatorStudio";
+import { aviatorStudioRequest, aviatorStudioStream } from "../../../../lib/aviatorStudio";
 import "./aviator-studio.css";
 
 type Round = {
@@ -48,7 +48,7 @@ export default function AviatorStudioGame() {
   const [notice, setNotice] = useState("");
   const [pendingSlot, setPendingSlot] = useState<number | null>(null);
   const [fairness, setFairness] = useState<any>(null);
-  const [fairnessLoading, setFairnessLoading] = useState(false);
+  const [fairnessLoading, setFairnessLoading] = useState(false);\n  const [clockNow, setClockNow] = useState(() => Date.now());
   const autoAttempts = useRef(new Set<string>());
   const requestIds = useRef(new Map<string, string>());
 
@@ -88,12 +88,54 @@ export default function AviatorStudioGame() {
       setError("Please sign in to view Aviator Studio.");
       return;
     }
+    let active = true;
+    let controller: AbortController | null = null;
+    let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
+    const connect = async () => {
+      if (!active) return;
+      controller = new AbortController();
+      try {
+        const response = await aviatorStudioStream(controller.signal);
+        const reader = response.body!.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+        while (active) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const frames = buffer.split("\\n\\n");
+          buffer = frames.pop() ?? "";
+          for (const frame of frames) {
+            const dataLine = frame.split("\\n").find(line => line.startsWith("data:"));
+            if (!dataLine) continue;
+            const payload = JSON.parse(dataLine.slice(5).trim());
+            if (payload.error) {
+              setError(payload.error);
+              continue;
+            }
+            setError("");
+            setRound(payload.round ?? null);
+            setConfig(payload.config ?? null);
+            setMyBets(Array.isArray(payload.my_bets) ? payload.my_bets : []);
+            setLoading(false);
+          }
+        }
+      } catch (streamError) {
+        if (active && !(streamError instanceof DOMException && streamError.name === "AbortError")) {
+          setError(streamError instanceof Error ? streamError.message : "Aviator Studio live connection failed.");
+        }
+      } finally {
+        if (active) reconnectTimer = setTimeout(connect, 1500);
+      }
+    };
     void refresh();
     void refreshBalance();
-    const stateTimer = window.setInterval(() => void refresh(), 2000);
+    void connect();
     const balanceTimer = window.setInterval(() => void refreshBalance(), 15000);
     return () => {
-      window.clearInterval(stateTimer);
+      active = false;
+      controller?.abort();
+      if (reconnectTimer) window.clearTimeout(reconnectTimer);
       window.clearInterval(balanceTimer);
     };
   }, [account.loading, account.userId, refresh, refreshBalance]);
@@ -102,11 +144,11 @@ export default function AviatorStudioGame() {
     if (modal === "bets") void refreshHistory();
   }, [modal, refreshHistory]);
 
-  const multiplier = useMemo(() => {
+  useEffect(() => {\n    if (round?.phase !== "RUNNING") return;\n    const timer = window.setInterval(() => setClockNow(Date.now()), 100);\n    return () => window.clearInterval(timer);\n  }, [round?.phase, round?.id]);\n\n  const multiplier = useMemo(() => {
     if (!round?.started_at || round.phase !== "RUNNING") return null;
-    const elapsed = Math.max(0, Date.now() - Date.parse(round.started_at));
+    const elapsed = Math.max(0, clockNow - Date.parse(round.started_at));
     return Math.floor(Math.exp(0.00006 * elapsed) * 100) / 100;
-  }, [round, myBets]);
+  }, [round, myBets, clockNow]);
 
   const available = Boolean(
     account.userId && config?.game_enabled && !config?.maintenance_mode && !config?.emergency_stop
