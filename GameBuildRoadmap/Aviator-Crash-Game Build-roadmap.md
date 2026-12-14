@@ -2511,3 +2511,12 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Limited source changes to `app/PlayGames/Aviator/Components/GameStage.tsx` and `app/PlayGames/Aviator/Components/styles/aviator.css`; no other component, flight path, aircraft positioning, trail, crash, betting, cashout, wallet, Bridge, API, Supabase, database or financial logic was changed.
 - [ ] GitHub Actions build/deployment verification pending.
 - [ ] Owner mobile screenshot/video confirmation pending; visually verify the clip boundary fully covers the hub while leaving both blades free to rotate. If the clip edge needs adjustment, change only the hub clip polygon in `aviator.css`.
+
+
+## Background music interruption and page visibility recovery (2026-12-14)
+- [x] Made the background music loop idempotent so repeated pointer/keyboard unlock gestures do not stop and restart an already-running music source.
+- [x] Added page visibility handling: suspend the existing AudioContext while the game page is hidden, and resume the same context when visible again.
+- [x] Added pagehide/pageshow handling as a lifecycle fallback.
+- [x] Removed all lifecycle listeners during hook cleanup.
+- [x] Scope limited to `app/PlayGames/Aviator/Components/useAviatorAudio.ts`; no game-round, betting, wallet, account, admin, Supabase Function, database, or settlement logic changed.
+- [ ] Verify on Android Chrome: touch inside game without audio restarting; minimize app/page and confirm music pauses; return and confirm same music resumes; Music OFF remains off.
