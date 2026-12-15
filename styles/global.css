@@ -1865,3 +1865,187 @@ html[data-theme-scope="player"] body .referral-page .referral-link-field button:
   outline:2px solid #F4C75E !important;
   outline-offset:2px !important;
 }
+
+
+/* RRGD888 wallet pages — authoritative Global Aviator/Home/Footer palette.
+   Final high-specificity rules intentionally supersede the legacy Midnight/Navy
+   theme and global blue button map. UI only; no wallet behavior is affected. */
+html[data-theme="dark"][data-theme-scope="player"] body {
+  background:#080507 !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body :is(
+  .deposit-page,.withdraw-page,.turnover-page,.transactions-page
+) {
+  background:#080507 !important;
+  color:#FFFFFF !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body :is(
+  .deposit-page .deposit-topbar,.withdraw-page .deposit-topbar,
+  .turnover-page .turnover-top,.transactions-page .transactions-topbar
+) {
+  background:linear-gradient(180deg,rgba(24,0,5,.98),rgba(10,4,8,.97)) !important;
+  border-color:rgba(255,35,70,.72) !important;
+  color:#FFFFFF !important;
+  box-shadow:0 4px 16px rgba(255,0,45,.08) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body :is(
+  .deposit-page .deposit-back,.withdraw-page .deposit-back,
+  .turnover-page .turnover-back,.transactions-page .transactions-back,
+  .transactions-page .transactions-refresh
+) {
+  background:rgba(24,0,5,.98) !important;
+  border:1px solid rgba(255,35,70,.55) !important;
+  color:#FFFFFF !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body :is(
+  .deposit-page .deposit-panel,.withdraw-page .deposit-panel,
+  .deposit-page .deposit-instructions,.withdraw-page .deposit-instructions,
+  .deposit-page .deposit-history,.withdraw-page .deposit-history,
+  .deposit-page .deposit-method-grid,.withdraw-page .deposit-method-grid,
+  .turnover-page .turnover-intro,.turnover-page .turnover-summary,
+  .turnover-page .turnover-card,.transactions-page .transactions-list,
+  .transactions-page .transaction-turnover
+) {
+  background:linear-gradient(180deg,rgba(24,0,5,.98),rgba(10,4,8,.97)) !important;
+  border-color:rgba(255,35,70,.55) !important;
+  color:#FFFFFF !important;
+  box-shadow:0 5px 18px rgba(0,0,0,.2) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body :is(
+  .deposit-page .deposit-method-card,.withdraw-page .deposit-method-card,
+  .deposit-page .deposit-amount-field,.withdraw-page .deposit-amount-field,
+  .deposit-page .deposit-extra-field input,.withdraw-page .deposit-extra-field input,
+  .deposit-page .deposit-transfer-row input,.withdraw-page .deposit-transfer-row input,
+  .deposit-page .deposit-currency,.withdraw-page .deposit-currency,
+  .deposit-page .deposit-presets button,.withdraw-page .withdraw-presets button,
+  .withdraw-page .withdraw-available-row,
+  .turnover-page .turnover-numbers>div,
+  .transactions-page .transactions-tabs>button,
+  .transactions-page .transactions-list-head
+) {
+  background:#100D13 !important;
+  border-color:rgba(255,35,70,.38) !important;
+  color:#FFFFFF !important;
+  box-shadow:none !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body :is(
+  .deposit-page .deposit-method-card.selected,
+  .withdraw-page .deposit-method-card.selected,
+  .deposit-page .deposit-presets button.active,
+  .deposit-page .deposit-presets button[aria-pressed="true"],
+  .withdraw-page .withdraw-presets button.active,
+  .withdraw-page .withdraw-presets button[aria-pressed="true"],
+  .transactions-page .transactions-tabs>button.active,
+  .transactions-page .transactions-tabs>button[aria-selected="true"]
+) {
+  background:linear-gradient(145deg,#3A0009,#241018) !important;
+  border:1.5px solid #FF2453 !important;
+  color:#FFFFFF !important;
+  box-shadow:0 0 12px rgba(255,0,45,.22) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body :is(
+  .deposit-page .deposit-submit,.withdraw-page .deposit-submit,
+  .deposit-page .bonus-modal-done,.turnover-page .turnover-state button,
+  .turnover-page .turnover-back,
+  .transactions-page .transactions-error button
+) {
+  background:linear-gradient(180deg,#FF1744,#B90032) !important;
+  background-color:#FF1744 !important;
+  border:1px solid rgba(255,35,70,.72) !important;
+  color:#FFFFFF !important;
+  box-shadow:0 4px 14px rgba(255,0,45,.24) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body :is(
+  .deposit-page .deposit-submit:disabled,.withdraw-page .deposit-submit:disabled,
+  .deposit-page .bonus-modal-done:disabled,.turnover-page .turnover-state button:disabled,
+  .transactions-page .transactions-error button:disabled
+) {
+  background:#24131A !important;
+  border-color:rgba(255,35,70,.3) !important;
+  color:#BCB1B5 !important;
+  box-shadow:none !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body :is(
+  .deposit-page .deposit-method-card .deposit-method-mark,
+  .withdraw-page .deposit-method-card .deposit-method-mark,
+  .deposit-page .deposit-method-card .deposit-method-mark img,
+  .withdraw-page .deposit-method-card .deposit-method-mark img
+) { background:#FFFFFF !important; }
+html[data-theme="dark"][data-theme-scope="player"] body :is(
+  .deposit-page .currency-symbol,.withdraw-page .currency-symbol
+) {
+  background:#24131A !important;
+  border:1px solid #D6AE00 !important;
+  color:#FFD21C !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body :is(
+  .deposit-page .preset-bonus
+) {
+  background:#FFD21C !important;
+  color:#190B00 !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body :is(
+  .deposit-page .deposit-bonus-link,.deposit-page .deposit-bonus-link-row .deposit-bonus-link
+) {
+  color:#FFD21C !important;
+  background:transparent !important;
+  border-color:transparent !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body :is(
+  .deposit-page .deposit-amount-field,.withdraw-page .deposit-amount-field,
+  .deposit-page .deposit-extra-field input,.withdraw-page .deposit-extra-field input,
+  .transactions-page .transactions-tabs>button
+):focus,:is(
+  .deposit-page .deposit-amount-field,.withdraw-page .deposit-amount-field,
+  .deposit-page .deposit-extra-field input,.withdraw-page .deposit-extra-field input
+):focus-within {
+  border-color:#FF1744 !important;
+  outline-color:rgba(255,23,68,.35) !important;
+  box-shadow:0 0 0 2px rgba(255,23,68,.14) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body :is(
+  .deposit-page h1,.deposit-page h2,.deposit-page h3,
+  .withdraw-page h1,.withdraw-page h2,.withdraw-page h3,
+  .turnover-page h1,.turnover-page h2,.turnover-page h3,
+  .transactions-page h1,.transactions-page h2,.transactions-page h3,
+  .deposit-page label,.withdraw-page label,
+  .turnover-page strong,.transactions-page strong,
+  .transactions-page b
+) { color:#FFFFFF !important; }
+html[data-theme="dark"][data-theme-scope="player"] body :is(
+  .deposit-page p,.deposit-page small,.deposit-page .deposit-amount-help,
+  .deposit-page .deposit-guidelines,.deposit-page .deposit-protection,
+  .withdraw-page p,.withdraw-page small,.withdraw-page .deposit-amount-help,
+  .withdraw-page .deposit-guidelines,.withdraw-page .withdraw-policy-alert,
+  .turnover-page p,.turnover-page small,.turnover-page .turnover-meta,
+  .transactions-page p,.transactions-page small,.transactions-page time,
+  .transactions-page .transactions-kicker,.transactions-page .transaction-main
+) { color:#BCB1B5 !important; }
+html[data-theme="dark"][data-theme-scope="player"] body :is(
+  .turnover-page .turnover-track
+) { background:#24131A !important; }
+html[data-theme="dark"][data-theme-scope="player"] body :is(
+  .turnover-page .turnover-track>span,
+  .turnover-page .turnover-track>div
+) { background:linear-gradient(90deg,#FF1744,#FF304D) !important; }
+html[data-theme="dark"][data-theme-scope="player"] body .transactions-page .transaction-item {
+  background:linear-gradient(180deg,rgba(24,0,5,.98),rgba(10,4,8,.97)) !important;
+  border-color:rgba(255,35,70,.38) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .transactions-page .transaction-status.approved,
+html[data-theme="dark"][data-theme-scope="player"] body .transactions-page .transaction-status.paid_out {
+  background:#102418 !important;color:#8FE0A2 !important;border-color:rgba(68,190,100,.35) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .transactions-page .transaction-status.pending,
+html[data-theme="dark"][data-theme-scope="player"] body .transactions-page .transaction-status.processing {
+  background:#241A0B !important;color:#FFD37A !important;border-color:rgba(255,189,0,.35) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .transactions-page .transaction-status.rejected {
+  background:#30121B !important;color:#FF8AA1 !important;border-color:rgba(255,35,70,.4) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body :is(
+  .deposit-page button,.withdraw-page button,.turnover-page button,
+  .transactions-page button,.deposit-page input,.withdraw-page input
+):focus-visible {
+  outline:2px solid #FFD21C !important;outline-offset:2px !important;
+}
