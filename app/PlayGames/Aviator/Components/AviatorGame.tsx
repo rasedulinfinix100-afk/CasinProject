@@ -499,6 +499,13 @@ export default function AviatorGame() {
           }:slot));
           setPendingActions(current=>({...current,[id]:null}));
           busySlots.current.delete(id);
+          const cancelRequested=cancelAfterBetRef.current.delete(id);
+          if(cancelRequested&&uiStatus==='queued'){
+            await cancelAcceptedBet(id,String(recovered.id),Number(recovered.stake_bdt??stake));
+            return;
+          }
+          if(cancelRequested&&uiStatus!=='queued'&&recoveredStatus!=='refunded')
+            showToast('Bet was confirmed after betting closed; cancellation is no longer available.');
           if(recoveredStatus==='refunded')showToast('Bet was refunded by the server. No Cash Out is available.');
           return;
         }
