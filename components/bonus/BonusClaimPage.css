@@ -72,3 +72,76 @@
 @keyframes promo-duplicate-fade{from{opacity:0}to{opacity:1}}
 @keyframes promo-duplicate-pop{from{opacity:0;transform:translateY(14px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.promo-duplicate-overlay,.promo-duplicate-modal{animation:none}}
+
+
+
+/* RRGD888 Global Aviator palette — Player Bonus only. */
+html[data-theme-scope="player"] body .promo-bonus-page{
+ background:radial-gradient(ellipse at 50% 0%,rgba(255,23,68,.13),transparent 42%),#080507 !important;color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body .promo-bonus-topbar{
+ background:linear-gradient(180deg,rgba(24,0,5,.98),rgba(10,4,8,.97)) !important;
+ border-bottom:1px solid rgba(255,35,70,.72) !important;color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body .promo-bonus-topbar h1{color:#FFFFFF !important}
+html[data-theme-scope="player"] body .promo-bonus-topbar a{
+ background:#24131A !important;border:1px solid rgba(255,30,67,.55) !important;color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body .promo-bonus-card{
+ background:linear-gradient(155deg,#24131A,#100D13 76%) !important;
+ border:1px solid rgba(255,35,70,.55) !important;
+ box-shadow:0 10px 25px rgba(0,0,0,.28),0 0 16px rgba(255,0,45,.08) !important;color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body .promo-bonus-card h2{color:#FFFFFF !important}
+html[data-theme-scope="player"] body .promo-bonus-card label{color:#BCB1B5 !important}
+html[data-theme-scope="player"] body .promo-bonus-card input{
+ background:#080507 !important;border:1px solid rgba(255,35,70,.48) !important;color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body .promo-bonus-card input:focus{
+ border-color:#FF1744 !important;outline:2px solid rgba(255,23,68,.2) !important;
+}
+html[data-theme-scope="player"] body .promo-bonus-card button{
+ background:linear-gradient(100deg,#FF1744,#B90032) !important;background-color:#FF1744 !important;
+ border:1px solid rgba(255,120,143,.55) !important;color:#FFFFFF !important;
+ box-shadow:0 4px 14px rgba(255,0,45,.22) !important;
+}
+html[data-theme-scope="player"] body .promo-bonus-feedback,
+html[data-theme-scope="player"] body .promo-bonus-success{
+ background:linear-gradient(145deg,#24131A,#100D13) !important;border:1px solid rgba(255,35,70,.42) !important;color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body .promo-bonus-success strong{color:#FFD21C !important}
+html[data-theme-scope="player"] body .promo-bonus-feedback.error{background:#3A0009 !important;color:#FFC2CC !important;border-color:#FF1744 !important}
+/* Bonus claim celebration and duplicate modal recolored to match the site theme. */
+html[data-theme-scope="player"] body .promo-claim-overlay,
+html[data-theme-scope="player"] body .promo-duplicate-overlay{background:rgba(3,2,4,.88) !important}
+html[data-theme-scope="player"] body .promo-claim-modal,
+html[data-theme-scope="player"] body .promo-duplicate-modal{
+ background:radial-gradient(ellipse at 50% -10%,rgba(255,23,68,.22),transparent 58%),linear-gradient(155deg,#3A0009 0%,#24131A 58%,#100D13 100%) !important;
+ border:1px solid rgba(255,35,70,.62) !important;color:#FFFFFF !important;
+ box-shadow:0 24px 90px rgba(0,0,0,.62),0 0 25px rgba(255,0,45,.12) !important;
+}
+html[data-theme-scope="player"] body .promo-claim-modal:before,
+html[data-theme-scope="player"] body .promo-duplicate-modal:before{border-color:rgba(255,210,28,.12) !important}
+html[data-theme-scope="player"] body :is(.promo-claim-modal h2,.promo-duplicate-modal h2){color:#FFFFFF !important}
+html[data-theme-scope="player"] body :is(.promo-claim-eyebrow,.promo-duplicate-eyebrow){color:#FFD21C !important}
+html[data-theme-scope="player"] body :is(.promo-claim-subtitle,.promo-claim-modal small,.promo-duplicate-message,.promo-duplicate-hint){color:#E5D9DC !important}
+html[data-theme-scope="player"] body .promo-celebration-orbit:before,
+html[data-theme-scope="player"] body .promo-celebration-orbit:after{border-color:rgba(255,23,68,.38) !important}
+html[data-theme-scope="player"] body .promo-celebration-orbit>span{background:#FFD21C !important;box-shadow:0 0 12px #FFB300 !important}
+html[data-theme-scope="player"] body .promo-gift-box{background:linear-gradient(145deg,#FF1744,#8B001C) !important;border-color:#FFD21C !important;box-shadow:0 0 26px rgba(255,23,68,.48) !important}
+html[data-theme-scope="player"] body .promo-gift-box:before{background:linear-gradient(90deg,#FFD21C,#FFF0A6,#FFD21C) !important;border-color:#FFE46B !important}
+html[data-theme-scope="player"] body .promo-gift-box i{background:#FFD21C !important}
+html[data-theme-scope="player"] body .promo-gift-box b:before,
+html[data-theme-scope="player"] body .promo-gift-box b:after{border-color:#FFD21C !important}
+html[data-theme-scope="player"] body .promo-claim-progress{background:#24131A !important}
+html[data-theme-scope="player"] body .promo-claim-progress span{background:linear-gradient(90deg,#FF1744,#FFD21C) !important;box-shadow:0 0 12px rgba(255,23,68,.65) !important}
+html[data-theme-scope="player"] body .promo-win-icon,
+html[data-theme-scope="player"] body .promo-duplicate-icon{background:radial-gradient(circle,#8B001C,#3A0009 72%) !important;border-color:rgba(255,210,28,.55) !important;box-shadow:0 0 0 7px rgba(255,23,68,.09),0 0 35px rgba(255,23,68,.28) !important}
+html[data-theme-scope="player"] body .promo-win-amount{color:#FFD21C !important;border-color:rgba(255,210,28,.48) !important;background:linear-gradient(110deg,rgba(255,210,28,.12),rgba(255,255,255,.04),rgba(255,210,28,.12)) !important}
+html[data-theme-scope="player"] body .promo-win-wallet{color:#E5D9DC !important}
+html[data-theme-scope="player"] body .promo-win-wallet span{color:#FFD21C !important}
+html[data-theme-scope="player"] body :is(.promo-win-close,.promo-duplicate-modal button){
+ background:linear-gradient(100deg,#FF1744,#B90032) !important;border:1px solid rgba(255,120,143,.55) !important;color:#FFFFFF !important;box-shadow:0 7px 18px rgba(255,0,45,.25) !important;
+}
+html[data-theme-scope="player"] body .promo-win-close span{color:#FFD21C !important}
+html[data-theme-scope="player"] body .promo-win-confetti i{--c:#FF1744}
