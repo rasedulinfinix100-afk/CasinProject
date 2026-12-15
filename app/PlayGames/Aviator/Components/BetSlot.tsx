@@ -39,7 +39,7 @@ export default function BetSlot({ slot, betConfirmed, phase, multiplier, pending
           onClick={()=>{if(canCashout){onCashout(slot.id);}else if(nextRoundQueued||slot.status==='queued')onCancel(slot.id);else onBet(slot.id);}}
           disabled={betRequestPending || (Boolean(pendingAction)&&!canRequestCancelWhilePlacing)|| (canCashout?false:nextRoundQueued?false:slot.status==='queued'?phase!=='waiting':phase!=='waiting'&&phase!=='flying')}
         >
-          <span>{betRequestPending?'':nextRoundQueued?'CANCEL':canRequestCancelWhilePlacing?'CANCEL':pendingAction==='cancel'?'CANCELING...':pendingAction==='cashout'?'CASH OUT':canCashout?'CASH OUT':slot.status==='queued'?(phase==='waiting'?'CANCEL':'BET LOCKED'):'BET'}</span>
+          <span>{betRequestPending?'WAIT...':nextRoundQueued?'CANCEL':canRequestCancelWhilePlacing?'CANCEL':pendingAction==='cancel'?'CANCELING...':pendingAction==='cashout'?'CASH OUT':canCashout?'CASH OUT':slot.status==='queued'?(phase==='waiting'?'CANCEL':'BET LOCKED'):'BET'}</span>
           {(!betRequestPending&&slot.status!=='queued'&&!nextRoundQueued) && <small>{canCashout?liveReturn.toLocaleString('en-US',{maximumFractionDigits:2}):slot.amount.toLocaleString('en-US',{maximumFractionDigits:2})} BDT</small>}
         </button>
       </div>
