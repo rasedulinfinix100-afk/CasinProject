@@ -5232,5 +5232,6 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] For the existing HTTP 202 recovery path, keep the slot locked and perform at most three bounded calls to the existing history/recovery action. If unresolved, fail closed and keep the slot disabled.
 - [x] Preserve existing Bet, Cancel-after-confirmation, Cash Out, API payloads and wallet idempotency. No Edge Function, SQL, RPC, Bridge, Wallet API, schema, log table or persistent query storage changed.
 - [x] Back up BetSlot.tsx, BettingPanel.tsx, AviatorGame.tsx and aviator.css before edits.
-- [ ] GitHub Actions build/deploy and Android visual verification pending. No real-money test bet was placed.
+- [x] GitHub Actions Run #2622 (commit 320dce312a12cf7301f6be1517f1251067179edc) completed successfully: Next.js build, static artifact verification and GitHub Pages deployment all passed.
+- [ ] Android visual confirmation and a controlled non-financial state simulation remain pending. No real-money test bet was placed.
 
