@@ -1795,3 +1795,73 @@ html[data-theme-scope="player"] .auth-page:has(.signup-form) .signup-form button
   color:#FFFFFF !important;
   opacity:.7 !important;
 }
+
+
+/* RRGD888 final mobile alignment fixes (2026-12-15).
+   Auth routes: center the form card and use the same black/wine surface as the fixed player footer.
+   Referral: force the referral-link field and its actions onto the casino red/black palette.
+   These rules are player-only and page-scoped; authentication/referral behavior is unchanged. */
+html[data-theme-scope="player"] body .auth-page:has(.login-form),
+html[data-theme-scope="player"] body .auth-page:has(.signup-form) {
+  display:grid !important;
+  place-items:center !important;
+  align-content:center !important;
+  box-sizing:border-box !important;
+  width:100% !important;
+  min-height:100svh !important;
+  min-height:100dvh !important;
+  margin:0 !important;
+  padding:24px 16px !important;
+  background:linear-gradient(180deg,rgba(22,7,13,.98),rgba(7,5,9,.99)) !important;
+  color:#FFF4F5 !important;
+}
+html[data-theme-scope="player"] body .auth-page:has(.login-form) .auth-card,
+html[data-theme-scope="player"] body .auth-page:has(.signup-form) .auth-card {
+  display:block !important;
+  box-sizing:border-box !important;
+  width:100% !important;
+  max-width:680px !important;
+  margin:auto !important;
+  background:linear-gradient(180deg,rgba(22,7,13,.98),rgba(7,5,9,.99)) !important;
+  border:1px solid rgba(255,55,86,.55) !important;
+  border-radius:22px !important;
+  box-shadow:0 10px 28px rgba(0,0,0,.32),0 0 18px rgba(220,0,48,.08) !important;
+}
+html[data-theme-scope="player"] body .auth-page:has(.login-form) .auth-form,
+html[data-theme-scope="player"] body .auth-page:has(.signup-form) .auth-form {
+  width:100% !important;
+}
+
+/* Match the Referral Link field surface to the footer/card palette, not the old navy theme. */
+html[data-theme-scope="player"] body .referral-page .referral-link-field {
+  background:linear-gradient(145deg,#1B1017,#100B10 72%) !important;
+  border:1px solid rgba(255,55,86,.42) !important;
+  border-radius:10px !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.035),0 4px 12px rgba(0,0,0,.2) !important;
+}
+html[data-theme-scope="player"] body .referral-page .referral-link-field span {
+  color:#FFF4F5 !important;
+}
+html[data-theme-scope="player"] body .referral-page .referral-link-field button {
+  background:linear-gradient(100deg,#F21D49,#B90032) !important;
+  background-color:#B90032 !important;
+  border:1px solid rgba(255,120,143,.55) !important;
+  color:#FFFFFF !important;
+  box-shadow:0 4px 14px rgba(220,0,48,.22) !important;
+}
+html[data-theme-scope="player"] body .referral-page .referral-link-field button:hover {
+  background:linear-gradient(100deg,#FF315B,#D0003B) !important;
+  background-color:#D0003B !important;
+  color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body .referral-page .referral-link-field button:disabled {
+  background:linear-gradient(100deg,#6E1B30,#43101F) !important;
+  background-color:#43101F !important;
+  border-color:rgba(255,55,86,.25) !important;
+  color:#C6B8BE !important;
+  opacity:.65 !important;
+}
+html[data-theme-scope="player"] body .referral-page .referral-link-field button:focus-visible {
+  outline:2px solid #F4C75E !important;
+  outline-offset:2px !important;
+}
