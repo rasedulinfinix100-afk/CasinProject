@@ -486,10 +486,11 @@ export default function AviatorGame() {
             phaseRef.current==='waiting'?'queued':
             phaseRef.current==='flying'?'active':'lost';
           setBetIds(current=>({...current,[id]:recoveredStatus==='refunded'?null:String(recovered.id)}));
-          if(recoveredStatus!=='refunded'){
+          if(recoveredStatus==='active'||recoveredStatus==='lost'){
             applyWalletDelta('debit:'+String(recovered.id),-Number(recovered.stake_bdt??stake));
-            if(recoveredStatus==='cashed_out'&&Number(recovered.payout_bdt??0)>0)
-              applyWalletDelta('cashout:'+String(recovered.id),Number(recovered.payout_bdt));
+          }else{
+            // Refunded or already cashed out: reconcile from the authoritative wallet balance.
+            void refreshBalance();
           }
           setSlots(current=>current.map(slot=>slot.id===id?{
             ...slot,status:uiStatus,
