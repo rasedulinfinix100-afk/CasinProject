@@ -2860,3 +2860,169 @@ html body .aviator-header .aviator-balance strong .aviator-balance-amount{
   transform:scale(1.07);
   transform-origin:right center;
 }
+
+
+/* Owner-approved Aviator BetsFeed redesign — match the Home Live Activity reference.
+   Presentation-only: shared four-column tracks and rounded pill player rows. */
+.virtual-feed-columns,
+.virtual-feed-row,
+.my-bet-feed-row:not(.virtual-feed-row){
+  grid-template-columns:minmax(0,1.36fr) minmax(0,1fr) minmax(0,.64fr) minmax(0,1fr)!important;
+  column-gap:0!important;
+}
+.virtual-feed-columns{
+  height:32px!important;
+  min-height:32px!important;
+  margin:0 0 7px!important;
+  padding:0 12px!important;
+  border-bottom:1px solid #343b43!important;
+  color:#aeb3b8!important;
+  font-size:10px!important;
+  line-height:1!important;
+}
+.virtual-feed-columns span:nth-child(1){text-align:left!important}
+.virtual-feed-columns span:nth-child(2){text-align:right!important}
+.virtual-feed-columns span:nth-child(3){text-align:center!important}
+.virtual-feed-columns span:nth-child(4){text-align:right!important}
+.virtual-feed-row,
+.my-bet-feed-row:not(.virtual-feed-row){
+  display:grid!important;
+  box-sizing:border-box!important;
+  height:56px!important;
+  min-height:56px!important;
+  max-height:56px!important;
+  margin:0 0 7px!important;
+  padding:5px 12px!important;
+  overflow:hidden!important;
+  border:1px solid #292d31!important;
+  border-radius:999px!important;
+  background:#101112!important;
+  align-items:center!important;
+}
+.virtual-feed-row.is-cashed-out,
+.my-bet-feed-row:not(.virtual-feed-row).is-cashed-out{
+  background:#193b13!important;
+  border-color:#4b8f29!important;
+}
+.virtual-feed-row.is-not-cashed-out,
+.my-bet-feed-row:not(.virtual-feed-row).is-not-cashed-out{
+  background:#101112!important;
+  border-color:#292d31!important;
+}
+.virtual-feed-row .feed-player,
+.my-bet-feed-row:not(.virtual-feed-row) .feed-player{
+  display:flex!important;
+  min-width:0!important;
+  align-items:center!important;
+  gap:7px!important;
+  overflow:hidden!important;
+}
+.virtual-feed-row .my-bet-avatar,
+.my-bet-feed-row:not(.virtual-feed-row) .my-bet-avatar{
+  display:block!important;
+  flex:0 0 40px!important;
+  width:40px!important;
+  height:40px!important;
+  overflow:hidden!important;
+  border:0!important;
+  border-radius:50%!important;
+}
+.virtual-feed-row .my-bet-avatar img,
+.my-bet-feed-row:not(.virtual-feed-row) .my-bet-avatar img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+}
+.virtual-feed-row .feed-player>span,
+.my-bet-feed-row:not(.virtual-feed-row) .feed-player>span{
+  min-width:0!important;
+  overflow:hidden!important;
+  color:#d1d3d6!important;
+  font-size:11px!important;
+  font-weight:500!important;
+  line-height:1.15!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+}
+.virtual-feed-row>b,
+.virtual-feed-row>strong,
+.my-bet-feed-row:not(.virtual-feed-row)>b,
+.my-bet-feed-row:not(.virtual-feed-row)>strong{
+  min-width:0!important;
+  overflow:hidden!important;
+  color:#f5f6f7!important;
+  text-align:right!important;
+  font-size:11px!important;
+  font-weight:750!important;
+  line-height:1.1!important;
+  text-overflow:clip!important;
+  white-space:nowrap!important;
+  font-variant-numeric:tabular-nums!important;
+}
+.virtual-feed-row .my-bet-multiplier,
+.my-bet-feed-row:not(.virtual-feed-row) .my-bet-multiplier{
+  display:flex!important;
+  min-width:0!important;
+  justify-content:center!important;
+  text-align:center!important;
+}
+.virtual-feed-row .my-bet-multiplier strong,
+.my-bet-feed-row:not(.virtual-feed-row) .my-bet-multiplier strong{
+  display:inline-block!important;
+  padding:4px 6px!important;
+  border-radius:999px!important;
+  background:#08090b!important;
+  font-size:10px!important;
+  line-height:1.1!important;
+  white-space:nowrap!important;
+}
+.virtual-feed-row .feed-win,
+.my-bet-feed-row:not(.virtual-feed-row) .feed-win{color:#f3fff0!important}
+@media(max-width:520px){
+  .virtual-feed-columns,
+  .virtual-feed-row,
+  .my-bet-feed-row:not(.virtual-feed-row){
+    grid-template-columns:minmax(0,1.36fr) minmax(0,1fr) minmax(0,.64fr) minmax(0,1fr)!important;
+    column-gap:0!important;
+  }
+  .virtual-feed-columns{
+    height:29px!important;
+    min-height:29px!important;
+    padding:0 9px!important;
+    font-size:9px!important;
+  }
+  .virtual-feed-row,
+  .my-bet-feed-row:not(.virtual-feed-row){
+    height:52px!important;
+    min-height:52px!important;
+    max-height:52px!important;
+    padding:4px 9px!important;
+    margin-bottom:6px!important;
+  }
+  .virtual-feed-row .my-bet-avatar,
+  .my-bet-feed-row:not(.virtual-feed-row) .my-bet-avatar{
+    flex-basis:36px!important;
+    width:36px!important;
+    height:36px!important;
+  }
+  .virtual-feed-row .feed-player,
+  .my-bet-feed-row:not(.virtual-feed-row) .feed-player{gap:6px!important}
+  .virtual-feed-row .feed-player>span,
+  .my-bet-feed-row:not(.virtual-feed-row) .feed-player>span{font-size:10px!important}
+  .virtual-feed-row>b,
+  .virtual-feed-row>strong,
+  .my-bet-feed-row:not(.virtual-feed-row)>b,
+  .my-bet-feed-row:not(.virtual-feed-row)>strong{font-size:10px!important}
+  .virtual-feed-row .my-bet-multiplier strong,
+  .my-bet-feed-row:not(.virtual-feed-row) .my-bet-multiplier strong{padding:3px 5px!important;font-size:9px!important}
+}
+@media(max-width:360px){
+  .virtual-feed-columns{font-size:8px!important}
+  .virtual-feed-row,
+  .my-bet-feed-row:not(.virtual-feed-row){padding-left:7px!important;padding-right:7px!important}
+  .virtual-feed-row .my-bet-avatar,
+  .my-bet-feed-row:not(.virtual-feed-row) .my-bet-avatar{flex-basis:32px!important;width:32px!important;height:32px!important}
+  .virtual-feed-row .feed-player>span,
+  .my-bet-feed-row:not(.virtual-feed-row) .feed-player>span{font-size:9px!important}
+}
