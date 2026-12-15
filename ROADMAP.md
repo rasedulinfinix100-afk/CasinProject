@@ -5260,3 +5260,14 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Kept the individual card spacing and visual treatment unchanged.
 - [x] Backed up `components/profile/ProfilePage.css` under `backups/2026-12-16/profile-shortcut-wrapper-border-before/`.
 - [ ] Verify on mobile after deployment.
+
+
+## Main Homepage Compact Reference Refinement — 2026-12-16
+
+- [x] Review the latest `main` branch `ROADMAP.md` before editing; use the owner's Android Chrome screenshot as the visual reference.
+- [x] Reduce homepage-only `Aviator` and `Crash Game` heading typography and the `PLAY AVIATOR` button height/label size.
+- [x] Reduce the shared header's height/padding and bottom navigation height/icon sizing only while the homepage is mounted; retain their existing dimensions on all other routes.
+- [x] Scope homepage compact styling with a temporary body class that is removed on unmount; preserve navigation links, auth state, notification/balance requests, activity feed, game links and all click behavior.
+- [x] Restrict changes to frontend presentation files and this roadmap. No Supabase SQL, Edge Functions, Wallet API, Bridge, game engine, settlement or authentication logic changed.
+- [ ] Run production build and inspect generated homepage output at 320px, 360px, 390px and Android Chrome; verify header/footer safe-area spacing and no overlap.
+- [ ] Verify the live GitHub Pages deployment after the build succeeds. Existing Pages publisher/source configuration checks remain open above.
