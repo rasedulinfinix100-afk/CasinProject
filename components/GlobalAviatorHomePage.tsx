@@ -41,6 +41,11 @@ function maskedPlayerLabel(value: string) {
 }
 
 export default function GlobalAviatorHomePage() {
+  useEffect(() => {
+    document.body.classList.add('rr-main-compact');
+    return () => document.body.classList.remove('rr-main-compact');
+  }, []);
+
   const [activity, setActivity] = useState<ActivityFeed | null>(null);
   const [activityState, setActivityState] = useState<'loading' | 'ready' | 'empty' | 'error'>('loading');
   const inFlight = useRef(false);
