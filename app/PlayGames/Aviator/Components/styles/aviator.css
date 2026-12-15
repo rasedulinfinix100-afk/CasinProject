@@ -3225,3 +3225,45 @@ html body .aviator-header .aviator-balance strong .aviator-balance-amount{
   position:relative!important;
   left:-4px!important;
 }
+
+/* ALL BETS: use the same four equal 25% columns as PREVIOUS.
+   Apply to both live player rows and virtual activity rows; no game logic changes. */
+.bets-feed .feed-columns,
+.bets-feed .feed-row:not(.previous-feed-row),
+.bets-feed .virtual-feed-columns:not(.previous-feed-columns),
+.bets-feed .virtual-feed-row:not(.previous-feed-row){
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  column-gap:0!important;
+  align-items:center!important;
+}
+.bets-feed .feed-columns span,
+.bets-feed .virtual-feed-columns:not(.previous-feed-columns) span,
+.bets-feed .feed-row:not(.previous-feed-row)>.feed-player,
+.bets-feed .feed-row:not(.previous-feed-row)>b,
+.bets-feed .feed-row:not(.previous-feed-row)>.my-bet-multiplier,
+.bets-feed .feed-row:not(.previous-feed-row)>strong,
+.bets-feed .virtual-feed-row:not(.previous-feed-row)>.feed-player,
+.bets-feed .virtual-feed-row:not(.previous-feed-row)>b,
+.bets-feed .virtual-feed-row:not(.previous-feed-row)>.my-bet-multiplier,
+.bets-feed .virtual-feed-row:not(.previous-feed-row)>strong{
+  min-width:0!important;
+  width:100%!important;
+  justify-self:stretch!important;
+  text-align:center!important;
+}
+.bets-feed .feed-row:not(.previous-feed-row)>.feed-player,
+.bets-feed .virtual-feed-row:not(.previous-feed-row)>.feed-player{
+  justify-content:flex-start!important;
+}
+.bets-feed .feed-row:not(.previous-feed-row) .feed-player>span,
+.bets-feed .virtual-feed-row:not(.previous-feed-row) .feed-player>span{
+  min-width:0!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+}
+.bets-feed .feed-row:not(.previous-feed-row)>.my-bet-multiplier,
+.bets-feed .virtual-feed-row:not(.previous-feed-row)>.my-bet-multiplier{
+  justify-content:center!important;
+}
+
