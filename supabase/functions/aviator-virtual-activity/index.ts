@@ -138,6 +138,7 @@ Deno.serve(async (req: Request) => {
   if (!supabaseUrl || !serviceKey) return reply({ error: "FUNCTION_CONFIGURATION_UNAVAILABLE" }, 503);
   const body = await req.json().catch(() => null);
   const roundId = typeof body?.round_id === "string" ? body.round_id : "";
+  const view = body?.view === "previous" ? "previous" : "current";
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(roundId))
     return reply({ error: "INVALID_ROUND_ID" }, 400);
   const { data: config, error: configError } = await db.from("aviator_virtual_activity_config")
@@ -155,6 +156,23 @@ Deno.serve(async (req: Request) => {
   const { data: round, error } = await db.from("aviator_rounds")
     .select("id,round_no,phase,started_at,crash_multiplier").eq("id", roundId).maybeSingle();
   if (error || !round) return reply({ error: "ROUND_NOT_FOUND" }, 404);
+  if (view === "previous") {
+    const { data: previousRound, error: previousError } = await db.from("aviator_rounds")
+      .select("id,round_no,phase,started_at,crash_multiplier")
+      .eq("phase", "crashed")
+      .lt("round_no", round.round_no)
+      .order("round_no", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    if (previousError) return reply({ error: "PREVIOUS_ROUND_LOOKUP_FAILED" }, 503);
+    if (!previousRound) return reply({
+      round_id: null, round_no: null, phase: "no_previous", result_multiplier: null,
+      virtual_bets: [],
+      summary: { players: 0, cashed_out: 0, active: 0, lost: 0, cashout_total: 0, stake_total: 0, displayed_rows: 0, total_rows: 0 },
+    });
+    const activity = buildVirtualActivity(previousRound);
+    return reply({ ...activity, view: "previous", result_multiplier: Number(previousRound.crash_multiplier) });
+  }
   if (!["waiting", "flying", "crashed"].includes(round.phase)) {
     return reply({ round_id: round.id, round_no: round.round_no, phase: round.phase, virtual_bets: [],
       summary: { players: 0, cashed_out: 0, active: 0, lost: 0, cashout_total: 0, stake_total: 0, displayed_rows: 0, total_rows: 0 } });
