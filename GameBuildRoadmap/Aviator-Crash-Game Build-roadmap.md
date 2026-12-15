@@ -2749,3 +2749,16 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Preserve Aviator's existing tabs, summary card, feed container, disclosure, row rendering and progressive virtual activity behavior.
 - [x] Change only `app/PlayGames/Aviator/Components/styles/aviator.css`; no TSX, APIs, Edge Functions, SQL, Engine, Bet/Cancel/Cash Out, Auto Bet, wallet, settlement, or Bridge logic changed.
 - [ ] Verify GitHub Pages deployment and compare the live Aviator page against Home Page on the user's Android device.
+
+
+## Exact Home Live Activity sizing applied to Aviator virtual rows (2026-12-15)
+
+- [x] Inspect Home Page source CSS and compare with current Aviator virtual row CSS and supplied screenshots.
+- [x] Confirm Home mobile virtual row metrics: 39px row height, 28px avatar, 11px player/value text, 9px table headings, 10px multiplier badge, 999px pill radius.
+- [x] Match Home's actual shared mobile grid: `1.85fr / minmax(58px,.58fr) / minmax(36px,.30fr) / minmax(64px,.58fr)`, 5px gap; PLAYER left, BET right, X centered, WIN right.
+- [x] Apply matching desktop-scaled Home dimensions at widths above 430px.
+- [x] Preserve Aviator's existing tabs, summary card, feed container, row order, data flow, status styling and all non-virtual bets UI.
+- [x] Back up current Aviator stylesheet under `backups/2026-12-15/aviator-home-exact-virtual-row-style-before/aviator.css`.
+- [x] Change only `app/PlayGames/Aviator/Components/styles/aviator.css`; `BetsFeed.tsx` and `AviatorGame.tsx` are unchanged.
+- [x] No Bet/Cancel/Cash Out, Auto Bet, Player API, SSE, Engine, Wallet, settlement, Bridge, Project 1, SQL or Edge Function changes.
+- [ ] Verify GitHub Pages deployment and owner mobile screenshot after hard refresh.
