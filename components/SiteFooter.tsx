@@ -1,120 +1,92 @@
 'use client';
-import Link from 'next/link';
-import {usePathname} from 'next/navigation';
-import {useAccountState} from '../lib/useAccountState';
-import {useLanguage} from './LanguageProvider';
 
-function NavIcon({name}:{name:'home'|'games'|'jackpot'|'profile'|'login'}){
-  const paths={
-    home:<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>,
-    games:<><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M7 12h4m-2-2v4m7-2h.01m3 2h.01M8 7V5h8v2"/></>,
-    jackpot:<><circle cx="12" cy="12" r="8"/><path d="M12 4v3m0 10v3M4 12h3m10 0h3m-13.66-5.66 2.12 2.12m8.48 8.48 2.12 2.12m0-12.72-2.12 2.12m-8.48 8.48-2.12 2.12M10 12l1.4 1.4L14.5 10"/></>,
-    profile:<><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></>,
-    login:<><path d="M10 17l5-5-5-5m5 5H3"/><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></>
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useAccountState } from '../lib/useAccountState';
+import { useLanguage } from './LanguageProvider';
+
+type IconName = 'home' | 'play' | 'winners' | 'wallet' | 'profile' | 'login';
+
+function NavIcon({ name }: { name: IconName }) {
+  const paths = {
+    home: <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" />,
+    play: <><path d="M3 21 21 3l-5 18-4-7-9-4Z" /><path d="m12 14 4-4" /></>,
+    winners: <><path d="M8 21h8m-4-4v4M7 4h10v5a5 5 0 0 1-10 0V4Z" /><path d="M7 6H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4" /></>,
+    wallet: <><rect x="3" y="5" width="18" height="15" rx="2" /><path d="M3 8h18m-5 6h2" /><path d="M6 5V3h12" /></>,
+    profile: <><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></>,
+    login: <><path d="m10 17 5-5-5-5m5 5H3" /><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7" /></>,
   };
   return <svg viewBox="0 0 24 24" aria-hidden="true">{paths[name]}</svg>;
 }
 
-export default function SiteFooter(){
-  const account=useAccountState();
-  const pathname=usePathname();
-  const {t}=useLanguage();
-  const profilePath='/User/Account/Profiles/';
-  const isProfile=pathname?.toLowerCase().startsWith(profilePath.toLowerCase())??false;
-  const isHome=pathname==='/'||pathname==='/CasinProject/'||pathname==='/CasinProject';
+export default function SiteFooter() {
+  const account = useAccountState();
+  const pathname = usePathname();
+  const { t } = useLanguage();
+  const [mounted, setMounted] = useState(false);
 
-  return <nav className="bottom-nav" aria-label={t("Main navigation")}>
-    <Link className={`bottom-nav-item${isHome?' active':''}`} href="/">
-      <NavIcon name="home"/><span>{t("Home")}</span>
-    </Link>
-    <Link className="bottom-nav-item" href="/#games">
-      <NavIcon name="games"/><span>{t("Game")}</span>
-    </Link>
-    <Link className="bottom-nav-item" href="/PlayGames/Lotteryjackpot/Jackpota/">
-      <NavIcon name="jackpot"/><span>{t("Jackpot")}</span>
-    </Link>
-    {!account.loading&&(account.userId
-      ? <Link className={`bottom-nav-item${isProfile?' active':''}`} href={profilePath}><NavIcon name="profile"/><span>{t("Profile")}</span></Link>
-      : <Link className="bottom-nav-item" href="/User/Account/login/"><NavIcon name="login"/><span>{t("Login")}</span></Link>
-    )}
-    {account.loading&&<span className="bottom-nav-item nav-loading" aria-hidden="true"/>}
-    <style jsx global>{`
-      /* Midnight Royale footer navigation — player scope only. */
-      html[data-theme-scope="player"] .bottom-nav {
-        background: rgba(8, 13, 24, .98) !important;
-        border-top: 1px solid #29364B !important;
-        box-shadow: 0 -10px 28px rgba(0, 0, 0, .22);
-      }
-      html[data-theme-scope="player"] .bottom-nav-item {
-        color: #AAB5C7 !important;
-        border: 1px solid transparent;
-        border-radius: 10px;
-        transition: background-color .18s ease, border-color .18s ease, color .18s ease;
-      }
-      html[data-theme-scope="player"] .bottom-nav-item svg {
-        color: #AAB5C7 !important;
-        stroke: currentColor;
-      }
-      html[data-theme-scope="player"] .bottom-nav-item.active {
-        color: #F5F7FC !important;
-        background: #151F31 !important;
-        border-color: #64748B !important;
-      }
-      html[data-theme-scope="player"] .bottom-nav-item.active svg {
-        color: #F5F7FC !important;
-      }
-      /* Let the Aviator preview rise above the footer's top border. */
-      html[data-theme-scope="player"] .bottom-nav {
-        overflow: visible;
-        isolation: isolate;
-      }
-      html[data-theme-scope="player"] .aviator-footer-item {
-        position: relative;
-        z-index: 2;
-        gap: 2px;
-        justify-content: flex-end;
-        overflow: visible;
-        padding-top: 0;
-      }
-      html[data-theme-scope="player"] .aviator-footer-video {
-        display: block;
-        position: absolute;
-        z-index: 3;
-        left: 50%;
-        bottom: 6px;
-        transform: translateX(-50%);
-        width: clamp(88px, 16vw, 120px);
-        height: clamp(88px, 16vw, 120px);
-        max-width: none;
-        object-fit: cover;
-        border: 4px solid #29364B;
-        border-radius: 12px;
-        background: #080D18;
-        box-shadow: 0 5px 16px rgba(0, 0, 0, .42);
-        pointer-events: none;
-      }
-      @media (max-width: 380px) {
-        html[data-theme-scope="player"] .aviator-footer-video {
-          width: 88px;
-          height: 88px;
+  useEffect(() => setMounted(true), []);
+
+  const normalizedPath = (pathname || '/').toLowerCase();
+  const isAdmin = normalizedPath.startsWith('/admin/');
+  const isAuth = normalizedPath.startsWith('/user/account/login') || normalizedPath.startsWith('/user/account/signup');
+  const isFullScreenGame = normalizedPath.startsWith('/playgames/aviator/') || normalizedPath.startsWith('/playgames/aviatorstudio/');
+  const shouldHide = isAdmin || isAuth || isFullScreenGame;
+
+  const profileHref = account.userId ? '/User/Account/Profiles/' : '/User/Account/login/';
+  const items: { label: string; href: string; icon: IconName; active?: boolean }[] = [
+    { label: t('Home'), href: '/', icon: 'home', active: normalizedPath === '/' || normalizedPath === '/casinproject' || normalizedPath === '/casinproject/' },
+    { label: t('Play'), href: '/PlayGames/Aviator/', icon: 'play', active: normalizedPath.startsWith('/playgames/aviator/') },
+    { label: t('Winners'), href: '/#winners', icon: 'winners', active: normalizedPath === '/#winners' },
+    { label: t('Wallet'), href: '/User/Wallets/Transactions/', icon: 'wallet', active: normalizedPath.startsWith('/user/wallets/') },
+    { label: account.userId ? t('Profile') : t('Login'), href: profileHref, icon: account.userId ? 'profile' : 'login', active: normalizedPath.startsWith('/user/account/profiles/') || normalizedPath.startsWith('/user/account/login/') },
+  ];
+
+  if (!mounted || shouldHide) return null;
+
+  return createPortal(
+    <nav className="rr-home-footer" aria-label={t('Main navigation')}>
+      {items.map(item => (
+        <Link key={item.label} className={`rr-home-footer-item${item.active ? ' active' : ''}`} href={item.href}>
+          <NavIcon name={item.icon} />
+          <span>{item.label}</span>
+        </Link>
+      ))}
+      <style jsx global>{`
+        .rr-home-footer {
+          position: fixed !important; z-index: 9999; left: 0; right: 0; top: auto !important; bottom: 0 !important;
+          width: 100%; box-sizing: border-box; min-height: 72px;
+          padding: 7px 7px calc(7px + env(safe-area-inset-bottom));
+          display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 2px;
+          border: 1px solid rgba(255,35,70,.72); border-bottom: 0; border-radius: 23px 23px 0 0;
+          background: linear-gradient(180deg,rgba(22,7,13,.98),rgba(7,5,9,.99));
+          box-shadow: 0 -5px 22px rgba(255,0,42,.2), inset 0 1px 0 rgba(255,255,255,.05);
+          backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
         }
-      }
-      html[data-theme-scope="player"] .bottom-nav-item:focus-visible {
-        outline: 2px solid #64748B !important;
-        outline-offset: 2px;
-      }
-      @media (hover: hover) {
-        html[data-theme-scope="player"] .bottom-nav-item:not(.active):hover {
-          color: #F5F7FC !important;
-          background: #151F31 !important;
+        .rr-home-footer-item {
+          min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+          gap: 3px; color: #fff; text-decoration: none; font-size: 12px; font-weight: 600;
         }
-        html[data-theme-scope="player"] .bottom-nav-item:not(.active):hover svg {
-          color: #F5F7FC !important;
+        .rr-home-footer-item svg {
+          width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.9;
+          stroke-linecap: round; stroke-linejoin: round;
         }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        html[data-theme-scope="player"] .bottom-nav-item { transition: none !important; }
-      }
-    `}</style>
-  </nav>;
+        .rr-home-footer-item.active {
+          color: #fff; background: radial-gradient(ellipse at 50% 85%,rgba(255,0,45,.5),transparent 70%);
+          text-shadow: 0 0 10px rgba(255,35,65,.7);
+        }
+        .rr-home-footer-item.active svg { filter: drop-shadow(0 0 6px #ff1744); stroke-width: 2.3; }
+        @media (min-width:700px) {
+          .rr-home-footer { left:50%; right:auto; transform:translateX(-50%); width:min(100%,620px); border-radius:20px 20px 0 0; }
+        }
+        @media (max-width:390px) {
+          .rr-home-footer-item { font-size:11px; }
+          .rr-home-footer-item svg { width:25px; height:25px; }
+        }
+      `}</style>
+    </nav>,
+    document.body
+  );
 }
