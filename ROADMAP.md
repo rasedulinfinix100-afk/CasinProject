@@ -5235,3 +5235,11 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] GitHub Actions Run #2622 (commit 320dce312a12cf7301f6be1517f1251067179edc) completed successfully: Next.js build, static artifact verification and GitHub Pages deployment all passed.
 - [ ] Android visual confirmation and a controlled non-financial state simulation remain pending. No real-money test bet was placed.
 
+
+
+## Profile Shortcut Layout Update — 2026-12-16
+- [x] Replaced the Profile page's Transactions, Bet History, Bonus, Support, and Referral shortcut glyphs with white outline SVG icons.
+- [x] Changed the shortcuts from a multi-column card/grid into separate vertically stacked rows.
+- [x] Preserved existing destinations and disabled state; no wallet, transaction, bet-history, bonus, support, or referral business logic changed.
+- [x] Backed up the original shortcut component and stylesheet under `backups/2026-12-16/profile-shortcuts-before/`.
+- [ ] Verify the updated Profile page visually on mobile after deployment.
