@@ -59,3 +59,45 @@ html[data-theme="dark"][data-theme-scope="player"] .details-verified{color:#F5F7
 html[data-theme="dark"][data-theme-scope="player"] .details-verified svg{fill:#3563EB}
 html[data-theme="dark"][data-theme-scope="player"] .details-verified svg path:last-child{stroke:#F5F7FC}
 html[data-theme="dark"][data-theme-scope="player"] .details-loading-dots i{background:#3563EB;box-shadow:0 0 12px rgba(53,99,235,.3)}
+
+
+/* RRGD888 Casino Red/Black Submit Details theme — visual-only override. */
+html[data-theme="dark"][data-theme-scope="player"] .submit-details-page{
+  background:radial-gradient(ellipse at 50% 0%,rgba(117,8,28,.22),transparent 42%),#080609 !important;
+  color:#FFF4F5 !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .submit-details-page .details-card{
+  background:linear-gradient(145deg,#1B1017,#100B10 72%) !important;
+  border:1px solid rgba(255,55,86,.38) !important;
+  box-shadow:0 10px 28px rgba(0,0,0,.3),0 0 18px rgba(220,0,48,.08) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .submit-details-page .details-heading h2,
+html[data-theme="dark"][data-theme-scope="player"] .submit-details-page .details-value-field strong{
+  color:#FFF4F5 !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .submit-details-page .details-form label,
+html[data-theme="dark"][data-theme-scope="player"] .submit-details-page .details-value-label,
+html[data-theme="dark"][data-theme-scope="player"] .submit-details-page .details-privacy-note{
+  color:#C6B8BE !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .submit-details-page .details-form input,
+html[data-theme="dark"][data-theme-scope="player"] .submit-details-page .details-form textarea,
+html[data-theme="dark"][data-theme-scope="player"] .submit-details-page .details-value-field{
+  background:#0B080B !important;border:1px solid rgba(255,55,86,.3) !important;color:#FFF4F5 !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .submit-details-page .details-form input:focus,
+html[data-theme="dark"][data-theme-scope="player"] .submit-details-page .details-form textarea:focus{
+  border-color:#FF315B !important;box-shadow:0 0 0 2px rgba(255,49,91,.15) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .submit-details-page .details-submit{
+  background:linear-gradient(100deg,#F21D49,#B90032) !important;color:#FFF !important;
+  box-shadow:0 4px 14px rgba(220,0,48,.24) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .submit-details-page .details-verified{
+  color:#F4C75E !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .submit-details-page .details-verified svg{fill:#D8A83F !important}
+html[data-theme="dark"][data-theme-scope="player"] .submit-details-page .details-verified svg path:last-child{stroke:#170D12 !important}
+html[data-theme="dark"][data-theme-scope="player"] .submit-details-page .details-loading-dots i{
+  background:#FF315B !important;box-shadow:0 0 12px rgba(255,49,91,.3) !important;
+}
