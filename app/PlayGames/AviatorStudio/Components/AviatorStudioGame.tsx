@@ -321,15 +321,31 @@ export default function AviatorStudioGame() {
           <span>FLEW AWAY!</span>
           <strong>{formatMultiplier(round.crash_multiplier)}</strong>
         </div>
-      ) : <>
-        <div className="studio-multiplier">
-          {multiplier != null ? formatMultiplier(multiplier) : "1.00x"}
+      ) : multiplier == null ? (
+        <div className="studio-waiting-state">
+          {animation && <div className="studio-waiting-plane studio-plane-art" aria-hidden="true">
+            <img className="studio-plane-body" src="/CasinProject/images/aviator-plane-hq-body.png" alt="" draggable="false" />
+            <div className="studio-plane-propeller"><img src="/CasinProject/images/aviator-plane-hq-propeller.png" alt="" draggable="false" /></div>
+            <div className="studio-plane-hub"><img src="/CasinProject/images/aviator-plane-hq-propeller.png" alt="" draggable="false" /></div>
+          </div>}
+          <div className="studio-waiting-caption">WAITING FOR THE NEXT ROUND</div>
+          <div className="studio-waiting-track"><i /></div>
+          <div className="studio-waiting-brand">
+            <img src="/CasinProject/images/aviator/aviator-partner-logo.png" alt="Aviator" draggable="false" />
+            <div><span>Original Gambling Brand</span><strong>SINCE 2017</strong></div>
+          </div>
         </div>
+      ) : <>
+        <div className="studio-multiplier">{formatMultiplier(multiplier)}</div>
         <div className="studio-flight-curve"><svg viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true">
           <path d="M0 298 C145 285 230 230 320 150 S470 35 600 4 L600 300 L0 300Z" />
           <path d="M0 298 C145 285 230 230 320 150 S470 35 600 4" />
         </svg></div>
-        {animation && <div className="studio-plane" aria-hidden="true">✈</div>}
+        {animation && <div className="studio-plane studio-plane-art" aria-hidden="true">
+          <img className="studio-plane-body" src="/CasinProject/images/aviator-plane-hq-body.png" alt="" draggable="false" />
+          <div className="studio-plane-propeller"><img src="/CasinProject/images/aviator-plane-hq-propeller.png" alt="" draggable="false" /></div>
+          <div className="studio-plane-hub"><img src="/CasinProject/images/aviator-plane-hq-propeller.png" alt="" draggable="false" /></div>
+        </div>}
       </>}
       {(!available || loading) && <div className="studio-disabled-note">
         {loading ? "CONNECTING TO GAME SERVER" : "GAME TEMPORARILY UNAVAILABLE"}
