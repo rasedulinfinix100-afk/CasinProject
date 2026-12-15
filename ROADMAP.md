@@ -4985,3 +4985,15 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Match transaction tabs, transaction cards and supporting surfaces to the casino palette while preserving semantic approved/paid, pending and rejected status colors.
 - [x] Limit changes to the four existing page CSS files under `components/wallet/`; leave all TSX, APIs, Supabase functions/schema, wallet calculations, payment validation, turnover rules, transaction loading/cache, shared Header/Footer, Admin and Bridge unchanged.
 - [ ] Verify GitHub Actions build and owner Android screenshots after deployment.
+
+
+## Wallet pages exact Global Aviator palette cascade correction (2026-12-15)
+
+- [x] Inspect all four owner Android screenshots and identify remaining Navy/Blue components.
+- [x] Confirm the previous page CSS used lower-specificity `html[data-theme-scope="player"]` rules while legacy `html[data-theme="dark"][data-theme-scope="player"]` rules and global `!important` button rules remained active.
+- [x] Apply a final high-specificity override in `styles/global.css` using the owner's exact Home/Footer palette roles: `#080507`, `rgba(24,0,5,.98)`, `rgba(10,4,8,.97)`, `#100D13`, `#FF1744`, `#FFD21C`, and `rgba(255,35,70,.72)`.
+- [x] Correct Deposit/Withdrawal method grids, selected states, amount fields, preset chips, currency badge, bonus tag, and primary submit actions.
+- [x] Correct Turnover cards, metric tiles, progress track/fill and Back button.
+- [x] Correct Transactions tabs, list header, transaction rows and refresh/back controls while retaining meaningful approved/pending/rejected status colors.
+- [x] No TSX, API, Supabase, wallet calculations, payment validation, turnover rule, transaction data or shared footer behavior changed.
+- [ ] Verify build and all four Android pages after deployment.
