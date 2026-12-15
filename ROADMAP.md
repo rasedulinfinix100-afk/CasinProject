@@ -5203,3 +5203,12 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Keep this CSS-only; no data, loading, bet, cashout, wallet, bridge or settlement behavior changed.
 - [x] Back up current Aviator CSS before this correction.
 - [ ] Verify Android screenshot after GitHub Pages deployment.
+
+
+## PREVIOUS BET BDT header micro-alignment (2026-12-15)
+
+- [x] Shift only the PREVIOUS BET BDT heading 4px left to align visually with the bet amount beneath it.
+- [x] Keep all four equal-width columns, row values, and other headings unchanged.
+- [x] Back up aviator.css before the CSS-only adjustment.
+- [x] No game logic, API, database, or wallet changes.
+- [ ] Verify GitHub Pages build and Android screenshot.
