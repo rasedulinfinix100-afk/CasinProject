@@ -4767,3 +4767,12 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [ ] Verify authenticated SSE connection, reconnect behavior and server tick progression with Studio still OFF and Bridge registration disabled.
 - [ ] This browser-driven SSE model matches the existing Aviator's connected-client lifecycle; it does not provide guaranteed operation when every browser disconnects. A separate autonomous scheduler is only needed if that stronger requirement remains desired. No Project 2 database restart was performed or is required for this SSE approach.
 - [ ] No wallet debit, refund, credit or settlement test was executed.
+
+
+## Aviator frontend/server multiplier synchronization — 2026-12-15
+
+- [x] Corrected the existing Aviator stage display rate in `app/PlayGames/Aviator/Components/GameStage.tsx` from `0.085` to `0.06` per second so the browser animation matches the server Engine's `0.00006` per-millisecond exponent.
+- [x] Backed up the original component at `backups/2026-12-15/aviator-frontend-multiplier-rate-before/GameStage.tsx`.
+- [x] Updated the detailed Aviator roadmap with scope and pending verification.
+- [ ] Confirm GitHub Actions build/deployment and full-round Android browser synchronization.
+- **Protection:** no Supabase SQL/RPC, Edge Function, Universal Gaming Bridge, Project 1 wallet/auth/financial logic, or game betting/settlement logic changed.
