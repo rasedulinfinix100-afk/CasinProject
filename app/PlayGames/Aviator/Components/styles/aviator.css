@@ -2920,7 +2920,11 @@ html body .aviator-header .aviator-balance strong .aviator-balance-amount{
   .stage-waiting:before{background-image:url('/CasinProject/images/aviator-plane-hq-body.png')}
   .stage-waiting:after{
     background-image:url('/CasinProject/images/aviator-plane-hq-propeller.png');
-    transform-origin:89.9% 51.2%;animation:aviator-user-propeller-spin .65s linear infinite!important;
+    transform-origin:89.9% 51.2%;animation:aviator-waiting-propeller-spin .65s linear infinite!important;
+  }
+  @keyframes aviator-waiting-propeller-spin{
+    from{transform:translate(-50%,-50%) rotate(0deg)}
+    to{transform:translate(-50%,-50%) rotate(360deg)}
   }
   .stage-multiplier{
     top:42%!important;font-size:clamp(58px,13vw,112px)!important;
