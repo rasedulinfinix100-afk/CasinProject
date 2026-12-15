@@ -21,8 +21,7 @@
 .rr-hero-plane{position:absolute;top:18px;left:8%;width:84%;height:58%;display:grid;place-items:center;filter:drop-shadow(0 0 13px rgba(255,0,40,.78))}
 .rr-hero-plane img{position:absolute;width:100%;height:100%;object-fit:contain}
 .rr-plane-body{z-index:1}
-.rr-plane-propeller{z-index:2;animation:rr-propeller-spin .45s linear infinite;transform-origin:78% 54%}
-@keyframes rr-propeller-spin{to{transform:rotate(360deg)}}
+.rr-plane-propeller{z-index:2}
 .rr-hero-copy{position:relative;z-index:3;text-align:center;margin:0 0 16px;text-shadow:0 3px 4px #31000a,0 0 22px rgba(255,0,40,.6)}
 .rr-hero-title{font:italic 800 clamp(54px,13vw,78px)/.98 'Sora','Manrope',sans-serif;letter-spacing:-3px;color:#fff}
 .rr-hero-subtitle{font:700 21px/1.3 'Manrope',sans-serif;color:#fff}
