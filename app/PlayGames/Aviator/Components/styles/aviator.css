@@ -3099,3 +3099,16 @@ html body .aviator-header .aviator-balance strong .aviator-balance-amount{
 .previous-feed-row{margin-bottom:6px}
 .previous-feed-row.is-not-cashed-out{background:#101113}
 @media(max-width:430px){.previous-round-result{min-height:78px;padding:10px}.previous-round-result strong{font-size:29px}.previous-feed-row{margin-bottom:5px}}
+.previous-feed-columns{
+ display:grid!important;
+ grid-template-columns:minmax(0,1.85fr) minmax(58px,.58fr) minmax(36px,.30fr) minmax(64px,.58fr)!important;
+ column-gap:5px!important;align-items:center!important;text-align:center!important;
+ padding:0 9px!important;margin:0 0 7px!important;height:29px!important;min-height:29px!important;
+ color:#aeb1b5!important;font-size:10px!important;font-weight:800!important;
+}
+.previous-feed-columns span:first-child{text-align:left!important}
+.previous-feed-row{margin-bottom:6px!important}
+@media(max-width:430px){
+ .previous-feed-columns{grid-template-columns:minmax(0,1.85fr) minmax(58px,.58fr) minmax(36px,.30fr) minmax(64px,.58fr)!important;column-gap:5px!important;height:29px!important;min-height:29px!important;padding:0 9px!important;margin:0 0 5px!important;font-size:9px!important}
+ .previous-feed-row{margin-bottom:6px!important}
+}
