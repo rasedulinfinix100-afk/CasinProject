@@ -4824,3 +4824,17 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - No Aviator game logic, server functions, Bridge, Wallet, SQL, or database settings were rolled back as part of this UI restoration. Earlier multiplier/server work is outside this UI restoration scope.
 - **Aviator Studio has not yet received the video-reference redesign or the requested removal of its separate bottom Home / tab controls.** Those changes must be made only in `app/PlayGames/AviatorStudio/` after reviewing the latest Studio roadmap and its component structure.
 - The earlier section titled `Aviator mobile UI — owner video-reference design update` is superseded by this correction and must not be treated as completed work for the original Aviator.
+
+
+## Aviator Studio video-reference visual update — 2026-12-15
+
+- [x] Read the latest Master Roadmap and Aviator Studio roadmap on `main` before editing.
+- [x] Confirmed the requested target is only `app/PlayGames/AviatorStudio/`; original Aviator files are explicitly out of scope.
+- [x] Backed up Studio CSS and component before edits under `backups/2026-12-15/aviator-studio-video-reference-design-before/`.
+- [x] Applied the supplied video-reference visual styling to the Studio flight stage, starfield, multiplier/flight curve, bet cards, amount controls, quick amount buttons, green BET action and gray Autoplay / Auto Cash Out controls.
+- [x] Removed the Studio component's own bottom Home / Rules-plus / My Bets navigation markup. Rules and My Bets remain available through the existing Studio menu.
+- [x] Hid the shared site `.bottom-nav` only while `.aviator-studio-page` is mounted. Other routes retain the shared footer.
+- [x] Changes are limited to Studio frontend presentation files: `AviatorStudioGame.tsx` (removal of bottom navigation markup only) and `aviator-studio.css` (visual styling and Studio-scoped footer hiding).
+- [x] Existing bet state, Bet/Cancel/Cash Out handlers, Auto Bet, Auto Cash Out state/validation, stream/polling, multiplier clock, fairness, menu/modal behavior and API calls were not changed.
+- [ ] Verify GitHub Actions build/deploy and inspect the rendered Studio UI on Android; make any further visual adjustments only within `app/PlayGames/AviatorStudio/`.
+- **Strict isolation:** no file under `app/PlayGames/Aviator/` was edited for this Studio update. No backend, Supabase, SQL, Bridge, Wallet or Project 1 resource was changed.
