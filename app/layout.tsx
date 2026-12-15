@@ -4,6 +4,7 @@ import { LanguageProvider } from '../components/LanguageProvider';
 import { AccountStateProvider } from '../components/AccountStateProvider';
 import { SessionExperienceProvider } from '../components/SessionExperienceProvider';
 import { DisplayModeProvider } from '../components/DisplayModeProvider';
+import SiteFooter from '../components/SiteFooter';
 
 export const metadata: Metadata = {
   title: 'Casino — Play Your Way',
@@ -12,5 +13,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><DisplayModeProvider><LanguageProvider><AccountStateProvider><SessionExperienceProvider>{children}</SessionExperienceProvider></AccountStateProvider></LanguageProvider></DisplayModeProvider></body></html>;
+  return <html lang="en"><body><DisplayModeProvider><LanguageProvider><AccountStateProvider><SessionExperienceProvider>{children}<SiteFooter /></SessionExperienceProvider></AccountStateProvider></LanguageProvider></DisplayModeProvider></body></html>;
 }
