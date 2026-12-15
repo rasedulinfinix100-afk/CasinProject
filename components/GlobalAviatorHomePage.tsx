@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import SiteHeader from './SiteHeader';
-import GlobalAviatorFooter from './GlobalAviatorFooter';
 import './GlobalAviatorHomePage.css';
 
 export default function GlobalAviatorHomePage() {
@@ -30,7 +29,6 @@ export default function GlobalAviatorHomePage() {
           <div className="rr-activity-empty">Verified player activity will appear here when available.</div>
         </section>
       </div>
-      <GlobalAviatorFooter />
     </main>
   );
 }
