@@ -1,6 +1,8 @@
 'use client';
 
 import Link from 'next/link';
+import { createPortal } from 'react-dom';
+import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase';
 import { useAccountState } from '../lib/useAccountState';
@@ -8,9 +10,17 @@ import { useLanguage } from './LanguageProvider';
 
 export default function SiteHeader() {
   const account = useAccountState();
+  const pathname = usePathname();
+  const [mounted, setMounted] = useState(false);
   const {t}=useLanguage();
   const [unread, setUnread] = useState(0);
   const [balance, setBalance] = useState<number | null>(null);
+
+  useEffect(() => {
+    setMounted(true);
+    document.body.classList.add('has-fixed-player-header');
+    return () => document.body.classList.remove('has-fixed-player-header');
+  }, []);
 
   useEffect(() => {
     if (!account.userId) { setUnread(0); setBalance(null); return; }
@@ -43,7 +53,9 @@ export default function SiteHeader() {
     };
   }, [account.userId]);
 
-  return (
+  if (!mounted) return null;
+
+  return createPortal(
     <header className="site-header">
       <div className="header-left">
         <Link className="brand" href="/">
@@ -70,57 +82,54 @@ export default function SiteHeader() {
         ) : <span className="header-loading" aria-hidden="true"/>}
       </div>
       <style jsx global>{`
-        html[data-theme-scope="player"] .site-header {
-          background: rgba(8, 13, 24, .96) !important;
-          border-bottom: 1px solid #29364B !important;
-          color: #F5F7FC !important;
+        body.has-fixed-player-header { padding-top: calc(68px + env(safe-area-inset-top)); }
+        .site-header {
+          position: fixed !important; z-index: 10000; top: 0 !important; left: 0; right: 0;
+          width: 100%; min-height: calc(68px + env(safe-area-inset-top));
+          box-sizing: border-box; padding: calc(9px + env(safe-area-inset-top)) 14px 9px;
+          display: flex; align-items: center; justify-content: space-between;
+          border: 1px solid rgba(255,35,70,.72) !important; border-top: 0 !important;
+          border-radius: 0 0 23px 23px;
+          background: linear-gradient(180deg,rgba(22,7,13,.98),rgba(7,5,9,.99)) !important;
+          color: #fff !important;
+          box-shadow: 0 5px 22px rgba(255,0,42,.2), inset 0 -1px 0 rgba(255,255,255,.05);
+          backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
         }
-        html[data-theme-scope="player"] .site-header .brand,
-        html[data-theme-scope="player"] .site-header .brand > span:last-child {
-          color: #F5F7FC !important;
+        .site-header .brand,.site-header .brand > span:last-child { color:#fff !important; }
+        .site-header .brand-mark {
+          background: radial-gradient(circle at 35% 25%,#ff536e,#a90028 70%) !important;
+          color:#fff !important; border:1px solid rgba(255,35,70,.72) !important;
+          box-shadow:0 0 12px rgba(255,0,42,.25) !important;
         }
-        html[data-theme-scope="player"] .site-header .brand-mark {
-          background: #3563EB !important;
-          color: #F5F7FC !important;
-          border: 1px solid #64748B;
-          box-shadow: none !important;
+        .site-header .brand-dot { color:#ff4768 !important; }
+        .site-header .balance-label { color:rgba(255,255,255,.72) !important; }
+        .site-header .header-balance strong { color:#fff !important; }
+        .site-header .header-balance {
+          border:1px solid rgba(255,35,70,.72); border-radius:18px;
+          background:rgba(7,5,9,.72); padding:6px 10px;
         }
-        html[data-theme-scope="player"] .site-header .brand-dot {
-          color: #F5F7FC !important;
+        .site-header .notification-button {
+          background:rgba(7,5,9,.72) !important; color:#fff !important;
+          border:1px solid rgba(255,35,70,.72) !important;
         }
-        html[data-theme-scope="player"] .site-header .balance-label {
-          color: #AAB5C7 !important;
+        .site-header .notification-dot { background:#ff1744 !important; border:1px solid #fff; }
+        .site-header .button-primary {
+          background:linear-gradient(180deg,#ff3458,#b90032) !important;
+          border:1px solid rgba(255,100,125,.8) !important; color:#fff !important;
+          box-shadow:0 0 12px rgba(255,0,42,.2) !important;
         }
-        html[data-theme-scope="player"] .site-header .header-balance strong {
-          color: #F5F7FC !important;
+        .site-header :is(.notification-button,.button-small):focus-visible {
+          outline:2px solid #ff4768 !important; outline-offset:3px;
         }
-        html[data-theme-scope="player"] .site-header .notification-button {
-          background: #151F31 !important;
-          color: #F5F7FC !important;
-          border: 1px solid #29364B !important;
-        }
-        html[data-theme-scope="player"] .site-header .notification-dot {
-          background: #3563EB !important;
-          border: 1px solid #F5F7FC;
-        }
-        html[data-theme-scope="player"] .site-header .button-primary {
-          background: #3563EB !important;
-          border-color: #3563EB !important;
-          color: #F5F7FC !important;
-          box-shadow: none !important;
-        }
-        html[data-theme-scope="player"] .site-header :is(.notification-button, .button-small):focus-visible {
-          outline: 2px solid #64748B !important;
-          outline-offset: 3px;
-        }
-        @media (max-width: 360px) {
-          html[data-theme-scope="player"] .site-header { gap: 8px; padding-left: 11px; padding-right: 11px; }
-          html[data-theme-scope="player"] .site-header .header-left { gap: 8px; }
-          html[data-theme-scope="player"] .site-header .brand { font-size: 14px; letter-spacing: 1px; }
-          html[data-theme-scope="player"] .site-header .brand-mark { width: 28px; height: 28px; }
-          html[data-theme-scope="player"] .site-header .header-balance strong { font-size: 14px; }
+        @media(max-width:390px) {
+          .site-header { gap:8px; padding-left:11px; padding-right:11px; }
+          .site-header .header-left { gap:8px; }
+          .site-header .brand { font-size:14px; letter-spacing:1px; }
+          .site-header .brand-mark { width:28px; height:28px; }
+          .site-header .header-balance strong { font-size:14px; }
         }
       `}</style>
-    </header>
+    </header>,
+    document.body
   );
 }
