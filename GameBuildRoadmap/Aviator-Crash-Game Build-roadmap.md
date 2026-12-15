@@ -2593,3 +2593,19 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Preserve the existing aircraft path, flight timing, crash threshold, betting, cashout, wallet, Bridge, SQL/RPC and Edge Function logic.
 - [ ] Verify GitHub Actions build/deployment and perform an Android browser comparison confirming the displayed multiplier tracks the server multiplier through a full round.
 - **Scope:** only `GameStage.tsx` was changed for this fix. No Supabase query, function deployment, SQL, Bridge or wallet mutation was performed.
+
+
+## 1% house-edge weighted crash distribution (2026-12-15)
+
+- [x] Read the latest Master Roadmap and this Aviator roadmap on `main` before changes.
+- [x] Create source backups for the Studio engine, Studio fairness endpoint and shared fairness helper files before editing.
+- [x] Implement versioned HMAC-SHA256 inverse crash sampling in `aviator-studio-fairness-core.ts`: the base distribution is `floor(99 / (1-U))` in hundredths, clamped to the existing Admin minimum and maximum.
+- [x] Keep the previous `boundedMultiplier` implementation unchanged for historical-round verification.
+- [x] Update only the Studio engine's new-round sampler and version metadata: `aviator-studio-crash-1pct-v2` / `provably_fair_crash_1pct_v2`.
+- [x] Update the Studio fairness endpoint to verify each round using its stored algorithm version; legacy rounds remain verifiable.
+- [x] Preserve Admin minimum/maximum settings and effective defaults of 1.00x and 1000.00x. No Admin config value was changed.
+- [x] Offline statistical test: 100,000 deterministic HMAC samples produced median 1.98x; 0.962% >=100x, 0.482% >=200x and 0.234% >=400x; results stayed within 1.00x–1000.00x.
+- [x] Deploy Project 2 Studio fairness endpoint v2 and Studio engine v6; both report ACTIVE.
+- [ ] Verify the first post-deployment round and its revealed fairness proof. The most recent round inspected at deployment time was still using the old version, so live v2 behavior is not yet marked verified.
+- **Owner-approved scope:** backend crash-multiplier generation and its matching fairness verification only. No visible Aviator game components, UI, betting/cashout behavior, Auto Bet, animations, timer/flight curve, Bridge, Wallet, Project 1, SQL/schema, admin UI or other game functions were changed.
+- **House-edge note:** 1% theoretical edge / 99% RTP applies when the effective minimum is 1.00x. If Admin sets a higher minimum, the configured floor clamps low outcomes; the round snapshot therefore leaves house-edge/RTP metadata null rather than misrepresenting the theoretical return.
