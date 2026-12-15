@@ -5243,3 +5243,12 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Preserved existing destinations and disabled state; no wallet, transaction, bet-history, bonus, support, or referral business logic changed.
 - [x] Backed up the original shortcut component and stylesheet under `backups/2026-12-16/profile-shortcuts-before/`.
 - [ ] Verify the updated Profile page visually on mobile after deployment.
+
+
+## Profile Shortcut Cards & Settings Cleanup — 2026-12-16
+- [x] Display each remaining Profile shortcut as its own rounded card with white SVG outline icons.
+- [x] Removed the Support shortcut from the shortcut list.
+- [x] Removed Do Not Disturb and Sound rows from Profile settings.
+- [x] Preserved Transactions, Bet History, Bonus, Referral, and existing remaining settings behavior.
+- [x] Backed up the pre-change shortcut component, stylesheet, and settings component under `backups/2026-12-16/profile-shortcuts-roundcards-before/`.
+- [ ] Verify the final Profile page visually on mobile after deployment.
