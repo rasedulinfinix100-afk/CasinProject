@@ -4955,3 +4955,12 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Preserve all login/signup TSX behavior, phone normalization, +88 prefix, Game ID login, referral-code capture, device fingerprint, validation, Supabase Auth Edge Function calls, session setup, redirects and Game ID result unchanged.
 - [x] Leave shared AuthLayout structure, Supabase functions/schema, wallet/financial logic, Admin, games, Bridge and other pages untouched.
 - [ ] Verify GitHub Actions build and deployed Login/Signup pages on Android/mobile and desktop.
+
+
+## Login and Signup primary button color override fix (2026-12-15)
+
+- [x] Inspect owner-provided Android screenshots and confirm Login/Signup submit buttons remained blue.
+- [x] Trace the override to later global player button rules in `styles/global.css` that force `--or-blue` with `!important`.
+- [x] Add a final, highly scoped override for only Login and Signup submit buttons using the Casino red gradient, white text and red hover/disabled states.
+- [x] Preserve all authentication behavior and leave every other player/admin button palette unchanged.
+- [ ] Verify Android screenshots and GitHub Actions build after deployment.
