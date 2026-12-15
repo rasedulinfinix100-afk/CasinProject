@@ -5090,3 +5090,14 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Sync deployed function source to GitHub `main`.
 - [x] Home Page retains its simulated activity disclosure.
 - [x] No other function, Home Page UI, CSS, SQL, table, RPC, storage, log, Bridge, Aviator Engine, Project 1, wallet, or settlement logic changed.
+
+
+## Home Live Activity — final reference grid alignment correction (2026-12-15)
+
+- [x] Inspect the current deployed-source CSS after owner reported the previous layout did not match the reference.
+- [x] Back up current CSS under `backups/2026-12-15/live-activity-grid-alignment-fix-before/`.
+- [x] Correct the four shared column tracks to PLAYER 34%, BET 25%, X 16%, WIN 25%.
+- [x] Align PLAYER and BET headings/values left, X centered, and WIN right so the heading and every row share identical anchors.
+- [x] Preserve rounded pill-shaped player rows, green cashout styling and mobile responsive layout.
+- [x] Change only `components/GlobalAviatorHomePage.css`; TSX, APIs, Edge Functions, game functions, SQL, Project 1, Wallet, Bridge and settlement logic remain untouched.
+- [ ] Verify GitHub Pages build/deployment and compare the updated live page visually on Android.
