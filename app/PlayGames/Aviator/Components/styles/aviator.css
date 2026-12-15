@@ -3050,3 +3050,32 @@ html body .aviator-header .aviator-balance strong .aviator-balance-amount{
 .slot-auto-cashout input{width:13px;height:13px;accent-color:#28A809}
 .slot-auto-target{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:7px;padding:6px 9px;border-radius:8px;background:#0b1320;color:#cbd5e1;font-size:10px}
 .slot-auto-target input{width:72px;height:26px;padding:0 5px;border:1px solid #34445d;border-radius:5px;background:#080d18;color:#fff;text-align:center}
+
+
+/* Preserve the reference countdown label, progress bar and partner lockup in the waiting state. */
+@media(max-width:1024px){
+  .stage-waiting .waiting-track{
+    display:block!important;position:absolute!important;left:50%!important;top:83%!important;
+    width:48%!important;height:4px!important;margin:0!important;transform:translateX(-50%)!important;
+    border-radius:8px!important;background:#26333c!important;
+  }
+  .stage-waiting .waiting-track:before{
+    content:"WAITING FOR THE NEXT ROUND";position:absolute;left:50%;bottom:18px;
+    transform:translateX(-50%);color:#f4f5f7;font-size:10px;font-weight:600;
+    letter-spacing:.3px;white-space:nowrap;
+  }
+  .stage-waiting .stage-partner-logos{
+    display:flex!important;position:absolute!important;left:50%!important;top:92%!important;
+    width:58%!important;min-height:30px!important;transform:translate(-50%,-50%)!important;
+    flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:8px!important;
+  }
+  .stage-waiting .stage-partner-logos img{
+    width:38px!important;height:34px!important;max-width:38px!important;max-height:34px!important;
+    object-fit:contain!important;transform:none!important;
+  }
+  .stage-waiting .stage-partner-logos:after{
+    content:"Original Gambling Brand\\A SINCE 2017";display:block;color:#d9dce1;
+    font-size:10px;font-weight:500;line-height:1.25;white-space:pre;letter-spacing:.4px;
+  }
+  .stage-waiting .stage-partner-ufc-below{display:none!important}
+}
