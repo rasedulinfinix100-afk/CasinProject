@@ -5101,3 +5101,14 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Preserve rounded pill-shaped player rows, green cashout styling and mobile responsive layout.
 - [x] Change only `components/GlobalAviatorHomePage.css`; TSX, APIs, Edge Functions, game functions, SQL, Project 1, Wallet, Bridge and settlement logic remain untouched.
 - [ ] Verify GitHub Pages build/deployment and compare the updated live page visually on Android.
+
+
+## Home Live Activity — compact cards and GiD mask (2026-12-15)
+
+- [x] Back up Home Page TSX and CSS before this visual correction under `backups/2026-12-15/live-activity-compact-gid-mask-before/`.
+- [x] Reduce player row height from 56–58px to 39–41px (about 30% flatter).
+- [x] Reduce avatar diameter to 28–30px to keep proportions balanced.
+- [x] Change virtual Game ID display to compact `GiD**6` style (prefix + two asterisks + final digit).
+- [x] Remove CSS text ellipsis on the player label so no trailing three-dot ellipsis appears.
+- [x] Only Home Page presentation files `components/GlobalAviatorHomePage.tsx` (mask formatting) and `components/GlobalAviatorHomePage.css` (card dimensions) changed; no API, Edge Function, game logic, SQL, Wallet, Bridge or Project 1 changes.
+- [ ] Verify GitHub Pages deployment and visually confirm Android rendering.
