@@ -86,7 +86,7 @@ export default function GlobalAviatorHomePage() {
     };
   }, [refreshActivity]);
 
-  const visibleRows = activity?.virtual_bets.slice(0, 11) ?? [];
+  const visibleRows = activity?.virtual_bets.slice(0, 80) ?? [];
   const totalBets = activity?.summary.total_rows ?? activity?.summary.players ?? 0;
   const progress = totalBets > 0
     ? Math.min(100, (activity!.summary.cashed_out / totalBets) * 100)
