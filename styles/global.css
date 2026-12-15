@@ -1769,3 +1769,29 @@ html[data-theme="dark"][data-theme-scope="player"] .transactions-page .transacti
   border:1px solid #29364B !important;
   box-shadow:none !important;
 }
+
+
+/* Auth pages: force the approved Casino Red/Black primary action palette.
+   Scoped only to Login and Signup so the global player button palette is untouched. */
+html[data-theme-scope="player"] .auth-page:has(.login-form) .login-form button.button.button-primary.button-submit,
+html[data-theme-scope="player"] .auth-page:has(.signup-form) .signup-form button.button.button-primary.button-submit {
+  background:linear-gradient(100deg,#F21D49,#B90032) !important;
+  background-color:#C90036 !important;
+  border:1px solid rgba(255,120,143,.55) !important;
+  color:#FFFFFF !important;
+  box-shadow:0 4px 14px rgba(220,0,48,.28) !important;
+}
+html[data-theme-scope="player"] .auth-page:has(.login-form) .login-form button.button.button-primary.button-submit:hover,
+html[data-theme-scope="player"] .auth-page:has(.signup-form) .signup-form button.button.button-primary.button-submit:hover {
+  background:linear-gradient(100deg,#FF315B,#D0003B) !important;
+  background-color:#D0003B !important;
+  border-color:rgba(255,150,170,.7) !important;
+  color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] .auth-page:has(.login-form) .login-form button.button.button-primary.button-submit:disabled,
+html[data-theme-scope="player"] .auth-page:has(.signup-form) .signup-form button.button.button-primary.button-submit:disabled {
+  background:linear-gradient(100deg,#B91C3C,#850024) !important;
+  background-color:#850024 !important;
+  color:#FFFFFF !important;
+  opacity:.7 !important;
+}
