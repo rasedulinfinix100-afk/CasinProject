@@ -313,18 +313,24 @@ export default function AviatorStudioGame() {
       <span>{phaseLabel}</span>
       <span>{round?.proof_status === "verified" ? "FAIRNESS VERIFIED" : "PROVABLY FAIR"}</span>
     </div>
-    <section className="studio-stage">
+    <section className={`studio-stage ${round?.phase === "CRASHED" || round?.phase === "SETTLED" ? "studio-stage-result" : ""}`}>
       <div className="studio-stars" />
       <div className="studio-stage-status">{loading ? "CONNECTING" : phaseLabel}</div>
-      <div className="studio-multiplier">
-        {multiplier != null ? formatMultiplier(multiplier) :
-          round?.phase === "CRASHED" || round?.phase === "SETTLED" ? formatMultiplier(round.crash_multiplier) : "1.00x"}
-      </div>
-      <div className="studio-flight-curve"><svg viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 298 C145 285 230 230 320 150 S470 35 600 4 L600 300 L0 300Z" />
-        <path d="M0 298 C145 285 230 230 320 150 S470 35 600 4" />
-      </svg></div>
-      {animation && <div className="studio-plane" aria-hidden="true">✈</div>}
+      {round?.phase === "CRASHED" || round?.phase === "SETTLED" ? (
+        <div className="studio-result" role="status" aria-live="polite">
+          <span>FLEW AWAY!</span>
+          <strong>{formatMultiplier(round.crash_multiplier)}</strong>
+        </div>
+      ) : <>
+        <div className="studio-multiplier">
+          {multiplier != null ? formatMultiplier(multiplier) : "1.00x"}
+        </div>
+        <div className="studio-flight-curve"><svg viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 298 C145 285 230 230 320 150 S470 35 600 4 L600 300 L0 300Z" />
+          <path d="M0 298 C145 285 230 230 320 150 S470 35 600 4" />
+        </svg></div>
+        {animation && <div className="studio-plane" aria-hidden="true">✈</div>}
+      </>}
       {(!available || loading) && <div className="studio-disabled-note">
         {loading ? "CONNECTING TO GAME SERVER" : "GAME TEMPORARILY UNAVAILABLE"}
       </div>}
