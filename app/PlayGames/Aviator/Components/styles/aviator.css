@@ -3112,3 +3112,72 @@ html body .aviator-header .aviator-balance strong .aviator-balance-amount{
  .previous-feed-columns{grid-template-columns:minmax(0,1.85fr) minmax(58px,.58fr) minmax(36px,.30fr) minmax(64px,.58fr)!important;column-gap:5px!important;height:29px!important;min-height:29px!important;padding:0 9px!important;margin:0 0 5px!important;font-size:9px!important}
  .previous-feed-row{margin-bottom:6px!important}
 }
+
+
+/* PREVIOUS: headings and values share one exact four-column grid. */
+.previous-feed-columns,
+.previous-feed-row{
+  grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) minmax(0,.62fr) minmax(0,1fr)!important;
+  column-gap:7px!important;
+  align-items:center!important;
+}
+.previous-feed-columns{
+  padding-left:12px!important;
+  padding-right:12px!important;
+}
+.previous-feed-columns span:nth-child(1),
+.previous-feed-row .feed-player{ text-align:left!important; }
+.previous-feed-columns span:nth-child(2),
+.previous-feed-columns span:nth-child(4){ text-align:right!important; }
+.previous-feed-columns span:nth-child(3){ text-align:center!important; }
+.previous-feed-row>b{
+  text-align:right!important;
+  justify-self:stretch!important;
+}
+.previous-feed-row>.my-bet-multiplier{
+  justify-content:center!important;
+  text-align:center!important;
+}
+.previous-feed-row>strong{
+  text-align:right!important;
+  justify-self:stretch!important;
+}
+.previous-loading-dots{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  height:16px;
+  color:#d7dce2!important;
+  font:700 13px/1 Arial,sans-serif!important;
+  letter-spacing:0!important;
+}
+.previous-loading-dots i{
+  display:inline-block;
+  font-style:normal;
+  font-size:12px;
+  line-height:1;
+  opacity:.35;
+  transform:translateY(0);
+  animation:previous-dot-wave 900ms ease-in-out infinite;
+}
+.previous-loading-dots i:nth-child(2){animation-delay:120ms}
+.previous-loading-dots i:nth-child(3){animation-delay:240ms}
+.previous-loading-dots i:nth-child(4){animation-delay:360ms}
+@keyframes previous-dot-wave{
+  0%,60%,100%{opacity:.35;transform:translateY(1px)}
+  30%{opacity:1;transform:translateY(-3px)}
+}
+@media(max-width:430px){
+  .previous-feed-columns,
+  .previous-feed-row{
+    grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) minmax(0,.62fr) minmax(0,1fr)!important;
+    column-gap:5px!important;
+  }
+  .previous-feed-columns{padding-left:9px!important;padding-right:9px!important}
+  .previous-loading-dots{height:13px;gap:1px;font-size:11px!important}
+  .previous-loading-dots i{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .previous-loading-dots i{animation:none;opacity:.8;transform:none}
+}
