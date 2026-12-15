@@ -3041,3 +3041,12 @@ html body .aviator-header .aviator-balance strong .aviator-balance-amount{
   .slot-presets button{font-size:10px!important}
   .slot-auto-button{font-size:10px!important}
 }
+
+
+/* Shared styling for the reference Auto controls outside the mobile breakpoint. */
+.slot-reference-auto{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:9px}
+.slot-auto-button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:36px;padding:6px 10px;border:1px solid #34445d;border-radius:20px;background:#172337;color:#cbd5e1;font-size:11px;font-weight:700;white-space:nowrap}
+.slot-auto-button.is-active{background:#24451c;border-color:#4b8c36;color:#f4fff0}
+.slot-auto-cashout input{width:13px;height:13px;accent-color:#28A809}
+.slot-auto-target{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:7px;padding:6px 9px;border-radius:8px;background:#0b1320;color:#cbd5e1;font-size:10px}
+.slot-auto-target input{width:72px;height:26px;padding:0 5px;border:1px solid #34445d;border-radius:5px;background:#080d18;color:#fff;text-align:center}
