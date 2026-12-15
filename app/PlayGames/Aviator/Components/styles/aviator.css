@@ -3185,3 +3185,8 @@ html body .aviator-header .aviator-balance strong .aviator-balance-amount{
   .aviator-feed-disclosure small{font-size:8px!important}
   .aviator-feed-activity-card>.virtual-feed-columns{font-size:8px!important}
 }
+
+
+/* Keep the disclosure block readable and balanced at the reference mobile width. */
+.aviator-feed-disclosure{min-height:66px!important;align-content:center!important}
+.aviator-feed-disclosure small{max-width:100%!important}
