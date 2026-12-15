@@ -3047,3 +3047,46 @@ html body .aviator-header .aviator-balance strong .aviator-balance-amount{
   .virtual-feed-row>strong{font-size:11px!important}
   .virtual-feed-row .my-bet-multiplier strong{font-size:10px!important;padding:3px 5px!important}
 }
+
+
+/* Match real MY BETS cards to the Home Live Activity pill-card design.
+   Scoped to real MY BETS rows only; virtual rows and feed/game logic stay untouched. */
+.my-bet-feed-row:not(.virtual-feed-row){
+  grid-template-columns:minmax(0,34fr) minmax(0,25fr) minmax(0,16fr) minmax(0,25fr)!important;
+  column-gap:0!important;
+  height:58px!important;
+  min-height:58px!important;
+  max-height:58px!important;
+  padding:6px 13px!important;
+  border-radius:999px!important;
+  font-size:13px!important;
+}
+.my-bet-feed-row:not(.virtual-feed-row) .feed-player{gap:8px!important}
+.my-bet-feed-row:not(.virtual-feed-row) .my-bet-avatar{
+  width:42px!important;height:42px!important;flex:0 0 42px!important;
+}
+.my-bet-feed-row:not(.virtual-feed-row) .feed-player>span{font-size:13px!important}
+.my-bet-feed-row:not(.virtual-feed-row)>b,
+.my-bet-feed-row:not(.virtual-feed-row)>strong{font-size:13px!important}
+.my-bet-feed-row:not(.virtual-feed-row)>.my-bet-multiplier{justify-content:center!important}
+.my-bet-feed-row:not(.virtual-feed-row) .my-bet-multiplier strong{
+  padding:4px 7px!important;border-radius:999px!important;font-size:12px!important;
+}
+@media(max-width:430px){
+  .my-bet-feed-row:not(.virtual-feed-row){
+    grid-template-columns:minmax(0,34fr) minmax(0,25fr) minmax(0,16fr) minmax(0,25fr)!important;
+    column-gap:0!important;
+    height:39px!important;min-height:39px!important;max-height:39px!important;
+    padding:3px 9px!important;border-radius:999px!important;font-size:11px!important;
+  }
+  .my-bet-feed-row:not(.virtual-feed-row) .feed-player{gap:6px!important}
+  .my-bet-feed-row:not(.virtual-feed-row) .my-bet-avatar{
+    width:28px!important;height:28px!important;flex:0 0 28px!important;
+  }
+  .my-bet-feed-row:not(.virtual-feed-row) .feed-player>span{font-size:11px!important}
+  .my-bet-feed-row:not(.virtual-feed-row)>b,
+  .my-bet-feed-row:not(.virtual-feed-row)>strong{font-size:11px!important}
+  .my-bet-feed-row:not(.virtual-feed-row) .my-bet-multiplier strong{
+    padding:3px 5px!important;border-radius:999px!important;font-size:10px!important;
+  }
+}
