@@ -4924,3 +4924,14 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Reserve top content space while the shared header is mounted to prevent content being hidden behind it.
 - [x] Preserve existing brand, notification, account balance, signup and existing refresh behavior; no backend or financial logic changed.
 - [ ] Verify header remains stationary during Android/desktop scrolling and that content spacing is correct after deployment.
+
+
+## Player Profile Casino Red/Black visual refresh (2026-12-15)
+
+- [x] Review the latest master roadmap and existing Profile component/style structure before editing.
+- [x] Restyle the Profile page dark-theme surfaces to a premium casino black/deep-red palette with red gradient actions, subtle red borders/glow and restrained gold accents, based on the owner-provided reference.
+- [x] Apply the matching visual palette to the Submit Details page.
+- [x] Keep changes limited to CSS in `components/profile/ProfilePage.css` and `components/profile/SubmitDetailsPage.css`.
+- [x] Preserve all Profile and Submit Details TSX components, Supabase/Auth calls, session checks, validation, form submission, logout, navigation and data behavior unchanged.
+- [x] Leave global styles, shared Header/Footer, Admin, games, wallet/financial logic, Supabase schema/RPC/Edge Functions and Universal Gaming Bridge untouched.
+- [ ] Verify the GitHub Actions build and deployed Profile/Submit Details pages on Android/mobile and desktop.
