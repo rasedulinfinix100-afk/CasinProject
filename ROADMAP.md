@@ -5194,3 +5194,12 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Back up BetsFeed.tsx and aviator.css before changes.
 - [x] CSS/JSX presentation-only update; no database, Edge Function, Bet, Cash Out, Wallet, Bridge or game logic changes.
 - [ ] Verify GitHub Actions and Android visual alignment.
+
+
+## Aviator PREVIOUS equal column spacing correction (2026-12-15)
+
+- [x] Set PLAYER, BET BDT, X and WIN BDT into four equal-width columns so each heading has the same horizontal spacing.
+- [x] Center each heading and its corresponding row value in the same column; keep player avatar/ID content left-flowing within its equal-width cell.
+- [x] Keep this CSS-only; no data, loading, bet, cashout, wallet, bridge or settlement behavior changed.
+- [x] Back up current Aviator CSS before this correction.
+- [ ] Verify Android screenshot after GitHub Pages deployment.
