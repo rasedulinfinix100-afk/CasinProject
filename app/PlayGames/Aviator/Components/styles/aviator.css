@@ -3218,3 +3218,10 @@ html body .aviator-header .aviator-balance strong .aviator-balance-amount{
   .previous-feed-columns{padding-left:9px!important;padding-right:9px!important}
   .previous-feed-row>.feed-player{gap:4px!important}
 }
+
+
+/* PREVIOUS: nudge BET BDT label left to sit directly over the bet amount. */
+.previous-feed-columns span:nth-child(2){
+  position:relative!important;
+  left:-4px!important;
+}
