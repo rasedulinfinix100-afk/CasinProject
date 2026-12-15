@@ -37,7 +37,7 @@ const money = (value: number) => Number(value || 0).toLocaleString('en-BD', {
 function maskedPlayerLabel(value: string) {
   const clean = String(value || '').replace(/^VIRTUAL\s+/i, '');
   const match = clean.match(/^GiD(\d{5,})$/i);
-  return match ? `GiD${match[1].slice(0, 3)}***${match[1].slice(-2)}` : clean;
+  return match ? `GiD**${match[1].slice(-1)}` : clean;
 }
 
 export default function GlobalAviatorHomePage() {
