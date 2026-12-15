@@ -132,6 +132,17 @@ export default function BetsFeed({phase,multiplier,countdownProgress=0,roundId=n
         <strong className={cashedOut?'feed-win':''}>{Number(bet.payout_bdt??0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</strong>
       </div>;
     })}
+    {tab==='PREVIOUS'&&previousActivity?.virtual_bets?.map((bet:any)=>{
+      const cashedOut=bet.status==='cashed_out';
+      const mv=bet.cashout_multiplier==null?null:Number(bet.cashout_multiplier);
+      const mc=mv===null?'':mv<2?'is-low':mv<10?'is-medium':'is-high';
+      return <div className={'feed-row my-bet-feed-row virtual-feed-row previous-feed-row '+(cashedOut?'is-cashed-out':'is-not-cashed-out')} key={bet.id}>
+        <span className="feed-player"><i className="my-bet-avatar"><img src={getProfileAvatarUrl(bet.avatar)} alt="" loading="lazy" /></i><span>{formatVirtualPlayerLabel(bet.player_label)}</span></span>
+        <b>{Number(bet.stake_bdt).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</b>
+        <span className="my-bet-multiplier">{mv===null?'—':<strong className={mc}>{mv.toFixed(2)}x</strong>}</span>
+        <strong className={cashedOut?'feed-win':''}>{Number(bet.payout_bdt??0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</strong>
+      </div>;
+    })}
     {((tab==='ALL BETS'&&rows.length===0&&virtualItems.length===0)||(tab==='PREVIOUS'&&!previousLoading&&!previousError&&!previousActivity))&&<div className="feed-empty" aria-live="polite"></div>}
 
     <div className="feed-foot feed-foot-compact" aria-hidden="true"></div>
