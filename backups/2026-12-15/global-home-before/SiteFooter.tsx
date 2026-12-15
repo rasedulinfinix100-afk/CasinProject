@@ -1,0 +1,120 @@
+'use client';
+import Link from 'next/link';
+import {usePathname} from 'next/navigation';
+import {useAccountState} from '../lib/useAccountState';
+import {useLanguage} from './LanguageProvider';
+
+function NavIcon({name}:{name:'home'|'games'|'jackpot'|'profile'|'login'}){
+  const paths={
+    home:<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>,
+    games:<><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M7 12h4m-2-2v4m7-2h.01m3 2h.01M8 7V5h8v2"/></>,
+    jackpot:<><circle cx="12" cy="12" r="8"/><path d="M12 4v3m0 10v3M4 12h3m10 0h3m-13.66-5.66 2.12 2.12m8.48 8.48 2.12 2.12m0-12.72-2.12 2.12m-8.48 8.48-2.12 2.12M10 12l1.4 1.4L14.5 10"/></>,
+    profile:<><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></>,
+    login:<><path d="M10 17l5-5-5-5m5 5H3"/><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></>
+  };
+  return <svg viewBox="0 0 24 24" aria-hidden="true">{paths[name]}</svg>;
+}
+
+export default function SiteFooter(){
+  const account=useAccountState();
+  const pathname=usePathname();
+  const {t}=useLanguage();
+  const profilePath='/User/Account/Profiles/';
+  const isProfile=pathname?.toLowerCase().startsWith(profilePath.toLowerCase())??false;
+  const isHome=pathname==='/'||pathname==='/CasinProject/'||pathname==='/CasinProject';
+
+  return <nav className="bottom-nav" aria-label={t("Main navigation")}>
+    <Link className={`bottom-nav-item${isHome?' active':''}`} href="/">
+      <NavIcon name="home"/><span>{t("Home")}</span>
+    </Link>
+    <Link className="bottom-nav-item" href="/#games">
+      <NavIcon name="games"/><span>{t("Game")}</span>
+    </Link>
+    <Link className="bottom-nav-item" href="/PlayGames/Lotteryjackpot/Jackpota/">
+      <NavIcon name="jackpot"/><span>{t("Jackpot")}</span>
+    </Link>
+    {!account.loading&&(account.userId
+      ? <Link className={`bottom-nav-item${isProfile?' active':''}`} href={profilePath}><NavIcon name="profile"/><span>{t("Profile")}</span></Link>
+      : <Link className="bottom-nav-item" href="/User/Account/login/"><NavIcon name="login"/><span>{t("Login")}</span></Link>
+    )}
+    {account.loading&&<span className="bottom-nav-item nav-loading" aria-hidden="true"/>}
+    <style jsx global>{`
+      /* Midnight Royale footer navigation — player scope only. */
+      html[data-theme-scope="player"] .bottom-nav {
+        background: rgba(8, 13, 24, .98) !important;
+        border-top: 1px solid #29364B !important;
+        box-shadow: 0 -10px 28px rgba(0, 0, 0, .22);
+      }
+      html[data-theme-scope="player"] .bottom-nav-item {
+        color: #AAB5C7 !important;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+      }
+      html[data-theme-scope="player"] .bottom-nav-item svg {
+        color: #AAB5C7 !important;
+        stroke: currentColor;
+      }
+      html[data-theme-scope="player"] .bottom-nav-item.active {
+        color: #F5F7FC !important;
+        background: #151F31 !important;
+        border-color: #64748B !important;
+      }
+      html[data-theme-scope="player"] .bottom-nav-item.active svg {
+        color: #F5F7FC !important;
+      }
+      /* Let the Aviator preview rise above the footer's top border. */
+      html[data-theme-scope="player"] .bottom-nav {
+        overflow: visible;
+        isolation: isolate;
+      }
+      html[data-theme-scope="player"] .aviator-footer-item {
+        position: relative;
+        z-index: 2;
+        gap: 2px;
+        justify-content: flex-end;
+        overflow: visible;
+        padding-top: 0;
+      }
+      html[data-theme-scope="player"] .aviator-footer-video {
+        display: block;
+        position: absolute;
+        z-index: 3;
+        left: 50%;
+        bottom: 6px;
+        transform: translateX(-50%);
+        width: clamp(88px, 16vw, 120px);
+        height: clamp(88px, 16vw, 120px);
+        max-width: none;
+        object-fit: cover;
+        border: 4px solid #29364B;
+        border-radius: 12px;
+        background: #080D18;
+        box-shadow: 0 5px 16px rgba(0, 0, 0, .42);
+        pointer-events: none;
+      }
+      @media (max-width: 380px) {
+        html[data-theme-scope="player"] .aviator-footer-video {
+          width: 88px;
+          height: 88px;
+        }
+      }
+      html[data-theme-scope="player"] .bottom-nav-item:focus-visible {
+        outline: 2px solid #64748B !important;
+        outline-offset: 2px;
+      }
+      @media (hover: hover) {
+        html[data-theme-scope="player"] .bottom-nav-item:not(.active):hover {
+          color: #F5F7FC !important;
+          background: #151F31 !important;
+        }
+        html[data-theme-scope="player"] .bottom-nav-item:not(.active):hover svg {
+          color: #F5F7FC !important;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html[data-theme-scope="player"] .bottom-nav-item { transition: none !important; }
+      }
+    `}</style>
+  </nav>;
+}
