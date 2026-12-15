@@ -39,9 +39,18 @@ function random01(seed: number): number {
 function countForRound(roundNo: number): number {
   return Math.round(1250 + 750 * Math.sin(roundNo * 0.075));
 }
+
+// Choose 3–11 high-stake sample participants per round. The count is
+// deterministic within a round, but adjacent rounds are guaranteed to differ.
+function largeBetCountForRound(roundNo: number): number {
+  const current = 3 + Math.floor(random01(hash32("large-bets:" + roundNo)) * 9);
+  const previous = 3 + Math.floor(random01(hash32("large-bets:" + (roundNo - 1))) * 9);
+  return current === previous ? 3 + ((current - 3 + 1) % 9) : current;
+}
 function buildVirtualActivity(round: any) {
   const roundNo = Number(round.round_no);
   const count = countForRound(roundNo);
+  const largeBetCount = largeBetCountForRound(roundNo);
   const seed = hash32(String(round.id) + ":" + String(roundNo));
   const elapsedMs = round.started_at ? Math.max(0, Date.now() - Date.parse(round.started_at)) : 0;
   const liveMultiplier = round.phase === "flying" ? Math.max(1, Math.exp(0.085 * elapsedMs / 1000)) : 1;
@@ -51,9 +60,20 @@ function buildVirtualActivity(round: any) {
 
   for (let index = 1; index <= count; index++) {
     const participantSeed = (seed ^ Math.imul(index, 0x9e3779b1)) >>> 0;
-    const stake = 1 + Math.floor(random01(participantSeed ^ 0x51ed270b) * 500);
-    const staysUntilCrash = random01(participantSeed ^ 0x6d2b79f5) < 0.18;
-    const target = staysUntilCrash ? 1001 : Number((1.05 + Math.pow(random01(participantSeed ^ 0x2c1b3c6d), 3) * 2.45).toFixed(2));
+    const isLargeBet = index <= largeBetCount;
+    // The first round-specific cohort carries the larger sample stakes.
+    // All values stay within the owner's requested BDT 2,000–10,000 range.
+    const stake = isLargeBet
+      ? 2000 + Math.floor(random01(participantSeed ^ 0x51ed270b) * 8001)
+      : 1 + Math.floor(random01(participantSeed ^ 0x51ed270b) * 500);
+    const staysUntilCrash = !isLargeBet && random01(participantSeed ^ 0x6d2b79f5) < 0.18;
+    // Large sample bets use earlier cash-out targets so they are commonly
+    // visible as cashed out once the live multiplier reaches those targets.
+    const target = staysUntilCrash
+      ? 1001
+      : isLargeBet
+        ? Number((1.05 + random01(participantSeed ^ 0x2c1b3c6d) * 0.5).toFixed(2))
+        : Number((1.05 + Math.pow(random01(participantSeed ^ 0x2c1b3c6d), 3) * 2.45).toFixed(2));
     const avatar = avatarFiles[Math.floor(random01(participantSeed ^ 0x165667b1) * avatarFiles.length)];
     let status = "active";
     if (round.phase === "flying" && target <= liveMultiplier) status = "cashed_out";
@@ -75,7 +95,7 @@ function buildVirtualActivity(round: any) {
     summary: {
       players: count, cashed_out: cashedOut, active, lost,
       cashout_total: Number(payoutTotal.toFixed(2)), stake_total: stakeTotal,
-      displayed_rows: visibleRows.length, total_rows: count,
+      displayed_rows: visibleRows.length, total_rows: count, large_bet_players: largeBetCount,
     },
   };
 }
@@ -87,6 +107,18 @@ Deno.serve(async (req: Request) => {
   const roundId = typeof body?.round_id === "string" ? body.round_id : "";
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(roundId))
     return reply({ error: "INVALID_ROUND_ID" }, 400);
+  const { data: config, error: configError } = await db.from("aviator_virtual_activity_config")
+    .select("enabled").eq("id", 1).single();
+  if (configError || !config) return reply({ error: "VIRTUAL_ACTIVITY_CONFIG_UNAVAILABLE" }, 503);
+  if (config.enabled !== true) {
+    return reply({
+      round_id: roundId,
+      phase: "disabled",
+      virtual_bets: [],
+      summary: { players: 0, cashed_out: 0, active: 0, lost: 0, cashout_total: 0, stake_total: 0, displayed_rows: 0, total_rows: 0 },
+    });
+  }
+
   const { data: round, error } = await db.from("aviator_rounds")
     .select("id,round_no,phase,started_at,crash_multiplier").eq("id", roundId).maybeSingle();
   if (error || !round) return reply({ error: "ROUND_NOT_FOUND" }, 404);
