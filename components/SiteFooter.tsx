@@ -27,17 +27,21 @@ export default function SiteFooter() {
   const { t } = useLanguage();
   const [mounted, setMounted] = useState(false);
 
-  useEffect(() => {
-    setMounted(true);
-    document.body.classList.add('has-global-player-footer');
-    return () => document.body.classList.remove('has-global-player-footer');
-  }, []);
-
   const normalizedPath = (pathname || '/').toLowerCase();
   const isAdmin = normalizedPath.startsWith('/admin/');
   const isAuth = normalizedPath.startsWith('/user/account/login') || normalizedPath.startsWith('/user/account/signup');
   const isFullScreenGame = normalizedPath.startsWith('/playgames/aviator/') || normalizedPath.startsWith('/playgames/aviatorstudio/');
   const shouldHide = isAdmin || isAuth || isFullScreenGame;
+
+  useEffect(() => {
+    setMounted(true);
+    if (shouldHide) {
+      document.body.classList.remove('has-global-player-footer');
+      return;
+    }
+    document.body.classList.add('has-global-player-footer');
+    return () => document.body.classList.remove('has-global-player-footer');
+  }, [shouldHide]);
 
   const profileHref = account.userId ? '/User/Account/Profiles/' : '/User/Account/login/';
   const items: { label: string; href: string; icon: IconName; active?: boolean }[] = [
