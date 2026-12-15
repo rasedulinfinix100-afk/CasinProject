@@ -3079,3 +3079,11 @@ html body .aviator-header .aviator-balance strong .aviator-balance-amount{
   }
   .stage-waiting .stage-partner-ufc-below{display:none!important}
 }
+
+
+/* Aviator-only: hide the accidental site bottom navigation / center video button.
+   Keep the main site footer intact on every other route. */
+body:has(.aviator-page) .bottom-nav,
+html:has(.aviator-page) .bottom-nav{
+  display:none!important;
+}
