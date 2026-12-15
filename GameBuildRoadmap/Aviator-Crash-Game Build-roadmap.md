@@ -2583,3 +2583,13 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Preserved the exact numeric balance color `#28A809` and the existing BDT text color.
 - [x] No balance values, formatting, wallet requests, betting, round, API, Bridge, Supabase, database, SQL or financial logic changed.
 - [ ] Verify GitHub Actions build/deployment and owner mobile visual approval.
+
+
+## Server/frontend multiplier-rate synchronization — 2026-12-15
+
+- [x] Re-read the latest Master Roadmap and this dedicated Aviator roadmap on `main` before editing.
+- [x] Back up the original `app/PlayGames/Aviator/Components/GameStage.tsx` at `backups/2026-12-15/aviator-frontend-multiplier-rate-before/GameStage.tsx`.
+- [x] Correct only the live stage multiplier animation exponent from `0.085` to `0.06` per second, matching the authoritative server formula `exp(0.00006 × elapsed_ms)`.
+- [x] Preserve the existing aircraft path, flight timing, crash threshold, betting, cashout, wallet, Bridge, SQL/RPC and Edge Function logic.
+- [ ] Verify GitHub Actions build/deployment and perform an Android browser comparison confirming the displayed multiplier tracks the server multiplier through a full round.
+- **Scope:** only `GameStage.tsx` was changed for this fix. No Supabase query, function deployment, SQL, Bridge or wallet mutation was performed.
