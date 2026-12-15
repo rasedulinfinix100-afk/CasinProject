@@ -4838,3 +4838,17 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Existing bet state, Bet/Cancel/Cash Out handlers, Auto Bet, Auto Cash Out state/validation, stream/polling, multiplier clock, fairness, menu/modal behavior and API calls were not changed.
 - [ ] Verify GitHub Actions build/deploy and inspect the rendered Studio UI on Android; make any further visual adjustments only within `app/PlayGames/AviatorStudio/`.
 - **Strict isolation:** no file under `app/PlayGames/Aviator/` was edited for this Studio update. No backend, Supabase, SQL, Bridge, Wallet or Project 1 resource was changed.
+
+
+## Exact video-reference refinement — Aviator Studio only (2026-12-15)
+
+- [x] Re-opened and reviewed the owner's uploaded 14.23-second reference video frame-by-frame.
+- [x] Reworked Studio's waiting view to use the existing Aviator aircraft body/propeller artwork, animated propeller, waiting label/progress bar and partner brand lockup. Assets are reused by URL only; no original Aviator source files were changed.
+- [x] Added the missing round-result presentation: when the existing Studio round phase is `CRASHED` or `SETTLED`, the stage displays `FLEW AWAY!` and the server-provided `round.crash_multiplier` in the large red reference style. No result value is generated or inferred on the client.
+- [x] Reworked the two Studio bet cards to match the reference proportions: compact dark amount selector, bright green BET amount button, four small circular quick amounts, and two gray rounded Autoplay / Auto Cash Out controls.
+- [x] Matched the dark starfield stage, red flight curve and aircraft image composition to the video.
+- [x] Kept the Studio-specific bottom Home / plus / tabs navigation removed, and kept the shared site footer hidden only while Studio is mounted.
+- [x] UI changes use existing round phase, multiplier and bet state only. No bet request handlers, cancel/cashout logic, Auto Bet or Auto Cash Out processing, server stream, API contracts, fairness logic, or settlement behavior were changed.
+- [x] Safety backup before this refinement: `backups/2026-12-15/aviator-studio-video-reference-exact-pass-before/`.
+- [x] Commit comparison confirms this refinement changed only `app/PlayGames/AviatorStudio/Components/AviatorStudioGame.tsx`, `app/PlayGames/AviatorStudio/Components/aviator-studio.css`, and the two Studio safety-backup files. No `app/PlayGames/Aviator/` file was touched.
+- [ ] GitHub Actions build/deploy and Android visual verification pending.
