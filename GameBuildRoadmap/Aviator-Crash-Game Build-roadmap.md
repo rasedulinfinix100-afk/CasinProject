@@ -2737,3 +2737,15 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Preserve the original compact 39px virtual player row dimensions, original tabs, summary, dividers, container, and all prior feed layout.
 - [x] No function, TSX logic, data source, Bet/Cancel/Cash Out, Auto Bet, Player API, SSE, Engine, Wallet, Bridge, SQL, Supabase Edge Function or settlement logic changed.
 - [ ] Verify GitHub Actions build/deployment and check the restored original Aviator design on Android.
+
+
+## Match Aviator virtual player rows to Home Live Activity metrics (2026-12-15)
+
+- [x] Inspect the Home Page reference screenshot and compare the exact Home CSS with current Aviator virtual-feed CSS.
+- [x] Record Home metrics: 39px mobile row height, 28px avatar, 11px player ID, 11px bet/win text, 10px column headings, 3px 9px row padding, 999px pill radius, and 34:25:16:25 shared column proportions.
+- [x] Back up the Aviator stylesheet under `backups/2026-12-15/aviator-match-home-live-activity-metrics-before/aviator.css`.
+- [x] Apply those same metrics to Aviator `.virtual-feed-columns` and `.virtual-feed-row` only.
+- [x] Align PLAYER left, BET BDT left, X centered and WIN BDT right, using the same shared grid tracks on headings and data rows.
+- [x] Preserve Aviator's existing tabs, summary card, feed container, disclosure, row rendering and progressive virtual activity behavior.
+- [x] Change only `app/PlayGames/Aviator/Components/styles/aviator.css`; no TSX, APIs, Edge Functions, SQL, Engine, Bet/Cancel/Cash Out, Auto Bet, wallet, settlement, or Bridge logic changed.
+- [ ] Verify GitHub Pages deployment and compare the live Aviator page against Home Page on the user's Android device.
