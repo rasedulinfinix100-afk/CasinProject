@@ -5112,3 +5112,17 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Remove CSS text ellipsis on the player label so no trailing three-dot ellipsis appears.
 - [x] Only Home Page presentation files `components/GlobalAviatorHomePage.tsx` (mask formatting) and `components/GlobalAviatorHomePage.css` (card dimensions) changed; no API, Edge Function, game logic, SQL, Wallet, Bridge or Project 1 changes.
 - [ ] Verify GitHub Pages deployment and visually confirm Android rendering.
+
+
+## Aviator Live Activity — complete Home Page reference composition (2026-12-15)
+
+- [x] Review both owner screenshots and compare Home Page Live Activity source with the current Aviator BetsFeed.
+- [x] Back up `BetsFeed.tsx` and `aviator.css` under `backups/2026-12-15/aviator-home-activity-exact-match-before/`.
+- [x] Add the same `SIMULATED FEED` disclosure badge and clear sample-participant explanation used on Home Page.
+- [x] Place disclosure, participant summary, avatar stack, total win, bets count, progress bar, four-column headings and player rows inside one rounded activity card.
+- [x] Keep ALL BETS / MY BETS / TOP controls and existing row/data rendering behavior.
+- [x] Match Home Page card colors, summary spacing, avatar sizes, progress treatment and responsive pill rows.
+- [x] Change only `BetsFeed.tsx` presentation markup and `styles/aviator.css` presentation styles. No callbacks, API calls, data calculations, state logic or bet actions were changed.
+- [x] `AviatorGame.tsx` remains unchanged (same Git blob SHA).
+- [x] No Engine, Player API, SSE, Bet/Cancel/Cash Out, Auto Bet, Auto Cash Out, wallet, settlement, Bridge, Supabase, SQL, Project 1 or Project 2 backend changes.
+- [ ] Verify GitHub Actions build/Pages deployment and inspect the final live Android screenshot; visual parity cannot be confirmed from source alone.
