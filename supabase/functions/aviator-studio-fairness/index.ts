@@ -1,5 +1,5 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
-import { db, reply, corsHeaders, decryptServerSeed, sha256, boundedMultiplier } from "../_shared/aviator-studio.ts";
+import { db, reply, corsHeaders, decryptServerSeed, sha256, boundedMultiplier, weightedCrashMultiplier } from "../_shared/aviator-studio.ts";
 
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });
@@ -20,7 +20,11 @@ Deno.serve(async (req: Request) => {
   try {
     const serverSeed=await decryptServerSeed(secretRow.server_seed_ciphertext,secretRow.server_seed_iv);
     const commitment=await sha256(serverSeed);
-    const reproduced=await boundedMultiplier(serverSeed,secretRow.id,round.client_seed,Number(round.nonce),Number(round.min_crash_multiplier),Number(round.max_crash_multiplier));
+    const reproduced = round.algorithm_version === "aviator-studio-crash-1pct-v2"
+      ? await weightedCrashMultiplier(serverSeed, secretRow.id, round.client_seed, Number(round.nonce), Number(round.min_crash_multiplier), Number(round.max_crash_multiplier))
+      : round.algorithm_version === "aviator-studio-bounded-v1"
+        ? await boundedMultiplier(serverSeed, secretRow.id, round.client_seed, Number(round.nonce), Number(round.min_crash_multiplier), Number(round.max_crash_multiplier))
+        : (() => { throw new Error("UNSUPPORTED_ALGORITHM_VERSION"); })();
     const verified=commitment===round.server_seed_hash && reproduced===Number(round.crash_multiplier);
     return reply({
       round_no:roundNo,proof_status:verified?"verified":"failed",server_seed:serverSeed,
