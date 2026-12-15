@@ -4863,3 +4863,20 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] No Studio component markup, React state, bet handlers, amount logic, Autoplay/Auto Cash Out logic, API calls, server stream, fairness, settlement, database, Bridge, Wallet, or SQL was changed.
 - [x] No files under `app/PlayGames/Aviator/` were modified.
 - [ ] GitHub Actions build/deploy and Android verification of the full no-scroll screen remain pending.
+
+
+## Global Aviator Home Page — owner-approved isolated redesign (2026-12-15)
+
+- [x] Read the latest Master Roadmap and detailed Aviator Crash Game roadmap before implementation.
+- [x] Back up the pre-change `components/LandingPage.tsx`, `app/page.tsx` and `components/SiteFooter.tsx` under `backups/2026-12-15/global-home-before/`.
+- [x] Add a separate `components/GlobalAviatorHomePage.tsx` and `components/GlobalAviatorHomePage.css`; switch only the root `app/page.tsx` route to this new page.
+- [x] Add a dedicated five-item `components/GlobalAviatorFooter.tsx` matching the supplied Home / Play / Winners / Wallet / Profile reference. The existing shared `SiteFooter.tsx` remains untouched and its backup is retained.
+- [x] Reuse the existing `SiteHeader` and dynamic `HomeBanner` components; use the existing Aviator game route as the only featured game destination. Aviator Studio is not included in the new Home Page listing.
+- [x] Use existing Deposit, Withdrawal, Bonus, Support, Transactions and Profile/Login routes for shortcut/navigation destinations.
+- [x] Keep all new red/black/gold styling scoped to the new Home Page CSS; existing global design tokens and other page styles are not changed.
+- [x] Do not fabricate balance, bonus percentage, winners or live-bet/player activity. The promo links to the existing Bonus page; the activity area currently displays an explicit no-data message because no verified public live-activity feed was identified in the inspected frontend source.
+- [x] Keep the Aviator aircraft artwork static on the Home Page; do not rotate the combined propeller artwork or change the game's stationary-hub animation.
+- [ ] Run and verify the GitHub Actions production build and GitHub Pages deployment for this commit.
+- [ ] Verify the new Home Page and all five footer destinations on Android/mobile and desktop after deployment.
+- [ ] Confirm the signed-in balance/notification header behavior and signed-out Signup/Login footer state in a real browser.
+- **Strict protection:** no existing Aviator/Aviator Studio game component, game logic, Edge Function, Supabase SQL/RPC, wallet/financial logic, Universal Gaming Bridge, Admin configuration, or shared `SiteFooter.tsx` was modified.
