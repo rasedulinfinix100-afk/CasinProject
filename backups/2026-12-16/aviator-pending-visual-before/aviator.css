@@ -1,0 +1,3339 @@
+.aviator-page{min-height:100svh;background:#080d18;color:#f5f7fc;font-family:Manrope,Arial,sans-serif;padding-bottom:24px}.aviator-header{height:62px;padding:0 clamp(12px,3vw,28px);display:flex;align-items:center;justify-content:space-between;background:#0d1626;border-bottom:1px solid #29364b;position:relative;z-index:5}.aviator-brand{display:flex;align-items:center;gap:8px;color:#f5f7fc;text-decoration:none;font:800 17px Sora,Arial,sans-serif;letter-spacing:1.5px}.aviator-brand-mark{width:30px;height:30px;display:grid;place-items:center;background:#e33d4d;border-radius:8px;color:white;font-size:17px}.aviator-brand i{font:700 8px Manrope,sans-serif;letter-spacing:1px;color:#f15a66;border:1px solid #80333c;border-radius:4px;padding:3px 5px}.aviator-header-right{display:flex;align-items:center;gap:14px}.aviator-balance{display:flex;flex-direction:column;align-items:flex-end;gap:2px}.aviator-balance small{font-size:8px;letter-spacing:1.2px;color:#aab5c7}.aviator-balance strong{font-size:14px}.aviator-balance strong span{font-size:10px;color:#aab5c7}.aviator-icon-button{width:34px;height:34px;border:1px solid #29364b;background:#151f31;color:#f5f7fc;border-radius:8px;font-size:18px}.aviator-menu{position:absolute;z-index:20;right:16px;top:56px;display:grid;min-width:150px;padding:6px;background:#151f31;border:1px solid #29364b;border-radius:9px;box-shadow:0 12px 35px #0008}.aviator-menu button{border:0;background:none;color:#f5f7fc;text-align:left;padding:10px;font-size:12px}.aviator-layout{width:min(1440px,100%);margin:0 auto;padding:14px;display:grid;grid-template-columns:minmax(260px,28%) minmax(0,1fr);gap:14px}.aviator-main{min-width:0;display:flex;flex-direction:column;gap:12px}.aviator-recent{height:42px;display:flex;align-items:center;gap:10px;padding:0 12px;border:1px solid #29364b;border-radius:9px;background:#111a29;overflow:hidden}.aviator-recent-label{font-size:9px;letter-spacing:1px;color:#aab5c7;white-space:nowrap}.aviator-history-list{display:flex;align-items:center;gap:7px;overflow:hidden;flex:1}.history-chip{padding:5px 9px;border-radius:15px;background:#34252a;color:#ff7880;font-size:10px;font-weight:800;white-space:nowrap}.history-chip-high{background:#17352f;color:#5dd9a0}.aviator-history-more{color:#aab5c7}.aviator-stage{height:clamp(300px,43vw,490px);min-height:300px;position:relative;overflow:hidden;border:1px solid #29364b;border-radius:12px;background:radial-gradient(ellipse at 50% 58%,#182337 0%,#0b111e 55%,#070b13 100%)}.stage-grid{position:absolute;inset:-30%;opacity:.25;background:repeating-conic-gradient(from 0deg at 50% 50%,#26364b 0deg 2deg,transparent 2deg 12deg);mask-image:radial-gradient(ellipse at center,#000 0%,transparent 70%)}.stage-stars{position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,#fff2 0 1px,transparent 2px),radial-gradient(circle at 75% 32%,#fff2 0 1px,transparent 2px),radial-gradient(circle at 58% 76%,#fff2 0 1px,transparent 2px)}.stage-live{position:absolute;top:13px;right:14px;display:flex;align-items:center;gap:6px;color:#aab5c7;font-size:8px;letter-spacing:1px}.stage-live i{width:6px;height:6px;border-radius:50%;background:#ed4956;box-shadow:0 0 8px #ed4956}.stage-waiting{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}.waiting-plane-image{width:min(190px,42vw);height:auto;object-fit:contain;filter:none;animation:aviator-waiting-plane 1.6s ease-in-out infinite alternate}.stage-waiting strong{font-size:clamp(14px,2vw,21px);letter-spacing:2px}.stage-waiting small{color:#aab5c7;font-size:11px}.stage-waiting small b{color:#fff}.waiting-track{width:min(220px,48%);height:4px;border-radius:5px;background:#283448;overflow:hidden}.waiting-track i{display:block;height:100%;background:#e94452;transition:width .2s}.stage-multiplier{position:absolute;z-index:2;left:0;right:0;top:34%;text-align:center;font:800 clamp(44px,8vw,86px)/1 Sora,Arial,sans-serif;color:#f5f7fc;text-shadow:0 0 30px #a2aaff88}.stage-multiplier span{font-size:.55em}.flight-svg{position:absolute;inset:0;width:100%;height:100%}.stage-plane{position:absolute;z-index:3;width:clamp(92px,17vw,190px);height:auto;transform:rotate(-20deg);filter:none;transition:left .2s linear,bottom .2s linear;pointer-events:none}.stage-plane img{display:block;width:100%;height:auto;object-fit:contain}.stage-flight-caption{position:absolute;bottom:14px;left:16px;color:#aab5c7;font-size:8px;letter-spacing:1.5px}.stage-result{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}.stage-result strong{font-size:clamp(16px,2.5vw,24px);letter-spacing:3px}.stage-result b{font:800 clamp(52px,9vw,92px)/1 Sora,Arial,sans-serif;color:#f04452;text-shadow:0 0 28px #f0445266}.stage-result span{font-size:10px;color:#aab5c7}.stage-crashed .stage-grid{opacity:.1}.betting-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.bet-slot{padding:12px;border:1px solid #29364b;border-radius:11px;background:linear-gradient(145deg,#172337,#111a29);min-width:0}.slot-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.slot-top>span{font-size:8px;letter-spacing:1.2px;color:#aab5c7}.slot-tabs{display:flex;gap:4px;padding:3px;background:#0b1320;border-radius:7px}.slot-tabs button{border:0;border-radius:5px;background:none;color:#8190a5;padding:5px 11px;font-size:9px;font-weight:800}.slot-tabs button.selected{background:#26364d;color:#fff}.slot-amount{height:56px;display:flex;align-items:center;justify-content:space-between;border:1px solid #29364b;border-radius:8px;background:#0b1320;padding:0 8px}.slot-amount>button{width:28px;height:28px;border:1px solid #34445d;border-radius:6px;background:#172337;color:#f5f7fc;font-size:17px}.slot-amount>button:disabled{opacity:.35}.slot-amount div{display:flex;flex-direction:column;align-items:center;gap:3px}.slot-amount small{font-size:8px;color:#aab5c7;letter-spacing:1px}.slot-amount strong{font-size:15px}.slot-amount strong span{font-size:9px;color:#aab5c7}.slot-presets{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:9px 0}.slot-presets button{height:28px;border:1px solid #29364b;border-radius:6px;background:#18263a;color:#c9d3e1;font-size:10px}.slot-presets button:disabled{opacity:.35}.slot-state{display:block;height:15px;color:#aab5c7;font-size:9px;text-align:center}.slot-win{color:#5dd9a0}.slot-loss{color:#ff6974}.slot-action{width:100%;height:43px;border:0;border-radius:8px;font-size:12px;font-weight:900;letter-spacing:.4px;color:#fff}.action-bet{background:linear-gradient(180deg,#1dbd78,#10945d);box-shadow:0 4px 15px #0da56833}.action-cashout{background:linear-gradient(180deg,#f2a23c,#d97920);color:#241406}.action-cancel{background:linear-gradient(180deg,#e84b57,#bd303e)}.slot-action:disabled{opacity:.55}.auto-note{margin-top:7px;text-align:center;color:#aab5c7;font-size:9px}.bets-feed{min-width:0;padding:12px;border:1px solid #29364b;border-radius:10px;background:#111a29}.feed-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:3px;background:#0b1320;border-radius:7px}.feed-tabs button{border:0;background:none;border-radius:5px;color:#91a0b4;padding:8px 3px;font-size:9px;font-weight:800}.feed-tabs button.active{background:#26364d;color:#fff}.feed-heading{display:flex;justify-content:space-between;margin:15px 0 10px;font-size:10px}.feed-heading span{color:#5dd9a0;font-size:8px}.feed-columns,.feed-row{display:grid;grid-template-columns:minmax(0,1.6fr) .75fr .45fr .8fr;gap:5px;align-items:center}.feed-columns{padding:8px 0;border-bottom:1px solid #29364b;color:#8291a5;font-size:8px}.feed-row{min-height:39px;border-bottom:1px solid #29364b66;font-size:9px;color:#cbd5e1}.feed-row>span,.feed-row>b,.feed-row>strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.feed-player{display:flex;align-items:center;gap:6px}.feed-player i{width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:#26364d;color:#d8e4f1;font-style:normal}.feed-win{color:#5dd9a0}.feed-foot{display:flex;justify-content:space-between;padding-top:11px;color:#8e9db1;font-size:8px}.feed-foot strong{color:#d9e2ee}.aviator-mobile-feed{display:none}.aviator-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#8493a7;font-size:8px;letter-spacing:1px}.aviator-footer button{border:0;background:none;color:#8fcbe0;font-size:8px;font-weight:800}.aviator-toast{position:fixed;z-index:40;top:72px;left:50%;transform:translateX(-50%);max-width:calc(100vw - 24px);padding:12px 16px;border:1px solid #28694e;border-radius:9px;background:#123d2e;color:#83efb8;font-size:11px;text-align:center;box-shadow:0 12px 30px #0008}.tutorial-backdrop{position:fixed;z-index:60;inset:0;display:grid;place-items:center;padding:18px;background:#030711bb;backdrop-filter:blur(5px)}.tutorial-card{position:relative;width:min(100%,360px);padding:25px;border:1px solid #344862;border-radius:14px;background:#151f31;box-shadow:0 20px 60px #0009}.tutorial-card>button{position:absolute;top:10px;right:12px;border:0;background:none;color:#dbe5f2;font-size:24px}.tutorial-card>span{color:#ed5964;font-size:9px;letter-spacing:2px;font-weight:900}.tutorial-card h3{margin:9px 0;font:700 24px Sora,Arial,sans-serif}.tutorial-card p{color:#bdc9d8;font-size:13px;line-height:1.6}.tutorial-card small{color:#8fa0b5;font-size:10px;line-height:1.5}.aviator-page button:focus-visible{outline:2px solid #64748b;outline-offset:2px}@media(max-width:820px){.aviator-layout{grid-template-columns:1fr;padding:10px}.aviator-layout>.bets-feed{display:none}.aviator-mobile-feed{display:block}.aviator-stage{height:clamp(290px,70vw,430px)}.aviator-footer{padding:2px 3px}.aviator-brand{font-size:15px}}@media(max-width:520px){.aviator-header{height:56px;padding:0 11px}.aviator-brand{font-size:14px;gap:6px}.aviator-brand-mark{width:27px;height:27px}.aviator-header-right{gap:9px}.aviator-balance strong{font-size:12px}.aviator-layout{gap:9px;padding:8px}.aviator-main{gap:9px}.aviator-recent{height:38px;padding:0 8px;gap:7px}.aviator-recent-label{font-size:8px}.history-chip{font-size:9px;padding:5px 7px}.aviator-stage{height:310px;min-height:280px}.stage-multiplier{top:36%;font-size:54px}.betting-panel{grid-template-columns:1fr;gap:9px}.bet-slot{padding:10px}.slot-top{margin-bottom:9px}.slot-amount{height:50px}.slot-action{height:40px}.feed-row{min-height:36px}.aviator-footer{font-size:7px}.aviator-toast{top:63px;font-size:10px}}@media(prefers-reduced-motion:reduce){.waiting-track i,.stage-plane{transition:none}}
+
+
+/* Premium visual refinement — 2026-12-10 */
+.aviator-stage{isolation:isolate;box-shadow:inset 0 1px 0 #ffffff08,0 12px 34px #0003}
+.aviator-stage:before{content:"";position:absolute;z-index:0;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,#263b5b35,transparent 62%),linear-gradient(180deg,#ffffff05,transparent 38%)}
+.stage-multiplier{filter:drop-shadow(0 0 18px #a2aaff33);animation:aviator-multiplier-glow 2.8s ease-in-out infinite}
+.stage-plane{transform-origin:50% 50%;animation:aviator-plane-float 1.15s ease-in-out infinite alternate;will-change:left,bottom}
+.waiting-plane-image{animation:aviator-waiting-plane 1.6s ease-in-out infinite alternate}
+.bet-slot{box-shadow:inset 0 1px 0 #ffffff08,0 7px 20px #0002;transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.bet-slot:focus-within{border-color:#64748b;box-shadow:0 0 0 1px #64748b33,inset 0 1px 0 #ffffff08}
+.slot-presets button,.slot-amount>button,.slot-action,.slot-tabs button{transition:filter .16s ease,transform .16s ease,border-color .16s ease}
+.slot-presets button:not(:disabled):hover,.slot-amount>button:not(:disabled):hover{border-color:#64748b;filter:brightness(1.13)}
+.slot-action:not(:disabled):hover{filter:brightness(1.08);transform:translateY(-1px)}
+.slot-action:not(:disabled):active{transform:translateY(0) scale(.99)}
+.history-chip{box-shadow:inset 0 1px 0 #ffffff0a}
+.aviator-recent,.bets-feed{box-shadow:inset 0 1px 0 #ffffff06}
+@keyframes aviator-plane-float{from{margin-bottom:-2px}to{margin-bottom:3px}}
+@keyframes aviator-waiting-plane{from{transform:translateY(2px) rotate(-15deg)}to{transform:translateY(-5px) rotate(-7deg)}}
+@keyframes aviator-multiplier-glow{0%,100%{filter:drop-shadow(0 0 14px #a2aaff22)}50%{filter:drop-shadow(0 0 24px #a2aaff55)}}
+@media(max-width:820px){.aviator-layout{max-width:680px}.aviator-stage{box-shadow:inset 0 1px 0 #ffffff08,0 10px 28px #0004}}
+@media(max-width:520px){.betting-panel{gap:8px}.bet-slot{border-radius:10px}.slot-presets{gap:5px}.slot-presets button{height:30px}.slot-action{height:42px}.stage-flight-caption{bottom:11px}}
+@media(hover:none){.slot-action:not(:disabled):hover{transform:none;filter:none}}
+@media(prefers-reduced-motion:reduce){.stage-multiplier,.stage-plane,.waiting-plane-image{animation:none}.bet-slot,.slot-presets button,.slot-amount>button,.slot-action,.slot-tabs button{transition:none}}
+
+
+/* Reference-led compact Aviator layout — 2026-12-10 */
+.slot-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,.92fr);gap:10px;align-items:stretch}
+.slot-controls-left{min-width:0;display:flex;flex-direction:column;justify-content:center}
+.slot-amount{height:52px;gap:5px;padding:0 7px}
+.slot-amount>button{flex:0 0 28px}
+.slot-amount div{min-width:0;flex:1}
+.slot-amount strong{font-size:14px;white-space:nowrap}
+.slot-presets{grid-template-columns:repeat(2,minmax(0,1fr));margin:7px 0 0;gap:5px}
+.slot-presets button{height:27px}
+.slot-state{height:auto;min-height:14px;margin-top:4px}
+.slot-action{height:auto;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px 5px;font-size:13px}
+.slot-action small{font-size:10px;font-weight:700;opacity:.92}
+.betting-panel{gap:10px}
+.bet-slot{padding:10px}
+.slot-top{margin-bottom:8px}
+.aviator-recent{height:38px}
+.aviator-history-list{scrollbar-width:none}
+.aviator-history-list::-webkit-scrollbar{display:none}
+@media(max-width:820px){
+  .aviator-layout{max-width:700px;gap:9px;padding:9px}
+  .aviator-main{gap:9px}
+  .aviator-stage{height:clamp(250px,46vw,320px);min-height:250px}
+  .aviator-mobile-feed{display:block}
+  .aviator-layout>.bets-feed{display:none}
+}
+@media(max-width:520px){
+  .aviator-header{height:52px}
+  .aviator-brand{font-size:13px;letter-spacing:1px}
+  .aviator-brand-mark{width:26px;height:26px}
+  .aviator-balance small{font-size:7px}
+  .aviator-balance strong{font-size:11px}
+  .aviator-icon-button{width:31px;height:31px}
+  .aviator-layout{padding:7px;gap:7px}
+  .aviator-main{gap:7px}
+  .aviator-recent{height:34px;padding:0 7px;gap:6px}
+  .aviator-recent-label{font-size:7px;letter-spacing:.7px}
+  .history-chip{font-size:8px;padding:4px 6px}
+  .aviator-history-list{gap:5px}
+  .aviator-stage{height:clamp(205px,58vw,245px);min-height:205px;border-radius:10px}
+  .stage-live{top:9px;right:10px;font-size:7px}
+  .stage-multiplier{top:31%;font-size:clamp(43px,12vw,58px)}
+  .stage-plane{width:clamp(76px,21vw,112px)}
+  .stage-flight-caption{bottom:9px;left:10px;font-size:7px}
+  .stage-waiting{gap:7px}
+  .waiting-plane-image{width:min(125px,34vw)}
+  .stage-waiting strong{font-size:12px;letter-spacing:1px}
+  .stage-waiting small{font-size:9px}
+  .waiting-track{width:42%}
+  .stage-result strong{font-size:14px}
+  .stage-result b{font-size:clamp(48px,14vw,66px)}
+  .betting-panel{grid-template-columns:1fr;gap:7px}
+  .bet-slot{padding:8px;border-radius:9px}
+  .slot-top{margin-bottom:6px}
+  .slot-tabs{padding:2px;gap:2px}
+  .slot-tabs button{padding:4px 10px;font-size:8px}
+  .slot-top>span{font-size:7px}
+  .slot-controls{grid-template-columns:minmax(0,1fr) minmax(112px,.9fr);gap:7px}
+  .slot-amount{height:43px;padding:0 5px;gap:3px}
+  .slot-amount>button{width:25px;height:25px;flex-basis:25px;font-size:15px}
+  .slot-amount small{font-size:7px;letter-spacing:.6px}
+  .slot-amount strong{font-size:13px}
+  .slot-amount strong span{font-size:8px}
+  .slot-presets{gap:4px;margin-top:5px}
+  .slot-presets button{height:23px;font-size:9px}
+  .slot-action{min-height:72px;border-radius:7px;font-size:12px}
+  .slot-action small{font-size:9px}
+  .slot-state{font-size:8px}
+  .auto-note{font-size:8px}
+  .bets-feed{padding:9px}
+  .feed-tabs button{padding:7px 2px;font-size:8px}
+  .feed-heading{margin:9px 0 7px;font-size:9px}
+  .feed-columns{font-size:7px;padding:6px 0}
+  .feed-row{min-height:32px;font-size:8px}
+  .feed-player i{width:17px;height:17px}
+  .feed-foot{padding-top:8px;font-size:7px}
+  .aviator-footer{font-size:6px}
+}
+@media(max-width:360px){
+  .slot-controls{grid-template-columns:minmax(0,1fr) 106px;gap:5px}
+  .slot-amount strong{font-size:12px}
+  .slot-amount>button{width:22px;height:22px;flex-basis:22px}
+  .slot-action{min-height:68px}
+  .history-chip{padding:4px 5px}
+}
+
+/* True mobile viewport fit — owner screenshot comparison, 2026-12-10 */
+@media(max-width:520px){
+  .aviator-layout{padding:5px;gap:5px}
+  .aviator-main{gap:5px}
+  .aviator-recent{height:30px;padding:0 6px;gap:5px}
+  .aviator-recent-label{font-size:7px}
+  .history-chip{font-size:8px;padding:3px 5px}
+  .aviator-history-list{gap:4px}
+  .aviator-stage{height:clamp(112px,30vw,132px);min-height:112px;border-radius:8px}
+  .stage-live{top:6px;right:7px;font-size:6px}
+  .stage-multiplier{top:25%;font-size:clamp(36px,10vw,44px)}
+  .stage-plane{width:clamp(58px,16vw,76px)}
+  .stage-flight-caption{bottom:5px;left:7px;font-size:6px}
+  .stage-waiting{gap:4px}
+  .waiting-plane-image{width:min(78px,20vw)}
+  .stage-waiting strong{font-size:10px;letter-spacing:.7px}
+  .stage-waiting small{font-size:8px}
+  .waiting-track{width:36%;height:3px}
+  .stage-result{gap:3px}
+  .stage-result strong{font-size:11px;letter-spacing:1.5px}
+  .stage-result b{font-size:clamp(40px,11vw,52px)}
+  .betting-panel{gap:5px}
+  .bet-slot{padding:6px;border-radius:7px}
+  .slot-top{margin-bottom:4px}
+  .slot-tabs{padding:2px;gap:2px}
+  .slot-tabs button{padding:3px 8px;font-size:7px}
+  .slot-top>span{font-size:6px}
+  .slot-controls{grid-template-columns:minmax(0,1fr) minmax(90px,.7fr);gap:5px}
+  .slot-amount{height:34px;padding:0 4px;gap:2px}
+  .slot-amount>button{width:22px;height:22px;flex-basis:22px;font-size:13px}
+  .slot-amount small{font-size:6px;letter-spacing:.3px}
+  .slot-amount strong{font-size:11px}
+  .slot-amount strong span{font-size:7px}
+  .slot-presets{margin-top:3px;gap:3px}
+  .slot-presets button{height:18px;font-size:8px}
+  .slot-action{min-height:54px;padding:4px;border-radius:6px;font-size:10px;gap:3px}
+  .slot-action small{font-size:8px}
+  .slot-state{min-height:10px;margin-top:2px;font-size:7px}
+  .auto-note{margin-top:3px;font-size:7px}
+  .bets-feed{padding:6px;border-radius:7px}
+  .feed-tabs{gap:2px;padding:2px}
+  .feed-tabs button{padding:5px 2px;font-size:7px}
+  .feed-heading{margin:6px 0 4px;font-size:8px}
+  .feed-columns{padding:4px 0;font-size:6px}
+  .feed-row{min-height:25px;font-size:7px}
+  .feed-player{gap:4px}
+  .feed-player i{width:15px;height:15px}
+  .feed-foot{padding-top:5px;font-size:6px}
+  .aviator-footer{font-size:6px}
+}
+@media(max-width:360px){
+  .slot-controls{grid-template-columns:minmax(0,1fr) 82px;gap:4px}
+  .slot-amount>button{width:19px;height:19px;flex-basis:19px}
+  .slot-amount strong{font-size:10px}
+  .slot-action{min-height:50px}
+  .aviator-stage{height:108px;min-height:108px}
+}
+
+/* Readability rebalance after owner review — 2026-12-10 */
+@media(max-width:520px){
+  .aviator-layout{padding:6px;gap:6px}
+  .aviator-main{gap:6px}
+  .aviator-recent{height:34px;padding:0 7px;gap:6px}
+  .history-chip{font-size:9px;padding:4px 6px}
+  .aviator-stage{height:clamp(148px,42vw,170px);min-height:148px;border-radius:9px}
+  .stage-live{top:8px;right:9px;font-size:7px}
+  .stage-multiplier{top:27%;font-size:clamp(44px,12vw,56px)}
+  .stage-plane{width:clamp(72px,20vw,96px)}
+  .stage-flight-caption{bottom:8px;left:9px;font-size:7px}
+  .stage-waiting{gap:6px}
+  .waiting-plane-image{width:min(105px,28vw)}
+  .stage-waiting strong{font-size:12px;letter-spacing:.9px}
+  .stage-waiting small{font-size:9px}
+  .waiting-track{width:40%;height:4px}
+  .stage-result strong{font-size:13px}
+  .stage-result b{font-size:clamp(48px,14vw,64px)}
+  .betting-panel{gap:7px}
+  .bet-slot{padding:8px;border-radius:9px}
+  .slot-top{margin-bottom:7px}
+  .slot-tabs button{padding:5px 10px;font-size:8px}
+  .slot-top>span{font-size:7px}
+  .slot-controls{grid-template-columns:minmax(0,1fr) minmax(108px,.72fr);gap:7px}
+  .slot-amount{height:43px;padding:0 5px;gap:4px}
+  .slot-amount>button{width:25px;height:25px;flex-basis:25px;font-size:15px}
+  .slot-amount small{font-size:7px;letter-spacing:.5px}
+  .slot-amount strong{font-size:13px}
+  .slot-amount strong span{font-size:8px}
+  .slot-presets{margin-top:5px;gap:4px}
+  .slot-presets button{height:24px;font-size:9px}
+  .slot-action{min-height:74px;padding:6px;border-radius:7px;font-size:12px;gap:4px}
+  .slot-action small{font-size:9px}
+  .slot-state{min-height:12px;margin-top:3px;font-size:8px}
+  .auto-note{margin-top:5px;font-size:8px}
+  .bets-feed{padding:8px;border-radius:9px}
+  .feed-tabs button{padding:7px 3px;font-size:8px}
+  .feed-heading{margin:8px 0 6px;font-size:9px}
+  .feed-columns{padding:6px 0;font-size:7px}
+  .feed-row{min-height:30px;font-size:8px}
+  .feed-player i{width:17px;height:17px}
+  .feed-foot{padding-top:7px;font-size:7px}
+}
+@media(max-width:360px){
+  .aviator-stage{height:140px;min-height:140px}
+  .slot-controls{grid-template-columns:minmax(0,1fr) 98px;gap:5px}
+  .slot-amount strong{font-size:12px}
+  .slot-amount>button{width:22px;height:22px;flex-basis:22px}
+  .slot-action{min-height:68px}
+}
+
+/* Casino contrast, depth and color hierarchy refinement — 2026-12-10 */
+.aviator-page{
+  background:radial-gradient(ellipse at 50% -12%,#172844 0%,#0b1424 36%,#080d18 76%);
+}
+.aviator-header{
+  background:linear-gradient(180deg,#111d31 0%,#0b1423 100%);
+  border-bottom-color:#34445f;
+  box-shadow:0 5px 18px #0005,inset 0 1px 0 #ffffff0a;
+}
+.aviator-brand-mark{
+  background:linear-gradient(145deg,#ff5365 0%,#d92f48 100%);
+  box-shadow:0 3px 12px #e33d4d44,inset 0 1px 0 #ffffff45;
+}
+.aviator-icon-button{
+  background:linear-gradient(145deg,#1b2b43,#111b2c);
+  border-color:#3b4d68;
+  box-shadow:0 3px 10px #0004,inset 0 1px 0 #ffffff14;
+}
+.aviator-recent{
+  background:linear-gradient(180deg,#17243a 0%,#101a2b 100%);
+  border-color:#34445e;
+  box-shadow:0 4px 14px #0004,inset 0 1px 0 #ffffff0b;
+}
+.history-chip{
+  box-shadow:0 2px 8px #0004,inset 0 1px 0 #ffffff18;
+}
+.history-chip-high{
+  background:linear-gradient(180deg,#1b5949 0%,#123a32 100%);
+  color:#73f0bb;
+}
+.history-chip:not(.history-chip-high){
+  background:linear-gradient(180deg,#56313b 0%,#38232d 100%);
+  color:#ff8d9a;
+}
+.aviator-stage{
+  background:
+    radial-gradient(ellipse at 50% 55%,#1c3150 0%,#101d32 38%,#080e19 78%),
+    #080d18;
+  border-color:#3b4c67;
+  box-shadow:0 9px 26px #0006,inset 0 1px 0 #ffffff13,inset 0 -22px 42px #02060d66;
+}
+.aviator-stage:before{
+  background:
+    radial-gradient(ellipse at 50% 50%,#41669b35,transparent 58%),
+    linear-gradient(135deg,#ffffff0a,transparent 34%,#3563eb0b 70%,transparent);
+}
+.stage-grid{opacity:.34}
+.stage-live i{box-shadow:0 0 10px #ff5265,0 0 20px #ff526555}
+.stage-multiplier{
+  color:#f7f9ff;
+  text-shadow:0 2px 2px #0008,0 0 22px #9bb9ff77;
+}
+.bet-slot{
+  background:linear-gradient(145deg,#1b2b43 0%,#142137 48%,#101a2b 100%);
+  border-color:#344862;
+  box-shadow:0 7px 20px #0005,inset 0 1px 0 #ffffff12,inset 0 -1px 0 #0004;
+}
+.slot-tabs{
+  background:linear-gradient(180deg,#08111f,#0c1728);
+  box-shadow:inset 0 1px 4px #0008;
+}
+.slot-tabs button.selected{
+  background:linear-gradient(180deg,#3c68ef 0%,#244bc1 100%);
+  color:#fff;
+  box-shadow:0 2px 8px #3563eb55,inset 0 1px 0 #ffffff3b;
+}
+.slot-amount{
+  background:linear-gradient(180deg,#091321 0%,#0d192a 100%);
+  border-color:#3a4d68;
+  box-shadow:inset 0 2px 7px #0008,inset 0 1px 0 #ffffff0a;
+}
+.slot-amount>button{
+  background:linear-gradient(145deg,#263b59,#17263b);
+  border-color:#4b6282;
+  box-shadow:0 2px 5px #0005,inset 0 1px 0 #ffffff1b;
+}
+.slot-presets button{
+  background:linear-gradient(180deg,#223650 0%,#18283e 100%);
+  border-color:#3a4e69;
+  color:#e2eaf6;
+  box-shadow:0 2px 5px #0004,inset 0 1px 0 #ffffff0c;
+}
+.slot-presets button:active{
+  background:linear-gradient(180deg,#31528b,#203b6b);
+  border-color:#6488d8;
+}
+.slot-action{
+  box-shadow:0 6px 16px #0004,inset 0 1px 0 #ffffff40,inset 0 -3px 6px #0002;
+  text-shadow:0 1px 1px #0002;
+}
+.action-bet{
+  background:linear-gradient(155deg,#27d995 0%,#10b978 42%,#078957 100%);
+  box-shadow:0 6px 18px #0bbd7950,inset 0 1px 0 #ffffff55,inset 0 -3px 7px #005b3d55;
+}
+.action-cashout{
+  background:linear-gradient(155deg,#ffc15d 0%,#f19a35 48%,#c96b1d 100%);
+  box-shadow:0 6px 18px #e88b2f3d,inset 0 1px 0 #ffffff55,inset 0 -3px 7px #7d3b0b44;
+}
+.action-cancel{
+  background:linear-gradient(155deg,#ff6878 0%,#e33e55 48%,#b9253e 100%);
+  box-shadow:0 6px 18px #e33e5540,inset 0 1px 0 #ffffff45,inset 0 -3px 7px #6f102755;
+}
+.bets-feed{
+  background:linear-gradient(145deg,#192941 0%,#121e30 58%,#0e1929 100%);
+  border-color:#344862;
+  box-shadow:0 7px 20px #0005,inset 0 1px 0 #ffffff12;
+}
+.feed-tabs{
+  background:linear-gradient(180deg,#081321,#0c1727);
+  box-shadow:inset 0 1px 4px #0008;
+}
+.feed-tabs button.active{
+  background:linear-gradient(180deg,#3b67ed,#2449bd);
+  box-shadow:0 2px 8px #3563eb44,inset 0 1px 0 #ffffff35;
+}
+.feed-row{border-bottom-color:#35455d88}
+.feed-win{color:#69edb0;text-shadow:0 0 10px #28d58b22}
+.feed-foot strong{color:#f3f7ff}
+@media(max-width:520px){
+  .aviator-stage{box-shadow:0 7px 20px #0006,inset 0 1px 0 #ffffff13,inset 0 -18px 32px #02060d66}
+  .bet-slot{box-shadow:0 5px 15px #0005,inset 0 1px 0 #ffffff12,inset 0 -1px 0 #0004}
+  .slot-action{letter-spacing:.25px}
+}
+@media(prefers-reduced-motion:reduce){
+  .slot-action,.slot-presets button,.slot-amount>button{transition:none}
+}
+
+/* Reference game skin — match supplied black/charcoal + vivid green UI */
+.aviator-page{background:#101214!important;color:#f5f5f5}
+.aviator-header{
+  background:#1a1c1e!important;border-bottom:1px solid #292b2e!important;
+  box-shadow:none!important
+}
+.aviator-brand-mark{background:#e51f4b!important;box-shadow:none!important}
+.aviator-icon-button{background:#202326!important;border:1px solid #303438!important;box-shadow:none!important}
+.aviator-recent{
+  background:#1a1c1e!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important
+}
+.history-chip{
+  box-shadow:none!important;border-radius:4px!important;
+  background:transparent!important;color:#d9dce1!important
+}
+.history-chip-high{color:#27aeea!important}
+.history-chip:not(.history-chip-high){color:#c15be8!important}
+.aviator-stage{
+  background:repeating-conic-gradient(from 0deg at 0% 100%,#090909 0deg 12deg,#171717 12deg 24deg)!important;
+  border:1px solid #343434!important;border-radius:28px!important;
+  box-shadow:none!important
+}
+.aviator-stage:before{background:none!important}
+.stage-grid{opacity:0!important}
+.stage-multiplier{text-shadow:none!important;color:#fff!important}
+.bet-slot{
+  background:#1b1d1f!important;border:0!important;border-radius:28px!important;
+  box-shadow:none!important
+}
+.slot-tabs{
+  background:#141618!important;border-radius:28px!important;box-shadow:none!important
+}
+.slot-tabs button.selected{
+  background:#34363a!important;color:#fff!important;border-radius:28px!important;
+  box-shadow:none!important
+}
+.slot-amount{
+  background:#242629!important;border:0!important;border-radius:28px!important;
+  box-shadow:none!important
+}
+.slot-amount>button{
+  background:#3a3d41!important;border:0!important;border-radius:50%!important;
+  box-shadow:none!important
+}
+.slot-presets button{
+  background:#141618!important;border:0!important;border-radius:22px!important;
+  color:#aeb2b8!important;box-shadow:none!important
+}
+.slot-presets button:active{background:#292c30!important;border:0!important}
+.slot-action{
+  border:1px solid #b9ff9c!important;border-radius:24px!important;
+  background:#28a809!important;color:#fff!important;
+  box-shadow:0 2px 5px #0008!important;text-shadow:none!important
+}
+.action-bet{background:#28a809!important}
+.action-cashout{background:#28a809!important}
+.action-cancel{background:#28a809!important}
+.bets-feed{
+  background:#1b1d1f!important;border:0!important;border-radius:28px!important;
+  box-shadow:none!important
+}
+.feed-tabs{
+  background:#141618!important;border-radius:28px!important;box-shadow:none!important
+}
+.feed-tabs button.active{
+  background:#34363a!important;border-radius:28px!important;box-shadow:none!important
+}
+.feed-row{border-bottom-color:#34373a!important}
+@media(max-width:520px){
+  .aviator-header{background:#1a1c1e!important}
+  .aviator-recent{background:#1a1c1e!important}
+  .bet-slot{background:#1b1d1f!important}
+  .slot-action{border-radius:22px!important}
+}
+
+/* Exact prompt-led reference composition — 2026-12-10 */
+.aviator-page{
+  background:#101112!important;
+  color:#f4f4f4;
+  font-family:Arial,Helvetica,sans-serif;
+}
+.aviator-header{
+  height:58px;
+  padding:0 14px;
+  background:#1b1c1e!important;
+  border-bottom:1px solid #2a2b2d!important;
+  box-shadow:none!important;
+}
+.aviator-brand{
+  color:#e91e48!important;
+  font-family:Georgia,serif!important;
+  font-size:23px!important;
+  font-style:italic;
+  font-weight:900!important;
+  letter-spacing:-1.2px!important;
+}
+.aviator-brand i{display:none}
+.aviator-header-chevron{
+  position:absolute;
+  left:50%;
+  top:0;
+  transform:translateX(-50%);
+  width:48px;
+  height:22px;
+  display:grid;
+  place-items:center;
+  color:#aeb2b8;
+  background:#080a18;
+  border-radius:0 0 9px 9px;
+  font-size:13px;
+}
+.aviator-header-right{gap:12px}
+.aviator-balance small{display:none}
+.aviator-balance strong{
+  color:#21b51b!important;
+  font-size:16px!important;
+  font-weight:800;
+}
+.aviator-balance strong span{color:#b9bdc3!important;font-size:12px}
+.aviator-icon-button{
+  width:28px;height:30px;padding:0;
+  color:#92969b!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  font-size:20px;
+}
+.aviator-chat-icon{color:#a7abb0;font-size:22px;line-height:1}
+.aviator-layout{
+  grid-template-columns:minmax(0,1fr);
+  max-width:760px;
+  padding:0 7px 10px;
+  gap:7px;
+}
+.aviator-layout>.bets-feed{display:none}
+.aviator-main{gap:7px}
+.aviator-recent{
+  height:38px;
+  padding:0 8px;
+  gap:9px;
+  background:#111213!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+.aviator-recent-label{font-size:9px;color:#aeb2b8}
+.aviator-history-list{gap:12px}
+.history-chip{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  font-size:12px!important;
+  font-weight:500!important;
+  color:#28b9ef!important;
+}
+.history-chip:nth-child(3n+2){color:#a94de0!important}
+.history-chip:nth-child(3n){color:#d64bb9!important}
+.history-chip-high{background:transparent!important}
+.aviator-history-more{font-size:16px;letter-spacing:2px}
+.aviator-stage{
+  height:clamp(220px,64vw,300px);
+  min-height:220px;
+  border:1px solid #343638!important;
+  border-radius:24px!important;
+  background:
+    radial-gradient(ellipse at 50% 45%,#18191b 0%,#090a0b 72%),
+    #080808!important;
+  box-shadow:none!important;
+  isolation:isolate;
+}
+.aviator-stage:before{
+  content:"";
+  position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse at 50% 50%,transparent 0%,#0005 76%),
+    repeating-conic-gradient(from 0deg at 0% 100%,#1c1d1f 0deg 8deg,#080909 8deg 16deg);
+  opacity:.9;
+  pointer-events:none;
+}
+.stage-grid{opacity:0!important}
+.stage-stars{opacity:.3}
+.stage-live{z-index:4;top:12px;right:14px;font-size:8px;color:#b9bdc2}
+.stage-multiplier{
+  top:26%;
+  z-index:3;
+  color:#fff!important;
+  font-size:clamp(54px,15vw,84px);
+  text-shadow:none!important;
+  filter:none!important;
+  animation:none!important;
+}
+.stage-plane{z-index:3}
+.stage-flight-caption{z-index:3;color:#c5c7ca;font-size:9px}
+.stage-result b{color:#e51f35!important;text-shadow:none!important}
+.stage-players{
+  position:absolute;z-index:5;right:12px;bottom:12px;
+  display:flex;align-items:center;gap:9px;
+  padding:5px 10px 5px 5px;
+  border-radius:22px;background:#202124e8;
+  color:#fff;font-size:12px;
+}
+.stage-avatars{display:flex;align-items:center;padding-left:2px}
+.stage-avatars i{
+  width:25px;height:25px;margin-left:-4px;
+  display:grid;place-items:center;border-radius:50%;
+  border:1px solid #62d56c;background:#334d39;
+  color:#f5f5f5;font-size:9px;font-style:normal;font-weight:800;
+}
+.stage-avatars i:nth-child(2){background:#31515a}
+.stage-avatars i:nth-child(3){background:#54364f}
+.stage-avatars img{width:25px;height:25px;margin-left:-4px;display:block;object-fit:cover;border-radius:50%;border:1px solid #62d56c;flex:0 0 25px}
+.stage-avatars img:nth-child(2){border-color:#75aeb7}
+.stage-avatars img:nth-child(3){border-color:#b77aa6}
+
+.betting-panel{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:8px;
+}
+.bet-slot{
+  padding:10px;
+  border:0!important;
+  border-radius:25px!important;
+  background:#1b1d1f!important;
+  box-shadow:none!important;
+}
+.slot-top{margin:0 0 10px}
+.slot-tabs{
+  padding:4px;
+  gap:4px;
+  border-radius:24px!important;
+  background:#131517!important;
+  box-shadow:none!important;
+}
+.slot-tabs button{
+  min-width:82px;
+  padding:7px 12px;
+  border-radius:22px!important;
+  color:#aeb2b8;
+  font-size:11px;
+  font-weight:500;
+}
+.slot-tabs button.selected{
+  color:#fff!important;
+  background:#34363a!important;
+  box-shadow:none!important;
+}
+.slot-top>span{font-size:9px;color:#aeb2b8}
+.slot-controls{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(132px,.9fr);
+  align-items:stretch;
+  gap:10px;
+}
+.slot-controls-left{min-width:0}
+.slot-amount{
+  height:48px;
+  padding:0 8px;
+  border:0!important;
+  border-radius:24px!important;
+  background:#292b2e!important;
+  box-shadow:none!important;
+}
+.slot-amount>button{
+  width:28px;height:28px;flex-basis:28px;
+  border:0!important;border-radius:50%!important;
+  background:#3b3e42!important;
+  color:#e7e9ec!important;
+  box-shadow:none!important;
+  font-size:17px;
+}
+.slot-amount small{display:none}
+.slot-amount strong{font-size:20px!important;color:#f3f4f5}
+.slot-amount strong span{font-size:12px;color:#c4c7ca}
+.slot-presets{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:5px;
+  margin:7px 0 0;
+}
+.slot-presets button{
+  height:34px;
+  border:0!important;
+  border-radius:22px!important;
+  background:#131517!important;
+  color:#aeb2b8!important;
+  font-size:13px;
+  box-shadow:none!important;
+}
+.slot-action{
+  min-height:88px;
+  height:100%;
+  border:1px solid #b9ff9c!important;
+  border-radius:22px!important;
+  background:#28a809!important;
+  color:#fff!important;
+  box-shadow:0 2px 5px #0008!important;
+  text-shadow:none!important;
+  font-size:21px!important;
+  font-weight:500!important;
+}
+.action-bet,.action-cashout,.action-cancel{background:#28a809!important}
+.slot-action small{font-size:17px!important;font-weight:400!important}
+.slot-state{font-size:9px}
+.auto-settings{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:9px 16px;
+  margin:9px 4px 0;
+  padding-top:9px;
+  border-top:1px solid #343638;
+}
+.auto-toggle{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  color:#c7c9cc;
+  font-size:10px;
+}
+.auto-toggle input{
+  width:15px;height:15px;
+  accent-color:#27a90b;
+}
+.auto-toggle b{
+  padding:3px 7px;
+  border-radius:12px;
+  background:#121416;
+  color:#f1f1f1;
+  font-size:10px;
+}
+.auto-settings>small{
+  flex-basis:100%;
+  color:#888d92;
+  font-size:7px;
+  letter-spacing:.6px;
+}
+.bets-feed{
+  padding:10px;
+  border:0!important;
+  border-radius:25px!important;
+  background:#1b1d1f!important;
+  box-shadow:none!important;
+}
+.feed-tabs{
+  padding:4px;
+  border-radius:24px!important;
+  background:#131517!important;
+  box-shadow:none!important;
+}
+.feed-tabs button{padding:9px 4px;font-size:11px;color:#aeb2b8}
+.feed-tabs button.active{background:#34363a!important;box-shadow:none!important}
+.feed-heading{font-size:11px}
+.feed-columns{color:#969ba1}
+.feed-row{border-bottom-color:#343638!important}
+.feed-win{color:#43d34b!important;text-shadow:none!important}
+@media(max-width:520px){
+  .aviator-header{height:54px;padding:0 11px}
+  .aviator-brand{font-size:24px!important}
+  .aviator-header-right{gap:9px}
+  .aviator-balance strong{font-size:15px!important}
+  .aviator-layout{padding:0 6px 8px;gap:5px}
+  .aviator-main{gap:5px}
+  .aviator-recent{height:34px;padding:0 7px;gap:8px}
+  .aviator-recent-label{font-size:8px}
+  .aviator-history-list{gap:10px}
+  .history-chip{font-size:11px!important}
+  .aviator-stage{height:clamp(230px,68vw,285px);min-height:230px;border-radius:22px!important}
+  .stage-multiplier{top:25%;font-size:clamp(54px,15vw,72px)}
+  .stage-plane{width:clamp(78px,22vw,112px)}
+  .stage-players{right:9px;bottom:9px}
+  .betting-panel{gap:7px}
+  .bet-slot{padding:9px;border-radius:23px!important}
+  .slot-top{margin-bottom:8px}
+  .slot-controls{grid-template-columns:minmax(0,1fr) minmax(120px,.88fr);gap:8px}
+  .slot-amount{height:46px}
+  .slot-amount strong{font-size:19px!important}
+  .slot-presets button{height:32px;font-size:12px}
+  .slot-action{min-height:86px;font-size:20px!important}
+  .slot-action small{font-size:15px!important}
+  .bets-feed{padding:9px;border-radius:23px!important}
+}
+@media(max-width:360px){
+  .slot-controls{grid-template-columns:minmax(0,1fr) 112px;gap:6px}
+  .slot-amount strong{font-size:17px!important}
+  .slot-presets button{font-size:11px}
+  .slot-action{min-height:80px}
+}
+
+/* Mobile reference screenshot alignment pass 2 — 2026-12-10 */
+@media(max-width:520px){
+  .aviator-page{padding-bottom:8px;background:#101112!important}
+  .aviator-header{
+    height:40px!important;
+    padding:0 9px!important;
+    background:#1a1c1e!important;
+  }
+  .aviator-brand{
+    font-size:20px!important;
+    line-height:1!important;
+    letter-spacing:-1px!important;
+  }
+  .aviator-header-chevron{height:18px;width:44px;font-size:10px}
+  .aviator-header-right{gap:7px}
+  .aviator-balance strong{font-size:13px!important}
+  .aviator-balance strong span{font-size:10px!important}
+  .aviator-icon-button{width:24px;height:25px;font-size:17px}
+  .aviator-chat-icon{font-size:18px}
+  .aviator-layout{padding:0 4px 6px!important;gap:4px!important}
+  .aviator-main{gap:4px!important}
+  .aviator-recent{
+    height:35px!important;
+    padding:0 7px!important;
+    gap:8px!important;
+  }
+  .aviator-recent-label{font-size:8px!important}
+  .aviator-history-list{gap:9px!important}
+  .history-chip{font-size:10px!important}
+  .aviator-history-more{font-size:13px}
+  .aviator-stage{
+    height:clamp(178px,50vw,205px)!important;
+    min-height:178px!important;
+    border-radius:17px!important;
+    background:#080909!important;
+  }
+  .aviator-stage:before{
+    background:repeating-conic-gradient(from 0deg at 0% 100%,#171819 0deg 7deg,#050606 7deg 14deg)!important;
+    opacity:.78!important;
+  }
+  .stage-live{top:8px!important;right:10px!important;font-size:7px!important}
+  .stage-multiplier{
+    top:26%!important;
+    font-size:clamp(48px,13vw,60px)!important;
+  }
+  .stage-plane{width:clamp(66px,18vw,86px)!important}
+  .stage-flight-caption{left:9px!important;bottom:7px!important;font-size:8px!important}
+  .stage-players{right:8px!important;bottom:8px!important;padding:4px 8px 4px 4px!important;font-size:10px!important}
+  .stage-avatars i,.stage-avatars img{width:22px!important;height:22px!important;flex-basis:22px!important}
+  .stage-result strong{font-size:14px!important}
+  .stage-result b{font-size:clamp(46px,13vw,58px)!important}
+  .betting-panel{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:6px!important;
+  }
+  .bet-slot{
+    padding:7px!important;
+    border-radius:19px!important;
+  }
+  .slot-top{margin:0 2px 7px!important}
+  .slot-tabs{
+    width: min(100%, 285px);
+    padding:3px!important;
+    gap:3px!important;
+  }
+  .slot-tabs button{
+    min-width:68px!important;
+    padding:5px 10px!important;
+    font-size:10px!important;
+  }
+  .slot-top>span{font-size:8px!important}
+  .slot-controls{
+    grid-template-columns:minmax(0,.72fr) minmax(0,1.05fr)!important;
+    gap:7px!important;
+  }
+  .slot-amount{
+    height:31px!important;
+    padding:0 5px!important;
+    gap:3px!important;
+  }
+  .slot-amount>button{
+    width:22px!important;height:22px!important;flex-basis:22px!important;
+    font-size:14px!important;
+  }
+  .slot-amount strong{font-size:15px!important}
+  .slot-amount strong span{font-size:10px!important}
+  .slot-presets{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:4px!important;
+    margin:5px 0 0!important;
+  }
+  .slot-presets button{
+    height:25px!important;
+    border-radius:18px!important;
+    font-size:10px!important;
+  }
+  .slot-action{
+    min-height:81px!important;
+    height:100%!important;
+    border-radius:19px!important;
+    font-size:19px!important;
+    gap:4px!important;
+    padding:5px!important;
+  }
+  .slot-action small{font-size:14px!important}
+  .slot-state{font-size:8px!important}
+  .auto-settings{gap:7px 12px;margin-top:7px;padding-top:7px}
+  .auto-toggle{font-size:9px}
+  .bets-feed{
+    padding:7px!important;
+    border-radius:18px!important;
+  }
+  .feed-tabs{padding:3px!important}
+  .feed-tabs button{padding:7px 3px!important;font-size:9px!important}
+  .feed-heading{margin:8px 0 6px!important;font-size:9px!important}
+  .feed-columns{font-size:7px!important;padding:5px 0!important}
+  .feed-row{min-height:29px!important;font-size:8px!important}
+  .feed-foot{padding-top:6px!important;font-size:7px!important}
+}
+@media(max-width:360px){
+  .slot-controls{grid-template-columns:minmax(0,.7fr) minmax(0,1fr)!important;gap:5px!important}
+  .slot-amount strong{font-size:13px!important}
+  .slot-action{min-height:76px!important;font-size:17px!important}
+  .slot-action small{font-size:12px!important}
+}
+
+/* Final owner-requested button height + slight UI zoom refinement — 2026-12-10 */
+@media (min-width:521px) and (max-width:820px){
+  .aviator-layout{padding:10px!important;gap:8px!important}
+  .aviator-main{gap:8px!important}
+  .aviator-recent{height:40px!important}
+  .aviator-stage{height:clamp(270px,48vw,340px)!important;min-height:270px!important}
+  .stage-multiplier{font-size:clamp(64px,10vw,82px)!important}
+  .slot-top{margin-bottom:7px!important}
+  .slot-amount{height:46px!important}
+  .slot-amount>button{width:28px!important;height:28px!important;flex-basis:28px!important}
+  .slot-amount strong{font-size:17px!important}
+  .slot-presets{margin-top:5px!important;gap:4px!important}
+  .slot-presets button{height:23px!important;font-size:11px!important}
+  .slot-action{min-height:0!important;height:100%!important;max-height:145px!important;border-radius:24px!important;font-size:22px!important}
+  .slot-action small{font-size:16px!important}
+  .bet-slot{padding:9px!important}
+  .slot-controls{gap:9px!important}
+}
+@media(max-width:520px){
+  .slot-action{min-height:0!important;max-height:118px!important}
+  .slot-amount strong{font-size:16px!important}
+  .slot-presets button{height:26px!important;font-size:10px!important}
+  .aviator-brand{font-size:21px!important}
+  .stage-multiplier{font-size:clamp(50px,14vw,64px)!important}
+}
+
+/* Explicit correction from latest owner screenshot: slimmer action buttons, +10% flight stage */
+@media(max-width:520px){
+  .aviator-stage{
+    height:clamp(196px,55vw,226px)!important;
+    min-height:196px!important;
+  }
+  .slot-controls{
+    align-items:center!important;
+  }
+  .slot-action{
+    height:82px!important;
+    min-height:82px!important;
+    max-height:82px!important;
+    align-self:center!important;
+    flex:0 0 82px!important;
+    padding:4px!important;
+    border-radius:18px!important;
+    font-size:18px!important;
+  }
+  .slot-action small{font-size:13px!important}
+}
+@media(min-width:521px) and (max-width:820px){
+  .aviator-stage{
+    height:clamp(297px,52.8vw,374px)!important;
+    min-height:297px!important;
+  }
+  .slot-controls{align-items:center!important}
+  .slot-action{
+    height:108px!important;
+    min-height:108px!important;
+    max-height:108px!important;
+    align-self:center!important;
+    flex:0 0 108px!important;
+    padding:5px!important;
+  }
+}
+
+/* Owner request: increase each Bet 1 / Bet 2 card body height by ~10%, without widening */
+@media(max-width:520px){
+  .bet-slot{
+    padding-top:18px!important;
+    padding-bottom:18px!important;
+  }
+}
+@media(min-width:521px) and (max-width:820px){
+  .bet-slot{
+    padding-top:22px!important;
+    padding-bottom:22px!important;
+  }
+}
+
+/* Smooth aircraft tracking and stronger trajectory visibility */
+.flight-svg{z-index:2;overflow:visible}
+.flight-svg path{vector-effect:non-scaling-stroke}
+.stage-plane{
+  z-index:3;
+  transition:left .25s linear,bottom .25s linear;
+  will-change:left,bottom;
+}
+.stage-plane img{
+  filter:none!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .stage-plane{transition:none!important}
+}
+
+/* Flight flow correction: remove conflicting bob/transition; drive motion from high-frequency game ticks */
+.stage-plane{
+  animation:none!important;
+  transition:none!important;
+  will-change:left,bottom;
+}
+.flight-svg{
+  transform:translateZ(0);
+  backface-visibility:hidden;
+}
+.flight-svg path{
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  shape-rendering:geometricPrecision;
+}
+@media(prefers-reduced-motion:reduce){
+  .stage-plane{animation:none!important;transition:none!important}
+}
+
+/* Countdown progress is driven by the synchronized local monotonic clock. */
+.waiting-track i{
+  transition:none!important;
+  will-change:width;
+}
+
+
+/* Owner video implementation: reference-matched Aviator menu and radial color-only inversion. */
+.aviator-menu-backdrop{
+  position:fixed;inset:0;z-index:50;background:#0009;
+  display:flex;justify-content:center;align-items:flex-start;
+  padding:64px 10px 92px;
+  animation:aviator-menu-fade .16s ease-out both;
+}
+.aviator-menu-panel{
+  position:relative;width:min(100%,360px);max-height:calc(100dvh - 156px);
+  overflow-y:auto;overscroll-behavior:contain;
+  background:#1a1c1e;border:1px solid #303236;border-radius:10px;
+  color:#f5f5f5;box-shadow:0 16px 40px #0009;
+  animation:aviator-menu-enter .2s ease-out both;
+}
+.aviator-menu-profile{
+  min-height:86px;padding:14px 15px;display:flex;align-items:center;gap:12px;
+  background:#292b2e;border-bottom:1px solid #36383b;
+}
+.aviator-menu-avatar{
+  width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;
+  border-radius:50%;background:#34373b;font-size:30px;
+}
+.aviator-menu-player{min-width:0;display:flex;flex:1;flex-direction:column;gap:4px}
+.aviator-menu-player strong{font-size:15px;overflow:hidden;text-overflow:ellipsis}
+.aviator-menu-player small{font-size:10px;color:#aeb2b8}
+.aviator-menu-change-avatar{
+  border:1px solid #4a4d52;border-radius:28px;background:transparent;color:#c5c8cd;
+  padding:7px 10px;font-size:10px;line-height:1.3;white-space:nowrap;
+}
+.aviator-menu-change-avatar span{font-size:17px;vertical-align:middle;margin-right:4px}
+.aviator-menu-settings{padding:4px 0;background:#1a1c1e;border-bottom:13px solid #292b2e}
+.aviator-menu-setting{
+  min-height:52px;padding:0 16px;display:flex;align-items:center;gap:12px;
+  border-bottom:1px solid #343639;font-size:14px;
+}
+.aviator-menu-symbol{width:18px;color:#92979f;font-size:19px;text-align:center}
+.aviator-switch{
+  margin-left:auto;width:43px;height:24px;padding:3px;border:0;border-radius:20px;
+  background:#101214;display:flex;align-items:center;justify-content:flex-start;
+}
+.aviator-switch i{width:18px;height:18px;border-radius:50%;background:#777d84;transition:transform .16s ease,background .16s ease}
+.aviator-switch.is-on i{transform:translateX(19px);background:#d5d7da}
+.aviator-menu-links{display:flex;flex-direction:column}
+.aviator-menu-links button{
+  min-height:52px;display:flex;align-items:center;gap:13px;padding:0 16px;
+  border:0;border-bottom:1px solid #343639;background:#1a1c1e;color:#f1f2f3;
+  text-align:left;font-size:14px;
+}
+.aviator-menu-links button:active{background:#292c30}
+.aviator-menu-links button span{width:18px;color:#92979f;font-size:20px;text-align:center}
+.aviator-menu-close{
+  position:absolute;top:7px;right:8px;width:26px;height:26px;border:0;
+  border-radius:50%;background:#34373b;color:#d7d9dc;font-size:19px;line-height:1;
+}
+.aviator-menu-subhead{
+  min-height:60px;padding:10px 44px 10px 12px;display:flex;align-items:center;gap:12px;
+  background:#292b2e;border-bottom:1px solid #3a3c40;
+}
+.aviator-menu-subhead>button{border:0;background:none;color:#f5f5f5;font-size:28px}
+.aviator-menu-subhead strong{font-size:15px}
+.aviator-menu-info{padding:20px 17px;color:#c6c9ce;font-size:13px;line-height:1.6}
+.aviator-menu-info strong{color:#fff;font-size:14px}
+.aviator-menu-info p{margin:9px 0}
+.aviator-menu-history{padding:8px 16px}
+.aviator-menu-history>div{min-height:42px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #343639;font-size:12px;color:#c5c8cd}
+.aviator-menu-history strong{color:#7ee0a7}
+.aviator-avatar-picker{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:18px}
+.aviator-avatar-picker button{height:54px;border:1px solid #414449;border-radius:12px;background:#242629;font-size:27px}
+.aviator-avatar-picker button.selected{border-color:#f5f5f5;background:#34373b}
+@keyframes aviator-menu-fade{from{opacity:0}to{opacity:1}}
+@keyframes aviator-menu-enter{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.animations-off *, .animations-off *:before, .animations-off *:after{animation:none!important;transition:none!important}
+@media(max-width:520px){
+  .aviator-menu-backdrop{padding:64px 10px 92px}
+  .aviator-menu-panel{width:100%;max-height:calc(100dvh - 156px);border-radius:10px}
+  .aviator-menu-profile{min-height:84px}
+  .aviator-menu-setting,.aviator-menu-links button{min-height:52px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .aviator-menu-backdrop,.aviator-menu-panel{animation:none!important}
+  .aviator-switch i{transition:none!important}
+}
+
+/* Reference video: a cool blue radial bloom builds softly behind the multiplier during flight. */
+.stage-flight-aura{
+  position:absolute;z-index:1;pointer-events:none;
+  width:76%;height:118%;left:12%;top:-8%;
+  background:radial-gradient(ellipse at 50% 48%,#1688ff 0%,#0871dc88 24%,#0755a344 48%,transparent 74%);
+  filter:blur(18px);
+  mix-blend-mode:screen;
+  transition:opacity 90ms linear;
+}
+.stage-multiplier{z-index:3}
+.flight-svg{z-index:2}
+.stage-plane{z-index:4}
+.stage-flight-caption{z-index:4}
+@media(prefers-reduced-motion:reduce){.stage-flight-aura{transition:none}}
+
+/* Video-accurate radial fan: fixed monochrome rays from lower-left, with blue flight-center bloom layered separately. */
+.aviator-stage .stage-grid{
+  inset:0;
+  opacity:.88;
+  background:repeating-conic-gradient(
+    from 0deg at 0% 100%,
+    #030507 0deg 7deg,
+    #182231 7deg 14deg
+  );
+  mask-image:none;
+}
+
+
+/* Crash: SVG trail/fill and aircraft use the same downward displacement and timing. */
+.flight-svg-crashed{
+  z-index:2;
+  transform-box:fill-box;
+  transform-origin:0 0;
+  animation:aviator-crash-drop .72s cubic-bezier(.45,.05,.9,.45) forwards;
+}
+.stage-plane-falling{
+  animation:aviator-plane-drop .72s cubic-bezier(.45,.05,.9,.45) forwards!important;
+  transition:none!important;
+}
+@keyframes aviator-crash-drop{
+  from{transform:translateY(0);opacity:1}
+  to{transform:translateY(145px);opacity:.35}
+}
+@keyframes aviator-plane-drop{
+  from{transform:translateY(0);opacity:1}
+  to{transform:translateY(145px);opacity:.35}
+}
+@media(prefers-reduced-motion:reduce){
+  .flight-svg-crashed,.stage-plane-falling{animation:none!important}
+}
+
+
+/* Owner update: aircraft waits exactly at its launch point and takes off with a zero-velocity smooth start. */
+.waiting-plane-image{
+  position:absolute;
+  left:-1%;
+  bottom:-.1%;
+  width:clamp(92px,17vw,190px);
+  height:auto;
+  transform:rotate(-20deg);
+  transform-origin:50% 50%;
+  animation:none!important;
+}
+.stage-waiting{justify-content:center}
+.stage-waiting strong,.stage-waiting .waiting-track,.stage-waiting small{position:relative;z-index:2}
+.stage-plane{transition:none!important}
+
+/* Compact full menu: every setting and navigation action fits without an inner scrollbar. */
+.aviator-menu-backdrop{
+  align-items:center;
+  padding:12px 10px;
+}
+.aviator-menu-panel{
+  width:min(100%,360px);
+  max-height:none;
+  overflow:visible;
+}
+.aviator-menu-profile{min-height:64px;padding:7px 12px;gap:9px}
+.aviator-menu-avatar{width:42px;height:42px;flex-basis:42px;font-size:25px}
+.aviator-menu-player strong{font-size:13px}
+.aviator-menu-player small{font-size:9px}
+.aviator-menu-change-avatar{padding:5px 8px;font-size:9px}
+.aviator-menu-settings{padding:0;border-bottom:5px solid #292b2e}
+.aviator-menu-setting{min-height:36px;padding:0 13px;gap:9px;font-size:12px}
+.aviator-menu-symbol{font-size:16px}
+.aviator-switch{width:38px;height:21px}
+.aviator-switch i{width:15px;height:15px}
+.aviator-switch.is-on i{transform:translateX(17px)}
+.aviator-menu-links button{min-height:39px;padding:0 13px;gap:10px;font-size:12px}
+.aviator-menu-links button span{font-size:17px}
+@media(max-width:520px){
+  .aviator-menu-backdrop{padding:8px}
+  .aviator-menu-panel{width:100%;max-height:none}
+  .aviator-menu-profile{min-height:60px}
+  .aviator-menu-setting,.aviator-menu-links button{min-height:36px;font-size:12px}
+  .aviator-menu-close{top:5px;right:6px}
+}
+
+
+/* One persistent plane node: gentle idle bob continues seamlessly into takeoff. */
+.waiting-plane-image{display:none!important}
+.stage-plane-idle img,
+.stage-plane:not(.stage-plane-falling) img{
+  animation:aviator-plane-gentle-bob 1.65s ease-in-out infinite;
+  transform-origin:50% 50%;
+}
+@keyframes aviator-plane-gentle-bob{
+  0%,100%{transform:translate3d(0,0,0)}
+  50%{transform:translate3d(0,-3px,0)}
+}
+.stage-plane-falling img{animation:none!important}
+@media(prefers-reduced-motion:reduce){
+  .stage-plane img{animation:none!important}
+}
+
+
+/* Owner correction: visible, gentle idle bob on the aircraft wrapper; preserve its rotation and keep motion continuous at takeoff. */
+.aviator-page:not(.animations-off) .stage-plane-idle{
+  animation:aviator-plane-idle-bob 1.8s ease-in-out infinite!important;
+  will-change:translate;
+}
+@keyframes aviator-plane-idle-bob{
+  0%,100%{translate:0 0}
+  50%{translate:0 -5px}
+}
+/* The owner explicitly requests this subtle idle motion, including devices that prefer reduced motion. */
+@media(prefers-reduced-motion:reduce){
+  .aviator-page:not(.animations-off) .stage-plane-idle{
+    animation:aviator-plane-idle-bob 1.8s ease-in-out infinite!important;
+  }
+}
+
+/* The trajectory begins at SVG coordinate (0,500), the precise lower-left corner. */
+.flight-svg{overflow:visible}
+
+
+/* Owner-requested rope sag is generated in SVG geometry; keep the entire red line and fill inside the stage. */
+.flight-svg{overflow:hidden}
+
+
+/* Aircraft-tail connection and larger aircraft, tuned for the owner's marked screenshot. */
+.stage-plane{
+  width:clamp(88px,22vw,190px)!important;
+}
+/* Flight bob is calculated in GameStage.tsx so the plane and its tail trail move together. */
+.stage-plane:not(.stage-plane-idle){animation:none!important}
+
+
+/* Keep the synchronized crash drop higher priority than the flight-motion reset rule. */
+.stage-plane.stage-plane-falling{
+  animation:aviator-plane-drop .72s cubic-bezier(.45,.05,.9,.45) forwards!important;
+}
+
+
+/* Flight motion is computed once in GameStage so aircraft and trail stay locked together.
+   Disable the old independent image bob, which caused the visible tail-to-trail gap. */
+.stage-plane:not(.stage-plane-idle) img{
+  animation:none!important;
+  transform:none!important;
+}
+
+
+/* Crash behavior requested: fade the trail while the aircraft exits forward beyond the stage. */
+.flight-svg-crashed{
+  animation:aviator-trail-vanish .28s ease-out forwards!important;
+  transform:none!important;
+}
+.stage-plane.stage-plane-falling{
+  animation:aviator-plane-forward-exit .62s cubic-bezier(.25,.75,.35,1) forwards!important;
+  transition:none!important;
+}
+@keyframes aviator-trail-vanish{
+  from{opacity:1}
+  to{opacity:0}
+}
+@keyframes aviator-plane-forward-exit{
+  from{transform:translate3d(0,0,0) rotate(-20deg);opacity:1}
+  to{transform:translate3d(145%, -34%, 0) rotate(-20deg);opacity:0}
+}
+
+
+/* Rotate the aircraft around its rear-tail tip so the live trail endpoint remains attached. */
+.stage-plane{
+  transform-origin:1.2% 55.5%!important;
+}
+
+
+/* 2026-12-11 owner correction: keep the plane's SVG tail as its transform origin.
+   The inline transform first shifts the SVG tail to (0,0), then rotates around it. */
+.stage-plane{
+  transform-origin:0 0!important;
+  overflow:visible;
+}
+
+
+/* Owner menu-position refinement — open directly below the header menu control. */
+.aviator-menu-backdrop{
+  align-items:flex-start!important;
+  justify-content:flex-end!important;
+  padding:48px 16px 12px!important;
+}
+.aviator-menu-panel{
+  margin:0!important;
+  width:min(90vw,420px)!important;
+  max-height:calc(100dvh - 60px)!important;
+  overflow-y:auto!important;
+}
+@media(max-width:520px){
+  .aviator-menu-backdrop{
+    align-items:flex-start!important;
+    justify-content:flex-end!important;
+    padding:48px 10vw 12px 0!important;
+  }
+  .aviator-menu-panel{
+    width:90vw!important;
+    max-width:640px!important;
+    max-height:calc(100dvh - 60px)!important;
+    overflow-y:auto!important;
+  }
+}
+
+
+/* Video-reference public chat panel — full-screen mobile overlay with fixed composer. */
+.aviator-chat-overlay{
+  position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;
+  background:#151617;color:#f1f2f3;
+  animation:aviator-chat-open .18s ease-out both;
+}
+.aviator-chat-topbar{
+  position:relative;z-index:2;flex:0 0 54px;height:54px;margin:0 10px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 10px;border:1px solid #343639;border-radius:0 0 15px 15px;
+  background:#202224;box-shadow:0 5px 16px #0005;
+}
+.aviator-chat-info,.aviator-chat-close{
+  width:32px;height:32px;display:grid;place-items:center;
+  border:0;border-radius:50%;background:#303337;color:#aeb2b7;
+}
+.aviator-chat-info{font:700 19px Georgia,serif}
+.aviator-chat-close{font-size:26px;font-weight:300;line-height:1}
+.aviator-chat-online{font-size:13px;color:#aeb2b7}
+.aviator-chat-online strong{color:#48d47b;font-weight:800}
+.aviator-chat-messages{
+  flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  padding:8px 12px 14px;display:flex;flex-direction:column;gap:9px;
+  scrollbar-width:thin;scrollbar-color:#45484c transparent;
+}
+.aviator-chat-row{display:grid;grid-template-columns:34px minmax(0,1fr) 28px;gap:8px;align-items:center}
+.aviator-chat-avatar{
+  width:32px;height:32px;display:grid;place-items:center;border-radius:50%;
+  background:#d7dadd;color:#202326;font-size:18px;overflow:hidden;
+}
+.aviator-chat-bubble{
+  min-width:0;max-width:100%;padding:9px 10px;border-radius:0 13px 13px 13px;
+  background:#252729;color:#e5e6e7;overflow-wrap:anywhere;
+}
+.aviator-chat-row.is-mine .aviator-chat-bubble{background:#54224f}
+.aviator-chat-meta{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.aviator-chat-meta strong{font-size:11px;color:#7bdc85}
+.aviator-chat-meta time{font-size:10px;color:#777d82}
+.aviator-chat-bubble p{margin:0;white-space:pre-wrap;font-size:12px;line-height:1.4}
+.aviator-chat-like{
+  align-self:center;display:flex;flex-direction:column;align-items:center;gap:2px;
+  border:0;background:none;color:#555a5f;font-size:19px;padding:3px;
+}
+.aviator-chat-like.is-liked{color:#f15b72}
+.aviator-chat-like small{font-size:9px;color:#aeb2b7}
+.aviator-chat-composer{
+  flex:0 0 auto;margin:8px 10px 10px;padding:10px 12px 8px;
+  border:1px solid #393c40;border-radius:17px;background:#222426;
+  box-shadow:0 -5px 16px #0003;
+}
+.aviator-chat-composer textarea{
+  display:block;width:100%;min-height:38px;max-height:88px;resize:none;
+  border:0;outline:0;background:transparent;color:#f4f5f6;
+  font:12px/1.45 Manrope,Arial,sans-serif;
+}
+.aviator-chat-composer textarea::placeholder{color:#858a90}
+.aviator-chat-compose-bottom{display:flex;align-items:center;justify-content:flex-end;gap:12px}
+.aviator-chat-compose-bottom span{font-size:10px;color:#8e9399}
+.aviator-chat-compose-bottom button{
+  width:28px;height:28px;display:grid;place-items:center;border:0;
+  background:transparent;color:#7c838a;padding:2px;
+}
+.aviator-chat-compose-bottom button:disabled{opacity:.35}
+.aviator-chat-compose-bottom svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.aviator-chat-icon{
+  width:27px;height:30px;display:grid;place-items:center;padding:0;
+  border:0;background:transparent;color:#b9bdc2;cursor:pointer;
+}
+.aviator-chat-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@keyframes aviator-chat-open{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:520px){
+  .aviator-chat-topbar{flex-basis:52px;height:52px;margin:0 9px}
+  .aviator-chat-messages{padding:7px 10px 12px;gap:8px}
+  .aviator-chat-row{grid-template-columns:32px minmax(0,1fr) 26px;gap:7px}
+  .aviator-chat-avatar{width:30px;height:30px}
+  .aviator-chat-bubble{padding:8px 9px}
+  .aviator-chat-bubble p{font-size:12px}
+  .aviator-chat-composer{margin:7px 9px 9px;padding:9px 11px 7px}
+}
+@media(prefers-reduced-motion:reduce){.aviator-chat-overlay{animation:none}}
+
+/* Shared 68-image avatar gallery inside the Aviator game menu */
+.aviator-menu-avatar{width:48px;height:48px;flex:0 0 48px;overflow:hidden;border-radius:50%;display:grid;place-items:center;background:#26364b;border:2px solid #64748b;font-size:25px}.aviator-menu-avatar img{display:block;width:100%;height:100%;object-fit:cover}.aviator-avatar-picker{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;padding:18px 8px 8px;max-height:min(58svh,440px);overflow-y:auto;overscroll-behavior:contain}.aviator-avatar-picker button{aspect-ratio:1;min-width:0;padding:3px;overflow:hidden;border:2px solid #29364b;border-radius:50%;background:#151f31;cursor:pointer;transition:border-color .16s,transform .16s}.aviator-avatar-picker button img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}.aviator-avatar-picker button.selected{border-color:#3563eb;box-shadow:0 0 0 3px #3563eb33}.aviator-avatar-picker button:active{transform:scale(.96)}.aviator-avatar-picker button:focus-visible{outline:2px solid #64748b;outline-offset:3px}@media(min-width:480px){.aviator-avatar-picker{grid-template-columns:repeat(6,minmax(0,1fr));gap:13px}}@media(prefers-reduced-motion:reduce){.aviator-avatar-picker button{transition:none}}
+
+/* Aviator: disable page zoom gestures while retaining normal scrolling. */
+.aviator-page{touch-action:pan-x pan-y;overscroll-behavior-x:none;-webkit-text-size-adjust:100%}
+.aviator-page input,.aviator-page button{touch-action:manipulation}
+.auto-settings{display:flex;align-items:center;gap:clamp(8px,2vw,18px);min-height:46px;margin-top:9px;padding:7px 9px;border:1px solid #29364b;border-radius:9px;background:#0b111d;flex-wrap:nowrap;overflow:hidden}
+.auto-toggle{display:flex;align-items:center;gap:6px;min-width:0;color:#c6cfdb;font-size:clamp(9px,2.5vw,12px);white-space:nowrap}
+.auto-toggle input{width:17px;height:17px;flex:0 0 17px;margin:0;accent-color:#3563eb}
+.auto-cashout-value{width:54px;min-width:0;height:28px;padding:0 4px;border:1px solid #29364b;border-radius:6px;background:#111a29;color:#f5f7fc;text-align:center;font-size:11px;font-weight:800}
+.auto-cashout-clear{width:23px;height:26px;flex:0 0 23px;border:0;background:transparent;color:#8794a6;font-size:19px;line-height:1;padding:0}
+.auto-settings>small{min-width:0;margin-left:auto;color:#7f8da1;font-size:7px;line-height:1.25;text-align:right}
+@media(max-width:520px){.auto-settings{gap:7px;min-height:39px;margin-top:6px;padding:5px 6px}.auto-toggle{gap:4px;font-size:9px}.auto-toggle input{width:15px;height:15px;flex-basis:15px}.auto-cashout-value{width:44px;height:25px;font-size:10px}.auto-cashout-clear{width:18px;flex-basis:18px;font-size:17px}.auto-settings>small{display:none}}
+
+/* Compact pill switches to match the supplied Auto Bet reference. */
+.auto-toggle input[type="checkbox"]{-webkit-appearance:none;appearance:none;position:relative;width:36px;height:20px;flex:0 0 36px;margin:0;border:1px solid #343b45;border-radius:20px;background:#171b20;accent-color:transparent;cursor:pointer;transition:background .16s,border-color .16s}
+.auto-toggle input[type="checkbox"]:after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#69717b;transition:transform .16s,background .16s}
+.auto-toggle input[type="checkbox"]:checked{border-color:#2f9f42;background:#176b2a}
+.auto-toggle input[type="checkbox"]:checked:after{transform:translateX(16px);background:#d8ffe0}
+@media(max-width:520px){.auto-toggle input[type="checkbox"]{width:32px;height:18px;flex-basis:32px}.auto-toggle input[type="checkbox"]:after{width:12px;height:12px}.auto-toggle input[type="checkbox"]:checked:after{transform:translateX(14px)}}
+
+
+/* Owner reference: compact Auto Bet control grid — 2026-12-11 */
+.bet-slot .auto-settings{
+  display:grid!important;
+  grid-template-columns:minmax(0,.88fr) minmax(0,1.35fr);
+  align-items:center;
+  gap:8px 12px!important;
+  min-height:56px;
+  margin:10px 0 0!important;
+  padding:10px 11px!important;
+  border:1px solid #25292e!important;
+  border-radius:16px!important;
+  background:linear-gradient(180deg,#17191c 0%,#101214 100%)!important;
+  box-shadow:inset 0 1px 0 #ffffff08,0 5px 14px #0003!important;
+}
+.bet-slot .auto-toggle{
+  min-width:0;
+  display:flex!important;
+  align-items:center;
+  gap:8px!important;
+  color:#e1e3e6!important;
+  font-size:clamp(9px,2.7vw,12px)!important;
+  line-height:1.15;
+  white-space:nowrap;
+}
+.bet-slot .auto-toggle input[type="checkbox"]{
+  -webkit-appearance:none!important;
+  appearance:none!important;
+  position:relative;
+  display:block;
+  flex:0 0 36px!important;
+  width:36px!important;
+  height:21px!important;
+  margin:0!important;
+  padding:0!important;
+  border:1px solid #20252a!important;
+  border-radius:99px!important;
+  background:#0c0f12!important;
+  accent-color:transparent!important;
+  cursor:pointer;
+  transition:background .18s ease,border-color .18s ease;
+}
+.bet-slot .auto-toggle input[type="checkbox"]::after{
+  content:"";
+  position:absolute;
+  top:2px;
+  left:2px;
+  width:15px;
+  height:15px;
+  border-radius:50%;
+  background:#4b5158;
+  transition:transform .18s ease,background .18s ease;
+}
+.bet-slot .auto-toggle input[type="checkbox"]:checked{
+  border-color:#258d36!important;
+  background:#176b2a!important;
+}
+.bet-slot .auto-toggle input[type="checkbox"]:checked::after{
+  transform:translateX(15px);
+  background:#e4ffe9;
+}
+.bet-slot .auto-toggle input[type="checkbox"]:focus-visible,
+.bet-slot .auto-cashout-value:focus-visible,
+.bet-slot .auto-cashout-clear:focus-visible{
+  outline:2px solid #64748b;
+  outline-offset:2px;
+}
+.bet-slot .auto-toggle:nth-of-type(2){
+  display:grid!important;
+  grid-template-columns:auto 36px minmax(42px,1fr) 18px;
+  gap:6px!important;
+}
+.bet-slot .auto-cashout-value{
+  box-sizing:border-box;
+  width:100%!important;
+  min-width:0;
+  height:30px!important;
+  padding:0 7px!important;
+  border:1px solid #252a30!important;
+  border-radius:9px!important;
+  background:#0b0e11!important;
+  color:#f2f4f6!important;
+  font-size:11px!important;
+  font-weight:700;
+  text-align:center;
+  font-variant-numeric:tabular-nums;
+}
+.bet-slot .auto-cashout-clear{
+  display:grid;
+  place-items:center;
+  width:18px!important;
+  height:28px;
+  padding:0!important;
+  border:0!important;
+  border-radius:6px;
+  background:transparent!important;
+  color:#777f88!important;
+  font-size:19px!important;
+  line-height:1;
+  cursor:pointer;
+}
+.bet-slot .auto-cashout-clear:hover{color:#f1f4f7!important;background:#ffffff0b!important}
+.bet-slot .auto-settings>small{display:none!important}
+@media(max-width:390px){
+  .bet-slot .auto-settings{grid-template-columns:minmax(0,.82fr) minmax(0,1.25fr);gap:7px!important;padding:9px 8px!important}
+  .bet-slot .auto-toggle{gap:5px!important;font-size:9px!important}
+  .bet-slot .auto-toggle input[type="checkbox"]{flex-basis:31px!important;width:31px!important;height:19px!important}
+  .bet-slot .auto-toggle input[type="checkbox"]::after{width:13px;height:13px}
+  .bet-slot .auto-toggle input[type="checkbox"]:checked::after{transform:translateX(12px)}
+  .bet-slot .auto-toggle:nth-of-type(2){grid-template-columns:auto 31px minmax(36px,1fr) 16px;gap:4px!important}
+  .bet-slot .auto-cashout-value{height:28px!important;padding:0 3px!important;font-size:10px!important}
+  .bet-slot .auto-cashout-clear{width:16px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .bet-slot .auto-toggle input[type="checkbox"],
+  .bet-slot .auto-toggle input[type="checkbox"]::after{transition:none!important}
+}
+
+
+/* Android screenshot fix: keep Auto Cash Out label fully visible beside multiplier */
+.bet-slot .auto-settings{grid-template-columns:minmax(0,.88fr) minmax(0,1.35fr)!important;overflow:visible!important}
+.bet-slot .auto-toggle:nth-of-type(2){display:grid!important;grid-template-columns:32px minmax(0,1fr) 68px 18px!important;align-items:center;min-width:0;white-space:normal}
+.bet-slot .auto-toggle:nth-of-type(2) .auto-toggle-label{min-width:0;white-space:nowrap;overflow:visible}
+.bet-slot .auto-toggle:nth-of-type(2) .auto-cashout-value{width:100%!important;min-width:0}
+@media(max-width:390px){.bet-slot .auto-settings{grid-template-columns:minmax(0,.82fr) minmax(0,1.25fr)!important;gap:7px!important}.bet-slot .auto-toggle:nth-of-type(2){grid-template-columns:28px minmax(0,1fr) 54px 16px!important;gap:4px!important}.bet-slot .auto-toggle:nth-of-type(2) .auto-toggle-label{font-size:8px!important}}
+
+
+/* Recent round history: Aviator-style multiplier bands and newest-first motion */
+.aviator-recent{min-width:0}
+.aviator-history-list{direction:ltr;justify-content:flex-start;gap:clamp(7px,1.4vw,14px)}
+.history-chip{flex:0 0 auto;padding:4px 2px;border-radius:0;background:transparent;color:#38a9ed;font-size:clamp(10px,1.45vw,14px);font-weight:800;letter-spacing:.1px;animation:aviator-history-enter .24s cubic-bezier(.2,.75,.25,1) both}
+.history-chip.is-low{color:#39a9ed;background:transparent}
+.history-chip.is-medium{color:#b35be3;background:transparent}
+.history-chip.is-high{color:#ed54b6;background:transparent}
+.aviator-history-more{flex:0 0 34px;width:34px;height:30px;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:#aab5c7;font-size:15px;letter-spacing:3px;cursor:pointer}
+.aviator-history-more:active{background:#ffffff12}
+@keyframes aviator-history-enter{from{opacity:.25;transform:translateX(-14px)}to{opacity:1;transform:translateX(0)}}
+.aviator-round-history-backdrop{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-start;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 54px) 12px 18px;background:#000b;backdrop-filter:blur(5px);animation:aviator-history-fade .16s ease-out both}
+.aviator-round-history-panel{width:min(100%,560px);max-height:calc(100dvh - env(safe-area-inset-top,0px) - 76px);display:flex;flex-direction:column;overflow:hidden;border:1px solid #343a43;border-radius:18px;background:linear-gradient(180deg,#202327 0%,#111316 100%);box-shadow:0 18px 55px #0009;color:#f5f7fc}
+.aviator-round-history-panel>header{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:17px 18px;border-bottom:1px solid #ffffff12;background:#1c1f23}
+.aviator-round-history-panel>header>div{display:flex;flex-direction:column;gap:4px}
+.aviator-round-history-panel>header strong{font-size:13px;letter-spacing:1.5px}
+.aviator-round-history-panel>header small{font-size:10px;color:#929ba7}
+.aviator-round-history-panel>header button{width:34px;height:34px;border:0;border-radius:50%;background:#ffffff0d;color:#aeb7c2;font-size:24px;line-height:1}
+.aviator-round-history-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:14px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#444b55 transparent}
+.aviator-round-history-item{min-width:0;min-height:58px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;border:1px solid #ffffff0b;border-radius:11px;background:#0e1115}
+.aviator-round-history-item small{font-size:8px;color:#68717d;letter-spacing:.5px}
+.aviator-round-history-item strong{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+.aviator-round-history-item.is-low strong{color:#39a9ed}
+.aviator-round-history-item.is-medium strong{color:#b35be3}
+.aviator-round-history-item.is-high strong{color:#ed54b6}
+@keyframes aviator-history-fade{from{opacity:0}to{opacity:1}}
+@media(max-width:380px){.aviator-round-history-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:11px}.aviator-round-history-item{min-height:54px}.aviator-round-history-panel>header{padding:14px}}
+@media(prefers-reduced-motion:reduce){.history-chip,.aviator-round-history-backdrop{animation:none}}
+
+/* Round History popup — compact in-game reference */
+.aviator-main{position:relative}
+.aviator-round-history-backdrop{position:absolute!important;inset:0!important;z-index:18!important;display:block!important;padding:0 2px!important;background:transparent!important;backdrop-filter:none!important;animation:none!important}
+.aviator-round-history-panel{position:absolute!important;top:68px!important;left:0!important;right:0!important;width:auto!important;max-width:none!important;max-height:min(42vh,330px)!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;border:1px solid #303438!important;border-radius:10px!important;background:#191c1f!important;box-shadow:0 8px 24px #0008!important;color:#aeb2b6!important}
+.aviator-round-history-panel>header{height:42px!important;min-height:42px!important;flex:0 0 42px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;padding:0 14px 0 18px!important;border:0!important;background:transparent!important;color:#aeb2b6!important}
+.aviator-round-history-panel>header>span{font-size:14px!important;font-weight:400!important;letter-spacing:0!important;color:#aeb2b6!important}
+.aviator-round-history-panel>header button{width:30px!important;height:30px!important;display:grid!important;place-items:center!important;border:0!important;border-radius:50%!important;background:#303438!important;color:#aeb2b6!important;font-size:24px!important;line-height:1!important;cursor:pointer}
+.aviator-round-history-list{display:grid!important;grid-template-columns:repeat(8,minmax(0,1fr))!important;align-content:start!important;justify-items:start!important;column-gap:8px!important;row-gap:19px!important;padding:8px 18px 20px!important;overflow-y:auto!important;overscroll-behavior:contain!important;scrollbar-width:none!important}
+.aviator-round-history-list::-webkit-scrollbar{display:none}
+.aviator-round-history-list>span{white-space:nowrap!important;font-size:clamp(12px,2.9vw,17px)!important;font-weight:500!important;line-height:1.15!important;font-variant-numeric:tabular-nums!important}
+/* Match the Recent Results strip palette exactly */
+.aviator-round-history-list .is-low{color:#39a9ed!important}
+.aviator-round-history-list .is-medium{color:#b35be3!important}
+.aviator-round-history-list .is-high{color:#ed54b6!important}
+@media(max-width:420px){.aviator-round-history-panel{top:62px!important;max-height:40vh!important}.aviator-round-history-list{grid-template-columns:repeat(4,minmax(0,1fr))!important;column-gap:5px!important;row-gap:16px!important;padding:7px 14px 17px!important}.aviator-round-history-list>span{font-size:clamp(12px,3.4vw,16px)!important}}
+
+/* Server-authoritative Aviator status and required rule disclosure */
+.aviator-engine-status{margin:0 0 8px;padding:8px 11px;border:1px solid rgba(214,163,76,.35);border-radius:8px;background:rgba(151,103,34,.12);color:#F4C879;font-size:10px;font-weight:700;line-height:1.45}
+.stage-rule-disclosure{display:block;margin-top:5px;color:#F4C879;font-size:9px;font-weight:700;letter-spacing:.1px}
+
+
+/* Clearer independent bet-slot actions and phase guidance */
+.slot-action-hint {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  min-height: 12px;
+  color: #AAB5C7;
+  font-size: 9px;
+  line-height: 1.35;
+  text-align: center;
+}
+.slot-action:disabled {
+  cursor: not-allowed;
+  opacity: .58;
+  filter: saturate(.55);
+}
+.slot-top > span {
+  font-size: 9px;
+  letter-spacing: .35px;
+}
+
+
+/* Bet lifecycle: server-confirmation processing state */
+.slot-action.is-processing{cursor:wait;opacity:.82;filter:saturate(.75)}
+.slot-action.is-processing span{letter-spacing:.45px}
+
+/* Final Aviator action-state colors: keep lifecycle colors above legacy slot overrides. */
+.bet-slot .slot-action.action-cancel{
+  background:linear-gradient(180deg,#ef4655,#b92335)!important;
+  color:#fff!important;
+}
+.bet-slot .slot-action.action-cashout{
+  background:linear-gradient(180deg,#ffd34d,#f2a900)!important;
+  color:#241806!important;
+}
+.bet-slot .slot-action.action-bet{
+  background:linear-gradient(180deg,#1dbd78,#10945d)!important;
+  color:#fff!important;
+}
+
+.aviator-engine-status button{display:inline-flex;align-items:center;justify-content:center;margin:7px 0 0 8px;padding:5px 10px;border:1px solid #64748b;border-radius:6px;background:#151f31;color:#f5f7fc;font-size:9px;font-weight:800;cursor:pointer}
+
+/* Editable manual stake and Auto Cash Out target fields */
+.slot-amount-entry{min-width:0;display:flex;flex:1;flex-direction:column;align-items:center;gap:3px}
+.slot-amount-entry small{font-size:8px;color:#aab5c7;letter-spacing:.7px}
+.slot-amount-entry input{width:100%;max-width:104px;height:27px;padding:0 4px;border:1px solid #34445d;border-radius:6px;background:#111a29;color:#f5f7fc;text-align:center;font-size:15px;font-weight:800;outline:none}
+.slot-amount-entry input:focus,.auto-cashout-value:focus{border-color:#3563eb;box-shadow:0 0 0 2px #3563eb33}
+.slot-amount-entry input:disabled{opacity:.55}
+.auto-cashout-value{caret-color:#f5f7fc}
+
+
+/* Owner-requested action button border refinement — 2026-12-12 */
+/* Keep Bet's reference green outline; use a dark outline for Cancel and Cash Out only. */
+.bet-slot .slot-action.action-cancel,
+.bet-slot .slot-action.action-cashout{
+  border:1px solid #292b2e!important;
+}
+
+
+/* Exact supplied Bet-button reference: vivid solid green with pale-green outline. */
+.bet-slot .slot-action.action-bet{
+  background:#28a809!important;
+  border:1px solid #b9ff9c!important;
+  color:#fff!important;
+}
+
+
+/* During a flying round, show the normal Bet button face while keeping it non-interactive. */
+.bet-slot .slot-action.action-bet.round-bet-locked:disabled{
+  opacity:1!important;
+  filter:none!important;
+  cursor:not-allowed!important;
+}
+
+
+/* Exact owner-requested Aviator action colors and subtle in-round lock shade. */
+.bet-slot .slot-action.action-cancel{
+  background:#DB0F27!important;
+  border:1px solid #FF2400!important;
+  color:#fff!important;
+}
+.bet-slot .slot-action.action-cashout{
+  background:#FFBF00!important;
+  border:1px solid #FFD700!important;
+  color:#241806!important;
+}
+.bet-slot .slot-action.action-bet.round-bet-locked:disabled{
+  background-image:linear-gradient(rgba(0,0,0,.18),rgba(0,0,0,.18))!important;
+  opacity:1!important;
+  filter:none!important;
+  cursor:not-allowed!important;
+}
+
+
+/* Center the BET/AUTO selector within each card without stretching empty side space. */
+.bet-slot .slot-top{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
+  align-items:center!important;
+  column-gap:6px!important;
+}
+.bet-slot .slot-top .slot-tabs{
+  grid-column:2!important;
+  justify-self:center!important;
+  width:max-content!important;
+  max-width:100%!important;
+  min-width:0!important;
+}
+.bet-slot .slot-top .slot-tabs button{
+  min-width:68px!important;
+}
+.bet-slot .slot-top>span{
+  grid-column:3!important;
+  justify-self:end!important;
+  text-align:right!important;
+  min-width:0!important;
+}
+
+
+/* Remove the decorative slot-number labels from the Bet card headers. */
+.bet-slot .slot-top{
+  grid-template-columns:minmax(0,1fr)!important;
+}
+.bet-slot .slot-top>span{
+  display:none!important;
+}
+.bet-slot .slot-top .slot-tabs{
+  grid-column:1!important;
+  justify-self:center!important;
+}
+
+
+/* Owner reference: full-screen Game Limits modal with a top-down entrance. */
+.aviator-game-limits-backdrop{
+  position:fixed;inset:0;z-index:70;padding:0;display:block;
+  overflow:hidden;background:#1a1a1a;animation:aviator-menu-fade .16s ease-out both;
+}
+.aviator-menu-panel.aviator-game-limits-panel{
+  position:relative;width:100%;max-width:none;height:100dvh;min-height:100svh;
+  max-height:none;margin:0;padding:0;overflow-x:hidden;overflow-y:auto;
+  border:0;border-radius:0;background:#1a1a1a;color:#f5f5f5;
+  box-shadow:none;overscroll-behavior:contain;
+  animation:aviator-game-limits-drop .38s cubic-bezier(.2,.75,.25,1) both;
+}
+.aviator-game-limits-header{
+  height:clamp(78px,18.5vh,164px);width:100%;padding:0 clamp(18px,2.5vw,38px);
+  display:flex;align-items:center;justify-content:space-between;
+  background:#292b2e;border-bottom:1px solid #36383b;
+}
+.aviator-game-limits-header h2{
+  margin:0;color:#f7f7f7;font:400 clamp(27px,4.8vw,72px)/1.1 Arial,sans-serif;
+  letter-spacing:.01em;
+}
+.aviator-game-limits-header button{
+  flex:0 0 auto;width:clamp(36px,5vw,64px);height:clamp(36px,5vw,64px);
+  padding:0;border:0;background:transparent;color:#9da6ad;
+  font:700 clamp(40px,5.5vw,76px)/.8 Arial,sans-serif;cursor:pointer;
+}
+.aviator-game-limits-rows{
+  width:92%;margin:clamp(54px,15.5vh,138px) auto 32px;
+  overflow:hidden;border:3px solid #36383b;border-radius:clamp(18px,2.2vw,34px);
+  background:#1a1a1a;
+}
+.aviator-game-limits-row{
+  min-height:clamp(76px,17.5vh,154px);padding:12px clamp(14px,3vw,46px);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  border-bottom:3px solid #36383b;
+}
+.aviator-game-limits-row:last-child{border-bottom:0}
+.aviator-game-limits-row>span{
+  min-width:0;color:#f5f5f5;font:400 clamp(16px,3.9vw,60px)/1.2 Arial,sans-serif;
+  white-space:nowrap;
+}
+.aviator-game-limits-row>strong{
+  flex:0 0 auto;min-width:clamp(112px,14.5vw,220px);padding:10px clamp(13px,2.4vw,36px);
+  display:inline-flex;align-items:center;justify-content:center;
+  border:3px solid #4b970d;border-radius:999px;background:#103900;
+  color:#f5f7f2;font:400 clamp(17px,3.8vw,58px)/1.15 Arial,sans-serif;
+  white-space:nowrap;
+}
+@keyframes aviator-game-limits-drop{
+  from{opacity:.82;transform:translateY(-100%)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:600px){
+  .aviator-game-limits-header{height:78px;padding:0 16px}
+  .aviator-game-limits-header h2{font-size:27px}
+  .aviator-game-limits-header button{width:36px;height:36px;font-size:43px}
+  .aviator-game-limits-rows{width:94%;margin-top:clamp(58px,12vh,100px);border-width:2px;border-radius:20px}
+  .aviator-game-limits-row{min-height:84px;padding:10px 10px;gap:7px;border-bottom-width:2px}
+  .aviator-game-limits-row>span{font-size:clamp(13px,4vw,17px);white-space:normal;line-height:1.25}
+  .aviator-game-limits-row>strong{min-width:102px;padding:9px 9px;border-width:2px;font-size:clamp(14px,4vw,18px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .aviator-menu-panel.aviator-game-limits-panel{animation:none!important}
+}
+
+
+/* Game Limits modal: match the supplied casino.guru reference (compact overlay card, not a full-screen page). */
+.aviator-menu-backdrop.aviator-game-limits-backdrop{
+  position:fixed;inset:0;z-index:70;padding:clamp(90px,11.3vh,122px) 16px 24px;
+  display:flex;justify-content:center;align-items:flex-start;overflow-y:auto;
+  background:rgba(0,0,0,.78);animation:aviator-menu-fade .16s ease-out both;
+}
+.aviator-menu-panel.aviator-game-limits-panel{
+  position:relative;flex:0 0 auto;width:100%;max-width:680px;height:auto;min-height:0;
+  max-height:calc(100dvh - 140px);margin:0;padding:0;overflow-x:hidden;overflow-y:auto;
+  border:0;border-radius:12px;background:#1a1a1a;color:#f5f5f5;box-shadow:0 8px 28px #0008;
+  overscroll-behavior:contain;animation:aviator-game-limits-drop .32s cubic-bezier(.2,.75,.25,1) both;
+}
+.aviator-game-limits-header{
+  height:70px;min-height:70px;width:100%;padding:0 20px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:#292b2e;border-bottom:1px solid #36383b;
+}
+.aviator-game-limits-header h2{
+  margin:0;color:#f7f7f7;font:400 30px/1.1 Arial,sans-serif;letter-spacing:0;
+}
+.aviator-game-limits-header button{
+  flex:0 0 auto;width:34px;height:34px;padding:0;border:0;background:transparent;
+  color:#929ba2;font:700 42px/.8 Arial,sans-serif;cursor:pointer;
+}
+.aviator-game-limits-rows{
+  width:calc(100% - 64px);margin:60px 32px 58px;overflow:hidden;
+  border:2px solid #36383b;border-radius:17px;background:#1a1a1a;
+}
+.aviator-game-limits-row{
+  min-height:66px;padding:7px 10px 7px 20px;display:flex;align-items:center;
+  justify-content:space-between;gap:8px;border-bottom:2px solid #36383b;
+}
+.aviator-game-limits-row:last-child{border-bottom:0}
+.aviator-game-limits-row>span{
+  min-width:0;flex:1;color:#f5f5f5;font:400 clamp(17px,3.85vw,28px)/1.2 Arial,sans-serif;
+  white-space:nowrap;
+}
+.aviator-game-limits-row>strong{
+  flex:0 0 auto;min-width:95px;padding:7px 13px;display:inline-flex;align-items:center;
+  justify-content:center;border:2px solid #4b970d;border-radius:999px;background:#103900;
+  color:#f5f7f2;font:400 clamp(17px,3.75vw,27px)/1.15 Arial,sans-serif;white-space:nowrap;
+}
+@keyframes aviator-game-limits-drop{
+  from{opacity:.75;transform:translateY(-32px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:520px){
+  .aviator-menu-backdrop.aviator-game-limits-backdrop{padding:clamp(82px,10.5vh,112px) 12px 20px}
+  .aviator-menu-panel.aviator-game-limits-panel{width:100%;max-width:none;max-height:calc(100dvh - 110px);border-radius:11px}
+  .aviator-game-limits-header{height:64px;min-height:64px;padding:0 16px}
+  .aviator-game-limits-header h2{font-size:26px}
+  .aviator-game-limits-header button{font-size:38px}
+  .aviator-game-limits-rows{width:calc(100% - 48px);margin:48px 24px 48px;border-radius:15px}
+  .aviator-game-limits-row{min-height:60px;padding:6px 8px 6px 12px;gap:5px}
+  .aviator-game-limits-row>span{font-size:clamp(14px,3.7vw,18px);white-space:nowrap}
+  .aviator-game-limits-row>strong{min-width:84px;padding:6px 8px;font-size:clamp(14px,3.7vw,18px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .aviator-menu-panel.aviator-game-limits-panel{animation:none!important}
+}
+
+
+/* Standalone Game Rules modal — visual treatment reproduced from the owner's reference video. */
+.aviator-game-rules-backdrop{
+  position:fixed;inset:0;z-index:90;padding:clamp(8px,2.5vh,22px) 10px;
+  display:flex;align-items:flex-start;justify-content:center;
+  overflow:hidden;background:rgba(0,0,0,.72);
+  animation:aviator-menu-fade .16s ease-out both;
+}
+.aviator-game-rules-panel{
+  position:relative;width:min(100%,820px);height:100%;max-height:100%;
+  display:flex;flex-direction:column;overflow:hidden;
+  border:1px solid #303236;border-radius:12px;background:#1a1a1a;
+  color:#e8e8e8;box-shadow:0 12px 36px #0009;
+  animation:aviator-game-rules-drop .28s cubic-bezier(.2,.75,.25,1) both;
+}
+.aviator-game-rules-header{
+  position:relative;z-index:2;flex:0 0 54px;min-height:54px;
+  padding:0 16px;display:flex;align-items:center;justify-content:space-between;
+  background:#292b2e;border-bottom:1px solid #3a3c40;
+}
+.aviator-game-rules-header h2{
+  margin:0;color:#f3f3f3;font:400 22px/1.2 Arial,sans-serif;letter-spacing:.01em;
+}
+.aviator-game-rules-header button{
+  width:30px;height:30px;padding:0;border:0;background:transparent;
+  color:#929ba2;font:700 36px/.8 Arial,sans-serif;cursor:pointer;
+}
+.aviator-game-rules-content{
+  flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  padding:24px 24px 38px;background:#1a1a1a;
+  scrollbar-width:thin;scrollbar-color:#555 #1a1a1a;
+  font-family:Arial,sans-serif;
+}
+.aviator-game-rules-content p{
+  margin:0;color:#dedede;font-size:clamp(15px,2.35vw,21px);
+  font-weight:400;line-height:1.62;
+}
+.aviator-game-rules-intro{margin-bottom:24px!important}
+.aviator-game-rules-link{
+  margin:0 0 42px!important;color:#d51d2e!important;
+}
+.aviator-game-rules-content h3{
+  margin:0 0 24px;color:#f1f1f1;font:400 22px/1.25 Arial,sans-serif;
+}
+.aviator-game-rules-content h4{
+  margin:36px 0 18px;color:#f0f0f0;font:400 20px/1.3 Arial,sans-serif;
+}
+.aviator-game-rules-lead{padding:0 0 28px 12px}
+.aviator-game-rules-step{margin:0 0 34px}
+.aviator-game-rules-step>strong{
+  display:block;margin:0 0 18px;color:#f5f5f5;
+  font:700 34px/1 Arial,sans-serif;
+}
+.aviator-game-rules-step-visual{
+  min-height:180px;margin:0 0 14px;border:2px solid #444;
+  border-radius:24px;background:#151515;display:flex;align-items:center;
+  justify-content:center;overflow:hidden;
+}
+.aviator-game-rules-bet-visual{
+  flex-direction:column;gap:8px;color:#f4f4f4;
+  background:radial-gradient(ellipse at center,#202020 0,#121212 72%);
+}
+.aviator-game-rules-bet-visual span{
+  color:#eee;font-size:24px;
+}
+.aviator-game-rules-bet-visual b{
+  padding:12px 36px;border:2px solid #8eea76;border-radius:16px;
+  background:#16a900;color:#fff;font-size:29px;font-weight:400;
+}
+.aviator-game-rules-flight-visual{
+  color:#fff;font-size:clamp(58px,12vw,100px);font-weight:700;
+  background:repeating-conic-gradient(from 0deg at 80% 30%,#151515 0deg 9deg,#080808 10deg 18deg);
+  box-shadow:inset -100px -5px 0 -90px #e0002b;
+}
+.aviator-game-rules-cashout-visual{
+  justify-content:flex-start;padding-left:20%;
+  background:linear-gradient(155deg,#101010 45%,#17320d 46%,#17320d 68%,#460d18 69%);
+}
+.aviator-game-rules-cashout-visual b{
+  padding:10px 18px;border:2px solid #7bdc31;border-radius:10px;
+  background:#050505;color:#9cf24c;font-size:25px;
+}
+.aviator-game-rules-step>p{
+  display:flex;align-items:flex-start;gap:7px;
+  color:#f2f2f2;font-weight:700;line-height:1.45;
+}
+.aviator-game-rules-step>p b{color:#f0193a}
+.aviator-game-rules-closing{margin:28px 0 48px!important}
+.aviator-game-rules-section{margin-top:0}
+.aviator-game-rules-item{
+  display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:8px;
+  margin:0 0 13px!important;padding-left:12px;
+}
+.aviator-game-rules-item>span:first-child{
+  color:#ed1740;font:700 34px/.9 Arial,sans-serif;
+  transform:scaleX(.8);transform-origin:left top;
+}
+.aviator-game-rules-item>span:last-child{min-width:0}
+.aviator-game-rules-section+.aviator-game-rules-section{margin-top:28px}
+@keyframes aviator-game-rules-drop{
+  from{opacity:.8;transform:translateY(-26px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:520px){
+  .aviator-game-rules-backdrop{padding:8px 8px 12px}
+  .aviator-game-rules-panel{width:100%;border-radius:9px}
+  .aviator-game-rules-header{flex-basis:48px;min-height:48px;padding:0 13px}
+  .aviator-game-rules-header h2{font-size:19px}
+  .aviator-game-rules-header button{font-size:33px}
+  .aviator-game-rules-content{padding:20px 16px 32px}
+  .aviator-game-rules-content p{font-size:16px;line-height:1.58}
+  .aviator-game-rules-content h3{font-size:20px}
+  .aviator-game-rules-content h4{font-size:19px}
+  .aviator-game-rules-step>strong{font-size:31px}
+  .aviator-game-rules-step-visual{min-height:165px;border-radius:21px}
+  .aviator-game-rules-item{grid-template-columns:22px minmax(0,1fr);gap:7px;padding-left:8px}
+  .aviator-game-rules-item>span:first-child{font-size:31px}
+}
+@media(prefers-reduced-motion:reduce){
+  .aviator-game-rules-panel{animation:none!important}
+}
+
+
+/* Standalone orange How To Play card matching the owner's Android reference. */
+.aviator-how-to-play-backdrop{
+  position:fixed;inset:0;z-index:95;padding:clamp(12px,3vh,28px) 14px;
+  display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;
+  background:rgba(0,0,0,.78);animation:aviator-menu-fade .16s ease-out both;
+}
+.aviator-how-to-play-card{
+  position:relative;width:min(100%,720px);margin:0;overflow:visible;
+  border-radius:14px;background:#ffad1d;color:#70430d;
+  box-shadow:0 10px 30px #0008;
+  animation:aviator-game-rules-drop .28s cubic-bezier(.2,.75,.25,1) both;
+}
+.aviator-how-to-play-notch{
+  position:absolute;z-index:2;top:-15px;left:50%;transform:translateX(-50%);
+  width:90px;height:26px;display:flex;align-items:center;justify-content:center;
+  border-radius:0 0 9px 9px;background:#160d24;color:#aeb0bd;
+  font-size:18px;line-height:1;
+}
+.aviator-how-to-play-header{
+  min-height:70px;padding:0 20px;display:flex;align-items:center;
+  justify-content:space-between;background:#efa00a;border-bottom:2px solid #b97908;
+  border-radius:14px 14px 0 0;
+}
+.aviator-how-to-play-header h2{
+  margin:0;color:#89520b;font:400 clamp(23px,4vw,32px)/1.2 Arial,sans-serif;
+}
+.aviator-how-to-play-header button{
+  width:34px;height:38px;padding:0;border:0;background:transparent;
+  color:#80500d;font:700 38px/.8 Arial,sans-serif;cursor:pointer;
+}
+.aviator-how-to-play-steps{
+  padding:clamp(24px,5vw,48px) clamp(18px,4.5vw,34px) 28px;
+  display:flex;flex-direction:column;gap:clamp(24px,4vw,34px);
+  background:#ffb32a;
+}
+.aviator-how-to-play-step{
+  display:grid;grid-template-columns:42px 80px minmax(0,1fr);
+  align-items:center;column-gap:12px;min-height:82px;
+}
+.aviator-how-to-play-number{
+  color:#74440a;font:700 clamp(27px,4vw,36px)/1 Arial,sans-serif;
+  text-align:center;
+}
+.aviator-how-to-play-icon{
+  width:80px;height:80px;display:flex;align-items:center;justify-content:center;
+  border-radius:50%;background:#ed0644;
+}
+.aviator-how-to-play-icon svg{width:72px;height:72px;display:block}
+.aviator-how-to-play-step p{
+  margin:0;color:#71440f;font:400 clamp(17px,3.6vw,28px)/1.45 Arial,sans-serif;
+}
+.aviator-how-to-play-detailed{
+  width:100%;min-height:76px;padding:16px;border:0;border-top:1px solid #d28a0c;
+  border-radius:0 0 14px 14px;background:#f0a000;color:#71450e;
+  font:400 clamp(19px,3.7vw,27px)/1.2 Arial,sans-serif;cursor:pointer;
+  text-align:center;text-transform:none;
+}
+.aviator-how-to-play-detailed:active{background:#e89500}
+@media(max-width:520px){
+  .aviator-how-to-play-backdrop{padding:16px 14px 20px}
+  .aviator-how-to-play-card{width:100%;border-radius:12px}
+  .aviator-how-to-play-header{min-height:70px;padding:0 18px;border-radius:12px 12px 0 0}
+  .aviator-how-to-play-header h2{font-size:clamp(22px,5.2vw,27px)}
+  .aviator-how-to-play-steps{padding:clamp(28px,6vw,42px) 18px 24px;gap:28px}
+  .aviator-how-to-play-step{grid-template-columns:40px 78px minmax(0,1fr);column-gap:10px;min-height:78px}
+  .aviator-how-to-play-number{font-size:30px}
+  .aviator-how-to-play-icon{width:78px;height:78px}
+  .aviator-how-to-play-icon svg{width:70px;height:70px}
+  .aviator-how-to-play-step p{font-size:clamp(16px,4.25vw,20px);line-height:1.48}
+  .aviator-how-to-play-detailed{min-height:76px;font-size:22px}
+}
+@media(max-width:360px){
+  .aviator-how-to-play-steps{padding-left:12px;padding-right:12px}
+  .aviator-how-to-play-step{grid-template-columns:34px 66px minmax(0,1fr);column-gap:8px}
+  .aviator-how-to-play-icon{width:66px;height:66px}
+  .aviator-how-to-play-icon svg{width:60px;height:60px}
+  .aviator-how-to-play-step p{font-size:15px}
+}
+
+
+/* Final pixel-scale correction from the owner's 709px Android reference screenshot. */
+.aviator-how-to-play-backdrop{
+  position:fixed!important;inset:0!important;z-index:9999!important;
+  padding:8px 8px 12px!important;display:flex!important;
+  align-items:flex-start!important;justify-content:center!important;
+  overflow-y:auto!important;background:rgba(0,0,0,.78)!important;
+}
+.aviator-how-to-play-card{
+  width:100%!important;max-width:720px!important;margin:0!important;
+  border-radius:8px!important;background:#F5A623!important;
+  overflow:visible!important;
+  animation:aviator-how-to-play-drop .42s cubic-bezier(.2,.75,.25,1) both!important;
+}
+.aviator-how-to-play-notch{
+  top:-8px!important;width:52px!important;height:14px!important;
+  border-radius:0 0 5px 5px!important;background:#17111f!important;
+  color:#b9bac2!important;font-size:11px!important;
+}
+.aviator-how-to-play-header{
+  min-height:39px!important;height:39px!important;padding:0 10px!important;
+  background:#E59409!important;border-bottom:1px solid #B87908!important;
+  border-radius:8px 8px 0 0!important;
+}
+.aviator-how-to-play-header h2{
+  margin:0!important;color:#A35C00!important;
+  font:400 18px/1 Arial,sans-serif!important;
+}
+.aviator-how-to-play-header button{
+  width:24px!important;height:28px!important;padding:0!important;
+  color:#80500d!important;font:700 28px/.8 Arial,sans-serif!important;
+}
+.aviator-how-to-play-steps{
+  padding:34px 18px 20px!important;gap:20px!important;
+  background:#F5A623!important;
+}
+.aviator-how-to-play-step{
+  grid-template-columns:24px 44px minmax(0,1fr)!important;
+  column-gap:12px!important;min-height:64px!important;
+}
+.aviator-how-to-play-number{
+  color:#74440A!important;font:700 20px/1 Arial,sans-serif!important;
+  text-align:center!important;
+}
+.aviator-how-to-play-icon{
+  width:44px!important;height:44px!important;
+  background:#E8063A!important;border-radius:50%!important;
+}
+.aviator-how-to-play-icon svg{
+  width:42px!important;height:42px!important;display:block!important;
+}
+.aviator-how-to-play-step p{
+  margin:0!important;color:#70430D!important;
+  font:400 16px/1.45 Arial,sans-serif!important;
+}
+.aviator-how-to-play-detailed{
+  width:100%!important;min-height:51px!important;height:51px!important;
+  padding:0 12px!important;border:0!important;border-top:1px solid #D18A0A!important;
+  border-radius:0 0 8px 8px!important;background:#E59407!important;
+  color:#713900!important;font:400 16px/1 Arial,sans-serif!important;
+  text-align:center!important;text-transform:none!important;
+}
+@keyframes aviator-how-to-play-drop{
+  from{opacity:.85;transform:translateY(-110vh)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(min-width:600px){
+  .aviator-how-to-play-header{min-height:58px!important;height:58px!important;padding:0 18px!important}
+  .aviator-how-to-play-header h2{font-size:26px!important}
+  .aviator-how-to-play-steps{padding:40px 28px 26px!important;gap:24px!important}
+  .aviator-how-to-play-step{grid-template-columns:36px 64px minmax(0,1fr)!important;column-gap:16px!important;min-height:82px!important}
+  .aviator-how-to-play-number{font-size:29px!important}
+  .aviator-how-to-play-icon{width:64px!important;height:64px!important}
+  .aviator-how-to-play-icon svg{width:60px!important;height:60px!important}
+  .aviator-how-to-play-step p{font-size:22px!important}
+  .aviator-how-to-play-detailed{height:64px!important;min-height:64px!important;font-size:21px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .aviator-how-to-play-card{animation:none!important}
+}
+
+
+/* 2026-12-13 owner reference match: amount stepper uses the clean Spribe-style pill. */
+.bet-slot .slot-amount{
+  height:56px!important;
+  min-height:56px!important;
+  padding:0 9px!important;
+  gap:0!important;
+  border:0!important;
+  border-radius:30px!important;
+  background:#111315!important;
+  box-shadow:none!important;
+}
+.bet-slot .slot-amount>button{
+  flex:0 0 34px!important;
+  width:34px!important;
+  height:34px!important;
+  min-width:34px!important;
+  padding:0!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  border:0!important;
+  border-radius:50%!important;
+  background:#303236!important;
+  color:#c9cacc!important;
+  box-shadow:none!important;
+  font-size:23px!important;
+  line-height:1!important;
+}
+.bet-slot .slot-amount-entry{
+  min-width:0!important;
+  flex:1 1 auto!important;
+  height:100%!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:0!important;
+}
+.bet-slot .slot-amount-entry small{display:none!important}
+.bet-slot .slot-amount-entry input{
+  width:100%!important;
+  max-width:none!important;
+  height:100%!important;
+  min-width:0!important;
+  padding:0 3px!important;
+  border:0!important;
+  border-radius:0!important;
+  outline:0!important;
+  background:transparent!important;
+  color:#f0f0f0!important;
+  box-shadow:none!important;
+  text-align:center!important;
+  font-size:21px!important;
+  font-weight:700!important;
+  line-height:1!important;
+}
+.bet-slot .slot-amount-entry input:focus{
+  border:0!important;
+  outline:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+@media(max-width:520px){
+  .bet-slot .slot-amount{height:56px!important;min-height:56px!important}
+  .bet-slot .slot-amount>button{flex-basis:34px!important;width:34px!important;height:34px!important;min-width:34px!important}
+  .bet-slot .slot-amount-entry input{font-size:21px!important}
+}
+
+
+/* 2026-12-13: compact amount column and balanced Bet button alignment (mobile). */
+@media(max-width:520px){
+  .bet-slot .slot-controls{
+    display:grid!important;
+    grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)!important;
+    align-items:stretch!important;
+    gap:8px!important;
+  }
+  .bet-slot .slot-controls-left{
+    min-width:0!important;
+    width:100%!important;
+  }
+  .bet-slot .slot-amount{
+    width:100%!important;
+    height:56px!important;
+    min-height:56px!important;
+    padding:0 7px!important;
+    box-sizing:border-box!important;
+  }
+  .bet-slot .slot-amount>button{
+    flex:0 0 30px!important;
+    width:30px!important;
+    height:30px!important;
+    min-width:30px!important;
+  }
+  .bet-slot .slot-amount-entry input{
+    font-size:18px!important;
+  }
+  .bet-slot .slot-presets{
+    width:100%!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:5px!important;
+    margin:7px 0 0!important;
+  }
+  .bet-slot .slot-presets button{
+    width:100%!important;
+    min-width:0!important;
+    height:26px!important;
+    box-sizing:border-box!important;
+  }
+  .bet-slot .slot-action{
+    width:100%!important;
+    min-width:0!important;
+    min-height:0!important;
+    height:100%!important;
+    max-height:none!important;
+    align-self:stretch!important;
+    box-sizing:border-box!important;
+  }
+}
+
+
+/* Final compact reference match: slim bet card, smaller action button, balanced columns. */
+@media(max-width:520px){
+  .bet-slot{
+    padding:10px!important;
+    border-radius:22px!important;
+  }
+  .bet-slot .slot-top{
+    margin:0 0 8px!important;
+  }
+  .bet-slot .slot-controls{
+    display:grid!important;
+    grid-template-columns:minmax(0,.78fr) minmax(0,1fr)!important;
+    align-items:center!important;
+    gap:8px!important;
+  }
+  .bet-slot .slot-controls-left{
+    min-width:0!important;
+    width:100%!important;
+    height:auto!important;
+    align-self:center!important;
+  }
+  .bet-slot .slot-amount{
+    width:100%!important;
+    height:46px!important;
+    min-height:46px!important;
+    padding:0 6px!important;
+    gap:3px!important;
+    box-sizing:border-box!important;
+  }
+  .bet-slot .slot-amount>button{
+    flex:0 0 28px!important;
+    width:28px!important;
+    height:28px!important;
+    min-width:28px!important;
+    font-size:19px!important;
+  }
+  .bet-slot .slot-amount-entry input{
+    font-size:17px!important;
+  }
+  .bet-slot .slot-presets{
+    width:100%!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:5px!important;
+    margin:6px 0 0!important;
+  }
+  .bet-slot .slot-presets button{
+    width:100%!important;
+    height:29px!important;
+    min-height:29px!important;
+    padding:0 3px!important;
+    font-size:11px!important;
+    box-sizing:border-box!important;
+  }
+  .bet-slot .slot-action{
+    width:100%!important;
+    height:110px!important;
+    min-height:110px!important;
+    max-height:110px!important;
+    flex:none!important;
+    align-self:center!important;
+    padding:5px!important;
+    border-radius:20px!important;
+    font-size:19px!important;
+    box-sizing:border-box!important;
+  }
+  .bet-slot .slot-action small{
+    font-size:14px!important;
+  }
+}
+
+
+/* Exact compact Spribe-style mobile proportions from owner's reference screenshot. */
+@media(max-width:520px){
+  .bet-slot{
+    padding:9px!important;
+    border-radius:22px!important;
+  }
+  .bet-slot .slot-top{margin:0 0 7px!important}
+  .bet-slot .slot-controls{
+    display:grid!important;
+    grid-template-columns:minmax(0,.78fr) minmax(0,1fr)!important;
+    align-items:center!important;
+    gap:7px!important;
+  }
+  .bet-slot .slot-controls-left{
+    width:100%!important;min-width:0!important;
+    height:auto!important;align-self:center!important;
+  }
+  .bet-slot .slot-amount{
+    width:100%!important;height:30px!important;min-height:30px!important;
+    padding:0 5px!important;gap:3px!important;box-sizing:border-box!important;
+  }
+  .bet-slot .slot-amount>button{
+    flex:0 0 22px!important;width:22px!important;height:22px!important;
+    min-width:22px!important;font-size:15px!important;
+  }
+  .bet-slot .slot-amount-entry input{font-size:15px!important}
+  .bet-slot .slot-presets{
+    width:100%!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:4px!important;margin:5px 0 0!important;
+  }
+  .bet-slot .slot-presets button{
+    width:100%!important;height:23px!important;min-height:23px!important;
+    padding:0 3px!important;font-size:10px!important;box-sizing:border-box!important;
+  }
+  .bet-slot .slot-action{
+    width:100%!important;height:88px!important;min-height:88px!important;
+    max-height:88px!important;flex:none!important;align-self:center!important;
+    padding:4px!important;border-radius:18px!important;font-size:18px!important;
+    box-sizing:border-box!important;
+  }
+  .bet-slot .slot-action small{font-size:13px!important}
+}
+
+/* Owner reference: wide horizontal success notification banner — 2026-12-14 */
+.aviator-toast{
+  position:fixed;z-index:80;top:calc(env(safe-area-inset-top,0px) + 76px);
+  left:50%;transform:translateX(-50%);
+  width:min( min(920px, calc(100vw - 32px)), 920px);
+  max-width:calc(100vw - 24px);min-height:76px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:12px 18px 12px 22px;
+  border:1px solid #36a66e;border-radius:999px;
+  background:linear-gradient(105deg,rgba(10,54,35,.97),rgba(16,72,43,.94));
+  color:#e4fff0;font-size:clamp(12px,1.8vw,17px);font-weight:700;
+  line-height:1.45;text-align:left;
+  box-shadow:0 10px 34px #0009,0 0 18px #1fbd7040,inset 0 1px 0 #ffffff18;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  animation:aviator-toast-enter .24s ease-out both;
+}
+.aviator-toast-message{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+.aviator-toast-message>i{
+  width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;
+  border-radius:50%;background:#2b8a53;color:#eafff1;font-size:17px;font-style:normal;
+  box-shadow:0 0 0 1px #78e5a04d;
+}
+.aviator-toast-message>span{min-width:0;overflow-wrap:anywhere}
+.aviator-toast-payout{
+  flex:0 0 auto;min-width:126px;max-width:42%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:2px;padding:8px 18px;
+  border:1px solid #8be26d88;border-radius:999px;
+  background:linear-gradient(135deg,#5a9c36,#397d2e);color:#fff;
+  box-shadow:inset 0 1px 0 #ffffff38,0 3px 12px #0003;
+}
+.aviator-toast-payout small{font-size:9px;letter-spacing:1.5px;font-weight:900;opacity:.85}
+.aviator-toast-payout strong{font-size:clamp(16px,2.2vw,23px);line-height:1.1;overflow-wrap:anywhere}
+@keyframes aviator-toast-enter{from{opacity:0;transform:translate(-50%,-10px) scale(.98)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+@media(max-width:520px){
+ .aviator-toast{top:calc(env(safe-area-inset-top,0px) + 62px);width:calc(100vw - 24px);min-height:62px;
+  padding:9px 11px 9px 13px;gap:8px;border-radius:24px;font-size:11px}
+ .aviator-toast-message{gap:8px}
+ .aviator-toast-message>i{width:24px;height:24px;flex-basis:24px;font-size:14px}
+ .aviator-toast-payout{min-width:84px;max-width:38%;padding:7px 10px;gap:2px}
+ .aviator-toast-payout small{font-size:7px;letter-spacing:1px}
+ .aviator-toast-payout strong{font-size:14px}
+}
+@media(max-width:360px){
+ .aviator-toast{width:calc(100vw - 16px);padding:8px 9px;font-size:10px;gap:6px}
+ .aviator-toast-message{gap:6px}
+ .aviator-toast-payout{min-width:74px;padding:6px 8px}
+ .aviator-toast-payout strong{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.aviator-toast{animation:none}}
+
+/* Exact reference-style Aviator cash-out notification pill — 2026-12-14 */
+.aviator-toast{
+ position:fixed;z-index:80;top:calc(env(safe-area-inset-top,0px) + 76px);
+ left:50%;transform:translateX(-50%);width:calc(100vw - 48px);max-width:1120px;
+ min-height:150px;display:flex;align-items:center;gap:18px;
+ padding:16px 18px 16px 24px;overflow:hidden;
+ border:3px solid #238b4d;border-radius:999px;
+ background:linear-gradient(105deg,rgba(8,45,27,.97),rgba(16,56,28,.95) 68%,rgba(12,48,27,.97));
+ color:#f4fff7;box-shadow:0 10px 32px #0008,0 0 18px #2fc36a35,inset 0 1px 0 #ffffff16;
+ backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+ animation:aviator-toast-enter .22s ease-out both;
+}
+.aviator-toast-brand{
+ position:absolute;left:9px;top:50%;transform:translateY(-50%) rotate(-8deg);
+ color:#ef304b;opacity:.11;font:italic 900 48px Georgia,serif;pointer-events:none;white-space:nowrap;
+}
+.aviator-toast-message{
+ position:relative;z-index:1;display:flex;align-items:center;gap:15px;
+ flex:1;min-width:0;padding-left:2px;
+}
+.aviator-toast-message>i{
+ width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;
+ border-radius:50%;background:linear-gradient(145deg,#42a968,#247a45);
+ color:#fff;font-size:29px;font-style:normal;font-weight:900;
+ box-shadow:0 0 0 1px #8af0ac55,inset 0 1px 0 #ffffff44;
+}
+.aviator-toast-copy{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
+.aviator-toast-copy strong{font-size:clamp(15px,2vw,25px);font-weight:650;line-height:1.2;overflow-wrap:anywhere}
+.aviator-toast-copy b{font-size:clamp(23px,3vw,34px);line-height:1.1;font-weight:850}
+.aviator-toast-win{
+ position:relative;isolation:isolate;flex:0 0 34%;min-width:180px;max-width:350px;
+ min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+ padding:10px 22px;border-radius:999px;
+ background:linear-gradient(115deg,#5e9c36,#4a862d 55%,#3d792b);
+ color:#fff;box-shadow:inset 0 1px 0 #ffffff45,0 3px 12px #0003;overflow:hidden;
+}
+.aviator-toast-win small{font-size:clamp(15px,2vw,23px);font-weight:850;line-height:1.2}
+.aviator-toast-win strong{font-size:clamp(28px,3.3vw,42px);font-weight:900;line-height:1.05}
+.aviator-toast-star{position:absolute;color:#d8f4a8;opacity:.48;font-size:36px;line-height:1}
+.star-one{left:5%;top:8%}.star-two{left:13%;bottom:5%;font-size:25px}.star-three{right:7%;top:4%;font-size:42px}
+.aviator-toast-close{
+ position:relative;z-index:2;flex:0 0 78px;width:78px;height:78px;
+ display:grid;place-items:center;border:0;border-radius:50%;
+ background:rgba(27,103,48,.55);color:#fff;font-size:58px;font-weight:300;line-height:1;
+ box-shadow:inset 0 1px 0 #ffffff12;cursor:pointer;
+}
+.aviator-toast-close:active{transform:scale(.96)}
+@keyframes aviator-toast-enter{from{opacity:0;transform:translate(-50%,-8px) scale(.985)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+@media(max-width:600px){
+ .aviator-toast{top:calc(env(safe-area-inset-top,0px) + 68px);width:calc(100vw - 28px);min-height:94px;
+  gap:7px;padding:8px 8px 8px 12px;border-width:2px}
+ .aviator-toast-brand{font-size:31px;left:4px}
+ .aviator-toast-message{gap:8px}
+ .aviator-toast-message>i{width:36px;height:36px;flex-basis:36px;font-size:21px}
+ .aviator-toast-copy{gap:2px}
+ .aviator-toast-copy strong{font-size:clamp(11px,3vw,15px)}
+ .aviator-toast-copy b{font-size:clamp(18px,5vw,25px)}
+ .aviator-toast-win{flex-basis:34%;min-width:100px;max-width:42%;min-height:68px;padding:6px 8px}
+ .aviator-toast-win small{font-size:clamp(10px,2.8vw,14px)}
+ .aviator-toast-win strong{font-size:clamp(19px,5vw,27px)}
+ .aviator-toast-star{font-size:22px}.star-two{font-size:15px}.star-three{font-size:25px}
+ .aviator-toast-close{flex-basis:42px;width:42px;height:42px;font-size:34px}
+}
+@media(max-width:360px){
+ .aviator-toast{width:calc(100vw - 18px);gap:5px;padding:7px 6px 7px 9px}
+ .aviator-toast-message{gap:6px}
+ .aviator-toast-message>i{width:30px;height:30px;flex-basis:30px;font-size:18px}
+ .aviator-toast-copy strong{font-size:10px}
+ .aviator-toast-copy b{font-size:17px}
+ .aviator-toast-win{min-width:88px;padding:5px 6px}
+ .aviator-toast-win small{font-size:9px}.aviator-toast-win strong{font-size:17px}
+ .aviator-toast-close{flex-basis:34px;width:34px;height:34px;font-size:29px}
+}
+@media(prefers-reduced-motion:reduce){.aviator-toast{animation:none}}
+
+/* Owner reference: avatar-led My Bets history rows (2026-12-14) */
+.my-bet-feed-row{min-height:58px!important;padding:7px 10px!important;border-radius:13px!important;transition:background .15s ease,border-color .15s ease}
+.my-bet-feed-row.is-cashed-out{background:#1d3510!important;border:1px solid #3d7b1d!important;color:#f2f5ed!important}
+.my-bet-feed-row.is-not-cashed-out{background:#101112!important;border:1px solid #242629!important;color:#b8bdc2!important}
+.my-bet-feed-row .feed-player{min-width:0;gap:9px}
+.my-bet-avatar{width:34px!important;height:34px!important;flex:0 0 34px!important;overflow:hidden;display:grid!important;place-items:center;border-radius:50%!important;background:#263c58!important;color:#eaf2ff!important;font-style:normal!important;font-size:13px!important;font-weight:800!important}
+.my-bet-avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.my-bet-feed-row .feed-player>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.my-bet-feed-row>b,.my-bet-feed-row>strong{font-variant-numeric:tabular-nums}
+.my-bet-feed-row .my-bet-multiplier{display:flex;justify-content:center;min-width:0}
+.my-bet-feed-row .my-bet-multiplier strong{display:inline-block;min-width:0;padding:5px 7px;border-radius:18px;background:#101114;color:#43a9ed;font-size:11px;font-weight:850;font-variant-numeric:tabular-nums;white-space:nowrap}
+.my-bet-feed-row .my-bet-multiplier strong.is-low{color:#43a9ed}
+.my-bet-feed-row .my-bet-multiplier strong.is-medium{color:#a24be0}
+.my-bet-feed-row .my-bet-multiplier strong.is-high{color:#dc35b5}
+@media(max-width:520px){.my-bet-feed-row{min-height:48px!important;padding:5px 7px!important;border-radius:11px!important}.my-bet-avatar{width:29px!important;height:29px!important;flex-basis:29px!important}.my-bet-feed-row .feed-player{gap:6px}.my-bet-feed-row .my-bet-multiplier strong{padding:4px 5px;font-size:10px}}
+
+.all-bets-summary{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:6px;padding:9px 8px;margin:7px 0;background:#101a17;border:1px solid #284632;border-radius:12px}
+.all-bets-summary>div{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.all-bets-summary strong{font-size:15px;font-weight:900;color:#f3f7f4;font-variant-numeric:tabular-nums}
+.all-bets-summary small{font-size:8px;letter-spacing:.55px;color:#9eafa4;font-weight:800;text-align:center}
+.all-bets-avatars{display:flex;align-items:center;padding-top:2px}
+.all-bets-avatars img{width:21px;height:21px;border-radius:50%;object-fit:cover;border:1px solid #9edb78;margin-left:-5px;background:#263c58}
+.all-bets-avatars img:first-child{margin-left:0}
+.all-bets-live strong{color:#ffc85a}
+.all-bets-payout strong{color:#7fe05e;font-size:13px}
+.feed-load-more{display:block;width:calc(100% - 18px);margin:10px auto;padding:9px;border:1px solid #416b4a;border-radius:9px;background:#17291c;color:#b7ed9b;font-size:10px;font-weight:900;letter-spacing:.8px}
+
+
+/* Minimal Aviator feed/footer labels — owner request 2026-12-14 */
+.feed-heading-compact,.feed-foot-compact{display:none!important}
+.feed-empty:empty{display:none!important}
+.aviator-footer{justify-content:space-between}
+.aviator-footer-wallet{display:none!important}
+.aviator-footer .aviator-powered{display:inline-flex;align-items:baseline;gap:4px;border:0;background:none;color:#aab5c7;font:500 9px Manrope,Arial,sans-serif;letter-spacing:.2px;text-transform:none;white-space:nowrap}
+.aviator-footer .aviator-powered strong{color:#f5f7fc;font:800 13px Sora,Arial,sans-serif;letter-spacing:1.2px}
+@media(max-width:520px){.aviator-footer .aviator-powered{font-size:8px}.aviator-footer .aviator-powered strong{font-size:12px}}
+
+
+
+/* Single source of truth: compact reference-matched Virtual Activity feed. */
+.virtual-feed-divider{display:flex;align-items:center;justify-content:space-between;margin:9px 0 4px;padding:7px 9px;background:#101112;border:1px solid #242629;border-radius:9px;color:#c4c8cc;font-size:9px;font-weight:900;letter-spacing:.8px}
+.virtual-feed-divider small{font-size:8px;color:#c4c8cc}
+.virtual-bets-summary{display:grid;grid-template-columns:1fr;gap:4px;margin:6px 0 0;padding:8px 10px;background:#101112;border:1px solid #242629;border-radius:13px}
+.virtual-bets-top{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;width:100%}
+.virtual-bets-avatars{display:flex;align-items:center;flex:0 0 auto}
+.virtual-bets-avatars img{width:29px;height:29px;object-fit:cover;border-radius:50%;border:2px solid #438b28;margin-left:-7px}
+.virtual-bets-avatars img:first-child{margin-left:0}
+.virtual-bets-total{display:flex;flex-direction:column;align-items:flex-end;gap:1px;min-width:0}
+.virtual-bets-total strong{font-size:clamp(17px,4vw,23px);line-height:1.1;font-weight:850;color:#f1f2f4;white-space:nowrap;font-variant-numeric:tabular-nums}
+.virtual-bets-total small{font-size:9px;line-height:1.1;color:#aeb3b8;white-space:nowrap}
+.virtual-bets-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.virtual-bets-count{font-size:12px;line-height:1.15;font-weight:750;color:#e7e9eb;white-space:nowrap}
+.virtual-bets-bottom small{font-size:9px;color:#aeb3b8;white-space:nowrap}
+.virtual-bets-progress{height:6px;width:100%;border-radius:8px;background:#252629;overflow:hidden}
+.virtual-bets-progress i{display:block;height:100%;border-radius:8px;background:#4b9b0c}
+.virtual-feed-columns{display:grid!important;grid-template-columns:minmax(0,1.5fr) minmax(46px,.8fr) minmax(32px,.42fr) minmax(52px,.8fr);align-items:center;gap:3px;height:23px;min-height:23px;margin:0 0 5px;padding:3px 7px;border:0;border-bottom:1px solid #34404b;border-radius:0;background:transparent;color:#aeb3b8;font-size:7px;line-height:1.1;font-weight:500}
+.virtual-feed-columns span:nth-child(2),.virtual-feed-columns span:nth-child(4){text-align:right}
+.virtual-feed-columns span:nth-child(3){text-align:center}
+.virtual-feed-row{display:grid!important;grid-template-columns:minmax(0,1.5fr) minmax(46px,.8fr) minmax(32px,.42fr) minmax(52px,.8fr)!important;align-items:center;gap:3px!important;box-sizing:border-box;height:39px!important;min-height:39px!important;max-height:39px!important;margin:0 0 6px!important;padding:3px 7px!important;overflow:hidden;border:1px solid #242629!important;border-radius:13px!important;background:#101112!important}
+.virtual-feed-row.is-cashed-out{background:#1c3514!important;border-color:#4a8b25!important}
+.virtual-feed-row.is-not-cashed-out{background:#101112!important;border-color:#242629!important}
+.virtual-feed-row .feed-player{display:flex;align-items:center;gap:5px;min-width:0;overflow:hidden}
+.virtual-feed-row .my-bet-avatar{display:block;width:27px!important;height:27px!important;flex:0 0 27px!important;overflow:hidden;border:0!important;border-radius:50%!important}
+.virtual-feed-row .my-bet-avatar img{display:block;width:100%;height:100%;object-fit:cover}
+.virtual-feed-row .feed-player>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:8px!important;line-height:1.1}
+.virtual-feed-row>b,.virtual-feed-row>strong{min-width:0;overflow:hidden;text-overflow:clip;white-space:nowrap;text-align:right;font-size:9px!important;line-height:1.1;font-variant-numeric:tabular-nums}
+.virtual-feed-row .my-bet-multiplier{display:flex;justify-content:center;min-width:0}
+.virtual-feed-row .my-bet-multiplier strong{display:inline-block;padding:3px 4px!important;border-radius:14px;background:#101114!important;font-size:9px!important;line-height:1.1;white-space:nowrap}
+@media(min-width:521px){.virtual-feed-columns,.virtual-feed-row{grid-template-columns:minmax(0,1.5fr) minmax(58px,.8fr) minmax(42px,.42fr) minmax(66px,.8fr)!important}.virtual-feed-row{height:44px!important;min-height:44px!important;max-height:44px!important}}
+
+/* MY BETS: keep player identity clean and align payout to the far-right edge. */
+.my-bet-feed-row>strong:last-child{justify-self:stretch!important;text-align:right!important;padding-right:2px!important;font-variant-numeric:tabular-nums}
+.my-bet-feed-row>.my-bet-multiplier{justify-self:center!important}
+
+
+/* Match MY BETS cards to the compact Virtual Activity row dimensions and grid. */
+.my-bet-feed-row:not(.virtual-feed-row){
+ display:grid!important;
+ grid-template-columns:minmax(0,1.5fr) minmax(46px,.8fr) minmax(32px,.42fr) minmax(52px,.8fr)!important;
+ align-items:center!important;
+ gap:3px!important;
+ box-sizing:border-box!important;
+ height:39px!important;
+ min-height:39px!important;
+ max-height:39px!important;
+ margin:0 0 6px!important;
+ padding:3px 7px!important;
+ overflow:hidden!important;
+ border-radius:13px!important;
+}
+.my-bet-feed-row:not(.virtual-feed-row) .feed-player{display:flex!important;align-items:center!important;gap:5px!important;min-width:0!important;overflow:hidden!important}
+.my-bet-feed-row:not(.virtual-feed-row) .my-bet-avatar{width:27px!important;height:27px!important;flex:0 0 27px!important}
+.my-bet-feed-row:not(.virtual-feed-row) .feed-player>span{min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:8px!important;line-height:1.1!important}
+.my-bet-feed-row:not(.virtual-feed-row)>b,.my-bet-feed-row:not(.virtual-feed-row)>strong{min-width:0!important;overflow:hidden!important;white-space:nowrap!important;text-align:right!important;font-size:9px!important;line-height:1.1!important;font-variant-numeric:tabular-nums!important}
+.my-bet-feed-row:not(.virtual-feed-row)>.my-bet-multiplier{display:flex!important;justify-content:center!important;min-width:0!important}
+.my-bet-feed-row:not(.virtual-feed-row) .my-bet-multiplier strong{padding:3px 4px!important;border-radius:14px!important;font-size:9px!important;line-height:1.1!important;white-space:nowrap!important}
+@media(min-width:521px){
+ .my-bet-feed-row:not(.virtual-feed-row){grid-template-columns:minmax(0,1.5fr) minmax(58px,.8fr) minmax(42px,.42fr) minmax(66px,.8fr)!important;height:44px!important;min-height:44px!important;max-height:44px!important}
+}
+
+
+
+/* TOP tab temporary technical notice */
+.top-technical-message{min-height:116px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:22px 12px;color:#ff3b4f;text-align:center;font-size:13px;font-weight:800;line-height:1.55;letter-spacing:.2px}
+@media(max-width:520px){.top-technical-message{min-height:105px;padding:18px 8px;font-size:12px}}
+
+
+/* Hide only the Virtual Activity heading bar; preserve all virtual bet rows and logic. */
+.virtual-feed-divider{display:none!important}
+
+
+/* Hide only the real All Bets summary and its column headings. Keep all virtual UI untouched. */
+.all-bets-summary,
+.feed-columns{display:none!important}
+
+/* Virtual activity rows enter progressively during the round countdown. */
+@keyframes virtual-bet-row-enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.virtual-feed-row{animation:virtual-bet-row-enter .24s ease-out both}
+.virtual-bets-progress i{transition:width .55s cubic-bezier(.22,.61,.36,1)}
+@media(prefers-reduced-motion:reduce){.virtual-feed-row{animation:none}.virtual-bets-progress i{transition:none}}
+
+
+/* Round History positioning and compact ellipsis control — 2026-12-14 */
+.aviator-round-history-backdrop{inset:0!important}
+.aviator-round-history-panel{top:0!important}
+.aviator-history-more{
+  flex:0 0 44px!important;
+  width:44px!important;
+  height:32px!important;
+  display:grid!important;
+  place-items:center!important;
+  border:1px solid #3b4046!important;
+  border-radius:999px!important;
+  background:#303438!important;
+  color:#aeb7c2!important;
+  font-size:14px!important;
+  font-weight:800!important;
+  letter-spacing:2px!important;
+  line-height:1!important;
+  box-shadow:inset 0 1px 0 #ffffff0a!important;
+}
+.aviator-history-more:active{background:#3a3f45!important}
+@media(max-width:420px){
+  .aviator-round-history-panel{top:0!important}
+  .aviator-history-more{flex-basis:42px!important;width:42px!important;height:31px!important}
+}
+
+
+/* Round History: keep game header visible; compact complete ellipsis pill — 2026-12-14 */
+.aviator-round-history-backdrop{
+  position:fixed!important;
+  inset:56px 0 0!important;
+  z-index:90!important;
+  display:block!important;
+  padding:0 2px!important;
+  background:transparent!important;
+  backdrop-filter:none!important;
+}
+.aviator-round-history-panel{
+  position:absolute!important;
+  top:0!important;
+  left:0!important;
+  right:0!important;
+}
+.aviator-history-more{
+  flex:0 0 22px!important;
+  width:22px!important;
+  min-width:22px!important;
+  height:16px!important;
+  min-height:16px!important;
+  box-sizing:border-box!important;
+  display:grid!important;
+  grid-template-columns:1fr!important;
+  place-items:center!important;
+  overflow:hidden!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:999px!important;
+  background:#303438!important;
+  color:#aeb7c2!important;
+  font-size:8px!important;
+  font-weight:800!important;
+  letter-spacing:.5px!important;
+  line-height:1!important;
+  white-space:nowrap!important;
+}
+.aviator-history-more:active{background:#3a3f45!important}
+@media(max-width:520px){
+  .aviator-round-history-backdrop{top:56px!important}
+}
+
+
+/* Final mobile Round History alignment + contained three-dot control */
+.aviator-round-history-backdrop{
+  position:fixed!important;
+  top:40px!important;
+  right:0!important;
+  bottom:0!important;
+  left:0!important;
+  inset:40px 0 0 0!important;
+  z-index:1000!important;
+  display:block!important;
+  padding:0!important;
+  background:#080b10!important;
+  backdrop-filter:none!important;
+}
+.aviator-round-history-panel{
+  position:absolute!important;
+  top:0!important;
+  left:0!important;
+  right:0!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+}
+.aviator-history-more{
+  flex:0 0 28px!important;
+  width:28px!important;
+  min-width:28px!important;
+  height:18px!important;
+  min-height:18px!important;
+  box-sizing:border-box!important;
+  display:grid!important;
+  grid-template-columns:1fr!important;
+  place-items:center!important;
+  overflow:hidden!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:999px!important;
+  background:#303438!important;
+  color:transparent!important;
+  font-size:0!important;
+  letter-spacing:0!important;
+  line-height:0!important;
+  white-space:nowrap!important;
+}
+.aviator-history-more::before{
+  content:""!important;
+  display:block!important;
+  width:14px!important;
+  height:4px!important;
+  border-radius:0!important;
+  background:radial-gradient(circle at 2px 2px,#aeb7c2 1.8px,transparent 2px) 0 0/6px 4px repeat-x!important;
+  box-shadow:none!important;
+}
+@media(max-width:520px){
+  .aviator-round-history-backdrop{top:40px!important;inset:40px 0 0 0!important}
+  .aviator-round-history-panel{top:0!important}
+}
+
+
+/* Owner-provided PNG aircraft layers. The propeller rotates continuously in every round phase. */
+.stage-plane{aspect-ratio:3706 / 1698!important;height:auto!important}
+.stage-plane-art{position:relative;width:100%;height:100%;overflow:visible}
+.stage-plane-art>.stage-plane-body{
+  position:absolute!important;inset:0!important;
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:fill!important;animation:none!important;transform:none!important;
+}
+.stage-plane-propeller{
+  position:absolute;inset:0;
+  transform-origin:89.9% 51.2%;
+  animation:aviator-user-propeller-spin .65s linear infinite!important;
+  will-change:transform;
+  backface-visibility:hidden;
+  pointer-events:none;
+}
+.stage-plane-propeller>img{
+  position:absolute!important;inset:0!important;
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:fill!important;animation:none!important;transform:none!important;
+}
+@keyframes aviator-user-propeller-spin{
+  to{transform:rotate(360deg)}
+}
+
+
+/* Keep the original center hub visually stationary while the blade artwork rotates underneath. */
+.stage-plane-hub{
+  position:absolute!important;
+  inset:0!important;
+  z-index:2!important;
+  overflow:hidden!important;
+  clip-path:polygon(88.2% 45.2%,95.7% 50.9%,96% 51.7%,89.1% 61%,88.3% 61.2%,87.5% 59.7%,86.8% 48.2%)!important;
+  pointer-events:none!important;
+}
+.stage-plane-hub>img{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:fill!important;
+  animation:none!important;
+  transform:none!important;
+}
+
+/* Smooth-flight follow-up: animate the aircraft on the compositor instead of recalculating left/top layout on every frame. */
+.stage-plane{will-change:transform!important;transition:none!important}
+
+
+/* 2026-12-14: keep the aircraft stage out of the 50ms parent React render loop. */
+.stage-plane,.stage-plane-propeller{will-change:transform!important;backface-visibility:hidden;}
+.flight-svg{transform:translateZ(0);}
+
+
+/* Owner-provided AVIATOR image wordmark — header only */
+.aviator-header .aviator-brand{
+  display:flex!important;
+  flex:none!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:0!important;
+  min-width:0!important;
+  color:inherit!important;
+  font-size:initial!important;
+  line-height:1!important;
+  letter-spacing:normal!important;
+}
+.aviator-header .aviator-brand-logo{
+  display:block!important;
+  width:clamp(88px,25vw,112px)!important;
+  height:30px!important;
+  max-width:30vw!important;
+  object-fit:contain!important;
+  object-position:left center!important;
+  filter:drop-shadow(0 1px 3px rgba(230,0,55,.18));
+  user-select:none;
+  -webkit-user-drag:none;
+}
+.aviator-header .aviator-brand i{display:none!important}
+@media(max-width:520px){
+  .aviator-header .aviator-brand-logo{
+    width:clamp(82px,27vw,104px)!important;
+    height:27px!important;
+    max-width:30vw!important;
+  }
+}
+
+
+/* Owner mobile feedback: center the three history dots precisely inside the pill. */
+.aviator-history-more{
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+.aviator-history-more::before{
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
+  transform:translate(-50%,-50%)!important;
+  flex:none!important;
+  margin:0!important;
+}
+
+
+/* Owner follow-up: reduce the three centered history dots by a further 40%. */
+.aviator-history-more::before{
+  width:8.4px!important;
+  height:2.4px!important;
+  background:radial-gradient(circle at 1.2px 1.2px,#aeb7c2 1.08px,transparent 1.2px) 0 0/3.6px 2.4px repeat-x!important;
+}
+
+
+/* Countdown partner artwork — visual-only presentation. */
+.stage-partner-logos{display:flex;align-items:center;justify-content:center;width:min(50%,312px);min-height:clamp(70px,14.4vw,91px)}
+.stage-partner-logos img{display:block;max-width:100%;max-height:clamp(62px,13.2vw,86px);width:auto;height:auto;object-fit:contain}
+.stage-partner-logos .stage-partner-aviator{width:clamp(120px,33.6vw,185px)}
+.stage-partner-logos .stage-partner-aviator{transform:translateY(7px)}
+.stage-waiting .waiting-track{margin-top:0;width:min(38%,260px);height:7px}
+.stage-partner-ufc-below{display:block;width:clamp(106px,24vw,151px);max-height:65px;height:auto;object-fit:contain;margin-top:-2px}
+@media(max-width:420px){.stage-partner-logos{width:58%;min-height:70px}.stage-partner-logos .stage-partner-aviator{width:clamp(115px,33.6vw,142px);transform:translateY(7px)}.stage-waiting .waiting-track{width:42%;height:6px}.stage-partner-ufc-below{width:clamp(98px,26.4vw,125px);max-height:55px}}
+
+
+/* Header balance amount matches the exact solid Bet button green. */
+.aviator-header .aviator-balance strong{
+  color:#28a809!important;
+}
+
+
+/* Force exact Bet green on the numeric header balance only. */
+html body .aviator-header .aviator-balance strong .aviator-balance-amount{
+  color:#28A809!important;
+}
+
+
+/* Owner request: enlarge both header balance amount and BDT label visually by 7%. */
+.aviator-header .aviator-balance strong .aviator-balance-amount,
+.aviator-header .aviator-balance strong > span:not(.aviator-balance-amount){
+  display:inline-block!important;
+  transform:scale(1.07);
+  transform-origin:right center;
+}
+
+
+/* Minimal owner-requested fixes only: align virtual table columns to Home Live Activity.
+   Preserve original Aviator feed/container/tabs/summary design and original 39px rows. */
+.virtual-feed-columns,
+.virtual-feed-row{
+  grid-template-columns:minmax(0,34fr) minmax(0,25fr) minmax(0,16fr) minmax(0,25fr)!important;
+  column-gap:0!important;
+}
+.virtual-feed-columns span:nth-child(1){text-align:left!important}
+.virtual-feed-columns span:nth-child(2){text-align:right!important}
+.virtual-feed-columns span:nth-child(3){text-align:center!important}
+.virtual-feed-columns span:nth-child(4){text-align:right!important}
+@media(min-width:521px){
+  .virtual-feed-columns,
+  .virtual-feed-row{
+    grid-template-columns:minmax(0,34fr) minmax(0,25fr) minmax(0,16fr) minmax(0,25fr)!important;
+  }
+}
+
+
+/* Exact Home Live Activity metrics applied to Aviator virtual rows only.
+   Keep the existing Aviator tabs, summary, containers and feed behavior unchanged. */
+.virtual-feed-columns,
+.virtual-feed-row{
+  grid-template-columns:minmax(0,34fr) minmax(0,25fr) minmax(0,16fr) minmax(0,25fr)!important;
+  column-gap:0!important;
+}
+.virtual-feed-columns{
+  box-sizing:border-box!important;
+  height:34px!important;
+  min-height:34px!important;
+  margin:0 0 6px!important;
+  padding:0 9px!important;
+  font-size:10px!important;
+  line-height:1!important;
+  font-weight:600!important;
+}
+.virtual-feed-columns span:nth-child(1){text-align:left!important}
+.virtual-feed-columns span:nth-child(2){text-align:left!important}
+.virtual-feed-columns span:nth-child(3){text-align:center!important}
+.virtual-feed-columns span:nth-child(4){text-align:right!important}
+.virtual-feed-row{
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:39px!important;
+  min-height:39px!important;
+  max-height:39px!important;
+  margin:0 0 6px!important;
+  padding:3px 9px!important;
+  border-radius:999px!important;
+  align-items:center!important;
+}
+.virtual-feed-row .feed-player{
+  min-width:0!important;
+  gap:6px!important;
+}
+.virtual-feed-row .my-bet-avatar{
+  flex:0 0 28px!important;
+  width:28px!important;
+  height:28px!important;
+  border-radius:50%!important;
+}
+.virtual-feed-row .my-bet-avatar img{
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+}
+.virtual-feed-row .feed-player>span{
+  min-width:0!important;
+  font-size:11px!important;
+  line-height:1.1!important;
+  font-weight:500!important;
+  white-space:nowrap!important;
+}
+.virtual-feed-row>b,
+.virtual-feed-row>strong{
+  min-width:0!important;
+  font-size:11px!important;
+  line-height:1.1!important;
+  font-weight:750!important;
+  font-variant-numeric:tabular-nums!important;
+}
+.virtual-feed-row>b{text-align:left!important}
+.virtual-feed-row>strong{text-align:right!important}
+.virtual-feed-row .my-bet-multiplier{
+  min-width:0!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+}
+.virtual-feed-row .my-bet-multiplier strong{
+  padding:3px 5px!important;
+  border-radius:999px!important;
+  font-size:10px!important;
+  line-height:1.1!important;
+  white-space:nowrap!important;
+}
+@media(max-width:520px){
+  .virtual-feed-columns,
+  .virtual-feed-row{
+    grid-template-columns:minmax(0,34fr) minmax(0,25fr) minmax(0,16fr) minmax(0,25fr)!important;
+  }
+  .virtual-feed-columns{font-size:10px!important;padding-left:9px!important;padding-right:9px!important}
+  .virtual-feed-row{height:39px!important;min-height:39px!important;max-height:39px!important;padding:3px 9px!important}
+  .virtual-feed-row .my-bet-avatar{flex-basis:28px!important;width:28px!important;height:28px!important}
+  .virtual-feed-row .feed-player>span{font-size:11px!important}
+  .virtual-feed-row>b,.virtual-feed-row>strong{font-size:11px!important}
+  .virtual-feed-row .my-bet-multiplier strong{font-size:10px!important}
+}
+
+
+/* Exact Home Live Activity mobile sizing/alignment for Aviator virtual rows only.
+   Keep the existing Aviator tabs, summary, feed wrapper and all game logic unchanged. */
+.virtual-feed-columns,
+.virtual-feed-row{
+  grid-template-columns:minmax(0,1.85fr) minmax(70px,.58fr) minmax(42px,.30fr) minmax(76px,.58fr)!important;
+  align-items:center!important;
+  column-gap:8px!important;
+}
+.virtual-feed-columns{
+  height:34px!important;
+  min-height:34px!important;
+  padding:0 13px!important;
+  margin:0 0 7px!important;
+  border-bottom:1px solid #343b43!important;
+  font-size:11px!important;
+  font-weight:600!important;
+}
+.virtual-feed-columns span{white-space:nowrap!important}
+.virtual-feed-columns span:nth-child(1){text-align:left!important}
+.virtual-feed-columns span:nth-child(2),
+.virtual-feed-columns span:nth-child(4){text-align:right!important}
+.virtual-feed-columns span:nth-child(3){text-align:center!important}
+.virtual-feed-row{
+  height:58px!important;
+  min-height:58px!important;
+  max-height:58px!important;
+  padding:6px 13px!important;
+  margin:0 0 7px!important;
+  border-radius:999px!important;
+  font-size:13px!important;
+}
+.virtual-feed-row .feed-player{gap:9px!important}
+.virtual-feed-row .my-bet-avatar{
+  width:42px!important;
+  height:42px!important;
+  flex:0 0 42px!important;
+}
+.virtual-feed-row .feed-player>span{font-size:13px!important}
+.virtual-feed-row>b,
+.virtual-feed-row>strong{font-size:13px!important}
+.virtual-feed-row .my-bet-multiplier strong{font-size:12px!important;padding:4px 7px!important}
+@media(max-width:430px){
+  .virtual-feed-columns,
+  .virtual-feed-row{
+    grid-template-columns:minmax(0,1.85fr) minmax(58px,.58fr) minmax(36px,.30fr) minmax(64px,.58fr)!important;
+    column-gap:5px!important;
+  }
+  .virtual-feed-columns{
+    height:29px!important;
+    min-height:29px!important;
+    padding:0 9px!important;
+    margin:0 0 5px!important;
+    font-size:9px!important;
+  }
+  .virtual-feed-row{
+    height:39px!important;
+    min-height:39px!important;
+    max-height:39px!important;
+    padding:3px 9px!important;
+    margin:0 0 6px!important;
+    border-radius:999px!important;
+    font-size:11px!important;
+  }
+  .virtual-feed-row .feed-player{gap:6px!important}
+  .virtual-feed-row .my-bet-avatar{
+    width:28px!important;
+    height:28px!important;
+    flex:0 0 28px!important;
+  }
+  .virtual-feed-row .feed-player>span{font-size:11px!important}
+  .virtual-feed-row>b,
+  .virtual-feed-row>strong{font-size:11px!important}
+  .virtual-feed-row .my-bet-multiplier strong{font-size:10px!important;padding:3px 5px!important}
+}
+
+
+/* Match real MY BETS cards to the Home Live Activity pill-card design.
+   Scoped to real MY BETS rows only; virtual rows and feed/game logic stay untouched. */
+.my-bet-feed-row:not(.virtual-feed-row){
+  grid-template-columns:minmax(0,34fr) minmax(0,25fr) minmax(0,16fr) minmax(0,25fr)!important;
+  column-gap:0!important;
+  height:58px!important;
+  min-height:58px!important;
+  max-height:58px!important;
+  padding:6px 13px!important;
+  border-radius:999px!important;
+  font-size:13px!important;
+}
+.my-bet-feed-row:not(.virtual-feed-row) .feed-player{gap:8px!important}
+.my-bet-feed-row:not(.virtual-feed-row) .my-bet-avatar{
+  width:42px!important;height:42px!important;flex:0 0 42px!important;
+}
+.my-bet-feed-row:not(.virtual-feed-row) .feed-player>span{font-size:13px!important}
+.my-bet-feed-row:not(.virtual-feed-row)>b,
+.my-bet-feed-row:not(.virtual-feed-row)>strong{font-size:13px!important}
+.my-bet-feed-row:not(.virtual-feed-row)>.my-bet-multiplier{justify-content:center!important}
+.my-bet-feed-row:not(.virtual-feed-row) .my-bet-multiplier strong{
+  padding:4px 7px!important;border-radius:999px!important;font-size:12px!important;
+}
+@media(max-width:430px){
+  .my-bet-feed-row:not(.virtual-feed-row){
+    grid-template-columns:minmax(0,34fr) minmax(0,25fr) minmax(0,16fr) minmax(0,25fr)!important;
+    column-gap:0!important;
+    height:39px!important;min-height:39px!important;max-height:39px!important;
+    padding:3px 9px!important;border-radius:999px!important;font-size:11px!important;
+  }
+  .my-bet-feed-row:not(.virtual-feed-row) .feed-player{gap:6px!important}
+  .my-bet-feed-row:not(.virtual-feed-row) .my-bet-avatar{
+    width:28px!important;height:28px!important;flex:0 0 28px!important;
+  }
+  .my-bet-feed-row:not(.virtual-feed-row) .feed-player>span{font-size:11px!important}
+  .my-bet-feed-row:not(.virtual-feed-row)>b,
+  .my-bet-feed-row:not(.virtual-feed-row)>strong{font-size:11px!important}
+  .my-bet-feed-row:not(.virtual-feed-row) .my-bet-multiplier strong{
+    padding:3px 5px!important;border-radius:999px!important;font-size:10px!important;
+  }
+}
+
+/* PREVIOUS tab: compact round-result header; reuse Home-matched virtual row grid. */
+.previous-round-result{display:flex;min-height:86px;margin:10px 0 8px;padding:12px;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:10px;background:#151719;color:#c5c8cc}
+.previous-round-result small{font-size:11px;color:#aeb1b5}
+.previous-round-result strong{font:800 32px/1.15 Sora,Arial,sans-serif;color:#38a9f5;font-variant-numeric:tabular-nums}
+.previous-round-result span{font-size:10px;color:#92979d}
+.previous-feed-row{margin-bottom:6px}
+.previous-feed-row.is-not-cashed-out{background:#101113}
+@media(max-width:430px){.previous-round-result{min-height:78px;padding:10px}.previous-round-result strong{font-size:29px}.previous-feed-row{margin-bottom:5px}}
+.previous-feed-columns{
+ display:grid!important;
+ grid-template-columns:minmax(0,1.85fr) minmax(58px,.58fr) minmax(36px,.30fr) minmax(64px,.58fr)!important;
+ column-gap:5px!important;align-items:center!important;text-align:center!important;
+ padding:0 9px!important;margin:0 0 7px!important;height:29px!important;min-height:29px!important;
+ color:#aeb1b5!important;font-size:10px!important;font-weight:800!important;
+}
+.previous-feed-columns span:first-child{text-align:left!important}
+.previous-feed-row{margin-bottom:6px!important}
+@media(max-width:430px){
+ .previous-feed-columns{grid-template-columns:minmax(0,1.85fr) minmax(58px,.58fr) minmax(36px,.30fr) minmax(64px,.58fr)!important;column-gap:5px!important;height:29px!important;min-height:29px!important;padding:0 9px!important;margin:0 0 5px!important;font-size:9px!important}
+ .previous-feed-row{margin-bottom:6px!important}
+}
+
+
+/* PREVIOUS: headings and values share one exact four-column grid. */
+.previous-feed-columns,
+.previous-feed-row{
+  grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) minmax(0,.62fr) minmax(0,1fr)!important;
+  column-gap:7px!important;
+  align-items:center!important;
+}
+.previous-feed-columns{
+  padding-left:12px!important;
+  padding-right:12px!important;
+}
+.previous-feed-columns span:nth-child(1),
+.previous-feed-row .feed-player{ text-align:left!important; }
+.previous-feed-columns span:nth-child(2),
+.previous-feed-columns span:nth-child(4){ text-align:right!important; }
+.previous-feed-columns span:nth-child(3){ text-align:center!important; }
+.previous-feed-row>b{
+  text-align:right!important;
+  justify-self:stretch!important;
+}
+.previous-feed-row>.my-bet-multiplier{
+  justify-content:center!important;
+  text-align:center!important;
+}
+.previous-feed-row>strong{
+  text-align:right!important;
+  justify-self:stretch!important;
+}
+.previous-loading-dots{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  height:16px;
+  color:#d7dce2!important;
+  font:700 13px/1 Arial,sans-serif!important;
+  letter-spacing:0!important;
+}
+.previous-loading-dots i{
+  display:inline-block;
+  font-style:normal;
+  font-size:12px;
+  line-height:1;
+  opacity:.35;
+  transform:translateY(0);
+  animation:previous-dot-wave 900ms ease-in-out infinite;
+}
+.previous-loading-dots i:nth-child(2){animation-delay:120ms}
+.previous-loading-dots i:nth-child(3){animation-delay:240ms}
+.previous-loading-dots i:nth-child(4){animation-delay:360ms}
+@keyframes previous-dot-wave{
+  0%,60%,100%{opacity:.35;transform:translateY(1px)}
+  30%{opacity:1;transform:translateY(-3px)}
+}
+@media(max-width:430px){
+  .previous-feed-columns,
+  .previous-feed-row{
+    grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) minmax(0,.62fr) minmax(0,1fr)!important;
+    column-gap:5px!important;
+  }
+  .previous-feed-columns{padding-left:9px!important;padding-right:9px!important}
+  .previous-loading-dots{height:13px;gap:1px;font-size:11px!important}
+  .previous-loading-dots i{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .previous-loading-dots i{animation:none;opacity:.8;transform:none}
+}
+
+
+/* PREVIOUS: equal-width columns mean equal horizontal spacing between all four labels.
+   Keep each row value centered in the exact same column as its heading. */
+.previous-feed-columns,
+.previous-feed-row{
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  column-gap:0!important;
+}
+.previous-feed-columns span,
+.previous-feed-row>.feed-player,
+.previous-feed-row>b,
+.previous-feed-row>.my-bet-multiplier,
+.previous-feed-row>strong{
+  min-width:0!important;
+  width:100%!important;
+  justify-self:stretch!important;
+  text-align:center!important;
+}
+.previous-feed-row>.feed-player{
+  justify-content:flex-start!important;
+  gap:5px!important;
+}
+.previous-feed-row .feed-player>span{
+  min-width:0!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+}
+.previous-feed-row>.my-bet-multiplier{justify-content:center!important}
+.previous-feed-columns{padding-left:9px!important;padding-right:9px!important}
+@media(max-width:430px){
+  .previous-feed-columns,
+  .previous-feed-row{grid-template-columns:repeat(4,minmax(0,1fr))!important;column-gap:0!important}
+  .previous-feed-columns{padding-left:9px!important;padding-right:9px!important}
+  .previous-feed-row>.feed-player{gap:4px!important}
+}
+
+
+/* PREVIOUS: nudge BET BDT label left to sit directly over the bet amount. */
+.previous-feed-columns span:nth-child(2){
+  position:relative!important;
+  left:-4px!important;
+}
+
+/* ALL BETS: use the same four equal 25% columns as PREVIOUS.
+   Apply to both live player rows and virtual activity rows; no game logic changes. */
+.bets-feed .feed-columns,
+.bets-feed .feed-row:not(.previous-feed-row),
+.bets-feed .virtual-feed-columns:not(.previous-feed-columns),
+.bets-feed .virtual-feed-row:not(.previous-feed-row){
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  column-gap:0!important;
+  align-items:center!important;
+}
+.bets-feed .feed-columns span,
+.bets-feed .virtual-feed-columns:not(.previous-feed-columns) span,
+.bets-feed .feed-row:not(.previous-feed-row)>.feed-player,
+.bets-feed .feed-row:not(.previous-feed-row)>b,
+.bets-feed .feed-row:not(.previous-feed-row)>.my-bet-multiplier,
+.bets-feed .feed-row:not(.previous-feed-row)>strong,
+.bets-feed .virtual-feed-row:not(.previous-feed-row)>.feed-player,
+.bets-feed .virtual-feed-row:not(.previous-feed-row)>b,
+.bets-feed .virtual-feed-row:not(.previous-feed-row)>.my-bet-multiplier,
+.bets-feed .virtual-feed-row:not(.previous-feed-row)>strong{
+  min-width:0!important;
+  width:100%!important;
+  justify-self:stretch!important;
+  text-align:center!important;
+}
+.bets-feed .feed-row:not(.previous-feed-row)>.feed-player,
+.bets-feed .virtual-feed-row:not(.previous-feed-row)>.feed-player{
+  justify-content:flex-start!important;
+}
+.bets-feed .feed-row:not(.previous-feed-row) .feed-player>span,
+.bets-feed .virtual-feed-row:not(.previous-feed-row) .feed-player>span{
+  min-width:0!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+}
+.bets-feed .feed-row:not(.previous-feed-row)>.my-bet-multiplier,
+.bets-feed .virtual-feed-row:not(.previous-feed-row)>.my-bet-multiplier{
+  justify-content:center!important;
+}
+
+/* Compact all Aviator status popups by approximately 55% in visual thickness.
+   Preserve message, success styling, cashout result, close action and timing. */
+.aviator-toast{
+  min-height:68px!important;
+  gap:8px!important;
+  padding:7px 9px 7px 12px!important;
+}
+.aviator-toast-message{gap:8px!important}
+.aviator-toast-message>i{width:32px!important;height:32px!important;flex-basis:32px!important;font-size:18px!important}
+.aviator-toast-win{min-height:58px!important;padding:6px 10px!important}
+.aviator-toast-close{flex-basis:42px!important;width:42px!important;height:42px!important;font-size:31px!important}
+@media(max-width:600px){
+  .aviator-toast{
+    min-height:42px!important;
+    gap:4px!important;
+    padding:4px 5px 4px 7px!important;
+    border-width:1px!important;
+  }
+  .aviator-toast-message{gap:5px!important}
+  .aviator-toast-message>i{
+    width:23px!important;height:23px!important;flex-basis:23px!important;
+    font-size:14px!important;
+  }
+  .aviator-toast-copy{gap:1px!important}
+  .aviator-toast-copy strong{font-size:10px!important;line-height:1.15!important}
+  .aviator-toast-copy b{font-size:15px!important;line-height:1.05!important}
+  .aviator-toast-win{
+    min-width:72px!important;max-width:38%!important;min-height:38px!important;
+    flex-basis:32%!important;padding:3px 5px!important;gap:1px!important;
+  }
+  .aviator-toast-win small{font-size:8px!important;line-height:1.05!important}
+  .aviator-toast-win strong{font-size:14px!important;line-height:1.05!important}
+  .aviator-toast-star{font-size:14px!important}
+  .star-two{font-size:10px!important}
+  .star-three{font-size:16px!important}
+  .aviator-toast-close{
+    flex-basis:27px!important;width:27px!important;height:27px!important;
+    font-size:23px!important;
+  }
+}
+@media(max-width:360px){
+  .aviator-toast{min-height:40px!important;padding:3px 4px 3px 6px!important;gap:3px!important}
+  .aviator-toast-message{gap:4px!important}
+  .aviator-toast-message>i{width:21px!important;height:21px!important;flex-basis:21px!important}
+  .aviator-toast-win{min-width:64px!important;min-height:35px!important;padding:2px 4px!important}
+  .aviator-toast-win small{font-size:7px!important}
+  .aviator-toast-win strong{font-size:12px!important}
+  .aviator-toast-close{flex-basis:24px!important;width:24px!important;height:24px!important;font-size:20px!important}
+}
+
+/* Server-confirmation pending state: blank muted charcoal, never a false Cash Out flash. */
+.bet-slot .slot-action.action-pending{
+  background:#343638!important;
+  background-image:none!important;
+  border:1px solid #414448!important;
+  color:transparent!important;
+  box-shadow:none!important;
+  opacity:1!important;
+  filter:none!important;
+  cursor:wait!important;
+}
+.bet-slot .slot-action.action-pending span,
+.bet-slot .slot-action.action-pending small{
+  display:none!important;
+}
+.bet-slot .slot-action.action-pending:disabled{
+  opacity:1!important;
+  filter:none!important;
+}
+
