@@ -2,3 +2,40 @@
 .turnover-summary-title{margin:13px 2px 6px;color:#91A6BC;font-size:9px;font-weight:800;letter-spacing:.08em}.turnover-date{margin-top:6px;color:#91A6BC;font-size:9px}.referral-turnover-card{border-color:rgba(121,203,228,.28)}.referral-turnover-card .turnover-card-head b{font-size:9px;word-break:break-all}
 
 .promo-turnover-card{border-color:rgba(183,143,236,.32)}.promo-turnover-card .turnover-card-head b{font-size:10px;overflow-wrap:anywhere}
+
+
+/* RRGD888 casino reference palette — final visual-only Turnover override. */
+html[data-theme-scope="player"] .turnover-page{
+ background:radial-gradient(ellipse at 50% 0%,rgba(117,8,28,.2),transparent 42%),#080609 !important;
+ color:#FFF4F5 !important;
+}
+html[data-theme-scope="player"] .turnover-page .turnover-top{
+ background:linear-gradient(180deg,rgba(22,7,13,.98),rgba(7,5,9,.99)) !important;
+ border-bottom:1px solid rgba(255,55,86,.42) !important;
+}
+html[data-theme-scope="player"] .turnover-page :is(.turnover-top>a,.turnover-top>button){
+ background:linear-gradient(145deg,#25141C,#130D12) !important;
+ border:1px solid rgba(255,55,86,.42) !important;color:#F4C75E !important;
+}
+html[data-theme-scope="player"] .turnover-page :is(.turnover-intro,.turnover-card,.turnover-summary>div){
+ background:linear-gradient(145deg,#1B1017,#100B10 72%) !important;
+ border:1px solid rgba(255,55,86,.38) !important;color:#FFF4F5 !important;
+ box-shadow:0 7px 20px rgba(0,0,0,.2) !important;
+}
+html[data-theme-scope="player"] .turnover-page .turnover-numbers>div{
+ background:#0B080B !important;border:1px solid rgba(255,55,86,.22) !important;
+}
+html[data-theme-scope="player"] .turnover-page :is(h1,b,.turnover-summary b,.turnover-card-head b,.turnover-numbers b){color:#FFF4F5 !important;}
+html[data-theme-scope="player"] .turnover-page :is(p,small,.turnover-summary span,.turnover-queue,.turnover-meta,.turnover-progress-label,.turnover-date,.turnover-state){color:#C6B8BE !important;}
+html[data-theme-scope="player"] .turnover-page .turnover-track{background:#30202A !important;}
+html[data-theme-scope="player"] .turnover-page .turnover-track i{background:linear-gradient(90deg,#F21D49,#B90032) !important;}
+html[data-theme-scope="player"] .turnover-page :is(.turnover-state button,.turnover-back){
+ background:linear-gradient(100deg,#F21D49,#B90032) !important;
+ border:1px solid rgba(255,120,143,.5) !important;color:#FFF !important;
+}
+html[data-theme-scope="player"] .turnover-page .turnover-status{
+ background:#25141C !important;border:1px solid rgba(255,55,86,.28) !important;color:#C6B8BE !important;
+}
+html[data-theme-scope="player"] .turnover-page .turnover-status.completed,
+html[data-theme-scope="player"] .turnover-page .turnover-status.cleared{color:#8FE0A2 !important;border-color:rgba(68,190,100,.35) !important;}
+html[data-theme-scope="player"] .turnover-page .turnover-status.active{color:#FF8AA1 !important;}
