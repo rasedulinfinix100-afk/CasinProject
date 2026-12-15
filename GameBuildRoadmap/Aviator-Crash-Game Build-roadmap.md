@@ -2673,3 +2673,16 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Change only `supabase/functions/aviator-virtual-activity/index.ts` and `components/GlobalAviatorHomePage.tsx`; no CSS changes were needed.
 - [x] No SQL, schema, tables, RPC, storage, persistent logs, other Edge Functions, Home Live Activity endpoint, Aviator Engine, game bet/cashout settlement, Bridge, Project 1, Wallet/Ledger, or Admin logic changed.
 - [ ] Verify the live function response against an active round, confirm the sum of displayed Cash Out rows equals Total Win, and visually check the deployed Home Page on Android.
+
+
+## Restore full server-side virtual player count (2026-12-15)
+
+- [x] Back up deployed v8 function source, repository v8 source and Home Page TSX before this correction under `backups/2026-12-15/restore-virtual-player-count-before/`.
+- [x] Restore the full round participant count to a changing 500–2,500 range using the round-number sinusoidal count function.
+- [x] Restore `summary.players` and `summary.total_rows` to the full server-side participant count so the in-game participant badge no longer displays only 80.
+- [x] Preserve the 80 highest-stake visible rows, sorted descending, and preserve Total Win as the sum of Cash Out payouts in those displayed rows.
+- [x] Return full-pool cashout/active/lost counters separately from `displayed_cashed_out`; preserve `displayed_rows` to make the visible subset explicit.
+- [x] Deploy only Project 2 `aviator-virtual-activity`; latest deployment returned ACTIVE version 9.
+- [x] Sync the deployed function source to GitHub `main`.
+- [x] No Home Page UI, CSS, game logic, Aviator Engine, SQL, schema, Bridge, Project 1, wallet, or other Edge Functions changed in this correction.
+- [ ] Verify live round response and confirm the in-game player badge again shows a count in the 500–2,500 range.
