@@ -383,11 +383,6 @@ export default function AviatorStudioGame() {
     </section>
     {error && <p className="studio-error">{error}</p>}
     {notice && <p className="studio-notice" role="status">{notice}</p>}
-    <nav className="studio-bottom-nav">
-      <button onClick={() => window.location.assign("/CasinProject/")} aria-label="Home">⌂</button>
-      <button className="studio-nav-main" onClick={() => openModal("rules")}>＋</button>
-      <button onClick={() => openModal("bets")} aria-label="My bets">▣</button>
-    </nav>
 
     {menu && <div className="studio-menu-backdrop" onClick={() => setMenu(false)}>
       <div className="studio-menu" onClick={event => event.stopPropagation()}>
