@@ -73,51 +73,47 @@ export default function SignupPage() {
       <p className="auth-switch">{t('Already registered?')} <a href="/CasinProject/User/Account/login/"> {t('Log in')}</a></p>
     </form>
 
-    <style jsx global>{`
-      /* Signup-only palette alignment; registration behavior remains unchanged. */
+    <style jsx global>{`\n
+      /* RRGD888 Casino Red/Black signup theme — visual only. */
       html[data-theme-scope="player"] .auth-page:has(.signup-form) {
-        background: #080D18 !important;
-        color: #F5F7FC !important;
+        background:radial-gradient(ellipse at 50% 0%,rgba(117,8,28,.22),transparent 42%),#080609 !important;
+        color:#FFF4F5 !important;
       }
       html[data-theme-scope="player"] .auth-page:has(.signup-form) .auth-card {
-        background: #151F31 !important;
-        border-color: #29364B !important;
+        background:linear-gradient(145deg,#1B1017,#100B10 72%) !important;
+        border:1px solid rgba(255,55,86,.38) !important;
+        box-shadow:0 10px 28px rgba(0,0,0,.3),0 0 18px rgba(220,0,48,.08) !important;
       }
       html[data-theme-scope="player"] .signup-form label,
       html[data-theme-scope="player"] .signup-form input,
       html[data-theme-scope="player"] .signup-form .phone-prefix,
-      html[data-theme-scope="player"] .signup-form svg {
-        color: #F5F7FC !important;
-      }
+      html[data-theme-scope="player"] .signup-form svg {color:#FFF4F5 !important;}
       html[data-theme-scope="player"] .signup-form input,
       html[data-theme-scope="player"] .signup-form .phone-field {
-        border-color: #29364B !important;
+        background:#0B080B !important;color:#FFF4F5 !important;
+        border-color:rgba(255,55,86,.32) !important;
       }
       html[data-theme-scope="player"] .signup-form input:focus,
       html[data-theme-scope="player"] .signup-form .phone-field:focus-within {
-        border-color: #64748B !important;
-        box-shadow: 0 0 0 2px rgba(100,116,139,.12) !important;
+        border-color:#FF315B !important;box-shadow:0 0 0 2px rgba(255,49,91,.15) !important;
       }
       html[data-theme-scope="player"] .signup-form .button-submit {
-        background: #3563EB !important;
-        border-color: #3563EB !important;
-        color: #F5F7FC !important;
+        background:linear-gradient(100deg,#F21D49,#B90032) !important;
+        border-color:rgba(255,120,143,.45) !important;color:#FFF !important;
+        box-shadow:0 4px 14px rgba(220,0,48,.24) !important;
       }
-      html[data-theme-scope="player"] .signup-form .auth-switch {
-        color: #AAB5C7 !important;
-      }
+      html[data-theme-scope="player"] .signup-form .auth-switch {color:#C6B8BE !important;}
       html[data-theme-scope="player"] .signup-form .auth-switch a,
-      html[data-theme-scope="player"] .signup-form .game-id-result strong {
-        color: #F5F7FC !important;
-      }
+      html[data-theme-scope="player"] .signup-form .game-id-result strong {color:#F4C75E !important;}
       html[data-theme-scope="player"] .signup-form .form-notice,
-      html[data-theme-scope="player"] .signup-form .game-id-result span {
-        color: #AAB5C7 !important;
-      }
+      html[data-theme-scope="player"] .signup-form .game-id-result span {color:#C6B8BE !important;}
       html[data-theme-scope="player"] .signup-form .game-id-result {
-        background: #151F31 !important;
-        border-color: #29364B !important;
+        background:linear-gradient(145deg,#29121B,#160C12) !important;
+        border:1px solid rgba(255,55,86,.38) !important;
       }
-    `}</style>
+      html[data-theme-scope="player"] .signup-form :is(input,button,a):focus-visible {
+        outline:2px solid #F4C75E !important;outline-offset:2px !important;
+      }
+\n    `}</style>
   </AuthLayout>;
 }
