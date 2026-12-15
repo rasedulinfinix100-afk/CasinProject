@@ -40,12 +40,13 @@ function countForRound(roundNo: number): number {
   return Math.round(1250 + 750 * Math.sin(roundNo * 0.075));
 }
 
-// Choose 3–11 high-stake sample participants per round. The count is
-// deterministic within a round, but adjacent rounds are guaranteed to differ.
+// Vary the high-stake cohort between 3 and 11 participants each round.
+// Alternating disjoint ranges guarantees adjacent rounds never have the same count.
 function largeBetCountForRound(roundNo: number): number {
-  const current = 3 + Math.floor(random01(hash32("large-bets:" + roundNo)) * 9);
-  const previous = 3 + Math.floor(random01(hash32("large-bets:" + (roundNo - 1))) * 9);
-  return current === previous ? 3 + ((current - 3 + 1) % 9) : current;
+  const value = random01(hash32("large-bets:" + roundNo));
+  return Math.floor(roundNo) % 2 === 0
+    ? 3 + Math.floor(value * 4)   // 3–6 on even rounds
+    : 7 + Math.floor(value * 5);  // 7–11 on odd rounds
 }
 function buildVirtualActivity(round: any) {
   const roundNo = Number(round.round_no);
