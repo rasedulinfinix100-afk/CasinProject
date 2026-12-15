@@ -2624,3 +2624,12 @@ Copy this block into the Work Log for each meaningful work batch:
 - [ ] Verify GitHub Actions build and Pages deployment.
 - [ ] Verify the final rendered layout on Android at the owner's device width; fine-tune only CSS if the deployed screenshot differs from the video reference.
 - **Changed files:** `app/PlayGames/Aviator/Components/BetSlot.tsx` (presentation markup reusing existing callbacks) and `app/PlayGames/Aviator/Components/styles/aviator.css` (visual styles only).
+
+
+## Aviator-only accidental bottom navigation removal (2026-12-15)
+
+- [x] Inspect the supplied Android screenshot and trace the custom bottom navigation/video button source in the repository. The legacy footer implementation is present in the pre-existing SiteFooter backup; the current SiteFooter is separate from the Aviator game markup.
+- [x] Back up the current Aviator stylesheet to `backups/2026-12-15/aviator-bottom-nav-removal-before/aviator.css`.
+- [x] Add an Aviator-route-scoped CSS rule to hide `.bottom-nav` whenever `.aviator-page` is present. This removes the accidental Home / center video-plus / tabs-style bar from Aviator without removing the shared footer on other site pages.
+- [x] No betting controls, game stage, round/status UI, wallet, server, Bridge, database, or global SiteFooter navigation logic was changed.
+- [ ] Verify the final deployed Aviator page on Android and confirm the bottom bar is gone while other pages retain their footer.
