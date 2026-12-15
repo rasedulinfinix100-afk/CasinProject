@@ -123,7 +123,7 @@ export default function GlobalAviatorHomePage() {
                         loading="lazy"
                       />
                       <div className="rr-activity-player">
-                        <strong>{item.player_label.replace(/^VIRTUAL\\s+/i, '')}</strong>
+                        <strong>{item.player_label.replace(/^VIRTUAL\s+/i, '')}</strong>
                         <span>Bet {money(item.stake_bdt)}</span>
                       </div>
                       <div className={`rr-activity-result rr-result-${item.status}`}>
