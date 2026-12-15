@@ -5173,3 +5173,13 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] No new database table, SQL migration, RPC, persistent activity rows, or log storage.
 - [x] No changes to Aviator Bet/Cancel/Cash Out, Auto Bet, Engine, Player API, wallet, settlement, Bridge, Project 1, or other game logic.
 - [ ] Verify Edge Function deployment, GitHub Actions build/Pages deployment, and PREVIOUS behavior on Android.
+ 
+## Aviator PREVIOUS layout and loading polish (2026-12-15)
+
+- [x] Place PLAYER / BET BDT / X / WIN BDT headings directly below Round Result and align each heading to its corresponding data column.
+- [x] Mask virtual player IDs as GiD**8 (prefix plus final digit only).
+- [x] Prefetch previous-round activity as soon as the current round ID is available, rather than waiting for the PREVIOUS tab click.
+- [x] Optimize previous-round reconstruction to generate only the 80 displayed rows; current-round activity generation remains unchanged.
+- [x] Remove duplicate PREVIOUS row rendering.
+- [x] Backup BetsFeed, Aviator CSS and virtual activity Edge Function before these updates.
+- [ ] Verify GitHub Actions deployment and Android load/display behavior.
