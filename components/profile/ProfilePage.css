@@ -117,3 +117,96 @@ html[data-theme="dark"][data-theme-scope="player"] .profile-page :is(
 /* Compact Player Profile mobile inset — match Deposit/Withdrawal content padding exactly. */
 .profile-page .profile-content{padding:9px 8px 14px}
 @media(min-width:700px){.profile-page .profile-content{padding:22px 24px 32px}}
+
+
+/* RRGD888 Casino Red/Black Profile theme — visual-only override. */
+html[data-theme="dark"][data-theme-scope="player"] .profile-page{
+  background:radial-gradient(ellipse at 50% 0%,rgba(117,8,28,.22),transparent 42%),#080609 !important;
+  color:#FFF4F5 !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .profile-topbar{
+  background:linear-gradient(180deg,rgba(22,5,10,.98),rgba(9,7,11,.97)) !important;
+  border-bottom:1px solid rgba(255,48,78,.48) !important;
+  box-shadow:0 5px 18px rgba(225,0,43,.12);
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .profile-topbar h1,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .profile-back,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .player-identity strong,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .level-heading strong,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .wallet-overview>strong,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .settings-row-title,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .logout-dialog h2,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .password-dialog h2{
+  color:#FFF4F5 !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .player-identity span,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .level-heading span,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .level-progress-label,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .settings-row-detail,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .logout-dialog>p,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .profile-loading{
+  color:#C6B8BE !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page :is(
+  .player-avatar,.level-card,.wallet-actions,.account-shortcuts,
+  .profile-settings .settings-group,.logout-dialog
+){
+  background:linear-gradient(145deg,#1B1017,#100B10 72%) !important;
+  border:1px solid rgba(255,55,86,.34) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.035),0 7px 20px rgba(0,0,0,.24);
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .player-avatar{
+  background:radial-gradient(circle at 35% 25%,#682033,#1A0D14 72%) !important;
+  border:2px solid #D8A83F !important;
+  box-shadow:0 0 14px rgba(235,30,65,.22);
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .player-avatar svg,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .wallet-icon,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .shortcut-icon,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .settings-row-icon,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .settings-row-chevron,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .display-mode-setting-icon{
+  color:#F4C75E !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .wallet-icon,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .display-mode-setting-icon{
+  background:rgba(216,168,63,.12) !important;border:1px solid rgba(216,168,63,.32) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .level-track{background:#080609 !important}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .level-track span{
+  background:linear-gradient(90deg,#E51B45,#FF6A55) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .wallet-action-primary,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .logout-confirm,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .password-save{
+  background:linear-gradient(100deg,#F21D49,#B90032) !important;
+  border:1px solid rgba(255,120,143,.45) !important;color:#FFF !important;
+  box-shadow:0 4px 14px rgba(220,0,48,.24) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .wallet-action-secondary,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .logout-cancel{
+  background:linear-gradient(145deg,#25141C,#130D12) !important;
+  border:1px solid rgba(255,55,86,.35) !important;color:#FFF4F5 !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .settings-row{
+  color:#FFF4F5 !important;border-bottom-color:rgba(255,55,86,.18) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .settings-row-danger .settings-row-title,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .settings-row-danger .settings-row-icon{
+  color:#FF647F !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .display-mode-options,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .password-dialog-input{
+  background:#0B080B !important;border-color:rgba(255,55,86,.32) !important;color:#FFF4F5 !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .display-mode-options button.active{
+  background:linear-gradient(100deg,#E51B45,#A90030) !important;border-color:#F45A78 !important;color:#FFF !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .profile-loading__spinner{
+  border-color:rgba(255,55,86,.18) !important;border-top-color:#FF315B !important;border-right-color:#D8A83F !important;
+  filter:drop-shadow(0 0 8px rgba(255,35,75,.28)) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page :is(
+  .profile-back,.player-card-link,.wallet-action,.account-shortcut,.settings-row,
+  .logout-cancel,.logout-confirm,.password-save,.display-mode-options button,.password-dialog-input
+):focus-visible{outline:2px solid #F4C75E !important;outline-offset:2px !important}
