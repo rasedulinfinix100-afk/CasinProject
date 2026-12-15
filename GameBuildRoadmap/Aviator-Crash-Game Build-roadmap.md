@@ -2644,3 +2644,17 @@ Copy this block into the Work Log for each meaningful work batch:
 - No Aviator game logic, server functions, Bridge, Wallet, SQL, or database settings were rolled back as part of this UI restoration. Earlier multiplier/server work is outside this UI restoration scope.
 - **Aviator Studio has not yet received the video-reference redesign or the requested removal of its separate bottom Home / tab controls.** Those changes must be made only in `app/PlayGames/AviatorStudio/` after reviewing the latest Studio roadmap and its component structure.
 - The earlier section titled `Aviator mobile UI — owner video-reference design update` is superseded by this correction and must not be treated as completed work for the original Aviator.
+
+
+## Virtual Activity — round-varying high-stake sample cohort (2026-12-15)
+
+- [x] Owner approved a narrowly scoped update to the existing Project 2 `aviator-virtual-activity` Edge Function only.
+- [x] Back up the exact deployed function source, the repository copy, and the detailed Aviator roadmap under `backups/2026-12-15/virtual-activity-tiered-bets-before/`.
+- [x] Each round now has a deterministic, varying cohort of 3–11 high-stake sample participants; adjacent round numbers are guaranteed not to use the same cohort size.
+- [x] The first cohort rows receive sample stakes from BDT 2,000 through BDT 10,000 inclusive; all remaining sample participants retain the existing BDT 1–500 stake range.
+- [x] High-stake sample participants use earlier cash-out targets (1.05x–1.55x) so they commonly appear as cash-outs after the live multiplier reaches those targets. Status and payout still follow the existing round phase and crash multiplier checks; no payout is shown before the target is reached.
+- [x] Existing participant totals, avatar selection, round lookup, virtual activity enable/disable config, API contract, and no-write/no-log behavior are preserved.
+- [x] Deployed only `aviator-virtual-activity` to Project 2 `tvmzoquucfxtqddmftid`; deployment returned ACTIVE version 6.
+- [x] Synced the same function source to `supabase/functions/aviator-virtual-activity/index.ts` on `main`.
+- [x] No SQL, tables, RPCs, storage, logs, other Edge Functions, Home Page component/styles, Aviator gameplay/engine, Bridge, Project 1, wallet/ledger, Admin or settlement logic were changed.
+- [ ] Verify live function output against an active round and confirm the Home Page shows the new high-stake rows after the next refresh; no persistent test rows or diagnostic logs are to be created.
