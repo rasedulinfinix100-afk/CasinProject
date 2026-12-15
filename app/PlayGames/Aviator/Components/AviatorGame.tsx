@@ -467,6 +467,56 @@ export default function AviatorGame() {
     return true;
   };
 
+  const reconcilePendingBet=async(id:1|2|3,roundId:string,stake:number,previousSlot:BetSlotState)=>{
+    // Bounded calls to the existing history action; it performs the existing intent recovery.
+    for(let attempt=0;attempt<3;attempt++){
+      const {data,error}=await aviatorPlayerRequest({action:'history'});
+      if(!error&&Array.isArray(data?.bets)){
+        setMyBets(data.bets);
+        const recovered=data.bets.find((bet:any)=>
+          String(bet.round_id)===String(roundId)&&Number(bet.slot_no)===id&&
+          Number(bet.stake_bdt)===stake&&['active','cashed_out','lost','refunded'].includes(String(bet.status))
+        );
+        if(recovered){
+          requestIds.current[id]=null;
+          const recoveredStatus=String(recovered.status);
+          const uiStatus=recoveredStatus==='refunded'?'ready':
+            recoveredStatus==='cashed_out'?'cashed':
+            recoveredStatus==='lost'?'lost':
+            phaseRef.current==='waiting'?'queued':
+            phaseRef.current==='flying'?'active':'lost';
+          setBetIds(current=>({...current,[id]:recoveredStatus==='refunded'?null:String(recovered.id)}));
+          if(recoveredStatus!=='refunded'){
+            applyWalletDelta('debit:'+String(recovered.id),-Number(recovered.stake_bdt??stake));
+            if(recoveredStatus==='cashed_out'&&Number(recovered.payout_bdt??0)>0)
+              applyWalletDelta('cashout:'+String(recovered.id),Number(recovered.payout_bdt));
+          }
+          setSlots(current=>current.map(slot=>slot.id===id?{
+            ...slot,status:uiStatus,
+            cashoutAt:recovered.cashout_multiplier==null?null:Number(recovered.cashout_multiplier),
+            payout:Number(recovered.payout_bdt??0),
+          }:slot));
+          setPendingActions(current=>({...current,[id]:null}));
+          busySlots.current.delete(id);
+          if(recoveredStatus==='refunded')showToast('Bet was refunded by the server. No Cash Out is available.');
+          return;
+        }
+        if(!data.recovery_pending){
+          requestIds.current[id]=null;
+          cancelAfterBetRef.current.delete(id);
+          setSlots(current=>current.map(slot=>slot.id===id?previousSlot:slot));
+          setPendingActions(current=>({...current,[id]:null}));
+          busySlots.current.delete(id);
+          showToast('The server did not record this bet. Cash Out is unavailable.');
+          return;
+        }
+      }
+      if(attempt<2)await new Promise<void>(resolve=>window.setTimeout(resolve,500*(attempt+1)));
+    }
+    // Fail closed: keep the button blank and disabled until server reconciliation succeeds.
+    showToast('Bet confirmation is still pending. This slot remains locked.');
+  };
+
   const placeBet=async(id:1|2|3,terminalRetry=false)=>{
     if(phaseRef.current==='flying'){
       if(!account.userId){showToast('Please sign in before placing a BDT bet.');return;}
@@ -495,12 +545,11 @@ export default function AviatorGame() {
       auto_cashout_multiplier:selected.autoCashOut?selected.autoCashOutAt:null,
     });
     if(data?.pending){
-      cancelAfterBetRef.current.delete(id);
-      setSlots(current=>current.map(slot=>slot.id===id?previousSlot:slot));
-      setPendingActions(current=>({...current,[id]:null}));
-      busySlots.current.delete(id);
+      // Debit is confirmed, but the persisted bet row is not yet available.
+      // Keep the button blank and locked until the existing server recovery confirms the bet.
+      setSlots(current=>current.map(slot=>slot.id===id?{...slot,status:'ready'}:slot));
       showToast('Bet is still being confirmed by the server.');
-      void loadMyBets();
+      void reconcilePendingBet(id,currentRoundId,selected.amount,previousSlot);
       return;
     }
     if(error||!data?.bet){
@@ -751,7 +800,7 @@ export default function AviatorGame() {
         <RecentRounds items={history} onMore={()=>setRoundHistoryOpen(true)}/>
         {engineStatus&&preloadState.round&&<div className="aviator-engine-status" role="status">{engineStatus}</div>}
         <GameStage phase={phase} multiplier={multiplier} countdown={countdown} countdownProgress={countdownProgress} crashAt={crashAt} flightElapsedMs={flightElapsedMs} minCrashMultiplier={currentProof?.config_snapshot?.min_crash_multiplier??null} roundId={currentRoundId} virtualSummary={virtualRoundSummary} virtualAvatars={virtualRoundBets.slice(0,3).map((bet:any)=>bet.avatar)}/>
-        <BettingPanel slots={slots} phase={phase} pendingActions={pendingActions} nextRoundQueued={nextRoundQueued} multiplier={multiplier} onAmountChange={changeAmount} onBet={placeBet} onCashout={cashout} onCancel={cancel} onAutoBetChange={toggleAutoBet} onAutoCashOutChange={toggleAutoCashOut} onAutoCashOutAtChange={setAutoCashOutAt}/>
+        <BettingPanel slots={slots} betIds={betIds} phase={phase} pendingActions={pendingActions} nextRoundQueued={nextRoundQueued} multiplier={multiplier} onAmountChange={changeAmount} onBet={placeBet} onCashout={cashout} onCancel={cancel} onAutoBetChange={toggleAutoBet} onAutoCashOutChange={toggleAutoCashOut} onAutoCashOutAtChange={setAutoCashOutAt}/>
         <div className="aviator-mobile-feed"><BetsFeed phase={phase} multiplier={multiplier} countdownProgress={countdownProgress} myItems={myBets} avatar={avatar} playerId={account.gameId||null} roundId={currentRoundId} allItems={allRoundBets} summary={allRoundSummary} virtualItems={virtualRoundBets} virtualSummary={virtualRoundSummary}/></div>
         <div className="aviator-footer"><span>PROVABLY FAIR GAME</span><span className="aviator-footer-wallet" aria-hidden="true"></span><button className="aviator-powered" onClick={()=>setHowToPlayOpen(true)}><span>powered by</span><strong>SPRIBE</strong></button></div>
       </div>
