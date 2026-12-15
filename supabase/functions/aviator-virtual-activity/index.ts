@@ -56,7 +56,6 @@ function buildVirtualActivity(round: any) {
   const liveMultiplier = round.phase === "flying" ? Math.max(1, Math.exp(0.085 * elapsedMs / 1000)) : 1;
   const crashMultiplier = round.phase === "crashed" ? Number(round.crash_multiplier) : null;
   const visibleRows = [];
-  let cashedOut = 0, active = 0, lost = 0, payoutTotal = 0, stakeTotal = 0;
 
   for (let index = 1; index <= count; index++) {
     const participantSeed = (seed ^ Math.imul(index, 0x9e3779b1)) >>> 0;
@@ -79,10 +78,6 @@ function buildVirtualActivity(round: any) {
     if (round.phase === "flying" && target <= liveMultiplier) status = "cashed_out";
     if (round.phase === "crashed") status = target < Number(crashMultiplier) ? "cashed_out" : "lost";
     const payout = status === "cashed_out" ? Number((stake * target).toFixed(2)) : 0;
-    if (status === "cashed_out") { cashedOut++; payoutTotal += payout; }
-    else if (status === "lost") lost++;
-    else active++;
-    stakeTotal += stake;
     const virtualId = "VIRTUAL GiD" + String(roundNo).padStart(7, "0") + String(index).padStart(5, "0");
     if (index <= 80) visibleRows.push({
       id: virtualId, round_no: roundNo, slot_no: 1, player_label: virtualId, avatar,
@@ -90,12 +85,41 @@ function buildVirtualActivity(round: any) {
       payout_bdt: payout, activity_type: "virtual",
     });
   }
+  // Show the highest stakes first so the larger sample bets are immediately visible.
+  visibleRows.sort((a: any, b: any) =>
+    b.stake_bdt - a.stake_bdt || a.id.localeCompare(b.id)
+  );
+
+  // The Home Page displays this complete 80-row list. Its headline total and
+  // bet-status counts are intentionally calculated from exactly these rows,
+  // so Total win BDT always equals the sum of the visible Cash Out payouts.
+  const displayedSummary = visibleRows.reduce((totals: any, row: any) => {
+    totals.stake_total += row.stake_bdt;
+    if (row.status === "cashed_out") {
+      totals.cashed_out++;
+      totals.cashout_total += row.payout_bdt;
+    } else if (row.status === "lost") {
+      totals.lost++;
+    } else {
+      totals.active++;
+    }
+    return totals;
+  }, { cashed_out: 0, active: 0, lost: 0, cashout_total: 0, stake_total: 0 });
+
   return {
     round_id: round.id, round_no: roundNo, phase: round.phase, virtual_bets: visibleRows,
     summary: {
-      players: count, cashed_out: cashedOut, active, lost,
-      cashout_total: Number(payoutTotal.toFixed(2)), stake_total: stakeTotal,
-      displayed_rows: visibleRows.length, total_rows: count, large_bet_players: largeBetCount,
+      // These counters describe the displayed list, not the larger generated pool.
+      players: visibleRows.length,
+      cashed_out: displayedSummary.cashed_out,
+      active: displayedSummary.active,
+      lost: displayedSummary.lost,
+      cashout_total: Number(displayedSummary.cashout_total.toFixed(2)),
+      stake_total: Number(displayedSummary.stake_total.toFixed(2)),
+      displayed_rows: visibleRows.length,
+      total_rows: visibleRows.length,
+      round_players: count,
+      large_bet_players: largeBetCount,
     },
   };
 }
