@@ -4899,3 +4899,18 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Move the Global Aviator footer into `document.body` using a client-side React portal so transformed/overflowing page ancestors cannot establish its fixed-position containing block or clip it.
 - [x] Enforce viewport anchoring with `position: fixed !important`, `top: auto`, `bottom: 0`, full width, and a high stacking order.
 - [ ] Verify footer remains stationary while scrolling on Android browser/WebView and desktop after deployment.
+
+
+## Shared Player Footer unification (2026-12-15 — owner approved)
+
+- [x] Upgrade the existing `components/SiteFooter.tsx` as the single shared Player footer, using the approved five-button Home / Play / Winners / Wallet / Profile (or Login when signed out) design.
+- [x] Render `SiteFooter` once from `app/layout.tsx` inside the existing Language, Account and Session providers so it is available across normal player pages.
+- [x] Remove the page-local `SiteFooter` from `components/LandingPage.tsx` and the Home-only `GlobalAviatorFooter` from `components/GlobalAviatorHomePage.tsx` to prevent duplicate footers.
+- [x] Remove the obsolete duplicate `components/GlobalAviatorFooter.tsx`; its approved design/navigation now lives in the shared `SiteFooter.tsx`.
+- [x] Preserve the existing signed-in Profile / signed-out Login rule and use the existing account-state and language providers.
+- [x] Keep the shared footer hidden on Admin, Login/Signup and full-screen Aviator/Aviator Studio game routes to avoid obstructing protected admin/auth screens and full-screen gameplay.
+- [x] Keep the shared footer fixed to the viewport bottom using a portal to `document.body`, with safe-area spacing for page content.
+- [x] Move the approved red/black footer styling into the shared `SiteFooter.tsx`; remove the Home-only footer styling and duplicate Home bottom padding.
+- [ ] Verify GitHub Actions build/deployment and browser behavior on Home, Profile, Deposit, Withdrawal, Transactions, Bonus, Notification and Support.
+- [ ] Verify no duplicate footer appears and that Admin/auth/full-screen game routes remain unobstructed.
+- **Protection:** no game logic, Wallet/financial functions, Supabase schema/RPC, Edge Functions, Bridge, or Admin functionality changed.
