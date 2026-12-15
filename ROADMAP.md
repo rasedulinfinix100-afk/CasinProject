@@ -5151,3 +5151,15 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Change only `app/PlayGames/Aviator/Components/styles/aviator.css`; `BetsFeed.tsx` and `AviatorGame.tsx` are unchanged.
 - [x] No Bet/Cancel/Cash Out, Auto Bet, Player API, SSE, Engine, Wallet, settlement, Bridge, Project 1, SQL or Edge Function changes.
 - [ ] Verify GitHub Pages deployment and owner mobile screenshot after hard refresh.
+
+
+## MY BET card styling matched to Home Live Activity (2026-12-15)
+
+- [x] Match real MY BETS rows to Home pill-card shape and responsive sizing.
+- [x] Mobile: 39px row, 28px avatar, 11px player/value text, 10px multiplier badge, pill radius.
+- [x] Larger screens: 58px row, 42px avatar, 13px player/value text, 12px multiplier badge.
+- [x] Align PLAYER / BET / X / WIN tracks to the same 34/25/16/25 proportions used by Home's final column alignment.
+- [x] Keep cashout/loss status colors, row data, MY BETS tab behavior, load-more behavior and all game logic unchanged.
+- [x] Back up stylesheet before editing under `backups/2026-12-15/aviator-my-bets-home-style-before/aviator.css`.
+- [x] CSS-only change; no Bet API, Cancel, Cash Out, wallet, engine, Bridge, Project 1, SQL or Edge Function changes.
+- [ ] Verify latest GitHub Pages deployment and mobile screenshot after hard refresh.
