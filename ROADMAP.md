@@ -5252,3 +5252,11 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Preserved Transactions, Bet History, Bonus, Referral, and existing remaining settings behavior.
 - [x] Backed up the pre-change shortcut component, stylesheet, and settings component under `backups/2026-12-16/profile-shortcuts-roundcards-before/`.
 - [ ] Verify the final Profile page visually on mobile after deployment.
+
+
+## Profile Shortcut Wrapper Border Correction — 2026-12-16
+- [x] Removed the square outer border/background/shadow from the shortcut-list wrapper.
+- [x] Preserved the same rounded shape and individual border on each Transactions, Bet History, Bonus, and Referral card.
+- [x] Kept the individual card spacing and visual treatment unchanged.
+- [x] Backed up `components/profile/ProfilePage.css` under `backups/2026-12-16/profile-shortcut-wrapper-border-before/`.
+- [ ] Verify on mobile after deployment.
