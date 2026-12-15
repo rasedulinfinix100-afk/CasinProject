@@ -4789,3 +4789,18 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Deploy Project 2 `aviator-studio-fairness` v2 and `aviator-studio-engine` v6; both reported ACTIVE.
 - [ ] Verify a newly created post-deployment round carries the v2 algorithm/mode and verify its revealed proof end-to-end. Round 15 was still running on the previous algorithm at the last read-only check, so no new-round result is claimed yet.
 - **Strict scope:** only the Project 2 Studio multiplier generation and matching fairness verifier were changed. No Aviator frontend/UI, Bet/Cancel/Cash Out/Auto Bet, animation/timing, Bridge, Wallet, Project 1, SQL/schema, Admin controls or existing financial logic was changed. No database settings or data were written.
+
+
+## Aviator mobile UI — owner video-reference design update (2026-12-15)
+
+- [x] Read the latest Master Roadmap and detailed Aviator roadmap on `main` before editing; inspect the owner-uploaded 14.23-second reference video.
+- [x] Back up the original `BetSlot.tsx` and `styles/aviator.css` under `backups/2026-12-15/aviator-video-reference-design-before/` before changing either file.
+- [x] Restyle the mobile Aviator flight stage to the reference's deep navy starfield, large square-like viewport, centered waiting aircraft, rotating propeller overlay, white live multiplier, and red flight curve/crash result.
+- [x] Restyle existing bet slots to the reference's charcoal rounded cards, black amount pill, compact preset pills, large green BET action, and two gray Autoplay / Auto Cash Out controls.
+- [x] Reuse existing Auto Bet and Auto Cash Out state/callbacks and existing Auto Cash Out target validation; no betting rules, amount limits, preset values, request handlers or settlement behavior were changed.
+- [x] Keep the existing three-slot data/state model and the current Bet / Cancel / Cash Out lifecycle unchanged. The reference styling applies to the existing rendered slots.
+- [x] Keep the existing server multiplier display rate, flight-point calculations, SVG path generation, plane movement, crash threshold, sound, round lifecycle and partner/waiting data logic unchanged. `GameStage.tsx` was not modified.
+- [x] No Supabase function, SQL/RPC, database, Bridge, Wallet, Project 1 or Project 2 backend changes were made for this visual update.
+- [ ] Verify GitHub Actions build and Pages deployment.
+- [ ] Verify the final rendered layout on Android at the owner's device width; fine-tune only CSS if the deployed screenshot differs from the video reference.
+- **Changed files:** `app/PlayGames/Aviator/Components/BetSlot.tsx` (presentation markup reusing existing callbacks) and `app/PlayGames/Aviator/Components/styles/aviator.css` (visual styles only).
