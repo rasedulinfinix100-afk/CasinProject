@@ -5,7 +5,6 @@ import type { BetSlotState, RoundPhase } from './aviator.types';
 
 type Props = { slot: BetSlotState; phase: RoundPhase; pendingAction: 'bet'|'cancel'|'cashout'|null; nextRoundQueued:boolean; multiplier: number; onAmountChange: (id: 1|2|3, amount: number) => void; onBet: (id: 1|2|3) => void; onCashout: (id: 1|2|3) => void; onCancel: (id: 1|2|3) => void; onAutoBetChange:(id:1|2|3,enabled:boolean)=>void; onAutoCashOutChange:(id:1|2|3,enabled:boolean)=>void; onAutoCashOutAtChange:(id:1|2|3,value:number)=>void };
 export default function BetSlot({ slot, phase, multiplier, pendingAction, nextRoundQueued, onAmountChange, onBet, onCashout, onCancel, onAutoBetChange, onAutoCashOutChange, onAutoCashOutAtChange }: Props) {
-  const [auto, setAuto] = useState(false);
   const [amountDraft,setAmountDraft]=useState(slot.amount.toFixed(2));
   const [autoCashOutDraft,setAutoCashOutDraft]=useState(slot.autoCashOutAt.toFixed(2));
   useEffect(()=>setAmountDraft(slot.amount.toFixed(2)),[slot.amount]);
@@ -17,10 +16,6 @@ export default function BetSlot({ slot, phase, multiplier, pendingAction, nextRo
   const roundBetLocked = phase === 'flying' && !canCashout && slot.status !== 'queued' && !nextRoundQueued;
   return (
     <section className="bet-slot">
-      <div className="slot-top">
-        <div className="slot-tabs"><button className={!auto?'selected':''} onClick={()=>setAuto(false)} type="button">BET</button><button className={auto?'selected':''} onClick={()=>setAuto(true)} type="button">AUTO</button></div>
-        <span>BET {slot.id} · {slot.id===1?'FIRST SLOT':slot.id===2?'SECOND SLOT':'THIRD SLOT'}</span>
-      </div>
       <div className="slot-controls">
         <div className="slot-controls-left">
           <div className="slot-amount">
@@ -42,10 +37,19 @@ export default function BetSlot({ slot, phase, multiplier, pendingAction, nextRo
         </button>
       </div>
       {nextRoundQueued&&<small className="auto-note">WAITING FOR NEXT ROUND · CANCEL ANYTIME</small>}
-      {auto && <div className="auto-settings">
-        <label className="auto-toggle"><input type="checkbox" checked={slot.autoBet} onChange={e=>onAutoBetChange(slot.id,e.target.checked)}/><span>Auto bet</span></label>
-        <label className="auto-toggle"><input type="checkbox" checked={slot.autoCashOut} disabled={locked} onChange={e=>onAutoCashOutChange(slot.id,e.target.checked)}/><span className="auto-toggle-label">Auto Cash Out</span><input className="auto-cashout-value" type="number" inputMode="decimal" min="1.01" max="1000000" step="0.01" aria-label="Auto cash out multiplier" disabled={locked} value={autoCashOutDraft} onChange={e=>setAutoCashOutDraft(e.target.value.replace(/[^0-9.]/g,''))} onBlur={()=>{const n=Number(autoCashOutDraft);const next=Number.isFinite(n)?Math.min(1000000,Math.max(1.01,Math.round(n*100)/100)):slot.autoCashOutAt;onAutoCashOutAtChange(slot.id,next);setAutoCashOutDraft(next.toFixed(2));}}/><button className="auto-cashout-clear" type="button" aria-label="Disable auto cash out" disabled={locked} onClick={()=>onAutoCashOutChange(slot.id,false)}>×</button></label>
-        <small>{slot.autoBet?'AUTO BET ACTIVE · REPEATS EACH ROUND':'AUTO BET OFF'}{slot.autoCashOut?' · AUTO CASH OUT ACTIVE':''}</small>
+      <div className="slot-reference-auto">
+        <button className={`slot-auto-button ${slot.autoBet?'is-active':''}`} type="button" aria-pressed={slot.autoBet} onClick={()=>onAutoBetChange(slot.id,!slot.autoBet)}>
+          <span className="slot-auto-symbol">◉</span> Autoplay
+        </button>
+        <label className={`slot-auto-button slot-auto-cashout ${slot.autoCashOut?'is-active':''}`}>
+          <input type="checkbox" checked={slot.autoCashOut} disabled={locked} onChange={e=>onAutoCashOutChange(slot.id,e.target.checked)}/>
+          <span>Auto Cash Out</span>
+        </label>
+      </div>
+      {slot.autoCashOut && <div className="slot-auto-target">
+        <span>Cash Out At</span>
+        <input type="number" inputMode="decimal" min="1.01" max="1000000" step="0.01" aria-label="Auto cash out multiplier" disabled={locked} value={autoCashOutDraft} onChange={e=>setAutoCashOutDraft(e.target.value.replace(/[^0-9.]/g,''))} onBlur={()=>{const n=Number(autoCashOutDraft);const next=Number.isFinite(n)?Math.min(1000000,Math.max(1.01,Math.round(n*100)/100)):slot.autoCashOutAt;onAutoCashOutAtChange(slot.id,next);setAutoCashOutDraft(next.toFixed(2));}}/>
+        <span>x</span>
       </div>}
     </section>
   );
