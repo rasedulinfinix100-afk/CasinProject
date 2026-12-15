@@ -5163,3 +5163,13 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Back up stylesheet before editing under `backups/2026-12-15/aviator-my-bets-home-style-before/aviator.css`.
 - [x] CSS-only change; no Bet API, Cancel, Cash Out, wallet, engine, Bridge, Project 1, SQL or Edge Function changes.
 - [ ] Verify latest GitHub Pages deployment and mobile screenshot after hard refresh.
+
+## Aviator PREVIOUS round virtual activity (2026-12-15)
+
+- [x] Replace the BetsFeed MY BETS tab with PREVIOUS; remove MY BETS from this feed UI.
+- [x] PREVIOUS reads the latest completed (`crashed`) round before the current round and shows its stored crash multiplier as Round Result.
+- [x] Reuse the existing deterministic virtual activity generator to reconstruct the same 80 visible sample rows for that previous round; show player, bet, cashout multiplier and payout/loss.
+- [x] Preserve ALL BETS and TOP tabs, current virtual feed flow, existing Home-matched four-column sizing and row styles.
+- [x] No new database table, SQL migration, RPC, persistent activity rows, or log storage.
+- [x] No changes to Aviator Bet/Cancel/Cash Out, Auto Bet, Engine, Player API, wallet, settlement, Bridge, Project 1, or other game logic.
+- [ ] Verify Edge Function deployment, GitHub Actions build/Pages deployment, and PREVIOUS behavior on Android.
