@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { createPortal } from 'react-dom';
-import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase';
 import { useAccountState } from '../lib/useAccountState';
@@ -10,7 +9,6 @@ import { useLanguage } from './LanguageProvider';
 
 export default function SiteHeader() {
   const account = useAccountState();
-  const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
   const {t}=useLanguage();
   const [unread, setUnread] = useState(0);
