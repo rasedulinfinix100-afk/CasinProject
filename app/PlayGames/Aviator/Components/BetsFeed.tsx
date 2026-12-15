@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { PROFILE_AVATARS, getProfileAvatarUrl } from '../../../../lib/profileAvatars';
+import { getProfileAvatarUrl } from '../../../../lib/profileAvatars';
+import { GAMING_URL, GAMING_ANON_KEY } from '../../../../lib/aviatorAdmin';
 
 type BetRow = {id:string;round_no:number;slot_no:number;stake_bdt:number|string;status:string;cashout_multiplier:number|string|null;payout_bdt:number|string;};
 type PublicBet = BetRow & {player_label:string;avatar:string};
@@ -16,10 +17,12 @@ function formatVirtualPlayerLabel(label: string) {
 }
 type Props = {phase:string;multiplier:number;countdownProgress?:number;myItems?:BetRow[];avatar?:string|null;playerId?:string|null;roundId?:string|null;allItems?:PublicBet[];summary?:any;virtualItems?:PublicBet[];virtualSummary?:any};
 
-export default function BetsFeed({phase,multiplier,countdownProgress=0,myItems=[],avatar=null,playerId=null,roundId=null,allItems=[],summary=null,virtualItems=[],virtualSummary=null}:Props) {
+export default function BetsFeed({phase,multiplier,countdownProgress=0,roundId=null,allItems=[],summary=null,virtualItems=[],virtualSummary=null}:Props) {
   const [tab,setTab]=useState('ALL BETS');
-  const [myVisible,setMyVisible]=useState(25);
-  useEffect(()=>setMyVisible(25),[roundId,myItems.length]);
+  const [previousActivity,setPreviousActivity]=useState<any>(null);
+  const [previousLoading,setPreviousLoading]=useState(false);
+  const [previousError,setPreviousError]=useState(false);
+  useEffect(()=>{ if(tab!=='PREVIOUS'||!roundId)return; let active=true; setPreviousLoading(true); setPreviousError(false); fetch(GAMING_URL+'/functions/v1/aviator-virtual-activity',{method:'POST',headers:{'Content-Type':'application/json',apikey:GAMING_ANON_KEY,Authorization:'Bearer '+GAMING_ANON_KEY},body:JSON.stringify({round_id:roundId,view:'previous'}),cache:'no-store'}).then(async response=>{const data=await response.json().catch(()=>null);if(!response.ok)throw new Error(data?.error||'PREVIOUS_ROUND_UNAVAILABLE');return data;}).then(data=>{if(active)setPreviousActivity(data?.phase==='crashed'&&Array.isArray(data?.virtual_bets)?data:null);}).catch(()=>{if(active){setPreviousActivity(null);setPreviousError(true);}}).finally(()=>{if(active)setPreviousLoading(false);});return()=>{active=false;}; },[tab,roundId]);
   const [virtualVisible,setVirtualVisible]=useState(0);
   const [virtualFlow,setVirtualFlow]=useState({roundId:null as string|null,players:0,cashedOut:0,totalWin:0});
   const flowRef=useRef(virtualFlow);
@@ -61,13 +64,20 @@ export default function BetsFeed({phase,multiplier,countdownProgress=0,myItems=[
     },80);
     return()=>window.clearInterval(timer);
   },[roundId,phase,virtualItems.length]);
-  const rows=tab==='MY BETS'?myItems.slice(0,myVisible):tab==='ALL BETS'?allItems:[];
+  const rows=tab==='ALL BETS'?allItems:[];
   return <aside className="bets-feed">
-    <div className="feed-tabs">{['ALL BETS','MY BETS','TOP'].map(t=><button type="button" key={t} className={tab===t?'active':''} onClick={()=>setTab(t)}>{t}</button>)}</div>
+    <div className="feed-tabs">{['ALL BETS','PREVIOUS','TOP'].map(t=><button type="button" key={t} className={tab===t?'active':''} onClick={()=>setTab(t)}>{t}</button>)}</div>
     {tab==='ALL BETS'&&<div className="all-bets-summary">
       <div className="all-bets-players"><strong>{summary?.players??0}</strong><small>PLAYERS</small><div className="all-bets-avatars">{(summary?.latest_players??[]).map((p:any,i:number)=><img key={i} src={getProfileAvatarUrl(p.avatar)} alt="" />)}</div></div>
       <div className="all-bets-live"><strong>{summary?.not_cashed_out??0}</strong><small>NOT CASHED OUT</small></div>
       <div className="all-bets-payout"><strong>৳{Number(summary?.cashout_total??0).toLocaleString('en-US',{maximumFractionDigits:2})}</strong><small>TOTAL CASH OUT</small></div>
+    </div>}
+    {tab==='PREVIOUS'&&<div className="previous-round-result">
+      <small>Round Result</small>
+      <strong>{previousActivity?.result_multiplier!=null?Number(previousActivity.result_multiplier).toFixed(2)+'x':previousLoading?'Loading…':'—'}</strong>
+      {previousActivity?.round_no!=null&&<span>Round #{Number(previousActivity.round_no).toLocaleString('en-US')}</span>}
+      {previousError&&<span>Previous round could not be loaded. Please retry.</span>}
+      {!previousLoading&&!previousError&&!previousActivity&&<span>No completed previous round available.</span>}
     </div>}
     <div className="feed-heading feed-heading-compact" aria-hidden="true"></div>
     {tab!=='TOP'&&<div className="feed-columns"><span>PLAYER</span><span>BET BDT</span><span>x</span><span>WIN BDT</span></div>}
@@ -76,8 +86,8 @@ export default function BetsFeed({phase,multiplier,countdownProgress=0,myItems=[
       const cashedOut=bet.status==='cashed_out';
       const mv=bet.cashout_multiplier==null?null:Number(bet.cashout_multiplier);
       const mc=mv===null?'':mv<2?'is-low':mv<10?'is-medium':'is-high';
-      const player=tab==='MY BETS'?(playerId||'YOU'):bet.player_label;
-      const image=tab==='MY BETS'?(avatar||PROFILE_AVATARS[0]):bet.avatar;
+      const player=bet.player_label;
+      const image=bet.avatar;
       return <div className={`feed-row my-bet-feed-row ${cashedOut?'is-cashed-out':'is-not-cashed-out'}`} key={bet.id}>
         <span className="feed-player"><i className="my-bet-avatar">{image?<img src={getProfileAvatarUrl(image)} alt="" />:player.slice(0,1)}</i><span>{player}</span></span>
         <b>{Number(bet.stake_bdt).toLocaleString('en-US')}</b>
@@ -111,8 +121,8 @@ export default function BetsFeed({phase,multiplier,countdownProgress=0,myItems=[
         <strong className={cashedOut?'feed-win':''}>{bet.status==='lost'?'0':Number(bet.payout_bdt)>0?Number(bet.payout_bdt).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—'}</strong>
       </div>;
     })}
-    {rows.length===0&&<div className="feed-empty" aria-live="polite"></div>}
-    {tab==='MY BETS'&&myItems.length>myVisible&&<button type="button" className="feed-load-more" onClick={()=>setMyVisible(n=>n+10)}>LOAD MORE · 10</button>}
+    {((tab==='ALL BETS'&&rows.length===0&&virtualItems.length===0)||(tab==='PREVIOUS'&&!previousLoading&&!previousError&&!previousActivity))&&<div className="feed-empty" aria-live="polite"></div>}
+
     <div className="feed-foot feed-foot-compact" aria-hidden="true"></div>
   </aside>;
 }
