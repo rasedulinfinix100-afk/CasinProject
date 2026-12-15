@@ -5212,3 +5212,14 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Back up aviator.css before the CSS-only adjustment.
 - [x] No game logic, API, database, or wallet changes.
 - [ ] Verify GitHub Pages build and Android screenshot.
+
+## Aviator compact status popup and bet button label (2026-12-16)
+
+- [x] Identify the shared round-status popup in `AviatorGame.tsx` and its presentation rules in `aviator.css`.
+- [x] Reduce popup vertical thickness by approximately 55% on mobile and compact the icon, payout pill and close control proportionally.
+- [x] Preserve popup text, success/cashout content, close action, visibility timing and accessibility announcement.
+- [x] Hide only the visible `PLACING BET...` label while a bet request is processing; retain the pending-action state, button processing class, disabled behavior, request and server-confirmation flow.
+- [x] Back up `aviator.css` and `BetSlot.tsx` before edits.
+- [x] Presentation-only changes; no database, Edge Function, Wallet, Bridge, Bet/Cancel/Cash Out or settlement logic changes.
+- [ ] Verify GitHub Actions/Pages deployment and popup sizing on Android at the user's device scale.
+
