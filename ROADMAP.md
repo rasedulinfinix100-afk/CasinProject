@@ -4974,3 +4974,14 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Force Referral Link field background/border/text and Copy/Share buttons to the same Casino Red/Black palette, overriding the legacy blue player theme.
 - [x] Limit changes to scoped CSS in `styles/global.css`; no component markup, form behavior, auth logic, referral logic, data calls, wallet logic, Admin styles or Supabase functions changed.
 - [ ] Verify GitHub Actions build and owner Android screenshots after deployment.
+
+
+## Wallet Deposit, Withdrawal, Turnover and Transactions Casino Red/Black visual refresh (2026-12-15)
+
+- [x] Review the latest main roadmap, all four wallet route wrappers, page components and their existing stylesheets.
+- [x] Apply the supplied RRGD888 reference palette to Deposit, Withdrawal, Turnover and Transactions: near-black page background, dark wine/black cards, subtle red borders/glow, red gradient primary actions, white text and soft-gray secondary text.
+- [x] Match payment method selection and amount preset active states to the red casino palette while retaining payment logos and existing layout geometry.
+- [x] Match turnover progress track/fill and status surfaces to the casino palette.
+- [x] Match transaction tabs, transaction cards and supporting surfaces to the casino palette while preserving semantic approved/paid, pending and rejected status colors.
+- [x] Limit changes to the four existing page CSS files under `components/wallet/`; leave all TSX, APIs, Supabase functions/schema, wallet calculations, payment validation, turnover rules, transaction loading/cache, shared Header/Footer, Admin and Bridge unchanged.
+- [ ] Verify GitHub Actions build and owner Android screenshots after deployment.
