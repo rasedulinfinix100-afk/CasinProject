@@ -4997,3 +4997,15 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Correct Transactions tabs, list header, transaction rows and refresh/back controls while retaining meaningful approved/pending/rejected status colors.
 - [x] No TSX, API, Supabase, wallet calculations, payment validation, turnover rule, transaction data or shared footer behavior changed.
 - [ ] Verify build and all four Android pages after deployment.
+
+
+## Player Bonus, Support and Notification Global Aviator palette refresh (2026-12-15)
+
+- [x] Review latest main roadmap, route wrappers, player page components and existing stylesheets.
+- [x] Apply exact Global Aviator/Home/Footer palette roles to Player Bonus: `#080507` page background, wine/black cards, `rgba(255,35,70,.72)` borders, `#FF1744` action gradient and `#FFD21C` accents.
+- [x] Recolor Bonus claim celebration and duplicate-claim overlays, gift animation, progress, reward amount and action buttons to match the casino palette.
+- [x] Apply the same palette to Player Support panels, form fields, ticket rows, messages, action buttons and semantic status states.
+- [x] Apply the same palette to Player Notifications header, toolbar, unread/read cards, icons, links and state controls.
+- [x] Limit changes to `components/bonus/BonusClaimPage.css`, `components/support/SupportPage.css`, and `components/notification/NotificationPage.css`.
+- [x] Preserve all TSX, Bonus claim logic, reward validation, support ticket/message APIs, notification loading/read state, Supabase calls, Admin views, shared Header/Footer and all wallet/financial logic unchanged.
+- [ ] Verify GitHub Actions build and all three Player pages on Android/mobile and desktop.
