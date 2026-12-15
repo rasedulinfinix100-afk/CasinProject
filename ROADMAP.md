@@ -4945,3 +4945,13 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Preserve ReferralPage.tsx, referral-system Edge Function, commission calculations, referral link copy/share, transfer/idempotency, turnover, session/auth, and all data behavior unchanged.
 - [x] Leave Admin Referral Control, wallet/financial logic, Supabase schema/RPC/Edge Functions, Bridge, shared Header/Footer and other pages untouched.
 - [ ] Verify GitHub Actions build and deployed Referral page on Android/mobile and desktop.
+
+
+## Player Login and Signup Casino Red/Black visual refresh (2026-12-15)
+
+- [x] Review latest main roadmap and inspect Login, Signup and shared AuthLayout implementation before editing.
+- [x] Apply the same black/deep-red background, premium dark card, red gradient submit button, subtle red glow/borders, white text and gold accents to Login and Signup.
+- [x] Keep changes limited to the existing visual style blocks in `components/LoginPage.tsx` and `components/SignupPage.tsx`.
+- [x] Preserve all login/signup TSX behavior, phone normalization, +88 prefix, Game ID login, referral-code capture, device fingerprint, validation, Supabase Auth Edge Function calls, session setup, redirects and Game ID result unchanged.
+- [x] Leave shared AuthLayout structure, Supabase functions/schema, wallet/financial logic, Admin, games, Bridge and other pages untouched.
+- [ ] Verify GitHub Actions build and deployed Login/Signup pages on Android/mobile and desktop.
