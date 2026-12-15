@@ -4935,3 +4935,13 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Preserve all Profile and Submit Details TSX components, Supabase/Auth calls, session checks, validation, form submission, logout, navigation and data behavior unchanged.
 - [x] Leave global styles, shared Header/Footer, Admin, games, wallet/financial logic, Supabase schema/RPC/Edge Functions and Universal Gaming Bridge untouched.
 - [ ] Verify the GitHub Actions build and deployed Profile/Submit Details pages on Android/mobile and desktop.
+
+
+## Player Referral page Casino Red/Black visual refresh (2026-12-15)
+
+- [x] Review latest main roadmap and inspect the player Referral page and stylesheet before editing.
+- [x] Apply the same casino black/deep-red gradient surfaces, red glow/borders, red action buttons, white text and gold accents used on Profile and Submit Details.
+- [x] Limit implementation to `components/referral/ReferralPage.css`.
+- [x] Preserve ReferralPage.tsx, referral-system Edge Function, commission calculations, referral link copy/share, transfer/idempotency, turnover, session/auth, and all data behavior unchanged.
+- [x] Leave Admin Referral Control, wallet/financial logic, Supabase schema/RPC/Edge Functions, Bridge, shared Header/Footer and other pages untouched.
+- [ ] Verify GitHub Actions build and deployed Referral page on Android/mobile and desktop.
