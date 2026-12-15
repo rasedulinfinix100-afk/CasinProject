@@ -2971,3 +2971,79 @@ html body .aviator-header .aviator-balance strong .aviator-balance-amount{
   .virtual-feed-row>b,.virtual-feed-row>strong{font-size:11px!important}
   .virtual-feed-row .my-bet-multiplier strong{font-size:10px!important}
 }
+
+
+/* Exact Home Live Activity mobile sizing/alignment for Aviator virtual rows only.
+   Keep the existing Aviator tabs, summary, feed wrapper and all game logic unchanged. */
+.virtual-feed-columns,
+.virtual-feed-row{
+  grid-template-columns:minmax(0,1.85fr) minmax(70px,.58fr) minmax(42px,.30fr) minmax(76px,.58fr)!important;
+  align-items:center!important;
+  column-gap:8px!important;
+}
+.virtual-feed-columns{
+  height:34px!important;
+  min-height:34px!important;
+  padding:0 13px!important;
+  margin:0 0 7px!important;
+  border-bottom:1px solid #343b43!important;
+  font-size:11px!important;
+  font-weight:600!important;
+}
+.virtual-feed-columns span{white-space:nowrap!important}
+.virtual-feed-columns span:nth-child(1){text-align:left!important}
+.virtual-feed-columns span:nth-child(2),
+.virtual-feed-columns span:nth-child(4){text-align:right!important}
+.virtual-feed-columns span:nth-child(3){text-align:center!important}
+.virtual-feed-row{
+  height:58px!important;
+  min-height:58px!important;
+  max-height:58px!important;
+  padding:6px 13px!important;
+  margin:0 0 7px!important;
+  border-radius:999px!important;
+  font-size:13px!important;
+}
+.virtual-feed-row .feed-player{gap:9px!important}
+.virtual-feed-row .my-bet-avatar{
+  width:42px!important;
+  height:42px!important;
+  flex:0 0 42px!important;
+}
+.virtual-feed-row .feed-player>span{font-size:13px!important}
+.virtual-feed-row>b,
+.virtual-feed-row>strong{font-size:13px!important}
+.virtual-feed-row .my-bet-multiplier strong{font-size:12px!important;padding:4px 7px!important}
+@media(max-width:430px){
+  .virtual-feed-columns,
+  .virtual-feed-row{
+    grid-template-columns:minmax(0,1.85fr) minmax(58px,.58fr) minmax(36px,.30fr) minmax(64px,.58fr)!important;
+    column-gap:5px!important;
+  }
+  .virtual-feed-columns{
+    height:29px!important;
+    min-height:29px!important;
+    padding:0 9px!important;
+    margin:0 0 5px!important;
+    font-size:9px!important;
+  }
+  .virtual-feed-row{
+    height:39px!important;
+    min-height:39px!important;
+    max-height:39px!important;
+    padding:3px 9px!important;
+    margin:0 0 6px!important;
+    border-radius:999px!important;
+    font-size:11px!important;
+  }
+  .virtual-feed-row .feed-player{gap:6px!important}
+  .virtual-feed-row .my-bet-avatar{
+    width:28px!important;
+    height:28px!important;
+    flex:0 0 28px!important;
+  }
+  .virtual-feed-row .feed-player>span{font-size:11px!important}
+  .virtual-feed-row>b,
+  .virtual-feed-row>strong{font-size:11px!important}
+  .virtual-feed-row .my-bet-multiplier strong{font-size:10px!important;padding:3px 5px!important}
+}
