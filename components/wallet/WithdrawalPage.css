@@ -471,3 +471,34 @@ html[data-theme="dark"][data-theme-scope="player"] .withdraw-page .withdraw-poli
 @media(max-width:320px){
   .withdraw-page .deposit-method-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
+
+
+/* RRGD888 casino reference palette — final visual-only Withdrawal override. */
+html[data-theme-scope="player"] .withdraw-page{
+ background:radial-gradient(ellipse at 50% 0%,rgba(117,8,28,.2),transparent 42%),#080609 !important;
+ color:#FFF4F5 !important;
+}
+html[data-theme-scope="player"] .withdraw-page :is(.deposit-topbar,.deposit-panel,.deposit-instructions,.deposit-history,.deposit-method-grid){
+ background:linear-gradient(145deg,#1B1017,#100B10 72%) !important;
+ border-color:rgba(255,55,86,.38) !important;color:#FFF4F5 !important;
+}
+html[data-theme-scope="player"] .withdraw-page :is(.deposit-back,.deposit-currency,.deposit-amount-field,.deposit-extra-field input,.deposit-method-card,.withdraw-presets button,.withdraw-available-row){
+ background:#0B080B !important;border-color:rgba(255,55,86,.32) !important;color:#FFF4F5 !important;
+}
+html[data-theme-scope="player"] .withdraw-page .deposit-method-card.selected,
+html[data-theme-scope="player"] .withdraw-page .withdraw-presets button.active,
+html[data-theme-scope="player"] .withdraw-page .withdraw-presets button[aria-pressed="true"]{
+ background:linear-gradient(145deg,#35101D,#1B0B12) !important;
+ border:1.5px solid #FF315B !important;box-shadow:0 0 12px rgba(220,0,48,.18) !important;color:#FFF4F5 !important;
+}
+html[data-theme-scope="player"] .withdraw-page .deposit-submit{
+ background:linear-gradient(100deg,#F21D49,#B90032) !important;
+ border:1px solid rgba(255,120,143,.55) !important;color:#FFF !important;
+ box-shadow:0 4px 14px rgba(220,0,48,.24) !important;
+}
+html[data-theme-scope="player"] .withdraw-page .deposit-submit:disabled{
+ background:linear-gradient(100deg,#6E1B30,#43101F) !important;border-color:rgba(255,55,86,.25) !important;color:#C6B8BE !important;
+}
+html[data-theme-scope="player"] .withdraw-page :is(h1,h2,h3,label,strong,b,.deposit-currency,.currency-symbol){color:#FFF4F5 !important;}
+html[data-theme-scope="player"] .withdraw-page :is(p,small,.deposit-amount-help,.deposit-guidelines,.withdraw-loading,.wallet-page-loading){color:#C6B8BE !important;}
+html[data-theme-scope="player"] .withdraw-page :is(input,button,a):focus-visible{outline:2px solid #F4C75E !important;outline-offset:2px !important;}
