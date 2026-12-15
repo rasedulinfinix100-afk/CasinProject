@@ -5223,3 +5223,14 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Presentation-only changes; no database, Edge Function, Wallet, Bridge, Bet/Cancel/Cash Out or settlement logic changes.
 - [ ] Verify GitHub Actions/Pages deployment and popup sizing on Android at the user's device scale.
 
+## Aviator server-confirmed Bet button lifecycle — 2026-12-16
+
+- [x] Reviewed the supplied 41.84 FPS recording frame-by-frame: both slots briefly displayed a yellow amount-only state while the Bet request was unresolved; one slot later returned to BET while the other became CASH OUT.
+- [x] Verified Project 2 aviator-player-api v14 read-only: a new Bet must be reserved during the authoritative waiting window; an existing intent can finish after countdown close; if debit succeeds but recording the bet row fails, the API returns HTTP 202 with pending=true; the history action invokes existing intent recovery.
+- [x] Frontend Cash Out eligibility now requires a persisted bet ID returned or recovered from the server, in addition to the active/flying slot state.
+- [x] During a pending Bet request, the action button is blank muted charcoal and disabled; no yellow flash, amount or text is shown.
+- [x] For the existing HTTP 202 recovery path, keep the slot locked and perform at most three bounded calls to the existing history/recovery action. If unresolved, fail closed and keep the slot disabled.
+- [x] Preserve existing Bet, Cancel-after-confirmation, Cash Out, API payloads and wallet idempotency. No Edge Function, SQL, RPC, Bridge, Wallet API, schema, log table or persistent query storage changed.
+- [x] Back up BetSlot.tsx, BettingPanel.tsx, AviatorGame.tsx and aviator.css before edits.
+- [ ] GitHub Actions build/deploy and Android visual verification pending. No real-money test bet was placed.
+
