@@ -1,5 +1,5 @@
-import LandingPage from '../components/LandingPage';
+import GlobalAviatorHomePage from '../components/GlobalAviatorHomePage';
 
 export default function HomePage() {
-  return <LandingPage />;
+  return <GlobalAviatorHomePage />;
 }
