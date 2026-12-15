@@ -675,3 +675,17 @@ This section supersedes the earlier Phase 2 statuses in sections 22–24 where l
 - [ ] Verify the authenticated SSE stream and reconnect/fallback behavior with Studio OFF and Bridge registration disabled before enabling gameplay.
 - [ ] This intentionally follows the existing Aviator's connected-browser stream model. If all browsers disconnect, the stream stops; autonomous background operation would still require a separate scheduler. The SSE approach itself does not require a Project 2 database restart, and no restart was performed.
 - [ ] No Bridge-backed wallet operation or real-money test was executed.
+
+
+## Aviator Studio video-reference visual update — 2026-12-15
+
+- [x] Read the latest Master Roadmap and Aviator Studio roadmap on `main` before editing.
+- [x] Confirmed the requested target is only `app/PlayGames/AviatorStudio/`; original Aviator files are explicitly out of scope.
+- [x] Backed up Studio CSS and component before edits under `backups/2026-12-15/aviator-studio-video-reference-design-before/`.
+- [x] Applied the supplied video-reference visual styling to the Studio flight stage, starfield, multiplier/flight curve, bet cards, amount controls, quick amount buttons, green BET action and gray Autoplay / Auto Cash Out controls.
+- [x] Removed the Studio component's own bottom Home / Rules-plus / My Bets navigation markup. Rules and My Bets remain available through the existing Studio menu.
+- [x] Hid the shared site `.bottom-nav` only while `.aviator-studio-page` is mounted. Other routes retain the shared footer.
+- [x] Changes are limited to Studio frontend presentation files: `AviatorStudioGame.tsx` (removal of bottom navigation markup only) and `aviator-studio.css` (visual styling and Studio-scoped footer hiding).
+- [x] Existing bet state, Bet/Cancel/Cash Out handlers, Auto Bet, Auto Cash Out state/validation, stream/polling, multiplier clock, fairness, menu/modal behavior and API calls were not changed.
+- [ ] Verify GitHub Actions build/deploy and inspect the rendered Studio UI on Android; make any further visual adjustments only within `app/PlayGames/AviatorStudio/`.
+- **Strict isolation:** no file under `app/PlayGames/Aviator/` was edited for this Studio update. No backend, Supabase, SQL, Bridge, Wallet or Project 1 resource was changed.
