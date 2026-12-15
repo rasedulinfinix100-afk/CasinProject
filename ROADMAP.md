@@ -1,6 +1,6 @@
 # CasinProject — Master Roadmap
 
-Last reviewed: 2026-12-13 (Project 2 CasinProject-Gaming created and connection verified ACTIVE_HEALTHY; minimal logging/storage policy recorded)
+Last reviewed: 2026-12-15 (Project 2 CasinProject-Gaming created and connection verified ACTIVE_HEALTHY; minimal logging/storage policy recorded)
 Repository: https://github.com/rasedulinfinix100-afk/CasinProject
 Primary branch: `main`
 
@@ -4776,3 +4776,16 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Updated the detailed Aviator roadmap with scope and pending verification.
 - [ ] Confirm GitHub Actions build/deployment and full-round Android browser synchronization.
 - **Protection:** no Supabase SQL/RPC, Edge Function, Universal Gaming Bridge, Project 1 wallet/auth/financial logic, or game betting/settlement logic changed.
+
+
+## Aviator Project 2 — 1% crash distribution correction (2026-12-15)
+
+- [x] Back up the pre-change Studio engine, Studio fairness endpoint, shared fairness core and shared Studio helper under `backups/2026-12-15/aviator-crash-distribution-before/`.
+- [x] Replace only the new-round multiplier sampler with the versioned `aviator-studio-crash-1pct-v2` HMAC-SHA256 inverse crash distribution; retain the legacy bounded sampler for verifying historical rounds.
+- [x] Keep Admin-configured minimum/maximum multiplier bounds and the existing NULL defaults (effective 1.00x–1000.00x) unchanged.
+- [x] Add version-aware Studio fairness verification for both legacy `aviator-studio-bounded-v1` rounds and new `aviator-studio-crash-1pct-v2` rounds.
+- [x] Record distribution metadata `provably_fair_crash_1pct_v2`; record 1% house edge / 99% RTP metadata only when the effective minimum is 1.00x.
+- [x] Offline statistical check across 100,000 deterministic HMAC samples: median 1.98x; 50.436% below 2x; 80.289% below 5x; 90.153% below 10x; 0.962% at/above 100x; 0.482% at/above 200x; 0.234% at/above 400x; maximum bounded at 1000x.
+- [x] Deploy Project 2 `aviator-studio-fairness` v2 and `aviator-studio-engine` v6; both reported ACTIVE.
+- [ ] Verify a newly created post-deployment round carries the v2 algorithm/mode and verify its revealed proof end-to-end. Round 15 was still running on the previous algorithm at the last read-only check, so no new-round result is claimed yet.
+- **Strict scope:** only the Project 2 Studio multiplier generation and matching fairness verifier were changed. No Aviator frontend/UI, Bet/Cancel/Cash Out/Auto Bet, animation/timing, Bridge, Wallet, Project 1, SQL/schema, Admin controls or existing financial logic was changed. No database settings or data were written.
