@@ -5078,3 +5078,15 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Sync the deployed function source to GitHub `main`.
 - [x] No Home Page UI, CSS, game logic, Aviator Engine, SQL, schema, Bridge, Project 1, wallet, or other Edge Functions changed in this correction.
 - [ ] Verify live round response and confirm the in-game player badge again shows a count in the 500–2,500 range.
+
+
+## Virtual high-stake cohort increased to 11–45 (2026-12-15)
+
+- [x] Back up deployed v9 and repository v9 source under `backups/2026-12-15/large-bet-cohort-11-45-before/`.
+- [x] Increase the round-varying high-stake participant cohort from 3–11 to 11–45.
+- [x] Use deterministic round-specific values in the 11–27 and 28–45 ranges on alternating rounds, so adjacent rounds always have different counts.
+- [x] Preserve high-stake amounts at BDT 2,000–10,000, descending bet sorting, full server-side player count 500–2,500, the 80-row Home Page list, and visible-list Total Win reconciliation.
+- [x] Deploy only Project 2 `aviator-virtual-activity`; latest deployment returned ACTIVE version 10.
+- [x] Sync deployed function source to GitHub `main`.
+- [x] Home Page retains its simulated activity disclosure.
+- [x] No other function, Home Page UI, CSS, SQL, table, RPC, storage, log, Bridge, Aviator Engine, Project 1, wallet, or settlement logic changed.
