@@ -4914,3 +4914,13 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [ ] Verify GitHub Actions build/deployment and browser behavior on Home, Profile, Deposit, Withdrawal, Transactions, Bonus, Notification and Support.
 - [ ] Verify no duplicate footer appears and that Admin/auth/full-screen game routes remain unobstructed.
 - **Protection:** no game logic, Wallet/financial functions, Supabase schema/RPC, Edge Functions, Bridge, or Admin functionality changed.
+
+
+## Shared Header visual alignment and fixed positioning (2026-12-15)
+
+- [x] Update `components/SiteHeader.tsx` to match the shared footer's red border, dark red/black gradient, rounded lower corners, subtle red glow and blur treatment.
+- [x] Pin the header to the viewport top with `position: fixed !important`, high stacking order and safe-area top padding.
+- [x] Render the header through a React portal into `document.body` so page-level overflow/transform containers cannot make it scroll with content or clip it.
+- [x] Reserve top content space while the shared header is mounted to prevent content being hidden behind it.
+- [x] Preserve existing brand, notification, account balance, signup and existing refresh behavior; no backend or financial logic changed.
+- [ ] Verify header remains stationary during Android/desktop scrolling and that content spacing is correct after deployment.
