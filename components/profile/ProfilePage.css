@@ -210,3 +210,19 @@ html[data-theme="dark"][data-theme-scope="player"] .profile-page :is(
   .profile-back,.player-card-link,.wallet-action,.account-shortcut,.settings-row,
   .logout-cancel,.logout-confirm,.password-save,.display-mode-options button,.password-dialog-input
 ):focus-visible{outline:2px solid #F4C75E !important;outline-offset:2px !important}
+
+
+/* Keep the shortcut list wrapper invisible; only each individual rounded card has a border. */
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .profile-content > .account-shortcuts{
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  padding:0!important;
+  margin:0!important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .profile-content > .account-shortcuts > .account-shortcut{
+  border:1px solid rgba(255,55,86,.34)!important;
+  border-radius:16px!important;
+}
