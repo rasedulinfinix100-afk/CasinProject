@@ -157,13 +157,17 @@ Deno.serve(async (req: Request) => {
     .select("id,round_no,phase,started_at,crash_multiplier").eq("id", roundId).maybeSingle();
   if (error || !round) return reply({ error: "ROUND_NOT_FOUND" }, 404);
   if (view === "previous") {
-    const { data: previousRound, error: previousError } = await db.from("aviator_rounds")
-      .select("id,round_no,phase,started_at,crash_multiplier")
-      .eq("phase", "crashed")
-      .lt("round_no", round.round_no)
-      .order("round_no", { ascending: false })
-      .limit(1)
-      .maybeSingle();
+    const previousLookup = round.phase === "crashed"
+      ? { data: round, error: null }
+      : await db.from("aviator_rounds")
+        .select("id,round_no,phase,started_at,crash_multiplier")
+        .eq("phase", "crashed")
+        .lt("round_no", round.round_no)
+        .order("round_no", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+    const previousRound = previousLookup.data;
+    const previousError = previousLookup.error;
     if (previousError) return reply({ error: "PREVIOUS_ROUND_LOOKUP_FAILED" }, 503);
     if (!previousRound) return reply({
       round_id: null, round_no: null, phase: "no_previous", result_multiplier: null,
