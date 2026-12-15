@@ -703,3 +703,14 @@ This section supersedes the earlier Phase 2 statuses in sections 22–24 where l
 - [x] Safety backup before this refinement: `backups/2026-12-15/aviator-studio-video-reference-exact-pass-before/`.
 - [x] Commit comparison confirms this refinement changed only `app/PlayGames/AviatorStudio/Components/AviatorStudioGame.tsx`, `app/PlayGames/AviatorStudio/Components/aviator-studio.css`, and the two Studio safety-backup files. No `app/PlayGames/Aviator/` file was touched.
 - [ ] GitHub Actions build/deploy and Android visual verification pending.
+
+
+## Aviator Studio mobile one-screen fit correction (2026-12-15)
+
+- [x] Compared the owner's two Android screenshots: the reference original Aviator view shows the full flight stage, both bet cards and totals without scrolling; Studio had an oversized stage and clipped the lower betting UI.
+- [x] Backed up the Studio stylesheet before this correction at `backups/2026-12-15/aviator-studio-fit-to-screen-before/aviator-studio.css`.
+- [x] Changed only `app/PlayGames/AviatorStudio/Components/aviator-studio.css`: mobile Studio page now uses a viewport-height flex composition with compact header/history, a flexible flight stage, compact two bet cards, and visible totals.
+- [x] Kept the existing waiting, live multiplier/flight curve and crash-result components; only their mobile sizing/spacing was adjusted.
+- [x] No Studio component markup, React state, bet handlers, amount logic, Autoplay/Auto Cash Out logic, API calls, server stream, fairness, settlement, database, Bridge, Wallet, or SQL was changed.
+- [x] No files under `app/PlayGames/Aviator/` were modified.
+- [ ] GitHub Actions build/deploy and Android verification of the full no-scroll screen remain pending.
