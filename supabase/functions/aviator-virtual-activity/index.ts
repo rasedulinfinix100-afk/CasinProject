@@ -45,9 +45,11 @@ function countForRound(roundNo: number): number {
 // Alternating disjoint ranges guarantees adjacent rounds never have the same count.
 function largeBetCountForRound(roundNo: number): number {
   const value = random01(hash32("large-bets:" + roundNo));
+  // Alternate disjoint ranges so each round varies from its neighbour:
+  // even rounds: 11–27; odd rounds: 28–45.
   return Math.floor(roundNo) % 2 === 0
-    ? 3 + Math.floor(value * 4)   // 3–6 on even rounds
-    : 7 + Math.floor(value * 5);  // 7–11 on odd rounds
+    ? 11 + Math.floor(value * 17)
+    : 28 + Math.floor(value * 18);
 }
 function buildVirtualActivity(round: any) {
   const roundNo = Number(round.round_no);
