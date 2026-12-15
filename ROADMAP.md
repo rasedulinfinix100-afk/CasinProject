@@ -4813,3 +4813,14 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Add an Aviator-route-scoped CSS rule to hide `.bottom-nav` whenever `.aviator-page` is present. This removes the accidental Home / center video-plus / tabs-style bar from Aviator without removing the shared footer on other site pages.
 - [x] No betting controls, game stage, round/status UI, wallet, server, Bridge, database, or global SiteFooter navigation logic was changed.
 - [ ] Verify the final deployed Aviator page on Android and confirm the bottom bar is gone while other pages retain their footer.
+
+
+## Scope correction — video-reference UI was mistakenly applied to the original Aviator (2026-12-15)
+
+- The video-reference frontend work in GitHub Actions runs #2415–#2422 was applied to the wrong game. The intended target was **Aviator Studio**, not the original Aviator.
+- The accidental changes to `app/PlayGames/Aviator/Components/BetSlot.tsx` and `app/PlayGames/Aviator/Components/styles/aviator.css` have now been restored byte-for-byte from the pre-video-reference backups in `backups/2026-12-15/aviator-video-reference-design-before/`.
+- The mistaken Aviator-only bottom-navigation CSS rule from run #2424 was also removed by restoring the original Aviator stylesheet.
+- Safety copies of the mistakenly modified files were retained in `backups/2026-12-15/aviator-restore-safety-current/` before restoration.
+- No Aviator game logic, server functions, Bridge, Wallet, SQL, or database settings were rolled back as part of this UI restoration. Earlier multiplier/server work is outside this UI restoration scope.
+- **Aviator Studio has not yet received the video-reference redesign or the requested removal of its separate bottom Home / tab controls.** Those changes must be made only in `app/PlayGames/AviatorStudio/` after reviewing the latest Studio roadmap and its component structure.
+- The earlier section titled `Aviator mobile UI — owner video-reference design update` is superseded by this correction and must not be treated as completed work for the original Aviator.
