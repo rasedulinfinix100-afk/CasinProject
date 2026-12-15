@@ -13,7 +13,7 @@ function formatVirtualPlayerLabel(label: string) {
   if (!match) return clean;
   const digits = match[2];
   if (digits.length <= 4) return match[1] + digits;
-  return match[1] + digits.slice(0, 2) + '***' + digits.slice(-2);
+  return match[1].toUpperCase() + '**' + digits.slice(-1);
 }
 type Props = {phase:string;multiplier:number;countdownProgress?:number;myItems?:BetRow[];avatar?:string|null;playerId?:string|null;roundId?:string|null;allItems?:PublicBet[];summary?:any;virtualItems?:PublicBet[];virtualSummary?:any};
 
@@ -22,7 +22,28 @@ export default function BetsFeed({phase,multiplier,countdownProgress=0,roundId=n
   const [previousActivity,setPreviousActivity]=useState<any>(null);
   const [previousLoading,setPreviousLoading]=useState(false);
   const [previousError,setPreviousError]=useState(false);
-  useEffect(()=>{ if(tab!=='PREVIOUS'||!roundId)return; let active=true; setPreviousLoading(true); setPreviousError(false); fetch(GAMING_URL+'/functions/v1/aviator-virtual-activity',{method:'POST',headers:{'Content-Type':'application/json',apikey:GAMING_ANON_KEY,Authorization:'Bearer '+GAMING_ANON_KEY},body:JSON.stringify({round_id:roundId,view:'previous'}),cache:'no-store'}).then(async response=>{const data=await response.json().catch(()=>null);if(!response.ok)throw new Error(data?.error||'PREVIOUS_ROUND_UNAVAILABLE');return data;}).then(data=>{if(active)setPreviousActivity(data?.phase==='crashed'&&Array.isArray(data?.virtual_bets)?data:null);}).catch(()=>{if(active){setPreviousActivity(null);setPreviousError(true);}}).finally(()=>{if(active)setPreviousLoading(false);});return()=>{active=false;}; },[tab,roundId]);
+  useEffect(()=>{
+    if(!roundId)return;
+    let active=true;
+    setPreviousActivity(null);
+    setPreviousLoading(true);
+    setPreviousError(false);
+    fetch(GAMING_URL+'/functions/v1/aviator-virtual-activity',{
+      method:'POST',
+      headers:{'Content-Type':'application/json',apikey:GAMING_ANON_KEY,Authorization:'Bearer '+GAMING_ANON_KEY},
+      body:JSON.stringify({round_id:roundId,view:'previous'}),
+      cache:'no-store',
+    }).then(async response=>{
+      const data=await response.json().catch(()=>null);
+      if(!response.ok)throw new Error(data?.error||'PREVIOUS_ROUND_UNAVAILABLE');
+      return data;
+    }).then(data=>{
+      if(active)setPreviousActivity(data?.phase==='crashed'&&Array.isArray(data?.virtual_bets)?data:null);
+    }).catch(()=>{
+      if(active){setPreviousActivity(null);setPreviousError(true);}
+    }).finally(()=>{if(active)setPreviousLoading(false);});
+    return()=>{active=false;};
+  },[roundId]);
   const [virtualVisible,setVirtualVisible]=useState(0);
   const [virtualFlow,setVirtualFlow]=useState({roundId:null as string|null,players:0,cashedOut:0,totalWin:0});
   const flowRef=useRef(virtualFlow);
@@ -132,17 +153,7 @@ export default function BetsFeed({phase,multiplier,countdownProgress=0,roundId=n
         <strong className={cashedOut?'feed-win':''}>{Number(bet.payout_bdt??0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</strong>
       </div>;
     })}
-    {tab==='PREVIOUS'&&previousActivity?.virtual_bets?.map((bet:any)=>{
-      const cashedOut=bet.status==='cashed_out';
-      const mv=bet.cashout_multiplier==null?null:Number(bet.cashout_multiplier);
-      const mc=mv===null?'':mv<2?'is-low':mv<10?'is-medium':'is-high';
-      return <div className={'feed-row my-bet-feed-row virtual-feed-row previous-feed-row '+(cashedOut?'is-cashed-out':'is-not-cashed-out')} key={bet.id}>
-        <span className="feed-player"><i className="my-bet-avatar"><img src={getProfileAvatarUrl(bet.avatar)} alt="" loading="lazy" /></i><span>{formatVirtualPlayerLabel(bet.player_label)}</span></span>
-        <b>{Number(bet.stake_bdt).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</b>
-        <span className="my-bet-multiplier">{mv===null?'—':<strong className={mc}>{mv.toFixed(2)}x</strong>}</span>
-        <strong className={cashedOut?'feed-win':''}>{Number(bet.payout_bdt??0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</strong>
-      </div>;
-    })}
+
     {((tab==='ALL BETS'&&rows.length===0&&virtualItems.length===0)||(tab==='PREVIOUS'&&!previousLoading&&!previousError&&!previousActivity))&&<div className="feed-empty" aria-live="polite"></div>}
 
     <div className="feed-foot feed-foot-compact" aria-hidden="true"></div>
