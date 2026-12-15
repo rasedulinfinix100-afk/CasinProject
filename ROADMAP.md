@@ -5126,3 +5126,15 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] `AviatorGame.tsx` remains unchanged (same Git blob SHA).
 - [x] No Engine, Player API, SSE, Bet/Cancel/Cash Out, Auto Bet, Auto Cash Out, wallet, settlement, Bridge, Supabase, SQL, Project 1 or Project 2 backend changes.
 - [ ] Verify GitHub Actions build/Pages deployment and inspect the final live Android screenshot; visual parity cannot be confirmed from source alone.
+
+
+## Restore original Aviator BetsFeed layout; apply only compact rows and shared columns (2026-12-15)
+
+- [x] Inspect the user's screenshot and identify the unwanted changes: added disclosure/card wrapper and restyled tabs/summary/container.
+- [x] Back up current BetsFeed TSX and stylesheet under `backups/2026-12-15/restore-original-aviator-betsfeed-before/`.
+- [x] Restore `BetsFeed.tsx` exactly to the pre-wrapper source at commit `04e19bebc617868e1eff2239be1cd9f36b70a24b`; remove the unintended Home-style disclosure and outer activity-card wrapper.
+- [x] Restore stylesheet to the original pre-reference Aviator CSS baseline at commit `736df2a0240997a3933d731bddd57beb4e9eab54`.
+- [x] Keep only a small CSS override for the virtual-player row and header tracks: PLAYER 34%, BET BDT 25%, X 16%, WIN BDT 25%.
+- [x] Preserve the original compact 39px virtual player row dimensions, original tabs, summary, dividers, container, and all prior feed layout.
+- [x] No function, TSX logic, data source, Bet/Cancel/Cash Out, Auto Bet, Player API, SSE, Engine, Wallet, Bridge, SQL, Supabase Edge Function or settlement logic changed.
+- [ ] Verify GitHub Actions build/deployment and check the restored original Aviator design on Android.
