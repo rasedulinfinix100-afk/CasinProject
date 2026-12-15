@@ -5024,3 +5024,15 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] No new database table, SQL migration, RPC, persistent activity record, application log table, or browser storage was added.
 - [x] No existing Edge Function was modified. Aviator Engine, Player API, Virtual Activity generator, Universal Gaming Bridge, wallet/ledger, bet/cashout, round, multiplier and settlement logic remain unchanged.
 - [ ] Verify the new endpoint's live HTTP response and the deployed Home Page in a browser; GitHub Pages build/deployment and Android visual verification remain pending.
+
+
+## Home Page Live Activity — supplied video grid layout (2026-12-15)
+
+- [x] Review the owner's uploaded mobile video directly and use its Home-page-style live activity reference: avatar cluster, bets progress/count, total win, and four-column PLAYER / BET BDT / X / WIN BDT layout.
+- [x] Update only `components/GlobalAviatorHomePage.tsx` and `components/GlobalAviatorHomePage.css` for the video-matched compact grid-card presentation.
+- [x] Show masked sample Game IDs, avatar, stake, cashout multiplier and payout; cashout rows use a green highlight, with neutral rows remaining dark.
+- [x] Derive progress and totals from the existing server-generated virtual activity response; do not fabricate real-player activity or imply that sample participants are real wagers.
+- [x] Keep the existing 12-second visible-page refresh, read-only Project 2 endpoint, and no-storage/no-extra-log behavior unchanged.
+- [x] Back up the immediately previous TSX and CSS under `backups/2026-12-15/home-live-activity-video-layout-before/`.
+- [x] Keep the in-game Aviator ALL BETS / MY BETS / TOP UI, game logic, bet/cashout, Bridge, Project 1, wallet/settlement, database schema and existing Edge Functions untouched.
+- [ ] Verify the latest GitHub Actions build/deploy and visually verify the Home Page on Android.
