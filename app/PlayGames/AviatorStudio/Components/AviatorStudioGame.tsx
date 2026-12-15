@@ -150,7 +150,13 @@ export default function AviatorStudioGame() {
     if (modal === "bets") void refreshHistory();
   }, [modal, refreshHistory]);
 
-  useEffect(() => {\n    if (round?.phase !== "RUNNING") return;\n    const timer = window.setInterval(() => setClockNow(Date.now()), 100);\n    return () => window.clearInterval(timer);\n  }, [round?.phase, round?.id]);\n\n  const multiplier = useMemo(() => {
+  useEffect(() => {
+    if (round?.phase !== "RUNNING") return;
+    const timer = window.setInterval(() => setClockNow(Date.now()), 100);
+    return () => window.clearInterval(timer);
+  }, [round?.phase, round?.id]);
+
+  const multiplier = useMemo(() => {
     if (!round?.started_at || round.phase !== "RUNNING") return null;
     const elapsed = Math.max(0, clockNow - Date.parse(round.started_at));
     return Math.floor(Math.exp(0.00006 * elapsed) * 100) / 100;
@@ -356,7 +362,8 @@ export default function AviatorStudioGame() {
             <button disabled={locked} className={slot.autoCashout ? "active" : ""}
               onClick={() => updateSlot(index, { autoCashout: !slot.autoCashout })}>Auto Cash Out {slot.autoCashout ? slot.target.toFixed(2) + "x" : "OFF"}</button>
           </div>
-          {slot.autoplay && <div className="studio-auto-progress">AUTO BET {slot.autoRoundsPlayed} / {Number(config?.max_autoplay_rounds ?? 20)} ROUNDS</div>}\n          {slot.autoCashout && <label className="studio-target">Target multiplier
+          {slot.autoplay && <div className="studio-auto-progress">AUTO BET {slot.autoRoundsPlayed} / {Number(config?.max_autoplay_rounds ?? 20)} ROUNDS</div>}
+          {slot.autoCashout && <label className="studio-target">Target multiplier
             <input type="number" min="1.01" max={Number(config?.max_auto_cashout_multiplier ?? 1000)} step="0.01" value={slot.target}
               disabled={locked}
               onChange={event => updateSlot(index, { target: Math.max(1.01, Math.min(Number(config?.max_auto_cashout_multiplier ?? 1000), Number(event.target.value) || 1.01)) })} />
