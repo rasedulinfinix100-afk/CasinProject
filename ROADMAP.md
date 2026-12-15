@@ -4964,3 +4964,13 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Add a final, highly scoped override for only Login and Signup submit buttons using the Casino red gradient, white text and red hover/disabled states.
 - [x] Preserve all authentication behavior and leave every other player/admin button palette unchanged.
 - [ ] Verify Android screenshots and GitHub Actions build after deployment.
+
+
+## Auth card centering, footer-matched background and Referral link palette fix (2026-12-15)
+
+- [x] Review the latest Android screenshots and latest main roadmap.
+- [x] Match Login/Signup page background and form-card surface to the shared player footer's black/wine gradient.
+- [x] Center Login/Signup form cards horizontally and vertically in the dynamic mobile viewport, with safe page padding and responsive width.
+- [x] Force Referral Link field background/border/text and Copy/Share buttons to the same Casino Red/Black palette, overriding the legacy blue player theme.
+- [x] Limit changes to scoped CSS in `styles/global.css`; no component markup, form behavior, auth logic, referral logic, data calls, wallet logic, Admin styles or Supabase functions changed.
+- [ ] Verify GitHub Actions build and owner Android screenshots after deployment.
