@@ -51,7 +51,7 @@ function largeBetCountForRound(roundNo: number): number {
     ? 11 + Math.floor(value * 17)
     : 28 + Math.floor(value * 18);
 }
-function buildVirtualActivity(round: any) {
+function buildVirtualActivity(round: any, visibleOnly = false) {
   const roundNo = Number(round.round_no);
   const count = countForRound(roundNo);
   const largeBetCount = largeBetCountForRound(roundNo);
@@ -62,7 +62,7 @@ function buildVirtualActivity(round: any) {
   const visibleRows = [];
   let allCashedOut = 0, allActive = 0, allLost = 0;
 
-  for (let index = 1; index <= count; index++) {
+  for (let index = 1; index <= (visibleOnly ? 80 : count); index++) {
     const participantSeed = (seed ^ Math.imul(index, 0x9e3779b1)) >>> 0;
     const isLargeBet = index <= largeBetCount;
     // The first round-specific cohort carries the larger sample stakes.
@@ -174,7 +174,7 @@ Deno.serve(async (req: Request) => {
       virtual_bets: [],
       summary: { players: 0, cashed_out: 0, active: 0, lost: 0, cashout_total: 0, stake_total: 0, displayed_rows: 0, total_rows: 0 },
     });
-    const activity = buildVirtualActivity(previousRound);
+    const activity = buildVirtualActivity(previousRound, true);
     return reply({ ...activity, view: "previous", result_multiplier: Number(previousRound.crash_multiplier) });
   }
   if (!["waiting", "flying", "crashed"].includes(round.phase)) {
