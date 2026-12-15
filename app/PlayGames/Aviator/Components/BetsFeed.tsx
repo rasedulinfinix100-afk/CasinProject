@@ -95,7 +95,7 @@ export default function BetsFeed({phase,multiplier,countdownProgress=0,roundId=n
     </div>}
     {tab==='PREVIOUS'&&<div className="previous-round-result">
       <small>Round Result</small>
-      <strong>{previousActivity?.result_multiplier!=null?Number(previousActivity.result_multiplier).toFixed(2)+'x':previousLoading?'Loading…':'—'}</strong>
+      <strong>{previousActivity?.result_multiplier!=null?Number(previousActivity.result_multiplier).toFixed(2)+'x':previousLoading?<span className="previous-loading-dots" role="status" aria-label="Loading"><i>.</i><i>.</i><i>.</i><i>.</i></span>:'—'}</strong>
       {previousActivity?.round_no!=null&&<span>Round #{Number(previousActivity.round_no).toLocaleString('en-US')}</span>}
       {previousError&&<span>Previous round could not be loaded. Please retry.</span>}
       {!previousLoading&&!previousError&&!previousActivity&&<span>No completed previous round available.</span>}
