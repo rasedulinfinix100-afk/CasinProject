@@ -356,3 +356,49 @@ html[data-theme="dark"][data-theme-scope="player"] .transactions-tabs button[ari
   box-shadow:none !important;
   outline-color:#64748B !important;
 }
+
+
+/* RRGD888 casino reference palette — final visual-only Transactions override. */
+html[data-theme-scope="player"] .transactions-page{
+ background:radial-gradient(ellipse at 50% 0%,rgba(117,8,28,.2),transparent 42%),#080609 !important;
+ color:#FFF4F5 !important;
+}
+html[data-theme-scope="player"] .transactions-page :is(.transactions-topbar,.transactions-list,.transaction-turnover){
+ background:linear-gradient(145deg,#1B1017,#100B10 72%) !important;
+ border-color:rgba(255,55,86,.38) !important;color:#FFF4F5 !important;
+}
+html[data-theme-scope="player"] .transactions-page .transactions-tabs button{
+ background:#0B080B !important;border:1px solid rgba(255,55,86,.3) !important;color:#C6B8BE !important;
+}
+html[data-theme-scope="player"] .transactions-page .transactions-tabs button.active,
+html[data-theme-scope="player"] .transactions-page .transactions-tabs button[aria-selected="true"]{
+ background:linear-gradient(100deg,#F21D49,#B90032) !important;
+ border:1px solid rgba(255,120,143,.55) !important;color:#FFF !important;
+ box-shadow:0 4px 14px rgba(220,0,48,.2) !important;
+}
+html[data-theme-scope="player"] .transactions-page .transaction-item{
+ border-bottom:1px solid rgba(255,55,86,.2) !important;
+}
+html[data-theme-scope="player"] .transactions-page :is(.transactions-tab-icon,.transactions-empty-icon,.transaction-type-icon,.transaction-method-fallback){
+ background:#0B080B !important;border:1px solid rgba(255,55,86,.3) !important;color:#FF6B87 !important;
+}
+html[data-theme-scope="player"] .transactions-page :is(h1,h2,h3,strong,b,.transaction-title-row>strong,.transactions-list-head h3){color:#FFF4F5 !important;}
+html[data-theme-scope="player"] .transactions-page :is(p,small,time,.transactions-kicker,.transaction-main p,.transaction-main time,.transactions-empty,.transactions-state){color:#C6B8BE !important;}
+html[data-theme-scope="player"] .transactions-page .transaction-amount{color:#8FE0A2 !important;}
+html[data-theme-scope="player"] .transactions-page .transaction-status{
+ background:#25141C !important;color:#C6B8BE !important;border:1px solid rgba(255,55,86,.24) !important;
+}
+html[data-theme-scope="player"] .transactions-page :is(.transaction-status.approved,.transaction-status.paid_out){
+ background:#102418 !important;color:#8FE0A2 !important;border-color:rgba(68,190,100,.35) !important;
+}
+html[data-theme-scope="player"] .transactions-page .transaction-status.rejected{
+ background:#30121B !important;color:#FF8AA1 !important;border-color:rgba(255,55,86,.4) !important;
+}
+html[data-theme-scope="player"] .transactions-page .transaction-status.pending,
+html[data-theme-scope="player"] .transactions-page .transaction-status.processing{
+ color:#F4C75E !important;border-color:rgba(244,199,94,.3) !important;
+}
+html[data-theme-scope="player"] .transactions-page :is(.transactions-error button,.transactions-refresh,.transactions-back):focus-visible,
+html[data-theme-scope="player"] .transactions-page .transactions-tabs button:focus-visible{
+ outline:2px solid #F4C75E !important;outline-offset:2px !important;
+}
