@@ -72,7 +72,7 @@ function GameStage({ phase, multiplier, countdown, countdownProgress, crashAt, f
       const elapsed = startElapsed + Math.max(0, performance.now() - startedAt);
       const progress = Math.max(0, Math.min(1, elapsed / 6200));
       const point = flightPoint(progress, elapsed);
-      if (multiplierTextRef.current) multiplierTextRef.current.textContent = Math.exp(0.085 * elapsed / 1000).toFixed(2);
+      if (multiplierTextRef.current) multiplierTextRef.current.textContent = Math.exp(0.06 * elapsed / 1000).toFixed(2);
       const firstPoint = { x: 12, y: 486 };
       const dx = point.x - firstPoint.x;
       const control1 = { x: firstPoint.x + dx * 0.28, y: firstPoint.y };
