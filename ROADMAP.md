@@ -4892,3 +4892,10 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Remove unused CSS rules for the removed sections.
 - **Protection:** shared SiteHeader/SiteFooter, other pages, game code, wallet logic, Bridge, Supabase and Edge Functions remain untouched.
 - [ ] Verify GitHub Actions build and deployment, then test the rendered mobile page.
+
+
+## Fixed footer scroll-position correction (2026-12-15)
+
+- [x] Move the Global Aviator footer into `document.body` using a client-side React portal so transformed/overflowing page ancestors cannot establish its fixed-position containing block or clip it.
+- [x] Enforce viewport anchoring with `position: fixed !important`, `top: auto`, `bottom: 0`, full width, and a high stacking order.
+- [ ] Verify footer remains stationary while scrolling on Android browser/WebView and desktop after deployment.
