@@ -80,7 +80,7 @@ export default function BetsFeed({phase,multiplier,countdownProgress=0,roundId=n
       {!previousLoading&&!previousError&&!previousActivity&&<span>No completed previous round available.</span>}
     </div>}
     <div className="feed-heading feed-heading-compact" aria-hidden="true"></div>
-    {tab!=='TOP'&&<div className="feed-columns"><span>PLAYER</span><span>BET BDT</span><span>x</span><span>WIN BDT</span></div>}
+    {tab!=='TOP'&&<div className={tab==='PREVIOUS'?'virtual-feed-columns previous-feed-columns':'feed-columns'}><span>PLAYER</span><span>BET BDT</span><span>X</span><span>WIN BDT</span></div>}
     {tab==='TOP'&&<div className="top-technical-message">Technical Problem<br/>We will solve it as soon as possible. This feature is under work.</div>}
     {rows.map((bet:any)=>{
       const cashedOut=bet.status==='cashed_out';
