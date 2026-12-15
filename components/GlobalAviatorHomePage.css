@@ -119,3 +119,65 @@
   .rr-video-bet,.rr-video-win{font-size:11px}
   .rr-video-multiplier b{padding:3px 5px;font-size:10px}
 }
+
+
+/* Final reference alignment correction: fixed column proportions and text anchors. */
+.rr-video-table-head,
+.rr-video-activity-row{
+  grid-template-columns:minmax(0,34fr) minmax(0,25fr) minmax(0,16fr) minmax(0,25fr) !important;
+  column-gap:0 !important;
+}
+.rr-video-table-head{
+  padding-left:13px !important;
+  padding-right:13px !important;
+}
+.rr-video-table-head span:nth-child(1){text-align:left !important}
+.rr-video-table-head span:nth-child(2){text-align:left !important}
+.rr-video-table-head span:nth-child(3){text-align:center !important}
+.rr-video-table-head span:nth-child(4){text-align:right !important}
+.rr-video-activity-row{
+  min-height:58px !important;
+  padding:6px 13px !important;
+  border-radius:999px !important;
+}
+.rr-video-player-cell{
+  min-width:0;
+  gap:8px !important;
+}
+.rr-video-player-cell img{
+  flex:0 0 42px !important;
+  width:42px !important;
+  height:42px !important;
+}
+.rr-video-player-cell strong{
+  font-size:13px !important;
+}
+.rr-video-bet{
+  text-align:left !important;
+  font-size:13px !important;
+}
+.rr-video-multiplier{
+  text-align:center !important;
+}
+.rr-video-win{
+  text-align:right !important;
+  font-size:13px !important;
+}
+.rr-video-table-head span,
+.rr-video-bet,
+.rr-video-multiplier,
+.rr-video-win{min-width:0}
+@media(max-width:430px){
+  .rr-video-table-head,
+  .rr-video-activity-row{
+    grid-template-columns:minmax(0,34fr) minmax(0,25fr) minmax(0,16fr) minmax(0,25fr) !important;
+    column-gap:0 !important;
+  }
+  .rr-video-table-head{padding-left:10px !important;padding-right:10px !important;font-size:10px !important}
+  .rr-video-activity-row{min-height:56px !important;padding:5px 10px !important}
+  .rr-video-player-cell{gap:6px !important}
+  .rr-video-player-cell img{flex-basis:38px !important;width:38px !important;height:38px !important}
+  .rr-video-player-cell strong{font-size:11px !important}
+  .rr-video-bet,.rr-video-win{font-size:11px !important}
+  .rr-video-multiplier b{font-size:10px !important;padding:3px 5px !important}
+}
