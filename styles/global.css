@@ -1995,7 +1995,8 @@ html[data-theme="dark"][data-theme-scope="player"] body :is(
   .deposit-page .deposit-amount-field,.withdraw-page .deposit-amount-field,
   .deposit-page .deposit-extra-field input,.withdraw-page .deposit-extra-field input,
   .transactions-page .transactions-tabs>button
-):focus,:is(
+):focus,
+html[data-theme="dark"][data-theme-scope="player"] body :is(
   .deposit-page .deposit-amount-field,.withdraw-page .deposit-amount-field,
   .deposit-page .deposit-extra-field input,.withdraw-page .deposit-extra-field input
 ):focus-within {
