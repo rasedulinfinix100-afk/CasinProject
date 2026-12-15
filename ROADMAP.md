@@ -5183,3 +5183,14 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Remove duplicate PREVIOUS row rendering.
 - [x] Backup BetsFeed, Aviator CSS and virtual activity Edge Function before these updates.
 - [ ] Verify GitHub Actions deployment and Android load/display behavior.
+
+
+## Aviator PREVIOUS column alignment and loading indicator (2026-12-15)
+
+- [x] Use one identical four-column grid for PREVIOUS headings and player rows.
+- [x] Right-align BET BDT and WIN BDT values directly under their headings; center X and left-align PLAYER.
+- [x] Replace visible "Loading…" text with four small animated dots in parentheses context (....), using a continuous staggered wave.
+- [x] Keep loading indicator accessible to assistive technology and respect reduced-motion preferences.
+- [x] Back up BetsFeed.tsx and aviator.css before changes.
+- [x] CSS/JSX presentation-only update; no database, Edge Function, Bet, Cash Out, Wallet, Bridge or game logic changes.
+- [ ] Verify GitHub Actions and Android visual alignment.
