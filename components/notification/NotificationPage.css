@@ -100,3 +100,53 @@ html[data-theme="dark"][data-theme-scope="player"] :is(
   }
 }
 
+
+
+
+/* RRGD888 Global Aviator palette — Player Notifications only. */
+html[data-theme-scope="player"] body .notice-page{
+ background:radial-gradient(ellipse at 50% 0%,rgba(255,23,68,.12),transparent 42%),#080507 !important;color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body .notice-top{
+ background:linear-gradient(180deg,rgba(24,0,5,.98),rgba(10,4,8,.97)) !important;
+ border-bottom:1px solid rgba(255,35,70,.72) !important;
+}
+html[data-theme-scope="player"] body .notice-top h1{color:#FFFFFF !important}
+html[data-theme-scope="player"] body .notice-top p{color:#BCB1B5 !important}
+html[data-theme-scope="player"] body .notice-top>a,
+html[data-theme-scope="player"] body .notice-top>button{color:#FFD21C !important}
+html[data-theme-scope="player"] body .notice-toolbar{
+ background:linear-gradient(145deg,#24131A,#100D13) !important;
+ border:1px solid rgba(255,35,70,.45) !important;color:#BCB1B5 !important;
+}
+html[data-theme-scope="player"] body .notice-toolbar button{color:#FFD21C !important}
+html[data-theme-scope="player"] body .notice-card{
+ background:linear-gradient(145deg,#24131A,#171218 75%) !important;
+ border:1px solid rgba(255,35,70,.42) !important;color:#FFFFFF !important;
+ box-shadow:0 6px 18px rgba(0,0,0,.2) !important;
+}
+html[data-theme-scope="player"] body .notice-card.unread{
+ background:linear-gradient(145deg,#3A0009,#24131A 80%) !important;
+ border-color:rgba(255,23,68,.75) !important;
+ box-shadow:inset 3px 0 0 #FF1744,0 6px 18px rgba(255,0,45,.08) !important;
+}
+html[data-theme-scope="player"] body .notice-icon{
+ background:#100D13 !important;border:1px solid rgba(255,35,70,.45) !important;color:#FFD21C !important;
+}
+html[data-theme-scope="player"] body .notice-title b{color:#FFFFFF !important}
+html[data-theme-scope="player"] body .notice-title i{
+ color:#190B00 !important;background:#FFD21C !important;border-radius:4px !important;padding:3px 5px !important;
+}
+html[data-theme-scope="player"] body .notice-body p{color:#E5D9DC !important}
+html[data-theme-scope="player"] body .notice-body time{color:#BCB1B5 !important}
+html[data-theme-scope="player"] body .notice-body a{
+ color:#FFFFFF !important;background:linear-gradient(100deg,#FF1744,#B90032) !important;
+ border:1px solid rgba(255,120,143,.5) !important;border-radius:7px !important;padding:7px 10px !important;
+}
+html[data-theme-scope="player"] body .notice-state{color:#BCB1B5 !important}
+html[data-theme-scope="player"] body .notice-state button{
+ background:#24131A !important;border:1px solid rgba(255,35,70,.55) !important;color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body :is(.notice-top>a,.notice-top>button,.notice-toolbar button,.notice-body a,.notice-state button):focus-visible{
+ outline:2px solid #FFD21C !important;outline-offset:3px !important;
+}
