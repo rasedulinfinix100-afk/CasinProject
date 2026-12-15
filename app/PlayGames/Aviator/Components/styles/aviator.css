@@ -3317,3 +3317,23 @@ html body .aviator-header .aviator-balance strong .aviator-balance-amount{
   .aviator-toast-close{flex-basis:24px!important;width:24px!important;height:24px!important;font-size:20px!important}
 }
 
+/* Server-confirmation pending state: blank muted charcoal, never a false Cash Out flash. */
+.bet-slot .slot-action.action-pending{
+  background:#343638!important;
+  background-image:none!important;
+  border:1px solid #414448!important;
+  color:transparent!important;
+  box-shadow:none!important;
+  opacity:1!important;
+  filter:none!important;
+  cursor:wait!important;
+}
+.bet-slot .slot-action.action-pending span,
+.bet-slot .slot-action.action-pending small{
+  display:none!important;
+}
+.bet-slot .slot-action.action-pending:disabled{
+  opacity:1!important;
+  filter:none!important;
+}
+
