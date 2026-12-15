@@ -5036,3 +5036,17 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Back up the immediately previous TSX and CSS under `backups/2026-12-15/home-live-activity-video-layout-before/`.
 - [x] Keep the in-game Aviator ALL BETS / MY BETS / TOP UI, game logic, bet/cashout, Bridge, Project 1, wallet/settlement, database schema and existing Edge Functions untouched.
 - [ ] Verify the latest GitHub Actions build/deploy and visually verify the Home Page on Android.
+
+
+## Virtual Activity — round-varying high-stake sample cohort (2026-12-15)
+
+- [x] Owner approved a narrowly scoped update to the existing Project 2 `aviator-virtual-activity` Edge Function only.
+- [x] Back up the exact deployed function source, the repository copy, and the detailed Aviator roadmap under `backups/2026-12-15/virtual-activity-tiered-bets-before/`.
+- [x] Each round now has a deterministic, varying cohort of 3–11 high-stake sample participants; adjacent round numbers are guaranteed not to use the same cohort size.
+- [x] The first cohort rows receive sample stakes from BDT 2,000 through BDT 10,000 inclusive; all remaining sample participants retain the existing BDT 1–500 stake range.
+- [x] High-stake sample participants use earlier cash-out targets (1.05x–1.55x) so they commonly appear as cash-outs after the live multiplier reaches those targets. Status and payout still follow the existing round phase and crash multiplier checks; no payout is shown before the target is reached.
+- [x] Existing participant totals, avatar selection, round lookup, virtual activity enable/disable config, API contract, and no-write/no-log behavior are preserved.
+- [x] Deployed only `aviator-virtual-activity` to Project 2 `tvmzoquucfxtqddmftid`; deployment returned ACTIVE version 6.
+- [x] Synced the same function source to `supabase/functions/aviator-virtual-activity/index.ts` on `main`.
+- [x] No SQL, tables, RPCs, storage, logs, other Edge Functions, Home Page component/styles, Aviator gameplay/engine, Bridge, Project 1, wallet/ledger, Admin or settlement logic were changed.
+- [ ] Verify live function output against an active round and confirm the Home Page shows the new high-stake rows after the next refresh; no persistent test rows or diagnostic logs are to be created.
