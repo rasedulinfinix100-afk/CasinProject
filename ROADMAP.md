@@ -4880,3 +4880,15 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [ ] Verify the new Home Page and all five footer destinations on Android/mobile and desktop after deployment.
 - [ ] Confirm the signed-in balance/notification header behavior and signed-out Signup/Login footer state in a real browser.
 - **Strict protection:** no existing Aviator/Aviator Studio game component, game logic, Edge Function, Supabase SQL/RPC, wallet/financial logic, Universal Gaming Bridge, Admin configuration, or shared `SiteFooter.tsx` was modified.
+
+
+## Global Aviator Home — remove user-marked sections and pin footer (2026-12-15)
+
+- [x] Remove the four quick-action tiles (Deposit, Withdraw, Bonus, Support) from the Global Aviator Home Page.
+- [x] Remove the Deposit Bonus promotion card.
+- [x] Remove the HomeBanner/ad banner section from this Home Page only.
+- [x] Keep the Aviator hero and Live Activity section.
+- [x] Keep the five-button Home / Play / Winners / Wallet / Profile footer fixed at the viewport bottom; retain bottom content padding so the footer does not cover page content.
+- [x] Remove unused CSS rules for the removed sections.
+- **Protection:** shared SiteHeader/SiteFooter, other pages, game code, wallet logic, Bridge, Supabase and Edge Functions remain untouched.
+- [ ] Verify GitHub Actions build and deployment, then test the rendered mobile page.
