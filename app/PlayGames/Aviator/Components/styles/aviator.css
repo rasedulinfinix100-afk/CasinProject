@@ -3181,3 +3181,40 @@ html body .aviator-header .aviator-balance strong .aviator-balance-amount{
 @media(prefers-reduced-motion:reduce){
   .previous-loading-dots i{animation:none;opacity:.8;transform:none}
 }
+
+
+/* PREVIOUS: equal-width columns mean equal horizontal spacing between all four labels.
+   Keep each row value centered in the exact same column as its heading. */
+.previous-feed-columns,
+.previous-feed-row{
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  column-gap:0!important;
+}
+.previous-feed-columns span,
+.previous-feed-row>.feed-player,
+.previous-feed-row>b,
+.previous-feed-row>.my-bet-multiplier,
+.previous-feed-row>strong{
+  min-width:0!important;
+  width:100%!important;
+  justify-self:stretch!important;
+  text-align:center!important;
+}
+.previous-feed-row>.feed-player{
+  justify-content:flex-start!important;
+  gap:5px!important;
+}
+.previous-feed-row .feed-player>span{
+  min-width:0!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+}
+.previous-feed-row>.my-bet-multiplier{justify-content:center!important}
+.previous-feed-columns{padding-left:9px!important;padding-right:9px!important}
+@media(max-width:430px){
+  .previous-feed-columns,
+  .previous-feed-row{grid-template-columns:repeat(4,minmax(0,1fr))!important;column-gap:0!important}
+  .previous-feed-columns{padding-left:9px!important;padding-right:9px!important}
+  .previous-feed-row>.feed-player{gap:4px!important}
+}
