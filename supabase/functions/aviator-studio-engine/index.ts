@@ -48,7 +48,7 @@ async function createRound() {
       min_crash_multiplier: config.min_crash_multiplier,
       max_crash_multiplier: config.max_crash_multiplier,
       effective_min_crash_multiplier: minimum, effective_max_crash_multiplier: maximum,
-      distribution_mode: "provably_fair_crash_1pct_v2", house_edge: 0.01, rtp_target: 0.99,
+      distribution_mode: "provably_fair_crash_1pct_v2", house_edge: minimum === 1 ? 0.01 : null, rtp_target: minimum === 1 ? 0.99 : null,
       revision: config.revision,
     },
   }).select("*").single();
