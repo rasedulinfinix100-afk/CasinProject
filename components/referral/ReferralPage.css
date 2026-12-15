@@ -211,3 +211,92 @@ html[data-theme="dark"][data-theme-scope="player"] .referral-transfer-row input:
   html[data-theme="dark"][data-theme-scope="player"] .referral-transfer-row{gap:6px !important;}
   html[data-theme="dark"][data-theme-scope="player"] .referral-transfer-row input{font-size:10px !important;}
 }
+
+
+/* RRGD888 Casino Red/Black Referral theme — visual-only override.
+   Keep the player light theme and independent Admin Referral Control unchanged. */
+html[data-theme="dark"][data-theme-scope="player"] .referral-page{
+  background:radial-gradient(ellipse at 50% 0%,rgba(117,8,28,.22),transparent 42%),#080609 !important;
+  color:#FFF4F5 !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .referral-header h1,
+html[data-theme="dark"][data-theme-scope="player"] .referral-panel h2,
+html[data-theme="dark"][data-theme-scope="player"] .referral-history-row b,
+html[data-theme="dark"][data-theme-scope="player"] .referral-balance-card strong{
+  color:#FFF4F5 !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .referral-header>button{
+  background:linear-gradient(145deg,#25141C,#130D12) !important;
+  color:#F4C75E !important;border:1px solid rgba(255,55,86,.38) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .referral-balance-card,
+html[data-theme="dark"][data-theme-scope="player"] .referral-panel{
+  background:linear-gradient(145deg,#1B1017,#100B10 72%) !important;
+  border:1px solid rgba(255,55,86,.36) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.035),0 7px 20px rgba(0,0,0,.24) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .referral-balance-card{
+  background:linear-gradient(110deg,#5D1028,#1C0D17 62%,#311044) !important;
+  border-color:rgba(255,65,98,.68) !important;
+  box-shadow:0 7px 22px rgba(220,0,48,.16) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .referral-balance-card strong{
+  color:#FFF4F5 !important;text-shadow:0 0 14px rgba(255,255,255,.12);
+}
+html[data-theme="dark"][data-theme-scope="player"] .referral-balance-card span,
+html[data-theme="dark"][data-theme-scope="player"] .referral-balance-card small,
+html[data-theme="dark"][data-theme-scope="player"] .referral-muted,
+html[data-theme="dark"][data-theme-scope="player"] .referral-header p,
+html[data-theme="dark"][data-theme-scope="player"] .referral-loading,
+html[data-theme="dark"][data-theme-scope="player"] .referral-rate-row span,
+html[data-theme="dark"][data-theme-scope="player"] .referral-history-row small,
+html[data-theme="dark"][data-theme-scope="player"] .referral-warning,
+html[data-theme="dark"][data-theme-scope="player"] .referral-blocked span{
+  color:#C6B8BE !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .referral-section-title span,
+html[data-theme="dark"][data-theme-scope="player"] .referral-rate-row b,
+html[data-theme="dark"][data-theme-scope="player"] .referral-history-row strong,
+html[data-theme="dark"][data-theme-scope="player"] .referral-lock{
+  color:#F4C75E !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .referral-link-field,
+html[data-theme="dark"][data-theme-scope="player"] .referral-transfer-row input{
+  background:#0B080B !important;color:#FFF4F5 !important;
+  border:1px solid rgba(255,55,86,.32) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .referral-link-field span,
+html[data-theme="dark"][data-theme-scope="player"] .referral-transfer-row input::placeholder{
+  color:#C6B8BE !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .referral-link-field button,
+html[data-theme="dark"][data-theme-scope="player"] .referral-primary{
+  background:linear-gradient(100deg,#F21D49,#B90032) !important;
+  color:#FFF !important;border:1px solid rgba(255,120,143,.45) !important;
+  box-shadow:0 4px 14px rgba(220,0,48,.22) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .referral-link-field button:disabled,
+html[data-theme="dark"][data-theme-scope="player"] .referral-primary:disabled{
+  background:#25141C !important;color:#AFA0A6 !important;
+  border-color:rgba(255,55,86,.2) !important;box-shadow:none !important;opacity:.65 !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .referral-rate-row,
+html[data-theme="dark"][data-theme-scope="player"] .referral-history-row{
+  border-top-color:rgba(255,55,86,.2) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .referral-notice,
+html[data-theme="dark"][data-theme-scope="player"] .referral-error,
+html[data-theme="dark"][data-theme-scope="player"] .referral-blocked{
+  background:linear-gradient(145deg,#29121B,#160C12) !important;
+  color:#FFF4F5 !important;border:1px solid rgba(255,55,86,.42) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .referral-blocked span{
+  color:#E0C4CC !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .referral-header>button:focus-visible,
+html[data-theme="dark"][data-theme-scope="player"] .referral-link-field button:focus-visible,
+html[data-theme="dark"][data-theme-scope="player"] .referral-primary:focus-visible,
+html[data-theme="dark"][data-theme-scope="player"] .referral-transfer-row input:focus-visible{
+  outline:2px solid #F4C75E !important;outline-offset:2px !important;
+  border-color:#F4C75E !important;
+}
