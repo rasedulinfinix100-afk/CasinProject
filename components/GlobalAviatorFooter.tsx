@@ -1,5 +1,7 @@
 'use client';
 
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAccountState } from '../lib/useAccountState';
@@ -21,6 +23,12 @@ function FooterIcon({ name }: { name: IconName }) {
 export default function GlobalAviatorFooter() {
   const account = useAccountState();
   const pathname = usePathname();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   const home = pathname === '/' || pathname === '/CasinProject' || pathname === '/CasinProject/';
   const profileHref = account.userId ? '/User/Account/Profiles/' : '/User/Account/login/';
 
@@ -32,7 +40,9 @@ export default function GlobalAviatorFooter() {
     { label: account.userId ? 'Profile' : 'Login', href: profileHref, icon: account.userId ? 'profile' : 'login', active: pathname?.toLowerCase().startsWith('/user/account/profiles/') || pathname?.toLowerCase().startsWith('/user/account/login/') },
   ];
 
-  return (
+  if (!mounted) return null;
+
+  return createPortal(
     <nav className="rr-home-footer" aria-label="Main navigation">
       {items.map((item) => (
         <Link key={item.label} className={`rr-home-footer-item${item.active ? ' active' : ''}`} href={item.href}>
@@ -40,6 +50,7 @@ export default function GlobalAviatorFooter() {
           <span>{item.label}</span>
         </Link>
       ))}
-    </nav>
+    </nav>,
+    document.body
   );
 }
