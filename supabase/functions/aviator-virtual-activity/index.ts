@@ -37,7 +37,8 @@ function random01(seed: number): number {
   return (x >>> 0) / 4294967296;
 }
 function countForRound(roundNo: number): number {
-  return Math.round(1250 + 750 * Math.sin(roundNo * 0.075));
+  // Restore the server-side virtual participant range: 500–2,500 per round.
+  return Math.round(1500 + 1000 * Math.sin(roundNo * 0.075));
 }
 
 // Vary the high-stake cohort between 3 and 11 participants each round.
@@ -57,6 +58,7 @@ function buildVirtualActivity(round: any) {
   const liveMultiplier = round.phase === "flying" ? Math.max(1, Math.exp(0.085 * elapsedMs / 1000)) : 1;
   const crashMultiplier = round.phase === "crashed" ? Number(round.crash_multiplier) : null;
   const visibleRows = [];
+  let allCashedOut = 0, allActive = 0, allLost = 0;
 
   for (let index = 1; index <= count; index++) {
     const participantSeed = (seed ^ Math.imul(index, 0x9e3779b1)) >>> 0;
@@ -79,6 +81,9 @@ function buildVirtualActivity(round: any) {
     if (round.phase === "flying" && target <= liveMultiplier) status = "cashed_out";
     if (round.phase === "crashed") status = target < Number(crashMultiplier) ? "cashed_out" : "lost";
     const payout = status === "cashed_out" ? Number((stake * target).toFixed(2)) : 0;
+    if (status === "cashed_out") allCashedOut++;
+    else if (status === "lost") allLost++;
+    else allActive++;
     const virtualId = "VIRTUAL GiD" + String(roundNo).padStart(7, "0") + String(index).padStart(5, "0");
     if (index <= 80) visibleRows.push({
       id: virtualId, round_no: roundNo, slot_no: 1, player_label: virtualId, avatar,
@@ -110,15 +115,16 @@ function buildVirtualActivity(round: any) {
   return {
     round_id: round.id, round_no: roundNo, phase: round.phase, virtual_bets: visibleRows,
     summary: {
-      // These counters describe the displayed list, not the larger generated pool.
-      players: visibleRows.length,
-      cashed_out: displayedSummary.cashed_out,
-      active: displayedSummary.active,
-      lost: displayedSummary.lost,
+      // Preserve the full server-side participant count for the in-game player badge.
+      players: count,
+      cashed_out: allCashedOut,
+      active: allActive,
+      lost: allLost,
       cashout_total: Number(displayedSummary.cashout_total.toFixed(2)),
       stake_total: Number(displayedSummary.stake_total.toFixed(2)),
       displayed_rows: visibleRows.length,
-      total_rows: visibleRows.length,
+      displayed_cashed_out: displayedSummary.cashed_out,
+      total_rows: count,
       round_players: count,
       large_bet_players: largeBetCount,
     },
