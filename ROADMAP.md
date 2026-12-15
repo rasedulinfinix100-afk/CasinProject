@@ -12,9 +12,9 @@ Primary branch: `main`
 - Backend: Supabase Edge Functions; each function entrypoint is named `index.ts`.
 - Supabase Project 1 (Central User System): `fvoufgrczbtjryguyekk` — confirmed by the project owner on 2026-12-09.
 - There is **no Lottery Project** in this CasinProject architecture. Do not refer to or assume a separate Lottery project exists.
-- The only currently identified Supabase project is the owner's existing Central User System: `fvoufgrczbtjryguyekk`.
+- The two connected Supabase projects are Project 1 Central User System (`fvoufgrczbtjryguyekk`) and Project 2 Gaming System (`tvmzoquucfxtqddmftid`).
 - Current priority: complete and verify User Profile, identity, Game ID, signup/login, session and account-management functions using the existing Supabase project and its existing approved functions.
-- Supabase Project 2 is the separate Gaming System. The owner intends to create it shortly; it does not exist as a connected/verified project in the current repository context as of this roadmap update.
+- Supabase Project 2 is the separate Gaming System: `tvmzoquucfxtqddmftid` (`CasinProject-Gaming`), connected and verified `ACTIVE_HEALTHY` on 2026-12-15.
 - Project 1 (`fvoufgrczbtjryguyekk`) remains the authoritative owner of user identity/profile/authentication and the central wallet/ledger. Existing Project 1 objects remain protected; only the narrowly scoped, newly authorized `game-wallet-api` adapter and its additive private-to-service-role support objects are permitted under the owner authorization recorded on 2026-12-10. Do not edit or replace existing Project 1 functions or financial logic.
 - Project 2 will own gaming infrastructure and game-specific data. Every current and future game must use one shared, game-agnostic Universal Gaming Bridge contract/service; do not create a separate bridge implementation per game.
 - The Universal Gaming Bridge is a required shared integration layer between Project 2 games and Project 1's approved server-side capabilities. Project 2 games must never directly access or mutate Project 1 tables, wallet records or ledger.
@@ -5009,3 +5009,18 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Limit changes to `components/bonus/BonusClaimPage.css`, `components/support/SupportPage.css`, and `components/notification/NotificationPage.css`.
 - [x] Preserve all TSX, Bonus claim logic, reward validation, support ticket/message APIs, notification loading/read state, Supabase calls, Admin views, shared Header/Footer and all wallet/financial logic unchanged.
 - [ ] Verify GitHub Actions build and all three Player pages on Android/mobile and desktop.
+
+
+## Home Page Live Activity feed — owner-approved isolated implementation (2026-12-15)
+
+- [x] Review the current Master Roadmap, Global Aviator Home Page component/styles, deployed Project 2 Edge Functions and existing virtual-activity generator before implementation.
+- [x] Back up the original Home Page component and stylesheet at `backups/2026-12-15/home-live-activity-before/`.
+- [x] Add a separate Project 2 read-only Edge Function: `home-live-activity`.
+- [x] The new endpoint performs one read-only lookup for the latest existing Aviator round, then calls the existing `aviator-virtual-activity` function to reuse its server-side activity generation. It does not create rounds or generate activity in the browser.
+- [x] Deploy `home-live-activity` to Project 2 `tvmzoquucfxtqddmftid`; deployment returned ACTIVE version 1.
+- [x] Connect `components/GlobalAviatorHomePage.tsx` to the new endpoint; refresh every 12 seconds only while the page is visible, avoid overlapping requests, and show at most eight rows.
+- [x] Add responsive Live Activity summary, player rows, avatars, stake/status/payout presentation in `components/GlobalAviatorHomePage.css`.
+- [x] Explicitly identify the feed as simulated/server-generated sample activity; the existing generator creates virtual participants and these are not actual player wagers.
+- [x] No new database table, SQL migration, RPC, persistent activity record, application log table, or browser storage was added.
+- [x] No existing Edge Function was modified. Aviator Engine, Player API, Virtual Activity generator, Universal Gaming Bridge, wallet/ledger, bet/cashout, round, multiplier and settlement logic remain unchanged.
+- [ ] Verify the new endpoint's live HTTP response and the deployed Home Page in a browser; GitHub Pages build/deployment and Android visual verification remain pending.
