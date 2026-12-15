@@ -3090,3 +3090,12 @@ html body .aviator-header .aviator-balance strong .aviator-balance-amount{
     padding:3px 5px!important;border-radius:999px!important;font-size:10px!important;
   }
 }
+
+/* PREVIOUS tab: compact round-result header; reuse Home-matched virtual row grid. */
+.previous-round-result{display:flex;min-height:86px;margin:10px 0 8px;padding:12px;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:10px;background:#151719;color:#c5c8cc}
+.previous-round-result small{font-size:11px;color:#aeb1b5}
+.previous-round-result strong{font:800 32px/1.15 Sora,Arial,sans-serif;color:#38a9f5;font-variant-numeric:tabular-nums}
+.previous-round-result span{font-size:10px;color:#92979d}
+.previous-feed-row{margin-bottom:6px}
+.previous-feed-row.is-not-cashed-out{background:#101113}
+@media(max-width:430px){.previous-round-result{min-height:78px;padding:10px}.previous-round-result strong{font-size:29px}.previous-feed-row{margin-bottom:5px}}
