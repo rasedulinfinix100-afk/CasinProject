@@ -96,7 +96,7 @@ export async function requireStudioAdmin(req: Request, permission: string) {
   };
 }
 
-export { boundedMultiplier } from "./aviator-studio-fairness-core.ts";
+export { boundedMultiplier, weightedCrashMultiplier } from "./aviator-studio-fairness-core.ts";
 import { boundedMultiplier } from "./aviator-studio-fairness-core.ts";
 
 async function studioSeedKey() {
