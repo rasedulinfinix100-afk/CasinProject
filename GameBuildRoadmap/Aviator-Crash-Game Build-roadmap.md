@@ -2698,3 +2698,16 @@ Copy this block into the Work Log for each meaningful work batch:
 - [x] Sync deployed function source to GitHub `main`.
 - [x] Home Page retains its simulated activity disclosure.
 - [x] No other function, Home Page UI, CSS, SQL, table, RPC, storage, log, Bridge, Aviator Engine, Project 1, wallet, or settlement logic changed.
+
+
+## Original Aviator BetsFeed — Home Live Activity reference design (2026-12-15)
+
+- [x] Review the latest Master Roadmap, detailed Aviator roadmap, current `BetsFeed.tsx`, `AviatorGame.tsx` and Aviator stylesheet before implementation.
+- [x] Back up the current Aviator stylesheet under `backups/2026-12-15/aviator-betsfeed-reference-design-before/aviator.css`.
+- [x] Apply the same four-column PLAYER / BET BDT / X / WIN BDT grid to the existing Aviator BetsFeed.
+- [x] Align PLAYER left, BET amount right, X centered, and WIN amount right using shared column tracks.
+- [x] Change All Bets/Virtual rows to rounded pill-shaped cards with avatar, player ID, bet, multiplier and win aligned like the Home Live Activity reference.
+- [x] Keep cashed-out rows green and non-cashed rows dark; preserve existing tabs, data, row order, virtual disclosure, progressive reveal and pagination.
+- [x] Scope changes to `app/PlayGames/Aviator/Components/styles/aviator.css` only; no TSX or functional source was changed.
+- [x] No Bet/Cancel/Cash Out, Auto Bet, Auto Cash Out, Player API, SSE, GameStage, round/multiplier, wallet, settlement, Bridge, Supabase, SQL, or other Edge Function changes.
+- [ ] Verify GitHub Actions build/deployment and visually confirm the original Aviator page on Android.
