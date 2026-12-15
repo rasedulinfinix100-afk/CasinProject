@@ -27,7 +27,11 @@ export default function SiteFooter() {
   const { t } = useLanguage();
   const [mounted, setMounted] = useState(false);
 
-  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    setMounted(true);
+    document.body.classList.add('has-global-player-footer');
+    return () => document.body.classList.remove('has-global-player-footer');
+  }, []);
 
   const normalizedPath = (pathname || '/').toLowerCase();
   const isAdmin = normalizedPath.startsWith('/admin/');
@@ -55,6 +59,7 @@ export default function SiteFooter() {
         </Link>
       ))}
       <style jsx global>{`
+        body.has-global-player-footer { padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
         .rr-home-footer {
           position: fixed !important; z-index: 9999; left: 0; right: 0; top: auto !important; bottom: 0 !important;
           width: 100%; box-sizing: border-box; min-height: 72px;
