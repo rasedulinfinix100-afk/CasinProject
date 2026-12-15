@@ -5050,3 +5050,18 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Synced the same function source to `supabase/functions/aviator-virtual-activity/index.ts` on `main`.
 - [x] No SQL, tables, RPCs, storage, logs, other Edge Functions, Home Page component/styles, Aviator gameplay/engine, Bridge, Project 1, wallet/ledger, Admin or settlement logic were changed.
 - [ ] Verify live function output against an active round and confirm the Home Page shows the new high-stake rows after the next refresh; no persistent test rows or diagnostic logs are to be created.
+
+
+## Home Live Activity — sorted visible rows and reconciled Total Win (2026-12-15)
+
+- [x] Back up the exact deployed Virtual Activity v6 source, Home Page TSX/CSS and Master Roadmap before the update under `backups/2026-12-15/live-activity-total-reconciliation-before/`.
+- [x] Sort the displayed virtual player list by stake amount descending so the largest bets appear first, followed by smaller bets.
+- [x] Return the complete 80-row display list to the Home Page instead of limiting the UI to 11 rows.
+- [x] Calculate `players`, `cashed_out`, `active`, `lost`, `stake_total` and `cashout_total` from exactly those 80 displayed rows.
+- [x] Ensure Home Page `Total win BDT` equals the sum of all green Cash Out row payouts in the displayed list; non-cashed rows do not contribute.
+- [x] Preserve the round-dependent cash-out thresholds: as the live multiplier crosses more targets, cashed-out rows and total win rise; once all reachable targets have been crossed, both settle and remain stable for that round.
+- [x] Keep the large-stake cohort round-varying between 3 and 11 participants, with adjacent rounds guaranteed to have different cohort sizes; high-stake rows remain within BDT 2,000–10,000.
+- [x] Deploy only Project 2 `aviator-virtual-activity`; latest deployment returned ACTIVE version 8. Repository function source is synced to the deployed source.
+- [x] Change only `supabase/functions/aviator-virtual-activity/index.ts` and `components/GlobalAviatorHomePage.tsx`; no CSS changes were needed.
+- [x] No SQL, schema, tables, RPC, storage, persistent logs, other Edge Functions, Home Live Activity endpoint, Aviator Engine, game bet/cashout settlement, Bridge, Project 1, Wallet/Ledger, or Admin logic changed.
+- [ ] Verify the live function response against an active round, confirm the sum of displayed Cash Out rows equals Total Win, and visually check the deployed Home Page on Android.
