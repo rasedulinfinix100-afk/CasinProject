@@ -328,17 +328,17 @@ export default function AviatorStudioGame() {
       <div className="studio-balance"><strong>{balance == null ? "—" : money(balance)}</strong> BDT</div>
       <button className="studio-menu-button" onClick={() => setMenu(v => !v)} aria-label="Open game menu">☰</button>
     </header>
-    <div className="studio-history-strip">
-      <span>ROUND {round?.round_no ?? "—"}</span>
-      <span>{phaseLabel}</span>
-      <span>{round?.proof_status === "verified" ? "FAIRNESS VERIFIED" : "PROVABLY FAIR"}</span>
-    </div>
     <div className="studio-multiplier-history" aria-label="Recent round results">
       {roundHistory.map(item => (
         <span className="studio-round-history-item" key={item.round_no} title={"Round #" + item.round_no}>
           {item.crash_multiplier.toFixed(2)}x
         </span>
       ))}
+    </div>
+    <div className="studio-history-strip">
+      <span>ROUND {round?.round_no ?? "—"}</span>
+      <span>{phaseLabel}</span>
+      <span>{round?.proof_status === "verified" ? "FAIRNESS VERIFIED" : "PROVABLY FAIR"}</span>
     </div>
     <section className={`studio-stage ${round?.phase === "CRASHED" || round?.phase === "SETTLED" ? "studio-stage-result" : ""}`}>
       <div className="studio-stars" />
