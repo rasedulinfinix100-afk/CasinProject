@@ -1839,3 +1839,13 @@ body:has(.aviator-studio-page) .bottom-nav{
     display:none!important;
   }
 }
+
+
+/* Preserve the distinct Cash Out action color on narrow screens. */
+@media(max-width:600px){
+  .aviator-studio-page .studio-bet-button.cashout{
+    background:#ffbf00!important;
+    color:#171015!important;
+    border:1px solid #ffd700!important;
+  }
+}
