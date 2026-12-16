@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { supabase } from '../../lib/supabase';
 import { useAccountState } from '../../lib/useAccountState';
 import { useLanguage } from '../LanguageProvider';
 import './PlayerCard.css';
@@ -39,7 +40,7 @@ export default function PlayerCard() {
     // Account creation timestamp is already part of the authenticated session metadata.
     // No wallet/balance API is called from the profile card.
     void (async () => {
-      const { data } = await import('../../lib/supabase').then(({ supabase }) => supabase.auth.getSession());
+      const { data } = await supabase.auth.getSession();
       if (data.session?.user.id === account.userId) {
         setJoinedAt(data.session.user.created_at ?? null);
       }
