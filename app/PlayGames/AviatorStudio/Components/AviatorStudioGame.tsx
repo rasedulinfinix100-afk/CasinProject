@@ -315,9 +315,6 @@ export default function AviatorStudioGame() {
     : round?.phase === "BETTING_LOCKED" && round.started_at
       ? Math.max(0, Math.ceil((Date.parse(round.started_at) - Date.now()) / 1000))
       : null;
-  const phaseLabel = round?.phase === "BETTING_OPEN" ? "BETTING OPEN · " + roundCountdown + "s"
-    : round?.phase === "BETTING_LOCKED" ? "ROUND STARTING"
-    : round?.phase ?? (loading ? "CONNECTING" : "WAITING");
   const currentBounds = round
     ? `${Number(round.min_crash_multiplier).toFixed(2)}x – ${Number(round.max_crash_multiplier).toFixed(2)}x`
     : `${Number(config?.min_crash_multiplier ?? 1).toFixed(2)}x – ${Number(config?.max_crash_multiplier ?? 1000).toFixed(2)}x`;
@@ -335,14 +332,8 @@ export default function AviatorStudioGame() {
         </span>
       ))}
     </div>
-    <div className="studio-history-strip">
-      <span>ROUND {round?.round_no ?? "—"}</span>
-      <span>{phaseLabel}</span>
-      <span>{round?.proof_status === "verified" ? "FAIRNESS VERIFIED" : "PROVABLY FAIR"}</span>
-    </div>
     <section className={`studio-stage ${round?.phase === "CRASHED" || round?.phase === "SETTLED" ? "studio-stage-result" : ""}`}>
       <div className="studio-stars" />
-      <div className="studio-stage-status">{loading ? "CONNECTING" : phaseLabel}</div>
       {round?.phase === "CRASHED" || round?.phase === "SETTLED" ? (
         <div className="studio-result" role="status" aria-live="polite">
           <span>FLEW AWAY!</span>
