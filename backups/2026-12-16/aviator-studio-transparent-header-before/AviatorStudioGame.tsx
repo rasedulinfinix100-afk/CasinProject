@@ -1,0 +1,501 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useAccountState } from "../../../../lib/useAccountState";
+import { aviatorStudioRequest, aviatorStudioStream } from "../../../../lib/aviatorStudio";
+import "./aviator-studio.css";
+
+type Round = {
+  id: string; round_no: number; phase: string; betting_opens_at: string; betting_closes_at: string;
+  started_at: string | null; crashed_at: string | null; settled_at?: string | null;
+  server_seed_hash: string; min_crash_multiplier: number; max_crash_multiplier: number;
+  crash_multiplier: number | null; algorithm_version?: string; proof_status?: string;
+};
+type Bet = {
+  id: string; round_id: string; round_no: number; slot_no: number; client_request_id?: string;
+  stake_bdt: number; status: string; auto_cashout_multiplier?: number | null;
+  cashout_multiplier?: number | null; payout_bdt?: number | null; created_at: string; settled_at?: string | null;
+};
+type RoundHistoryItem = {
+  round_no: number; crash_multiplier: number; crashed_at: string | null; proof_status?: string;
+};
+type Slot = { amount: number; autoplay: boolean; autoCashout: boolean; target: number; autoRoundsPlayed: number };
+type Modal = "rules" | "limits" | "bets" | "free" | "fairness" | null;
+const quickAmounts = [200, 500, 1000, 2000];
+const initialSlots: Slot[] = [
+  { amount: 150, autoplay: false, autoCashout: false, target: 2, autoRoundsPlayed: 0 },
+  { amount: 150, autoplay: false, autoCashout: false, target: 2, autoRoundsPlayed: 0 },
+];
+const activeStatuses = new Set(["pending_debit", "accepted", "cancel_pending", "settlement_pending"]);
+const money = (value: number | null | undefined) =>
+  Number(value ?? 0).toLocaleString("en-BD", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const formatMultiplier = (value: number | null | undefined) =>
+  value == null ? "WAITING" : value.toFixed(2) + "x";
+const requestId = () => crypto.randomUUID();
+
+export default function AviatorStudioGame() {
+  const account = useAccountState();
+  const [slots, setSlots] = useState<Slot[]>(initialSlots);
+  const [round, setRound] = useState<Round | null>(null);
+  const [config, setConfig] = useState<any>(null);
+  const [myBets, setMyBets] = useState<Bet[]>([]);
+  const [history, setHistory] = useState<Bet[]>([]);
+  const [roundHistory, setRoundHistory] = useState<RoundHistoryItem[]>([]);
+  const [menu, setMenu] = useState(false);
+  const [modal, setModal] = useState<Modal>(null);
+  const [darkMode, setDarkMode] = useState(true);
+  const [animation, setAnimation] = useState(true);
+  const [loading, setLoading] = useState(true);
+  const [historyLoading, setHistoryLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [balance, setBalance] = useState<number | null>(null);
+  const [notice, setNotice] = useState("");
+  const [pendingSlot, setPendingSlot] = useState<number | null>(null);
+  const [fairness, setFairness] = useState<any>(null);
+  const [fairnessLoading, setFairnessLoading] = useState(false);
+  const [clockNow, setClockNow] = useState(() => Date.now());
+  const autoAttempts = useRef(new Set<string>());
+  const requestIds = useRef(new Map<string, string>());
+
+  const refresh = useCallback(async () => {
+    const result = await aviatorStudioRequest("aviator-studio-player-api", { action: "state" });
+    if (result.error) {
+      setError(result.error.message);
+      setLoading(false);
+      return;
+    }
+    setError("");
+    setRound(result.data?.round ?? null);
+    setConfig(result.data?.config ?? null);
+    setMyBets(Array.isArray(result.data?.my_bets) ? result.data.my_bets : []);
+    setLoading(false);
+  }, []);
+
+  const refreshBalance = useCallback(async () => {
+    const result = await aviatorStudioRequest("aviator-studio-player-api", { action: "balance" });
+    if (!result.error && Number.isFinite(Number(result.data?.balance))) {
+      setBalance(Number(result.data.balance));
+    }
+  }, []);
+
+  const refreshHistory = useCallback(async () => {
+    setHistoryLoading(true);
+    const result = await aviatorStudioRequest("aviator-studio-player-api", { action: "history" });
+    if (result.error) setNotice(result.error.message);
+    else setHistory(Array.isArray(result.data?.bets) ? result.data.bets : []);
+    setHistoryLoading(false);
+  }, []);
+
+  const refreshRoundHistory = useCallback(async () => {
+    const result = await aviatorStudioRequest("aviator-studio-player-api", { action: "round_history" });
+    if (!result.error && Array.isArray(result.data?.rounds)) {
+      setRoundHistory(result.data.rounds.filter((item: RoundHistoryItem) =>
+        Number.isFinite(Number(item.round_no)) && Number.isFinite(Number(item.crash_multiplier))
+      ));
+    }
+  }, []);
+
+  useEffect(() => {
+    if (account.loading) return;
+    if (!account.userId) {
+      setLoading(false);
+      setError("Please sign in to view Aviator Studio.");
+      return;
+    }
+    let active = true;
+    let controller: AbortController | null = null;
+    let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
+    let streamConnected = false;
+    const connect = async () => {
+      if (!active) return;
+      controller = new AbortController();
+      try {
+        const response = await aviatorStudioStream(controller.signal);
+        streamConnected = true;
+        const reader = response.body!.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+        while (active) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const frames = buffer.split("\n\n");
+          buffer = frames.pop() ?? "";
+          for (const frame of frames) {
+            const dataLine = frame.split("\n").find(line => line.startsWith("data:"));
+            if (!dataLine) continue;
+            const payload = JSON.parse(dataLine.slice(5).trim());
+            if (payload.error) {
+              setError(payload.error);
+              continue;
+            }
+            setError("");
+            setRound(payload.round ?? null);
+            setConfig(payload.config ?? null);
+            setMyBets(Array.isArray(payload.my_bets) ? payload.my_bets : []);
+            setLoading(false);
+          }
+        }
+      } catch (streamError) {
+        if (active && !(streamError instanceof DOMException && streamError.name === "AbortError")) {
+          setError(streamError instanceof Error ? streamError.message : "Aviator Studio live connection failed.");
+        }
+      } finally {
+        streamConnected = false;
+        if (active) reconnectTimer = setTimeout(connect, 1500);
+      }
+    };
+    void refresh();
+    void refreshBalance();
+    void refreshRoundHistory();
+    void connect();
+    const balanceTimer = window.setInterval(() => void refreshBalance(), 15000);
+    const fallbackTimer = window.setInterval(() => { if (!streamConnected) void refresh(); }, 2000);
+    return () => {
+      active = false;
+      controller?.abort();
+      if (reconnectTimer) window.clearTimeout(reconnectTimer);
+      window.clearInterval(balanceTimer);
+      window.clearInterval(fallbackTimer);
+    };
+  }, [account.loading, account.userId, refresh, refreshBalance, refreshRoundHistory]);
+
+  useEffect(() => {
+    if (round?.phase === "CRASHED" || round?.phase === "SETTLED") {
+      void refreshRoundHistory();
+    }
+  }, [round?.round_no, round?.phase, refreshRoundHistory]);
+
+  useEffect(() => {
+    if (modal === "bets") void refreshHistory();
+  }, [modal, refreshHistory]);
+
+  useEffect(() => {
+    if (round?.phase !== "RUNNING") return;
+    const timer = window.setInterval(() => setClockNow(Date.now()), 100);
+    return () => window.clearInterval(timer);
+  }, [round?.phase, round?.id]);
+
+  const multiplier = useMemo(() => {
+    if (!round?.started_at || round.phase !== "RUNNING") return null;
+    const elapsed = Math.max(0, clockNow - Date.parse(round.started_at));
+    return Math.floor(Math.exp(0.00006 * elapsed) * 100) / 100;
+  }, [round, myBets, clockNow]);
+
+  const available = Boolean(
+    account.userId && config?.game_enabled && !config?.maintenance_mode && !config?.emergency_stop
+  );
+  const updateSlot = (index: number, patch: Partial<Slot>) =>
+    setSlots(current => current.map((slot, i) => i === index ? { ...slot, ...patch } : slot));
+  const changeAmount = (index: number, delta: number) =>
+    updateSlot(index, { amount: Math.max(1, Math.min(10000, Math.round((slots[index].amount + delta) * 100) / 100)) });
+  const selectAmount = (index: number, amount: number) => updateSlot(index, { amount });
+  const betForSlot = (index: number) =>
+    round ? myBets.find(bet => bet.round_id === round.id && bet.slot_no === index + 1) ?? null : null;
+
+  const submitBet = useCallback(async (index: number, automatic = false) => {
+    if (!round || round.phase !== "BETTING_OPEN" || !available || pendingSlot !== null) return;
+    const slotNo = index + 1;
+    const existing = myBets.find(bet => bet.round_id === round.id && bet.slot_no === slotNo);
+    if (existing && !["pending_debit"].includes(existing.status)) return;
+    const key = round.id + ":" + slotNo;
+    const id = existing?.client_request_id || requestIds.current.get(key) || requestId();
+    requestIds.current.set(key, id);
+    setPendingSlot(index);
+    setNotice(automatic ? "AUTO BET REQUESTED" : "PLACING BET...");
+    const slot = slots[index];
+    const result = await aviatorStudioRequest("aviator-studio-player-api", {
+      action: "bet",
+      round_id: round.id,
+      slot_no: slotNo,
+      client_request_id: id,
+      stake_bdt: existing ? Number(existing.stake_bdt) : slot.amount,
+      auto_cashout_multiplier: existing ? existing.auto_cashout_multiplier ?? null : slot.autoCashout ? slot.target : null,
+    });
+    if (result.error) {
+      setNotice(result.error.message);
+      if (automatic && /BALANCE|WALLET|DEBIT_REJECTED|INSUFFICIENT/i.test(result.error.message)) {
+        updateSlot(index, { autoplay: false });
+      }
+    } else {
+      requestIds.current.delete(key);
+      setNotice("BET ACCEPTED · " + money(Number(result.data?.bet?.stake_bdt ?? slot.amount)) + " BDT");
+      if (automatic) {
+        const played = slot.autoRoundsPlayed + 1;
+        const maximum = Math.max(1, Number(config?.max_autoplay_rounds ?? 20));
+        updateSlot(index, { autoRoundsPlayed: played, autoplay: played < maximum });
+        if (played >= maximum) setNotice("AUTO BET STOPPED · MAXIMUM " + maximum + " ROUNDS REACHED");
+      }
+    }
+    await Promise.all([refresh(), refreshBalance()]);
+    setPendingSlot(null);
+  }, [round, available, pendingSlot, myBets, slots, config, refresh, refreshBalance]);
+
+  const cancelBet = useCallback(async (bet: Bet, index: number) => {
+    if (pendingSlot !== null) return;
+    setPendingSlot(index);
+    setNotice("CANCELLATION REQUESTED...");
+    const result = await aviatorStudioRequest("aviator-studio-player-api", { action: "cancel", bet_id: bet.id });
+    setNotice(result.error ? result.error.message : "BET REFUNDED · " + money(bet.stake_bdt) + " BDT");
+    await Promise.all([refresh(), refreshBalance()]);
+    setPendingSlot(null);
+  }, [pendingSlot, refresh, refreshBalance]);
+
+  const cashoutBet = useCallback(async (bet: Bet, index: number) => {
+    if (pendingSlot !== null) return;
+    setPendingSlot(index);
+    setNotice("CASH OUT REQUESTED...");
+    const result = await aviatorStudioRequest("aviator-studio-player-api", { action: "cashout", bet_id: bet.id });
+    if (result.error) setNotice(result.error.message);
+    else setNotice("CASHED OUT · " + money(Number(result.data?.bet?.payout_bdt ?? bet.payout_bdt)) + " BDT");
+    await Promise.all([refresh(), refreshBalance()]);
+    setPendingSlot(null);
+  }, [pendingSlot, refresh, refreshBalance]);
+
+  useEffect(() => {
+    if (!round || round.phase !== "BETTING_OPEN" || !available || pendingSlot !== null) return;
+    const nextIndex = slots.findIndex((slot, index) => {
+      const key = round.id + ":" + (index + 1);
+      const existing = myBets.find(bet => bet.round_id === round.id && bet.slot_no === index + 1);
+      return slot.autoplay && !existing && !autoAttempts.current.has(key);
+    });
+    if (nextIndex < 0) return;
+    autoAttempts.current.add(round.id + ":" + (nextIndex + 1));
+    void submitBet(nextIndex, true);
+  }, [round?.id, round?.phase, available, slots, myBets, pendingSlot, submitBet]);
+
+  const openModal = (value: Modal) => {
+    setModal(value);
+    setMenu(false);
+  };
+
+  const verifyFairness = async (roundNo: number) => {
+    setFairnessLoading(true);
+    setFairness(null);
+    setModal("fairness");
+    const result = await aviatorStudioRequest("aviator-studio-fairness", { round_no: roundNo });
+    if (result.error) setFairness({ error: result.error.message });
+    else setFairness(result.data);
+    setFairnessLoading(false);
+  };
+
+  const actionForSlot = (index: number) => {
+    const bet = betForSlot(index);
+    if (!bet) return "BET";
+    if (bet.status === "pending_debit") return "RETRY BET";
+    if (bet.status === "cancel_pending") return "RETRY REFUND";
+    if (bet.status === "settlement_pending") return "RETRY CREDIT";
+    if (bet.status === "accepted" && round?.phase === "BETTING_OPEN") return "CANCEL";
+    if (bet.status === "accepted" && round?.phase === "RUNNING") return "CASH OUT";
+    if (["cashed_out", "lost", "refunded"].includes(bet.status)) return "ROUND COMPLETE";
+    return "WAIT";
+  };
+
+  const handleSlotAction = async (index: number) => {
+    const bet = betForSlot(index);
+    if (!bet) return submitBet(index);
+    if (bet.status === "pending_debit") return submitBet(index);
+    if (bet.status === "cancel_pending") return cancelBet(bet, index);
+    if (bet.status === "settlement_pending") return cashoutBet(bet, index);
+    if (bet.status === "accepted" && round?.phase === "BETTING_OPEN") return cancelBet(bet, index);
+    if (bet.status === "accepted" && round?.phase === "RUNNING") return cashoutBet(bet, index);
+  };
+
+  const buttonDisabled = (index: number) => {
+    if (pendingSlot !== null || !available || !round || pendingSlot === index) return true;
+    const bet = betForSlot(index);
+    if (!bet) return round.phase !== "BETTING_OPEN";
+    if (bet.status === "pending_debit" || bet.status === "cancel_pending" || bet.status === "settlement_pending") return false;
+    if (bet.status === "accepted") return !["BETTING_OPEN", "RUNNING"].includes(round.phase);
+    return true;
+  };
+
+  const roundCountdown = round?.phase === "BETTING_OPEN"
+    ? Math.max(0, Math.ceil((Date.parse(round.betting_closes_at) - Date.now()) / 1000))
+    : round?.phase === "BETTING_LOCKED" && round.started_at
+      ? Math.max(0, Math.ceil((Date.parse(round.started_at) - Date.now()) / 1000))
+      : null;
+  const phaseLabel = round?.phase === "BETTING_OPEN" ? "BETTING OPEN · " + roundCountdown + "s"
+    : round?.phase === "BETTING_LOCKED" ? "ROUND STARTING"
+    : round?.phase ?? (loading ? "CONNECTING" : "WAITING");
+  const currentBounds = round
+    ? `${Number(round.min_crash_multiplier).toFixed(2)}x – ${Number(round.max_crash_multiplier).toFixed(2)}x`
+    : `${Number(config?.min_crash_multiplier ?? 1).toFixed(2)}x – ${Number(config?.max_crash_multiplier ?? 1000).toFixed(2)}x`;
+
+  return <main className={`aviator-studio-page ${darkMode ? "" : "studio-light"}`}>
+    <header className="studio-header">
+      <div className="studio-logo">Aviator <span>Studio</span></div>
+      <div className="studio-balance"><strong>{balance == null ? "—" : money(balance)}</strong> BDT</div>
+      <button className="studio-menu-button" onClick={() => setMenu(v => !v)} aria-label="Open game menu">☰</button>
+    </header>
+    <div className="studio-history-strip">
+      <span>ROUND {round?.round_no ?? "—"}</span>
+      <span>{phaseLabel}</span>
+      <span>{round?.proof_status === "verified" ? "FAIRNESS VERIFIED" : "PROVABLY FAIR"}</span>
+    </div>
+    <div className="studio-multiplier-history" aria-label="Recent round results">
+      {roundHistory.map(item => (
+        <span className="studio-round-history-item" key={item.round_no} title={"Round #" + item.round_no}>
+          {item.crash_multiplier.toFixed(2)}x
+        </span>
+      ))}
+    </div>
+    <section className={`studio-stage ${round?.phase === "CRASHED" || round?.phase === "SETTLED" ? "studio-stage-result" : ""}`}>
+      <div className="studio-stars" />
+      <div className="studio-stage-status">{loading ? "CONNECTING" : phaseLabel}</div>
+      {round?.phase === "CRASHED" || round?.phase === "SETTLED" ? (
+        <div className="studio-result" role="status" aria-live="polite">
+          <span>FLEW AWAY!</span>
+          <strong>{formatMultiplier(round.crash_multiplier)}</strong>
+        </div>
+      ) : multiplier == null ? (
+        <div className="studio-waiting-state">
+          {animation && <div className="studio-waiting-plane studio-plane-art" aria-hidden="true">
+            <img className="studio-plane-body" src="/CasinProject/images/aviator-plane-hq-body.png" alt="" draggable="false" />
+            <div className="studio-plane-propeller"><img src="/CasinProject/images/aviator-plane-hq-propeller.png" alt="" draggable="false" /></div>
+            <div className="studio-plane-hub"><img src="/CasinProject/images/aviator-plane-hq-propeller.png" alt="" draggable="false" /></div>
+          </div>}
+          <div className="studio-waiting-caption">WAITING FOR THE NEXT ROUND</div>
+          <div className="studio-waiting-track"><i /></div>
+          <div className="studio-waiting-brand">
+            <img src="/CasinProject/images/aviator/aviator-partner-logo.png" alt="Aviator" draggable="false" />
+            <div><span>Original Gambling Brand</span><strong>SINCE 2017</strong></div>
+          </div>
+        </div>
+      ) : <>
+        <div className="studio-multiplier">{formatMultiplier(multiplier)}</div>
+        <div className="studio-flight-curve"><svg viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 298 C145 285 230 230 320 150 S470 35 600 4 L600 300 L0 300Z" />
+          <path d="M0 298 C145 285 230 230 320 150 S470 35 600 4" />
+        </svg></div>
+        {animation && <div className="studio-plane studio-plane-art" aria-hidden="true">
+          <img className="studio-plane-body" src="/CasinProject/images/aviator-plane-hq-body.png" alt="" draggable="false" />
+          <div className="studio-plane-propeller"><img src="/CasinProject/images/aviator-plane-hq-propeller.png" alt="" draggable="false" /></div>
+          <div className="studio-plane-hub"><img src="/CasinProject/images/aviator-plane-hq-propeller.png" alt="" draggable="false" /></div>
+        </div>}
+      </>}
+      {(!available || loading) && <div className="studio-disabled-note">
+        {loading ? "CONNECTING TO GAME SERVER" : "GAME TEMPORARILY UNAVAILABLE"}
+      </div>}
+    </section>
+    <section className="studio-bet-panels">
+      {slots.map((slot, index) => {
+        const bet = betForSlot(index);
+        const action = actionForSlot(index);
+        const isCancel = action.includes("CANCEL") || action.includes("REFUND");
+        const isCashout = action.includes("CASH OUT") || action.includes("CREDIT");
+        const locked = Boolean(bet && ["accepted", "pending_debit", "cancel_pending", "settlement_pending"].includes(bet.status));
+        return <article className="studio-bet-panel" key={index}>
+          <div className="studio-bet-top">
+            <div className="studio-amount-control">
+              <button disabled={locked} onClick={() => changeAmount(index, -1)} aria-label="Decrease bet">−</button>
+              <input className="studio-amount-input" type="number" min="1" max="10000" step="0.01" value={slot.amount} disabled={locked} aria-label="Bet amount BDT" onChange={event => updateSlot(index, { amount: Math.max(1, Math.min(10000, Math.round((Number(event.target.value) || 1) * 100) / 100)) })} />
+              <button disabled={locked} onClick={() => changeAmount(index, 1)} aria-label="Increase bet">＋</button>
+            </div>
+            <button
+              className={`studio-bet-button ${isCancel ? "cancel" : isCashout ? "cashout" : action === "ROUND COMPLETE" ? "complete" : ""}`}
+              disabled={buttonDisabled(index)}
+              onClick={() => void handleSlotAction(index)}
+            >
+              <span>{pendingSlot === index ? "PLEASE WAIT" : action}</span>
+              <strong>{bet ? money(bet.stake_bdt) + " BDT" : money(slot.amount) + " BDT"}</strong>
+            </button>
+          </div>
+          <div className="studio-quick-amounts">{quickAmounts.map(amount =>
+            <button key={amount} disabled={locked} className={slot.amount === amount ? "selected" : ""}
+              onClick={() => selectAmount(index, amount)}>{amount >= 1000 ? amount / 1000 + "K" : amount}</button>
+          )}</div>
+          <div className="studio-auto-row">
+            <button disabled={locked} className={slot.autoplay ? "active" : ""}
+              onClick={() => updateSlot(index, { autoplay: !slot.autoplay, autoRoundsPlayed: slot.autoplay ? slot.autoRoundsPlayed : 0 })}>◉ Autoplay {slot.autoplay ? "ON" : "OFF"}</button>
+            <button disabled={locked} className={slot.autoCashout ? "active" : ""}
+              onClick={() => updateSlot(index, { autoCashout: !slot.autoCashout })}>Auto Cash Out {slot.autoCashout ? slot.target.toFixed(2) + "x" : "OFF"}</button>
+          </div>
+          {slot.autoplay && <div className="studio-auto-progress">AUTO BET {slot.autoRoundsPlayed} / {Number(config?.max_autoplay_rounds ?? 20)} ROUNDS</div>}
+          {slot.autoCashout && <label className="studio-target">Target multiplier
+            <input type="number" min="1.01" max={Number(config?.max_auto_cashout_multiplier ?? 1000)} step="0.01" value={slot.target}
+              disabled={locked}
+              onChange={event => updateSlot(index, { target: Math.max(1.01, Math.min(Number(config?.max_auto_cashout_multiplier ?? 1000), Number(event.target.value) || 1.01)) })} />
+          </label>}
+          {bet && <div className="studio-bet-state">
+            {bet.status.toUpperCase().replace(/_/g, " ")}
+            {bet.status === "cashed_out" && ` · ${formatMultiplier(bet.cashout_multiplier)} · WIN ${money(bet.payout_bdt)} BDT`}
+            {bet.status === "lost" && " · LOST"}
+            {bet.status === "refunded" && ` · REFUNDED ${money(bet.stake_bdt)} BDT`}
+          </div>}
+        </article>;
+      })}
+    </section>
+    <section className="studio-stats">
+      <div><span>MY ACTIVE BETS</span><strong>{myBets.filter(bet => activeStatuses.has(bet.status)).length}</strong></div>
+      <div><span>MY ROUND WIN BDT</span><strong>{money(myBets.filter(bet => bet.status === "cashed_out").reduce((sum, bet) => sum + Number(bet.payout_bdt ?? 0), 0))}</strong></div>
+    </section>
+    {error && <p className="studio-error">{error}</p>}
+    {notice && <p className="studio-notice" role="status">{notice}</p>}
+
+    {menu && <div className="studio-menu-backdrop" onClick={() => setMenu(false)}>
+      <div className="studio-menu" onClick={event => event.stopPropagation()}>
+        <button onClick={() => setAnimation(value => !value)}><span>✈</span>Animation <b>{animation ? "ON" : "OFF"}</b></button>
+        <button onClick={() => setDarkMode(value => !value)}><span>☾</span>Dark Mode <b>{darkMode ? "ON" : "OFF"}</b></button>
+        <div className="studio-menu-group">
+          <button onClick={() => openModal("free")}><span>F</span>Free Bets</button>
+          <button onClick={() => openModal("bets")}><span>◷</span>My Bets</button>
+          <button onClick={() => openModal("rules")}><span>▤</span>Rules & Fairness</button>
+          <button onClick={() => openModal("limits")}><span>ⓘ</span>Limits</button>
+        </div>
+        <button className="studio-menu-close" onClick={() => setMenu(false)}>Close</button>
+      </div>
+    </div>}
+
+    {modal && <div className="studio-modal-backdrop" onClick={() => setModal(null)}>
+      <section className={`studio-modal ${modal === "bets" ? "studio-history-modal" : ""}`} onClick={event => event.stopPropagation()}>
+        <button className="studio-modal-close" onClick={() => setModal(null)}>×</button>
+        <h2>{modal === "rules" ? "Game Rules & Fairness" : modal === "limits" ? "Game Limits" :
+          modal === "bets" ? "My Bets History" : modal === "fairness" ? "Provably Fair Verification" : "Free Bets"}</h2>
+        {modal === "rules" && <div className="studio-modal-copy">
+          <p>All round results and crash multipliers are generated by the server.</p>
+          <p>Effective crash range: <strong>{currentBounds}</strong></p>
+          <p>Server Seed SHA-256 commitment is published before betting opens. The seed is revealed only after settlement.</p>
+          <p>Algorithm: <strong>{round?.algorithm_version ?? "aviator-studio-bounded-v1"}</strong></p>
+          <p>Distribution: uniform bounded HMAC-SHA256 with unbiased rejection sampling.</p>
+          <p>No house-edge adjustment or RTP target is configured or promised.</p>
+          {round && <button className="studio-proof-button" onClick={() => void verifyFairness(round.round_no)}>Verify round #{round.round_no}</button>}
+        </div>}
+        {modal === "limits" && <div className="studio-modal-copy">
+          <p>Minimum bet: <strong>BDT {money(config?.min_bet_bdt ?? 1)}</strong></p>
+          <p>Maximum bet: <strong>BDT {money(config?.max_bet_bdt ?? 10000)}</strong></p>
+          <p>Maximum gross payout: <strong>BDT {money(config?.maximum_gross_payout_bdt ?? 1000000)}</strong></p>
+          <p>Crash range: <strong>{currentBounds}</strong></p>
+          <p>Betting duration: <strong>{Number(config?.betting_duration_ms ?? 8000) / 1000}s</strong></p>
+        </div>}
+        {modal === "bets" && <div className="studio-history-list">
+          {historyLoading && <p>Loading your bet history...</p>}
+          {!historyLoading && history.length === 0 && <p>No Aviator Studio bets yet.</p>}
+          {history.map(bet => <article className="studio-history-row" key={bet.id}>
+            <div><strong>ROUND #{bet.round_no} · SLOT {bet.slot_no}</strong><span>{new Date(bet.created_at).toLocaleString()}</span></div>
+            <div><span>BET BDT {money(bet.stake_bdt)}</span><b className={bet.status === "cashed_out" ? "won" : bet.status === "lost" ? "lost" : ""}>{bet.status.toUpperCase().replace(/_/g, " ")}</b></div>
+            <div><span>{bet.cashout_multiplier ? formatMultiplier(bet.cashout_multiplier) : "—"}</span><strong>{bet.status === "cashed_out" ? "WIN " + money(bet.payout_bdt) : bet.status === "refunded" ? "REFUND " + money(bet.stake_bdt) : "—"} BDT</strong></div>
+            {["cashed_out", "lost"].includes(bet.status) && <button className="studio-proof-button" onClick={() => void verifyFairness(bet.round_no)}>VERIFY FAIRNESS</button>}
+          </article>)}
+        </div>}
+        {modal === "fairness" && <div className="studio-modal-copy studio-proof-result">
+          {fairnessLoading && <p>Verifying server seed and round result...</p>}
+          {!fairnessLoading && fairness?.error && <p className="studio-error">{fairness.error}</p>}
+          {!fairnessLoading && fairness?.proof_status === "pending" && <p>Proof will be available after this round is fully settled.</p>}
+          {!fairnessLoading && fairness?.proof_status === "verified" && <>
+            <p><strong>VERIFICATION PASSED</strong></p>
+            <p>Round: {fairness.round_no}</p>
+            <p>Crash multiplier: {formatMultiplier(fairness.crash_multiplier)}</p>
+            <p>Server seed hash: <code>{fairness.server_seed_hash}</code></p>
+            <p>Server seed: <code>{fairness.server_seed}</code></p>
+            <p>Client seed: <code>{fairness.client_seed}</code></p>
+            <p>Nonce: {fairness.nonce}</p>
+            <p>Algorithm: {fairness.algorithm_version}</p>
+          </>}
+          {!fairnessLoading && fairness?.proof_status === "failed" && <p className="studio-error">PROOF VERIFICATION FAILED</p>}
+        </div>}
+        {modal === "free" && <div className="studio-modal-copy"><p>Free Bets are not enabled for Aviator Studio.</p></div>}
+      </section>
+    </div>}
+  </main>;
+}
