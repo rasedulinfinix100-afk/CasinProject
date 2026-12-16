@@ -5642,3 +5642,13 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - Reduced the bottom stats label/value font sizes to 6px/9px (half of the base 12px/18px typography) and set the stats strip to 40px.
 - CSS-only, scoped to Aviator Studio mobile layout. No TSX, game state, Bet/Cancel/Cashout/Refund handlers, auto-play logic, multiplier or settlement calculations, backend functions, database schema, Project 1 wallet, Universal Gaming Bridge, or existing Aviator game changed.
 - Deployment and final visual pixel verification still require a successful GitHub Pages build and a fresh device screenshot.
+
+
+## Aviator Studio Amount Input Thickness and +/- Controls — 2026-12-16
+
+- Backed up the current Studio stylesheet and roadmap under `backups/2026-12-16/aviator-studio-amount-control-refinement-before/`.
+- Reduced the mobile amount input pill height from 39px to 35px (approximately 10% thinner), without changing the adjacent BET button height.
+- Made the minus and plus glyphs smaller (19px) and heavier (font-weight 900), with identical 24px square hit areas and centered alignment.
+- Added equal 9px inner horizontal padding to the amount-control pill so both controls sit evenly inset from the border instead of touching its edge.
+- CSS-only and scoped to Aviator Studio mobile styling. No amount state, increment/decrement behavior, bet logic, game calculations, backend functions, database schema, Project 1 wallet, Universal Gaming Bridge, or existing Aviator game changed.
+- Deployment and visual confirmation require the GitHub Pages workflow and a fresh mobile screenshot.
