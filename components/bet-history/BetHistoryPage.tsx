@@ -35,7 +35,7 @@ export default function BetHistoryPage() {
 
   const load = useCallback(async (selectedGame: BetHistoryGame, nextCursor: string | null, reset: boolean) => {
     const version = ++requestVersion.current;
-    if (reset) { setLoading(true); setBets([]); setCursor(null); setHasMore(false); setError(''); }
+    if (reset) { setLoading(true); setLoadingMore(false); setBets([]); setCursor(null); setHasMore(false); setError(''); }
     else setLoadingMore(true);
     try {
       const result = await fetchBetHistory(selectedGame, nextCursor);
