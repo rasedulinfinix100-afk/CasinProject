@@ -94,6 +94,83 @@ async function settleWinCredit(bet: any) {
   return !error && Boolean(paid);
 }
 
+async function recoverPendingDebit(bet: any, round: any) {
+  const session = await loadStudioBridgeSession(bet.player_user_id);
+  if (!session || session.sessionId !== bet.bridge_session_id) return;
+  const idempotencyKey = "studio-bet-" + bet.id;
+  let operation = await studioBridgeRequest(session.sessionToken, "operation_status", { idempotency_key: idempotencyKey });
+  if (!operation.ok && operation.status === 404) {
+    if (round.phase !== "BETTING_OPEN" || Date.now() >= Date.parse(round.betting_closes_at)) {
+      await db.from("aviator_studio_bets").update({
+        status: "failed", failure_code: "BETTING_WINDOW_CLOSED_BEFORE_DEBIT", updated_at: new Date().toISOString(),
+      }).eq("id", bet.id).eq("status", "pending_debit");
+      return;
+    }
+    operation = await studioBridgeRequest(session.sessionToken, "bet_debit", {
+      idempotency_key: idempotencyKey,
+      external_event_id: "aviator-studio-bet:" + bet.id,
+      amount: Number(bet.stake_bdt).toFixed(2),
+    });
+  } else if (operation.ok && operation.data?.operation?.status !== "succeeded") {
+    operation = await studioBridgeRequest(session.sessionToken, "bet_debit", {
+      idempotency_key: idempotencyKey,
+      external_event_id: "aviator-studio-bet:" + bet.id,
+      amount: Number(bet.stake_bdt).toFixed(2),
+    });
+  }
+  const op = operation.data?.operation ?? operation.data;
+  const operationId = op?.operation_id ?? op?.id;
+  if (operationId) {
+    await db.from("aviator_studio_bets").update({
+      debit_bridge_operation_id: operationId, updated_at: new Date().toISOString(),
+    }).eq("id", bet.id).eq("status", "pending_debit");
+  }
+  if (operation.ok && op?.status === "succeeded") {
+    await db.from("aviator_studio_bets").update({
+      status: "accepted", debit_bridge_operation_id: operationId,
+      updated_at: new Date().toISOString(),
+    }).eq("id", bet.id).eq("status", "pending_debit");
+  } else if (operation.ok && ["failed", "rejected", "cancelled"].includes(String(op?.status))) {
+    await db.from("aviator_studio_bets").update({
+      status: "failed", debit_bridge_operation_id: operationId ?? null,
+      failure_code: "BRIDGE_DEBIT_" + String(op.status).toUpperCase(),
+      updated_at: new Date().toISOString(),
+    }).eq("id", bet.id).eq("status", "pending_debit");
+  }
+}
+
+async function recoverPendingRefund(bet: any) {
+  if (!bet.debit_bridge_operation_id) return;
+  const session = await loadStudioBridgeSession(bet.player_user_id);
+  if (!session || session.sessionId !== bet.bridge_session_id) return;
+  const idempotencyKey = "studio-refund-" + bet.id;
+  const payload = {
+    idempotency_key: idempotencyKey,
+    external_event_id: "aviator-studio-refund:" + bet.id,
+    amount: Number(bet.stake_bdt).toFixed(2),
+    related_operation_id: bet.debit_bridge_operation_id,
+  };
+  let operation = await studioBridgeRequest(session.sessionToken, "operation_status", { idempotency_key: idempotencyKey });
+  if (!operation.ok && operation.status === 404) {
+    operation = await studioBridgeRequest(session.sessionToken, "refund", payload);
+  } else if (operation.ok && operation.data?.operation?.status !== "succeeded") {
+    operation = await studioBridgeRequest(session.sessionToken, "refund", payload);
+  }
+  const op = operation.data?.operation ?? operation.data;
+  const operationId = op?.operation_id ?? op?.id;
+  if (operationId) {
+    await db.from("aviator_studio_bets").update({
+      refund_bridge_operation_id: operationId, updated_at: new Date().toISOString(),
+    }).eq("id", bet.id).eq("status", "cancel_pending");
+  }
+  if (operation.ok && op?.status === "succeeded") {
+    await db.from("aviator_studio_bets").update({
+      status: "refunded", refund_bridge_operation_id: operationId,
+      settled_at: new Date().toISOString(), updated_at: new Date().toISOString(),
+    }).eq("id", bet.id).eq("status", "cancel_pending");
+  }
+}
+
 async function advanceRound(round: any) {
   const now = Date.now();
   if (round.phase === "BETTING_OPEN" && now >= Date.parse(round.betting_closes_at)) {
@@ -110,6 +187,19 @@ async function advanceRound(round: any) {
     if (error) throw new Error("STUDIO_START_FAILED");
     if (data) round = data;
   }
+  // Recover interrupted debit/refund requests using their original Bridge idempotency keys.
+  const { data: pendingDebits, error: debitRecoveryError } = await db.from("aviator_studio_bets")
+    .select("id,player_user_id,bridge_session_id,stake_bdt,debit_bridge_operation_id")
+    .eq("round_id", round.id).eq("status", "pending_debit").limit(100);
+  if (debitRecoveryError) throw new Error("STUDIO_PENDING_DEBIT_LOOKUP_FAILED");
+  for (const bet of pendingDebits ?? []) await recoverPendingDebit(bet, round);
+
+  const { data: pendingRefunds, error: refundRecoveryError } = await db.from("aviator_studio_bets")
+    .select("id,player_user_id,bridge_session_id,stake_bdt,debit_bridge_operation_id")
+    .eq("round_id", round.id).eq("status", "cancel_pending").limit(100);
+  if (refundRecoveryError) throw new Error("STUDIO_PENDING_REFUND_LOOKUP_FAILED");
+  for (const bet of pendingRefunds ?? []) await recoverPendingRefund(bet);
+
   // Retry any previously claimed Win Credit on every tick, not only after crash.
   // This keeps manual/automatic cashout settlement recovery independent of the round phase.
   const { data: pendingWins, error: pendingError } = await db.from("aviator_studio_bets")
