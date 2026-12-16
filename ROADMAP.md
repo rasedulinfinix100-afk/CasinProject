@@ -5682,3 +5682,14 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - Preserved the compact 40 CSS px footer height, existing typography, values, and dark footer styling. Added bottom padding to the Studio page so the fixed strip does not cover the final content.
 - CSS-only. No stats calculations, bet state, TSX, database, Supabase Edge Functions, Project 1 wallet, Universal Gaming Bridge, or existing Aviator game logic changed.
 - Deployment and visual placement still require a successful GitHub Pages workflow and a mobile device check.
+
+
+## Aviator Studio Reference-Matched Menu Modal — 2026-12-16
+
+- Backed up the Studio component, stylesheet, and roadmap under `backups/2026-12-16/aviator-studio-menu-modal-reference-before/`.
+- Rebuilt the menu content to match the two supplied mobile reference states: masked Game ID profile row, Sound, Music, Animation, Dark Mode toggles, then a grouped Free Bets / My Bets / Rules / Limits section.
+- Added a separate circular close control above the menu panel. The panel is compact, right-aligned, vertically scrollable, and does not dim the game screen behind it.
+- Matched the 709px screenshot's approximate rendered dimensions using mobile CSS sizing: panel about 213 CSS px wide and 274 CSS px high, with compact 41px rows and 26px icon circles. Browser/device scale can affect physical screenshot pixels.
+- Existing Animation and Dark Mode controls remain connected to their existing state. Sound and Music switches are local visual toggle states only; no sound/music playback engine was present in this component, so no audio behavior is claimed or changed.
+- Free Bets, My Bets, Rules, and Limits continue opening their existing dialogs. No Bet/Cashout/Refund/settlement logic, SQL/schema, Supabase functions, Project 1 wallet, Universal Gaming Bridge, or existing Aviator game logic changed.
+- Visual deployment verification remains pending until the GitHub Pages workflow succeeds and the menu is checked on the target mobile device.
