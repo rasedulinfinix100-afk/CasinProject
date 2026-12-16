@@ -5622,3 +5622,12 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - Matched the compact two-column amount/Bet row, quick-amount row width, spacing, corner radii, typography, and consistent card heights for both betting slots.
 - CSS-only, scoped to the Aviator Studio page at mobile widths. No component behavior, bet amount state, Bet/Cancel/Cashout/Refund handlers, auto-play logic, game calculations, backend functions, database schema, Project 1 wallet, Universal Gaming Bridge, or existing Aviator game changed.
 - The supplied screenshot is the visual reference; exact device pixel equivalence still requires checking the live page at the same viewport/device scale after a successful GitHub Pages deployment.
+
+
+## Aviator Studio Amount Input and Bottom Stats Size Correction — 2026-12-16
+
+- Backed up the current stylesheet and roadmap under `backups/2026-12-16/aviator-studio-input-stats-size-before/`.
+- Reduced the mobile amount-control and Bet-row height, tightened the amount input typography, and resized the plus/minus controls to better match the supplied reference proportions.
+- Reduced the bottom stats labels and values (MY ACTIVE BETS / MY ROUND WIN BDT) by 50% while preserving the stats strip layout and placement.
+- CSS-only and scoped to Aviator Studio mobile view. No amount state/update handlers, bet actions, game rules, engine, Supabase functions, database schema, Project 1 wallet, Universal Gaming Bridge, or existing Aviator game changed.
+- Final visual equivalence must be confirmed on the live site at the same device viewport after deployment.
