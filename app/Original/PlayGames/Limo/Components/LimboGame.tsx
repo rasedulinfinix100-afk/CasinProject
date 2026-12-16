@@ -4,6 +4,7 @@ import {useRouter} from "next/navigation";
 import {callLimboApi} from "./limboApi";
 import type {LimboBet} from "./limbo.types";
 import LimboErrorBanner from "./LimboErrorBanner";
+import LimboTopBar from "./LimboTopBar";
 import LimboBetControls from "./LimboBetControls";
 import LimboGameBottomBar from "./LimboGameBottomBar";
 import LimboSettingsModal from "./LimboSettingsModal";
@@ -134,6 +135,7 @@ export default function LimboGame() {
   return <div className="stake-app">
     <main className="stake-main">
       <div className="limbo-game-container">
+        <LimboTopBar balance={balance} onBack={()=>router.back()}/>
         <div className="limbo-main-area">
           <LimboErrorBanner message={errorMsg}/>
           <section className="limbo-display-area" aria-label="Limbo game result">
