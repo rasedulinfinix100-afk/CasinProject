@@ -1,5 +1,5 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
-import { db, reply, corsHeaders, serviceKey, randomHex, sha256, encryptServerSeed, boundedMultiplier, loadStudioBridgeSession, studioBridgeRequest } from "../_shared/aviator-studio.ts";
+import { db, reply, corsHeaders, serviceKey, randomHex, sha256, encryptServerSeed, weightedCrashMultiplier, loadStudioBridgeSession, studioBridgeRequest } from "../_shared/aviator-studio.ts";
 
 const curveRate = 0.00006;
 const engineSecret = serviceKey;
@@ -33,7 +33,7 @@ async function createRound() {
   const minimum = Number(config.min_crash_multiplier ?? 1);
   const maximum = Number(config.max_crash_multiplier ?? 1000);
   const roundId = crypto.randomUUID();
-  const crash = await boundedMultiplier(seed, roundId, clientSeed, nonce, minimum, maximum);
+  const crash = await weightedCrashMultiplier(seed, roundId, clientSeed, nonce, minimum, maximum);
   const now = new Date();
   const closes = new Date(now.getTime() + Number(config.betting_duration_ms));
   const { data, error } = await db.from("aviator_studio_rounds").insert({
@@ -41,14 +41,14 @@ async function createRound() {
     betting_closes_at: closes.toISOString(), server_seed_ciphertext: encrypted.ciphertext,
     server_seed_iv: encrypted.iv, server_seed_hash: await sha256(seed), client_seed: clientSeed,
     nonce, crash_multiplier: crash, min_crash_multiplier: minimum, max_crash_multiplier: maximum,
-    algorithm_version: "aviator-studio-bounded-v1", distribution_mode: "uniform_bounded_v1",
+    algorithm_version: "aviator-studio-crash-1pct-v2", distribution_mode: "provably_fair_crash_1pct_v2",
     config_snapshot: {
       min_bet_bdt: config.min_bet_bdt, max_bet_bdt: config.max_bet_bdt,
       maximum_gross_payout_bdt: config.maximum_gross_payout_bdt,
       min_crash_multiplier: config.min_crash_multiplier,
       max_crash_multiplier: config.max_crash_multiplier,
       effective_min_crash_multiplier: minimum, effective_max_crash_multiplier: maximum,
-      distribution_mode: "uniform_bounded_v1",
+      distribution_mode: "provably_fair_crash_1pct_v2", house_edge: minimum === 1 ? 0.01 : null, rtp_target: minimum === 1 ? 0.99 : null,
       revision: config.revision,
     },
   }).select("*").single();
@@ -94,83 +94,6 @@ async function settleWinCredit(bet: any) {
   return !error && Boolean(paid);
 }
 
-async function recoverPendingDebit(bet: any, round: any) {
-  const session = await loadStudioBridgeSession(bet.player_user_id);
-  if (!session || session.sessionId !== bet.bridge_session_id) return;
-  const idempotencyKey = "studio-bet-" + bet.id;
-  let operation = await studioBridgeRequest(session.sessionToken, "operation_status", { idempotency_key: idempotencyKey });
-  if (!operation.ok && operation.status === 404) {
-    if (round.phase !== "BETTING_OPEN" || Date.now() >= Date.parse(round.betting_closes_at)) {
-      await db.from("aviator_studio_bets").update({
-        status: "failed", failure_code: "BETTING_WINDOW_CLOSED_BEFORE_DEBIT", updated_at: new Date().toISOString(),
-      }).eq("id", bet.id).eq("status", "pending_debit");
-      return;
-    }
-    operation = await studioBridgeRequest(session.sessionToken, "bet_debit", {
-      idempotency_key: idempotencyKey,
-      external_event_id: "aviator-studio-bet:" + bet.id,
-      amount: Number(bet.stake_bdt).toFixed(2),
-    });
-  } else if (operation.ok && operation.data?.operation?.status !== "succeeded") {
-    operation = await studioBridgeRequest(session.sessionToken, "bet_debit", {
-      idempotency_key: idempotencyKey,
-      external_event_id: "aviator-studio-bet:" + bet.id,
-      amount: Number(bet.stake_bdt).toFixed(2),
-    });
-  }
-  const op = operation.data?.operation ?? operation.data;
-  const operationId = op?.operation_id ?? op?.id;
-  if (operationId) {
-    await db.from("aviator_studio_bets").update({
-      debit_bridge_operation_id: operationId, updated_at: new Date().toISOString(),
-    }).eq("id", bet.id).eq("status", "pending_debit");
-  }
-  if (operation.ok && op?.status === "succeeded") {
-    await db.from("aviator_studio_bets").update({
-      status: "accepted", debit_bridge_operation_id: operationId,
-      updated_at: new Date().toISOString(),
-    }).eq("id", bet.id).eq("status", "pending_debit");
-  } else if (operation.ok && ["failed", "rejected", "cancelled"].includes(String(op?.status))) {
-    await db.from("aviator_studio_bets").update({
-      status: "failed", debit_bridge_operation_id: operationId ?? null,
-      failure_code: "BRIDGE_DEBIT_" + String(op.status).toUpperCase(),
-      updated_at: new Date().toISOString(),
-    }).eq("id", bet.id).eq("status", "pending_debit");
-  }
-}
-
-async function recoverPendingRefund(bet: any) {
-  if (!bet.debit_bridge_operation_id) return;
-  const session = await loadStudioBridgeSession(bet.player_user_id);
-  if (!session || session.sessionId !== bet.bridge_session_id) return;
-  const idempotencyKey = "studio-refund-" + bet.id;
-  const payload = {
-    idempotency_key: idempotencyKey,
-    external_event_id: "aviator-studio-refund:" + bet.id,
-    amount: Number(bet.stake_bdt).toFixed(2),
-    related_operation_id: bet.debit_bridge_operation_id,
-  };
-  let operation = await studioBridgeRequest(session.sessionToken, "operation_status", { idempotency_key: idempotencyKey });
-  if (!operation.ok && operation.status === 404) {
-    operation = await studioBridgeRequest(session.sessionToken, "refund", payload);
-  } else if (operation.ok && operation.data?.operation?.status !== "succeeded") {
-    operation = await studioBridgeRequest(session.sessionToken, "refund", payload);
-  }
-  const op = operation.data?.operation ?? operation.data;
-  const operationId = op?.operation_id ?? op?.id;
-  if (operationId) {
-    await db.from("aviator_studio_bets").update({
-      refund_bridge_operation_id: operationId, updated_at: new Date().toISOString(),
-    }).eq("id", bet.id).eq("status", "cancel_pending");
-  }
-  if (operation.ok && op?.status === "succeeded") {
-    await db.from("aviator_studio_bets").update({
-      status: "refunded", refund_bridge_operation_id: operationId,
-      settled_at: new Date().toISOString(), updated_at: new Date().toISOString(),
-    }).eq("id", bet.id).eq("status", "cancel_pending");
-  }
-}
-
 async function advanceRound(round: any) {
   const now = Date.now();
   if (round.phase === "BETTING_OPEN" && now >= Date.parse(round.betting_closes_at)) {
@@ -187,19 +110,6 @@ async function advanceRound(round: any) {
     if (error) throw new Error("STUDIO_START_FAILED");
     if (data) round = data;
   }
-  // Recover interrupted debit/refund requests using their original Bridge idempotency keys.
-  const { data: pendingDebits, error: debitRecoveryError } = await db.from("aviator_studio_bets")
-    .select("id,player_user_id,bridge_session_id,stake_bdt,debit_bridge_operation_id")
-    .eq("round_id", round.id).eq("status", "pending_debit").limit(100);
-  if (debitRecoveryError) throw new Error("STUDIO_PENDING_DEBIT_LOOKUP_FAILED");
-  for (const bet of pendingDebits ?? []) await recoverPendingDebit(bet, round);
-
-  const { data: pendingRefunds, error: refundRecoveryError } = await db.from("aviator_studio_bets")
-    .select("id,player_user_id,bridge_session_id,stake_bdt,debit_bridge_operation_id")
-    .eq("round_id", round.id).eq("status", "cancel_pending").limit(100);
-  if (refundRecoveryError) throw new Error("STUDIO_PENDING_REFUND_LOOKUP_FAILED");
-  for (const bet of pendingRefunds ?? []) await recoverPendingRefund(bet);
-
   // Retry any previously claimed Win Credit on every tick, not only after crash.
   // This keeps manual/automatic cashout settlement recovery independent of the round phase.
   const { data: pendingWins, error: pendingError } = await db.from("aviator_studio_bets")
@@ -211,6 +121,19 @@ async function advanceRound(round: any) {
     await settleWinCredit(bet);
   }
 
+  if (round.phase === "RUNNING" && round.started_at) {
+    const elapsed = Math.max(0, now - Date.parse(round.started_at));
+    const duration = Math.log(Number(round.crash_multiplier)) / curveRate;
+    if (elapsed >= duration) {
+      const crashAt = new Date(Date.parse(round.started_at) + duration).toISOString();
+      const stamp = new Date().toISOString();
+      const { data, error } = await db.from("aviator_studio_rounds")
+        .update({ phase: "CRASHED", crashed_at: crashAt, updated_at: stamp })
+        .eq("id", round.id).eq("phase", "RUNNING").select("*").maybeSingle();
+      if (error) throw new Error("STUDIO_CRASH_TRANSITION_FAILED");
+      if (data) round = data;
+    }
+  }
   if (round.phase === "RUNNING" && round.started_at) {
     const elapsed = Math.max(0, Date.now() - Date.parse(round.started_at));
     const liveMultiplier = Math.floor(Math.exp(curveRate * elapsed) * 100) / 100;
@@ -232,19 +155,6 @@ async function advanceRound(round: any) {
     }
   }
 
-  if (round.phase === "RUNNING" && round.started_at) {
-    const elapsed = Math.max(0, now - Date.parse(round.started_at));
-    const duration = Math.log(Number(round.crash_multiplier)) / curveRate;
-    if (elapsed >= duration) {
-      const crashAt = new Date(Date.parse(round.started_at) + duration).toISOString();
-      const stamp = new Date().toISOString();
-      const { data, error } = await db.from("aviator_studio_rounds")
-        .update({ phase: "CRASHED", crashed_at: crashAt, updated_at: stamp })
-        .eq("id", round.id).eq("phase", "RUNNING").select("*").maybeSingle();
-      if (error) throw new Error("STUDIO_CRASH_TRANSITION_FAILED");
-      if (data) round = data;
-    }
-  }
   if (round.phase === "CRASHED") {
     const { data: settlement, error: settleError } = await db.rpc(
       "aviator_studio_settle_crashed_round", { p_round_id: round.id },
@@ -259,6 +169,8 @@ async function advanceRound(round: any) {
   return round;
 }
 
+const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });
   if (req.method !== "POST") return reply({ error: "METHOD_NOT_ALLOWED" }, 405);
@@ -266,8 +178,80 @@ Deno.serve(async (req: Request) => {
   const body = await req.json().catch(() => null);
   if (!body || typeof body !== "object" || Array.isArray(body)) return reply({ error: "INVALID_JSON" }, 400);
   const action = String(body.action ?? "state");
-  if (action === "tick" && (!engineSecret || req.headers.get("Authorization") !== "Bearer " + engineSecret))
+  if ((action === "tick" || action === "stream") &&
+      (!engineSecret || req.headers.get("Authorization") !== "Bearer " + engineSecret))
     return reply({ error: "ENGINE_AUTH_REQUIRED" }, 403);
+
+  if (action === "stream") {
+    let cancelled = false;
+    const stream = new ReadableStream<Uint8Array>({
+      start(controller) {
+        const encoder = new TextEncoder();
+        const send = (value: unknown) => {
+          if (!cancelled) controller.enqueue(encoder.encode("data: " + JSON.stringify(value) + "\n\n"));
+        };
+        req.signal.addEventListener("abort", () => { cancelled = true; }, { once: true });
+        (async () => {
+          while (!cancelled) {
+            try {
+              const { data: leaseAcquired, error: leaseError } = await db.rpc(
+                "aviator_studio_try_acquire_engine_lease", { p_lease_ms: 900 },
+              );
+              if (leaseError) throw new Error("STUDIO_ENGINE_LEASE_FAILED");
+
+              let { data: round, error: roundError } = await db.from("aviator_studio_rounds").select("*")
+                .in("phase", ["BETTING_OPEN","BETTING_LOCKED","RUNNING","CRASHED"])
+                .order("round_no", { ascending: false }).limit(1).maybeSingle();
+              if (roundError) throw new Error("STUDIO_ROUND_LOOKUP_FAILED");
+              if (!round && leaseAcquired) round = await createRound();
+              if (round && leaseAcquired) round = await advanceRound(round);
+
+              if (!round) {
+                const { data: settled, error: settledError } = await db.from("aviator_studio_rounds").select("*")
+                  .eq("phase", "SETTLED").order("round_no", { ascending: false }).limit(1).maybeSingle();
+                if (settledError) throw new Error("STUDIO_SETTLED_ROUND_LOOKUP_FAILED");
+                round = settled;
+              }
+
+              const { data: config, error: configError } = await db.from("aviator_studio_config")
+                .select("game_enabled,maintenance_mode,emergency_stop,min_bet_bdt,max_bet_bdt,maximum_gross_payout_bdt,min_crash_multiplier,max_crash_multiplier,betting_duration_ms,intermission_duration_ms,max_autoplay_rounds,max_auto_cashout_multiplier")
+                .eq("id", 1).single();
+              if (configError || !config) throw new Error("STUDIO_CONFIG_UNAVAILABLE");
+
+              const elapsed = round?.started_at ? Math.max(0, Date.now() - Date.parse(round.started_at)) : 0;
+              const liveMultiplier = round?.phase === "RUNNING"
+                ? Math.floor(Math.exp(curveRate * elapsed) * 100) / 100 : 1;
+              send({
+                round: round ? safeRound(round) : null,
+                live_multiplier: liveMultiplier,
+                config,
+                availability: config.game_enabled && !config.maintenance_mode && !config.emergency_stop ? "available" : "disabled",
+                server_time: new Date().toISOString(),
+              });
+            } catch (error) {
+              send({ error: error instanceof Error ? error.message : "STUDIO_ENGINE_STREAM_FAILED" });
+            }
+            if (!cancelled) await sleep(900);
+          }
+          if (!cancelled) controller.close();
+        })().catch(() => {
+          if (!cancelled) controller.close();
+        });
+      },
+      cancel() { cancelled = true; },
+    });
+    return new Response(stream, {
+      status: 200,
+      headers: {
+        ...corsHeaders,
+        "Content-Type": "text/event-stream; charset=utf-8",
+        "Cache-Control": "no-cache, no-transform",
+        "Connection": "keep-alive",
+        "X-Accel-Buffering": "no",
+      },
+    });
+  }
+
   try {
     let shouldAdvance = action === "tick";
     if (shouldAdvance) {
@@ -283,11 +267,26 @@ Deno.serve(async (req: Request) => {
     if (error) throw new Error("STUDIO_ROUND_LOOKUP_FAILED");
     if (!round && shouldAdvance) round = await createRound();
     if (round && shouldAdvance) round = await advanceRound(round);
-    if (!round) return reply({ round: null, availability: "disabled" });
+    if (!round) {
+      const { data: settled, error: settledError } = await db.from("aviator_studio_rounds").select("*")
+        .eq("phase", "SETTLED").order("round_no", { ascending: false }).limit(1).maybeSingle();
+      if (settledError) throw new Error("STUDIO_SETTLED_ROUND_LOOKUP_FAILED");
+      round = settled;
+    }
+    const { data: config, error: configError } = await db.from("aviator_studio_config")
+      .select("game_enabled,maintenance_mode,emergency_stop,min_bet_bdt,max_bet_bdt,maximum_gross_payout_bdt,min_crash_multiplier,max_crash_multiplier,betting_duration_ms,intermission_duration_ms,max_autoplay_rounds,max_auto_cashout_multiplier")
+      .eq("id", 1).single();
+    if (configError || !config) throw new Error("STUDIO_CONFIG_UNAVAILABLE");
+    if (!round) return reply({ round: null, config, availability: "disabled" });
     const elapsed = round.started_at ? Math.max(0, Date.now() - Date.parse(round.started_at)) : 0;
     const liveMultiplier = round.phase === "RUNNING"
       ? Math.floor(Math.exp(curveRate * elapsed) * 100) / 100 : 1;
-    return reply({ round: await safeRound(round), live_multiplier: liveMultiplier });
+    return reply({
+      round: safeRound(round),
+      live_multiplier: liveMultiplier,
+      config,
+      availability: config.game_enabled && !config.maintenance_mode && !config.emergency_stop ? "available" : "disabled",
+    });
   } catch (error) {
     return reply({ error: error instanceof Error ? error.message : "STUDIO_ENGINE_ERROR" }, 503);
   }
