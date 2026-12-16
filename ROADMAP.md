@@ -1,6 +1,6 @@
 # CasinProject — Master Roadmap
 
-Last reviewed: 2026-12-15 (Project 2 CasinProject-Gaming created and connection verified ACTIVE_HEALTHY; minimal logging/storage policy recorded)
+Last reviewed: 2026-12-16 (centralized player Bet History implementation)
 Repository: https://github.com/rasedulinfinix100-afk/CasinProject
 Primary branch: `main`
 
@@ -5448,3 +5448,17 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [ ] Build a new APK from the AndroidApkBuild manual workflow with the existing app identity/signing configuration; install it to activate the native marker.
 - [ ] Verify the new APK never shows the modal, including after WebView reload; verify Chrome shows it on first visit and every reload.
 - [ ] Connect the real APK download URL later when supplied by the user.
+
+
+## Centralized Player Bet History — 2026-12-16
+
+- [x] Add player route `/User/My/BetHistory/` with All Bets, Aviator, Aviator Studio and Jackpot A filters.
+- [x] Add isolated Project 2 Edge Function `user-bet-history`; authenticate the Project 1 user JWT against the issuing Central User System before reading Project 2 game records.
+- [x] Query only the authenticated player's rows from the existing `aviator_bets`, `aviator_studio_bets` and `jackpot_a_spins` tables; do not create tables, migrations, SQL changes or stored query/history logs.
+- [x] Normalize game history fields and merge All Bets by newest `created_at`; use cursor pagination with 12 records per page.
+- [x] Do not call existing game history actions: Aviator's action performs recovery/settlement side effects. The new endpoint is read-only and selects only fields required for display.
+- [x] Do not expose Jackpot A server seeds, bridge session credentials, or internal configuration snapshots in the new response.
+- [x] Connect the existing Profile Bet History shortcut to the new route.
+- [x] Back up the pre-change Profile shortcut and Master Roadmap under `backups/2026-12-16/bet-history-before/`.
+- [ ] Verify deployed Edge Function with an authenticated user, all four filters, pagination beyond 12 records, signed-out access, Android Chrome layout and GitHub Pages deployment.
+- [x] No Project 1 SQL, Wallet API, Universal Gaming Bridge, bet placement, refund, cashout, settlement or existing game function was modified.
