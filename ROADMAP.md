@@ -5562,3 +5562,13 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Preserve Bet, Cancel/Refund, Cash Out/Credit retry, Auto Bet, server-side Auto Cash Out target, balance refresh, live stream, history and fairness request behavior.
 - [ ] Run GitHub Actions build and verify the deployed Aviator Studio page at narrow Android and desktop sizes; confirm no clipping/overlap and no unexpected scrolling.
 - **Scope:** `app/PlayGames/AviatorStudio/Components/aviator-studio.css` and this roadmap entry only, plus pre-change backups. No TypeScript behavior, API contract, Supabase SQL, Edge Function, Project 1 wallet/ledger, Universal Gaming Bridge, or game-engine logic changed.
+
+
+## Aviator Studio Recent Round Multiplier History — 2026-12-16
+
+- [x] Back up the Aviator Studio player Edge Function, game component, and stylesheet before changes under `backups/2026-12-16/aviator-studio-round-history-before/`.
+- [x] Add an authenticated read-only `round_history` action to the Project 2 `aviator-studio-player-api`; it returns only the latest 12 completed rounds with non-null crash multipliers.
+- [x] Render the completed-round multipliers in a compact horizontal strip directly below the existing round/status row, matching the supplied Aviator reference.
+- [x] Load the strip on page entry and refresh it after a round reaches CRASHED/SETTLED; no repeated polling query was added to the 900ms stream.
+- [x] No SQL/schema changes, new tables, wallet/ledger calls, Bridge changes, engine changes, or bet/cashout/settlement logic changes.
+- [ ] Verify Edge Function deployment, GitHub Pages build, and live Android display of the latest round multipliers.
