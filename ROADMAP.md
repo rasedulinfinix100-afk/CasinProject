@@ -5422,3 +5422,13 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Change the header balance amount from white to the existing site header primary red accent `#ff4768`.
 - [x] Keep the Taka symbol, balance skeleton, formatting, fetching and refresh behavior unchanged.
 - [x] No Wallet API, SQL, Edge Function, Bridge, authentication or game logic changes.
+
+
+## Header Balance Red Color and Duplicate Taka Fix — 2026-12-16
+
+- [x] Inspect the user's screenshot and current header component: the markup rendered a standalone Taka symbol plus a second Taka prefix in the formatted balance text, producing `৳ ৳416,855.94`.
+- [x] Keep exactly one standalone Taka symbol and render only the formatted numeric amount after it.
+- [x] Apply the primary red `#ff315b` directly to the balance value and its child spans with a stronger scoped selector and `!important` to avoid inherited theme overrides.
+- [x] Apply the same primary red to the standalone Taka symbol; retain the balance skeleton, fetching and refresh behavior.
+- [x] No Wallet API, SQL, Edge Function, Bridge, authentication or game logic changes.
+- [ ] Verify the latest deployed screenshot shows one red Taka symbol and red numeric balance.
