@@ -145,13 +145,6 @@ export default function LoginPage() {
         .login-signup{margin-top:20px!important}
       }
 
-      /* User-requested 20% compact sizing for every login content element. */
-      .login-topbar{min-height:51px!important;grid-template-columns:38px 1fr 38px!important;padding:0 11px!important}
-      .login-topbar h1{font-size:15.2px!important}
-      .login-back{width:32px!important;height:32px!important;padding:5px!important}
-      .login-back svg{width:21.6px!important;height:21.6px!important}
-      .login-topbar-spacer{width:32px!important}
-      .login-content{zoom:.8!important;width:min(125%,600px)!important;max-width:600px!important}
       /* Reference-matched login layout using the existing RRGD888 site palette. */
       html[data-theme-scope="player"] .auth-page:has(.login-screen) {
         min-height:100svh;padding:0;display:block;overflow-x:hidden;
@@ -214,7 +207,7 @@ export default function LoginPage() {
       .login-form .form-notice{margin-top:14px;color:#FFF4F5;background:rgba(255,49,91,.1);border:1px solid rgba(255,49,91,.22)}
       .login-signup{margin:32px 0 0;text-align:center;color:#D7C8CE;font-size:14px}
       .login-signup a{color:#F4C75E;font-weight:700;text-decoration:underline;text-underline-offset:3px;margin-left:4px}
-      html[data-theme-scope="player"] .login-screen :is(button,a,input):focus-visible{outline:2px solid #F4C75E!important;outline-offset:3px!important}
+      html[data-theme-scope="player"] .login-screen :is(button,a,input):focus-visible{outline:0!important;outline-offset:0!important}
       @media(max-width:390px){
         .login-topbar{min-height:58px}
         .login-content{padding-left:11%;padding-right:11%;padding-top:clamp(38px,8vh,68px)}
@@ -233,6 +226,71 @@ export default function LoginPage() {
         .login-password-shell{margin-bottom:16px}
         .login-options{margin-bottom:18px}
         .login-signup{margin-top:22px}
+      }
+
+      /* Mobile fit correction: prevent horizontal clipping and unnecessary vertical scrolling. */
+      .login-screen{width:100%;min-height:100dvh;min-height:100svh;overflow-x:clip}
+      .login-topbar{min-height:50px!important;grid-template-columns:38px minmax(0,1fr) 38px!important;padding:0 10px!important}
+      .login-topbar h1{font-size:15.2px!important}
+      .login-back{width:32px!important;height:32px!important;padding:4px!important}
+      .login-back svg{width:22px!important;height:22px!important}
+      .login-topbar-spacer{width:32px!important}
+      .login-content{
+        box-sizing:border-box!important;display:flex!important;flex-direction:column!important;
+        width:100%!important;max-width:480px!important;min-width:0!important;
+        margin:0 auto!important;padding:22px 8% 16px!important;flex:1 0 auto!important;
+      }
+      .login-brand-logo{width:min(68%,205px)!important;height:72px!important;max-width:100%!important;margin:0 auto 18px!important}
+      .login-form{width:100%!important;min-width:0!important;gap:0!important}
+      .login-input-shell,.login-password-shell{
+        box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;
+        height:44px!important;border-radius:8px!important;background:#080609!important;
+        background-image:none!important;box-shadow:none!important;
+      }
+      .login-input-shell{margin:0 0 13px!important}
+      .login-password-shell{margin:0 0 13px!important}
+      .login-form .login-input-shell input,.login-password-shell input{
+        box-sizing:border-box!important;flex:1 1 0!important;width:1%!important;min-width:0!important;
+        height:100%!important;padding:0 11px!important;background:#080609!important;
+        background-color:#080609!important;color:#FFF4F5!important;font-size:12px!important;
+        box-shadow:none!important;outline:0!important;
+      }
+      .login-input-shell .phone-prefix{flex:0 0 auto!important;padding:0 0 0 11px!important;background:#080609!important;font-size:11px!important}
+      .login-password-toggle{flex:0 0 38px!important;width:38px!important;background:#080609!important}
+      .login-password-toggle svg{width:19px!important;height:19px!important}
+      .login-options{width:100%!important;min-width:0!important;display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:6px!important;margin:0 0 15px!important}
+      .login-remember{gap:7px!important;font-size:11px!important;white-space:nowrap!important}
+      .login-checkmark{width:16px!important;height:16px!important;flex:0 0 16px!important}
+      .login-forgot{font-size:11px!important;white-space:nowrap!important}
+      .login-form .button-submit{height:43px!important;min-height:43px!important;margin:0!important;font-size:14px!important;border-radius:8px!important}
+      .login-form .form-notice{font-size:11px!important}
+      .login-connect{margin:15px 0 0!important;gap:9px!important}
+      .login-connect p{font-size:11px!important}
+      .login-telegram-icon{width:44px!important;height:44px!important;border-radius:8px!important}
+      .login-telegram-icon svg{width:28px!important;height:28px!important}
+      .login-signup{margin:15px 0 0!important;font-size:11px!important;white-space:normal!important}
+      .login-signup a{margin-left:3px!important}
+      /* No yellow focus marker on login controls; retain a subtle casino-red focus cue. */
+      html[data-theme-scope="player"] .login-screen :is(button,a,input):focus,
+      html[data-theme-scope="player"] .login-screen :is(button,a,input):focus-visible{
+        outline:0!important;box-shadow:none!important;
+      }
+      .login-screen .login-input-shell:focus-within,.login-screen .login-password-shell:focus-within{
+        border-color:rgba(255,55,86,.55)!important;box-shadow:none!important;
+      }
+      @media(max-height:720px){
+        .login-content{padding-top:14px!important;padding-bottom:10px!important}
+        .login-brand-logo{height:62px!important;margin-bottom:12px!important}
+        .login-input-shell{margin-bottom:10px!important}
+        .login-password-shell{margin-bottom:10px!important}
+        .login-options{margin-bottom:11px!important}
+        .login-connect{margin-top:11px!important;gap:7px!important}
+        .login-telegram-icon{width:40px!important;height:40px!important}
+        .login-signup{margin-top:11px!important}
+      }
+      @media(max-width:360px){
+        .login-content{padding-left:7%!important;padding-right:7%!important}
+        .login-brand-logo{width:min(64%,190px)!important}
       }
     `}</style>
   </AuthLayout>;
