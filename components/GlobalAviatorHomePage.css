@@ -240,3 +240,18 @@ body.rr-main-compact .rr-home-footer-item svg{width:25px;height:25px}
   body.rr-main-compact .rr-home-footer-item{font-size:10px}
   body.rr-main-compact .rr-home-footer-item svg{width:23px;height:23px}
 }
+
+
+/* Homepage Aviator propeller — rotate the isolated overlay around the propeller hub. */
+.rr-home .rr-plane-propeller{
+  transform-origin:93.5% 50%;
+  animation:rr-aviator-propeller-spin .55s linear infinite;
+  will-change:transform;
+}
+@keyframes rr-aviator-propeller-spin{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  .rr-home .rr-plane-propeller{animation:none;will-change:auto}
+}
