@@ -753,3 +753,31 @@ This section supersedes the earlier Phase 2 statuses in sections 22–24 where l
 - Read-only math check: 3.62 seconds => 1.24x; 47.86 seconds => 17.67x, matching the recorded round crash point.
 - No historical bet or balance was modified. No Universal Gaming Bridge, Project 1, or original Aviator changes.
 - Live wallet settlement was not invoked as part of verification.
+
+
+## 27. Engine v7 / Player API v10 rollout and Frontend failure investigation — 2026-12-17
+
+### Source and reported deployment
+- [x] Re-read this detailed roadmap and the Master `ROADMAP.md` before recording the rollout.
+- [x] Reviewed current GitHub `main` source for Engine, Player API, Studio frontend component, stylesheet, route and request/stream helper.
+- [x] Engine v7 was reported deployed. Source provides the long-lived Engine SSE stream, 900ms lease acquisition, authoritative round progression, auto-cashout processing and pending-win recovery.
+- [x] Player API v10 was reported successfully deployed by the owner. It proxies one upstream Engine SSE connection per authenticated player connection, enriches frames with that player's current-round bets, and aborts upstream when the client disconnects.
+- [x] The Player API `state` action is now read-only and does not call Engine `tick`; the live stream is therefore the current round-progression driver for connected players.
+- [x] Frontend source uses the SSE stream, reconnects after stream termination/error, refreshes balance every 15 seconds, and runs a 2-second state fallback only while its `streamConnected` flag is false.
+- [x] Owner reported on 2026-12-17 that the Aviator Studio frontend game is not working despite the deployment report.
+
+### Verified source-level risks (not yet confirmed as the live root cause)
+- [x] Frontend sets `streamConnected = true` as soon as `aviatorStudioStream()` returns HTTP response headers, before parsing the first valid SSE frame. A hanging/empty HTTP 200 stream can suppress the 2-second fallback indefinitely.
+- [x] Player API queries the signed-in player's current-round bets for every upstream Engine SSE frame (nominally every 900ms).
+- [x] Each Engine stream connection performs lease, active-round and config reads on each 900ms loop; lease ownership gates mutations, not those reads. Multiple player connections can therefore multiply read traffic.
+- [ ] Capture the exact user-visible frontend error and Network response status/body for `aviator-studio-player-api` `action: "stream"`.
+- [ ] Verify Engine SSE response status, first frame, ongoing frame cadence and whether each frame contains a valid round/config object.
+- [ ] Verify Project 2 deployed versions match the reported Engine v7 and Player API v10, and inspect only the minimum necessary invocation/error evidence (avoid log spam).
+- [ ] Determine whether the stream is hanging before its first frame, failing authentication, failing upstream Engine invocation, returning an Engine error frame, or failing the per-player bet lookup.
+- [ ] Correct only the confirmed Studio issue after explicit approval; preserve existing request contracts and all financial idempotency/claim semantics.
+- [ ] Run static build/type checks, authenticated SSE smoke test, reconnect test, round/multiplier update test and safe non-production functional tests before marking the frontend working.
+- [ ] Separately verify Bet, Auto Bet, Cancel/Refund, manual Cash Out, Auto Cash Out, Win Credit, crash-loss settlement and recovery. Deploy success is not proof that these flows work.
+- [ ] No live-wallet test or real-money debit/credit/refund was performed as part of this investigation.
+- [x] This entry records investigation and rollout status only; no code, SQL, migration, Supabase function, deployment, Bridge, wallet or bet data was changed.
+
+**Current gate:** Frontend is reported not working. Root cause and live runtime status remain unverified. Keep production-readiness and all end-to-end acceptance gates open.
