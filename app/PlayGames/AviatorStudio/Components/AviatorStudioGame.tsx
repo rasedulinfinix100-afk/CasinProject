@@ -182,6 +182,14 @@ export default function AviatorStudioGame() {
     return Math.floor(Math.exp(0.00006 * elapsed) * 100) / 100;
   }, [round, myBets, clockNow]);
 
+  // Reveal the flight trail from the exact server round-start timestamp.
+  // The 100ms clock updates are visually interpolated by the CSS transition.
+  const flightProgress = useMemo(() => {
+    if (!round?.started_at || round.phase !== "RUNNING") return 0;
+    const elapsed = Math.max(0, clockNow - Date.parse(round.started_at));
+    return Math.min(1, elapsed / 12000);
+  }, [round?.id, round?.phase, round?.started_at, clockNow]);
+
   const available = Boolean(
     account.userId && config?.game_enabled && !config?.maintenance_mode && !config?.emergency_stop
   );
@@ -355,10 +363,19 @@ export default function AviatorStudioGame() {
         </div>
       ) : <>
         <div className="studio-multiplier">{formatMultiplier(multiplier)}</div>
-        <div className="studio-flight-curve"><svg viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 298 C145 285 230 230 320 150 S470 35 600 4 L600 300 L0 300Z" />
-          <path d="M0 298 C145 285 230 230 320 150 S470 35 600 4" />
-        </svg></div>
+        <div className="studio-flight-curve" key={round?.id ?? "round"}>
+          <svg viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true">
+            <path
+              d="M0 298 C145 285 230 230 320 150 S470 35 600 4 L600 300 L0 300Z"
+              style={{ opacity: flightProgress * 0.72 }}
+            />
+            <path
+              d="M0 298 C145 285 230 230 320 150 S470 35 600 4"
+              pathLength={1}
+              style={{ strokeDasharray: "1", strokeDashoffset: String(1 - flightProgress) }}
+            />
+          </svg>
+        </div>
         {animation && <div className="studio-plane studio-plane-art" aria-hidden="true">
           <img className="studio-plane-body" src="/CasinProject/images/aviator-plane-hq-body.png" alt="" draggable="false" />
           <div className="studio-plane-propeller"><img src="/CasinProject/images/aviator-plane-hq-propeller.png" alt="" draggable="false" /></div>
