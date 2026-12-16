@@ -5974,3 +5974,11 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [ ] GitHub Pages workflow run 49909683597 was still pending at the last check; verify build and deployed artifact before asking the owner to test.
 - [ ] Run a fresh owner-driven manual Bet and reconcile the new request timing, debit ledger timestamp, acceptance response, result, settlement credit, and final balance. No live bet was initiated by the assistant.
 - [x] No Project 1 Wallet API/SQL/functions, Universal Gaming Bridge, Aviator, Aviator Studio, Jackpot A, or other existing game functions were changed.
+### Limbo — standalone layout and RRGD888 primary theme (2026-12-17)
+- [x] Owner explicitly requested removal of the Limbo page's SiteHeader and SiteFooter; removed both imports and rendered components from LimboGame only.
+- [x] Removed the extra bottom padding reserved for the footer; no global layout or other routes were changed.
+- [x] Applied the supplied RRGD888 primary palette to Limbo: #080507 page background, #171218 cards, #100D13 inputs, red #FF1744 accents/borders, gold #FFD21C, and the supplied yellow/orange Play-button gradient.
+- [x] Added a right-aligned ৳ payout figure inside the main multiplier result panel; it updates from the current displayed multiplier and selected stake.
+- [x] Changes committed directly to main: LimboGame.tsx commit cbd65f94e5d103105d44f15ec6040af4b842a9a8; limbo.css commit b7d9d693d70fda80b90d37f7d2b91f8861ecad64.
+- [ ] Verify the new GitHub Pages workflow build and deployed artifact before calling the visual update live.
+- [x] No gameplay settlement logic, wallet APIs, database, Bridge, existing game components, or global header/footer components were changed.
