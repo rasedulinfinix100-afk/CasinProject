@@ -23,7 +23,7 @@ type Slot = { amount: number; autoplay: boolean; autoCashout: boolean; target: n
 type Modal = "rules" | "limits" | "bets" | "free" | "fairness" | null;
 const quickAmounts = [200, 500, 1000, 2000];
 const initialSlots: Slot[] = [
-  { amount: 150, autoplay: false, autoCashout: false, target: 2, autoRoundsPlayed: 0 },
+  { amount: 150, autoplay: false, autoCashout: false, target: 5, autoRoundsPlayed: 0 },
   { amount: 150, autoplay: false, autoCashout: false, target: 2, autoRoundsPlayed: 0 },
 ];
 const activeStatuses = new Set(["pending_debit", "accepted", "cancel_pending", "settlement_pending"]);
@@ -55,7 +55,7 @@ export default function AviatorStudioGame() {
   const [notice, setNotice] = useState("");
   const [pendingSlot, setPendingSlot] = useState<number | null>(null);
   const [autoCashoutSlot, setAutoCashoutSlot] = useState<number | null>(null);
-  const [autoCashoutDraft, setAutoCashoutDraft] = useState("2.00");
+  const [autoCashoutDraft, setAutoCashoutDraft] = useState("5.00");
   const [autoCashoutDraftTouched, setAutoCashoutDraftTouched] = useState(false);
   const [fairness, setFairness] = useState<any>(null);
   const [fairnessLoading, setFairnessLoading] = useState(false);
@@ -223,7 +223,7 @@ export default function AviatorStudioGame() {
   const confirmAutoCashout = () => {
     if (autoCashoutSlot === null) return;
     const target = Number(autoCashoutDraft);
-    const maximum = Number(config?.max_auto_cashout_multiplier ?? 1000);
+    const maximum = Math.min(999, Number(config?.max_auto_cashout_multiplier ?? 999));
     if (!Number.isFinite(target) || target < 1.01 || target > maximum) {
       setNotice("AUTO CASH OUT MUST BE BETWEEN 1.01x AND " + maximum.toFixed(2) + "x");
       return;
@@ -465,7 +465,7 @@ export default function AviatorStudioGame() {
             <button
               disabled={locked || !available}
               className={slot.autoCashout ? "active" : ""}
-              onClick={() => openAutoCashout(index)}
+              onClick={() => slot.autoCashout ? updateSlot(index, { autoCashout: false }) : openAutoCashout(index)}
             >Auto Cash Out {slot.autoCashout ? slot.target.toFixed(2) + "x" : "OFF"}</button>
           </div>
           {slot.autoplay && <div className="studio-auto-progress">AUTO BET {slot.autoRoundsPlayed} / {Number(config?.max_autoplay_rounds ?? 20)} ROUNDS</div>}
@@ -525,9 +525,7 @@ export default function AviatorStudioGame() {
 
     {autoCashoutSlot !== null && <div className="studio-autocashout-backdrop" onClick={() => setAutoCashoutSlot(null)}>
       <section className="studio-autocashout-modal" role="dialog" aria-modal="true" aria-label="Auto Cash Out" onClick={event => event.stopPropagation()}>
-        <button type="button" className="studio-autocashout-close" onClick={() => setAutoCashoutSlot(null)} aria-label="Close">×</button>
-        <h2>Auto Cash Out</h2>
-        <p>Set target multiplier</p>
+        <div className="studio-autocashout-header"><h2>Auto Cash Out</h2><span>Min: 1.01 x - Max: 999 x</span><button type="button" className="studio-autocashout-close" onClick={() => setAutoCashoutSlot(null)} aria-label="Close">×</button></div>
         <div className="studio-autocashout-value">{autoCashoutDraft || "0"}<span>x</span></div>
         <div className="studio-autocashout-keypad">
           {["1","2","3","4","5","6","7","8","9",".","0","⌫"].map(key =>
@@ -535,11 +533,10 @@ export default function AviatorStudioGame() {
           )}
         </div>
         <div className="studio-autocashout-actions">
-          <button type="button" className="reset" onClick={() => { setAutoCashoutDraft("2.00"); setAutoCashoutDraftTouched(true); }}>Reset</button>
-          <button type="button" className="confirm" onClick={confirmAutoCashout}>Confirm</button>
+          <button type="button" className="reset" onClick={() => { setAutoCashoutDraft("5.00"); setAutoCashoutDraftTouched(true); }}>Reset</button>
+          <button type="button" className="confirm" onClick={confirmAutoCashout}>{autoCashoutDraft || "0"} x</button>
         </div>
-        {slots[autoCashoutSlot].autoCashout && <button type="button" className="studio-autocashout-disable" onClick={() => { updateSlot(autoCashoutSlot, { autoCashout: false }); setAutoCashoutSlot(null); }}>Turn Off Auto Cash Out</button>}
-        <small>Min 1.01x · Max {Number(config?.max_auto_cashout_multiplier ?? 1000).toFixed(2)}x</small>
+        
       </section>
     </div>}
 
