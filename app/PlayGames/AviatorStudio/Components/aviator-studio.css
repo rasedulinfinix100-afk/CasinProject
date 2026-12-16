@@ -1242,3 +1242,43 @@ body:has(.aviator-studio-page) .bottom-nav{
     line-height:1.1!important;
   }
 }
+
+
+/* Reference-matched All Bets / My Bets / Top Wins segmented bar. */
+.aviator-studio-page .studio-bet-feed-tabs{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:center;
+  gap:5px;
+  width:calc(100% - 28px);
+  height:53px;
+  min-height:53px;
+  margin:8px 14px 0;
+  padding:5px;
+  box-sizing:border-box;
+  border:1px solid #303030;
+  border-radius:30px;
+  background:#242424;
+}
+.aviator-studio-page .studio-bet-feed-tabs button{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  height:39px;
+  min-height:39px;
+  padding:0 6px;
+  border:0;
+  border-radius:24px;
+  background:transparent;
+  color:#aaa;
+  font-size:14px;
+  font-weight:500;
+  line-height:1;
+  white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;
+}
+.aviator-studio-page .studio-bet-feed-tabs button.active{
+  background:#3b3b3b;
+  color:#f4f4f4;
+}
