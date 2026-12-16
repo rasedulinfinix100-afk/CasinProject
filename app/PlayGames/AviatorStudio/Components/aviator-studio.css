@@ -604,3 +604,305 @@ body:has(.aviator-studio-page) .bottom-nav{
     margin:2px 8px!important;font-size:9px!important;
   }
 }
+
+
+/* =========================================================
+   Aviator Studio — complete visual refresh (UI only)
+   Preserves the existing React structure, actions and APIs.
+   ========================================================= */
+.aviator-studio-page{
+  --studio-bg:#080507;
+  --studio-surface:#171218;
+  --studio-surface-2:#100d13;
+  --studio-red:#ff1744;
+  --studio-red-2:#d90d32;
+  --studio-gold:#ffd21c;
+  --studio-text:#fff;
+  --studio-muted:#b9adb4;
+  min-height:100svh;
+  color:var(--studio-text);
+  background:var(--studio-bg)!important;
+  font-family:Arial,sans-serif;
+  overflow-x:hidden;
+}
+.aviator-studio-page *,
+.aviator-studio-page *::before,
+.aviator-studio-page *::after{box-sizing:border-box}
+.aviator-studio-page .studio-header{
+  height:56px;min-height:56px;padding:0 clamp(12px,3vw,26px);
+  display:flex;align-items:center;gap:12px;
+  background:linear-gradient(180deg,#180006 0%,#10070c 100%);
+  border-bottom:1px solid rgba(255,23,68,.2);
+  box-shadow:0 5px 18px rgba(0,0,0,.22);
+}
+.aviator-studio-page .studio-logo{
+  color:#fff;font-family:Arial,sans-serif;font-size:clamp(21px,3vw,28px);
+  font-style:italic;font-weight:900;letter-spacing:-1px;
+  text-shadow:0 0 16px rgba(255,23,68,.2);
+}
+.aviator-studio-page .studio-logo span{
+  color:var(--studio-gold);font-size:clamp(10px,1.5vw,13px);
+  font-style:normal;font-weight:800;letter-spacing:.7px;
+}
+.aviator-studio-page .studio-balance{
+  margin-left:auto;padding:7px 12px;border-radius:18px;
+  background:#171015;border:1px solid rgba(214,174,0,.62);
+  color:#fff;font-size:12px;font-weight:700;white-space:nowrap;
+}
+.aviator-studio-page .studio-balance strong{color:#28a809;font-size:14px}
+.aviator-studio-page .studio-menu-button{
+  width:36px;height:36px;border-radius:50%;background:#24131a;
+  border:1px solid rgba(255,23,68,.22);color:#fff;font-size:20px;
+}
+.aviator-studio-page .studio-history-strip{
+  height:34px;min-height:34px;padding:0 12px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:#100d13;border-bottom:1px solid rgba(255,23,68,.13);
+  color:#d9cbd1;font-size:10px;font-weight:700;letter-spacing:.35px;
+}
+.aviator-studio-page .studio-history-strip span{white-space:nowrap}
+.aviator-studio-page .studio-history-strip span:last-child{color:#ff637e}
+.aviator-studio-page .studio-stage{
+  position:relative;isolation:isolate;
+  height:clamp(310px,48vh,540px);min-height:270px;max-height:540px;
+  background-color:#020d17!important;
+  border:0;border-radius:0;overflow:hidden;
+}
+.aviator-studio-page .studio-stars{opacity:.62}
+.aviator-studio-page .studio-stage-status{
+  top:14px;left:clamp(12px,3vw,24px);
+  color:#c4b6bd;font-size:9px;font-weight:700;letter-spacing:1px;
+}
+.aviator-studio-page .studio-multiplier{
+  top:37%;font-size:clamp(52px,10vw,100px);
+  line-height:1;color:#fff;font-weight:900;letter-spacing:-3px;
+  text-shadow:0 4px 22px rgba(0,0,0,.5);
+}
+.aviator-studio-page .studio-flight-curve{
+  left:1%;right:24%;bottom:0;height:60%;
+  filter:drop-shadow(0 0 12px rgba(255,23,68,.18));
+}
+.aviator-studio-page .studio-flight-curve path:first-child{fill:rgba(180,0,22,.72)}
+.aviator-studio-page .studio-flight-curve path:last-child{stroke:#ff263f;stroke-width:4}
+.aviator-studio-page .studio-plane{
+  filter:drop-shadow(0 3px 12px rgba(255,40,48,.4));
+}
+.aviator-studio-page .studio-result strong{
+  color:#ff263f;text-shadow:0 3px 18px rgba(255,23,68,.2);
+}
+.aviator-studio-page .studio-bet-panels{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;gap:12px;
+  padding:14px clamp(12px,3vw,24px);
+  background:var(--studio-bg);
+}
+.aviator-studio-page .studio-bet-panel{
+  min-width:0;padding:14px;border-radius:19px;
+  background:linear-gradient(155deg,#20171e 0%,#151015 100%);
+  border:1px solid rgba(255,23,68,.15);
+  box-shadow:0 7px 20px rgba(0,0,0,.2);
+}
+.aviator-studio-page .studio-bet-top{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:10px;align-items:center;
+}
+.aviator-studio-page .studio-amount-control{
+  min-width:0;height:62px;border-radius:36px;
+  background:#080708;border:1px solid #49323b;
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.35);
+}
+.aviator-studio-page .studio-amount-control button{
+  width:30px;color:#fff;font-size:25px;font-weight:700;
+}
+.aviator-studio-page .studio-amount-input{
+  width:calc(100% - 60px);min-width:0;
+  color:#fff;font-size:clamp(15px,2vw,20px);font-weight:800;
+}
+.aviator-studio-page .studio-bet-button{
+  min-width:0;min-height:62px;height:62px;padding:5px 3px;
+  border-radius:15px;background:#28a809;color:#fff;
+  border:1px solid #b9ff9c;box-shadow:0 3px 12px rgba(40,168,9,.14);
+  gap:3px;
+}
+.aviator-studio-page .studio-bet-button span{
+  font-size:clamp(12px,1.8vw,16px);font-weight:800;line-height:1.1;
+}
+.aviator-studio-page .studio-bet-button strong{
+  font-size:clamp(14px,2vw,20px);font-weight:900;line-height:1.1;
+}
+.aviator-studio-page .studio-bet-button:disabled{opacity:.72;filter:saturate(.75)}
+.aviator-studio-page .studio-bet-button.cancel{
+  background:#db0f27;border:1px solid #ff4057;color:#fff;
+}
+.aviator-studio-page .studio-bet-button.cashout{
+  background:#ffbf00;border:1px solid #ffd700;color:#171015;
+}
+.aviator-studio-page .studio-bet-button.complete{
+  background:#343039;border:1px solid #5a5059;color:#e5dce1;
+}
+.aviator-studio-page .studio-quick-amounts{
+  width:calc(50% - 5px);grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:5px;margin:8px 0 0;padding:0;
+}
+.aviator-studio-page .studio-quick-amounts button{
+  min-width:0;height:28px;padding:0 2px;border-radius:16px;
+  background:#090709;border:1px solid #34232b;color:#eee5e9;
+  font-size:11px;font-weight:700;
+}
+.aviator-studio-page .studio-quick-amounts button.selected{
+  outline:1px solid #ff1744;background:#291019;color:#fff;
+}
+.aviator-studio-page .studio-auto-row{gap:7px;margin-top:10px}
+.aviator-studio-page .studio-auto-row button{
+  min-width:0;height:34px;padding:0 5px;border-radius:18px;
+  background:#30262d;border:1px solid #49343e;color:#f5edf1;
+  font-size:clamp(10px,1.5vw,12px);font-weight:700;
+}
+.aviator-studio-page .studio-auto-row button.active{
+  background:#42101d;border-color:#ff1744;color:#fff;
+}
+.aviator-studio-page .studio-target{
+  margin-top:8px;color:#d8cbd1;font-size:11px;
+}
+.aviator-studio-page .studio-target input{
+  background:#080708;border:1px solid #55313d;color:#fff;border-radius:8px;
+}
+.aviator-studio-page .studio-auto-progress,
+.aviator-studio-page .studio-bet-state{
+  margin-top:7px;color:#c9bac2;font-size:10px;text-align:center;
+}
+.aviator-studio-page .studio-stats{
+  min-height:62px;height:62px;padding:0 clamp(14px,3vw,26px);
+  background:#100d13;border-top:1px solid rgba(255,23,68,.18);
+  border-bottom:1px solid rgba(255,23,68,.08);
+}
+.aviator-studio-page .studio-stats span{
+  color:#b9adb4;font-size:10px;font-weight:700;letter-spacing:.35px;
+}
+.aviator-studio-page .studio-stats strong{color:#fff;font-size:17px;font-weight:800}
+.aviator-studio-page .studio-notice,
+.aviator-studio-page .studio-error{margin:6px 12px;font-size:10px}
+.aviator-studio-page .studio-error{color:#ff667d}
+.aviator-studio-page .studio-menu{
+  background:#171015;border:1px solid rgba(255,23,68,.25);border-radius:18px;
+}
+.aviator-studio-page .studio-menu button{color:#fff}
+.aviator-studio-page .studio-modal{
+  background:#171015;border:1px solid rgba(255,23,68,.24);
+  border-radius:18px;color:#fff;
+}
+.aviator-studio-page .studio-modal h2{color:#fff}
+.aviator-studio-page .studio-modal-copy{color:#d7cbd1}
+.aviator-studio-page .studio-proof-button{
+  background:#35101b;border-color:#ff1744;color:#ffd9e0;
+}
+@media(max-width:600px){
+  .aviator-studio-page{
+    height:100dvh!important;min-height:0!important;max-height:100dvh!important;
+    overflow:hidden!important;padding:0!important;
+  }
+  .aviator-studio-page .studio-header{
+    flex:0 0 48px!important;height:48px!important;min-height:48px!important;
+    padding:0 11px!important;
+  }
+  .aviator-studio-page .studio-logo{font-size:23px!important}
+  .aviator-studio-page .studio-logo span{font-size:10px!important}
+  .aviator-studio-page .studio-balance{padding:6px 9px;font-size:10px}
+  .aviator-studio-page .studio-balance strong{font-size:12px}
+  .aviator-studio-page .studio-menu-button{width:32px;height:32px;font-size:19px}
+  .aviator-studio-page .studio-history-strip{
+    flex:0 0 28px!important;height:28px!important;min-height:28px!important;
+    padding:0 9px!important;font-size:9px!important;
+  }
+  .aviator-studio-page .studio-stage{
+    flex:1 1 0!important;height:auto!important;min-height:125px!important;
+    max-height:none!important;width:100%!important;
+  }
+  .aviator-studio-page .studio-stage-status{top:7px!important;left:9px!important;font-size:8px!important}
+  .aviator-studio-page .studio-multiplier{
+    top:38%!important;font-size:clamp(42px,12vw,72px)!important;
+  }
+  .aviator-studio-page .studio-flight-curve{left:1%!important;right:24%!important;height:55%!important}
+  .aviator-studio-page .studio-plane{width:clamp(78px,22vw,130px)!important;right:5%!important;top:49%!important}
+  .aviator-studio-page .studio-waiting-state{gap:4px!important;padding:8px 6px 4px!important}
+  .aviator-studio-page .studio-waiting-plane{width:min(145px,40vw)!important}
+  .aviator-studio-page .studio-waiting-caption{margin-top:5px!important;font-size:8px!important}
+  .aviator-studio-page .studio-waiting-track{height:3px!important}
+  .aviator-studio-page .studio-waiting-brand{min-height:30px!important}
+  .aviator-studio-page .studio-waiting-brand img{width:32px!important;height:29px!important}
+  .aviator-studio-page .studio-waiting-brand span{font-size:7px!important}
+  .aviator-studio-page .studio-waiting-brand strong{font-size:12px!important}
+  .aviator-studio-page .studio-result span{font-size:16px!important}
+  .aviator-studio-page .studio-result strong{font-size:clamp(48px,14vw,72px)!important}
+  .aviator-studio-page .studio-bet-panels{
+    flex:0 0 auto!important;grid-template-columns:minmax(0,1fr)!important;
+    gap:6px!important;padding:6px 8px!important;margin:0!important;
+  }
+  .aviator-studio-page .studio-bet-panel{
+    padding:7px 9px!important;border-radius:14px!important;
+    box-shadow:none!important;
+  }
+  .aviator-studio-page .studio-bet-top{
+    height:52px!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    gap:8px!important;align-items:center!important;
+  }
+  .aviator-studio-page .studio-amount-control{
+    height:48px!important;min-height:48px!important;border-radius:28px!important;
+  }
+  .aviator-studio-page .studio-amount-control button{width:25px!important;font-size:22px!important}
+  .aviator-studio-page .studio-amount-input{width:calc(100% - 50px)!important;font-size:16px!important}
+  .aviator-studio-page .studio-bet-button{
+    width:100%!important;height:52px!important;min-height:52px!important;
+    border-radius:12px!important;gap:2px!important;
+  }
+  .aviator-studio-page .studio-bet-button span{font-size:12px!important}
+  .aviator-studio-page .studio-bet-button strong{font-size:17px!important}
+  .aviator-studio-page .studio-quick-amounts{
+    width:calc(50% - 4px)!important;height:22px!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    gap:4px!important;margin:4px 0 0!important;padding:0!important;
+  }
+  .aviator-studio-page .studio-quick-amounts button{
+    height:22px!important;min-height:22px!important;font-size:9px!important;
+    border-radius:12px!important;
+  }
+  .aviator-studio-page .studio-auto-row{gap:6px!important;margin-top:4px!important}
+  .aviator-studio-page .studio-auto-row button{
+    height:24px!important;min-height:24px!important;
+    padding:0 3px!important;font-size:9px!important;border-radius:13px!important;
+  }
+  .aviator-studio-page .studio-target{margin-top:4px!important;font-size:9px!important}
+  .aviator-studio-page .studio-target input{min-height:23px!important;padding:2px 4px!important}
+  .aviator-studio-page .studio-auto-progress,
+  .aviator-studio-page .studio-bet-state{margin-top:3px!important;font-size:8px!important}
+  .aviator-studio-page .studio-stats{
+    flex:0 0 42px!important;height:42px!important;min-height:42px!important;
+    padding:0 11px!important;
+  }
+  .aviator-studio-page .studio-stats span{font-size:8px!important}
+  .aviator-studio-page .studio-stats strong{font-size:13px!important}
+  .aviator-studio-page .studio-notice,
+  .aviator-studio-page .studio-error{flex:0 0 auto!important;margin:1px 7px!important;font-size:8px!important}
+}
+@media(max-width:600px) and (max-height:650px){
+  .aviator-studio-page .studio-header{flex-basis:44px!important;height:44px!important;min-height:44px!important}
+  .aviator-studio-page .studio-history-strip{flex-basis:25px!important;height:25px!important;min-height:25px!important}
+  .aviator-studio-page .studio-bet-panels{gap:4px!important;padding:4px 7px!important}
+  .aviator-studio-page .studio-bet-panel{padding:5px 8px!important}
+  .aviator-studio-page .studio-bet-top{height:46px!important}
+  .aviator-studio-page .studio-amount-control{height:43px!important;min-height:43px!important}
+  .aviator-studio-page .studio-bet-button{height:46px!important;min-height:46px!important}
+  .aviator-studio-page .studio-quick-amounts{margin-top:3px!important}
+  .aviator-studio-page .studio-auto-row{margin-top:3px!important}
+  .aviator-studio-page .studio-auto-row button{height:22px!important;min-height:22px!important}
+  .aviator-studio-page .studio-stats{flex-basis:38px!important;height:38px!important;min-height:38px!important}
+}
+@media(min-width:601px){
+  .aviator-studio-page .studio-bet-panels{max-width:1100px;margin:0 auto;width:100%}
+  .aviator-studio-page .studio-stage{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  .aviator-studio-page .studio-waiting-plane,
+  .aviator-studio-page .studio-waiting-track i,
+  .aviator-studio-page .studio-plane-propeller{animation:none!important}
+}
