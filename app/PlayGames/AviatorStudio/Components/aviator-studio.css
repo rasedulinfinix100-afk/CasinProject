@@ -1670,3 +1670,172 @@ body:has(.aviator-studio-page) .bottom-nav{
   font-size:11px;
   font-weight:700;
 }
+
+
+/* Exact mobile bottom-dock layout from the supplied 590x1280 video. */
+@media(max-width:600px){
+  .aviator-studio-page .studio-autocashout-backdrop{
+    position:fixed!important;
+    inset:0!important;
+    z-index:70!important;
+    display:block!important;
+    padding:0!important;
+    background:transparent!important;
+    pointer-events:none!important;
+  }
+  .aviator-studio-page .studio-autocashout-modal{
+    position:fixed!important;
+    left:3px!important;
+    right:3px!important;
+    bottom:40px!important;
+    z-index:71!important;
+    display:grid!important;
+    grid-template-rows:22px 34px minmax(0,1fr) 40px!important;
+    row-gap:8px!important;
+    width:auto!important;
+    max-width:none!important;
+    height:275px!important;
+    max-height:calc(100dvh - 145px)!important;
+    min-height:230px!important;
+    margin:0!important;
+    padding:10px 14px 12px!important;
+    box-sizing:border-box!important;
+    overflow:hidden!important;
+    border:0!important;
+    border-radius:15px!important;
+    background:#101010!important;
+    color:#fff!important;
+    box-shadow:0 -5px 18px rgba(0,0,0,.2)!important;
+    pointer-events:auto!important;
+  }
+  .aviator-studio-page .studio-autocashout-header{
+    display:flex!important;
+    align-items:center!important;
+    gap:8px!important;
+    width:100%!important;
+    min-width:0!important;
+    height:22px!important;
+  }
+  .aviator-studio-page .studio-autocashout-header h2{
+    flex:0 0 auto!important;
+    margin:0!important;
+    color:#fff!important;
+    font-size:14px!important;
+    font-weight:800!important;
+    line-height:22px!important;
+    text-align:left!important;
+    white-space:nowrap!important;
+  }
+  .aviator-studio-page .studio-autocashout-header span{
+    flex:1 1 auto!important;
+    min-width:0!important;
+    margin-left:10px!important;
+    color:#c5c5c5!important;
+    font-size:11px!important;
+    font-weight:400!important;
+    line-height:22px!important;
+    white-space:nowrap!important;
+  }
+  .aviator-studio-page .studio-autocashout-close{
+    position:static!important;
+    flex:0 0 22px!important;
+    display:grid!important;
+    place-items:center!important;
+    width:22px!important;
+    height:22px!important;
+    min-height:22px!important;
+    margin-left:auto!important;
+    padding:0!important;
+    border:0!important;
+    border-radius:50%!important;
+    background:transparent!important;
+    color:#fff!important;
+    font-size:22px!important;
+    font-weight:300!important;
+    line-height:1!important;
+  }
+  .aviator-studio-page .studio-autocashout-value{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:100%!important;
+    height:34px!important;
+    min-height:34px!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    border-radius:18px!important;
+    background:#292929!important;
+    color:#fff!important;
+    font-size:15px!important;
+    font-weight:700!important;
+    letter-spacing:0!important;
+    line-height:34px!important;
+  }
+  .aviator-studio-page .studio-autocashout-value span{
+    display:none!important;
+  }
+  .aviator-studio-page .studio-autocashout-keypad{
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    grid-template-rows:repeat(4,minmax(0,1fr))!important;
+    gap:7px 7px!important;
+    width:100%!important;
+    min-height:0!important;
+    margin:0!important;
+  }
+  .aviator-studio-page .studio-autocashout-keypad button{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    padding:0!important;
+    border:0!important;
+    border-radius:18px!important;
+    background:#292929!important;
+    color:#f5f5f5!important;
+    font-size:16px!important;
+    font-weight:400!important;
+    line-height:1!important;
+  }
+  .aviator-studio-page .studio-autocashout-keypad button:active{
+    background:#3a3a3a!important;
+  }
+  .aviator-studio-page .studio-autocashout-actions{
+    display:grid!important;
+    grid-template-columns:1fr 2fr!important;
+    gap:13px!important;
+    width:100%!important;
+    height:40px!important;
+    min-height:40px!important;
+    margin:0!important;
+  }
+  .aviator-studio-page .studio-autocashout-actions button{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:100%!important;
+    height:40px!important;
+    min-height:40px!important;
+    margin:0!important;
+    padding:0 8px!important;
+    border:0!important;
+    border-radius:12px!important;
+    color:#fff!important;
+    font-size:12px!important;
+    font-weight:700!important;
+    line-height:1!important;
+    white-space:nowrap!important;
+  }
+  .aviator-studio-page .studio-autocashout-actions .reset{
+    background:#414141!important;
+  }
+  .aviator-studio-page .studio-autocashout-actions .confirm{
+    background:#278f00!important;
+  }
+  .aviator-studio-page .studio-autocashout-disable{
+    display:none!important;
+  }
+}
