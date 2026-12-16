@@ -1526,3 +1526,135 @@ body:has(.aviator-studio-page) .bottom-nav{
     font-size:16px!important;
   }
 }
+
+
+/* Video-matched Autoplay Stop state and Auto Cash Out keypad. */
+.aviator-studio-page .studio-auto-row button.studio-autoplay-stop{
+  background:#d92d36!important;
+  color:#fff!important;
+  font-weight:700!important;
+}
+.aviator-studio-page .studio-autocashout-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:70;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  box-sizing:border-box;
+  background:rgba(0,0,0,.72);
+}
+.aviator-studio-page .studio-autocashout-modal{
+  position:relative;
+  width:min(100%,340px);
+  padding:22px 18px 16px;
+  box-sizing:border-box;
+  border:1px solid #393939;
+  border-radius:20px;
+  background:#1b1b1b;
+  color:#fff;
+  box-shadow:0 16px 48px rgba(0,0,0,.55);
+}
+.aviator-studio-page .studio-autocashout-modal h2{
+  margin:0;
+  color:#fff;
+  font-size:19px;
+  font-weight:800;
+  text-align:center;
+}
+.aviator-studio-page .studio-autocashout-modal p{
+  margin:7px 0 10px;
+  color:#aaa;
+  font-size:12px;
+  text-align:center;
+}
+.aviator-studio-page .studio-autocashout-close{
+  position:absolute;
+  top:8px;
+  right:12px;
+  width:28px;
+  height:28px;
+  min-height:28px;
+  border:0;
+  border-radius:50%;
+  background:#303030;
+  color:#fff;
+  font-size:21px;
+  line-height:1;
+}
+.aviator-studio-page .studio-autocashout-value{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  min-height:48px;
+  margin-bottom:12px;
+  border:1px solid #3b3b3b;
+  border-radius:10px;
+  background:#090909;
+  color:#fff;
+  font-size:28px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+.aviator-studio-page .studio-autocashout-value span{
+  color:#79d94b;
+  font-size:17px;
+}
+.aviator-studio-page .studio-autocashout-keypad{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:7px;
+}
+.aviator-studio-page .studio-autocashout-keypad button{
+  height:43px;
+  min-height:43px;
+  border:1px solid #343434;
+  border-radius:9px;
+  background:#292929;
+  color:#fff;
+  font-size:18px;
+  font-weight:700;
+}
+.aviator-studio-page .studio-autocashout-keypad button:active{
+  background:#444;
+}
+.aviator-studio-page .studio-autocashout-actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-top:11px;
+}
+.aviator-studio-page .studio-autocashout-actions button{
+  height:42px;
+  min-height:42px;
+  border:0;
+  border-radius:9px;
+  color:#fff;
+  font-size:13px;
+  font-weight:800;
+}
+.aviator-studio-page .studio-autocashout-actions .reset{
+  background:#444;
+}
+.aviator-studio-page .studio-autocashout-actions .confirm{
+  background:#2fa900;
+}
+.aviator-studio-page .studio-autocashout-modal small{
+  display:block;
+  margin-top:9px;
+  color:#999;
+  font-size:10px;
+  text-align:center;
+}
+@media(max-width:600px){
+  .aviator-studio-page .studio-autocashout-modal{
+    width:min(280px,calc(100vw - 32px));
+    padding:18px 14px 13px;
+    border-radius:16px;
+  }
+  .aviator-studio-page .studio-autocashout-keypad{gap:6px}
+  .aviator-studio-page .studio-autocashout-keypad button{height:39px;min-height:39px}
+  .aviator-studio-page .studio-autocashout-value{min-height:42px;font-size:25px}
+}
