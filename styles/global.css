@@ -2122,3 +2122,80 @@ html[data-theme-scope="player"] body .auth-page:has(.login-screen) .login-screen
   background:#080609 !important;
   background-color:#080609 !important;
 }
+
+
+/* Bet History — enforce the owner's Global Aviator/Home/Footer palette.
+   This page-scoped, high-specificity layer intentionally wins over the legacy
+   Player Midnight Royale blue theme rules above. */
+html[data-theme-scope="player"] body .bet-history-page {
+  --rr-red:#FF1744;
+  --rr-gold:#FFD21C;
+  background:#080507 !important;
+  color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body .bet-history-page .bet-history-header {
+  background:linear-gradient(180deg,rgba(24,0,5,.98),rgba(10,4,8,.97)) !important;
+  border:0 !important;
+  border-bottom:1px solid rgba(255,35,70,.72) !important;
+  color:#FFFFFF !important;
+  box-shadow:0 4px 16px rgba(255,0,45,.08) !important;
+}
+html[data-theme-scope="player"] body .bet-history-page .bet-history-header h1,
+html[data-theme-scope="player"] body .bet-history-page .bet-history-card-top strong,
+html[data-theme-scope="player"] body .bet-history-page .bet-history-values strong {
+  color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body .bet-history-page .bet-history-back {
+  background:#24131A !important;
+  border:1px solid rgba(255,35,70,.55) !important;
+  color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body .bet-history-page .bet-history-filters button {
+  background:#100D13 !important;
+  border:1px solid rgba(255,30,67,.55) !important;
+  color:#BCB1B5 !important;
+  box-shadow:none !important;
+}
+html[data-theme-scope="player"] body .bet-history-page .bet-history-filters button.active,
+html[data-theme-scope="player"] body .bet-history-page .bet-history-filters button[aria-pressed="true"] {
+  background:linear-gradient(145deg,#3A0009,#241018) !important;
+  border:1.5px solid #FF2453 !important;
+  color:#FFFFFF !important;
+  box-shadow:0 0 12px rgba(255,0,45,.22) !important;
+}
+html[data-theme-scope="player"] body .bet-history-page .bet-history-summary span,
+html[data-theme-scope="player"] body .bet-history-page .bet-history-card-top>div span,
+html[data-theme-scope="player"] body .bet-history-page .bet-history-values small,
+html[data-theme-scope="player"] body .bet-history-page .bet-history-meta,
+html[data-theme-scope="player"] body .bet-history-page .bet-history-end,
+html[data-theme-scope="player"] body .bet-history-page .bet-history-loading {
+  color:#BCB1B5 !important;
+}
+html[data-theme-scope="player"] body .bet-history-page .bet-history-card,
+html[data-theme-scope="player"] body .bet-history-page .bet-history-empty {
+  background:#171218 !important;
+  border:1px solid rgba(255,35,70,.38) !important;
+  color:#FFFFFF !important;
+  box-shadow:0 5px 18px rgba(0,0,0,.2) !important;
+}
+html[data-theme-scope="player"] body .bet-history-page .bet-history-status {
+  background:#24131A !important;
+  border:1px solid rgba(255,35,70,.3) !important;
+  color:#BCB1B5 !important;
+}
+html[data-theme-scope="player"] body .bet-history-page .bet-history-status.status-lost,
+html[data-theme-scope="player"] body .bet-history-page .bet-history-status.status-failed {
+  background:rgba(255,23,68,.14) !important;
+  color:#FF8AA1 !important;
+  border-color:rgba(255,35,70,.4) !important;
+}
+html[data-theme-scope="player"] body .bet-history-page .bet-history-load-more {
+  background:linear-gradient(180deg,#FF1744,#B90032) !important;
+  border:1px solid rgba(255,35,70,.72) !important;
+  color:#FFFFFF !important;
+  box-shadow:0 4px 14px rgba(255,0,45,.24) !important;
+}
+html[data-theme-scope="player"] body .bet-history-page :is(button,a):focus-visible {
+  outline:2px solid #FFD21C !important;
+  outline-offset:2px !important;
+}
