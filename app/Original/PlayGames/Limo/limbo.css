@@ -1138,3 +1138,142 @@ html, body, .stake-app, .stake-main {
   font-weight: 900;
   line-height: 1.05;
 }
+
+
+/* Screenshot-matched Limbo layout: graphite/green palette and starfield */
+html, body, .stake-app, .stake-main { background:#202827 !important; color:#f7f9f8; }
+.limbo-game-container {
+  --limbo-bg:#202827; --limbo-card:#303b39; --limbo-input-bg:#252d2c;
+  --limbo-border:#46514f; --limbo-text:#f7f9f8; --limbo-muted:#aeb8b5;
+  --limbo-accent:#27d982; --limbo-danger:#ff5b63;
+  background:#202827; min-height:100vh; padding:12px 0 18px;
+}
+.limbo-main-area {
+  width:calc(100% - 28px); max-width:760px; margin:8px auto;
+  padding:0; overflow:hidden; border:0; border-radius:20px;
+  background:#303b39; box-shadow:none;
+}
+.limbo-display-area {
+  position:relative; display:flex; align-items:center; justify-content:center;
+  flex-direction:column; height:clamp(500px,42vh,790px); min-height:500px;
+  margin:0; padding:16px 24px; box-sizing:border-box; overflow:hidden;
+  background-color:#171e1d;
+  background-image:
+    radial-gradient(circle at 5% 34%,rgba(255,255,255,.95) 0 2px,transparent 3px),
+    radial-gradient(circle at 18% 54%,rgba(255,255,255,.58) 0 1.5px,transparent 3px),
+    radial-gradient(circle at 34% 20%,rgba(255,255,255,.75) 0 2px,transparent 3px),
+    radial-gradient(circle at 61% 36%,rgba(255,255,255,.8) 0 2px,transparent 3px),
+    radial-gradient(circle at 82% 18%,rgba(255,255,255,.9) 0 2px,transparent 3px),
+    radial-gradient(circle at 92% 68%,rgba(255,255,255,.55) 0 2px,transparent 3px),
+    radial-gradient(circle at 47% 82%,rgba(255,255,255,.7) 0 1.5px,transparent 3px),
+    radial-gradient(circle at 72% 91%,rgba(255,255,255,.65) 0 2px,transparent 3px),
+    radial-gradient(circle at 13% 88%,rgba(255,255,255,.85) 0 1.5px,transparent 3px),
+    radial-gradient(circle at 55% 61%,rgba(255,255,255,.65) 0 1px,transparent 3px),
+    radial-gradient(circle at 27% 74%,rgba(255,255,255,.55) 0 1px,transparent 3px);
+  background-size:173px 191px,229px 223px,271px 247px,307px 281px,337px 293px,383px 311px,419px 347px,457px 373px,503px 397px,547px 431px,593px 467px;
+}
+.limbo-result-caption {
+  position:absolute; top:16px; left:4%; width:92%; height:54px;
+  display:flex; align-items:center; justify-content:center; border-radius:14px;
+  background:#303a38; color:#c0c9c6; font-size:clamp(14px,3.2vw,22px);
+  font-weight:500; letter-spacing:.1px;
+}
+.limbo-display-area > .limbo-multiplier-text {
+  width:100%; text-align:center; color:#fff; font-size:clamp(5rem,17vw,8.2rem);
+  font-weight:900; line-height:1; letter-spacing:-3px; text-shadow:none;
+}
+.limbo-display-area > .limbo-multiplier-text.rolling,.limbo-display-area > .limbo-multiplier-text.win { color:#fff; }
+.limbo-display-area > .limbo-multiplier-text.lose { color:#ff626b; }
+.limbo-controls-card { padding:24px 22px 14px; background:#303b39; border-radius:0 0 20px 20px; }
+.limbo-bet-btn {
+  display:flex; flex-direction:column; justify-content:center; align-items:center; gap:2px;
+  width:100%; min-height:92px; margin:0 0 16px; padding:12px; border:0;
+  border-radius:13px; background:#27d982; color:#071b12; box-shadow:none; font-size:1.35rem;
+}
+.limbo-bet-btn strong {font-size:1.35rem;line-height:1.2;font-weight:900;}
+.limbo-bet-btn span {font-size:1rem;font-weight:500;color:#126943;}
+.limbo-bet-btn:hover {background:#2be18a;}
+.limbo-bet-btn.rolling {opacity:.75;color:#071b12;}
+.limbo-mode-notice {
+  display:flex; align-items:center; justify-content:center; gap:10px; min-height:54px;
+  margin:0 0 24px; border-radius:12px; background:#354c45; color:#c0cfca;
+  font-size:clamp(13px,3.1vw,19px); font-weight:600;
+}
+.limbo-info-icon {
+  display:inline-flex; align-items:center; justify-content:center; width:20px;height:20px;
+  border:2px solid #a8b9b3;border-radius:50%;font-size:13px;font-weight:800;
+}
+.limbo-control-group { margin:0 0 24px; }
+.limbo-label-row { align-items:center; margin:0 0 12px; padding:0 8px; }
+.limbo-label-row label { color:#aeb9b5;font-size:clamp(15px,3.4vw,21px);font-weight:600; }
+.limbo-info-dot {color:#27d982;font-size:18px;margin-left:5px;}
+.limbo-chance-label {color:#aeb9b5;font-size:clamp(14px,3vw,19px);}
+.limbo-chance-label strong {color:#fff;}
+.limbo-amount-input-wrap {
+  height:82px; padding:0 12px 0 18px; border:2px solid #485351;
+  border-radius:15px; background:#252d2c;
+}
+.limbo-stake-input input,.limbo-target-input input {color:#fff;font-size:clamp(18px,4vw,25px);font-weight:800;}
+.limbo-currency-badge {
+  display:flex;align-items:center;justify-content:center;flex:0 0 40px;width:40px;height:40px;
+  margin-right:12px;border-radius:50%;background:#079e70;color:#fff;font-size:24px;font-weight:900;
+}
+.limbo-quick-btns {gap:6px;}
+.limbo-quick-btns button {
+  width:clamp(54px,12vw,84px);height:62px;border:0;border-radius:12px;
+  background:#35413f;color:#fff;font-size:20px;font-weight:800;
+}
+.limbo-quick-btns button:disabled {opacity:.45;}
+.limbo-quick-btns .limbo-step-button {font-size:25px;line-height:17px;}
+.limbo-step-button span {display:block;line-height:13px;}
+.limbo-target-input {padding-right:6px;}
+.limbo-target-x {color:#fff;font-size:24px;font-weight:800;padding:0 12px;}
+.limbo-target-arrows {display:flex;gap:6px;height:100%;align-items:center;}
+.limbo-target-arrows button {
+  width:clamp(54px,13vw,84px);height:62px;border:0;border-radius:12px;
+  background:#35413f;color:#fff;font-size:36px;line-height:1;font-weight:500;
+}
+.limbo-payout-preview {display:flex;justify-content:space-between;padding:8px 8px 0;color:#aeb9b5;font-size:13px;}
+.limbo-payout-preview strong {color:#fff;}
+.limbo-bottom-tabs {
+  display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:8px -22px 0;
+  padding:0 0 2px;border:0;border-radius:0;background:#303b39;
+}
+.limbo-bottom-tabs button {
+  position:relative;min-height:76px;padding:14px 4px;background:transparent;border:0;
+  border-radius:0;color:#aeb9b5;font-size:clamp(15px,3.5vw,21px);font-weight:800;
+}
+.limbo-bottom-tabs button.active {color:#fff;background:transparent;}
+.limbo-bottom-tabs button.active:after {content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:#27d982;}
+.limbo-bottom-tabs button:disabled {opacity:1;cursor:not-allowed;}
+.limbo-new-tag {
+  position:absolute;top:0;right:0;padding:2px 6px;border-radius:3px;
+  background:#aaa44c;color:#f5f0a7;font-size:10px;
+}
+.limbo-tools-bar {
+  display:flex;align-items:center;justify-content:flex-start;gap:clamp(28px,8vw,64px);
+  min-height:78px;padding:0 24px;background:#303b39;border-top:1px solid #394442;
+  border-radius:0 0 20px 20px;
+}
+.limbo-tools-bar button {
+  display:flex;align-items:center;justify-content:center;width:38px;height:44px;padding:0;
+  border:0;background:transparent;color:#bdc8c4;font-size:29px;font-weight:800;
+}
+.limbo-tools-bar button span {line-height:1;}
+.limbo-amount-section {gap:10px;}
+.limbo-error-banner {margin:8px 12px;}
+.limbo-modal-overlay {background:rgba(10,15,14,.88);}
+.limbo-modal-content,.limbo-auto-settings,.limbo-stats-main-card,.limbo-stats-layout,
+.limbo-graph-card-wrapper,.limbo-verify-result-box {background:#303b39;border-color:#485351;}
+.limbo-input-wrapper,.limbo-stats-grid,.limbo-fairness-input,.limbo-graph-area {background:#252d2c;border-color:#485351;}
+.limbo-btn-secondary {background:#35413f;color:#fff;}
+@media(max-width:500px) {
+  .limbo-main-area {width:calc(100% - 20px);margin:8px auto;}
+  .limbo-display-area {height:clamp(470px,42vh,680px);min-height:470px;}
+  .limbo-controls-card {padding:18px 12px 10px;}
+  .limbo-bet-btn {min-height:78px;}
+  .limbo-amount-input-wrap {height:72px;padding-left:12px;}
+  .limbo-quick-btns button,.limbo-target-arrows button {height:56px;}
+  .limbo-bottom-tabs {margin-left:-12px;margin-right:-12px;}
+  .limbo-tools-bar {min-height:68px;padding:0 18px;gap:clamp(24px,8vw,42px);}
+}
