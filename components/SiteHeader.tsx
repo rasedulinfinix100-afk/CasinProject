@@ -13,6 +13,7 @@ export default function SiteHeader() {
   const {t}=useLanguage();
   const [unread, setUnread] = useState(0);
   const [balance, setBalance] = useState<number | null>(null);
+  const [balanceLoading, setBalanceLoading] = useState(true);
 
   useEffect(() => {
     setMounted(true);
@@ -21,7 +22,9 @@ export default function SiteHeader() {
   }, []);
 
   useEffect(() => {
-    if (!account.userId) { setUnread(0); setBalance(null); return; }
+    if (!account.userId) { setUnread(0); setBalance(null); setBalanceLoading(false); return; }
+    setBalance(null);
+    setBalanceLoading(true);
     let active = true;
     let refreshInFlight = false;
     const refresh = async () => {
@@ -39,7 +42,10 @@ export default function SiteHeader() {
     };
     const loadWallet = async () => {
       const { data, error } = await supabase.functions.invoke('withdrawal-api', { body: { action: 'history' } });
-      if (active && !error && data && typeof data.balance !== 'undefined') setBalance(Number(data.balance));
+      if (active && !error && data && typeof data.balance !== 'undefined' && Number.isFinite(Number(data.balance))) {
+        setBalance(Number(data.balance));
+        setBalanceLoading(false);
+      }
     };
     void refresh();
     const timer = window.setInterval(() => { void refresh(); }, 60000);
@@ -73,7 +79,19 @@ export default function SiteHeader() {
         {!account.loading && account.userId ? (
           <div className="header-balance" aria-label="Account balance">
             <span className="balance-label">{t('BALANCE')}</span>
-            <strong>{balance === null ? '৳—' : `৳${balance.toLocaleString('en-BD', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}</strong>
+            {balanceLoading || balance === null ? (
+              <span className="balance-skeleton" role="status" aria-label="Loading balance">
+                <i /><i /><i />
+              </span>
+            ) : (
+              <strong className="balance-value">
+                <svg className="balance-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M14.8 8.5c-.6-.6-1.5-.9-2.7-.9-1.6 0-2.7.8-2.7 2s1 1.8 2.7 2.2 2.7 1 2.7 2.2-1.1 2.1-2.8 2.1c-1.2 0-2.2-.4-2.9-1.1M12 6.3v11.4" />
+                </svg>
+                <span>৳{balance.toLocaleString('en-BD', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+              </strong>
+            )}
           </div>
         ) : !account.loading ? (
           <Link className="button button-primary button-small" href="/User/Account/signup/">{t('Sign up')}</Link>
@@ -102,6 +120,14 @@ export default function SiteHeader() {
         .site-header .brand-dot { color:#ff4768 !important; }
         .site-header .balance-label { color:rgba(255,255,255,.72) !important; }
         .site-header .header-balance strong { color:#fff !important; }
+        .site-header .balance-value { display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap; }
+        .site-header .balance-icon { width:14px;height:14px;flex:0 0 14px;fill:none;stroke:#ff4768;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round; }
+        .site-header .balance-skeleton { display:flex;align-items:center;justify-content:flex-end;gap:4px;height:22px;min-width:82px; }
+        .site-header .balance-skeleton i { display:block;width:13px;height:13px;border-radius:50%;background:linear-gradient(90deg,rgba(255,255,255,.08),rgba(255,255,255,.32),rgba(255,255,255,.08));background-size:200% 100%;animation:balanceShimmer 1.15s ease-in-out infinite; }
+        .site-header .balance-skeleton i:nth-child(2){width:27px;height:10px;border-radius:5px;animation-delay:.12s}
+        .site-header .balance-skeleton i:nth-child(3){width:18px;height:10px;border-radius:5px;animation-delay:.24s}
+        @keyframes balanceShimmer { 0%{background-position:100% 0;opacity:.55} 100%{background-position:-100% 0;opacity:1} }
+        @media(prefers-reduced-motion:reduce){.site-header .balance-skeleton i{animation:none;background:rgba(255,255,255,.18)}}
         .site-header .header-balance {
           border:1px solid rgba(255,35,70,.72); border-radius:18px;
           background:rgba(7,5,9,.72); padding:6px 10px;
