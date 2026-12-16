@@ -260,6 +260,8 @@ Deno.serve(async (req: Request) => {
       );
       if (leaseError) throw new Error("STUDIO_ENGINE_LEASE_FAILED");
       shouldAdvance = leaseAcquired === true;
+      // Non-owner pollers need only the lease result; avoid redundant round/config reads.
+      if (!shouldAdvance) return reply({ advanced: false });
     }
     let { data: round, error } = await db.from("aviator_studio_rounds").select("*")
       .in("phase", ["BETTING_OPEN","BETTING_LOCKED","RUNNING","CRASHED"])
