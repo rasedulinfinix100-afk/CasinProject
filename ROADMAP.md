@@ -5631,3 +5631,14 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - Reduced the bottom stats labels and values (MY ACTIVE BETS / MY ROUND WIN BDT) by 50% while preserving the stats strip layout and placement.
 - CSS-only and scoped to Aviator Studio mobile view. No amount state/update handlers, bet actions, game rules, engine, Supabase functions, database schema, Project 1 wallet, Universal Gaming Bridge, or existing Aviator game changed.
 - Final visual equivalence must be confirmed on the live site at the same device viewport after deployment.
+
+
+## Aviator Studio Exact Mobile Betting Control Proportions — 2026-12-16
+
+- Backed up the current Aviator Studio stylesheet and roadmap before editing under `backups/2026-12-16/aviator-studio-exact-reference-sizing-before/`.
+- Replaced the two previously appended overlapping mobile sizing blocks with one authoritative mobile block at the end of the stylesheet.
+- Matched the supplied 709 × 1536 reference capture proportions: amount input control is 39 CSS px high; the BET button is 67 CSS px high; the shared top row is 67 CSS px high. The amount control is intentionally shorter than the BET button, matching the reference rather than forcing equal heights.
+- Kept the two-column amount/BET proportions, quick amount row beneath the amount control, and Autoplay/Auto Cash Out row aligned to the reference layout. The mobile card height is 123 CSS px.
+- Reduced the bottom stats label/value font sizes to 6px/9px (half of the base 12px/18px typography) and set the stats strip to 40px.
+- CSS-only, scoped to Aviator Studio mobile layout. No TSX, game state, Bet/Cancel/Cashout/Refund handlers, auto-play logic, multiplier or settlement calculations, backend functions, database schema, Project 1 wallet, Universal Gaming Bridge, or existing Aviator game changed.
+- Deployment and final visual pixel verification still require a successful GitHub Pages build and a fresh device screenshot.
