@@ -276,3 +276,71 @@ html[data-theme-scope="player"] body .promo-bonus-card--hero .promo-bonus-feedba
 @media(prefers-reduced-motion:reduce){
   html[data-theme-scope="player"] body .promo-bonus-card--hero .promo-hero-claim-button{transition:none}
 }
+
+
+/* Exact reference refinement: a single rounded promo card with a visible,
+   low-opacity promo-ticket watermark behind its content. */
+html[data-theme-scope="player"] body .promo-bonus-content{
+  width:min(100%,760px)!important;
+  padding:clamp(22px,5svh,48px) 16px 70px!important;
+}
+html[data-theme-scope="player"] body .promo-bonus-card--hero{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  width:100%!important;box-sizing:border-box!important;
+  padding:clamp(34px,6vw,58px) clamp(17px,4vw,34px) clamp(30px,5vw,46px)!important;
+  gap:0!important;
+  border:1px solid rgba(255,35,70,.52)!important;
+  border-radius:clamp(28px,5vw,44px)!important;
+  background:
+    radial-gradient(ellipse at 50% 20%,rgba(139,0,28,.22),transparent 58%),
+    linear-gradient(155deg,rgba(36,19,26,.94),rgba(16,13,19,.97) 72%)!important;
+  box-shadow:0 14px 38px rgba(0,0,0,.38),0 0 22px rgba(255,0,45,.09),
+    inset 0 1px 0 rgba(255,255,255,.045)!important;
+}
+html[data-theme-scope="player"] body .promo-bonus-card--hero:before{
+  content:"";position:absolute;z-index:0;top:0;left:50%;
+  width:min(88%,520px);height:clamp(190px,34vw,300px);
+  transform:translateX(-50%) rotate(-8deg);
+  border:0!important;border-radius:0!important;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 190'%3E%3Cg fill='none' stroke='%23FF1744' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M28 36h264v18c-15 0-24 10-24 25s9 25 24 25v18H28v-18c15 0 24-10 24-25S43 54 28 54z'/%3E%3Ccircle cx='122' cy='79' r='23'/%3E%3Ccircle cx='208' cy='110' r='23'/%3E%3Cpath d='M226 45 105 143'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:center;background-size:contain;
+  opacity:.105;
+}
+html[data-theme-scope="player"] body .promo-bonus-card--hero>.promo-bonus-watermark{
+  display:none!important;
+}
+html[data-theme-scope="player"] body .promo-bonus-card--hero>.promo-bonus-prompt,
+html[data-theme-scope="player"] body .promo-bonus-card--hero>.promo-code-label,
+html[data-theme-scope="player"] body .promo-bonus-card--hero>.promo-code-entry,
+html[data-theme-scope="player"] body .promo-bonus-card--hero>.promo-hero-claim-button,
+html[data-theme-scope="player"] body .promo-bonus-card--hero>.promo-bonus-feedback{
+  position:relative!important;z-index:1!important;
+}
+html[data-theme-scope="player"] body .promo-bonus-card--hero>.promo-bonus-prompt{
+  margin-top:clamp(24px,4vw,44px)!important;
+  margin-bottom:clamp(38px,6vw,66px)!important;
+}
+html[data-theme-scope="player"] body .promo-bonus-card--hero>.promo-code-entry{
+  background:rgba(16,4,10,.78)!important;
+  border:3px solid #FF1744!important;
+  border-radius:clamp(24px,5vw,48px)!important;
+  box-shadow:0 0 0 1px rgba(255,35,70,.18),0 0 18px rgba(255,0,45,.2),
+    inset 0 0 20px rgba(255,23,68,.055)!important;
+}
+html[data-theme-scope="player"] body .promo-bonus-card--hero>.promo-hero-claim-button{
+  border-radius:999px!important;
+}
+@media(max-width:390px){
+  html[data-theme-scope="player"] body .promo-bonus-card--hero{
+    padding:28px 14px 28px!important;border-radius:28px!important;
+  }
+  html[data-theme-scope="player"] body .promo-bonus-card--hero:before{
+    width:94%;height:185px;opacity:.095;
+  }
+  html[data-theme-scope="player"] body .promo-bonus-card--hero>.promo-bonus-prompt{
+    margin-top:20px!important;margin-bottom:34px!important;
+  }
+  html[data-theme-scope="player"] body .promo-bonus-card--hero>.promo-code-entry{
+    border-width:2px!important;
+  }
+}
