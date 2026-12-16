@@ -5344,3 +5344,14 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] No login API, phone/Game ID validation, Supabase session, redirect, Wallet, Bridge, SQL, or Edge Function logic changed.
 - [ ] Confirm the deployed page renders after the CSS override; the recording alone does not expose browser console/runtime errors, so a remaining black screen would require browser runtime diagnostics.
 - [ ] Verify login success and failure paths after visual recovery.
+
+
+
+## Login 20% Compact Sizing and Theme Flash Fix — 2026-12-16
+
+- [x] Review the latest Android screen recording: login content is visible and stable in the sampled frames; the Login button's red gradient varies slightly as expected from the existing gradient/rendering, not a separate page theme.
+- [x] Reduce login topbar height, title, back control and all login content (logo, fields, labels, buttons, Telegram icon, signup and spacing) by 20% using a centered 0.8 layout zoom for the content block.
+- [x] Identify reload theme flash: `DisplayModeProvider` reads localStorage and applies `data-theme`/`data-theme-scope` in a post-paint `useEffect`, allowing the default global navy/blue stylesheet to appear before Casino Player theme is applied.
+- [x] Add a tiny `beforeInteractive` bootstrap in the root layout to synchronously read the existing player/admin display-mode keys and set root theme attributes before first paint; keep provider and its persisted settings as source of truth.
+- [x] No login API, authentication, Supabase, Wallet, Bridge, SQL, game or admin functionality changed.
+- [ ] Verify on Android Chrome after Pages deployment: no blue flash on reload; persisted player/admin theme remains correct; login elements render at 80% scale.
