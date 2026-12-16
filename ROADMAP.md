@@ -5593,3 +5593,13 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Animate the red aircraft trail from the lower-left origin as the running-round curve appears.
 - [x] Limit all changes to Aviator Studio presentation; no wager, settlement, wallet, bridge, database or existing Aviator logic changes.
 - [ ] Verify GitHub Pages build and visually inspect on Android Chrome.
+
+
+## Aviator Studio Smooth Round-Synchronised Flight Trail — 2026-12-16
+
+- Backed up the current Studio game component, stylesheet, and roadmap before editing under `backups/2026-12-16/aviator-studio-smooth-round-trail-before/`.
+- Replaced the independent CSS keyframe trail animation with a progress value derived from the authoritative round `started_at` timestamp while the round is in `RUNNING`.
+- The SVG stroke uses a normalized path length and reveals from its authored lower-left origin toward the flight path. Updates are interpolated with a short linear CSS transition for a continuous, smooth flow; the red filled area fades in in step with the trail.
+- Expanded the Studio-only curve container to the stage's lower-left edge so the trail visibly originates at the game area's bottom-left corner.
+- No game rules, multiplier calculation, bet/cancel/cashout/refund/settlement behavior, database schema, Supabase functions, Project 1 wallet, Universal Gaming Bridge, or existing Aviator game were changed.
+- Verification required: confirm the GitHub Pages build succeeds and visually check a live round on a mobile device; the source changes alone do not confirm deployment or device rendering.
