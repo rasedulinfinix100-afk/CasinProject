@@ -5925,3 +5925,14 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [ ] Verify latest GitHub Actions build and Pages deployment.
 - [ ] After wallet registration, run controlled end-to-end manual-round testing with owner-approved test account and reconcile debit, loss, win credit, duplicate request, retry, and history.
 - [ ] Confirm browser result-proof verification against the server result vector and verify the live game page.
+
+
+## Aviator Studio — authenticated SSE live-state integration (2026-12-17)
+- [x] Owner explicitly approved replacing the Studio Frontend's serialized 1-second `state` polling with the already-existing authenticated Player API SSE stream.
+- [x] Connected `aviatorStudioStream()` to the Studio game component and apply only valid frames containing authoritative round and config state; update the current player's bets from the same frame.
+- [x] Added CRLF/LF-safe SSE frame parsing, malformed-frame tolerance, abortable reconnect handling, and a 3-second watchdog that starts at connection time and resets only after a valid state frame. If the stream stalls or closes before a valid frame, use the existing read-only `state` refresh as recovery and reconnect.
+- [x] Kept the existing 15-second balance refresh, round-history behavior, local multiplier interpolation, and all existing bet/cancel/cashout request and settlement logic unchanged.
+- [ ] Verify the GitHub Pages workflow/build and deployed browser stream behavior, including round transitions and reconnect.
+- [ ] Measure post-deployment Player API and Engine request/query volume against the pre-change baseline; SSE reduces repeated JSON state calls but the current server stream still polls the Engine lease/round/config and attaches the player's bet snapshot on each frame.
+- [ ] Run owner-driven frontend checks for Bet/Debit, Auto Bet, Cancel/Refund, Manual/Auto Cash Out, Win Credit, and crash-loss settlement; do not infer financial correctness from stream connectivity.
+- [x] No Project 1 Wallet API/SQL/functions/config, Project 2 SQL/schema, Universal Gaming Bridge, Studio financial endpoints, Engine source/deployment, or Original Aviator code was changed.
