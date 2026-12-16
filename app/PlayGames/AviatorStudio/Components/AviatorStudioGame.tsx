@@ -261,9 +261,24 @@ export default function AviatorStudioGame() {
       if (automatic && /BALANCE|WALLET|DEBIT_REJECTED|INSUFFICIENT/i.test(result.error.message)) {
         updateSlot(index, { autoplay: false });
       }
+    } else if (result.data?.bet?.status !== "accepted") {
+      // Never show an accepted state unless the API confirms final acceptance.
+      setNotice("BET ACCEPTANCE NOT CONFIRMED · CHECK BET STATUS");
     } else {
       requestIds.current.delete(key);
-      setNotice("BET ACCEPTED · " + money(Number(result.data?.bet?.stake_bdt ?? slot.amount)) + " BDT");
+      const acceptedBet = result.data.bet;
+      setMyBets(current => [
+        {
+          ...acceptedBet,
+          round_id: acceptedBet.round_id ?? round.id,
+          round_no: acceptedBet.round_no ?? round.round_no,
+          slot_no: acceptedBet.slot_no ?? slotNo,
+          stake_bdt: Number(acceptedBet.stake_bdt ?? slot.amount),
+          created_at: acceptedBet.created_at ?? new Date().toISOString(),
+        } as Bet,
+        ...current.filter(item => !(item.round_id === round.id && item.slot_no === slotNo)),
+      ].slice(0, 2));
+      setNotice("BET ACCEPTED · " + money(Number(acceptedBet.stake_bdt ?? slot.amount)) + " BDT");
       if (automatic) {
         const played = slot.autoRoundsPlayed + 1;
         const maximum = Math.max(1, Number(config?.max_autoplay_rounds ?? 20));
