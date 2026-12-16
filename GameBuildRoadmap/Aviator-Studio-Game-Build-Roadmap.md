@@ -795,3 +795,14 @@ This section supersedes the earlier Phase 2 statuses in sections 22–24 where l
 - [x] Investigation was read-only: no Edge Function, SQL, Bridge, wallet, bet, balance, or deployment was modified.
 
 **Status:** Frontend remains stuck on the waiting screen. Engine v7 / Player API v10 are deployed, but their SSE connections are closing prematurely in the sampled logs. Exact root cause and corrective change remain pending.
+
+
+## Aviator Studio — Stream watchdog recovery (2026-12-17)
+- [x] Confirmed the frontend previously marked the SSE connection healthy immediately after receiving HTTP response headers, before receiving a valid round/config event.
+- [x] Updated `app/PlayGames/AviatorStudio/Components/AviatorStudioGame.tsx` so the stream is considered healthy only after a valid state event arrives.
+- [x] Added a 3-second valid-event watchdog: when state events stop, abort the stale connection, run the existing read-only player state refresh, and allow the existing reconnect path to reopen the stream.
+- [x] Normalize CRLF line endings and ignore malformed SSE JSON frames without crashing the stream parser.
+- [ ] Verify on the deployed site that a valid event arrives after initial load and that rounds continue advancing after refresh.
+- [ ] Verify stream reconnect, Round transitions, Auto Bet, Cancel/Refund, Manual/Auto Cash Out, Win Credit, and crash-loss settlement end-to-end; this frontend-only change does not certify financial flows.
+- [x] No bet/debit/credit/refund/settlement code, SQL, database objects, Edge Functions, Bridge, Project 1, or Original Aviator code was changed.
+- [ ] Run and confirm the GitHub Pages build/deployment for the commit containing this change.
