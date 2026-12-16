@@ -5322,3 +5322,14 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [ ] Confirm the logo asset loads on the deployed Pages URL and compare login layout at mobile viewport sizes.
 - [ ] Verify the login success/error/session flows remain unchanged after deployment.
 - [ ] Forgot-password recovery remains deferred; its reference-style label is display-only until a recovery flow is explicitly implemented.
+
+
+## Login Flat Layout and Telegram Icon Refinement — 2026-12-16
+
+- [x] Remove the login card frame, border, rounded outer container and card shadow so the page is a flat full-screen surface like the first supplied reference.
+- [x] Retain the existing site casino red/black and gold accent palette.
+- [x] Add the reference's “or connect with” line and a blue Telegram paper-plane brand icon.
+- [x] Keep the existing logo, mobile/Game ID input, password visibility toggle, remember control, login button and signup link.
+- [x] Preserve the existing authentication request, validation, Supabase session creation, errors and redirect. Telegram icon is visual only because no Telegram URL or Telegram-login integration was supplied.
+- [ ] Verify mobile flat layout and logo on the live Pages deployment.
+- [ ] Verify login success/error/session behavior after deployment.
