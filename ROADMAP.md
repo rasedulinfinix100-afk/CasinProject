@@ -5727,3 +5727,14 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [ ] Verify the new CI run completes successfully, including the sandbox tests and production static build/deploy.
 - [ ] This is deterministic in-memory lifecycle coverage, not a live PostgreSQL RPC/concurrency test and not proof of Bridge-backed settlement. Keep the Studio Game and its Bridge registration disabled until separate isolated database tests and all production gates pass.
 - [ ] Autonomous background Engine scheduling and browser-independent Auto Bet remain outstanding. Do not install a scheduler or deploy Bridge-calling Engine changes as part of sandbox verification.
+
+
+## Project 2 sandbox runner deployment — 2026-12-16
+
+- [x] Added and deployed the separate Project 2 Edge Function `aviator-studio-sandbox` v1 (ACTIVE, JWT required).
+- [x] Function is self-contained and runs five deterministic scenarios entirely in memory: Auto Bet slots/round cap, Auto Cash Out before crash, Cancel/Refund recovery, Crash loss settlement/Win Credit recovery, and invalid phase rejection.
+- [x] Source contains no imports of Studio shared helpers and no Supabase client, environment-secret reads, fetch/network calls, Bridge calls, Wallet calls, or database writes.
+- [x] The function reports `mode: in_memory_only` and explicit zero Bridge calls / zero database writes.
+- [ ] Invoke the deployed function with an authorized Project 2 JWT and verify its five-result response. Deployment status is confirmed; runtime invocation has not yet been performed in this session.
+- [ ] GitHub Actions run for the latest commit must pass the Deno sandbox test, Next.js build, static artifact verification and Pages deployment.
+- [ ] This isolated runner validates the lifecycle model only. It does not execute Project 2 SQL RPCs or prove production concurrency/settlement behavior.
