@@ -5951,3 +5951,14 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [ ] The newer frontend commit that uses the seed commit/resolve handshake is not yet deployed. Its latest build currently fails on a TypeScript error in the existing `app/PlayGames/AviatorStudio/Components/AviatorStudioGame.tsx`: `window.setTimeout()` returns a browser number but the existing timer variables are typed as `ReturnType<typeof setTimeout>` (Node Timeout). This file changed after the last successful Limbo deployment. No Aviator Studio source file was changed as part of Limbo work.
 - [ ] Owner approval is required before applying a type-only correction to the two timer variable declarations in that existing Aviator Studio component; no runtime/game logic change is needed.
 - [ ] Project 1 `game_wallet_clients` still has no Limbo registration row. No Project 1 data, schema, or functions have been changed. Real Wallet debit/credit remains blocked until the owner specifically approves the new Limbo-only registration row.
+
+## Aviator Studio — bounded SSE recovery and reconnect (2026-12-17)
+- [x] Owner explicitly approved fixing the deployed Studio live-update/SSE recovery path.
+- [x] Updated `lib/aviatorStudio.ts` so requests may receive an optional AbortSignal; existing financial requests remain unchanged because they do not pass a signal.
+- [x] Updated the Studio read-only `state` recovery request to abort after 5 seconds, preventing a stalled recovery fetch from blocking stream reconnection indefinitely.
+- [x] Updated the stream watchdog recovery path to clear its recovery state and schedule reconnection after the bounded recovery attempt; stream-close recovery now uses the same reconnect delay.
+- [ ] Confirm GitHub Pages production build and deployment for the latest commit.
+- [ ] Verify in a live browser that SSE frames continue arriving, the game advances through betting/running/crashed/settled states, and recovery reconnects after a deliberately interrupted stream.
+- [ ] Measure Player API SSE/JSON requests and Engine lease/round/config/bet queries after live use; do not claim reduced usage until measured.
+- [ ] Verify bet/cancel/cashout/settlement only through owner-approved controlled testing; no financial logic was changed in this patch.
+- [x] No Supabase Edge Function source/deployment, SQL/schema/table, Project 1, Wallet API, Universal Gaming Bridge, Original Aviator, or Studio financial endpoint was changed.
