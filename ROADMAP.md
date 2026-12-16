@@ -5532,3 +5532,13 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Back up the previous BonusClaimPage.css before styling changes.
 - [ ] Verify GitHub Pages build and compare the deployed appearance with the supplied mobile reference.
 - [x] No promo API, SQL, wallet, Bridge or game logic changed.
+
+
+## User Bonus Mobile No-Scroll Layout — 2026-12-16
+
+- [x] Reduce the promo instruction heading by approximately 40% on mobile.
+- [x] Compact the rounded promo card vertical padding, watermark height, input height, and Claim Bonus button dimensions.
+- [x] Size the content area against the viewport after accounting for the top bar and fixed footer; include a shorter-height viewport adjustment.
+- [x] Reduce the animated placeholder font on mobile so the full `ENTER YOUR PROMO CODE` text is less likely to clip inside the input.
+- [ ] Verify on the actual Android viewport and confirm all card content is visible without page scrolling; adjust if device safe-area/footer dimensions differ.
+- [x] Promo validation, animated typing/deleting behavior, claim API and wallet credit flow remain untouched.
