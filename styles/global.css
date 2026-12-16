@@ -2050,3 +2050,60 @@ html[data-theme="dark"][data-theme-scope="player"] body :is(
 ):focus-visible {
   outline:2px solid #FFD21C !important;outline-offset:2px !important;
 }
+
+
+/* Login route: final authority over legacy card/grid auth rules.
+   The flat login screen must not inherit the old centered bordered card. */
+html[data-theme-scope="player"] body .auth-page:has(.login-screen) {
+  display:block !important;
+  place-items:initial !important;
+  align-content:initial !important;
+  justify-content:flex-start !important;
+  align-items:stretch !important;
+  box-sizing:border-box !important;
+  width:100% !important;
+  min-height:100svh !important;
+  min-height:100dvh !important;
+  margin:0 !important;
+  padding:0 !important;
+  overflow-x:hidden !important;
+  background:radial-gradient(ellipse at 50% 35%,rgba(150,0,35,.18),transparent 58%),#080609 !important;
+  color:#FFF4F5 !important;
+}
+html[data-theme-scope="player"] body .auth-page:has(.login-screen) > .auth-card {
+  display:block !important;
+  box-sizing:border-box !important;
+  width:100% !important;
+  max-width:none !important;
+  min-height:100svh !important;
+  min-height:100dvh !important;
+  height:auto !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  overflow:visible !important;
+}
+html[data-theme-scope="player"] body .auth-page:has(.login-screen) .login-screen {
+  display:flex !important;
+  visibility:visible !important;
+  opacity:1 !important;
+  width:100% !important;
+  min-height:100svh !important;
+  min-height:100dvh !important;
+  color:#FFF4F5 !important;
+}
+html[data-theme-scope="player"] body .auth-page:has(.login-screen) .login-screen :is(
+  .login-topbar,.login-content,.login-brand-logo,.login-form,.login-connect,.login-signup
+) {
+  visibility:visible !important;
+  opacity:1 !important;
+}
+html[data-theme-scope="player"] body .auth-page:has(.login-screen) .login-topbar {
+  display:grid !important;
+}
+html[data-theme-scope="player"] body .auth-page:has(.login-screen) .login-content {
+  display:flex !important;
+}
