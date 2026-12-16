@@ -17,7 +17,7 @@ async function verifyBet(b:LimboBet) {
 }
 
 export default function LimboFairnessModal(p:{
-  open:boolean;bet:LimboBet|null;clientSeed:string;setClientSeed:(v:string)=>void;onClose:()=>void;
+  open:boolean;bet:LimboBet|null;clientSeed:string;commitmentHash?:string|null;setClientSeed:(v:string)=>void;onClose:()=>void;
 }) {
   const [verified,setVerified]=useState<boolean|null>(null);
   const [view,setView]=useState<"main"|"change_seed"|"verify_seed">("main");
@@ -29,7 +29,7 @@ export default function LimboFairnessModal(p:{
       <div className="limbo-modal-body">
         {view==="main"&&<>
           <p style={{color:"#aaa",fontSize:13,marginBottom:15}}>Limbo uses a provably fair system to verify each completed roll.</p>
-          <div className="limbo-fairness-group"><label>Server Seed (Hashed)</label><div className="limbo-fairness-input"><code>{p.bet?.server_seed_hash??"Available after first round"}</code></div></div>
+          <div className="limbo-fairness-group"><label>Server Seed (Hashed)</label><div className="limbo-fairness-input"><code>{p.bet?.server_seed_hash??p.commitmentHash??"Available after first round"}</code></div></div>
           <div className="limbo-fairness-group"><label>Client Seed</label><div className="limbo-fairness-input"><code>{p.bet?.client_seed??p.clientSeed}</code></div></div>
           <div className="limbo-fairness-group"><label>Seed Verify Number</label><div className="limbo-fairness-input"><code>{p.bet?.nonce??"—"}</code></div></div>
           <div className="limbo-fairness-btn-group"><button className="limbo-btn-secondary" onClick={()=>setView("change_seed")}>Change Seed</button><button className="limbo-btn-secondary" onClick={()=>setView("verify_seed")}>Verify Seed</button></div>
