@@ -5281,3 +5281,10 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Limit the animation to the homepage propeller overlay; no JavaScript, game logic, wallet, auth, Supabase, Edge Function or Bridge changes.
 - [ ] Verify propeller hub alignment and visual smoothness in Android Chrome after deployment.
 - [ ] Confirm GitHub Actions build and Pages deployment succeed.
+
+
+## Homepage Propeller Animation Reverted — 2026-12-16
+
+- [x] Revert the homepage propeller rotation CSS after visual review showed that rotation degraded the existing aircraft artwork.
+- [x] Restore the original static propeller presentation; retain the existing body/propeller PNG assets and all prior homepage sizing work.
+- [x] No JavaScript, game logic, wallet, authentication, Supabase, Edge Function or Bridge changes.
