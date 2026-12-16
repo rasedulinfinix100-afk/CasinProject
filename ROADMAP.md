@@ -5432,3 +5432,19 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Apply the same primary red to the standalone Taka symbol; retain the balance skeleton, fetching and refresh behavior.
 - [x] No Wallet API, SQL, Edge Function, Bridge, authentication or game logic changes.
 - [ ] Verify the latest deployed screenshot shows one red Taka symbol and red numeric balance.
+
+
+## Browser APK Download Bottom Sheet + Native Android App Detection — 2026-12-16
+
+- [x] Inspect the current AndroidApkBuild repository, manual APK workflow, WebView activity, manifest, Gradle config, Casino Project root layout and master roadmap.
+- [x] Create backups before editing: `backups/2026-12-16/app-layout-before-download-modal.tsx` and `backups/2026-12-16/MainActivity-before-native-app-detection.kt` in their respective repositories.
+- [x] Add a global browser APK-download bottom sheet with slide-up animation, blurred/dimmed backdrop, close button, Download App and Quick Install tabs, RRGD888 branding, and placeholder download CTA (no APK URL wired yet).
+- [x] Make the modal appear on each full browser page load/reload, close for the current page session when dismissed, and avoid showing it on Admin routes.
+- [x] Add a read-only `RRGD888Android.getAppMarker()` JavaScript bridge to the Android WebView. It exposes only the fixed marker `RRGD888_ANDROID_APP_V1`; no native privileged operations are exposed.
+- [x] Website detection uses the bridge marker rather than Android User-Agent/device checks, so ordinary Android Chrome remains classified as a browser.
+- [x] Mount the modal at the root layout so it is available across website routes without editing existing page, login, signup, wallet, or game components.
+- [x] No database, SQL, Supabase Edge Function, Wallet API, Authentication, Universal Gaming Bridge, Aviator, Aviator Studio, Jackpot, or other game logic changed.
+- [ ] Run and verify the Casino Project static export/build and deployed browser modal behavior.
+- [ ] Build a new APK from the AndroidApkBuild manual workflow with the existing app identity/signing configuration; install it to activate the native marker.
+- [ ] Verify the new APK never shows the modal, including after WebView reload; verify Chrome shows it on first visit and every reload.
+- [ ] Connect the real APK download URL later when supplied by the user.
