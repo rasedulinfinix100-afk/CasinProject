@@ -1849,3 +1849,14 @@ body:has(.aviator-studio-page) .bottom-nav{
     border:1px solid #ffd700!important;
   }
 }
+
+
+/* Final override: keep the Aviator Studio CANCEL/REFUND action visibly red on every viewport, including disabled/pending states. */
+.aviator-studio-page .studio-bet-button.cancel,
+.aviator-studio-page .studio-bet-button.cancel:disabled {
+  background-color:#db0f27!important;
+  border:1px solid #ff4057!important;
+  color:#fff!important;
+  opacity:1!important;
+  filter:none!important;
+}
