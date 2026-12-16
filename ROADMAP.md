@@ -5333,3 +5333,14 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Preserve the existing authentication request, validation, Supabase session creation, errors and redirect. Telegram icon is visual only because no Telegram URL or Telegram-login integration was supplied.
 - [ ] Verify mobile flat layout and logo on the live Pages deployment.
 - [ ] Verify login success/error/session behavior after deployment.
+
+
+## Login Blank-Screen Video Investigation — 2026-12-16
+
+- [x] Inspect the supplied 6.88-second Android screen recording frame by frame: the webpage content area remains entirely black throughout; only Android status/navigation UI and touch indicators are visible.
+- [x] Compare the active login component, AuthLayout, route entry, and global stylesheet.
+- [x] Identify a concrete CSS cascade conflict: the legacy high-specificity player auth rules in `styles/global.css` reapply centered Grid layout, card width, border, radius, and background after the newer flat-login styles.
+- [x] Add final, player-login-only high-specificity overrides in `styles/global.css` to remove the legacy card/grid frame and explicitly keep the login screen sections visible.
+- [x] No login API, phone/Game ID validation, Supabase session, redirect, Wallet, Bridge, SQL, or Edge Function logic changed.
+- [ ] Confirm the deployed page renders after the CSS override; the recording alone does not expose browser console/runtime errors, so a remaining black screen would require browser runtime diagnostics.
+- [ ] Verify login success and failure paths after visual recovery.
