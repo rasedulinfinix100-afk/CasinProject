@@ -5936,3 +5936,18 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [ ] Measure post-deployment Player API and Engine request/query volume against the pre-change baseline; SSE reduces repeated JSON state calls but the current server stream still polls the Engine lease/round/config and attaches the player's bet snapshot on each frame.
 - [ ] Run owner-driven frontend checks for Bet/Debit, Auto Bet, Cancel/Refund, Manual/Auto Cash Out, Win Credit, and crash-loss settlement; do not infer financial correctness from stream connectivity.
 - [x] No Project 1 Wallet API/SQL/functions/config, Project 2 SQL/schema, Universal Gaming Bridge, Studio financial endpoints, Engine source/deployment, or Original Aviator code was changed.
+
+
+### Limbo deployment follow-up (2026-12-17)
+- [x] Latest Project 2 `limbo-player-api` deployment verified ACTIVE at version 9.
+- [x] The Limbo backend now supports a two-request commit/resolve handshake inside one Play click: `prepare` returns the server-seed hash before `play` resolves the round. No polling or automatic rounds were added.
+- [x] Per-player nonce increments from the previous Limbo round.
+- [x] Added a partial unique index allowing only one unresolved Limbo round per player; retries reuse the same idempotency keys.
+- [x] Wallet errors returned by the Bridge as pending remain retryable under the same Limbo request; no second debit key is generated for the same round.
+- [x] Verified `limbo_bets`: RLS enabled, 0 rows, 5 indexes, 4 foreign keys, 13 check constraints, and no direct `anon`/`authenticated` table access.
+- [x] Verified existing functions were not modified: Project 2 Universal Gaming Bridge v13, Aviator Player API v14, Aviator Engine v14, Aviator Studio Player API v11, Jackpot A API v6 remain ACTIVE; Project 1 Wallet API v2 and balance API v1 remain ACTIVE.
+- [x] Verified the exact supplied Limbo stylesheet matches the committed `limbo.css` byte-for-byte at the text level (966 lines).
+- [x] GitHub Pages artifact for commit `9de07c76fbece4cf356e3caab155851d49e47837` included `Original/PlayGames/Limo/index.html`; that build and deploy succeeded.
+- [ ] The newer frontend commit that uses the seed commit/resolve handshake is not yet deployed. Its latest build currently fails on a TypeScript error in the existing `app/PlayGames/AviatorStudio/Components/AviatorStudioGame.tsx`: `window.setTimeout()` returns a browser number but the existing timer variables are typed as `ReturnType<typeof setTimeout>` (Node Timeout). This file changed after the last successful Limbo deployment. No Aviator Studio source file was changed as part of Limbo work.
+- [ ] Owner approval is required before applying a type-only correction to the two timer variable declarations in that existing Aviator Studio component; no runtime/game logic change is needed.
+- [ ] Project 1 `game_wallet_clients` still has no Limbo registration row. No Project 1 data, schema, or functions have been changed. Real Wallet debit/credit remains blocked until the owner specifically approves the new Limbo-only registration row.
