@@ -5841,3 +5841,35 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Read-only API log summary: Player API v11 had 130 HTTP 200 requests (avg ~913ms, max ~4314ms), 137 OPTIONS/204 preflights, 2 HTTP 409 responses, 1 HTTP 202 response and 1 transient 520 with no version tag in the queried log window. Engine v8 had 84 HTTP 200 requests (avg ~432ms, max ~3760ms). No request bodies, secrets, or client identifiers were copied into the roadmap.
 - [ ] After Engine patch deployment, verify auto cashout target crossing, Win Credit, and crash settlement using a controlled test and reconcile the resulting bet records.
 - [x] No SQL, schema, wallet, Bridge, Project 1, or Original Aviator change was made.
+
+
+## Limbo Game — Original Reference Integration Plan (2026-12-17)
+
+### Owner-approved scope and non-negotiable constraints
+- [x] Record the owner's confirmation that Limbo uses a Stake-style manual single-round flow: the player sets a bet amount and target multiplier, presses Play once, receives one completed round result, and manually starts the next round. No Auto Bet or automatic rounds.
+- [x] Record that the supplied legacy site's Original Limbo game files are the reference for gameplay rules and presentation.
+- [x] Preserve the original Limbo design exactly: no changes to layout, styling, visual assets, animations, or UI behavior unless the owner separately authorizes a specific design change.
+- [x] Minimize API calls and database queries. Do not add polling, repeated balance refreshes, duplicate requests, or unnecessary logs. Retain only calls required for security, authoritative game state, and correct financial settlement.
+- [x] Implement any new Limbo backend as a separately named Supabase Edge Function with its own `index.ts`; do not modify existing Edge Function entrypoints or shared functions without separate explicit authorization.
+- [x] Do not create additional database tables. Inspect existing Project 2 tables first; if audit evidence is required, determine whether an existing suitable table can safely hold it without schema changes. Do not add columns or indexes without separate approval.
+- [x] Use the existing approved Universal Gaming Bridge contract for wallet operations; Limbo must not directly access or mutate Project 1 wallet/ledger tables.
+- [x] Keep Project 1, its existing SQL/functions/APIs/configuration, the Universal Gaming Bridge, Original Aviator, and Aviator Studio unchanged unless the owner separately authorizes a narrowly specified change.
+- [x] No implementation, SQL, function deployment, data mutation, or design change is authorized by this planning entry.
+
+### Required read-only inspection before implementation
+- [ ] Receive the legacy Original Limbo game files from the owner.
+- [ ] Inspect the original UI, assets, animations, gameplay flow, target-multiplier rules, result presentation, and client-side state without editing the files.
+- [ ] Identify and document every legacy API/backend dependency, wallet call, random-result source, and persistence/audit dependency.
+- [ ] Inspect existing Project 2 functions, Bridge contract, and database tables read-only to identify the minimum safe integration path and any existing audit destination.
+- [ ] Determine the minimum necessary request sequence for one Play action; avoid proposing a single-call design if it would weaken authorization, idempotency, or settlement correctness.
+- [ ] Present findings, file scope, API/query budget, and an implementation plan to the owner for approval before changing any source, schema, function, or deployment.
+
+### Implementation and verification gates (not yet authorized)
+- [ ] After explicit implementation approval, create only the separately scoped Limbo Edge Function entrypoint and its isolated Limbo-specific code; preserve the original design and existing game files outside the approved scope.
+- [ ] Reuse existing tables and the existing Bridge; no new tables and no direct Project 1 wallet/ledger access.
+- [ ] Enforce server-authoritative result generation, target-multiplier validation, bet authorization, idempotency, and correct win/loss settlement.
+- [ ] Verify minimum API/query behavior, duplicate Play protection, failure/retry recovery, and settlement reconciliation using controlled non-production or otherwise owner-approved safe tests.
+- [ ] Run relevant build/type/tests and report exactly which files/functions were changed; update this roadmap only with verified outcomes.
+- [ ] Do not enable real-money gameplay or claim production readiness until the owner-approved end-to-end financial and security checks pass.
+
+**Current status:** Scope and constraints recorded. Legacy Limbo files have not yet been supplied or inspected. No Limbo implementation or deployment has been performed.
