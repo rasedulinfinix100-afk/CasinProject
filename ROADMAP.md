@@ -5401,3 +5401,10 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Keep the existing `withdrawal-api` history request, 60-second refresh, notification request, auth/session state and header layout logic unchanged.
 - [x] Scope the change to `components/SiteHeader.tsx` only; no Wallet API, SQL, Edge Function, Bridge or financial settlement changes.
 - [ ] Verify skeleton-to-number transition on the deployed site and check behavior when the wallet endpoint is temporarily unavailable.
+
+
+## Header Balance Label Removal — 2026-12-16
+
+- [x] Remove the visible BALANCE text label from the header balance pill.
+- [x] Keep the currency icon, skeleton loading indicator, formatted numeric balance, balance fetching and refresh behavior unchanged.
+- [x] No Wallet API, Supabase, authentication, Bridge or game logic changes.
