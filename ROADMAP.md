@@ -5500,3 +5500,13 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Apply the supplied Global Aviator palette to the Profile Info and VIP progress cards: #080507, #171218, #24131A, #100D13, #FF1744, #FF2453, #FFD21C, and #BCB1B5.
 - [x] No wallet endpoint, SQL, Project 1 data, Bridge, authentication rules or game logic changed.
 - [ ] Verify GitHub Pages build and visually test Profile on Android Chrome.
+
+
+## Profile Reference Card Composition and Avatar Interaction — 2026-12-16
+
+- [x] Match the supplied reference by placing the profile identity and VIP progress sections inside one shared rounded card with the Global Aviator red/black palette.
+- [x] Remove the visible avatar edit/pencil overlay; clicking the avatar image itself opens the existing avatar selection dialog.
+- [x] Preserve avatar selection, Game ID copy, nickname display, joined date, VIP3 placeholder and VIP progress placeholder.
+- [x] Back up ProfilePage, PlayerCard and LevelCard source/styles before this layout refinement under `backups/2026-12-16/profile-card-reference-layout-before/`.
+- [x] No wallet/balance API, SQL, Project 1 data, Bridge or game logic changed.
+- [ ] Verify build and inspect the deployed card on Android Chrome.
