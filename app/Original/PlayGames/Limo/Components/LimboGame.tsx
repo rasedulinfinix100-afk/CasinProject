@@ -141,13 +141,7 @@ export default function LimboGame() {
           <div className="limbo-history-wrapper"><LimboHistoryStrip bets={settledBets} containerRef={historyRef}/></div>
           <LimboErrorBanner message={errorMsg}/>
           <div className="limbo-display-area">
-            <div className="limbo-result-panel">
-              <div className={`limbo-multiplier-text ${isRolling?"rolling":latestBet?.is_win===true?"win":latestBet?.is_win===false?"lose":""}`}>{displayMultiplier.toFixed(2)}x</div>
-              <div className="limbo-result-payout">
-                <span>৳</span>
-                <strong>{(Number(betAmount||0)*displayMultiplier).toLocaleString("en-BD",{minimumFractionDigits:2,maximumFractionDigits:2})}</strong>
-              </div>
-            </div>
+            <div className={`limbo-multiplier-text ${isRolling?"rolling":latestBet?.is_win===true?"win":latestBet?.is_win===false?"lose":""}`}>{displayMultiplier.toFixed(2)}x</div>
           </div>
           <LimboBetControls betAmount={betAmount} setBetAmount={setBetAmount} targetMultiplier={targetMultiplier}
             onTargetChange={handleTargetChange} chance={chance} balance={balance} profit={profit}
