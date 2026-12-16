@@ -30,7 +30,7 @@ export default function SiteFooter() {
   const normalizedPath = (pathname || '/').toLowerCase();
   const isAdmin = normalizedPath.startsWith('/admin/');
   const isAuth = normalizedPath.startsWith('/user/account/login') || normalizedPath.startsWith('/user/account/signup');
-  const isFullScreenGame = normalizedPath.startsWith('/playgames/aviator/') || normalizedPath.startsWith('/playgames/aviatorstudio/');
+  const isFullScreenGame = normalizedPath.startsWith('/playgames/aviator/') || normalizedPath.startsWith('/playgames/aviatorstudio/') || normalizedPath.startsWith('/original/playgames/limo/');
   const shouldHide = isAdmin || isAuth || isFullScreenGame;
 
   useEffect(() => {
