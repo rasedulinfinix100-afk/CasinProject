@@ -1,0 +1,22 @@
+.bet-history-page{min-height:100svh;background:#080D18;color:#F5F7FC;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.bet-history-header{height:58px;display:flex;align-items:center;gap:12px;padding:0 15px;background:#0D1626;border-bottom:1px solid #29364B;position:sticky;top:0;z-index:5}
+.bet-history-header h1{font-size:17px;font-weight:750;margin:0}.bet-history-back{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#151F31;color:#F5F7FC;text-decoration:none;font-size:27px;line-height:1}.bet-history-header-spacer{flex:1}
+.bet-history-content{width:min(100%,720px);margin:0 auto;padding:15px 13px 25px}
+.bet-history-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.bet-history-filters button{min-height:42px;border:1px solid #29364B;border-radius:12px;background:#111C2E;color:#AAB5C7;font-size:12px;font-weight:700;padding:7px 9px}
+.bet-history-filters button.active{background:#1B3153;border-color:#3563EB;color:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(53,99,235,.28)}
+.bet-history-summary{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 2px 11px}.bet-history-summary strong{font-size:14px}.bet-history-summary span{font-size:11px;color:#94A3B8}
+.bet-history-list{display:flex;flex-direction:column;gap:10px}
+.bet-history-card{padding:13px;border:1px solid #29364B;border-radius:14px;background:#111C2E;box-shadow:0 5px 16px rgba(0,0,0,.14)}
+.bet-history-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:9px}.bet-history-card-top>div{display:flex;flex-direction:column;gap:4px;min-width:0}.bet-history-card-top>div strong{font-size:13px}.bet-history-card-top>div span{font-size:10px;color:#94A3B8}
+.bet-history-status{flex:0 0 auto;padding:5px 8px;border-radius:20px;background:#29364B;color:#CBD5E1;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.025em}
+.bet-history-status.status-cashed_out,.bet-history-status.status-settled{background:rgba(34,197,94,.13);color:#4ADE80}.bet-history-status.status-lost,.bet-history-status.status-failed{background:rgba(239,68,68,.13);color:#F87171}.bet-history-status.status-refunded{background:rgba(56,189,248,.13);color:#7DD3FC}
+.bet-history-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:14px}.bet-history-values>div{min-width:0;display:flex;flex-direction:column;gap:5px}.bet-history-values small{font-size:9px;color:#94A3B8}.bet-history-values strong{font-size:12px;overflow-wrap:anywhere}.bet-history-values .payout-positive{color:#4ADE80}
+.bet-history-meta{display:flex;gap:12px;margin-top:10px;color:#8293A8;font-size:10px}
+.bet-history-empty{padding:34px 12px;text-align:center;color:#94A3B8;font-size:13px;border:1px dashed #29364B;border-radius:14px}
+.bet-history-error{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border:1px solid rgba(248,113,113,.35);border-radius:12px;background:rgba(127,29,29,.12);color:#FCA5A5;font-size:12px}.bet-history-error button{border:0;background:transparent;color:#FCA5A5;font-weight:800}
+.bet-history-load-more{width:100%;min-height:44px;margin-top:14px;border:1px solid #3563EB;border-radius:12px;background:#1B3153;color:#FFFFFF;font-size:13px;font-weight:800}.bet-history-load-more:disabled{opacity:.65}
+.bet-history-end{text-align:center;color:#64748B;font-size:11px;margin:17px 0}
+.bet-history-loading{min-height:70svh;display:grid;place-items:center;color:#AAB5C7;font-size:13px}
+@media(min-width:520px){.bet-history-content{padding:22px 20px}.bet-history-filters{grid-template-columns:repeat(4,minmax(0,1fr))}.bet-history-card{padding:15px}.bet-history-values strong{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.bet-history-page *{scroll-behavior:auto!important;transition:none!important}}
