@@ -2,21 +2,33 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { supabase } from '../../lib/supabase';
 import { useAccountState } from '../../lib/useAccountState';
 import { useLanguage } from '../LanguageProvider';
 import './PlayerCard.css';
 import { PROFILE_AVATARS, getProfileAvatarStorageKey, getProfileAvatarUrl } from '../../lib/profileAvatars';
 
+function formatJoinedDate(value: string | null) {
+  if (!value) return '—';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '—';
+  return date.toLocaleDateString('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit' });
+}
 
 export default function PlayerCard() {
   const account = useAccountState();
   const { t } = useLanguage();
   const [selectedAvatar, setSelectedAvatar] = useState<string | null>(null);
   const [pickerOpen, setPickerOpen] = useState(false);
+  const [joinedAt, setJoinedAt] = useState<string | null>(null);
+  const [balance, setBalance] = useState<number | null>(null);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     if (!account.userId) {
       setSelectedAvatar(null);
+      setJoinedAt(null);
+      setBalance(null);
       return;
     }
     try {
@@ -25,6 +37,26 @@ export default function PlayerCard() {
     } catch {
       setSelectedAvatar(null);
     }
+
+    let active = true;
+    setJoinedAt(null);
+    setBalance(null);
+    void (async () => {
+      const [{ data: sessionResult }, { data: walletData, error: walletError }] = await Promise.all([
+        supabase.auth.getSession(),
+        supabase.functions.invoke('withdrawal-api', { body: { action: 'history' } }),
+      ]);
+      if (!active) return;
+      const session = sessionResult.session;
+      if (session?.user.id === account.userId) {
+        setJoinedAt(session.user.created_at ?? null);
+      }
+      if (!walletError && walletData && Number.isFinite(Number(walletData.balance))) {
+        setBalance(Number(walletData.balance));
+      }
+    })();
+
+    return () => { active = false; };
   }, [account.userId]);
 
   useEffect(() => {
@@ -44,19 +76,28 @@ export default function PlayerCard() {
   function chooseAvatar(filename: string) {
     if (!account.userId) return;
     try {
-      localStorage.setItem(`casino:profile-avatar:v1:${account.userId}`, filename);
+      localStorage.setItem(getProfileAvatarStorageKey(account.userId), filename);
       setSelectedAvatar(filename);
-      setPickerOpen(false);
     } catch {
-      // Keep the selected avatar visible for this page even if storage is unavailable.
       setSelectedAvatar(filename);
-      setPickerOpen(false);
+    }
+    setPickerOpen(false);
+  }
+
+  async function copyGameId() {
+    if (!account.gameId) return;
+    try {
+      await navigator.clipboard.writeText(account.gameId);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1600);
+    } catch {
+      setCopied(false);
     }
   }
 
   return (
     <>
-      <div className="player-card">
+      <section className="player-card player-card--premium" aria-label={t('Player account information')}>
         <button
           className="player-avatar player-avatar-button"
           type="button"
@@ -74,12 +115,38 @@ export default function PlayerCard() {
           )}
           <span className="player-avatar-edit" aria-hidden="true">✎</span>
         </button>
-        <Link className="player-identity player-identity-link" href="/User/Account/Profiles/Submit-Details/">
-          <strong>{account.loading ? t('Loading account…') : t('Your Account')}</strong>
-          <span>{t('Game ID')}: {account.gameId ?? '—'}</span>
-        </Link>
-        <Link className="player-chevron" href="/User/Account/Profiles/Submit-Details/" aria-label={t('Open account details')}>›</Link>
-      </div>
+
+        <div className="player-card-details">
+          <div className="player-vip-badge" aria-label="VIP 3">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 3h12v5l3 3v7l-5 3-4 8-4-8-5-3v-7l3-3z" fill="currentColor" opacity=".2"/><path d="M10 3h12v5l3 3v7l-5 3-4 8-4-8-5-3v-7l3-3zM10 8h12M7 11h18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/><circle cx="16" cy="14" r="5" fill="currentColor" opacity=".45"/></svg>
+            <strong>VIP3</strong>
+          </div>
+
+          <div className="player-game-id-row">
+            <strong>{account.loading ? '…' : account.gameId ?? '—'}</strong>
+            <button type="button" onClick={() => void copyGameId()} disabled={!account.gameId} aria-label={copied ? t('Copied') : t('Copy Game ID')} title={copied ? t('Copied') : t('Copy Game ID')}>
+              {copied ? '✓' : <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="13" height="16" rx="2"/><path d="M5 7v14h13"/></svg>}
+            </button>
+          </div>
+
+          <div className="player-nickname-row">
+            <span>{t('Nickname')}: <strong>{account.fullName || t('Not set')}</strong></span>
+            <span className="player-nickname-edit" aria-hidden="true">✎</span>
+          </div>
+
+          <div className="player-joined-row">
+            <span>{t('Joined')}: <strong>{formatJoinedDate(joinedAt)}</strong></span>
+          </div>
+        </div>
+
+        <div className="player-card-balance" aria-label={t('Wallet balance')}>
+          {balance === null ? (
+            <span className="player-balance-skeleton" role="status" aria-label={t('Loading balance')}><i/><i/><i/></span>
+          ) : (
+            <strong>৳ {balance.toLocaleString('en-BD', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong>
+          )}
+        </div>
+      </section>
 
       {pickerOpen && (
         <div className="avatar-picker-backdrop" role="presentation" onMouseDown={(event) => {
