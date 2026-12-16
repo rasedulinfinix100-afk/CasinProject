@@ -5298,3 +5298,15 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Keep the existing Next.js App Router, static export, trailing-slash routing and unoptimized static images settings.
 - [x] No application components, CSS, authentication, Supabase, SQL, Wallet API, Bridge, game logic, or Edge Functions changed.
 - [ ] Verify GitHub Actions build and Pages deployment; then hard-refresh the custom-domain homepage and inspect CSS/JS asset loading.
+
+
+## Custom-Domain Runtime Compatibility Shim — 2026-12-16
+
+- [x] Reviewed the current root layout and Next.js custom-domain configuration before implementation.
+- [x] Added `public/custom-domain-fix.js` to rewrite same-origin legacy `/CasinProject/*` runtime asset and navigation URLs to the custom-domain root, including image/media URLs, URL-bearing attributes, inline CSS URLs, and accessible stylesheet declarations.
+- [x] Loaded the compatibility script from `app/layout.tsx` with Next.js `beforeInteractive` strategy so it runs before app hydration.
+- [x] Backed up the original `app/layout.tsx` at `backups/2026-12-16/custom-domain-compatibility-before/app-layout.tsx`.
+- [x] No existing Supabase Edge Functions, SQL, Wallet API, Universal Gaming Bridge, authentication business logic, game logic, or database schema were modified.
+- [x] Compatibility script makes no network calls, database queries, or console logging.
+- [ ] Verify GitHub Actions build/deployment and test images, avatar URLs, legacy internal navigation, and authentication on the custom domain.
+- [ ] Login CORS remains a separate server-side limitation: `supabase/functions/auth-account-login/index.ts` currently allows the old GitHub Pages origin but does not list `https://rrgd888.2bd.net`. This function was intentionally left unchanged per the no-existing-functions-change constraint; login success cannot be guaranteed until that origin is permitted server-side.
