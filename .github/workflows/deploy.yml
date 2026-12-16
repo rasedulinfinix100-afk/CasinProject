@@ -53,6 +53,8 @@ jobs:
             if (!rejected) throw new Error("Inverted bounds were not rejected");
             console.log("Aviator Studio bounded-v1 vectors passed");
           '
+      - name: Run isolated Aviator Studio sandbox lifecycle tests
+        run: deno test --no-check ./supabase/functions/_shared/aviator-studio-sandbox.test.ts
       - name: Install dependencies
         run: npm install
       - name: Build Next.js static export
