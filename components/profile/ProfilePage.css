@@ -226,3 +226,59 @@ html[data-theme="dark"][data-theme-scope="player"] .profile-page .profile-conten
   border:1px solid rgba(255,55,86,.34)!important;
   border-radius:16px!important;
 }
+
+
+/* Profile info + VIP progress: enforce the supplied Global Aviator palette. */
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page{
+  background:#080507 !important;
+  color:#FFFFFF !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .player-card--premium{
+  background:radial-gradient(circle at 92% 12%,rgba(255,23,68,.10),transparent 35%),#171218 !important;
+  border:1px solid rgba(255,35,70,.38) !important;
+  color:#FFFFFF !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .player-card--premium .player-avatar{
+  background:#24131A !important;
+  border:3px solid #FFFFFF !important;
+  box-shadow:0 0 0 1px rgba(255,35,70,.38),0 0 14px rgba(255,23,68,.16) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .player-card--premium .player-vip-badge{
+  background:linear-gradient(180deg,#FFD21C,#B77B00) !important;
+  border:1px solid #FFD21C !important;
+  color:#190B00 !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .player-game-id-row>strong,
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .player-game-id-row button,
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .player-nickname-row strong,
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .player-joined-row strong{
+  color:#FFFFFF !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .player-nickname-row,
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .player-joined-row{
+  color:#BCB1B5 !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .level-card{
+  background:linear-gradient(145deg,#24131A,#100D13) !important;
+  border:1px solid rgba(255,35,70,.38) !important;
+  color:#FFFFFF !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .level-heading strong{
+  color:#FFFFFF !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .level-heading>span,
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .level-progress-meta>span,
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .level-progress-label{
+  color:#BCB1B5 !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .level-progress-meta strong{
+  color:#FFD21C !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .level-track{
+  background:#080507 !important;
+  border:1px solid rgba(255,35,70,.22) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .level-track span{
+  background:linear-gradient(90deg,#FF1744,#FF6B45,#FFD21C) !important;
+  box-shadow:0 0 10px rgba(255,23,68,.35) !important;
+}
