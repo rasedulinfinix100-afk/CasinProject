@@ -86,7 +86,7 @@ begin
       end if;
       update public.aviator_studio_bets
          set status = 'settlement_pending',
-             cashout_multiplier = auto_cashout_multiplier,
+             cashout_multiplier = floor((least(floor((stake_bdt * auto_cashout_multiplier) * 100) / 100, c.maximum_gross_payout_bdt) / stake_bdt) * 100) / 100,
              payout_bdt = least(
                floor((stake_bdt * auto_cashout_multiplier) * 100) / 100,
                c.maximum_gross_payout_bdt
@@ -95,6 +95,7 @@ begin
              updated_at = now_at
        where round_id = r.id
          and status = 'accepted'
+         and debit_bridge_operation_id is not null
          and auto_cashout_multiplier is not null
          and auto_cashout_multiplier < r.crash_multiplier
          and r.started_at + make_interval(secs => ln(auto_cashout_multiplier::double precision) / 0.00006) < crash_at
