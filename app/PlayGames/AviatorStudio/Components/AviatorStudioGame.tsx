@@ -365,9 +365,14 @@ export default function AviatorStudioGame() {
         <div className="studio-multiplier">{formatMultiplier(multiplier)}</div>
         <div className="studio-flight-curve" key={round?.id ?? "round"}>
           <svg viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <clipPath id="studio-flight-fill-clip">
+                <rect x="0" y="0" width={600 * flightProgress} height="300" />
+              </clipPath>
+            </defs>
             <path
               d="M0 298 C145 285 230 230 320 150 S470 35 600 4 L600 300 L0 300Z"
-              style={{ opacity: flightProgress * 0.72 }}
+              clipPath="url(#studio-flight-fill-clip)"
             />
             <path
               d="M0 298 C145 285 230 230 320 150 S470 35 600 4"
