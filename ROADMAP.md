@@ -6019,3 +6019,12 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Kept Auto and Advanced tabs visibly disabled; no automatic betting behavior was added. The notice continues to describe the one-round manual flow accurately.
 - [x] Kept the existing Limbo API calls, balance source, bet validation, debit/credit, result animation, and settlement logic unchanged.
 - [ ] Verify the latest GitHub Pages build and deployed visual layout.
+
+
+### Limbo — reduce Bet action browser latency (2026-12-17)
+- [x] Removed the separate browser `prepare` request followed by a second browser `play` request. The frontend now sends one idempotent `play` request; the existing Limbo Edge Function already performs seed commitment persistence, Bridge debit, result calculation, win settlement, and final response within that request.
+- [x] Removed the extra client-side 60–180ms result animation wait; the authoritative server multiplier is displayed as soon as the response arrives.
+- [x] Changed the Bet button's in-flight label to `Playing...`; no speculative result or optimistic wallet balance is shown.
+- [x] Kept the same request UUID on retries, server-side idempotency, Bridge wallet debit/credit, and pending-operation recovery.
+- [x] No Project 1 wallet API/SQL, Universal Gaming Bridge, Supabase schema, or other game logic was changed. No extra logs or diagnostic queries were added.
+- [ ] Verify GitHub Pages build/deployment and measure real client-perceived response time with owner-driven manual tests. Network and wallet-service latency cannot be eliminated by frontend code.
