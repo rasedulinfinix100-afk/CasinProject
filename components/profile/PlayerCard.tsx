@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabase';
 import { useAccountState } from '../../lib/useAccountState';
@@ -102,7 +101,6 @@ export default function PlayerCard() {
               <path d="M4 21a8 8 0 0 1 16 0" />
             </svg>
           )}
-          <span className="player-avatar-edit" aria-hidden="true">✎</span>
         </button>
 
         <div className="player-card-details">
