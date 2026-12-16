@@ -292,6 +292,25 @@ export default function LoginPage() {
         .login-content{padding-left:7%!important;padding-right:7%!important}
         .login-brand-logo{width:min(64%,190px)!important}
       }
+
+      /* Center the complete login content group vertically in the space below the top bar. */
+      .login-screen{
+        min-height:100svh!important;
+        min-height:100dvh!important;
+        display:flex!important;
+        flex-direction:column!important;
+      }
+      .login-content{
+        flex:1 1 auto!important;
+        justify-content:center!important;
+        padding-top:12px!important;
+        padding-bottom:12px!important;
+        margin-top:0!important;
+        margin-bottom:0!important;
+      }
+      @media(max-height:600px){
+        .login-content{justify-content:flex-start!important;padding-top:10px!important;padding-bottom:10px!important}
+      }
     `}</style>
   </AuthLayout>;
 }
