@@ -998,3 +998,53 @@ body:has(.aviator-studio-page) .bottom-nav{
     padding:0 14px!important;
   }
 }
+
+
+/* Header cleanup and round-start flight trail — Aviator Studio only. */
+.aviator-studio-page .studio-logo{
+  font-size:15px!important;
+  line-height:1!important;
+  letter-spacing:0!important;
+  white-space:nowrap;
+}
+.aviator-studio-page .studio-logo span{
+  font-size:15px!important;
+  font-family:inherit!important;
+  font-style:inherit!important;
+  font-weight:inherit!important;
+  color:inherit!important;
+}
+.aviator-studio-page .studio-balance strong{
+  color:#286b1d!important;
+}
+.aviator-studio-page .studio-menu-button{
+  font-size:12.5px!important;
+  line-height:1!important;
+  padding:0!important;
+  min-width:18px!important;
+  min-height:18px!important;
+}
+.aviator-studio-page .studio-history-strip,
+.aviator-studio-page .studio-stage-status{
+  display:none!important;
+}
+/* The curve path is authored from the lower-left origin toward the plane. */
+.aviator-studio-page .studio-flight-curve path:last-child{
+  stroke-dasharray:1000;
+  stroke-dashoffset:1000;
+  animation:studio-flight-trail-draw 1.35s cubic-bezier(.2,.65,.3,1) forwards;
+}
+@keyframes studio-flight-trail-draw{
+  from{stroke-dashoffset:1000}
+  to{stroke-dashoffset:0}
+}
+@media(max-width:600px){
+  .aviator-studio-page .studio-logo,
+  .aviator-studio-page .studio-logo span{font-size:15px!important}
+  .aviator-studio-page .studio-menu-button{font-size:12.5px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .aviator-studio-page .studio-flight-curve path:last-child{
+    animation:none!important;stroke-dashoffset:0!important;
+  }
+}
