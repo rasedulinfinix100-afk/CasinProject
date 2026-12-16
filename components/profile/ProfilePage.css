@@ -282,3 +282,36 @@ html[data-theme="dark"][data-theme-scope="player"] body .profile-page .level-tra
   background:linear-gradient(90deg,#FF1744,#FF6B45,#FFD21C) !important;
   box-shadow:0 0 10px rgba(255,23,68,.35) !important;
 }
+
+
+/* Reference composition: one continuous rounded card for identity + VIP progress. */
+.profile-content .profile-identity-shell{
+  width:100%;min-width:0;overflow:hidden;display:flex;flex-direction:column;gap:0;
+  border:1px solid rgba(255,35,70,.55);border-radius:22px;
+  background:linear-gradient(145deg,#1B1118 0%,#171218 58%,#100D13 100%);
+  box-shadow:inset 0 1px rgba(255,255,255,.035),0 7px 20px rgba(0,0,0,.24);
+}
+.profile-content .profile-identity-shell>.player-card--premium{
+  width:100%;box-sizing:border-box;
+  background:transparent!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;
+}
+.profile-content .profile-identity-shell>.level-card{
+  width:100%;box-sizing:border-box;
+  margin:0!important;background:transparent!important;border:0!important;
+  border-radius:0!important;box-shadow:none!important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .profile-identity-shell{
+  border:1px solid rgba(255,35,70,.55)!important;
+  background:linear-gradient(145deg,#1B1118 0%,#171218 58%,#100D13 100%)!important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .profile-identity-shell .player-avatar{
+  background:#24131A!important;border:4px solid #FFFFFF!important;
+  box-shadow:0 0 0 1px rgba(255,35,70,.38),0 0 14px rgba(255,23,68,.16)!important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .profile-identity-shell .player-avatar svg{
+  color:#FFD21C!important;stroke:#FFD21C!important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .profile-identity-shell .level-card{
+  background:transparent!important;border:0!important;box-shadow:none!important;
+}
