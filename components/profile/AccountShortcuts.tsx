@@ -33,7 +33,7 @@ export default function AccountShortcuts() {
   const { t } = useLanguage();
   const shortcuts: { icon: ShortcutIconName; label: string; href: string; enabled: boolean }[] = [
     { icon: 'transactions', label: 'Transactions', href: '/User/Wallets/Transactions/', enabled: true },
-    { icon: 'history', label: 'Bet History', href: '#', enabled: false },
+    { icon: 'history', label: 'Bet History', href: '/User/My/BetHistory/', enabled: true },
     { icon: 'bonus', label: 'Bonus', href: '/User/Bonus/', enabled: true },
     { icon: 'referral', label: 'Referral', href: '/User/Account/Referral/', enabled: true },
   ];
