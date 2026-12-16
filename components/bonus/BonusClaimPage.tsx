@@ -1,6 +1,6 @@
 'use client';
 
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import SiteFooter from '../SiteFooter';
 import { supabase } from '../../lib/supabase';
@@ -9,6 +9,19 @@ import './BonusClaimPage.css';
 export default function BonusClaimPage() {
   const router = useRouter();
   const [code, setCode] = useState('');
+  const [animatedPlaceholder, setAnimatedPlaceholder] = useState('');
+  const placeholderTarget = 'ENTER YOUR PROMO CODE';
+
+  useEffect(() => {
+    const deleting = animatedPlaceholder.length >= placeholderTarget.length;
+    const delay = deleting ? 1050 : animatedPlaceholder.length === 0 ? 420 : 92;
+    const timer = window.setTimeout(() => {
+      setAnimatedPlaceholder(current => deleting
+        ? current.slice(0, -1)
+        : placeholderTarget.slice(0, current.length + 1));
+    }, delay);
+    return () => window.clearTimeout(timer);
+  }, [animatedPlaceholder]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
@@ -65,13 +78,27 @@ export default function BonusClaimPage() {
     <main className="promo-bonus-page">
       <header className="promo-bonus-topbar"><a href="/User/Account/Profiles/" aria-label="Back to Profile">‹</a><h1>Bonus</h1><span/></header>
       <section className="promo-bonus-content">
-        <form className="promo-bonus-card" onSubmit={submit}>
-          <h2>Claim Bonus</h2>
-          <label htmlFor="promo-code-input">Promo Code</label>
-          <input id="promo-code-input" name="promo_code" autoComplete="off" autoCapitalize="characters" spellCheck={false}
-            maxLength={40} placeholder="Enter Promo Code" value={code}
-            onChange={event => setCode(event.target.value.toUpperCase())} required disabled={busy}/>
-          <button type="submit" disabled={busy || !code.trim()}>{busy ? 'Verifying…' : 'CLAIM BONUS'}</button>
+        <form className="promo-bonus-card promo-bonus-card--hero" onSubmit={submit}>
+          <div className="promo-bonus-watermark" aria-hidden="true">
+            <svg viewBox="0 0 320 190"><path d="M28 36h264v18c-15 0-24 10-24 25s9 25 24 25v18H28v-18c15 0 24-10 24-25S43 54 28 54z"/><circle cx="122" cy="79" r="23"/><circle cx="208" cy="110" r="23"/><path d="M226 45 105 143"/></svg>
+          </div>
+          <div className="promo-bonus-prompt">
+            <span className="promo-prompt-line" aria-hidden="true"/>
+            <h2>Enter your promo code to claim<br/>bonus rewards instantly!</h2>
+            <span className="promo-prompt-line" aria-hidden="true"/>
+          </div>
+          <label className="promo-code-label" htmlFor="promo-code-input">Promo Code</label>
+          <div className="promo-code-entry">
+            <svg className="promo-ticket-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 14 36 7l5 9a6 6 0 0 0 2 11l-4 10-29 7-3-10a6 6 0 0 0 0-11z"/><path d="m19 18 15 15M31 17a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM17 28a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
+            <span className="promo-code-divider" aria-hidden="true"/>
+            <input id="promo-code-input" name="promo_code" autoComplete="off" autoCapitalize="characters" spellCheck={false}
+              maxLength={40} placeholder={code ? '' : animatedPlaceholder} value={code}
+              onChange={event => setCode(event.target.value.toUpperCase())} required disabled={busy}/>
+          </div>
+          <button className="promo-hero-claim-button" type="submit" disabled={busy || !code.trim()}>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 20h34v23H7zM4 14h40v8H4zM24 14v29M24 14c-13 0-16-10-8-10 6 0 8 10 8 10Zm0 0c13 0 16-10 8-10-6 0-8 10-8 10Z"/></svg>
+            <span>{busy ? 'Verifying…' : 'Claim Bonus'}</span>
+          </button>
           {error && <p className="promo-bonus-feedback error" role="alert">{error}</p>}
         </form>
       {showClaimModal && <div className="promo-claim-overlay" role="presentation">
