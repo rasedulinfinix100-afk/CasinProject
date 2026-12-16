@@ -273,8 +273,11 @@ export default function AviatorStudioGame() {
         if (played >= maximum) setNotice("AUTO BET STOPPED · MAXIMUM " + maximum + " ROUNDS REACHED");
       }
     }
-    await Promise.all([refresh(), refreshBalance()]);
+    // The API response is authoritative: it only returns success after the debit
+    // is confirmed and the bet row is finalized. Do not keep the button blocked
+    // while secondary state/balance refresh requests finish.
     setPendingSlot(null);
+    void Promise.all([refresh(), refreshBalance()]);
   }, [round, available, pendingSlot, myBets, slots, config, refresh, refreshBalance]);
 
   const cancelBet = useCallback(async (bet: Bet, index: number) => {
