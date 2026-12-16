@@ -6003,3 +6003,11 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Hid the global Home/Play/Winners/Wallet/Profile bottom navigation only on `/Original/PlayGames/Limo/`; other routes retain the footer.
 - [x] No betting, result generation, payout calculation, wallet, API, or settlement logic was changed.
 - [ ] Verify the GitHub Pages build and deployed Limbo route before calling the visual changes live.
+
+
+### Limbo — reference screenshot visual redesign (2026-12-17)
+- [x] Owner requested the Limbo game screen to closely match the supplied Stake-style reference screenshot.
+- [x] Reworked only the Limbo presentation layer: charcoal/green palette, starfield result stage, result-caption strip, large centered multiplier, green Bet button, manual-round notice, amount quick controls, payout/target controls, Manual/disabled Auto/disabled Advanced tabs, and compact in-game tool icons.
+- [x] Kept automatic betting unavailable; the UI does not claim that holding Bet starts Auto Bet.
+- [x] Preserved the existing server-authoritative bet, result, debit/credit, idempotency, and settlement handlers. No backend, wallet, database, Bridge, Project 1, or other game code changed.
+- [ ] Verify GitHub Pages build and the deployed Limbo route before calling the screenshot redesign live.
