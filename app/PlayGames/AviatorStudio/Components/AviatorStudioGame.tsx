@@ -208,12 +208,12 @@ export default function AviatorStudioGame() {
     setAutoCashoutSlot(index);
   };
   const appendAutoCashoutDigit = (digit: string) => {
+    if (!autoCashoutDraftTouched) {
+      setAutoCashoutDraftTouched(true);
+      setAutoCashoutDraft(digit === "." ? "0." : digit);
+      return;
+    }
     setAutoCashoutDraft(current => {
-      if (!autoCashoutDraftTouched) {
-        setAutoCashoutDraftTouched(true);
-        const first = digit === "." ? "0." : digit;
-        return first;
-      }
       if (digit === "." && current.includes(".")) return current;
       const next = current === "0" && digit !== "." ? digit : current + digit;
       const [whole, fraction = ""] = next.split(".");
