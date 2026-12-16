@@ -1028,15 +1028,26 @@ body:has(.aviator-studio-page) .bottom-nav{
 .aviator-studio-page .studio-stage-status{
   display:none!important;
 }
-/* The curve path is authored from the lower-left origin toward the plane. */
-.aviator-studio-page .studio-flight-curve path:last-child{
-  stroke-dasharray:1000;
-  stroke-dashoffset:1000;
-  animation:studio-flight-trail-draw 1.35s cubic-bezier(.2,.65,.3,1) forwards;
+/* Round-synchronised trail: starts at the exact lower-left SVG origin. */
+.aviator-studio-page .studio-flight-curve{
+  left:0!important;
+  right:0!important;
+  bottom:0!important;
+  height:100%!important;
+  overflow:hidden;
 }
-@keyframes studio-flight-trail-draw{
-  from{stroke-dashoffset:1000}
-  to{stroke-dashoffset:0}
+.aviator-studio-page .studio-flight-curve svg{
+  display:block;
+}
+.aviator-studio-page .studio-flight-curve path:first-child{
+  transition:opacity 100ms linear;
+}
+.aviator-studio-page .studio-flight-curve path:last-child{
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  filter:drop-shadow(0 0 5px rgba(250,29,25,.42));
+  transition:stroke-dashoffset 100ms linear;
+  will-change:stroke-dashoffset;
 }
 @media(max-width:600px){
   .aviator-studio-page .studio-logo,
@@ -1044,7 +1055,8 @@ body:has(.aviator-studio-page) .bottom-nav{
   .aviator-studio-page .studio-menu-button{font-size:12.5px!important}
 }
 @media(prefers-reduced-motion:reduce){
+  .aviator-studio-page .studio-flight-curve path:first-child,
   .aviator-studio-page .studio-flight-curve path:last-child{
-    animation:none!important;stroke-dashoffset:0!important;
+    transition:none!important;
   }
 }
