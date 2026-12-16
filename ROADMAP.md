@@ -5693,3 +5693,15 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - Existing Animation and Dark Mode controls remain connected to their existing state. Sound and Music switches are local visual toggle states only; no sound/music playback engine was present in this component, so no audio behavior is claimed or changed.
 - Free Bets, My Bets, Rules, and Limits continue opening their existing dialogs. No Bet/Cashout/Refund/settlement logic, SQL/schema, Supabase functions, Project 1 wallet, Universal Gaming Bridge, or existing Aviator game logic changed.
 - Visual deployment verification remains pending until the GitHub Pages workflow succeeds and the menu is checked on the target mobile device.
+
+
+## Aviator Studio Autoplay Stop and Auto Cash Out Keypad — 2026-12-16
+
+- Backed up the current Studio component, stylesheet, and roadmap under `backups/2026-12-16/aviator-studio-autoplay-controls-before/`.
+- Reused the existing per-slot autoplay scheduler and maximum-round limit. Added an explicit Stop state that remains clickable while that slot has an accepted/in-flight automatic bet; Stop prevents subsequent round bets without cancelling or altering the already accepted bet.
+- Fixed a race where a Stop pressed during an in-flight automatic bet could be overwritten by the request-success callback. The callback now increments the successful autoplay count while preserving the slot's current Stop/ON state.
+- Replaced the inline Auto Cash Out target input with a numeric keypad modal (digits, decimal, backspace, Reset, Confirm, min/max validation, and Turn Off). Confirm saves the target to that slot; the existing bet request already sends `auto_cashout_multiplier`.
+- Confirmed the existing Studio engine already checks accepted bets with `auto_cashout_multiplier`, claims cashout at the configured target, and settles through the existing idempotent bridge flow. No engine or player API changes were needed.
+- The existing server-side max autoplay round limit and insufficient-balance stop behavior remain in place.
+- Only `AviatorStudioGame.tsx` and `aviator-studio.css` changed for this task. No SQL/schema, Project 1 wallet, Universal Gaming Bridge, or existing Aviator game code changed.
+- GitHub Pages build and device-level functional verification are pending. Test both slots independently, Stop during an in-flight bet, max autoplay rounds, insufficient balance, Auto Cash Out at target, and manual cashout fallback before enabling for real play.
