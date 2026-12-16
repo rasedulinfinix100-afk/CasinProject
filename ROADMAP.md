@@ -5542,3 +5542,12 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Reduce the animated placeholder font on mobile so the full `ENTER YOUR PROMO CODE` text is less likely to clip inside the input.
 - [ ] Verify on the actual Android viewport and confirm all card content is visible without page scrolling; adjust if device safe-area/footer dimensions differ.
 - [x] Promo validation, animated typing/deleting behavior, claim API and wallet credit flow remain untouched.
+
+
+## Bonus Promo Watermark Orbit Animation — 2026-12-16
+
+- [x] Keep the large background promo-ticket icon faint using low-opacity red stroke.
+- [x] Add one small glowing primary-red dot that continuously travels around the promo-ticket outline perimeter.
+- [x] Respect reduced-motion preferences by disabling the orbit animation when requested by the device.
+- [x] No promo claim logic, API, validation, wallet, SQL, Bridge or game functions changed.
+- [ ] Verify the orbit path and visual alignment on Android Chrome after deployment.
