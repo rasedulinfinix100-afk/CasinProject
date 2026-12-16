@@ -5673,3 +5673,12 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - Kept the three equal columns, existing active/inactive colors, and tab selection behavior. No data source or bet/game behavior changed.
 - CSS-only; no TSX, database, Supabase function, wallet, Universal Gaming Bridge, or existing Aviator logic changed.
 - Verify the final physical rendering on the same 709px device screenshot after GitHub Pages deployment; exact browser zoom/device scale may vary.
+
+
+## Aviator Studio Active Bets / Round Win Fixed Footer — 2026-12-16
+
+- Backed up the Studio stylesheet and roadmap under `backups/2026-12-16/aviator-studio-stats-fixed-footer-before/`.
+- Fixed the `MY ACTIVE BETS` and `MY ROUND WIN BDT` stats strip to the bottom edge of the mobile viewport using fixed positioning, full width, and a dedicated stacking level.
+- Preserved the compact 40 CSS px footer height, existing typography, values, and dark footer styling. Added bottom padding to the Studio page so the fixed strip does not cover the final content.
+- CSS-only. No stats calculations, bet state, TSX, database, Supabase Edge Functions, Project 1 wallet, Universal Gaming Bridge, or existing Aviator game logic changed.
+- Deployment and visual placement still require a successful GitHub Pages workflow and a mobile device check.
