@@ -5791,3 +5791,14 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] This diagnostic step was read-only; no Supabase function, SQL, bet, balance, Bridge operation, or deployment was changed.
 
 **Updated diagnosis:** deployed versions are confirmed, but the live SSE connections are short-lived (about 0.7–0.9 seconds in the sampled logs). The precise close trigger is not yet confirmed. Keep all live gameplay and financial E2E gates open.
+
+
+## Aviator Studio — Stream watchdog recovery (2026-12-17)
+- [x] Confirmed the frontend previously marked the SSE connection healthy immediately after receiving HTTP response headers, before receiving a valid round/config event.
+- [x] Updated `app/PlayGames/AviatorStudio/Components/AviatorStudioGame.tsx` so the stream is considered healthy only after a valid state event arrives.
+- [x] Added a 3-second valid-event watchdog: when state events stop, abort the stale connection, run the existing read-only player state refresh, and allow the existing reconnect path to reopen the stream.
+- [x] Normalize CRLF line endings and ignore malformed SSE JSON frames without crashing the stream parser.
+- [ ] Verify on the deployed site that a valid event arrives after initial load and that rounds continue advancing after refresh.
+- [ ] Verify stream reconnect, Round transitions, Auto Bet, Cancel/Refund, Manual/Auto Cash Out, Win Credit, and crash-loss settlement end-to-end; this frontend-only change does not certify financial flows.
+- [x] No bet/debit/credit/refund/settlement code, SQL, database objects, Edge Functions, Bridge, Project 1, or Original Aviator code was changed.
+- [ ] Run and confirm the GitHub Pages build/deployment for the commit containing this change.
