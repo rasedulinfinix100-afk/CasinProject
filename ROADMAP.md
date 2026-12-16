@@ -5288,3 +5288,13 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Revert the homepage propeller rotation CSS after visual review showed that rotation degraded the existing aircraft artwork.
 - [x] Restore the original static propeller presentation; retain the existing body/propeller PNG assets and all prior homepage sizing work.
 - [x] No JavaScript, game logic, wallet, authentication, Supabase, Edge Function or Bridge changes.
+
+
+## Custom Domain Root Asset Path Fix — 2026-12-16
+
+- [x] Back up the previous `next.config.ts` at `backups/2026-12-16/custom-domain-basepath-before/next.config.ts` before editing.
+- [x] Change only the Next.js static-export configuration from the GitHub project subpath `/CasinProject` to the custom-domain root (`basePath: ''`), so generated CSS/JS assets resolve from the domain root.
+- [x] Add `public/CNAME` containing `rrgd888.2bd.net` so the custom domain is retained in the exported Pages artifact.
+- [x] Keep the existing Next.js App Router, static export, trailing-slash routing and unoptimized static images settings.
+- [x] No application components, CSS, authentication, Supabase, SQL, Wallet API, Bridge, game logic, or Edge Functions changed.
+- [ ] Verify GitHub Actions build and Pages deployment; then hard-refresh the custom-domain homepage and inspect CSS/JS asset loading.
