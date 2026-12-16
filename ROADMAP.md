@@ -5470,3 +5470,12 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Keep Load More as the only normal action that requests the next page; clear the in-memory cache when the authenticated user changes.
 - [x] Preserve the existing read-only Bet History Edge Function, query filters, pagination contract and all game/wallet/Bridge logic.
 - [ ] Verify filter switching causes no repeat network request in browser DevTools and verify Load More fetches only the next page.
+
+
+## Bet History Global Aviator Palette Enforcement — 2026-12-16
+
+- [x] Inspect the user's exact Global Aviator/Home/Footer palette and identify why the earlier component-only color edit was not visible: later high-specificity Player theme rules in `styles/global.css` overrode the component stylesheet.
+- [x] Back up the original `styles/global.css` at `backups/2026-12-16/bet-history-theme-before/styles-global.css`.
+- [x] Add a Bet History route-scoped high-specificity theme layer using the supplied `#080507` background, red `#FF1744` / `#FF2453`, gold focus `#FFD21C`, header gradient, card `#171218`, and border `rgba(255,35,70,0.38)`.
+- [x] Keep the palette override limited to `.bet-history-page`; no other page, API, SQL, Edge Function, wallet, Bridge or game logic changed.
+- [ ] Verify the deployed Bet History page in both theme modes and confirm computed colors on Android Chrome.
