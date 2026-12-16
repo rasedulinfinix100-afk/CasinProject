@@ -1028,6 +1028,11 @@ body:has(.aviator-studio-page) .bottom-nav{
 .aviator-studio-page .studio-stage-status{
   display:none!important;
 }
+.aviator-studio-page .studio-flight-curve path:first-child{
+  fill:rgba(255,24,24,.48)!important;
+  opacity:1!important;
+  transition:none!important;
+}
 /* Round-synchronised trail: starts at the exact lower-left SVG origin. */
 .aviator-studio-page .studio-flight-curve{
   left:0!important;
