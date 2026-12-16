@@ -5802,3 +5802,15 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [ ] Verify stream reconnect, Round transitions, Auto Bet, Cancel/Refund, Manual/Auto Cash Out, Win Credit, and crash-loss settlement end-to-end; this frontend-only change does not certify financial flows.
 - [x] No bet/debit/credit/refund/settlement code, SQL, database objects, Edge Functions, Bridge, Project 1, or Original Aviator code was changed.
 - [ ] Run and confirm the GitHub Pages build/deployment for the commit containing this change.
+
+
+## Aviator Studio — replace fragile live stream dependency (2026-12-17)
+- [x] Read-only Project 2 configuration check: `game_enabled=true`, `maintenance_mode=false`, `emergency_stop=false`; current admin timing values are 8000ms betting and 2000ms intermission. Admin OFF switches are not the cause of the stuck round.
+- [x] Read-only round check found latest observed round #318 remained `BETTING_OPEN` with no `started_at`, while previous rounds were settled. This confirms the Engine progression was not being driven reliably after the live stream ended.
+- [x] Updated `supabase/functions/aviator-studio-player-api/index.ts`: authenticated `state` requests now invoke the existing service-authenticated Engine `tick` action before returning the existing authoritative state.
+- [x] Updated `supabase/functions/aviator-studio-engine/index.ts`: a tick that does not acquire the existing lease now returns immediately, avoiding unnecessary round/config reads by concurrent non-owner pollers.
+- [x] Updated `app/PlayGames/AviatorStudio/Components/AviatorStudioGame.tsx`: removed dependence on long-lived nested SSE streams and added serialized 1-second state polling; the existing local multiplier animation still interpolates from the server round start timestamp.
+- [ ] Deploy updated Player API v11 and Engine v8 to Project 2 after explicit deployment approval.
+- [ ] Verify live round progression, aircraft animation, button enable/disable, betting window, cashout and settlement recovery after deployment.
+- [ ] Run controlled low-risk functional checks for Bet/Debit, Cancel/Refund, Auto Bet, Manual/Auto Cash Out, Win Credit and crash-loss settlement; do not claim financial flows verified until reconciled.
+- [x] No SQL/schema/table/cron change, Bridge change, Project 1 change, Original Aviator change, or direct wallet/ledger mutation was made. No Edge Function deployment was performed in this code-preparation step.
