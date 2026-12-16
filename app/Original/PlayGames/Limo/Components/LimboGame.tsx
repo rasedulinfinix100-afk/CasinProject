@@ -114,7 +114,13 @@ export default function LimboGame() {
     }catch(error:any){
       const details=error?.details;
       if(details?.pending_request_id)setPendingRequestId(details.pending_request_id);
-      if(details?.bet)setBets(current=>[details.bet,...current.filter(b=>b.id!==details.bet.id)].slice(0,50));
+      if(details?.bet){
+        setBets(current=>[details.bet,...current.filter(b=>b.id!==details.bet.id)].slice(0,50));
+        if(["pending_debit","accepted","settlement_pending"].includes(details.bet.status)){
+          setPendingRequestId(details.bet.client_request_id);
+          setCommitmentHash(details.bet.server_seed_hash??null);
+        }
+      }
       if(error?.status===401)router.replace("/User/Account/login/");
       else{
         setErrorMsg(error?.message??"Bet request failed.");
