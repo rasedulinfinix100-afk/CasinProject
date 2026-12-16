@@ -736,3 +736,12 @@ This section supersedes the earlier Phase 2 statuses in sections 22–24 where l
 - [ ] Invoke the deployed function with an authorized Project 2 JWT and verify its five-result response. Deployment status is confirmed; runtime invocation has not yet been performed in this session.
 - [ ] GitHub Actions run for the latest commit must pass the Deno sandbox test, Next.js build, static artifact verification and Pages deployment.
 - [ ] This isolated runner validates the lifecycle model only. It does not execute Project 2 SQL RPCs or prove production concurrency/settlement behavior.
+
+
+## Aviator Studio cashout race correction applied — 2026-12-16
+
+- [x] Applied the existing Studio-only migration `20261216010000_aviator_studio_cashout_race_v1.sql` to Project 2.
+- [x] The `aviator_studio_claim_cashout` RPC now atomically claims eligible auto-cashout bets whose configured target time occurred before the committed crash point when a manual cashout request arrives late; then it commits the round crash transition.
+- [x] Migration changes only the Aviator Studio cashout RPC in Project 2. No Bridge source/configuration, Project 1, original Aviator, wallet API, or other game schema was changed.
+- [x] Read-only config check after migration: Studio config row exists, game_enabled=true, maintenance_mode=false, emergency_stop=false, revision=10.
+- [ ] Do not treat this as a complete live bet/cashout/settlement verification. The currently deployed Studio Engine is still v6; the newer repository Engine source has not been deployed because its automatic pending-operation recovery can invoke Bridge operations for old unresolved test-account records. Preserve existing live state until a controlled, forward-only activation rule is in place.
