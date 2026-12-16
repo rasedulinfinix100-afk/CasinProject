@@ -5490,3 +5490,13 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Keep avatar selection and all existing profile shortcuts/actions intact. VIP3 and nickname edit are presentation-only placeholders for gradual future implementation.
 - [ ] Verify build/deployment and visually test the profile card on Android Chrome; confirm the balance loads and joined date matches the authenticated account.
 - [x] No Project 1 SQL, Wallet API, Edge Functions, Universal Gaming Bridge, or game logic was changed.
+
+
+## Profile Balance Removal and VIP Progress Bar — 2026-12-16
+
+- [x] Remove the wallet balance display, skeleton, and balance API request from the Profile Info Card; retain only the joined-date read from the authenticated session metadata.
+- [x] Replace the generic PLAYER / Coming soon level card with a VIP 3 → VIP 4 progress presentation and accessible progress bar.
+- [x] Keep the VIP progress value as a clearly documented temporary frontend placeholder (65%) until actual VIP points, thresholds and upgrade rules are defined; it is not a live calculated player score.
+- [x] Apply the supplied Global Aviator palette to the Profile Info and VIP progress cards: #080507, #171218, #24131A, #100D13, #FF1744, #FF2453, #FFD21C, and #BCB1B5.
+- [x] No wallet endpoint, SQL, Project 1 data, Bridge, authentication rules or game logic changed.
+- [ ] Verify GitHub Pages build and visually test Profile on Android Chrome.
