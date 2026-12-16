@@ -3,7 +3,6 @@ import {useEffect,useMemo,useRef,useState} from "react";
 import {useRouter} from "next/navigation";
 import {callLimboApi} from "./limboApi";
 import type {LimboBet} from "./limbo.types";
-import LimboHistoryStrip from "./LimboHistoryStrip";
 import LimboErrorBanner from "./LimboErrorBanner";
 import LimboBetControls from "./LimboBetControls";
 import LimboGameBottomBar from "./LimboGameBottomBar";
@@ -34,7 +33,6 @@ export default function LimboGame() {
   const [isFairnessOpen,setIsFairnessOpen]=useState(false);
   const [isBetHistoryOpen,setIsBetHistoryOpen]=useState(false);
   const [isBootstrapping,setIsBootstrapping]=useState(true);
-  const historyRef=useRef<HTMLDivElement>(null);
 
   const latestBet=bets.find(b=>b.status==="settled")??null;
   const fairnessBet=bets.find(b=>["pending_debit","accepted","settlement_pending"].includes(b.status))??latestBet;
@@ -58,7 +56,6 @@ export default function LimboGame() {
     return ()=>{active=false;};
   },[router]);
 
-  useEffect(()=>{if(historyRef.current)historyRef.current.scrollLeft=historyRef.current.scrollWidth;},[bets]);
 
   const handleTargetChange=(value:string)=>{
     const n=Number(value);
@@ -138,16 +135,16 @@ export default function LimboGame() {
     <main className="stake-main">
       <div className="limbo-game-container">
         <div className="limbo-main-area">
-          <div className="limbo-history-wrapper"><LimboHistoryStrip bets={settledBets} containerRef={historyRef}/></div>
           <LimboErrorBanner message={errorMsg}/>
-          <div className="limbo-display-area">
+          <section className="limbo-display-area" aria-label="Limbo game result">
+            <div className="limbo-result-caption">Game result will be displayed</div>
             <div className={`limbo-multiplier-text ${isRolling?"rolling":latestBet?.is_win===true?"win":latestBet?.is_win===false?"lose":""}`}>{displayMultiplier.toFixed(2)}x</div>
-          </div>
+          </section>
           <LimboBetControls betAmount={betAmount} setBetAmount={setBetAmount} targetMultiplier={targetMultiplier}
             onTargetChange={handleTargetChange} chance={chance} balance={balance} profit={profit}
             isRolling={isRolling} pending={Boolean(pendingRequestId)} playStage={playStage} onPlay={handlePlay}/>
           <LimboGameBottomBar onSettingsClick={()=>setIsSettingsOpen(true)} onStatsClick={()=>setIsGraphOpen(true)}
-            onFairnessClick={()=>setIsFairnessOpen(true)}/>
+            onFairnessClick={()=>setIsFairnessOpen(true)} onHistoryClick={()=>setIsBetHistoryOpen(true)}/>
           {isBootstrapping&&<div style={{color:"#a0aab2",textAlign:"center",fontSize:12,padding:8}}>Loading game data…</div>}
         </div>
       </div>
