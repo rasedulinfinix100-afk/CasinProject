@@ -84,10 +84,7 @@ export default function SiteHeader() {
               </span>
             ) : (
               <strong className="balance-value">
-                <svg className="balance-icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <circle cx="12" cy="12" r="9" />
-                  <path d="M14.8 8.5c-.6-.6-1.5-.9-2.7-.9-1.6 0-2.7.8-2.7 2s1 1.8 2.7 2.2 2.7 1 2.7 2.2-1.1 2.1-2.8 2.1c-1.2 0-2.2-.4-2.9-1.1M12 6.3v11.4" />
-                </svg>
+                <span className="balance-icon" aria-hidden="true">৳</span>
                 <span>৳{balance.toLocaleString('en-BD', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
               </strong>
             )}
