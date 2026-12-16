@@ -1,8 +1,6 @@
 "use client";
 import {useEffect,useMemo,useRef,useState} from "react";
 import {useRouter} from "next/navigation";
-import SiteHeader from "../../../../../components/SiteHeader";
-import SiteFooter from "../../../../../components/SiteFooter";
 import {callLimboApi} from "./limboApi";
 import type {LimboBet} from "./limbo.types";
 import LimboHistoryStrip from "./LimboHistoryStrip";
@@ -137,14 +135,19 @@ export default function LimboGame() {
   };
 
   return <div className="stake-app">
-    <SiteHeader/>
-    <main className="stake-main" style={{paddingBottom:80}}>
+    <main className="stake-main">
       <div className="limbo-game-container">
         <div className="limbo-main-area">
           <div className="limbo-history-wrapper"><LimboHistoryStrip bets={settledBets} containerRef={historyRef}/></div>
           <LimboErrorBanner message={errorMsg}/>
           <div className="limbo-display-area">
-            <div className={`limbo-multiplier-text ${isRolling?"rolling":latestBet?.is_win===true?"win":latestBet?.is_win===false?"lose":""}`}>{displayMultiplier.toFixed(2)}x</div>
+            <div className="limbo-result-panel">
+              <div className={`limbo-multiplier-text ${isRolling?"rolling":latestBet?.is_win===true?"win":latestBet?.is_win===false?"lose":""}`}>{displayMultiplier.toFixed(2)}x</div>
+              <div className="limbo-result-payout">
+                <span>৳</span>
+                <strong>{(Number(betAmount||0)*displayMultiplier).toLocaleString("en-BD",{minimumFractionDigits:2,maximumFractionDigits:2})}</strong>
+              </div>
+            </div>
           </div>
           <LimboBetControls betAmount={betAmount} setBetAmount={setBetAmount} targetMultiplier={targetMultiplier}
             onTargetChange={handleTargetChange} chance={chance} balance={balance} profit={profit}
@@ -155,7 +158,6 @@ export default function LimboGame() {
         </div>
       </div>
     </main>
-    <SiteFooter/>
     <LimboSettingsModal open={isSettingsOpen} instantBet={instantBet} soundEnabled={soundEnabled}
       setInstantBet={setInstantBet} setSoundEnabled={setSoundEnabled} onClose={()=>setIsSettingsOpen(false)}
       onHistory={()=>{setIsSettingsOpen(false);setIsBetHistoryOpen(true);}}/>
