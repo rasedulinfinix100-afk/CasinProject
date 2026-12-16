@@ -5551,3 +5551,14 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Respect reduced-motion preferences by disabling the orbit animation when requested by the device.
 - [x] No promo claim logic, API, validation, wallet, SQL, Bridge or game functions changed.
 - [ ] Verify the orbit path and visual alignment on Android Chrome after deployment.
+
+## Aviator Studio complete game-page UI refresh — 2026-12-16
+
+- [x] Back up the existing `AviatorStudioGame.tsx` and `aviator-studio.css` before the UI update under `backups/2026-12-16/aviator-studio-full-ui-before/`.
+- [x] Refresh the full Aviator Studio visual layer: header and balance, round/status strip, crash stage, multiplier and plane presentation, both betting cards, amount controls, quick amounts, Auto Bet/Auto Cash Out controls, statistics, menu and modal surfaces.
+- [x] Apply the Global Aviator red/black palette to the Studio interface while retaining the existing starry crash-stage visual.
+- [x] Add compact mobile sizing for short Android viewports, preserve the one-screen/no-scroll mobile layout, and add reduced-motion handling.
+- [x] Keep the existing React component and its UI structure unchanged; CSS-only visual update.
+- [x] Preserve Bet, Cancel/Refund, Cash Out/Credit retry, Auto Bet, server-side Auto Cash Out target, balance refresh, live stream, history and fairness request behavior.
+- [ ] Run GitHub Actions build and verify the deployed Aviator Studio page at narrow Android and desktop sizes; confirm no clipping/overlap and no unexpected scrolling.
+- **Scope:** `app/PlayGames/AviatorStudio/Components/aviator-studio.css` and this roadmap entry only, plus pre-change backups. No TypeScript behavior, API contract, Supabase SQL, Edge Function, Project 1 wallet/ledger, Universal Gaming Bridge, or game-engine logic changed.
