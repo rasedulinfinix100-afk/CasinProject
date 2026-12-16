@@ -5415,3 +5415,10 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Replace the dollar-style SVG glyph beside the header balance with the Bangladeshi Taka symbol (৳).
 - [x] Keep the formatted balance value, skeleton state, data fetching and refresh behavior unchanged.
 - [x] No Wallet API, SQL, Edge Function, Bridge or game logic changes.
+
+
+## Header Balance Number Primary Red — 2026-12-16
+
+- [x] Change the header balance amount from white to the existing site header primary red accent `#ff4768`.
+- [x] Keep the Taka symbol, balance skeleton, formatting, fetching and refresh behavior unchanged.
+- [x] No Wallet API, SQL, Edge Function, Bridge, authentication or game logic changes.
