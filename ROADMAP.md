@@ -6028,3 +6028,13 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Kept the same request UUID on retries, server-side idempotency, Bridge wallet debit/credit, and pending-operation recovery.
 - [x] No Project 1 wallet API/SQL, Universal Gaming Bridge, Supabase schema, or other game logic was changed. No extra logs or diagnostic queries were added.
 - [ ] Verify GitHub Pages build/deployment and measure real client-perceived response time with owner-driven manual tests. Network and wallet-service latency cannot be eliminated by frontend code.
+
+
+### Limbo — compact mobile layout and safe backend latency optimization (2026-12-17)
+- [x] Reduced the mobile starfield/result stage from a 470px minimum to a compact 230–300px responsive area (220px on short screens).
+- [x] Reduced mobile Bet button, notice, input rows, control gaps, tabs, tools bar, and Limbo topbar heights to fit more controls above the fold.
+- [x] Optimized only the new Project 2 `limbo-player-api`: parallelized independent game-registry and runtime-secret reads; parallelized session-token encryption and server-seed hashing; scheduled Bridge session close after successful settlement/cleanup using Supabase Edge Runtime background tasks.
+- [x] Preserved the critical order: bet reservation and server-seed commitment before Bridge debit; debit success before result persistence; win credit before final settlement response. Idempotency keys and pending recovery remain unchanged.
+- [x] No Project 1 Wallet API/SQL/functions, Universal Gaming Bridge, database schema/table, other games, or additional logs/queries were changed.
+- [ ] Verify function deployment/health, GitHub Pages build, and deployed browser layout.
+- [ ] Measure real authenticated bet latency and reconcile debit/result/credit with owner-run test rounds; do not claim 100% instant or financial correctness without these measurements.
