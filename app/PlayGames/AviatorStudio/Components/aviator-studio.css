@@ -1202,3 +1202,62 @@ body:has(.aviator-studio-page) .bottom-nav{
     background:#246d19!important;
   }
 }
+
+
+/* Fine sizing correction from the latest mobile reference screenshot. */
+@media(max-width:600px){
+  .aviator-studio-page .studio-bet-panel{
+    grid-template-rows:42px 20px 22px!important;
+    row-gap:3px!important;
+    height:100px!important;
+    min-height:100px!important;
+    max-height:100px!important;
+    padding:5px 11px!important;
+  }
+  .aviator-studio-page .studio-bet-top{
+    height:42px!important;
+    min-height:42px!important;
+  }
+  .aviator-studio-page .studio-amount-control{
+    height:42px!important;
+    min-height:42px!important;
+    border-radius:26px!important;
+  }
+  .aviator-studio-page .studio-amount-control button{
+    width:25px!important;
+    min-width:25px!important;
+    font-size:18px!important;
+  }
+  .aviator-studio-page .studio-amount-input{
+    width:calc(100% - 50px)!important;
+    height:100%!important;
+    min-height:0!important;
+    padding:0!important;
+    font-size:12px!important;
+    line-height:1!important;
+    text-align:center!important;
+  }
+  .aviator-studio-page .studio-bet-button{
+    height:42px!important;
+    min-height:42px!important;
+    max-height:42px!important;
+    border-radius:13px!important;
+    gap:1px!important;
+  }
+  .aviator-studio-page .studio-bet-button span{
+    font-size:11px!important;
+    line-height:1!important;
+  }
+  .aviator-studio-page .studio-bet-button strong{
+    font-size:15px!important;
+    line-height:1!important;
+  }
+  .aviator-studio-page .studio-stats span{
+    font-size:4px!important;
+    line-height:1!important;
+  }
+  .aviator-studio-page .studio-stats strong{
+    font-size:6.5px!important;
+    line-height:1!important;
+  }
+}
