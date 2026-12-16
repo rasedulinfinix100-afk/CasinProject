@@ -5777,3 +5777,17 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Original Aviator, Project 1 Wallet API/SQL/functions, and existing Universal Gaming Bridge implementation remain out of scope and unchanged.
 
 **Current status:** Engine v7 and Player API v10 deployment are recorded from prior reports, but Studio frontend is reported broken and root cause is not yet established. Do not mark Studio production-ready or claim live gameplay verification.
+
+
+### Live evidence from the owner's stuck-screen capture — 2026-12-17
+- [x] Reviewed the uploaded 6.35-second mobile screen recording: balance and prior multiplier history render, but the flight stage remains at `WAITING FOR THE NEXT ROUND` with no visible round progression.
+- [x] Read-only Project 2 deployment inventory confirms `aviator-studio-engine` ACTIVE v7 and `aviator-studio-player-api` ACTIVE v10.
+- [x] Read-only Project 2 function-edge logs show successful HTTP 200 SSE responses for both Engine and Player API, with `text/event-stream; charset=utf-8`.
+- [x] The sampled Engine SSE request completed after approximately 713 ms and the corresponding Player API SSE request after approximately 906 ms; repeated short-lived stream requests/reconnects are present. This is consistent with the frontend remaining on the waiting screen.
+- [x] The same log sample contains successful Player API JSON requests; balance loading is therefore not the failing UI path.
+- [ ] Determine why the SSE HTTP requests close after roughly one engine interval instead of remaining open; inspect runtime termination/cancellation and client reader lifecycle with minimal targeted evidence.
+- [ ] Verify whether the Engine stream emits a valid first frame before closure and whether that frame contains a current active round or a structured error.
+- [ ] Do not change Engine, Player API, database, Bridge, wallet, or game logic until the stream termination cause is isolated and the owner approves the specific correction.
+- [x] This diagnostic step was read-only; no Supabase function, SQL, bet, balance, Bridge operation, or deployment was changed.
+
+**Updated diagnosis:** deployed versions are confirmed, but the live SSE connections are short-lived (about 0.7–0.9 seconds in the sampled logs). The precise close trigger is not yet confirmed. Keep all live gameplay and financial E2E gates open.
