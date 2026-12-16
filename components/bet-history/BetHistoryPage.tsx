@@ -3,8 +3,8 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { useAccountState } from '../../../../../lib/useAccountState';
-import { fetchBetHistory, type BetHistoryGame, type BetHistoryRecord } from '../../../../../lib/betHistory';
+import { useAccountState } from '../../lib/useAccountState';
+import { fetchBetHistory, type BetHistoryGame, type BetHistoryRecord } from '../../lib/betHistory';
 import './BetHistoryPage.css';
 
 const filters: { key: BetHistoryGame; label: string }[] = [
