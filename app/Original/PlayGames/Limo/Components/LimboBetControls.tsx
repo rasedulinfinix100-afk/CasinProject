@@ -3,12 +3,11 @@ type Props = {
   betAmount: string; setBetAmount: (value: string) => void;
   targetMultiplier: number; onTargetChange: (value: string) => void;
   chance: number; balance: number; profit: number;
-  isRolling: boolean; pending: boolean; errorMsg: string; onPlay: () => void;
+  isRolling: boolean; pending: boolean; onPlay: () => void;
 };
 export default function LimboBetControls(p: Props) {
   const locked = p.isRolling || p.pending;
   return <>
-    {p.errorMsg && <div style={{background:"rgba(255,77,77,0.1)",color:"#ff4d4d",padding:"10px",borderRadius:"6px",marginBottom:"15px",fontSize:"13px",textAlign:"center"}}>{p.errorMsg}</div>}
     <div className="limbo-inputs-grid">
       <div className="limbo-input-group"><label>Target Multiplier</label>
         <div className={`limbo-input-wrapper ${locked ? "disabled" : ""}`}>

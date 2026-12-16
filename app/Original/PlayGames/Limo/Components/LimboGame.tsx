@@ -6,6 +6,7 @@ import SiteFooter from "../../../../../components/SiteFooter";
 import {callLimboApi} from "./limboApi";
 import type {LimboBet} from "./limbo.types";
 import LimboHistoryStrip from "./LimboHistoryStrip";
+import LimboErrorBanner from "./LimboErrorBanner";
 import LimboBetControls from "./LimboBetControls";
 import LimboGameBottomBar from "./LimboGameBottomBar";
 import LimboSettingsModal from "./LimboSettingsModal";
@@ -118,12 +119,13 @@ export default function LimboGame() {
       <div className="limbo-game-container">
         <div className="limbo-main-area">
           <div className="limbo-history-wrapper"><LimboHistoryStrip bets={settledBets} containerRef={historyRef}/></div>
+          <LimboErrorBanner message={errorMsg}/>
           <div className="limbo-display-area">
             <div className={`limbo-multiplier-text ${isRolling?"rolling":latestBet?.is_win===true?"win":latestBet?.is_win===false?"lose":""}`}>{displayMultiplier.toFixed(2)}x</div>
           </div>
           <LimboBetControls betAmount={betAmount} setBetAmount={setBetAmount} targetMultiplier={targetMultiplier}
             onTargetChange={handleTargetChange} chance={chance} balance={balance} profit={profit}
-            isRolling={isRolling} pending={Boolean(pendingRequestId)} errorMsg={errorMsg} onPlay={handlePlay}/>
+            isRolling={isRolling} pending={Boolean(pendingRequestId)} onPlay={handlePlay}/>
           <LimboGameBottomBar onSettingsClick={()=>setIsSettingsOpen(true)} onStatsClick={()=>setIsGraphOpen(true)}
             onFairnessClick={()=>setIsFairnessOpen(true)} onHistoryClick={()=>setIsBetHistoryOpen(true)}/>
           {isBootstrapping&&<div style={{color:"#a0aab2",textAlign:"center",fontSize:12,padding:8}}>Loading game data…</div>}
