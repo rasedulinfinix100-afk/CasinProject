@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { supabase } from '../../lib/supabase';
 import { useAccountState } from '../../lib/useAccountState';
 import { useLanguage } from '../LanguageProvider';
 import './PlayerCard.css';
@@ -21,14 +20,12 @@ export default function PlayerCard() {
   const [selectedAvatar, setSelectedAvatar] = useState<string | null>(null);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [joinedAt, setJoinedAt] = useState<string | null>(null);
-  const [balance, setBalance] = useState<number | null>(null);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     if (!account.userId) {
       setSelectedAvatar(null);
       setJoinedAt(null);
-      setBalance(null);
       return;
     }
     try {
@@ -38,25 +35,16 @@ export default function PlayerCard() {
       setSelectedAvatar(null);
     }
 
-    let active = true;
     setJoinedAt(null);
-    setBalance(null);
+    // Account creation timestamp is already part of the authenticated session metadata.
+    // No wallet/balance API is called from the profile card.
     void (async () => {
-      const [{ data: sessionResult }, { data: walletData, error: walletError }] = await Promise.all([
-        supabase.auth.getSession(),
-        supabase.functions.invoke('withdrawal-api', { body: { action: 'history' } }),
-      ]);
-      if (!active) return;
-      const session = sessionResult.session;
-      if (session?.user.id === account.userId) {
-        setJoinedAt(session.user.created_at ?? null);
-      }
-      if (!walletError && walletData && Number.isFinite(Number(walletData.balance))) {
-        setBalance(Number(walletData.balance));
+      const { data } = await import('../../lib/supabase').then(({ supabase }) => supabase.auth.getSession());
+      if (data.session?.user.id === account.userId) {
+        setJoinedAt(data.session.user.created_at ?? null);
       }
     })();
 
-    return () => { active = false; };
   }, [account.userId]);
 
   useEffect(() => {
@@ -139,13 +127,7 @@ export default function PlayerCard() {
           </div>
         </div>
 
-        <div className="player-card-balance" aria-label={t('Wallet balance')}>
-          {balance === null ? (
-            <span className="player-balance-skeleton" role="status" aria-label={t('Loading balance')}><i/><i/><i/></span>
-          ) : (
-            <strong>৳ {balance.toLocaleString('en-BD', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong>
-          )}
-        </div>
+
       </section>
 
       {pickerOpen && (
