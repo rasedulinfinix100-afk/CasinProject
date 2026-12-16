@@ -24,7 +24,7 @@ type Modal = "rules" | "limits" | "bets" | "free" | "fairness" | null;
 const quickAmounts = [200, 500, 1000, 2000];
 const initialSlots: Slot[] = [
   { amount: 150, autoplay: false, autoCashout: false, target: 5, autoRoundsPlayed: 0 },
-  { amount: 150, autoplay: false, autoCashout: false, target: 2, autoRoundsPlayed: 0 },
+  { amount: 150, autoplay: false, autoCashout: false, target: 5, autoRoundsPlayed: 0 },
 ];
 const activeStatuses = new Set(["pending_debit", "accepted", "cancel_pending", "settlement_pending"]);
 const money = (value: number | null | undefined) =>
