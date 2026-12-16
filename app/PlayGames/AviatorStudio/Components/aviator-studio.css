@@ -924,3 +924,77 @@ body:has(.aviator-studio-page) .bottom-nav{
   .aviator-studio-page .studio-multiplier-history{flex:0 0 26px;height:26px;gap:clamp(12px,3.5vw,22px);padding:0 12px}
   .aviator-studio-page .studio-round-history-item{font-size:11px}
 }
+
+
+/* Transparent Aviator-style top area — Aviator Studio visual-only refinement. */
+.aviator-studio-page{
+  background-color:#00101b!important;
+  background-image:
+    radial-gradient(circle at 8% 12%,rgba(221,239,255,.42) 0 1px,transparent 1.6px),
+    radial-gradient(circle at 21% 28%,rgba(221,239,255,.30) 0 .8px,transparent 1.5px),
+    radial-gradient(circle at 37% 9%,rgba(221,239,255,.34) 0 1px,transparent 1.6px),
+    radial-gradient(circle at 53% 23%,rgba(221,239,255,.28) 0 .8px,transparent 1.5px),
+    radial-gradient(circle at 72% 13%,rgba(221,239,255,.32) 0 1px,transparent 1.6px),
+    radial-gradient(circle at 91% 31%,rgba(221,239,255,.30) 0 .8px,transparent 1.5px),
+    radial-gradient(ellipse at 50% 20%,#082238 0%,#031421 58%,#00101b 100%)!important;
+}
+.aviator-studio-page .studio-header{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  position:relative;
+  z-index:4;
+}
+.aviator-studio-page .studio-logo{
+  color:#ff5148;
+  text-shadow:0 2px 14px rgba(255,48,43,.22);
+}
+.aviator-studio-page .studio-logo span{color:#f4cf36}
+.aviator-studio-page .studio-balance{
+  color:#dce8ef;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+.aviator-studio-page .studio-menu-button{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+.aviator-studio-page .studio-multiplier-history{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  position:relative;
+  z-index:3;
+}
+.aviator-studio-page .studio-history-strip{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  position:relative;
+  z-index:3;
+}
+.aviator-studio-page .studio-stage{
+  background-color:transparent!important;
+  background-image:none!important;
+}
+.aviator-studio-page .studio-stars{opacity:.62}
+@media(max-width:600px){
+  .aviator-studio-page .studio-header{
+    min-height:56px!important;height:56px!important;
+    padding:0 16px!important;
+  }
+  .aviator-studio-page .studio-logo{font-size:27px!important}
+  .aviator-studio-page .studio-logo span{font-size:12px!important}
+  .aviator-studio-page .studio-balance{font-size:13px!important}
+  .aviator-studio-page .studio-menu-button{font-size:25px!important}
+  .aviator-studio-page .studio-multiplier-history{
+    flex-basis:30px!important;height:30px!important;
+    padding:0 16px!important;gap:clamp(13px,3.5vw,22px)!important;
+  }
+  .aviator-studio-page .studio-history-strip{
+    min-height:27px!important;height:27px!important;
+    padding:0 14px!important;
+  }
+}
