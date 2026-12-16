@@ -5603,3 +5603,13 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - Expanded the Studio-only curve container to the stage's lower-left edge so the trail visibly originates at the game area's bottom-left corner.
 - No game rules, multiplier calculation, bet/cancel/cashout/refund/settlement behavior, database schema, Supabase functions, Project 1 wallet, Universal Gaming Bridge, or existing Aviator game were changed.
 - Verification required: confirm the GitHub Pages build succeeds and visually check a live round on a mobile device; the source changes alone do not confirm deployment or device rendering.
+
+
+## Aviator Studio Red Flight-Area Visibility Fix — 2026-12-16
+
+- Backed up the Studio game component, stylesheet, and roadmap before editing under `backups/2026-12-16/aviator-studio-red-fill-sync-before/`.
+- Changed the red area below the flight curve from a low-opacity fade-in to an SVG clip reveal tied to the same `flightProgress` value as the red trail.
+- The red fill now reveals horizontally from the lower-left origin in sync with the curved stroke, so the filled area is visible from the beginning of the round rather than remaining nearly transparent during the first seconds.
+- Kept the fill opacity constant and scoped the styling to Aviator Studio.
+- No game logic, multiplier formula, bet/cashout/refund/settlement behavior, database schema, Supabase functions, Project 1 wallet, Universal Gaming Bridge, or existing Aviator game was changed.
+- Deployment and visual device verification remain subject to the GitHub Pages workflow and a live round check.
