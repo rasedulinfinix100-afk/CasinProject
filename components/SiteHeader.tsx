@@ -78,7 +78,6 @@ export default function SiteHeader() {
       <div className="header-right">
         {!account.loading && account.userId ? (
           <div className="header-balance" aria-label="Account balance">
-            <span className="balance-label">{t('BALANCE')}</span>
             {balanceLoading || balance === null ? (
               <span className="balance-skeleton" role="status" aria-label="Loading balance">
                 <i /><i /><i />
