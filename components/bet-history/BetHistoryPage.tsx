@@ -28,6 +28,8 @@ export default function BetHistoryPage() {
   const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState('');
   const requestVersion = useRef(0);
+  const cache = useRef(new Map<BetHistoryGame, { bets: BetHistoryRecord[]; cursor: string | null; hasMore: boolean; loaded: boolean }>());
+  const cacheUser = useRef<string | null>(null);
 
   useEffect(() => {
     if (!account.loading && !account.userId) router.replace('/User/Account/login/');
@@ -40,9 +42,11 @@ export default function BetHistoryPage() {
     try {
       const result = await fetchBetHistory(selectedGame, nextCursor);
       if (version !== requestVersion.current) return;
-      setBets(current => reset ? result.bets : [...current, ...result.bets]);
+      const nextBets = reset ? result.bets : [...(cache.current.get(selectedGame)?.bets || []), ...result.bets];
+      setBets(nextBets);
       setCursor(result.next_cursor);
       setHasMore(result.has_more);
+      cache.current.set(selectedGame, { bets: nextBets, cursor: result.next_cursor, hasMore: result.has_more, loaded: true });
     } catch (e) {
       if (version === requestVersion.current) setError(e instanceof Error ? e.message : 'Bet history could not be loaded.');
     } finally {
@@ -51,7 +55,23 @@ export default function BetHistoryPage() {
   }, []);
 
   useEffect(() => {
-    if (!account.loading && account.userId) void load(game, null, true);
+    if (account.loading || !account.userId) return;
+    if (cacheUser.current !== account.userId) {
+      cache.current.clear();
+      cacheUser.current = account.userId;
+    }
+    const saved = cache.current.get(game);
+    if (saved?.loaded) {
+      requestVersion.current += 1;
+      setBets(saved.bets);
+      setCursor(saved.cursor);
+      setHasMore(saved.hasMore);
+      setError('');
+      setLoading(false);
+      setLoadingMore(false);
+      return;
+    }
+    void load(game, null, true);
   }, [account.loading, account.userId, game, load]);
 
   const loadMore = () => {
