@@ -36,26 +36,23 @@ jobs:
       - name: Setup Deno
         uses: denoland/setup-deno@v2
       - name: Verify Aviator Studio fairness vectors
-        shell: bash
         run: |
-          set -euo pipefail
-          cat > /tmp/aviator-studio-fairness-core.test.ts <<'EOF'
-          import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
-          import { boundedMultiplier } from "file://${Deno.cwd()}/supabase/functions/_shared/aviator-studio-fairness-core.ts";
-
-          Deno.test("bounded v1 deterministic vectors", async () => {
-            assertEquals(await boundedMultiplier("seed-test-0001", "00000000-0000-4000-8000-000000000001", "client-A", 7, 1.0, 1000.0), 496.6);
-            assertEquals(await boundedMultiplier("seed-test-0002", "00000000-0000-4000-8000-000000000002", "client-B", 0, 10.0, 20.0), 16.19);
-            assertEquals(await boundedMultiplier("seed-test-0003", "00000000-0000-4000-8000-000000000003", "client-C", 99, 5.55, 5.55), 5.55);
-          });
-
-          Deno.test("bounded v1 rejects inverted bounds", async () => {
+          deno eval '
+            import { boundedMultiplier } from "./supabase/functions/_shared/aviator-studio-fairness-core.ts";
+            const vectors = [
+              ["seed-test-0001", "00000000-0000-4000-8000-000000000001", "client-A", 7, 1.0, 1000.0, 496.6],
+              ["seed-test-0002", "00000000-0000-4000-8000-000000000002", "client-B", 0, 10.0, 20.0, 16.19],
+              ["seed-test-0003", "00000000-0000-4000-8000-000000000003", "client-C", 99, 5.55, 5.55, 5.55]
+            ];
+            for (const [seed, round, client, nonce, min, max, expected] of vectors) {
+              const actual = await boundedMultiplier(seed, round, client, nonce, min, max);
+              if (actual !== expected) throw new Error("Fairness vector mismatch: " + actual + " != " + expected);
+            }
             let rejected = false;
             try { await boundedMultiplier("seed", "round", "client", 0, 20, 10); } catch { rejected = true; }
-            assertEquals(rejected, true);
-          });
-          EOF
-          deno test --allow-read /tmp/aviator-studio-fairness-core.test.ts
+            if (!rejected) throw new Error("Inverted bounds were not rejected");
+            console.log("Aviator Studio bounded-v1 vectors passed");
+          '
       - name: Install dependencies
         run: npm install
       - name: Build Next.js static export
