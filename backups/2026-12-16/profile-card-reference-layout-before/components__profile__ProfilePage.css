@@ -1,0 +1,284 @@
+.profile-page{min-height:100svh;background:#070B14;color:#EDF2F7;padding-bottom:calc(82px + env(safe-area-inset-bottom))}.profile-content{width:min(100%,680px);margin:0 auto;padding:14px 14px 24px;display:flex;flex-direction:column;gap:12px}@media(min-width:700px){.profile-content{padding:22px 24px 32px;gap:16px}}
+
+.profile-loading{min-height:calc(100svh - 62px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding:24px;text-align:center;color:#9AA9BA}
+.profile-loading__spinner{animation-delay:.16s;width:34px;height:34px;border:3px solid rgba(90,186,216,.18);border-top-color:#5ABAD8;border-right-color:#267E9E;border-radius:50%;animation:profile-loading-spin .85s linear infinite;filter:drop-shadow(0 0 7px rgba(90,186,216,.22))}
+.profile-loading__text{animation:profile-loading-appear .18s ease .16s both;font-size:13px;font-weight:600;letter-spacing:.02em;color:#CBD5E1}
+@keyframes profile-loading-spin{to{transform:rotate(360deg)}}
+@keyframes profile-loading-appear{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.profile-loading__spinner{animation-duration:2.4s;animation-delay:0s}.profile-loading__text{animation:none;opacity:1}}
+
+/* Midnight Royale — Player Profile page, Dark Mode only. */
+html[data-theme="dark"][data-theme-scope="player"] .profile-page{background:#080D18;color:#F5F7FC}
+html[data-theme="dark"][data-theme-scope="player"] .profile-loading{color:#AAB5C7}
+html[data-theme="dark"][data-theme-scope="player"] .profile-loading__spinner{border-color:#29364B;border-top-color:#3563EB;border-right-color:#64748B;filter:none}
+html[data-theme="dark"][data-theme-scope="player"] .profile-loading__text{color:#F5F7FC}
+
+
+/* Profile — final semantic palette cascade correction (2026-12-10).
+   Centralized high-specificity Player Dark rules defeat legacy global !important
+   colors while leaving Player Light Mode and Admin theme untouched. */
+html[data-theme="dark"][data-theme-scope="player"] .profile-page{
+  background:#080D18 !important;color:#F5F7FC !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-content{
+  color:#F5F7FC !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .profile-topbar{
+  background:rgba(8,13,24,.97) !important;border-bottom:1px solid #29364B !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .profile-topbar h1,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .profile-back{
+  color:#F5F7FC !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .player-identity strong,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .level-heading strong,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .wallet-overview>strong,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .settings-row-title,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .display-mode-setting-copy strong,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .logout-dialog h2,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .password-dialog h2{
+  color:#F5F7FC !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .player-identity span,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .level-heading span,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .level-progress-label,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .display-mode-setting-copy small,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .settings-row-detail,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .logout-dialog>p,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .password-dialog>p,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .profile-loading{
+  color:#AAB5C7 !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .player-avatar,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .level-card,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .wallet-actions,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .account-shortcuts,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .profile-settings .settings-group,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .logout-dialog{
+  background:#151F31 !important;border-color:#29364B !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .player-avatar svg,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .wallet-icon,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .shortcut-icon,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .settings-row-icon,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .settings-row-chevron,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .display-mode-setting-icon{
+  color:#F5F7FC !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .wallet-icon,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .display-mode-setting-icon{
+  background:#151F31 !important;border:1px solid #29364B !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .level-track{
+  background:#080D18 !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .level-track span{
+  background:#3563EB !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .wallet-action-primary,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .logout-confirm,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .password-save{
+  background:#3563EB !important;border-color:#3563EB !important;color:#F5F7FC !important;box-shadow:none !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .wallet-action-secondary,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .logout-cancel{
+  background:#151F31 !important;border:1px solid #29364B !important;color:#F5F7FC !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .settings-row{
+  color:#F5F7FC !important;border-bottom-color:#29364B !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .settings-row:disabled .settings-row-detail{
+  color:#AAB5C7 !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .display-mode-options,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .password-dialog-input{
+  background:#080D18 !important;border-color:#29364B !important;color:#F5F7FC !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .display-mode-options button{
+  color:#AAB5C7 !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .display-mode-options button.active{
+  background:#151F31 !important;border:1px solid #64748B !important;color:#F5F7FC !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .password-field-label{
+  color:#F5F7FC !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .password-dialog-input::placeholder{
+  color:#AAB5C7 !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page :is(
+  .profile-back,.player-card-link,.wallet-action,.account-shortcut,
+  .settings-row,.logout-cancel,.logout-confirm,.password-save,
+  .display-mode-options button,.password-dialog-input
+):focus-visible{
+  outline:2px solid #64748B !important;outline-offset:2px !important;
+}
+
+/* Compact Player Profile mobile inset — match Deposit/Withdrawal content padding exactly. */
+.profile-page .profile-content{padding:9px 8px 14px}
+@media(min-width:700px){.profile-page .profile-content{padding:22px 24px 32px}}
+
+
+/* RRGD888 Casino Red/Black Profile theme — visual-only override. */
+html[data-theme="dark"][data-theme-scope="player"] .profile-page{
+  background:radial-gradient(ellipse at 50% 0%,rgba(117,8,28,.22),transparent 42%),#080609 !important;
+  color:#FFF4F5 !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .profile-topbar{
+  background:linear-gradient(180deg,rgba(22,5,10,.98),rgba(9,7,11,.97)) !important;
+  border-bottom:1px solid rgba(255,48,78,.48) !important;
+  box-shadow:0 5px 18px rgba(225,0,43,.12);
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .profile-topbar h1,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .profile-back,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .player-identity strong,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .level-heading strong,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .wallet-overview>strong,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .settings-row-title,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .logout-dialog h2,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .password-dialog h2{
+  color:#FFF4F5 !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .player-identity span,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .level-heading span,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .level-progress-label,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .settings-row-detail,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .logout-dialog>p,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .profile-loading{
+  color:#C6B8BE !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page :is(
+  .player-avatar,.level-card,.wallet-actions,.account-shortcuts,
+  .profile-settings .settings-group,.logout-dialog
+){
+  background:linear-gradient(145deg,#1B1017,#100B10 72%) !important;
+  border:1px solid rgba(255,55,86,.34) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.035),0 7px 20px rgba(0,0,0,.24);
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .player-avatar{
+  background:radial-gradient(circle at 35% 25%,#682033,#1A0D14 72%) !important;
+  border:2px solid #D8A83F !important;
+  box-shadow:0 0 14px rgba(235,30,65,.22);
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .player-avatar svg,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .wallet-icon,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .shortcut-icon,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .settings-row-icon,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .settings-row-chevron,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .display-mode-setting-icon{
+  color:#F4C75E !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .wallet-icon,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .display-mode-setting-icon{
+  background:rgba(216,168,63,.12) !important;border:1px solid rgba(216,168,63,.32) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .level-track{background:#080609 !important}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .level-track span{
+  background:linear-gradient(90deg,#E51B45,#FF6A55) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .wallet-action-primary,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .logout-confirm,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .password-save{
+  background:linear-gradient(100deg,#F21D49,#B90032) !important;
+  border:1px solid rgba(255,120,143,.45) !important;color:#FFF !important;
+  box-shadow:0 4px 14px rgba(220,0,48,.24) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .wallet-action-secondary,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .logout-cancel{
+  background:linear-gradient(145deg,#25141C,#130D12) !important;
+  border:1px solid rgba(255,55,86,.35) !important;color:#FFF4F5 !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .settings-row{
+  color:#FFF4F5 !important;border-bottom-color:rgba(255,55,86,.18) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .settings-row-danger .settings-row-title,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .settings-row-danger .settings-row-icon{
+  color:#FF647F !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .display-mode-options,
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .password-dialog-input{
+  background:#0B080B !important;border-color:rgba(255,55,86,.32) !important;color:#FFF4F5 !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .display-mode-options button.active{
+  background:linear-gradient(100deg,#E51B45,#A90030) !important;border-color:#F45A78 !important;color:#FFF !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .profile-loading__spinner{
+  border-color:rgba(255,55,86,.18) !important;border-top-color:#FF315B !important;border-right-color:#D8A83F !important;
+  filter:drop-shadow(0 0 8px rgba(255,35,75,.28)) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page :is(
+  .profile-back,.player-card-link,.wallet-action,.account-shortcut,.settings-row,
+  .logout-cancel,.logout-confirm,.password-save,.display-mode-options button,.password-dialog-input
+):focus-visible{outline:2px solid #F4C75E !important;outline-offset:2px !important}
+
+
+/* Keep the shortcut list wrapper invisible; only each individual rounded card has a border. */
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .profile-content > .account-shortcuts{
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  padding:0!important;
+  margin:0!important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .profile-page .profile-content > .account-shortcuts > .account-shortcut{
+  border:1px solid rgba(255,55,86,.34)!important;
+  border-radius:16px!important;
+}
+
+
+/* Profile info + VIP progress: enforce the supplied Global Aviator palette. */
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page{
+  background:#080507 !important;
+  color:#FFFFFF !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .player-card--premium{
+  background:radial-gradient(circle at 92% 12%,rgba(255,23,68,.10),transparent 35%),#171218 !important;
+  border:1px solid rgba(255,35,70,.38) !important;
+  color:#FFFFFF !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .player-card--premium .player-avatar{
+  background:#24131A !important;
+  border:3px solid #FFFFFF !important;
+  box-shadow:0 0 0 1px rgba(255,35,70,.38),0 0 14px rgba(255,23,68,.16) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .player-card--premium .player-vip-badge{
+  background:linear-gradient(180deg,#FFD21C,#B77B00) !important;
+  border:1px solid #FFD21C !important;
+  color:#190B00 !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .player-game-id-row>strong,
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .player-game-id-row button,
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .player-nickname-row strong,
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .player-joined-row strong{
+  color:#FFFFFF !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .player-nickname-row,
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .player-joined-row{
+  color:#BCB1B5 !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .level-card{
+  background:linear-gradient(145deg,#24131A,#100D13) !important;
+  border:1px solid rgba(255,35,70,.38) !important;
+  color:#FFFFFF !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .level-heading strong{
+  color:#FFFFFF !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .level-heading>span,
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .level-progress-meta>span,
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .level-progress-label{
+  color:#BCB1B5 !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .level-progress-meta strong{
+  color:#FFD21C !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .level-track{
+  background:#080507 !important;
+  border:1px solid rgba(255,35,70,.22) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .level-track span{
+  background:linear-gradient(90deg,#FF1744,#FF6B45,#FFD21C) !important;
+  box-shadow:0 0 10px rgba(255,23,68,.35) !important;
+}
