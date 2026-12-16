@@ -110,13 +110,13 @@ export default function AppDownloadModal() {
         }
         .rrgd-app-modal-sheet{
           position:relative;box-sizing:border-box;width:100%;max-width:620px;max-height:88dvh;overflow:auto;
-          padding:30px 18px max(22px,env(safe-area-inset-bottom));border-radius:28px 28px 0 0;
+          padding:54px 18px max(22px,env(safe-area-inset-bottom));border-radius:28px 28px 0 0;
           background:linear-gradient(180deg,#170B11 0%,#080609 100%);border:1px solid rgba(255,49,91,.34);
           border-bottom:0;color:#FFF4F5;box-shadow:0 -12px 50px rgba(0,0,0,.42);
           animation:rrgdModalSlide .28s cubic-bezier(.2,.8,.2,1);
         }
         .rrgd-app-modal-close{
-          position:absolute;right:12px;top:-54px;width:42px;height:42px;border:2px solid #fff;border-radius:50%;
+          position:absolute;right:12px;top:9px;width:42px;height:42px;border:2px solid #fff;border-radius:50%;
           display:grid;place-items:center;background:rgba(0,0,0,.35);color:#fff;cursor:pointer;
         }
         .rrgd-app-modal-close svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
@@ -154,7 +154,7 @@ export default function AppDownloadModal() {
         .rrgd-app-modal-safe-note span{width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:#FF315B;color:white;font-weight:900}
         @keyframes rrgdModalFade{from{opacity:0}to{opacity:1}}
         @keyframes rrgdModalSlide{from{transform:translateY(100%)}to{transform:translateY(0)}}
-        @media(min-width:700px){.rrgd-app-modal-sheet{margin-bottom:24px;border-radius:24px;border-bottom:1px solid rgba(255,49,91,.34)}.rrgd-app-modal-close{top:-54px}}
+        @media(min-width:700px){.rrgd-app-modal-sheet{margin-bottom:24px;border-radius:24px;border-bottom:1px solid rgba(255,49,91,.34)}}
         @media(max-width:360px){.rrgd-app-modal-sheet{padding-left:13px;padding-right:13px}.rrgd-app-modal-brand h2{font-size:20px}.rrgd-app-modal-brand img{width:88px}}
         @media(prefers-reduced-motion:reduce){.rrgd-app-modal-backdrop,.rrgd-app-modal-sheet{animation:none}}
       `}</style>
