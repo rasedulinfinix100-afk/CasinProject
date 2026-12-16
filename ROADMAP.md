@@ -5982,3 +5982,16 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Changes committed directly to main: LimboGame.tsx commit cbd65f94e5d103105d44f15ec6040af4b842a9a8; limbo.css commit b7d9d693d70fda80b90d37f7d2b91f8861ecad64.
 - [ ] Verify the new GitHub Pages workflow build and deployed artifact before calling the visual update live.
 - [x] No gameplay settlement logic, wallet APIs, database, Bridge, existing game components, or global header/footer components were changed.
+
+## Aviator Studio — restore authoritative round polling for frontend recovery (2026-12-17)
+- [x] Owner explicitly approved fixing the case where the backend is active but the frontend remains waiting and Bet controls stay disabled.
+- [x] Replaced the fragile long-lived nested SSE dependency in `AviatorStudioGame.tsx` with serialized, non-overlapping calls to the existing authenticated Player API `state` action every 1 second. The Player API's existing state action invokes the existing lease-protected Engine tick before returning authoritative round/config/player-bet state.
+- [x] Kept the 15-second balance refresh and round-history refresh behavior.
+- [x] Preserved existing Bet, Cancel/Refund, Cash Out, Auto Bet, balance, and settlement request handlers; no financial request payload or wallet behavior was changed.
+- [x] No Edge Function source/deployment, SQL/schema/table, Bridge, Project 1, Wallet API, Original Aviator, or Studio financial backend was changed.
+- [ ] Verify GitHub Pages build/deployment for commit `30cfba45efe7c8fc81dfcf6375e79481bde2f5e7`.
+- [ ] Verify in the deployed browser that rounds advance through betting/running/crashed/settled and Bet becomes enabled only during authoritative `BETTING_OPEN`.
+- [ ] Perform owner-driven controlled bet testing and reconcile debit/refund/cashout/settlement; no live financial transaction was initiated during this code change.
+- [ ] Measure Player API/Engine request and database query volume after deployment; the serialized poll prevents overlapping state calls but still requests state approximately once per second while the game page is open.
+
+**Status:** Frontend recovery change committed to `main`; production build and live browser behavior remain unverified.
