@@ -5408,3 +5408,10 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Remove the visible BALANCE text label from the header balance pill.
 - [x] Keep the currency icon, skeleton loading indicator, formatted numeric balance, balance fetching and refresh behavior unchanged.
 - [x] No Wallet API, Supabase, authentication, Bridge or game logic changes.
+
+
+## Header Currency Icon — Taka Symbol — 2026-12-16
+
+- [x] Replace the dollar-style SVG glyph beside the header balance with the Bangladeshi Taka symbol (৳).
+- [x] Keep the formatted balance value, skeleton state, data fetching and refresh behavior unchanged.
+- [x] No Wallet API, SQL, Edge Function, Bridge or game logic changes.
