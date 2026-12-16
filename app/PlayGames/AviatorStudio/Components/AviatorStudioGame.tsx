@@ -41,6 +41,7 @@ export default function AviatorStudioGame() {
   const [myBets, setMyBets] = useState<Bet[]>([]);
   const [history, setHistory] = useState<Bet[]>([]);
   const [roundHistory, setRoundHistory] = useState<RoundHistoryItem[]>([]);
+  const [betFeedTab, setBetFeedTab] = useState<"all" | "mine" | "top">("all");
   const [menu, setMenu] = useState(false);
   const [modal, setModal] = useState<Modal>(null);
   const [darkMode, setDarkMode] = useState(true);
@@ -439,6 +440,11 @@ export default function AviatorStudioGame() {
         </article>;
       })}
     </section>
+    <nav className="studio-bet-feed-tabs" aria-label="Bet activity">
+      <button type="button" className={betFeedTab === "all" ? "active" : ""} aria-pressed={betFeedTab === "all"} onClick={() => setBetFeedTab("all")}>All Bets</button>
+      <button type="button" className={betFeedTab === "mine" ? "active" : ""} aria-pressed={betFeedTab === "mine"} onClick={() => setBetFeedTab("mine")}>My Bets</button>
+      <button type="button" className={betFeedTab === "top" ? "active" : ""} aria-pressed={betFeedTab === "top"} onClick={() => setBetFeedTab("top")}>Top Wins</button>
+    </nav>
     <section className="studio-stats">
       <div><span>MY ACTIVE BETS</span><strong>{myBets.filter(bet => activeStatuses.has(bet.status)).length}</strong></div>
       <div><span>MY ROUND WIN BDT</span><strong>{money(myBets.filter(bet => bet.status === "cashed_out").reduce((sum, bet) => sum + Number(bet.payout_bdt ?? 0), 0))}</strong></div>
