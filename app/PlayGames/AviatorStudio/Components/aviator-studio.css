@@ -1658,3 +1658,15 @@ body:has(.aviator-studio-page) .bottom-nav{
   .aviator-studio-page .studio-autocashout-keypad button{height:39px;min-height:39px}
   .aviator-studio-page .studio-autocashout-value{min-height:42px;font-size:25px}
 }
+
+.aviator-studio-page .studio-autocashout-disable{
+  display:block;
+  width:100%;
+  min-height:30px;
+  margin-top:8px;
+  border:0;
+  background:transparent;
+  color:#ff7777;
+  font-size:11px;
+  font-weight:700;
+}
