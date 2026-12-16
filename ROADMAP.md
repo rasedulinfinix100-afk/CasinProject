@@ -5582,3 +5582,14 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Remove the separate solid backgrounds, borders and shadows from the multiplier and round-status rows; preserve their existing data and rendering.
 - [x] Keep the change limited to Aviator Studio component ordering and CSS presentation. No bet, cancel/refund, cashout, auto-bet, settlement, fairness, API, SQL, Project 1 wallet/ledger, Universal Gaming Bridge or existing Aviator logic changed.
 - [ ] Verify GitHub Actions build and compare the deployed Aviator Studio page on Android Chrome with the supplied transparent-header reference.
+
+
+## Aviator Studio Header Cleanup and Flight Trail — 2026-12-16
+
+- [x] Back up the Studio component, stylesheet and roadmap before editing.
+- [x] Remove the ROUND / BETTING OPEN / PROVABLY FAIR text strip and repeated stage status label.
+- [x] Match the balance number to the existing Studio bet-button green (`#286b1d`).
+- [x] Reduce the menu glyph size by 50% and set “Aviator Studio” to one shared, compact text size.
+- [x] Animate the red aircraft trail from the lower-left origin as the running-round curve appears.
+- [x] Limit all changes to Aviator Studio presentation; no wager, settlement, wallet, bridge, database or existing Aviator logic changes.
+- [ ] Verify GitHub Pages build and visually inspect on Android Chrome.
