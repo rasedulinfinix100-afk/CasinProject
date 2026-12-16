@@ -7,42 +7,41 @@ type Props = {
 };
 export default function LimboBetControls(p: Props) {
   const locked = p.isRolling || p.pending;
-  return <>
-    <div className="limbo-inputs-grid">
-      <div className="limbo-input-group"><label>Target Multiplier</label>
-        <div className={`limbo-input-wrapper ${locked ? "disabled" : ""}`}>
-          <input type="number" min="1.01" step="0.01" value={p.targetMultiplier} onChange={e=>p.onTargetChange(e.target.value)} disabled={locked}/><span>x</span>
+  const payout = Number(p.betAmount || 0) * p.targetMultiplier;
+  const stage = p.playStage==="debiting" ? "Debiting..." : p.playStage==="accepted" ? "Bet Accepted" : p.playStage==="resolving" ? "Result..." : p.pending ? "Retry Pending Round" : "Bet";
+  return <section className="limbo-controls-card">
+    <button className={`limbo-bet-btn ${p.isRolling ? "rolling" : ""}`} onClick={p.onPlay} disabled={p.isRolling}>
+      <strong>{stage}</strong><span>Manual single round</span>
+    </button>
+    <div className="limbo-mode-notice"><span className="limbo-info-icon">i</span> One manual round per bet</div>
+    <div className="limbo-control-group">
+      <div className="limbo-label-row"><label>Amount <span className="limbo-info-dot">ⓘ</span></label></div>
+      <div className={`limbo-amount-input-wrap limbo-stake-input ${locked ? "disabled" : ""}`}>
+        <span className="limbo-currency-badge">৳</span>
+        <input type="number" min="1" step="0.01" value={p.betAmount} onChange={e=>p.setBetAmount(e.target.value)} placeholder="0" disabled={locked}/>
+        <div className="limbo-quick-btns">
+          <button type="button" onClick={()=>p.setBetAmount((Number(p.betAmount)/2).toFixed(2))} disabled={locked}>½</button>
+          <button type="button" onClick={()=>p.setBetAmount((Number(p.betAmount)*2).toFixed(2))} disabled={locked}>2x</button>
+          <button type="button" className="limbo-step-button" onClick={()=>p.setBetAmount((Number(p.betAmount)+1).toFixed(2))} disabled={locked} aria-label="Increase amount">⌃<span>⌄</span></button>
         </div>
-      </div>
-      <div className="limbo-input-group"><label>Win Chance</label>
-        <div className="limbo-input-wrapper"><input type="number" value={p.chance.toFixed(2)} readOnly/><span>%</span></div>
       </div>
     </div>
-    <button className={`limbo-bet-btn ${p.isRolling ? "rolling" : ""}`} onClick={p.onPlay} disabled={p.isRolling}>
-      {p.playStage==="debiting" ? "Debiting..." : p.playStage==="accepted" ? "Bet Accepted" : p.playStage==="resolving" ? "Result..." : p.pending ? "Retry Pending Round" : "Bet"}
-    </button>
-    <div className="limbo-amount-section">
-      <div className="limbo-amount-group">
-        <div className="limbo-label-row"><label>Bet Amount</label><span className="limbo-currency">Balance: {p.balance.toFixed(2)} BDT</span></div>
-        <div className={`limbo-amount-input-wrap ${locked ? "disabled" : ""}`}>
-          <span style={{color:"var(--limbo-muted)",fontSize:"1.1rem",fontWeight:"bold",marginRight:"8px"}}>৳</span>
-          <input type="number" min="1" step="0.01" value={p.betAmount} onChange={e=>p.setBetAmount(e.target.value)} placeholder="0.00" disabled={locked}/>
-          <div className="limbo-quick-btns">
-            <button type="button" onClick={()=>p.setBetAmount((Number(p.betAmount)/2).toFixed(2))} disabled={locked}>½</button>
-            <button type="button" onClick={()=>p.setBetAmount((Number(p.betAmount)*2).toFixed(2))} disabled={locked}>2x</button>
-          </div>
+    <div className="limbo-control-group">
+      <div className="limbo-label-row"><label>Payout</label><span className="limbo-chance-label">Chance <strong>{p.chance.toFixed(0)}%</strong></span></div>
+      <div className={`limbo-amount-input-wrap limbo-target-input ${locked ? "disabled" : ""}`}>
+        <input aria-label="Target multiplier" type="number" min="1.01" step="0.01" value={p.targetMultiplier} onChange={e=>p.onTargetChange(e.target.value)} disabled={locked}/>
+        <span className="limbo-target-x">×</span>
+        <div className="limbo-target-arrows">
+          <button type="button" onClick={()=>p.onTargetChange(String(Math.max(1.01,Number((p.targetMultiplier-0.1).toFixed(2)))))} disabled={locked} aria-label="Decrease target">‹</button>
+          <button type="button" onClick={()=>p.onTargetChange(String(Math.min(1000000,Number((p.targetMultiplier+0.1).toFixed(2)))))} disabled={locked} aria-label="Increase target">›</button>
         </div>
       </div>
-      <div className="limbo-amount-group">
-        <div className="limbo-label-row"><label>Profit</label><span className="limbo-currency">0.00000000 BDT</span></div>
-        <div className="limbo-amount-input-wrap"><span style={{color:"var(--limbo-muted)",fontSize:"1.1rem",fontWeight:"bold",marginRight:"8px"}}>৳</span>
-          <input type="number" value={p.profit.toFixed(2)} readOnly placeholder="0.00"/>
-        </div>
-      </div>
+      <div className="limbo-payout-preview">Potential payout <strong>৳{payout.toLocaleString("en-BD",{minimumFractionDigits:2,maximumFractionDigits:2})}</strong></div>
     </div>
     <div className="limbo-bottom-tabs">
       <button className="active" type="button">Manual</button>
       <button type="button" disabled aria-disabled="true" title="Automatic betting is unavailable">Auto</button>
+      <button type="button" disabled aria-disabled="true" title="Advanced betting is unavailable">Advanced <span className="limbo-new-tag">New ✦</span></button>
     </div>
-  </>;
+  </section>;
 }
