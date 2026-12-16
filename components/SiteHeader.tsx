@@ -85,7 +85,7 @@ export default function SiteHeader() {
             ) : (
               <strong className="balance-value">
                 <span className="balance-icon" aria-hidden="true">৳</span>
-                <span>৳{balance.toLocaleString('en-BD', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                <span>{balance.toLocaleString('en-BD', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
               </strong>
             )}
           </div>
@@ -115,9 +115,10 @@ export default function SiteHeader() {
         }
         .site-header .brand-dot { color:#ff4768 !important; }
         .site-header .balance-label { color:rgba(255,255,255,.72) !important; }
-        .site-header .header-balance strong { color:#ff4768 !important; }
+        .site-header .header-balance .balance-value,
+        .site-header .header-balance .balance-value > span { color:#ff315b !important; }
         .site-header .balance-value { display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap; }
-        .site-header .balance-icon { width:14px;height:14px;flex:0 0 14px;fill:none;stroke:#ff4768;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round; }
+        .site-header .balance-icon { display:inline-flex;align-items:center;justify-content:center;width:auto;height:auto;flex:0 0 auto;color:#ff315b !important;font-size:16px;line-height:1;font-weight:800;fill:currentColor;stroke:none; }
         .site-header .balance-skeleton { display:flex;align-items:center;justify-content:flex-end;gap:4px;height:22px;min-width:82px; }
         .site-header .balance-skeleton i { display:block;width:13px;height:13px;border-radius:50%;background:linear-gradient(90deg,rgba(255,255,255,.08),rgba(255,255,255,.32),rgba(255,255,255,.08));background-size:200% 100%;animation:balanceShimmer 1.15s ease-in-out infinite; }
         .site-header .balance-skeleton i:nth-child(2){width:27px;height:10px;border-radius:5px;animation-delay:.12s}
