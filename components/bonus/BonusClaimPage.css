@@ -424,3 +424,39 @@ html[data-theme-scope="player"] body .promo-hero-claim-button svg{
     margin-top:14px!important;
   }
 }
+
+
+/* Promo ticket watermark: soft red outline with a single glowing dot
+   travelling continuously around the ticket perimeter. */
+html[data-theme-scope="player"] body .promo-bonus-card--hero>.promo-bonus-watermark{
+  position:absolute!important;z-index:0!important;
+  top:clamp(10px,2.5svh,24px)!important;left:50%!important;
+  width:min(82%,390px)!important;aspect-ratio:320/190!important;height:auto!important;
+  transform:translateX(-50%) rotate(-8deg)!important;
+  opacity:1!important;pointer-events:none!important;
+}
+html[data-theme-scope="player"] body .promo-bonus-card--hero>.promo-bonus-watermark svg{
+  position:absolute;inset:0;display:block;width:100%;height:100%;
+  fill:none;stroke:#FF1744;stroke-width:10;stroke-linecap:round;stroke-linejoin:round;
+  opacity:.105!important;
+  filter:drop-shadow(0 0 5px rgba(255,23,68,.08));
+}
+html[data-theme-scope="player"] body .promo-watermark-orbit-dot{
+  position:absolute;z-index:2;top:0;left:0;
+  width:8px;height:8px;border-radius:50%;
+  background:#FF1744;
+  box-shadow:0 0 5px 2px rgba(255,23,68,.85),0 0 13px 5px rgba(255,23,68,.42);
+  offset-path:path("M 28 36 H 292 V 54 C 277 54 268 64 268 79 S 277 104 292 104 V 122 H 28 V 104 C 43 104 52 94 52 79 S 43 54 28 54 Z");
+  offset-anchor:center;
+  offset-rotate:0deg;
+  animation:promoTicketDotOrbit 7s linear infinite;
+}
+@keyframes promoTicketDotOrbit{
+  from{offset-distance:0%}
+  to{offset-distance:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-theme-scope="player"] body .promo-watermark-orbit-dot{
+    animation:none;offset-distance:0%;
+  }
+}
