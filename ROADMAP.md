@@ -5271,3 +5271,13 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Restrict changes to frontend presentation files and this roadmap. No Supabase SQL, Edge Functions, Wallet API, Bridge, game engine, settlement or authentication logic changed.
 - [ ] Run production build and inspect generated homepage output at 320px, 360px, 390px and Android Chrome; verify header/footer safe-area spacing and no overlap.
 - [ ] Verify the live GitHub Pages deployment after the build succeeds. Existing Pages publisher/source configuration checks remain open above.
+
+
+## Homepage Aviator Propeller Rotation — 2026-12-16
+
+- [x] Confirm the homepage already uses separate aircraft-body and propeller PNG layers.
+- [x] Add a CSS-only continuous 360-degree propeller animation, rotating around the propeller hub while leaving the aircraft body, hero layout and Play button unchanged.
+- [x] Respect the user's reduced-motion accessibility preference.
+- [x] Limit the animation to the homepage propeller overlay; no JavaScript, game logic, wallet, auth, Supabase, Edge Function or Bridge changes.
+- [ ] Verify propeller hub alignment and visual smoothness in Android Chrome after deployment.
+- [ ] Confirm GitHub Actions build and Pages deployment succeed.
