@@ -110,8 +110,8 @@ export default function AviatorStudioGame() {
     }
 
     let active = true;
-    let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
-    let watchdogTimer: ReturnType<typeof setTimeout> | null = null;
+    let reconnectTimer: number | null = null;
+    let watchdogTimer: number | null = null;
     let controller: AbortController | null = null;
     let receivedValidState = false;
     let recoveryInProgress = false;
