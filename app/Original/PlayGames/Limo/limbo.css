@@ -1314,3 +1314,73 @@ html, body, .stake-app, .stake-main { background:#202827 !important; color:#f7f9
   .limbo-topbar-add {width:50px;height:50px;flex-basis:50px;font-size:32px;}
   .limbo-topbar-chevron {margin-left:4px;}
 }
+
+
+/* Compact mobile layout override — preserve the supplied game structure */
+@media (max-width: 500px) {
+  .limbo-game-container { padding: 4px 0 8px; }
+  .limbo-topbar { min-height: 62px; padding: 6px 12px; gap: 8px; }
+  .limbo-topbar-back { flex-basis: 34px; width: 34px; height: 40px; }
+  .limbo-topbar-back svg { width: 23px; height: 23px; }
+  .limbo-topbar-wallet { min-height: 46px; gap: 6px; padding: 4px 5px 4px 8px; }
+  .limbo-topbar-currency { width: 30px; height: 30px; flex-basis: 30px; font-size: 20px; }
+  .limbo-topbar-wallet strong { font-size: clamp(14px, 3.8vw, 18px); }
+  .limbo-topbar-chevron { font-size: 20px; margin: 0 1px 0 3px; }
+  .limbo-topbar-add { width: 40px; height: 40px; flex-basis: 40px; font-size: 27px; border-radius: 10px; }
+  .limbo-main-area { width: calc(100% - 16px); margin: 5px auto; border-radius: 14px; }
+  .limbo-display-area {
+    height: clamp(230px, 34svh, 300px); min-height: 230px;
+    padding: 12px 14px;
+  }
+  .limbo-result-caption {
+    top: 10px; left: 4%; width: 92%; height: 42px;
+    border-radius: 10px; font-size: clamp(13px, 3.3vw, 16px);
+  }
+  .limbo-display-area > .limbo-multiplier-text {
+    font-size: clamp(3.5rem, 16vw, 5.4rem); letter-spacing: -2px;
+  }
+  .limbo-controls-card { padding: 12px 10px 8px; }
+  .limbo-bet-btn {
+    min-height: 58px; margin-bottom: 8px; padding: 7px 10px;
+    border-radius: 10px; gap: 0;
+  }
+  .limbo-bet-btn strong { font-size: 1.12rem; line-height: 1.15; }
+  .limbo-bet-btn span { font-size: .78rem; line-height: 1.2; }
+  .limbo-mode-notice {
+    min-height: 34px; margin-bottom: 10px; padding: 4px 8px;
+    border-radius: 8px; font-size: 11px; gap: 6px;
+  }
+  .limbo-info-icon { width: 15px; height: 15px; font-size: 10px; border-width: 1px; }
+  .limbo-control-group { margin-bottom: 12px; }
+  .limbo-label-row { margin-bottom: 6px; padding: 0 4px; }
+  .limbo-label-row label { font-size: 13px; }
+  .limbo-chance-label { font-size: 12px; }
+  .limbo-amount-input-wrap {
+    height: 54px; padding: 0 7px 0 10px;
+    border-width: 1px; border-radius: 10px;
+  }
+  .limbo-stake-input input,.limbo-target-input input { font-size: 17px; }
+  .limbo-currency-badge {
+    width: 28px; height: 28px; flex-basis: 28px;
+    margin-right: 8px; font-size: 18px;
+  }
+  .limbo-quick-btns { gap: 4px; }
+  .limbo-quick-btns button,.limbo-target-arrows button {
+    width: 42px; height: 40px; border-radius: 8px; font-size: 15px;
+  }
+  .limbo-quick-btns .limbo-step-button { font-size: 20px; line-height: 14px; }
+  .limbo-target-x { font-size: 18px; padding: 0 7px; }
+  .limbo-target-arrows { gap: 4px; }
+  .limbo-target-arrows button { font-size: 27px; }
+  .limbo-payout-preview { padding: 4px 4px 0; font-size: 11px; }
+  .limbo-bottom-tabs { margin: 4px -10px 0; }
+  .limbo-bottom-tabs button { min-height: 48px; padding: 8px 3px; font-size: 13px; }
+  .limbo-new-tag { font-size: 8px; padding: 1px 4px; }
+  .limbo-tools-bar { min-height: 48px; padding: 0 14px; gap: clamp(22px, 9vw, 38px); }
+  .limbo-tools-bar button { width: 30px; height: 36px; font-size: 23px; }
+  .limbo-error-banner { margin: 5px 8px; padding: 7px 9px; font-size: 11px; }
+}
+@media (max-height: 760px) and (max-width: 500px) {
+  .limbo-display-area { height: 220px; min-height: 220px; }
+  .limbo-controls-card { padding-top: 9px; }
+}
