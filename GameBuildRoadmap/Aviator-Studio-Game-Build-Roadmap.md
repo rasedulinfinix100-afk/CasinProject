@@ -818,3 +818,11 @@ This section supersedes the earlier Phase 2 statuses in sections 22–24 where l
 - [ ] Verify live round progression, aircraft animation, button enable/disable, betting window, cashout and settlement recovery after deployment.
 - [ ] Run controlled low-risk functional checks for Bet/Debit, Cancel/Refund, Auto Bet, Manual/Auto Cash Out, Win Credit and crash-loss settlement; do not claim financial flows verified until reconciled.
 - [x] No SQL/schema/table/cron change, Bridge change, Project 1 change, Original Aviator change, or direct wallet/ledger mutation was made. No Edge Function deployment was performed in this code-preparation step.
+
+
+## Aviator Studio — deployment completed (2026-12-17)
+- [x] Project 2 Player API deployed successfully as version 11.
+- [x] Project 2 Engine deployed successfully as version 8.
+- [x] Deployment used the repository's current shared Studio helper files; no SQL/schema or wallet changes were applied.
+- [ ] Confirm GitHub Pages build and live frontend update.
+- [ ] Confirm a fresh round advances from betting-open to running and settles; then verify player betting/cashout flows.
