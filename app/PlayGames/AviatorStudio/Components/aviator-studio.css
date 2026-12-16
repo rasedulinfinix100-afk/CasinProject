@@ -1282,3 +1282,25 @@ body:has(.aviator-studio-page) .bottom-nav{
   background:#3b3b3b;
   color:#f4f4f4;
 }
+
+/* Physical-pixel match for the 709px mobile reference capture.
+   This browser renders CSS pixels at roughly 2x device pixels. */
+@media(max-width:600px){
+  .aviator-studio-page .studio-bet-feed-tabs{
+    width:calc(100% - 14px)!important;
+    height:28px!important;
+    min-height:28px!important;
+    margin:4px 7px 0!important;
+    padding:3px!important;
+    gap:2px!important;
+    border-radius:18px!important;
+  }
+  .aviator-studio-page .studio-bet-feed-tabs button{
+    height:20px!important;
+    min-height:20px!important;
+    padding:0 3px!important;
+    border-radius:14px!important;
+    font-size:9px!important;
+    line-height:20px!important;
+  }
+}
