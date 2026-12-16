@@ -112,29 +112,38 @@ export default function AviatorStudioGame() {
     let controller: AbortController | null = null;
     let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
     let streamConnected = false;
+    let lastValidFrameAt = 0;
     const connect = async () => {
       if (!active) return;
       controller = new AbortController();
+      const streamController = controller;
       try {
-        const response = await aviatorStudioStream(controller.signal);
-        streamConnected = true;
+        const response = await aviatorStudioStream(streamController.signal);
         const reader = response.body!.getReader();
         const decoder = new TextDecoder();
         let buffer = "";
         while (active) {
           const { done, value } = await reader.read();
           if (done) break;
-          buffer += decoder.decode(value, { stream: true });
+          buffer += decoder.decode(value, { stream: true }).replace(/\r\n/g, "\n");
           const frames = buffer.split("\n\n");
           buffer = frames.pop() ?? "";
           for (const frame of frames) {
             const dataLine = frame.split("\n").find(line => line.startsWith("data:"));
             if (!dataLine) continue;
-            const payload = JSON.parse(dataLine.slice(5).trim());
-            if (payload.error) {
-              setError(payload.error);
+            let payload: any;
+            try {
+              payload = JSON.parse(dataLine.slice(5).trim());
+            } catch {
               continue;
             }
+            if (payload?.error) {
+              setError(String(payload.error));
+              continue;
+            }
+            if (!payload || !("round" in payload) || !("config" in payload)) continue;
+            streamConnected = true;
+            lastValidFrameAt = Date.now();
             setError("");
             setRound(payload.round ?? null);
             setConfig(payload.config ?? null);
@@ -156,7 +165,14 @@ export default function AviatorStudioGame() {
     void refreshRoundHistory();
     void connect();
     const balanceTimer = window.setInterval(() => void refreshBalance(), 15000);
-    const fallbackTimer = window.setInterval(() => { if (!streamConnected) void refresh(); }, 2000);
+    const fallbackTimer = window.setInterval(() => {
+      const streamStale = !streamConnected || Date.now() - lastValidFrameAt > 3000;
+      if (streamStale) {
+        streamConnected = false;
+        if (controller && !controller.signal.aborted) controller.abort();
+        void refresh();
+      }
+    }, 2000);
     return () => {
       active = false;
       controller?.abort();
