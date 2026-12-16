@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useAccountState } from "../../../../lib/useAccountState";
-import { aviatorStudioRequest, aviatorStudioStream } from "../../../../lib/aviatorStudio";
+import { aviatorStudioRequest } from "../../../../lib/aviatorStudio";
 import "./aviator-studio.css";
 
 type Round = {
@@ -120,116 +120,33 @@ export default function AviatorStudioGame() {
     }
 
     let active = true;
-    let reconnectTimer: number | null = null;
-    let watchdogTimer: number | null = null;
-    let controller: AbortController | null = null;
-    let receivedValidState = false;
-    let recoveryInProgress = false;
+    let timer: number | null = null;
+    let requestInFlight = false;
 
-    const clearWatchdog = () => {
-      if (watchdogTimer) window.clearTimeout(watchdogTimer);
-      watchdogTimer = null;
-    };
-
-    const scheduleReconnect = (delay: number) => {
-      if (!active || reconnectTimer) return;
-      reconnectTimer = window.setTimeout(() => {
-        reconnectTimer = null;
-        void connect();
-      }, delay);
-    };
-
-    const armWatchdog = () => {
-      clearWatchdog();
-      watchdogTimer = window.setTimeout(() => {
-        if (!active || recoveryInProgress) return;
-        recoveryInProgress = true;
-        setError("Live updates paused. Reconnecting…");
-        controller?.abort();
-        void refresh().finally(() => {
-          recoveryInProgress = false;
-          scheduleReconnect(1200);
-        });
-      }, 3000);
-    };
-
-    const applyState = (event: any) => {
-      if (!event || typeof event !== "object" || !("round" in event) ||
-          !event.config || typeof event.config !== "object") return false;
-      setError("");
-      setRound(event.round ?? null);
-      setConfig(event.config);
-      setMyBets(Array.isArray(event.my_bets) ? event.my_bets : []);
-      setLoading(false);
-      receivedValidState = true;
-      armWatchdog();
-      return true;
-    };
-
-    const connect = async () => {
-      if (!active) return;
-      const streamController = new AbortController();
-      controller = streamController;
-      receivedValidState = false;
-      recoveryInProgress = false;
-      armWatchdog();
-
+    const pollState = async () => {
+      if (!active || requestInFlight) return;
+      requestInFlight = true;
       try {
-        const response = await aviatorStudioStream(streamController.signal);
-        if (!response.body) throw new Error("Aviator Studio live stream is unavailable.");
-        const reader = response.body.getReader();
-        const decoder = new TextDecoder();
-        let buffer = "";
-        while (active && !streamController.signal.aborted) {
-          const { done, value } = await reader.read();
-          if (done) break;
-          buffer += decoder.decode(value, { stream: true });
-          let separator = buffer.match(/\r?\n\r?\n/);
-          while (separator && separator.index !== undefined) {
-            const boundary = separator.index;
-            const block = buffer.slice(0, boundary);
-            buffer = buffer.slice(boundary + separator[0].length);
-            const dataLines = block.split(/\r?\n/).filter(line => line.startsWith("data:"));
-            if (dataLines.length) {
-              try {
-                const event = JSON.parse(dataLines.map(line => line.slice(5).trimStart()).join("\n"));
-                if (event?.error) {
-                  setError(String(event.error));
-                } else {
-                  applyState(event);
-                }
-              } catch {
-                // Ignore malformed SSE frames; the valid-event watchdog handles stalled streams.
-              }
-            }
-            separator = buffer.match(/\r?\n\r?\n/);
-          }
-        }
-      } catch (streamError) {
-        if (active && !streamController.signal.aborted) {
-          setError(streamError instanceof Error ? streamError.message : "Aviator Studio live connection failed.");
+        await refresh();
+      } catch (pollError) {
+        if (active) {
+          setError(pollError instanceof Error ? pollError.message : "Unable to load the current game round.");
+          setLoading(false);
         }
       } finally {
-        clearWatchdog();
-        if (active && !recoveryInProgress) {
-          if (!receivedValidState) {
-            void refresh().finally(() => scheduleReconnect(1200));
-          } else {
-            scheduleReconnect(1200);
-          }
-        }
+        requestInFlight = false;
+        if (active) timer = window.setTimeout(pollState, 1000);
       }
     };
 
-    void connect();
+    void pollState();
     void refreshBalance();
     void refreshRoundHistory();
     const balanceTimer = window.setInterval(() => void refreshBalance(), 15000);
+
     return () => {
       active = false;
-      clearWatchdog();
-      if (reconnectTimer) window.clearTimeout(reconnectTimer);
-      controller?.abort();
+      if (timer !== null) window.clearTimeout(timer);
       window.clearInterval(balanceTimer);
     };
   }, [account.loading, account.userId, refresh, refreshBalance, refreshRoundHistory]);
