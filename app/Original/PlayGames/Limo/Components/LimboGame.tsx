@@ -63,17 +63,6 @@ export default function LimboGame() {
     if(!Number.isFinite(n)||n<1.01){setTargetMultiplier(1.01);setChance(99/1.01);return;}
     const bounded=Math.min(n,1000000);setTargetMultiplier(bounded);setChance(99/bounded);
   };
-  const animate=async(bet:LimboBet)=>{
-    const result=Number(bet.result_multiplier??1),duration=instantBet?60:180,start=Date.now();
-    await new Promise<void>(resolve=>{
-      const timer=window.setInterval(()=>{
-        const progress=Math.min((Date.now()-start)/duration,1);
-        setDisplayMultiplier(1+(result-1)*progress);
-        if(progress>=1){window.clearInterval(timer);resolve();}
-      },24);
-    });
-    setDisplayMultiplier(result);
-  };
   const handlePlay=async()=>{
     if(isRolling)return;
     const amount=Number(betAmount);
@@ -82,27 +71,18 @@ export default function LimboGame() {
     setIsRolling(true);setPlayStage("debiting");setErrorMsg("");setDisplayMultiplier(1);
     if(soundEnabled){try{const audio=new Audio("https://assets.mixkit.co/active_storage/sfx/2358/2358-preview.mp3");audio.volume=.5;void audio.play().catch(()=>{});}catch{}}
     try{
-      const playPayload={client_request_id:requestId,stake_bdt:amount,target_multiplier:targetMultiplier,client_seed:clientSeed};
-      const prepared=await callLimboApi({action:"prepare",...playPayload});
-      if(!prepared.bet) throw Object.assign(new Error("LIMBO_COMMITMENT_NOT_CREATED"),{status:503});
-      setCommitmentHash(prepared.bet.server_seed_hash??null);
-      setBets(current=>[prepared.bet!,...current.filter(b=>b.id!==prepared.bet!.id)].slice(0,50));
-      if(prepared.balance!=null)setBalance(Number(prepared.balance));
-      if(prepared.bet.status!=="accepted" && prepared.bet.status!=="settled") {
-        throw Object.assign(new Error("BET_DEBIT_PENDING"),{status:202,details:{bet:prepared.bet,pending:true}});
-      }
-      setPlayStage("accepted");
-      await new Promise<void>(resolve=>window.requestAnimationFrame(()=>resolve()));
-      setPlayStage("resolving");
-      const response=await callLimboApi({action:"play",...playPayload});
+      const playPayload={action:"play",client_request_id:requestId,stake_bdt:amount,target_multiplier:targetMultiplier,client_seed:clientSeed};
+      // One browser-to-Limbo request: the server commits, debits, resolves and settles this round.
+      const response=await callLimboApi(playPayload);
       if(response.bet){
         setBets(current=>[response.bet!,...current.filter(b=>b.id!==response.bet!.id)].slice(0,50));
+        setCommitmentHash(response.bet.server_seed_hash??null);
         if(response.bet.status==="settled"){
           if(response.balance!=null)setBalance(Number(response.balance));
-          setCommitmentHash(response.bet.server_seed_hash??null);
-          await animate(response.bet);
+          setDisplayMultiplier(Number(response.bet.result_multiplier??1));
           setPendingRequestId(null);setErrorMsg("");
         }else if(response.bet.status==="failed"){
+          setDisplayMultiplier(1);
           setPendingRequestId(null);
           setCommitmentHash(null);
           setErrorMsg("Bet was not accepted. Check your balance and try again.");
