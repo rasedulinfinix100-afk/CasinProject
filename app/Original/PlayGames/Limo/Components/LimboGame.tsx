@@ -127,7 +127,7 @@ export default function LimboGame() {
             onTargetChange={handleTargetChange} chance={chance} balance={balance} profit={profit}
             isRolling={isRolling} pending={Boolean(pendingRequestId)} onPlay={handlePlay}/>
           <LimboGameBottomBar onSettingsClick={()=>setIsSettingsOpen(true)} onStatsClick={()=>setIsGraphOpen(true)}
-            onFairnessClick={()=>setIsFairnessOpen(true)} onHistoryClick={()=>setIsBetHistoryOpen(true)}/>
+            onFairnessClick={()=>setIsFairnessOpen(true)}/>
           {isBootstrapping&&<div style={{color:"#a0aab2",textAlign:"center",fontSize:12,padding:8}}>Loading game data…</div>}
         </div>
       </div>

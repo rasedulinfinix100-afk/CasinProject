@@ -34,7 +34,7 @@ export default function LimboBetControls(p: Props) {
         </div>
       </div>
       <div className="limbo-amount-group">
-        <div className="limbo-label-row"><label>Profit</label><span className="limbo-currency">BDT</span></div>
+        <div className="limbo-label-row"><label>Profit</label><span className="limbo-currency">0.00000000 BDT</span></div>
         <div className="limbo-amount-input-wrap"><span style={{color:"var(--limbo-muted)",fontSize:"1.1rem",fontWeight:"bold",marginRight:"8px"}}>৳</span>
           <input type="number" value={p.profit.toFixed(2)} readOnly placeholder="0.00"/>
         </div>
