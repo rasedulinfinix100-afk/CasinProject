@@ -144,6 +144,14 @@ export default function LoginPage() {
         .login-connect{margin-top:20px;gap:12px}
         .login-signup{margin-top:20px!important}
       }
+
+      /* User-requested 20% compact sizing for every login content element. */
+      .login-topbar{min-height:51px!important;grid-template-columns:38px 1fr 38px!important;padding:0 11px!important}
+      .login-topbar h1{font-size:15.2px!important}
+      .login-back{width:32px!important;height:32px!important;padding:5px!important}
+      .login-back svg{width:21.6px!important;height:21.6px!important}
+      .login-topbar-spacer{width:32px!important}
+      .login-content{zoom:.8!important;width:min(125%,600px)!important;max-width:600px!important}
       /* Reference-matched login layout using the existing RRGD888 site palette. */
       html[data-theme-scope="player"] .auth-page:has(.login-screen) {
         min-height:100svh;padding:0;display:block;overflow-x:hidden;
