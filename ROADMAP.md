@@ -5995,3 +5995,11 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [ ] Measure Player API/Engine request and database query volume after deployment; the serialized poll prevents overlapping state calls but still requests state approximately once per second while the game page is open.
 
 **Status:** Frontend recovery change committed to `main`; production build and live browser behavior remain unverified.
+
+
+### Limbo — restore classic multiplier display and hide global bottom navigation (2026-12-17)
+- [x] Owner requested removal of the outlined multiplier/payout panel and restoration of the earlier centered, standalone multiplier display.
+- [x] Removed the payout amount panel from the multiplier area; the multiplier still uses the existing live animation and win/loss state classes.
+- [x] Hid the global Home/Play/Winners/Wallet/Profile bottom navigation only on `/Original/PlayGames/Limo/`; other routes retain the footer.
+- [x] No betting, result generation, payout calculation, wallet, API, or settlement logic was changed.
+- [ ] Verify the GitHub Pages build and deployed Limbo route before calling the visual changes live.
