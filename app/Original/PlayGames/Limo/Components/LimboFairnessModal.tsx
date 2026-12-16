@@ -9,11 +9,13 @@ async function verifyBet(b:LimboBet) {
   const hashHex=Array.from(hash,x=>x.toString(16).padStart(2,"0")).join("");
   const key=await crypto.subtle.importKey("raw",seed,{name:"HMAC",hash:"SHA-256"},false,["sign"]);
   const sig=new Uint8Array(await crypto.subtle.sign("HMAC",key,enc.encode("limbo-hmac-sha256-v1|"+b.id+"|"+b.client_seed+"|"+b.nonce)));
-  let sample=0n; for(const byte of sig) sample=(sample<<8n)|BigInt(byte);
-  const space=1n<<256n; let units=(99n*space)/(space-sample);
-  if(units<100n) units=100n; if(units>100000000n) units=100000000n;
-  return hashHex===b.server_seed_hash && Number(units)/100===b.result_multiplier;
+  let sample=0;
+  for(let i=0;i<6;i++) sample=sample*256+sig[i];
+  const unit=sample/(2**48);
+  const multiplier=Math.max(1,Math.min(1000000,Math.floor((0.99/(1-unit))*100)/100));
+  return hashHex===b.server_seed_hash && Number(multiplier.toFixed(2))===b.result_multiplier;
 }
+
 export default function LimboFairnessModal(p:{
   open:boolean;bet:LimboBet|null;clientSeed:string;setClientSeed:(v:string)=>void;onClose:()=>void;
 }) {
