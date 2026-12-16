@@ -5652,3 +5652,14 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - Added equal 9px inner horizontal padding to the amount-control pill so both controls sit evenly inset from the border instead of touching its edge.
 - CSS-only and scoped to Aviator Studio mobile styling. No amount state, increment/decrement behavior, bet logic, game calculations, backend functions, database schema, Project 1 wallet, Universal Gaming Bridge, or existing Aviator game changed.
 - Deployment and visual confirmation require the GitHub Pages workflow and a fresh mobile screenshot.
+
+
+## Aviator Studio Bet Feed Tab Bar — 2026-12-16
+
+- Backed up the current Studio component, stylesheet, and roadmap under `backups/2026-12-16/aviator-studio-bet-feed-tabs-before/`.
+- Added a three-option segmented navigation bar immediately below the two betting slot cards: `All Bets`, `My Bets`, and `Top Wins`.
+- Matched the supplied mobile reference treatment: full-width dark charcoal rounded container, three equal-width labels, grey inactive text, and a lighter rounded active pill. The initial active tab is `All Bets`.
+- Added controlled tab selection state and accessible pressed-state semantics. This change is limited to the navigation UI; it does not fabricate player bet-feed records or alter the existing personal bet/history data.
+- No SQL/schema, Supabase Edge Function, wallet API, Universal Gaming Bridge, Aviator Studio bet/cashout/refund/settlement behavior, or existing Aviator game logic changed.
+- The reference screenshot's public bet rows and All Bets/Top Wins datasets are not currently provided by the existing player API (it returns only the signed-in user's bets). This update implements the requested tab bar only; populating public bet lists requires a separately approved, privacy-safe read-only feed source.
+- Deployment and device-level visual verification require a successful GitHub Pages workflow and a fresh mobile check.
