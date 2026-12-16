@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useAccountState } from "../../../../lib/useAccountState";
-import { aviatorStudioRequest, aviatorStudioStream } from "../../../../lib/aviatorStudio";
+import { aviatorStudioRequest } from "../../../../lib/aviatorStudio";
 import "./aviator-studio.css";
 
 type Round = {
@@ -109,76 +109,23 @@ export default function AviatorStudioGame() {
       return;
     }
     let active = true;
-    let controller: AbortController | null = null;
-    let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
-    let streamConnected = false;
-    let lastValidFrameAt = 0;
-    const connect = async () => {
-      if (!active) return;
-      controller = new AbortController();
-      const streamController = controller;
-      try {
-        const response = await aviatorStudioStream(streamController.signal);
-        const reader = response.body!.getReader();
-        const decoder = new TextDecoder();
-        let buffer = "";
-        while (active) {
-          const { done, value } = await reader.read();
-          if (done) break;
-          buffer += decoder.decode(value, { stream: true }).replace(/\r\n/g, "\n");
-          const frames = buffer.split("\n\n");
-          buffer = frames.pop() ?? "";
-          for (const frame of frames) {
-            const dataLine = frame.split("\n").find(line => line.startsWith("data:"));
-            if (!dataLine) continue;
-            let payload: any;
-            try {
-              payload = JSON.parse(dataLine.slice(5).trim());
-            } catch {
-              continue;
-            }
-            if (payload?.error) {
-              setError(String(payload.error));
-              continue;
-            }
-            if (!payload || !("round" in payload) || !("config" in payload)) continue;
-            streamConnected = true;
-            lastValidFrameAt = Date.now();
-            setError("");
-            setRound(payload.round ?? null);
-            setConfig(payload.config ?? null);
-            setMyBets(Array.isArray(payload.my_bets) ? payload.my_bets : []);
-            setLoading(false);
-          }
-        }
-      } catch (streamError) {
-        if (active && !(streamError instanceof DOMException && streamError.name === "AbortError")) {
-          setError(streamError instanceof Error ? streamError.message : "Aviator Studio live connection failed.");
-        }
-      } finally {
-        streamConnected = false;
-        if (active) reconnectTimer = setTimeout(connect, 1500);
-      }
+    let statePollTimer: ReturnType<typeof setTimeout> | null = null;
+    let statePollInFlight = false;
+    const pollState = async () => {
+      if (!active || statePollInFlight) return;
+      statePollInFlight = true;
+      await refresh();
+      statePollInFlight = false;
+      if (active) statePollTimer = setTimeout(pollState, 1000);
     };
-    void refresh();
+    void pollState();
     void refreshBalance();
     void refreshRoundHistory();
-    void connect();
     const balanceTimer = window.setInterval(() => void refreshBalance(), 15000);
-    const fallbackTimer = window.setInterval(() => {
-      const streamStale = !streamConnected || Date.now() - lastValidFrameAt > 3000;
-      if (streamStale) {
-        streamConnected = false;
-        if (controller && !controller.signal.aborted) controller.abort();
-        void refresh();
-      }
-    }, 2000);
     return () => {
       active = false;
-      controller?.abort();
-      if (reconnectTimer) window.clearTimeout(reconnectTimer);
+      if (statePollTimer) window.clearTimeout(statePollTimer);
       window.clearInterval(balanceTimer);
-      window.clearInterval(fallbackTimer);
     };
   }, [account.loading, account.userId, refresh, refreshBalance, refreshRoundHistory]);
 
