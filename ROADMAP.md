@@ -5310,3 +5310,15 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Compatibility script makes no network calls, database queries, or console logging.
 - [ ] Verify GitHub Actions build/deployment and test images, avatar URLs, legacy internal navigation, and authentication on the custom domain.
 - [ ] Login CORS remains a separate server-side limitation: `supabase/functions/auth-account-login/index.ts` currently allows the old GitHub Pages origin but does not list `https://rrgd888.2bd.net`. This function was intentionally left unchanged per the no-existing-functions-change constraint; login success cannot be guaranteed until that origin is permitted server-side.
+
+
+## Login Page Reference Layout Refresh — 2026-12-16
+
+- [x] Rebuild the login screen layout to follow the supplied mobile reference: compact top title bar with back control, centered brand logo, two full-width credential fields, remember row, prominent submit button and signup link.
+- [x] Use the requested existing logo asset at `public/images/rrgd888-logo.png` (served from the GitHub Pages project base path).
+- [x] Preserve the site's existing casino red/black and gold accent palette; do not copy the reference site's teal/yellow palette.
+- [x] Preserve the existing mobile/Game ID validation, `auth-account-login` invocation, Supabase session setup, error feedback and post-login redirect.
+- [x] Add password visibility toggle and responsive layout styling only. No signup, auth backend, SQL, Wallet, Bridge or game logic changes.
+- [ ] Confirm the logo asset loads on the deployed Pages URL and compare login layout at mobile viewport sizes.
+- [ ] Verify the login success/error/session flows remain unchanged after deployment.
+- [ ] Forgot-password recovery remains deferred; its reference-style label is display-only until a recovery flow is explicitly implemented.
