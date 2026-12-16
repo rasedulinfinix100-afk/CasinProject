@@ -145,6 +145,7 @@ export default function AviatorStudioGame() {
     return () => window.clearInterval(timer);
   }, [round?.phase, round?.id]);
 
+  // Live state is driven by authenticated server polling; keep the multiplier display locally interpolated.
   const multiplier = useMemo(() => {
     if (!round?.started_at || round.phase !== "RUNNING") return null;
     const elapsed = Math.max(0, clockNow - Date.parse(round.started_at));
