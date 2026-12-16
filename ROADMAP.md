@@ -5872,7 +5872,7 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [ ] Run relevant build/type/tests and report exactly which files/functions were changed; update this roadmap only with verified outcomes.
 - [ ] Do not enable real-money gameplay or claim production readiness until the owner-approved end-to-end financial and security checks pass.
 
-**Current status:** Scope and constraints recorded. Legacy Limbo files have not yet been supplied or inspected. No Limbo implementation or deployment has been performed.
+**Original planning status (superseded by the implementation approval dated 2026-12-17):** At the time this plan was first written, implementation had not started. The owner subsequently supplied the legacy source files and explicitly authorized implementation and deployment.
 
 
 ### Limbo source location and component organization
@@ -5883,4 +5883,45 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Preserve the supplied CSS/design exactly during component extraction; keep the original stylesheet rules and visual behavior intact, changing only stylesheet placement/import organization if required and explicitly approved.
 - [ ] Read and map the complete source files before deciding the component boundaries; identify all modals, controls, stats/graph, history, fairness, settings, and gameplay UI present in the full source.
 - [ ] Propose the component file list and exact responsibilities for owner review before writing or moving project files.
-- [ ] No project files have been created, moved, split, or committed as part of recording this path decision.
+- [x] The initial Limbo route and component files were created and committed after explicit implementation approval; the supplied stylesheet was copied without rule edits.
+
+
+## Limbo Game — implementation and deployment progress (2026-12-17)
+
+### Explicit approval and scope
+- [x] Owner explicitly authorized full Limbo implementation and deployment.
+- [x] Owner explicitly reiterated: do not modify existing Supabase Edge Functions.
+- [x] Owner separately authorized one dedicated Limbo database table; this supersedes the earlier planning-only no-new-table restriction for this game only.
+- [x] Project 1, all existing wallet APIs/functions/SQL, existing Bridge function code, Aviator, Aviator Studio, and Jackpot A functions remain unchanged.
+
+### Project 2 database and registration
+- [x] Created only the dedicated Limbo table `public.limbo_bets` in Project 2 (`tvmzoquucfxtqddmftid`).
+- [x] Enabled RLS; revoked direct `public`, `anon`, and `authenticated` access; granted backend `service_role` access.
+- [x] Added per-player request idempotency, player history/status indexes, and foreign keys to existing Bridge session/operation records.
+- [x] Added encrypted Bridge session-token storage columns to the Limbo table; tokens are encrypted with a dedicated Project 2 Vault key.
+- [x] Registered `limbo` in the existing Project 2 `bridge_games` registry with a dedicated random credential. The credential and session-encryption key are stored in Vault; the runtime-secret RPC is restricted to `service_role`.
+- [x] Read-only verification confirmed the Vault credential hash matches the Limbo registry hash, RLS is enabled, and no Limbo bet rows exist yet.
+- [ ] Do not claim real-money wallet readiness: Project 1 `game_wallet_clients` currently has no registration row for the new Limbo Project 2 game UUID. The required new, isolated client-registration row has not been inserted because Project 1 must not be changed without the owner's specific approval.
+
+### New backend
+- [x] Created and deployed the new isolated Project 2 Edge Function `limbo-player-api`; latest observed version 3 is ACTIVE.
+- [x] The new function uses the existing Universal Gaming Bridge for player sessions and wallet operations; it does not modify or replace the Bridge.
+- [x] Server-side single-round result generation, target/bet validation, per-request idempotency, encrypted session-token recovery, retry-safe debit/credit, and per-player history/bootstrap actions are implemented.
+- [x] No Auto Bet or automatic round endpoint was added.
+- [ ] End-to-end wallet debit/credit remains blocked until the owner approves and the Project 1 Limbo wallet-client registration is added.
+- [ ] Edge Function HTTP health and authenticated player flows still require runtime verification from a live client session.
+
+### Frontend and GitHub Pages
+- [x] Added route `app/Original/PlayGames/Limo/` (exact spelling) and individual component files under `Components/`.
+- [x] Copied the supplied 966-line `limbo.css` reference unchanged.
+- [x] The frontend calls only the new `limbo-player-api`; it uses Project 1 Auth session and the approved Bridge wallet path. It does not query or mutate Project 1 wallet tables directly.
+- [x] Auto tab remains visually present but disabled; the only playable flow is Manual single-round.
+- [x] GitHub changes were committed directly to `main`; no branch was created.
+- [x] First GitHub Pages build exposed a TypeScript target incompatibility from BigInt literals in the browser fairness verifier. The verifier and backend were aligned to a 48-bit Number-safe HMAC sample; the frontend was patched.
+- [ ] A successful GitHub Pages build/deployment after the latest fix has not yet been verified. Do not claim the route is live until the latest Actions run succeeds.
+
+### Next gates
+- [ ] Obtain explicit owner approval to insert one new Limbo-only row into Project 1 `game_wallet_clients` (no schema or function change) using the Limbo Project 2 game UUID and matching API-key hash. Without this, the existing Project 1 wallet adapter rejects Limbo with `GAME_WALLET_CLIENT_NOT_AUTHORIZED`.
+- [ ] Verify latest GitHub Actions build and Pages deployment.
+- [ ] After wallet registration, run controlled end-to-end manual-round testing with owner-approved test account and reconcile debit, loss, win credit, duplicate request, retry, and history.
+- [ ] Confirm browser result-proof verification against the server result vector and verify the live game page.
