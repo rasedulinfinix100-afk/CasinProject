@@ -449,7 +449,7 @@ export default function AviatorStudioGame() {
               onClick={() => void handleSlotAction(index)}
             >
               <span>{pendingSlot === index ? "PLEASE WAIT" : action}</span>
-              <strong>{bet ? money(bet.stake_bdt) + " BDT" : money(slot.amount) + " BDT"}</strong>
+              <strong>{bet && isCashout && multiplier !== null ? money(Math.min(Number(bet.stake_bdt) * multiplier, Number(config?.maximum_gross_payout_bdt ?? 1000000))) + " BDT" : bet ? money(bet.stake_bdt) + " BDT" : money(slot.amount) + " BDT"}</strong>
             </button>
           </div>
           <div className="studio-quick-amounts">{quickAmounts.map(amount =>
