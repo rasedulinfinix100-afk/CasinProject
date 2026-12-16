@@ -2107,3 +2107,18 @@ html[data-theme-scope="player"] body .auth-page:has(.login-screen) .login-topbar
 html[data-theme-scope="player"] body .auth-page:has(.login-screen) .login-content {
   display:flex !important;
 }
+
+
+/* Login-only focus reset: suppress legacy yellow focus ring and navy input fill. */
+html[data-theme-scope="player"] body .auth-page:has(.login-screen) .login-screen :is(input,button,a):focus,
+html[data-theme-scope="player"] body .auth-page:has(.login-screen) .login-screen :is(input,button,a):focus-visible {
+  outline:0 !important;
+  box-shadow:none !important;
+}
+html[data-theme-scope="player"] body .auth-page:has(.login-screen) .login-screen .login-input-shell,
+html[data-theme-scope="player"] body .auth-page:has(.login-screen) .login-screen .login-password-shell,
+html[data-theme-scope="player"] body .auth-page:has(.login-screen) .login-screen .login-input-shell input,
+html[data-theme-scope="player"] body .auth-page:has(.login-screen) .login-screen .login-password-shell input {
+  background:#080609 !important;
+  background-color:#080609 !important;
+}
