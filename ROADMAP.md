@@ -5873,3 +5873,14 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [ ] Do not enable real-money gameplay or claim production readiness until the owner-approved end-to-end financial and security checks pass.
 
 **Current status:** Scope and constraints recorded. Legacy Limbo files have not yet been supplied or inspected. No Limbo implementation or deployment has been performed.
+
+
+### Limbo source location and component organization
+- [x] Record the owner-specified game route: `app/Original/PlayGames/Limo/` (directory spelling exactly as supplied: `Limo`).
+- [x] Record the owner-specified component directory: `app/Original/PlayGames/Limo/Components/`.
+- [x] Record that each distinct UI/component unit must be separated into its own component file under the specified `Components/` directory; the route-level `page.tsx` should compose those components.
+- [x] Record receipt of the legacy reference files `page.tsx.txt` and `limbo.css`; these are reference inputs, not yet modified project files.
+- [x] Preserve the supplied CSS/design exactly during component extraction; keep the original stylesheet rules and visual behavior intact, changing only stylesheet placement/import organization if required and explicitly approved.
+- [ ] Read and map the complete source files before deciding the component boundaries; identify all modals, controls, stats/graph, history, fairness, settings, and gameplay UI present in the full source.
+- [ ] Propose the component file list and exact responsibilities for owner review before writing or moving project files.
+- [ ] No project files have been created, moved, split, or committed as part of recording this path decision.
