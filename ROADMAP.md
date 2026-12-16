@@ -5368,3 +5368,12 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Scope changes to Login Page CSS only. No authentication, login API, session, Wallet, Bridge, game, SQL or Edge Function logic changed.
 - [ ] Verify the page on Android Chrome at the user's actual device dimensions and confirm no horizontal clipping or unnecessary vertical scroll.
 - [ ] Verify field focus, password visibility, and login behavior after deployment.
+
+
+## Login Content Vertical Centering — 2026-12-16
+
+- [x] Review the user's latest live screenshot: the login content group (logo through Sign Up) sits in the upper portion of the available page, leaving excessive unused space below.
+- [x] Center the complete login content group horizontally and vertically in the available area below the Login top bar using the existing flex layout.
+- [x] Keep the top bar fixed at the top of the page layout; do not move the browser chrome or app navigation.
+- [x] Preserve responsive compact layout, site colors, input styles, Telegram icon, and all authentication behavior.
+- [ ] Verify visual centering and no overflow on Android Chrome after deployment.
