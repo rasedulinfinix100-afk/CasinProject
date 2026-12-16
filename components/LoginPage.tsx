@@ -94,11 +94,56 @@ export default function LoginPage() {
           {notice && <p className="form-notice" role="status">{notice}</p>}
         </form>
 
+        <div className="login-connect">
+          <p>or connect with</p>
+          <div className="login-telegram-icon" role="img" aria-label="Telegram">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M23.5 3.4 20 20.1c-.26 1.18-.96 1.47-1.94.85l-5.37-3.96-2.59 2.49c-.29.29-.53.53-1.09.53l.39-5.48L19.37 6.8c.34-.39-.08-.6-.53-.22L7.3 13.78l-5.28-1.65c-1.15-.36-1.17-1.15.24-1.7L22.9 2.6c.95-.35 1.78.23 1.47.8Z"/>
+            </svg>
+          </div>
+        </div>
         <p className="login-signup">{t('No account yet?')} <a href="/CasinProject/User/Account/signup/">{t('Sign Up')}</a></p>
       </div>
     </div>
 
     <style jsx global>{`
+      /* Flat full-screen layout overrides: no centered card frame. */
+      .auth-page:has(.login-screen){
+        min-height:100svh!important;width:100%!important;padding:0!important;margin:0!important;
+        display:block!important;overflow-x:hidden!important;align-items:stretch!important;justify-content:flex-start!important;
+        background:radial-gradient(ellipse at 50% 35%,rgba(150,0,35,.18),transparent 58%),#080609!important;
+        color:#FFF4F5!important;
+      }
+      .auth-page:has(.login-screen) .auth-card{
+        width:100%!important;max-width:none!important;min-height:100svh!important;
+        margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+        background:transparent!important;box-shadow:none!important;
+      }
+      .login-screen{width:100%;min-height:100svh;border:0;outline:0}
+      .login-topbar{min-height:64px!important;border:0!important;border-bottom:1px solid rgba(255,55,86,.22)!important;box-shadow:none!important}
+      .login-content{width:min(100%,480px)!important;padding:clamp(42px,7vh,64px) 11.2% 34px!important}
+      .login-brand-logo{width:min(74%,245px)!important;height:96px!important;margin-bottom:clamp(34px,6vh,52px)!important}
+      .login-connect{display:flex;flex-direction:column;align-items:center;gap:18px;margin:30px 0 0}
+      .login-connect p{margin:0;color:#FFF4F5;font-size:14px;line-height:1.4}
+      .login-telegram-icon{
+        width:58px;height:58px;border-radius:10px;background:#229ED9;color:#fff;
+        display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.18);
+      }
+      .login-telegram-icon svg{width:36px;height:36px;display:block}
+      .login-signup{margin-top:30px!important}
+      @media(max-width:390px){
+        .login-content{padding-left:11%!important;padding-right:11%!important}
+        .login-brand-logo{height:90px!important;margin-bottom:30px!important}
+        .login-connect{margin-top:25px;gap:15px}
+        .login-telegram-icon{width:54px;height:54px}
+        .login-telegram-icon svg{width:33px;height:33px}
+      }
+      @media(max-height:700px){
+        .login-content{padding-top:28px!important}
+        .login-brand-logo{height:76px!important;margin-bottom:22px!important}
+        .login-connect{margin-top:20px;gap:12px}
+        .login-signup{margin-top:20px!important}
+      }
       /* Reference-matched login layout using the existing RRGD888 site palette. */
       html[data-theme-scope="player"] .auth-page:has(.login-screen) {
         min-height:100svh;padding:0;display:block;overflow-x:hidden;
