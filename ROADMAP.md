@@ -5377,3 +5377,16 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Keep the top bar fixed at the top of the page layout; do not move the browser chrome or app navigation.
 - [x] Preserve responsive compact layout, site colors, input styles, Telegram icon, and all authentication behavior.
 - [ ] Verify visual centering and no overflow on Android Chrome after deployment.
+
+
+## Signup Page Reference-Matched Redesign — 2026-12-16
+
+- [x] Review the supplied mobile registration screenshot and the current signup component plus master roadmap before editing.
+- [x] Rebuild signup presentation to match the flat full-screen login design system: centered RRGD888 logo, compact top bar/back control, mobile number (+88), password, confirm password, Register/Reset buttons, Telegram icon and Login link.
+- [x] Preserve the actual project signup requirements (mobile number + password + confirmation); do not substitute the reference's Username field because the current backend contract expects a Bangladesh phone number.
+- [x] Preserve referral query-code detection, device fingerprint generation, `auth-mobile-signup` invocation, password matching/phone validation, Supabase session setup, Game ID result and notices.
+- [x] Implement Reset as a local form clear only; it does not call backend functions or remove referral query state.
+- [x] Use the existing RRGD888 logo asset and site casino red/black/gold palette, with responsive centered layout and no outer card frame.
+- [x] Telegram icon is visual only; no Telegram URL or authentication integration was supplied.
+- [ ] Verify the signup screen on Android Chrome for centering, no overflow and no unnecessary scrolling.
+- [ ] Test signup validation, referral signup, Game ID display and session setup after deployment.
