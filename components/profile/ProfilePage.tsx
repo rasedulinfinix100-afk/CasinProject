@@ -30,8 +30,10 @@ export default function ProfilePage() {
     <main className="profile-page">
       <ProfileTopBar />
       <div className="profile-content">
-        <PlayerCard />
-        <LevelCard />
+        <section className="profile-identity-shell" aria-label="Profile identity and VIP progress">
+          <PlayerCard />
+          <LevelCard />
+        </section>
         <WalletActions />
         <AccountShortcuts />
         <SettingsSection />
