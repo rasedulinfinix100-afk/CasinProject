@@ -1,10 +1,11 @@
 "use client";
 export default function LimboGameBottomBar(p: {
-  onSettingsClick:()=>void; onStatsClick:()=>void; onFairnessClick:()=>void;
+  onSettingsClick:()=>void; onStatsClick:()=>void; onFairnessClick:()=>void; onHistoryClick:()=>void;
 }) {
-  return <div style={{display:"flex",gap:8,justifyContent:"space-between",marginTop:12}}>
-    <button className="limbo-btn-secondary" onClick={p.onSettingsClick}>Settings</button>
-    <button className="limbo-btn-secondary" onClick={p.onStatsClick}>Stats</button>
-    <button className="limbo-btn-secondary" onClick={p.onFairnessClick}>Fairness</button>
-  </div>;
+  return <nav className="limbo-tools-bar" aria-label="Game tools">
+    <button onClick={p.onSettingsClick} aria-label="Settings"><span>⚙</span></button>
+    <button onClick={p.onHistoryClick} aria-label="Bet history"><span>★</span></button>
+    <button onClick={p.onStatsClick} aria-label="Statistics"><span>ϟ</span></button>
+    <button onClick={p.onFairnessClick} aria-label="Fairness"><span>∿</span></button>
+  </nav>;
 }
