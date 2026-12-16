@@ -113,6 +113,23 @@ Deno.serve(async (req: Request) => {
       return reply({ error: error instanceof Error ? error.message : "STUDIO_BALANCE_UNAVAILABLE" }, 503);
     }
   }
+  if (action === "round_history") {
+    const { data, error } = await db.from("aviator_studio_rounds")
+      .select("round_no,phase,crash_multiplier,crashed_at,proof_status")
+      .in("phase", ["CRASHED", "SETTLED"])
+      .not("crash_multiplier", "is", null)
+      .order("round_no", { ascending: false })
+      .limit(12);
+    if (error) return reply({ error: "STUDIO_ROUND_HISTORY_UNAVAILABLE" }, 503);
+    return reply({
+      rounds: (data ?? []).map((item: any) => ({
+        round_no: Number(item.round_no),
+        crash_multiplier: Number(item.crash_multiplier),
+        crashed_at: item.crashed_at,
+        proof_status: item.proof_status,
+      })),
+    });
+  }
   if (action === "history") {
     const { data, error } = await db.from("aviator_studio_bets").select("id,round_no,slot_no,stake_bdt,status,cashout_multiplier,payout_bdt,created_at,settled_at")
       .eq("player_user_id",user.id).order("created_at",{ascending:false}).limit(50);
