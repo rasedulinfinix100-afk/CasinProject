@@ -5521,3 +5521,14 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Keep the supplied Global Aviator palette scoped to the User Bonus page and preserve the existing claim/duplicate modal behavior.
 - [ ] Verify GitHub Pages build and visually test the page on Android Chrome.
 - [x] No SQL, Project 1 Wallet API, Bridge or game logic changed.
+
+
+## User Bonus Reference-Match Rounded Promo Card — 2026-12-16
+
+- [x] Preserve existing promo claim logic, validation, duplicate handling, success modal and animated input placeholder.
+- [x] Convert the transparent hero form into a single rounded dark-red promo card with a subtle red border and soft inner/outer glow.
+- [x] Add a low-opacity promo-ticket watermark behind the heading and form content, while retaining the curved red decorative line on the page background.
+- [x] Keep the input as a separate neon-red rounded field and the Claim Bonus action as a pill-shaped red gradient button.
+- [x] Back up the previous BonusClaimPage.css before styling changes.
+- [ ] Verify GitHub Pages build and compare the deployed appearance with the supplied mobile reference.
+- [x] No promo API, SQL, wallet, Bridge or game logic changed.
