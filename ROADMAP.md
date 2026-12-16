@@ -5747,3 +5747,11 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Migration changes only the Aviator Studio cashout RPC in Project 2. No Bridge source/configuration, Project 1, original Aviator, wallet API, or other game schema was changed.
 - [x] Read-only config check after migration: Studio config row exists, game_enabled=true, maintenance_mode=false, emergency_stop=false, revision=10.
 - [ ] Do not treat this as a complete live bet/cashout/settlement verification. The currently deployed Studio Engine is still v6; the newer repository Engine source has not been deployed because its automatic pending-operation recovery can invoke Bridge operations for old unresolved test-account records. Preserve existing live state until a controlled, forward-only activation rule is in place.
+
+
+## Aviator Studio Cash Out multiplier time-unit fix (2026-12-16)
+- Fixed `aviator_studio_claim_cashout`: SQL uses elapsed time in seconds, so the curve coefficient is `0.06` per second (equivalent to `0.00006` per millisecond used by the Studio browser/engine).
+- Applied Project 2 migration `aviator_studio_cashout_curve_rate_v1`; verified the deployed RPC no longer contains the seconds/milliseconds mismatch.
+- Read-only math check: 3.62 seconds => 1.24x; 47.86 seconds => 17.67x, matching the recorded round crash point.
+- No historical bet or balance was modified. No Universal Gaming Bridge, Project 1, or original Aviator changes.
+- Live wallet settlement was not invoked as part of verification.
