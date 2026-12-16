@@ -5705,3 +5705,14 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - The existing server-side max autoplay round limit and insufficient-balance stop behavior remain in place.
 - Only `AviatorStudioGame.tsx` and `aviator-studio.css` changed for this task. No SQL/schema, Project 1 wallet, Universal Gaming Bridge, or existing Aviator game code changed.
 - GitHub Pages build and device-level functional verification are pending. Test both slots independently, Stop during an in-flight bet, max autoplay rounds, insufficient balance, Auto Cash Out at target, and manual cashout fallback before enabling for real play.
+
+
+## Aviator Studio Auto Cash Out Video-Matched Bottom Dock — 2026-12-16
+
+- Re-inspected the supplied 25.44-second, 590 × 1280 screen recording frame-by-frame. The reference Auto Cash Out keypad is a bottom-anchored dock immediately above the stats footer, not a centered modal. Reference layout: compact single-line title/min-max/close header, rounded multiplier field, 3-column × 4-row pill keypad, then Reset (1 column) and green multiplier/confirm (2 columns).
+- Backed up the Studio component, stylesheet, and roadmap under `backups/2026-12-16/aviator-studio-autocashout-bottom-dock-before/`.
+- Replaced the mobile centered/dimmed modal presentation with a transparent overlay and a full-width dock positioned immediately above the existing 40px fixed stats footer. Preserved the surrounding game visibility and footer.
+- Matched the reference's compact spacing and proportions: 3px side inset, 275px dock height, 22px header, 34px value field, 4 keypad rows, 40px action buttons, Reset:Confirm width ratio 1:2.
+- Header now shows Min 1.01x / Max 999x; initial/reset multiplier is 5.00x; green action button displays the currently entered multiplier and confirms it. The slot's Auto Cash Out control toggles the feature off when active; pressing it again opens the editor. Per-slot target remains independent.
+- Frontend validation caps the target at the lower of 999x and the existing server-provided maximum. No engine/player API, SQL/schema, Project 1 Wallet, Universal Gaming Bridge, or existing Aviator game logic changed.
+- GitHub Pages build and on-device visual/functional verification remain pending.
