@@ -826,3 +826,11 @@ This section supersedes the earlier Phase 2 statuses in sections 22–24 where l
 - [x] Deployment used the repository's current shared Studio helper files; no SQL/schema or wallet changes were applied.
 - [ ] Confirm GitHub Pages build and live frontend update.
 - [ ] Confirm a fresh round advances from betting-open to running and settles; then verify player betting/cashout flows.
+
+
+## Aviator Studio — post-deployment verification (2026-12-17)
+- [x] Project 2 reports `aviator-studio-player-api` v11 ACTIVE and `aviator-studio-engine` v8 ACTIVE.
+- [x] Read-only database verification after deployment observed round #325 in `RUNNING` with `started_at` populated; prior rounds #321–#324 were `SETTLED`. This demonstrates the Engine tick path is advancing rounds again.
+- [ ] GitHub Pages Actions run for the latest frontend commit was not returned by the workflow-run lookup; Pages deployment and live browser rendering remain unverified.
+- [ ] Confirm user-facing game UI updates live, then reconcile Bet/Debit, Cancel/Refund, Auto Bet, Cash Out, Win Credit and crash-loss settlement with the intended test transactions.
+- [x] No Project 1, wallet ledger, SQL/schema, Bridge, or Original Aviator modifications.
