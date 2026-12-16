@@ -5390,3 +5390,14 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Telegram icon is visual only; no Telegram URL or authentication integration was supplied.
 - [ ] Verify the signup screen on Android Chrome for centering, no overflow and no unnecessary scrolling.
 - [ ] Test signup validation, referral signup, Game ID display and session setup after deployment.
+
+
+## Header Balance Loading Skeleton — 2026-12-16
+
+- [x] Inspect the live screenshot and current `SiteHeader.tsx` balance rendering and loading flow.
+- [x] Confirmed the visible `৳—` is a hard-coded placeholder rendered whenever local balance state is `null`.
+- [x] Replace the placeholder with a compact animated skeleton while the existing wallet history request has not returned a valid balance.
+- [x] Render the loaded numeric balance with a small inline currency/coin icon; retain BDT formatting and the existing BALANCE label.
+- [x] Keep the existing `withdrawal-api` history request, 60-second refresh, notification request, auth/session state and header layout logic unchanged.
+- [x] Scope the change to `components/SiteHeader.tsx` only; no Wallet API, SQL, Edge Function, Bridge or financial settlement changes.
+- [ ] Verify skeleton-to-number transition on the deployed site and check behavior when the wallet endpoint is temporarily unavailable.
