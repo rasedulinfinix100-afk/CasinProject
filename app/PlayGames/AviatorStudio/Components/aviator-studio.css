@@ -1109,23 +1109,42 @@ body:has(.aviator-studio-page) .bottom-nav{
   }
   .aviator-studio-page .studio-amount-control{
     align-self:start!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:0!important;
     width:100%!important;
-    height:39px!important;
-    min-height:39px!important;
+    height:35px!important;
+    min-height:35px!important;
+    padding:0 9px!important;
     box-sizing:border-box!important;
     border:1px solid #303030!important;
     border-radius:36px!important;
     background:#090909!important;
   }
   .aviator-studio-page .studio-amount-control button{
-    width:28px!important;
-    min-width:28px!important;
-    height:100%!important;
-    font-size:25px!important;
+    display:flex!important;
+    flex:0 0 24px!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:24px!important;
+    min-width:24px!important;
+    max-width:24px!important;
+    height:24px!important;
+    min-height:24px!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    border-radius:50%!important;
+    background:transparent!important;
     color:#fff!important;
+    font-size:19px!important;
+    font-weight:900!important;
+    line-height:1!important;
+    box-sizing:border-box!important;
   }
   .aviator-studio-page .studio-amount-input{
-    width:calc(100% - 56px)!important;
+    width:calc(100% - 66px)!important;
     height:100%!important;
     min-height:0!important;
     padding:0!important;
