@@ -23,6 +23,7 @@ export default function LimboGame() {
   const [chance,setChance]=useState(49.5);
   const [bets,setBets]=useState<LimboBet[]>([]);
   const [isRolling,setIsRolling]=useState(false);
+  const [playStage,setPlayStage]=useState<"idle"|"debiting"|"accepted"|"resolving">("idle");
   const [displayMultiplier,setDisplayMultiplier]=useState(1);
   const [errorMsg,setErrorMsg]=useState("");
   const [pendingRequestId,setPendingRequestId]=useState<string|null>(null);
@@ -67,7 +68,7 @@ export default function LimboGame() {
     const bounded=Math.min(n,1000000);setTargetMultiplier(bounded);setChance(99/bounded);
   };
   const animate=async(bet:LimboBet)=>{
-    const result=Number(bet.result_multiplier??1),duration=instantBet?80:900,start=Date.now();
+    const result=Number(bet.result_multiplier??1),duration=instantBet?60:180,start=Date.now();
     await new Promise<void>(resolve=>{
       const timer=window.setInterval(()=>{
         const progress=Math.min((Date.now()-start)/duration,1);
@@ -82,7 +83,7 @@ export default function LimboGame() {
     const amount=Number(betAmount);
     if(!Number.isFinite(amount)||amount<=0){setErrorMsg("Please enter a valid bet amount.");return;}
     const requestId=pendingRequestId??crypto.randomUUID();
-    setIsRolling(true);setErrorMsg("");setDisplayMultiplier(1);
+    setIsRolling(true);setPlayStage("debiting");setErrorMsg("");setDisplayMultiplier(1);
     if(soundEnabled){try{const audio=new Audio("https://assets.mixkit.co/active_storage/sfx/2358/2358-preview.mp3");audio.volume=.5;void audio.play().catch(()=>{});}catch{}}
     try{
       const playPayload={client_request_id:requestId,stake_bdt:amount,target_multiplier:targetMultiplier,client_seed:clientSeed};
@@ -90,14 +91,20 @@ export default function LimboGame() {
       if(!prepared.bet) throw Object.assign(new Error("LIMBO_COMMITMENT_NOT_CREATED"),{status:503});
       setCommitmentHash(prepared.bet.server_seed_hash??null);
       setBets(current=>[prepared.bet!,...current.filter(b=>b.id!==prepared.bet!.id)].slice(0,50));
+      if(prepared.balance!=null)setBalance(Number(prepared.balance));
+      if(prepared.bet.status!=="accepted" && prepared.bet.status!=="settled") {
+        throw Object.assign(new Error("BET_DEBIT_PENDING"),{status:202,details:{bet:prepared.bet,pending:true}});
+      }
+      setPlayStage("accepted");
       await new Promise<void>(resolve=>window.requestAnimationFrame(()=>resolve()));
+      setPlayStage("resolving");
       const response=await callLimboApi({action:"play",...playPayload});
       if(response.bet){
         setBets(current=>[response.bet!,...current.filter(b=>b.id!==response.bet!.id)].slice(0,50));
         if(response.bet.status==="settled"){
-          await animate(response.bet);
-          setCommitmentHash(response.bet.server_seed_hash??null);
           if(response.balance!=null)setBalance(Number(response.balance));
+          setCommitmentHash(response.bet.server_seed_hash??null);
+          await animate(response.bet);
           setPendingRequestId(null);setErrorMsg("");
         }else if(response.bet.status==="failed"){
           setPendingRequestId(null);
@@ -126,7 +133,7 @@ export default function LimboGame() {
         setErrorMsg(error?.message??"Bet request failed.");
         if(error?.status===202||details?.pending)setPendingRequestId(requestId);
       }
-    }finally{setIsRolling(false);}
+    }finally{setIsRolling(false);setPlayStage("idle");}
   };
 
   return <div className="stake-app">
@@ -141,7 +148,7 @@ export default function LimboGame() {
           </div>
           <LimboBetControls betAmount={betAmount} setBetAmount={setBetAmount} targetMultiplier={targetMultiplier}
             onTargetChange={handleTargetChange} chance={chance} balance={balance} profit={profit}
-            isRolling={isRolling} pending={Boolean(pendingRequestId)} onPlay={handlePlay}/>
+            isRolling={isRolling} pending={Boolean(pendingRequestId)} playStage={playStage} onPlay={handlePlay}/>
           <LimboGameBottomBar onSettingsClick={()=>setIsSettingsOpen(true)} onStatsClick={()=>setIsGraphOpen(true)}
             onFairnessClick={()=>setIsFairnessOpen(true)}/>
           {isBootstrapping&&<div style={{color:"#a0aab2",textAlign:"center",fontSize:12,padding:8}}>Loading game data…</div>}
