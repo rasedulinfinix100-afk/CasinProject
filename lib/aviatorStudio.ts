@@ -13,7 +13,11 @@ export async function aviatorStudioRequest(functionName: string, body: Record<st
       cache: "no-store", body: JSON.stringify(body),
     });
     const data = await response.json().catch(() => ({}));
-    if (!response.ok) return { data, error: { message: data?.message || data?.error || "Aviator Studio request failed.", status: response.status } };
+    // Treat application-level pending/error payloads as failures even when the
+    // Edge Function uses HTTP 202. A pending debit/refund/credit is not success.
+    if (!response.ok || (typeof data?.error === "string" && data.error.length > 0)) {
+      return { data, error: { message: data?.message || data?.error || "Aviator Studio request failed.", status: response.status } };
+    }
     return { data, error: null };
   } catch {
     return { data: null, error: { message: "Aviator Studio server is unavailable." } };
