@@ -6011,3 +6011,11 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Kept automatic betting unavailable; the UI does not claim that holding Bet starts Auto Bet.
 - [x] Preserved the existing server-authoritative bet, result, debit/credit, idempotency, and settlement handlers. No backend, wallet, database, Bridge, Project 1, or other game code changed.
 - [ ] Verify GitHub Pages build and the deployed Limbo route before calling the screenshot redesign live.
+
+
+### Limbo — screenshot-reference visual update (2026-12-17)
+- [x] Applied the supplied graphite/green Limbo reference layout: dark starfield result stage, centered large multiplier, green Bet control, Amount and Payout/Chance fields, mode tabs, and compact game-tools row.
+- [x] Added a dedicated Limbo top balance bar with back navigation, live BDT balance from the existing bootstrap state, and a deposit-page shortcut.
+- [x] Kept Auto and Advanced tabs visibly disabled; no automatic betting behavior was added. The notice continues to describe the one-round manual flow accurately.
+- [x] Kept the existing Limbo API calls, balance source, bet validation, debit/credit, result animation, and settlement logic unchanged.
+- [ ] Verify the latest GitHub Pages build and deployed visual layout.
