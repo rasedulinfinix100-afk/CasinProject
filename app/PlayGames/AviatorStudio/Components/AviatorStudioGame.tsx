@@ -46,6 +46,8 @@ export default function AviatorStudioGame() {
   const [modal, setModal] = useState<Modal>(null);
   const [darkMode, setDarkMode] = useState(true);
   const [animation, setAnimation] = useState(true);
+  const [soundEnabled, setSoundEnabled] = useState(true);
+  const [musicEnabled, setMusicEnabled] = useState(true);
   const [loading, setLoading] = useState(true);
   const [historyLoading, setHistoryLoading] = useState(false);
   const [error, setError] = useState("");
@@ -453,16 +455,35 @@ export default function AviatorStudioGame() {
     {notice && <p className="studio-notice" role="status">{notice}</p>}
 
     {menu && <div className="studio-menu-backdrop" onClick={() => setMenu(false)}>
-      <div className="studio-menu" onClick={event => event.stopPropagation()}>
-        <button onClick={() => setAnimation(value => !value)}><span>✈</span>Animation <b>{animation ? "ON" : "OFF"}</b></button>
-        <button onClick={() => setDarkMode(value => !value)}><span>☾</span>Dark Mode <b>{darkMode ? "ON" : "OFF"}</b></button>
-        <div className="studio-menu-group">
-          <button onClick={() => openModal("free")}><span>F</span>Free Bets</button>
-          <button onClick={() => openModal("bets")}><span>◷</span>My Bets</button>
-          <button onClick={() => openModal("rules")}><span>▤</span>Rules & Fairness</button>
-          <button onClick={() => openModal("limits")}><span>ⓘ</span>Limits</button>
+      <button type="button" className="studio-menu-dismiss" onClick={() => setMenu(false)} aria-label="Close menu">×</button>
+      <div className="studio-menu" role="dialog" aria-label="Game menu" aria-modal="true" onClick={event => event.stopPropagation()}>
+        <div className="studio-menu-scroll">
+          <div className="studio-menu-profile">
+            <div className="studio-menu-avatar" aria-hidden="true">♟</div>
+            <strong>{account.gameId ? account.gameId.slice(0, 1) + "****" + account.gameId.slice(-1) : "Player"}</strong>
+            <span className="studio-menu-edit" aria-hidden="true">↗</span>
+          </div>
+          <div className="studio-menu-settings">
+            <button type="button" className="studio-menu-row" onClick={() => setSoundEnabled(value => !value)}>
+              <span className="studio-menu-icon">♫</span><strong>Sound</strong><i className={soundEnabled ? "is-on" : ""}><b /></i>
+            </button>
+            <button type="button" className="studio-menu-row" onClick={() => setMusicEnabled(value => !value)}>
+              <span className="studio-menu-icon">◖))</span><strong>Music</strong><i className={musicEnabled ? "is-on" : ""}><b /></i>
+            </button>
+            <button type="button" className="studio-menu-row" onClick={() => setAnimation(value => !value)}>
+              <span className="studio-menu-icon">✈</span><strong>Animation</strong><i className={animation ? "is-on" : ""}><b /></i>
+            </button>
+            <button type="button" className="studio-menu-row" onClick={() => setDarkMode(value => !value)}>
+              <span className="studio-menu-icon">☾</span><strong>Dark Mode</strong><i className={darkMode ? "is-on" : ""}><b /></i>
+            </button>
+          </div>
+          <div className="studio-menu-group">
+            <button type="button" onClick={() => openModal("free")}><span className="studio-menu-icon">F</span><strong>Free Bets</strong></button>
+            <button type="button" onClick={() => openModal("bets")}><span className="studio-menu-icon">◷</span><strong>My Bets</strong></button>
+            <button type="button" onClick={() => openModal("rules")}><span className="studio-menu-icon">▤</span><strong>Rules</strong></button>
+            <button type="button" onClick={() => openModal("limits")}><span className="studio-menu-icon">ⓘ</span><strong>Limits</strong></button>
+          </div>
         </div>
-        <button className="studio-menu-close" onClick={() => setMenu(false)}>Close</button>
       </div>
     </div>}
 
