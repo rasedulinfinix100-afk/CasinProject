@@ -1,5 +1,5 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
-import { db, reply, corsHeaders, serviceKey, randomHex, sha256, encryptServerSeed, weightedCrashMultiplier, loadStudioBridgeSession, studioBridgeRequest } from "../_shared/aviator-studio.ts";
+import { db, reply, corsHeaders, serviceKey, randomHex, sha256, encryptServerSeed, boundedMultiplier, loadStudioBridgeSession, studioBridgeRequest } from "../_shared/aviator-studio.ts";
 
 const curveRate = 0.00006;
 const engineSecret = serviceKey;
@@ -33,7 +33,7 @@ async function createRound() {
   const minimum = Number(config.min_crash_multiplier ?? 1);
   const maximum = Number(config.max_crash_multiplier ?? 1000);
   const roundId = crypto.randomUUID();
-  const crash = await weightedCrashMultiplier(seed, roundId, clientSeed, nonce, minimum, maximum);
+  const crash = await boundedMultiplier(seed, roundId, clientSeed, nonce, minimum, maximum);
   const now = new Date();
   const closes = new Date(now.getTime() + Number(config.betting_duration_ms));
   const { data, error } = await db.from("aviator_studio_rounds").insert({
@@ -41,14 +41,14 @@ async function createRound() {
     betting_closes_at: closes.toISOString(), server_seed_ciphertext: encrypted.ciphertext,
     server_seed_iv: encrypted.iv, server_seed_hash: await sha256(seed), client_seed: clientSeed,
     nonce, crash_multiplier: crash, min_crash_multiplier: minimum, max_crash_multiplier: maximum,
-    algorithm_version: "aviator-studio-crash-1pct-v2", distribution_mode: "provably_fair_crash_1pct_v2",
+    algorithm_version: "aviator-studio-bounded-v1", distribution_mode: "uniform_bounded_v1",
     config_snapshot: {
       min_bet_bdt: config.min_bet_bdt, max_bet_bdt: config.max_bet_bdt,
       maximum_gross_payout_bdt: config.maximum_gross_payout_bdt,
       min_crash_multiplier: config.min_crash_multiplier,
       max_crash_multiplier: config.max_crash_multiplier,
       effective_min_crash_multiplier: minimum, effective_max_crash_multiplier: maximum,
-      distribution_mode: "provably_fair_crash_1pct_v2", house_edge: minimum === 1 ? 0.01 : null, rtp_target: minimum === 1 ? 0.99 : null,
+      distribution_mode: "uniform_bounded_v1",
       revision: config.revision,
     },
   }).select("*").single();
@@ -122,19 +122,6 @@ async function advanceRound(round: any) {
   }
 
   if (round.phase === "RUNNING" && round.started_at) {
-    const elapsed = Math.max(0, now - Date.parse(round.started_at));
-    const duration = Math.log(Number(round.crash_multiplier)) / curveRate;
-    if (elapsed >= duration) {
-      const crashAt = new Date(Date.parse(round.started_at) + duration).toISOString();
-      const stamp = new Date().toISOString();
-      const { data, error } = await db.from("aviator_studio_rounds")
-        .update({ phase: "CRASHED", crashed_at: crashAt, updated_at: stamp })
-        .eq("id", round.id).eq("phase", "RUNNING").select("*").maybeSingle();
-      if (error) throw new Error("STUDIO_CRASH_TRANSITION_FAILED");
-      if (data) round = data;
-    }
-  }
-  if (round.phase === "RUNNING" && round.started_at) {
     const elapsed = Math.max(0, Date.now() - Date.parse(round.started_at));
     const liveMultiplier = Math.floor(Math.exp(curveRate * elapsed) * 100) / 100;
     const { data: autoBets, error: autoError } = await db.from("aviator_studio_bets")
@@ -155,6 +142,19 @@ async function advanceRound(round: any) {
     }
   }
 
+  if (round.phase === "RUNNING" && round.started_at) {
+    const elapsed = Math.max(0, now - Date.parse(round.started_at));
+    const duration = Math.log(Number(round.crash_multiplier)) / curveRate;
+    if (elapsed >= duration) {
+      const crashAt = new Date(Date.parse(round.started_at) + duration).toISOString();
+      const stamp = new Date().toISOString();
+      const { data, error } = await db.from("aviator_studio_rounds")
+        .update({ phase: "CRASHED", crashed_at: crashAt, updated_at: stamp })
+        .eq("id", round.id).eq("phase", "RUNNING").select("*").maybeSingle();
+      if (error) throw new Error("STUDIO_CRASH_TRANSITION_FAILED");
+      if (data) round = data;
+    }
+  }
   if (round.phase === "CRASHED") {
     const { data: settlement, error: settleError } = await db.rpc(
       "aviator_studio_settle_crashed_round", { p_round_id: round.id },
