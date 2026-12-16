@@ -714,3 +714,14 @@ This section supersedes the earlier Phase 2 statuses in sections 22–24 where l
 - [x] No Studio component markup, React state, bet handlers, amount logic, Autoplay/Auto Cash Out logic, API calls, server stream, fairness, settlement, database, Bridge, Wallet, or SQL was changed.
 - [x] No files under `app/PlayGames/Aviator/` were modified.
 - [ ] GitHub Actions build/deploy and Android verification of the full no-scroll screen remain pending.
+
+
+## Aviator Studio isolated sandbox execution and recovery tests — 2026-12-16
+
+- [x] Added `supabase/functions/_shared/aviator-studio-sandbox.test.ts`: a standalone in-memory state-machine harness for Auto Bet (two slots and round cap), Auto Cash Out target-before-crash, Cancel/Refund retry, crash-loss settlement, pending Win Credit recovery, and phase/race rejection.
+- [x] The harness has no Supabase client, environment secrets, Auth calls, network access, Bridge requests, Wallet calls, SQL, or database writes. Each scenario asserts zero Bridge calls and zero database writes.
+- [x] Added the sandbox test command to the GitHub Pages CI workflow so the tests run on every main-branch deployment.
+- [x] No Universal Gaming Bridge source/configuration, Project 1, existing Aviator, Studio live Engine/Player API, or Project 2 database was changed for this sandbox harness.
+- [ ] Verify the new CI run completes successfully, including the sandbox tests and production static build/deploy.
+- [ ] This is deterministic in-memory lifecycle coverage, not a live PostgreSQL RPC/concurrency test and not proof of Bridge-backed settlement. Keep the Studio Game and its Bridge registration disabled until separate isolated database tests and all production gates pass.
+- [ ] Autonomous background Engine scheduling and browser-independent Auto Bet remain outstanding. Do not install a scheduler or deploy Bridge-calling Engine changes as part of sandbox verification.
