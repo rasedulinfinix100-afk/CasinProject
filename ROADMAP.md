@@ -5510,3 +5510,14 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Back up ProfilePage, PlayerCard and LevelCard source/styles before this layout refinement under `backups/2026-12-16/profile-card-reference-layout-before/`.
 - [x] No wallet/balance API, SQL, Project 1 data, Bridge or game logic changed.
 - [ ] Verify build and inspect the deployed card on Android Chrome.
+
+
+## User Bonus Promo Claim Reference Design — 2026-12-16
+
+- [x] Back up the current User Bonus component and stylesheet before the visual redesign.
+- [x] Rework the promo claim form to follow the supplied reference: dark red/black hero background, subtle ticket watermark, centered promotional heading, neon red outlined code field with ticket icon and separator, and a prominent red gift Claim Bonus button.
+- [x] Add a typewriter placeholder that types `ENTER YOUR PROMO CODE`, pauses, erases, and repeats while the input is empty; typed user input immediately takes precedence.
+- [x] Keep the existing promo claim submit handler, validation, idempotency key, claim success/error handling, duplicate-claim dialog and wallet credit flow unchanged.
+- [x] Keep the supplied Global Aviator palette scoped to the User Bonus page and preserve the existing claim/duplicate modal behavior.
+- [ ] Verify GitHub Pages build and visually test the page on Android Chrome.
+- [x] No SQL, Project 1 Wallet API, Bridge or game logic changed.
