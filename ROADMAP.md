@@ -5663,3 +5663,13 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - No SQL/schema, Supabase Edge Function, wallet API, Universal Gaming Bridge, Aviator Studio bet/cashout/refund/settlement behavior, or existing Aviator game logic changed.
 - The reference screenshot's public bet rows and All Bets/Top Wins datasets are not currently provided by the existing player API (it returns only the signed-in user's bets). This update implements the requested tab bar only; populating public bet lists requires a separately approved, privacy-safe read-only feed source.
 - Deployment and device-level visual verification require a successful GitHub Pages workflow and a fresh mobile check.
+
+
+## Aviator Studio Bet Tabs Physical-Size Correction — 2026-12-16
+
+- Backed up the current stylesheet and roadmap under `backups/2026-12-16/aviator-studio-bet-tabs-physical-size-fix-before/`.
+- Rechecked both supplied screenshots: each source image is 709 × 1536 pixels. The current screenshot includes the mobile browser chrome and renders CSS pixels at approximately twice the physical screenshot scale, explaining why the previous 53px CSS tab container appeared about 104px tall.
+- Added a mobile-only sizing override for the All Bets / My Bets / Top Wins segmented bar: 28 CSS px outer height (approximately 56 physical screenshot px at 2x), 20 CSS px active pill (approximately 40 physical px), 9 CSS px label font (approximately 18 physical px), and 7 CSS px side margin.
+- Kept the three equal columns, existing active/inactive colors, and tab selection behavior. No data source or bet/game behavior changed.
+- CSS-only; no TSX, database, Supabase function, wallet, Universal Gaming Bridge, or existing Aviator logic changed.
+- Verify the final physical rendering on the same 709px device screenshot after GitHub Pages deployment; exact browser zoom/device scale may vary.
