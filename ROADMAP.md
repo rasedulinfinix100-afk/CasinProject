@@ -5355,3 +5355,16 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Add a tiny `beforeInteractive` bootstrap in the root layout to synchronously read the existing player/admin display-mode keys and set root theme attributes before first paint; keep provider and its persisted settings as source of truth.
 - [x] No login API, authentication, Supabase, Wallet, Bridge, SQL, game or admin functionality changed.
 - [ ] Verify on Android Chrome after Pages deployment: no blue flash on reload; persisted player/admin theme remains correct; login elements render at 80% scale.
+
+
+## Login Mobile Fit, Field Surface and Focus Cleanup — 2026-12-16
+
+- [x] Inspect the user's latest 7.44-second mobile screen recording. Confirmed the right side of the login form is clipped: the phone field, password field, forgot-password label and button extend beyond the viewport.
+- [x] Identify the prior 20% sizing implementation as a root cause candidate: `zoom:.8` combined with `width:min(125%,600px)` on the content container, which can produce oversized layout width and horizontal overflow.
+- [x] Remove that zoom/125% width combination and explicitly constrain login content, form, input shells and flex inputs to the viewport width.
+- [x] Compact vertical spacing and controls for mobile; use dynamic viewport sizing and tighter short-screen spacing to reduce unnecessary scrolling.
+- [x] Replace navy/grey input fill with the site's primary near-black `#080609` on both input shells and actual input elements.
+- [x] Remove the yellow focus outline on login fields and controls; retain a subtle red border cue on focused fields.
+- [x] Scope changes to Login Page CSS only. No authentication, login API, session, Wallet, Bridge, game, SQL or Edge Function logic changed.
+- [ ] Verify the page on Android Chrome at the user's actual device dimensions and confirm no horizontal clipping or unnecessary vertical scroll.
+- [ ] Verify field focus, password visibility, and login behavior after deployment.
