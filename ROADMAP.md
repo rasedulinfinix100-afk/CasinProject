@@ -5479,3 +5479,14 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Add a Bet History route-scoped high-specificity theme layer using the supplied `#080507` background, red `#FF1744` / `#FF2453`, gold focus `#FFD21C`, header gradient, card `#171218`, and border `rgba(255,35,70,0.38)`.
 - [x] Keep the palette override limited to `.bet-history-page`; no other page, API, SQL, Edge Function, wallet, Bridge or game logic changed.
 - [ ] Verify the deployed Bet History page in both theme modes and confirm computed colors on Android Chrome.
+
+
+## Profile Information Card Redesign — 2026-12-16
+
+- [x] Back up the existing `PlayerCard.tsx` and `PlayerCard.css` before the visual redesign.
+- [x] Replace the compact Your Account / Game ID row with a larger profile information card inspired by the supplied reference: circular avatar, static VIP3 badge, prominent Game ID and copy action, nickname display with a non-functional edit pencil for a later phase, joined date, and wallet balance.
+- [x] Read the joined date from the authenticated Supabase session's existing `user.created_at` metadata; no new profile column or SQL migration.
+- [x] Load the current balance using the existing `withdrawal-api` history action and show a shimmer skeleton until the value arrives; no refresh button.
+- [x] Keep avatar selection and all existing profile shortcuts/actions intact. VIP3 and nickname edit are presentation-only placeholders for gradual future implementation.
+- [ ] Verify build/deployment and visually test the profile card on Android Chrome; confirm the balance loads and joined date matches the authenticated account.
+- [x] No Project 1 SQL, Wallet API, Edge Functions, Universal Gaming Bridge, or game logic was changed.
