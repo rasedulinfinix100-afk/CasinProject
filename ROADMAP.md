@@ -5962,3 +5962,15 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [ ] Measure Player API SSE/JSON requests and Engine lease/round/config/bet queries after live use; do not claim reduced usage until measured.
 - [ ] Verify bet/cancel/cashout/settlement only through owner-approved controlled testing; no financial logic was changed in this patch.
 - [x] No Supabase Edge Function source/deployment, SQL/schema/table, Project 1, Wallet API, Universal Gaming Bridge, Original Aviator, or Studio financial endpoint was changed.
+
+### Limbo — immediate debit and settlement response improvement (2026-12-17)
+- [x] Owner explicitly approved the narrowly scoped Limbo-only improvement for immediate debit/acceptance/result/credit feedback.
+- [x] Updated only the new Project 2 limbo-player-api function: the existing prepare action now commits the server-seed hash, performs the Bridge debit in the same request, and returns the accepted bet plus the authoritative post-debit balance. The subsequent play action resolves the already-debited round and performs win credit using the same idempotent operation keys.
+- [x] Existing debit retry and pending-operation behavior is preserved; a retry with an existing debit operation does not create a second debit.
+- [x] Updated Limbo frontend state to display Debiting / Bet Accepted / Result stages, apply the authoritative debit balance immediately after the debit response, and apply the win-credit balance before the short result animation.
+- [x] Reduced the standard result animation from 900ms to 180ms; the instant setting remains faster.
+- [x] Deployed Project 2 limbo-player-api v10 ACTIVE with gateway JWT verification still disabled because the function validates the Project 1 player token itself.
+- [x] GitHub changes were committed directly to main: a05fa409e8044bc991a9db93da13b28b7e0f20fe and de23c41281e8159e6f27b6b19c1e153bd5c357cf.
+- [ ] GitHub Pages workflow run 49909683597 was still pending at the last check; verify build and deployed artifact before asking the owner to test.
+- [ ] Run a fresh owner-driven manual Bet and reconcile the new request timing, debit ledger timestamp, acceptance response, result, settlement credit, and final balance. No live bet was initiated by the assistant.
+- [x] No Project 1 Wallet API/SQL/functions, Universal Gaming Bridge, Aviator, Aviator Studio, Jackpot A, or other existing game functions were changed.
