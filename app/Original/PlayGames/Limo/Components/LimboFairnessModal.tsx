@@ -1,0 +1,50 @@
+"use client";
+import {useState} from "react";
+import type {LimboBet} from "./limbo.types";
+
+async function verifyBet(b:LimboBet) {
+  if(!b.server_seed||!b.server_seed_hash||!b.client_seed||b.nonce==null||b.result_multiplier==null) return false;
+  const enc=new TextEncoder(),seed=enc.encode(b.server_seed);
+  const hash=new Uint8Array(await crypto.subtle.digest("SHA-256",seed));
+  const hashHex=Array.from(hash,x=>x.toString(16).padStart(2,"0")).join("");
+  const key=await crypto.subtle.importKey("raw",seed,{name:"HMAC",hash:"SHA-256"},false,["sign"]);
+  const sig=new Uint8Array(await crypto.subtle.sign("HMAC",key,enc.encode("limbo-hmac-sha256-v1|"+b.id+"|"+b.client_seed+"|"+b.nonce)));
+  let sample=0n; for(const byte of sig) sample=(sample<<8n)|BigInt(byte);
+  const space=1n<<256n; let units=(99n*space)/(space-sample);
+  if(units<100n) units=100n; if(units>100000000n) units=100000000n;
+  return hashHex===b.server_seed_hash && Number(units)/100===b.result_multiplier;
+}
+export default function LimboFairnessModal(p:{
+  open:boolean;bet:LimboBet|null;clientSeed:string;setClientSeed:(v:string)=>void;onClose:()=>void;
+}) {
+  const [verified,setVerified]=useState<boolean|null>(null);
+  const [view,setView]=useState<"main"|"change_seed"|"verify_seed">("main");
+  if(!p.open) return null;
+  const runVerify=async()=>{try{setVerified(p.bet?await verifyBet(p.bet):false);}catch{setVerified(false);}};
+  return <div className="limbo-modal-overlay" onClick={p.onClose}>
+    <div className="limbo-modal-content" onClick={e=>e.stopPropagation()}>
+      <div className="limbo-modal-header"><h3>Provably Fair</h3><button onClick={p.onClose}>✕</button></div>
+      <div className="limbo-modal-body">
+        {view==="main"&&<>
+          <p style={{color:"#aaa",fontSize:13,marginBottom:15}}>Each settled round includes a verifiable HMAC-SHA256 result proof.</p>
+          <div className="limbo-fairness-group"><label>Server Seed (Hashed)</label><div className="limbo-fairness-input"><code>{p.bet?.server_seed_hash??"Available after first round"}</code></div></div>
+          <div className="limbo-fairness-group"><label>Client Seed</label><div className="limbo-fairness-input"><code>{p.bet?.client_seed??p.clientSeed}</code></div></div>
+          <div className="limbo-fairness-group"><label>Nonce</label><div className="limbo-fairness-input"><code>{p.bet?.nonce??"—"}</code></div></div>
+          <div className="limbo-fairness-btn-group"><button className="limbo-btn-secondary" onClick={()=>setView("change_seed")}>Change Seed</button><button className="limbo-btn-secondary" onClick={()=>setView("verify_seed")}>Verify Seed</button></div>
+        </>}
+        {view==="change_seed"&&<>
+          <button className="limbo-back-btn" onClick={()=>setView("main")}>← Back</button>
+          <h4 style={{color:"#fff",marginTop:0,marginBottom:15}}>Change Client Seed</h4>
+          <div className="limbo-fairness-group"><label>New Client Seed</label><div className="limbo-fairness-input"><input value={p.clientSeed} maxLength={64} onChange={e=>p.setClientSeed(e.target.value.replace(/[^a-zA-Z0-9_-]/g,""))}/></div></div>
+          <button className="limbo-btn-secondary" style={{width:"100%",marginTop:10}} onClick={()=>{setVerified(null);setView("main");}}>Save Seed</button>
+        </>}
+        {view==="verify_seed"&&<>
+          <button className="limbo-back-btn" onClick={()=>setView("main")}>← Back</button>
+          <h4 style={{color:"#fff",marginTop:0,marginBottom:15}}>Verify Latest Result</h4>
+          {p.bet?.server_seed?<div className="limbo-verify-result-box"><p>Last Multiplier:</p><h4 style={{color:p.bet.is_win?"#00E701":"#ff4d4d"}}>{p.bet.result_multiplier?.toFixed(2)}x ({p.bet.is_win?"Win":"Loss"})</h4><p style={{marginTop:10}}>Server Seed: <code>{p.bet.server_seed}</code></p><p>Nonce: <strong>{p.bet.nonce}</strong></p></div>:<p style={{color:"#aaa",fontSize:13}}>A settled round is required for verification.</p>}
+          <button className={`limbo-btn-secondary ${verified?"verified":""}`} style={{width:"100%",marginTop:10}} onClick={runVerify}>{verified===null?"Run Verification":verified?"Verified ✓":"Verification Failed"}</button>
+        </>}
+      </div>
+    </div>
+  </div>;
+}
