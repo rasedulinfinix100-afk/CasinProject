@@ -115,7 +115,7 @@ export default function SiteHeader() {
         }
         .site-header .brand-dot { color:#ff4768 !important; }
         .site-header .balance-label { color:rgba(255,255,255,.72) !important; }
-        .site-header .header-balance strong { color:#fff !important; }
+        .site-header .header-balance strong { color:#ff4768 !important; }
         .site-header .balance-value { display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap; }
         .site-header .balance-icon { width:14px;height:14px;flex:0 0 14px;fill:none;stroke:#ff4768;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round; }
         .site-header .balance-skeleton { display:flex;align-items:center;justify-content:flex-end;gap:4px;height:22px;min-width:82px; }
