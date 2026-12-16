@@ -5716,3 +5716,14 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - Header now shows Min 1.01x / Max 999x; initial/reset multiplier is 5.00x; green action button displays the currently entered multiplier and confirms it. The slot's Auto Cash Out control toggles the feature off when active; pressing it again opens the editor. Per-slot target remains independent.
 - Frontend validation caps the target at the lower of 999x and the existing server-provided maximum. No engine/player API, SQL/schema, Project 1 Wallet, Universal Gaming Bridge, or existing Aviator game logic changed.
 - GitHub Pages build and on-device visual/functional verification remain pending.
+
+
+## Aviator Studio isolated sandbox execution and recovery tests — 2026-12-16
+
+- [x] Added `supabase/functions/_shared/aviator-studio-sandbox.test.ts`: a standalone in-memory state-machine harness for Auto Bet (two slots and round cap), Auto Cash Out target-before-crash, Cancel/Refund retry, crash-loss settlement, pending Win Credit recovery, and phase/race rejection.
+- [x] The harness has no Supabase client, environment secrets, Auth calls, network access, Bridge requests, Wallet calls, SQL, or database writes. Each scenario asserts zero Bridge calls and zero database writes.
+- [x] Added the sandbox test command to the GitHub Pages CI workflow so the tests run on every main-branch deployment.
+- [x] No Universal Gaming Bridge source/configuration, Project 1, existing Aviator, Studio live Engine/Player API, or Project 2 database was changed for this sandbox harness.
+- [ ] Verify the new CI run completes successfully, including the sandbox tests and production static build/deploy.
+- [ ] This is deterministic in-memory lifecycle coverage, not a live PostgreSQL RPC/concurrency test and not proof of Bridge-backed settlement. Keep the Studio Game and its Bridge registration disabled until separate isolated database tests and all production gates pass.
+- [ ] Autonomous background Engine scheduling and browser-independent Auto Bet remain outstanding. Do not install a scheduler or deploy Bridge-calling Engine changes as part of sandbox verification.
