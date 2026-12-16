@@ -5755,3 +5755,25 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - Read-only math check: 3.62 seconds => 1.24x; 47.86 seconds => 17.67x, matching the recorded round crash point.
 - No historical bet or balance was modified. No Universal Gaming Bridge, Project 1, or original Aviator changes.
 - Live wallet settlement was not invoked as part of verification.
+
+
+## Aviator Studio — Engine v7 / Player API v10 rollout and Frontend failure investigation — 2026-12-17
+
+### Latest source and deployment status
+- [x] Re-read the current Studio Master Roadmap and detailed feature roadmap before recording this update.
+- [x] Verified GitHub `main` source for `supabase/functions/aviator-studio-engine/index.ts`, `supabase/functions/aviator-studio-player-api/index.ts`, `app/PlayGames/AviatorStudio/Components/AviatorStudioGame.tsx`, `app/PlayGames/AviatorStudio/Components/aviator-studio.css`, `app/PlayGames/AviatorStudio/page.tsx`, and `lib/aviatorStudio.ts`.
+- [x] Record Engine v7 as deployed per the preceding deployment report; its source includes the long-lived `action: "stream"` SSE loop, 900ms engine lease, round advancement, auto-cashout processing and pending-win recovery.
+- [x] Record Player API v10 as deployed by the owner on 2026-12-17 (owner reported deployment success); its source opens one upstream Engine SSE stream per player connection, attaches that player's current-round bets, aborts upstream on disconnect, and keeps `state` read-only (no Engine tick).
+- [x] Record the current frontend source uses `aviatorStudioStream()`, SSE parsing/reconnect, a 1.5-second reconnect delay, and a 2-second state fallback only while `streamConnected` is false. Balance refresh remains every 15 seconds.
+- [x] Record that the owner now reports the Aviator Studio frontend game is not working. Deployment success is not runtime proof.
+- [ ] Identify the exact live failure from the browser-visible error / Network response and Project 2 function invocation outcome before changing code.
+- [ ] Verify the Player API stream returns a valid first SSE data frame and that the Engine stream returns a non-error round/config payload.
+- [ ] Verify round progression with an authenticated Studio player connection; confirm the frontend receives round phase and multiplier updates.
+- [ ] Review the stream-connected fallback behavior: the frontend sets `streamConnected = true` immediately after receiving HTTP response headers, before receiving a valid SSE frame. If the response stays open but emits no usable frame, the 2-second state fallback is suppressed. Treat this as a concrete source-level risk to test, not yet a confirmed root cause.
+- [ ] Measure the per-player stream query cost: each Engine frame currently triggers a current-player bet lookup in Player API; Engine stream itself performs lease/round/config reads each 900ms even when a particular connection does not acquire the lease. Do not add verbose logs or unnecessary repeated queries.
+- [ ] After the failure is isolated and explicitly approved, make a Studio-only correction and run build/type checks plus safe live stream verification. Do not test with live player funds.
+- [ ] Bet Debit, Auto Bet, Cancel/Refund, manual/automatic Cash Out, Win Credit, crash-loss settlement, idempotency and recovery remain unverified in the latest v10 rollout; do not infer their correctness from deployment status.
+- [x] No code, SQL, Edge Function, deployment, Bridge, wallet, or player transaction was changed during this investigation/documentation step.
+- [x] Original Aviator, Project 1 Wallet API/SQL/functions, and existing Universal Gaming Bridge implementation remain out of scope and unchanged.
+
+**Current status:** Engine v7 and Player API v10 deployment are recorded from prior reports, but Studio frontend is reported broken and root cause is not yet established. Do not mark Studio production-ready or claim live gameplay verification.
