@@ -3,7 +3,7 @@ type Props = {
   betAmount: string; setBetAmount: (value: string) => void;
   targetMultiplier: number; onTargetChange: (value: string) => void;
   chance: number; balance: number; profit: number;
-  isRolling: boolean; pending: boolean; onPlay: () => void;
+  isRolling: boolean; pending: boolean; playStage: "idle"|"debiting"|"accepted"|"resolving"; onPlay: () => void;
 };
 export default function LimboBetControls(p: Props) {
   const locked = p.isRolling || p.pending;
@@ -19,7 +19,7 @@ export default function LimboBetControls(p: Props) {
       </div>
     </div>
     <button className={`limbo-bet-btn ${p.isRolling ? "rolling" : ""}`} onClick={p.onPlay} disabled={p.isRolling}>
-      {p.isRolling ? "Playing..." : p.pending ? "Retry Pending Round" : "Bet"}
+      {p.playStage==="debiting" ? "Debiting..." : p.playStage==="accepted" ? "Bet Accepted" : p.playStage==="resolving" ? "Result..." : p.pending ? "Retry Pending Round" : "Bet"}
     </button>
     <div className="limbo-amount-section">
       <div className="limbo-amount-group">
