@@ -38,6 +38,7 @@ export default function LimboGame() {
   const historyRef=useRef<HTMLDivElement>(null);
 
   const latestBet=bets.find(b=>b.status==="settled")??null;
+  const fairnessBet=bets.find(b=>["pending_debit","accepted","settlement_pending"].includes(b.status))??latestBet;
   const settledBets=useMemo(()=>bets.filter(b=>b.status==="settled"),[bets]);
   const profit=Number((Number(betAmount)*targetMultiplier-Number(betAmount)).toFixed(2));
 
@@ -100,6 +101,7 @@ export default function LimboGame() {
           setPendingRequestId(null);setErrorMsg("");
         }else if(response.bet.status==="failed"){
           setPendingRequestId(null);
+          setCommitmentHash(null);
           setErrorMsg("Bet was not accepted. Check your balance and try again.");
         }else{
           setPendingRequestId(requestId);
@@ -146,7 +148,7 @@ export default function LimboGame() {
       onHistory={()=>{setIsSettingsOpen(false);setIsBetHistoryOpen(true);}}/>
     <LimboBetHistoryModal open={isBetHistoryOpen} bets={bets} onClose={()=>setIsBetHistoryOpen(false)}/>
     <LimboStatsModal open={isGraphOpen} bets={bets} onClose={()=>setIsGraphOpen(false)}/>
-    <LimboFairnessModal open={isFairnessOpen} bet={latestBet} clientSeed={clientSeed}
+    <LimboFairnessModal open={isFairnessOpen} bet={fairnessBet} clientSeed={clientSeed}
       commitmentHash={commitmentHash} setClientSeed={setClientSeed} onClose={()=>setIsFairnessOpen(false)}/>
   </div>;
 }
