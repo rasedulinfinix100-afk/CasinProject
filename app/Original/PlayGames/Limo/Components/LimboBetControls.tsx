@@ -8,7 +8,7 @@ type Props = {
 export default function LimboBetControls(p: Props) {
   const locked = p.isRolling || p.pending;
   const payout = Number(p.betAmount || 0) * p.targetMultiplier;
-  const stage = p.playStage==="debiting" ? "Debiting..." : p.playStage==="accepted" ? "Bet Accepted" : p.playStage==="resolving" ? "Result..." : p.pending ? "Retry Pending Round" : "Bet";
+  const stage = p.isRolling ? "Playing..." : p.pending ? "Retry Pending Round" : "Bet";
   return <section className="limbo-controls-card">
     <button className={`limbo-bet-btn ${p.isRolling ? "rolling" : ""}`} onClick={p.onPlay} disabled={p.isRolling}>
       <strong>{stage}</strong><span>Manual single round</span>
