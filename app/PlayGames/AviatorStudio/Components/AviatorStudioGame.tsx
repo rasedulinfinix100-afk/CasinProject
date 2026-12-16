@@ -64,17 +64,27 @@ export default function AviatorStudioGame() {
   const requestIds = useRef(new Map<string, string>());
 
   const refresh = useCallback(async () => {
-    const result = await aviatorStudioRequest("aviator-studio-player-api", { action: "state" });
-    if (result.error) {
-      setError(result.error.message);
+    const recoveryController = new AbortController();
+    const timeout = window.setTimeout(() => recoveryController.abort(), 5000);
+    try {
+      const result = await aviatorStudioRequest(
+        "aviator-studio-player-api",
+        { action: "state" },
+        recoveryController.signal,
+      );
+      if (result.error) {
+        setError(result.error.message);
+        setLoading(false);
+        return;
+      }
+      setError("");
+      setRound(result.data?.round ?? null);
+      setConfig(result.data?.config ?? null);
+      setMyBets(Array.isArray(result.data?.my_bets) ? result.data.my_bets : []);
       setLoading(false);
-      return;
+    } finally {
+      window.clearTimeout(timeout);
     }
-    setError("");
-    setRound(result.data?.round ?? null);
-    setConfig(result.data?.config ?? null);
-    setMyBets(Array.isArray(result.data?.my_bets) ? result.data.my_bets : []);
-    setLoading(false);
   }, []);
 
   const refreshBalance = useCallback(async () => {
@@ -136,7 +146,10 @@ export default function AviatorStudioGame() {
         recoveryInProgress = true;
         setError("Live updates paused. Reconnecting…");
         controller?.abort();
-        void refresh().finally(() => scheduleReconnect(1200));
+        void refresh().finally(() => {
+          recoveryInProgress = false;
+          scheduleReconnect(1200);
+        });
       }, 3000);
     };
 
@@ -200,7 +213,7 @@ export default function AviatorStudioGame() {
         clearWatchdog();
         if (active && !recoveryInProgress) {
           if (!receivedValidState) {
-            void refresh().finally(() => scheduleReconnect(1600));
+            void refresh().finally(() => scheduleReconnect(1200));
           } else {
             scheduleReconnect(1200);
           }
