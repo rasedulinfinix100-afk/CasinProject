@@ -187,8 +187,22 @@ Deno.serve(async (req: Request) => {
     });
   }
 
-  // INITIAL PLAYER STATE: does not invoke Engine Tick.
+  // PLAYER STATE POLL: drive one lease-protected Engine tick before reading authoritative state.
   if (action === "state") {
+    const tickResponse = await fetch(supabaseUrl + "/functions/v1/aviator-studio-engine", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": serviceKey,
+        "Authorization": "Bearer " + serviceKey,
+      },
+      body: JSON.stringify({ action: "tick" }),
+    });
+    const tickResult = await tickResponse.json().catch(() => ({}));
+    if (!tickResponse.ok || tickResult?.error) {
+      return reply({ error: tickResult?.error || "STUDIO_ENGINE_TICK_UNAVAILABLE" }, 503);
+    }
+
     const { data: round } = await db
       .from("aviator_studio_rounds")
       .select(
