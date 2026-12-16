@@ -1,0 +1,2124 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap');
+
+:root{
+  font-family:'Manrope',sans-serif;color:#EDF2F7;background:#070B14;font-synthesis:none;
+  text-rendering:optimizeLegibility;font-weight:400;
+  --bg:#070B14;--panel:#101A2A;--panel2:#17263B;
+  --accent:#5ABAD8;--accent2:#267E9E;--muted:#9AA9BA;--line:rgba(163,184,207,.14);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-width:320px;min-height:100%;background:#070B14}
+body{color:#EDF2F7}
+button,input{font:inherit}
+button{cursor:pointer}
+.brand{display:inline-flex;align-items:center;gap:10px;color:#F4F7FA;text-decoration:none;font-family:'Sora',sans-serif;font-size:17px;font-weight:700;letter-spacing:1.8px}
+.brand-mark{width:32px;height:32px;display:grid;place-items:center;border-radius:9px;background:linear-gradient(145deg,#5ABAD8,#1676B5);color:#061321;font-size:21px;font-weight:700}
+.brand-dot{color:#5ABAD8}
+.button{border:1px solid transparent;border-radius:9px;font-weight:700;transition:transform .18s,background .18s,border-color .18s}
+.button:hover{transform:translateY(-1px)}
+.button-primary{background:linear-gradient(135deg,#79CBE4,#267E9E);color:#061522;box-shadow:0 5px 16px rgba(38,126,158,.18)}
+.button-primary:hover{background:linear-gradient(135deg,#79D9FA,#20A5DC)}
+.auth-page{
+  min-height:100svh;width:100%;padding:14px;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 50% 0%,rgba(37,145,202,.13),transparent 50%),#070B14;
+}
+.auth-card{
+  width:min(100%,390px);padding:23px;border:1px solid rgba(163,184,207,.14);border-radius:17px;
+  background:linear-gradient(145deg,rgba(20,33,52,.99),rgba(14,24,40,.99));
+  box-shadow:0 16px 48px rgba(0,0,0,.34);
+}
+.auth-form{display:flex;flex-direction:column;gap:7px}
+.auth-form label{font-size:12px;font-weight:600;color:#DCE6F2;margin-top:5px}
+.auth-form input{
+  width:100%;height:44px;border:1px solid rgba(186,205,229,.18);border-radius:9px;
+  background:#0B1525;color:#EDF2F7;padding:0 12px;outline:none;font-size:14px;
+}
+.auth-form input::placeholder{color:#8192A8}
+.auth-form input:focus{border-color:rgba(90,186,216,.85);box-shadow:0 0 0 2px rgba(90,186,216,.11)}
+.phone-field{display:flex;align-items:center;height:44px;border:1px solid rgba(186,205,229,.18);border-radius:9px;background:#0B1525;overflow:hidden}
+.phone-field:focus-within{border-color:rgba(90,186,216,.85);box-shadow:0 0 0 2px rgba(90,186,216,.11)}
+.phone-field .phone-prefix{height:100%;display:flex;align-items:center;padding:0 0 0 12px;color:#79CBE4;font-size:14px;font-weight:700}
+.phone-field input{height:100%;border:0;border-radius:0;background:transparent;box-shadow:none!important}
+.phone-field input:focus{border:0}
+.game-id-field input{padding-left:12px}
+.button-submit{height:46px;margin-top:9px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;border-radius:9px}
+.button-submit:disabled{opacity:.65;cursor:wait;transform:none}
+.form-notice{margin:3px 0 0;padding:9px 11px;border-radius:8px;background:rgba(90,186,216,.09);color:#A9DFF4;font-size:11px;line-height:1.45}
+.auth-switch{text-align:center;color:var(--muted);font-size:12px;margin:10px 0 0}
+.auth-switch a{color:#79CBE4;font-weight:700;text-decoration:none}
+.auth-switch a:hover{text-decoration:underline}
+.game-id-result{margin-top:4px;padding:10px;border:1px solid rgba(90,186,216,.28);border-radius:9px;background:rgba(90,186,216,.07);display:flex;flex-direction:column;gap:4px}
+.game-id-result span{font-size:9px;color:#B4C9DC;text-transform:uppercase;letter-spacing:1.2px}
+.game-id-result strong{font-family:'Sora',sans-serif;font-size:19px;color:#79CBE4;letter-spacing:.8px}
+@media(max-width:520px){
+ .auth-page{padding:10px}
+ .auth-card{width:min(100%,370px);padding:19px 17px;border-radius:15px}
+ .auth-form{gap:6px}
+ .auth-form label{font-size:11px;margin-top:4px}
+ .auth-form input,.phone-field{height:42px;font-size:13px}
+ .phone-field .phone-prefix{font-size:13px;padding-left:11px}
+ .button-submit{height:44px;font-size:13px;margin-top:8px}
+ .auth-switch{font-size:11px;margin-top:9px}
+}
+@media(max-height:650px){
+ .auth-page{align-items:flex-start;padding-top:12px;padding-bottom:12px}
+ .auth-card{padding-top:16px;padding-bottom:16px}
+ .auth-form{gap:5px}
+ .auth-form label{margin-top:2px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+
+/* Branded static 404 page */
+.not-found-page{
+  min-height:100svh;display:flex;align-items:center;justify-content:center;
+  padding:20px;background:radial-gradient(ellipse at 50% 0%,rgba(37,145,202,.13),transparent 50%),#070B14;
+}
+.not-found-card{
+  width:min(100%,420px);padding:34px 26px;text-align:center;
+  border:1px solid rgba(163,184,207,.14);border-radius:18px;
+  background:linear-gradient(145deg,#142134,#0E1828);
+  box-shadow:0 16px 48px rgba(0,0,0,.34);
+}
+.not-found-code{display:inline-block;font-family:'Sora',sans-serif;font-size:clamp(58px,16vw,82px);line-height:1;font-weight:700;letter-spacing:-3px;color:#79CBE4}
+.not-found-card h1{margin:15px 0 8px;font-family:'Sora',sans-serif;font-size:22px;color:#EDF2F7}
+.not-found-card p{margin:0 auto 22px;max-width:290px;color:#9AA9BA;font-size:13px;line-height:1.6}
+.not-found-home{display:inline-flex;min-height:42px;align-items:center;justify-content:center;padding:0 20px;border-radius:9px;background:linear-gradient(135deg,#79CBE4,#267E9E);color:#061522;text-decoration:none;font-size:13px;font-weight:700}
+.not-found-home:hover{background:linear-gradient(135deg,#79D9FA,#20A5DC)}
+
+/* Landing shell, account-aware header and fixed bottom navigation */
+.landing-page{min-height:100svh;background:#070B14;color:#EDF2F7;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.site-header{
+  position:sticky;top:0;z-index:30;width:100%;min-height:62px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:10px clamp(14px,4vw,28px);border-bottom:1px solid rgba(163,184,207,.11);
+  background:rgba(8,15,29,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+.header-left,.header-right{display:flex;align-items:center;gap:13px;min-width:0}
+.header-left .brand{font-size:16px;gap:8px;letter-spacing:1.4px}
+.header-left .brand-mark{width:30px;height:30px;font-size:19px}
+.header-right{justify-content:flex-end}
+.button-small{min-height:35px;padding:0 15px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;text-decoration:none;border-radius:8px}
+.header-balance{display:flex;flex-direction:column;align-items:flex-end;gap:1px;padding:3px 0}
+.balance-label{font-size:8px;letter-spacing:1.1px;font-weight:700;color:#8FA2B9}
+.header-balance strong{font-family:'Sora',sans-serif;font-size:16px;line-height:1.2;color:#EDF2F7}
+.header-loading{width:68px;height:32px;border-radius:8px;background:rgba(148,163,184,.10)}
+.header-notification-wrap{position:relative}
+.notification-button{width:34px;height:34px;display:grid;place-items:center;position:relative;border:1px solid rgba(163,184,207,.12);border-radius:9px;background:#101A2A;color:#C0CBD8}
+.notification-button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.notification-dot{position:absolute;right:7px;top:6px;width:6px;height:6px;border-radius:50%;background:#5ABAD8}
+.notification-popover{position:absolute;top:43px;left:0;width:190px;padding:12px;border:1px solid rgba(163,184,207,.14);border-radius:10px;background:#101A2A;color:#C5D2E1;font-size:12px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.landing-content{min-height:calc(100svh - 138px)}
+.bottom-nav{
+  position:fixed;z-index:40;left:0;right:0;bottom:0;min-height:66px;
+  padding:7px 12px calc(7px + env(safe-area-inset-bottom));
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;
+  border-top:1px solid rgba(163,184,207,.12);background:rgba(12,22,38,.97);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+}
+.bottom-nav-item{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  color:#8B9BAE;text-decoration:none;font-size:10px;font-weight:600;letter-spacing:.1px}
+.bottom-nav-item svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.bottom-nav-item.active{color:#79CBE4}
+.bottom-nav-item:focus-visible,.notification-button:focus-visible,.button-small:focus-visible{outline:2px solid #5ABAD8;outline-offset:3px}
+.nav-loading{opacity:.15}
+@media(min-width:700px){
+ .site-header{min-height:70px;padding-left:max(28px,calc((100vw - 1100px)/2));padding-right:max(28px,calc((100vw - 1100px)/2))}
+ .bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:min(100%,620px);border:1px solid rgba(163,184,207,.12);border-bottom:0;border-radius:14px 14px 0 0}
+}
+
+/* Bengali font fallback for the persistent site language setting. */
+html[lang="bn"],html[lang="bn"] body{font-family:'Noto Sans Bengali','Manrope',sans-serif}
+html[lang="bn"] button,html[lang="bn"] input,html[lang="bn"] textarea{font-family:inherit}
+
+/* Premium one-time-per-auth-session intro and lightweight route transitions */
+.page-enter{animation:casino-page-enter .24s ease-out both}
+@keyframes casino-page-enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.session-intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,rgba(24,104,151,.2),transparent 34%),radial-gradient(ellipse at 50% 100%,rgba(11,67,111,.18),transparent 50%),#070B14;animation:session-intro-in .38s ease-out both}
+.session-intro:before,.session-intro:after{content:"";position:absolute;inset:12px;border:1px solid rgba(90,186,216,.13);border-radius:18px;pointer-events:none}
+.session-intro:after{inset:20px;border-color:rgba(90,186,216,.07);border-radius:13px}
+.session-intro-content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;animation:session-content-in .8s .12s both}
+.session-intro-emblem{width:76px;height:76px;margin-bottom:24px;display:grid;place-items:center;border:1px solid rgba(91,205,250,.65);border-radius:23px;background:linear-gradient(145deg,#173D59,#0B1B2B);box-shadow:0 0 0 7px rgba(90,186,216,.055),0 0 48px rgba(90,186,216,.23),inset 0 0 22px rgba(90,186,216,.13);transform:rotate(-4deg)}
+.session-intro-emblem span{font:700 48px/1 'Sora',sans-serif;color:#B8EEFF;text-shadow:0 0 22px rgba(90,186,216,.8);transform:rotate(4deg)}
+.session-intro-kicker{font:600 10px/1.5 'Manrope',sans-serif;letter-spacing:5px;color:#8EB9D2}
+.session-intro-title{margin-top:7px;font:700 clamp(34px,9vw,48px)/1.1 'Sora',sans-serif;letter-spacing:5px;color:#F1F8FC;text-shadow:0 0 28px rgba(90,186,216,.22)}
+.session-intro-title span{color:#5ABAD8}
+.session-intro-rule{width:148px;height:1px;margin:20px 0 15px;background:linear-gradient(90deg,transparent,rgba(90,186,216,.7),transparent);position:relative}
+.session-intro-rule i{position:absolute;left:50%;top:-2px;width:5px;height:5px;border-radius:50%;background:#9BE7FF;box-shadow:0 0 12px #5ABAD8}
+.session-intro-subtitle{font:600 9px/1.5 'Manrope',sans-serif;letter-spacing:2.2px;color:#9DB4C7}
+.session-intro-orbit{position:absolute;width:min(82vw,430px);aspect-ratio:1;border:1px solid rgba(90,186,216,.12);border-radius:50%;box-shadow:0 0 60px rgba(15,120,180,.07);animation:session-orbit 9s linear infinite}
+.session-intro-orbit:before,.session-intro-orbit:after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:#75D9FF;box-shadow:0 0 16px 3px rgba(90,186,216,.8)}
+.session-intro-orbit:before{top:14%;left:19%}.session-intro-orbit:after{right:13%;bottom:24%;width:3px;height:3px}
+.session-intro-orbit-two{width:min(105vw,550px);border-color:rgba(90,186,216,.07);animation-direction:reverse;animation-duration:13s}
+.session-intro-glow{position:absolute;width:280px;height:280px;border-radius:50%;background:rgba(16,128,185,.11);filter:blur(70px);animation:session-glow 2.6s ease-in-out both}
+@keyframes session-orbit{to{transform:rotate(360deg)}}@keyframes session-glow{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:.85;transform:scale(1.2)}}
+@keyframes session-intro-in{from{opacity:0}to{opacity:1}}@keyframes session-content-in{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.page-enter,.session-intro,.session-intro-content,.session-intro-orbit,.session-intro-glow{animation:none!important}}
+
+
+/* CASINPROJECT PREMIUM DESIGN SYSTEM — visual layer only */
+:root{font-family:'Manrope','Noto Sans Bengali',sans-serif;color:#EDF2F7;background:#070B14;font-synthesis:none;text-rendering:optimizeLegibility;--bg:#070B14;--panel:#101A2A;--panel2:#17263B;--panel3:#1B2B40;--accent:#5ABAD8;--accent-strong:#79CBE4;--accent-deep:#267E9E;--text:#EDF2F7;--muted:#9AA9BA;--line:rgba(163,184,207,.14);--radius-card:14px;--shadow-card:0 14px 34px rgba(0,0,0,.22)}
+html,body{background:#070B14;color:#EDF2F7;font-family:'Manrope','Noto Sans Bengali',sans-serif;letter-spacing:.005em}
+button,input,textarea,select{font-family:inherit}
+h1,h2,h3,h4,.page-title,.transactions-topbar h1,.transactions-heading h2,.notice-top h1,.admin-welcome h2,.not-found-card h1{font-family:'Sora','Manrope','Noto Sans Bengali',sans-serif;letter-spacing:-.025em}
+:where(.notice-card,.transactions-list,.transaction-item,.adm-card,.adm-stats article,.anm-form,.anm-list,.admin-panel-card,.admin-metric-card,.profile-card,.referral-card,.deposit-card,.withdraw-card,.turnover-card){box-shadow:var(--shadow-card)}
+:where(.notice-card,.transactions-list,.adm-card,.anm-form,.anm-list,.admin-panel-card,.admin-metric-card){border-color:var(--line);border-radius:var(--radius-card)}
+:where(input,textarea,select):focus-visible,button:focus-visible,a:focus-visible{outline:2px solid rgba(90,186,216,.72);outline-offset:2px}
+.page-enter{animation:casino-page-enter .32s cubic-bezier(.2,.7,.2,1) both}
+@media(prefers-reduced-motion:reduce){.page-enter{animation:none!important}}
+
+
+/* ─────────────────────────────────────────────────────────────
+   CASINPROJECT — PREMIUM NIGHT UI / readable compact edition
+   Presentation-only overrides. No component or business logic.
+   ───────────────────────────────────────────────────────────── */
+:root{
+  --cp-bg:#080D17;
+  --cp-surface:#111C2C;
+  --cp-surface-raised:#162438;
+  --cp-surface-soft:#0D1726;
+  --cp-border:rgba(154,181,207,.16);
+  --cp-border-strong:rgba(111,190,218,.34);
+  --cp-text:#F2F5F9;
+  --cp-muted:#AAB8C8;
+  --cp-subtle:#8192A7;
+  --cp-accent:#70C6E2;
+  --cp-accent-bright:#91D9EF;
+  --cp-accent-deep:#247C9B;
+  --cp-success:#75D6B0;
+  --cp-danger:#F19BA8;
+  --cp-radius:15px;
+  --cp-shadow:0 12px 30px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.018);
+}
+html,body{background:var(--cp-bg);color:var(--cp-text);font-family:'Manrope','Noto Sans Bengali',sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{font-weight:500}
+h1,h2,h3,h4{color:var(--cp-text);font-family:'Sora','Manrope','Noto Sans Bengali',sans-serif;font-weight:700;letter-spacing:-.035em}
+p{line-height:1.62}
+small{letter-spacing:.005em}
+::selection{background:rgba(112,198,226,.28);color:#fff}
+:where(button,input,textarea,select){font-family:'Manrope','Noto Sans Bengali',sans-serif}
+:where(input,textarea,select){color:var(--cp-text);background:var(--cp-surface-soft);border-color:var(--cp-border);font-size:14px}
+:where(input,textarea,select)::placeholder{color:#8293A8}
+:where(input,textarea,select):focus{border-color:var(--cp-accent)!important;box-shadow:0 0 0 3px rgba(112,198,226,.12)!important;outline:0}
+:where(button,a){-webkit-tap-highlight-color:transparent}
+:where(button){font-weight:700;letter-spacing:.005em;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease}
+:where(button):active{transform:translateY(1px)}
+:where(button:focus-visible,a:focus-visible){outline:2px solid var(--cp-accent-bright);outline-offset:3px}
+
+/* Shared app surfaces */
+:where(.auth-card,.not-found-card,.admin-panel-card,.admin-metric-card,.adm-card,.adc-card,.anm-form,.anm-list,.notice-card,.notice-toolbar,.transactions-list,.referral-panel,.referral-balance-card,.profile-card,.profile-panel,.wallet-card,.deposit-card,.withdraw-card,.turnover-card,.settings-card,.account-card){
+  border:1px solid var(--cp-border);
+  border-radius:var(--cp-radius);
+  background:linear-gradient(155deg,rgba(22,36,56,.98),rgba(15,26,42,.99));
+  box-shadow:var(--cp-shadow);
+}
+:where(.notice-card,.transaction-item,.referral-rate-row,.referral-history-row,.admin-pending-row,.admin-quick-link){border-color:rgba(154,181,207,.11)}
+:where(.notice-card,.transaction-item){padding:15px}
+:where(.notice-card.unread){border-color:var(--cp-border-strong);background:linear-gradient(120deg,rgba(29,66,88,.42),rgba(17,30,47,.98))}
+:where(.notice-toolbar,.transactions-list-head){background:rgba(20,33,51,.92);border-color:var(--cp-border)}
+:where(.notice-title b,.transactions-list-head h3,.transaction-title-row>strong,.referral-panel h2,.admin-panel-heading h3){font-size:14px;letter-spacing:-.015em}
+:where(.notice-body p,.transaction-main p,.referral-muted,.referral-rate-row,.referral-history-row){font-size:13px;color:#C0CBD8}
+:where(.notice-body time,.transaction-main time,.notice-title i){font-size:11px;color:var(--cp-subtle)}
+:where(.notice-body a,.notice-toolbar button){color:var(--cp-accent-bright);font-size:12px}
+:where(.transactions-page,.profile-page,.referral-page,.notice-page,.landing-page){background:var(--cp-bg);color:var(--cp-text)}
+
+/* Wallet and transaction history: readable hierarchy, dense but not cramped */
+.transactions-content{width:min(100%,620px);padding:22px 14px 30px}
+.transactions-topbar{height:56px;background:rgba(8,13,23,.96);border-bottom-color:var(--cp-border)}
+.transactions-topbar h1{font-size:17px;letter-spacing:-.025em}
+.transactions-heading{margin:2px 3px 19px}
+.transactions-kicker{font-size:10px;letter-spacing:2px;font-weight:800;color:var(--cp-accent)}
+.transactions-heading h2{font-size:clamp(23px,5.5vw,29px);line-height:1.18;margin:8px 0 6px}
+.transactions-heading p{font-size:13px;color:var(--cp-muted)}
+.transactions-tabs{gap:10px;margin-bottom:15px}
+.transactions-tabs button{min-height:52px;border-radius:12px;font-size:14px;background:#121F31;border-color:var(--cp-border);color:#C8D3DF}
+.transactions-tabs button.active{background:linear-gradient(135deg,#183A50,#142B40);border-color:var(--cp-accent);color:var(--cp-accent-bright);box-shadow:inset 0 0 0 1px rgba(112,198,226,.16),0 5px 18px rgba(0,0,0,.16)}
+.transactions-list{border-radius:15px;background:linear-gradient(155deg,#121F31,#101B2B);border-color:var(--cp-border)}
+.transactions-list-head{min-height:49px;padding:0 15px}
+.transactions-list-head h3{font-size:14px}
+.transactions-list-head>span{font-size:11px}
+.transaction-item{padding:15px 13px;gap:11px}
+.transaction-type-icon{width:38px;height:38px;flex-basis:38px;border-radius:11px}
+.transaction-main{gap:5px}
+.transaction-title-row>strong{font-size:13px}
+.transaction-main p{font-size:12px}
+.transaction-main time{font-size:11px}
+.transaction-status{font-size:10px;padding:4px 8px;border-radius:6px}
+.transaction-reference,.transaction-reason,.transaction-bonus,.transaction-reference-id{font-size:11px}
+.transaction-amount{font-size:13px}
+.transaction-method-logo{width:42px;height:28px;border-radius:6px}
+.transactions-empty,.transactions-state{font-size:13px}
+.transactions-note{font-size:10px}
+
+/* Notification */
+.notice-page{padding:22px 15px 110px}
+.notice-top{padding:12px 3px 22px}
+.notice-top h1{font-size:25px;line-height:1.2}
+.notice-top p{font-size:13px;color:var(--cp-muted)}
+.notice-top>a,.notice-top>button{color:var(--cp-accent-bright)}
+.notice-toolbar{min-height:54px;padding:12px 15px;font-size:13px;border-radius:13px}
+.notice-card{gap:13px;margin:11px 0;padding:16px;border-radius:15px}
+.notice-icon{width:42px;height:42px;flex-basis:42px;border-radius:12px;background:linear-gradient(145deg,#173D53,#12283D);color:var(--cp-accent-bright)}
+.notice-icon svg{width:22px;height:22px}
+
+/* Referral and profile surfaces */
+.referral-page{padding:20px 15px 100px}
+.referral-header{margin-bottom:19px}
+.referral-header h1{font-size:22px}
+.referral-header p{font-size:12px;color:var(--cp-muted)}
+.referral-header>button{width:38px;height:38px;border-radius:11px;background:var(--cp-surface);border-color:var(--cp-border);color:var(--cp-accent)}
+.referral-balance-card,.referral-panel{padding:17px;border-radius:15px;margin-bottom:13px}
+.referral-balance-card{background:linear-gradient(135deg,#17364C 0%,#14263B 52%,#111D2E 100%);border-color:rgba(112,198,226,.25)}
+.referral-balance-card span{font-size:13px;color:#B8C8D8}
+.referral-balance-card strong{font-size:30px;color:var(--cp-accent-bright);letter-spacing:-.04em}
+.referral-balance-card small,.referral-muted{font-size:12px;color:var(--cp-muted)}
+.referral-panel h2{font-size:15px;margin-bottom:13px}
+.referral-link-field{padding:8px;border-radius:11px;background:#0B1523;border-color:var(--cp-border)}
+.referral-link-field span{font-size:11px;color:#D3DDE7}
+.referral-link-field button,.referral-primary{min-height:38px;border-radius:9px;background:linear-gradient(135deg,#2C91B2,#226F8C);color:#F7FCFF;font-size:12px;box-shadow:0 5px 14px rgba(20,93,123,.2)}
+.referral-rate-row,.referral-history-row{padding:11px 0;font-size:12px}
+.referral-rate-row b,.referral-history-row strong{color:var(--cp-accent-bright)}
+.profile-content{gap:14px;padding:18px 15px 30px}
+.profile-loading__text{font-size:14px}
+
+/* Admin */
+.admin-welcome{margin-bottom:21px}
+.admin-welcome h2{font-size:24px;line-height:1.2}
+.admin-welcome p{font-size:12px;color:var(--cp-muted)}
+.admin-eyebrow{font-size:10px;letter-spacing:1.8px;color:var(--cp-accent)}
+.admin-metrics-grid{gap:13px}
+.admin-metric-card{padding:17px;border-radius:15px;background:linear-gradient(145deg,#17263A,#111C2C)}
+.admin-metric-top{font-size:12px;color:#C0CBD8}
+.admin-metric-top i{width:34px;height:34px;border-radius:10px;background:rgba(112,198,226,.1);color:var(--cp-accent-bright)}
+.admin-metric-card>strong{font-size:clamp(22px,4vw,28px);color:#F2F5F9}
+.admin-metric-card>small{font-size:11px;color:var(--cp-muted)}
+.admin-panel-card,.adm-card,.anm-form,.anm-list{padding:17px;border-radius:15px}
+.admin-panel-heading h3,.adm-head h2,.anm-form h2,.anm-list h2{font-size:15px}
+.admin-panel-heading p,.adm-head p,.adm-footnote{font-size:11px;color:var(--cp-muted)}
+.adm-stats{gap:12px}
+.adm-stats article{padding:15px;border-radius:13px;background:#142237}
+.adm-stats small{font-size:11px;color:var(--cp-muted)}
+.adm-stats strong{font-size:22px}
+:where(.adc-settings input,.adc-method-form input:not([type=checkbox]),.adc-method-form textarea,.adm-filters input,.adm-filters select,.anm-form input,.anm-form textarea,.anm-form select){min-height:42px;border-radius:9px;background:#0C1726;color:var(--cp-text);font-size:13px}
+:where(.adc-settings label,.adc-method-form label,.anm-form label){font-size:12px;color:#C0CBD8}
+:where(.adc-settings button,.adc-method-form button,.adc-method-row button,.adm-actions button,.anm-actions button,.anm-row-actions button){min-height:38px;border-radius:9px;background:linear-gradient(135deg,#236F8D,#1A526D);border:1px solid rgba(112,198,226,.25);color:#F2FAFD;font-size:12px}
+:where(.admin-preview-banner p,.admin-live-banner p,.adc-card p,.adc-rule p){font-size:11px;color:var(--cp-muted)}
+:where(.admin-pending-row b,.admin-quick-link b,.adc-card h2,.adc-section-heading h2){font-size:12px}
+:where(.admin-pending-row small,.admin-quick-link small,.adc-rule p){font-size:10px}
+
+/* Shared form sizing and legibility */
+:where(.auth-form label,.profile-content label){font-size:13px;color:#D3DDE8}
+:where(.auth-form input,.phone-field,.adc-settings input,.adc-method-form input:not([type=checkbox]),.adc-method-form textarea,.adm-filters input,.adm-filters select,.anm-form input,.anm-form textarea,.anm-form select){font-size:14px}
+:where(.button-submit,.button-small,.not-found-home){min-height:44px;border-radius:10px;font-size:14px}
+:where(.button-primary,.button-submit,.not-found-home){background:linear-gradient(135deg,#78CDE7,#267D9D);color:#071521;box-shadow:0 7px 18px rgba(24,112,145,.2)}
+:where(.button-primary:hover,.button-submit:hover,.not-found-home:hover){filter:brightness(1.07)}
+@media(max-width:480px){
+  .transactions-content{padding:18px 12px 25px}
+  .transactions-heading h2{font-size:24px}
+  .transaction-item{padding:14px 11px;gap:9px}
+  .transaction-type-icon{width:35px;height:35px;flex-basis:35px}
+  .transaction-amount{font-size:12px}
+  .notice-page{padding:17px 12px 100px}
+  .notice-top h1{font-size:23px}
+  .notice-card{padding:14px;gap:11px}
+  .notice-icon{width:38px;height:38px;flex-basis:38px}
+  .referral-page{padding:17px 12px 95px}
+  .referral-balance-card,.referral-panel{padding:15px}
+  .admin-metrics-grid{gap:9px}
+  .admin-metric-card{padding:13px}
+}
+@media(prefers-reduced-motion:reduce){:where(button,a){transition:none!important}}
+
+
+/* FINAL PAGE-LEVEL POLISH: selectors aligned to shipped components */
+.admin-shell{background:#080D17;color:#F2F5F9}
+.admin-topbar{min-height:82px;padding:17px 30px;background:linear-gradient(105deg,#101D2E,#0D1726);border-bottom:1px solid rgba(154,181,207,.16)}
+.admin-topbar h1{font-size:23px;letter-spacing:-.04em}
+.admin-topbar p{font-size:13px;color:#AAB8C8}
+.admin-breadcrumb{font-size:10px;color:#91A3B8}
+.admin-page-content{padding:27px 30px 34px}
+.admin-sidebar{background:linear-gradient(180deg,#101C2C,#0B1422);border-right-color:rgba(154,181,207,.14)}
+.admin-brand{padding-bottom:27px}
+.admin-brand strong{font-size:15px;letter-spacing:1.2px}
+.admin-side-label{font-size:10px;color:#8D9FB3}
+.admin-side-link{min-height:44px;border-radius:10px;font-size:13px}
+.admin-side-link.active{background:linear-gradient(100deg,rgba(112,198,226,.16),rgba(112,198,226,.055));border-color:rgba(112,198,226,.24);color:#91D9EF}
+.admin-welcome h2{font-size:25px;line-height:1.2}
+.admin-welcome p{font-size:13px;color:#AAB8C8}
+.admin-eyebrow{font-size:10px;letter-spacing:1.8px}
+.admin-preview-banner{padding:12px 15px;border-radius:12px}
+.admin-preview-banner>span{font-size:9px}
+.admin-preview-banner p{font-size:12px}
+.admin-metrics-grid{gap:13px}
+.admin-metric-card{padding:17px;border-radius:15px;background:linear-gradient(145deg,#17263A,#111C2C);box-shadow:0 12px 28px rgba(0,0,0,.2)}
+.admin-metric-top{font-size:12px;color:#C0CBD8}
+.admin-metric-top i{width:34px;height:34px;border-radius:10px}
+.admin-metric-card>strong{font-size:27px;margin:14px 0 5px}
+.admin-metric-card>small{font-size:11px;color:#9AA9BA}
+.admin-dashboard-bottom{gap:14px;margin-top:17px}
+.admin-panel-card{padding:17px;border-radius:15px;background:linear-gradient(145deg,#152338,#101A2A);border-color:rgba(154,181,207,.15)}
+.admin-panel-heading h3{font-size:14px}
+.admin-panel-heading p{font-size:11px}
+.admin-pending-row{min-height:53px}
+.admin-pending-row b{font-size:12px}
+.admin-pending-row small{font-size:10px}
+.admin-quick-link{min-height:57px;font-size:12px}
+.admin-footer{font-size:9px}
+.adm-info,.adc-warning{padding:13px 15px;border-radius:11px;font-size:12px}
+.adm-info b,.adc-warning b{font-size:9px}
+.adm-stats{gap:12px}
+.adm-stats article{padding:15px;border-radius:13px;background:linear-gradient(145deg,#17263A,#111C2C)}
+.adm-stats small{font-size:11px;color:#AAB8C8}
+.adm-stats strong{font-size:23px}
+.adm-card,.adc-rule>div,.adc-card,.anm-form,.anm-list{padding:16px;border-radius:14px;background:#121F31;border-color:rgba(154,181,207,.15)}
+.adm-head h2,.adc-card h2,.anm-form h2,.anm-list h2{font-size:15px}
+.adm-head p,.adm-footnote,.adc-rule p,.adc-card p{font-size:11px;color:#AAB8C8}
+.adm-filters input,.adm-filters select{height:41px;font-size:12px;border-radius:9px}
+.adm-table-wrap th{font-size:10px;color:#9AAABD}
+.adm-table-wrap td{font-size:11px;padding:13px 9px}
+.adm-status{font-size:10px;padding:5px 8px}
+.adm-table-wrap button{font-size:11px;padding:7px 10px;border-radius:7px}
+.adc-rule small{font-size:9px}
+.adc-rule strong{font-size:16px}
+.adc-settings label,.adc-method-form label,.anm-form label{font-size:12px}
+.adc-settings input,.adc-method-form input:not([type=checkbox]),.adc-method-form textarea,.anm-form input,.anm-form textarea,.anm-form select{min-height:41px;font-size:13px;border-radius:9px}
+.adc-settings button,.adc-method-form button,.adc-method-row button,.anm-actions button,.anm-row-actions button{min-height:39px;font-size:12px;border-radius:9px}
+.anm-list article b{font-size:13px}
+.anm-list article small{font-size:10px}
+.anm-list article p{font-size:12px}
+.player-card{gap:14px;padding:12px 5px}
+.player-avatar{width:66px;height:66px;flex-basis:66px}
+.player-identity strong{font-size:18px;letter-spacing:-.025em}
+.player-identity span{font-size:13px;color:#AAB8C8}
+.account-shortcuts{gap:8px;padding:14px 9px;border-radius:15px;background:linear-gradient(145deg,#152338,#101A2A);border-color:rgba(154,181,207,.15)}
+.account-shortcut{min-height:70px;font-size:11px;gap:8px;color:#D5DEE8}
+.shortcut-icon{font-size:23px;color:#9ACFE0}
+.wallet-overview{padding:8px 5px 1px}
+.wallet-title{font-size:14px;color:#C9D4DF}
+.wallet-icon{width:30px;height:30px;background:#17374B;color:#91D9EF}
+.wallet-overview>strong{font-size:21px}
+.profile-content{gap:15px;padding:18px 15px 30px}
+.profile-loading__text{font-size:14px;color:#D0DAE5}
+@media(max-width:760px){
+ .admin-topbar{min-height:70px;padding:12px 15px}
+ .admin-topbar h1{font-size:18px}
+ .admin-page-content{padding:17px 13px 25px}
+ .admin-welcome h2{font-size:22px}
+ .admin-metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .admin-metric-card{padding:13px}
+ .admin-metric-card>strong{font-size:22px}
+ .admin-dashboard-bottom{grid-template-columns:1fr}
+ .adm-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .player-identity strong{font-size:17px}
+ .account-shortcuts{padding:11px 6px}
+ .account-shortcut{font-size:10px}
+}
+
+
+/* Independent player/admin display themes. Dark remains the default. */
+:root{color-scheme:dark}
+html[data-theme="light"]{color-scheme:light}
+html[data-theme="light"][data-theme-scope="player"]{
+ --cp-bg:#F1F5F9;--cp-surface:#FFFFFF;--cp-surface-raised:#E7EEF5;--cp-surface-soft:#F8FAFC;
+ --cp-border:rgba(31,55,78,.14);--cp-border-strong:rgba(36,124,155,.38);
+ --cp-text:#172638;--cp-muted:#526579;--cp-subtle:#718398;
+ --cp-accent:#247C9B;--cp-accent-bright:#176783;--cp-accent-deep:#155B78;
+ background:#F1F5F9;color:#172638
+}
+html[data-theme="light"][data-theme-scope="admin"]{
+ --cp-bg:#EEF3F8;--cp-surface:#FFFFFF;--cp-surface-raised:#E7EEF5;--cp-surface-soft:#F7F9FC;
+ --cp-border:rgba(31,55,78,.14);--cp-border-strong:rgba(36,124,155,.38);
+ --cp-text:#172638;--cp-muted:#526579;--cp-subtle:#718398;
+ --cp-accent:#247C9B;--cp-accent-bright:#176783;--cp-accent-deep:#155B78;
+ background:#EEF3F8;color:#172638
+}
+html[data-theme="light"] body{background:var(--cp-bg)!important;color:var(--cp-text)!important}
+html[data-theme="light"] :is(.profile-page,.submit-details-page,.notification-page,.transactions-page,.referral-page,.turnover-page,.landing-page,.admin-shell){background:var(--cp-bg)!important;color:var(--cp-text)!important}
+html[data-theme="light"] :is(.profile-card,.player-card,.level-card,.wallet-overview,.wallet-actions,.account-shortcuts,.settings-group,.details-card,.notice-card,.notice-list,.transactions-list,.transaction-item,.referral-card,.deposit-card,.withdraw-card,.turnover-card,.admin-panel-card,.admin-metric-card,.adm-card,.anm-form,.anm-list,.adc-card,.adc-rule>div,.withdraw-admin-settings,.withdraw-admin-stats article,.withdraw-admin-table-wrap,.ref-admin-settings,.ref-admin-table-panel){background:var(--cp-surface)!important;border-color:var(--cp-border)!important;color:var(--cp-text)!important;box-shadow:0 5px 18px rgba(23,38,56,.055)}
+html[data-theme="light"] :is(.site-header,.profile-topbar,.notice-top,.transactions-topbar,.admin-topbar,.admin-sidebar){background:rgba(255,255,255,.96)!important;border-color:var(--cp-border)!important;color:var(--cp-text)!important}
+html[data-theme="light"] :is(.bottom-nav){background:rgba(255,255,255,.97)!important;border-color:var(--cp-border)!important}
+html[data-theme="light"] :is(.admin-main,.admin-page-content){background:var(--cp-bg)!important;color:var(--cp-text)!important}
+html[data-theme="light"] :is(.admin-brand,.admin-topbar h1,.admin-welcome h2,.admin-panel-heading h3,.admin-metric-card>strong,.admin-pending-row b,.admin-quick-link,.admin-side-link,.admin-access-card b,.details-value-field strong,.details-heading h2,.details-form label,.details-form input,.details-form textarea,.settings-row-title,.settings-row strong,.notice-card,.transaction-item,.ref-admin-table-wrap td,.withdraw-admin-table-wrap td){color:var(--cp-text)!important}
+html[data-theme="light"] :is(.admin-sidebar,.admin-topbar,.admin-panel-card,.admin-metric-card,.admin-access-card,.admin-welcome-chip,.admin-side-link.active){background:var(--cp-surface)!important}
+html[data-theme="light"] :is(.admin-side-link.active,.admin-display-mode,.display-mode-setting,.settings-group){border-color:var(--cp-border)!important}
+html[data-theme="light"] :is(.admin-side-label,.admin-breadcrumb,.admin-topbar p,.admin-topbar-right,.admin-footer,.admin-metric-top,.admin-panel-heading p,.admin-pending-row small,.admin-quick-link small,.admin-access-card small,.details-value-label,.details-admin-note,.details-heading p,.details-privacy-note,.settings-row-detail,.profile-loading__text){color:var(--cp-muted)!important}
+html[data-theme="light"] :is(input,textarea,select,.details-value-field,.details-form input,.details-form textarea,.password-dialog-input,.adm-filters input,.adm-filters select,.adc-settings input,.adc-method-form input,.adc-method-form textarea,.withdraw-admin-toolbar>input,.withdraw-admin-policy-grid input,.withdraw-admin-field textarea,.ref-admin-setting-row input[type=number]){background:#F8FAFC!important;color:#172638!important;border-color:var(--cp-border)!important}
+html[data-theme="light"] :is(.details-value-field,.details-form input:disabled){background:#EAF0F5!important}
+html[data-theme="light"] :is(.details-value-field strong){color:#536579!important}
+html[data-theme="light"] :is(.notification-button,.settings-row,.admin-display-mode-options,.display-mode-options){background:#F3F6FA!important;color:#33485D!important;border-color:var(--cp-border)!important}
+html[data-theme="light"] :is(.admin-side-link.active,.display-mode-options button.active,.admin-display-mode-options button.active){background:rgba(36,124,155,.10)!important;color:#176783!important}
+html[data-theme="light"] :is(.admin-side-link i){background:#247C9B!important}
+html[data-theme="light"] :is(.admin-brand-mark,.button-primary,.details-submit,.not-found-home,.admin-metric-top i,.quick-link-icon,.pending-icon){filter:saturate(.9)}
+html[data-theme="light"] :is(.admin-table-wrap th,.adm-table-wrap th,.withdraw-admin-table-wrap th,.ref-admin-table-wrap th){color:#526579!important;border-color:var(--cp-border)!important}
+html[data-theme="light"] :is(.admin-table-wrap td,.adm-table-wrap td,.withdraw-admin-table-wrap td,.ref-admin-table-wrap td){color:#33485D!important;border-color:var(--cp-border)!important}
+html[data-theme="light"] .logout-dialog,html[data-theme="light"] .withdraw-review-modal,html[data-theme="light"] .adm-reject-modal{background:#FFFFFF!important;color:#172638!important;border-color:var(--cp-border)!important}
+html[data-theme="light"] .logout-dialog h2,html[data-theme="light"] .withdraw-review-modal h2,html[data-theme="light"] .adm-reject-modal h2{color:#172638!important}
+html[data-theme="light"] .admin-display-mode strong,html[data-theme="light"] .display-mode-setting-copy strong{color:#172638!important}
+html[data-theme="light"] .admin-display-mode small,html[data-theme="light"] .display-mode-setting-copy small{color:#64788D!important}
+@media(prefers-reduced-motion:no-preference){body,:is(.admin-shell,.profile-page,.settings-group,.admin-sidebar,.admin-topbar){transition:background-color .2s ease,color .2s ease}}
+
+
+/* LIGHT MODE ACCESSIBILITY PASS — explicitly override legacy page-level colors. */
+html[data-theme="light"][data-theme-scope="player"]{
+ --bg:#F1F5F9;--surface:#FFFFFF;--text:#172638;
+}
+html[data-theme="light"] .profile-page,
+html[data-theme="light"] .transactions-page,
+html[data-theme="light"] .referral-page,
+html[data-theme="light"] .deposit-page,
+html[data-theme="light"] .withdraw-page,
+html[data-theme="light"] .submit-details-page,
+html[data-theme="light"] .notice-page{
+ background:#F1F5F9!important;color:#172638!important;
+}
+html[data-theme="light"] .player-card,
+html[data-theme="light"] .level-card,
+html[data-theme="light"] .wallet-actions,
+html[data-theme="light"] .account-shortcuts,
+html[data-theme="light"] .settings-group,
+html[data-theme="light"] .transactions-list,
+html[data-theme="light"] .referral-panel,
+html[data-theme="light"] .details-card{
+ background:#FFFFFF!important;border:1px solid #D8E1EA!important;color:#172638!important;
+ box-shadow:0 4px 16px rgba(23,38,56,.055)!important;
+}
+html[data-theme="light"] .player-identity strong,
+html[data-theme="light"] .wallet-overview>strong,
+html[data-theme="light"] .wallet-title,
+html[data-theme="light"] .account-shortcut,
+html[data-theme="light"] .transactions-topbar h1,
+html[data-theme="light"] .transactions-heading h2,
+html[data-theme="light"] .transactions-list-head h3,
+html[data-theme="light"] .transaction-title-row>strong,
+html[data-theme="light"] .transaction-main p,
+html[data-theme="light"] .referral-header h1,
+html[data-theme="light"] .referral-panel h2,
+html[data-theme="light"] .referral-section-title h2,
+html[data-theme="light"] .referral-rate-row,
+html[data-theme="light"] .referral-history-row,
+html[data-theme="light"] .deposit-topbar h1,
+html[data-theme="light"] .withdraw-page .deposit-topbar h1,
+html[data-theme="light"] .deposit-section-label,
+html[data-theme="light"] .deposit-amount-heading,
+html[data-theme="light"] .deposit-guidelines,
+html[data-theme="light"] .deposit-notice,
+html[data-theme="light"] .deposit-content,
+html[data-theme="light"] .details-heading h2{
+ color:#172638!important;
+}
+html[data-theme="light"] .player-identity span,
+html[data-theme="light"] .player-chevron,
+html[data-theme="light"] .wallet-title,
+html[data-theme="light"] .transactions-heading p,
+html[data-theme="light"] .transactions-list-head>span,
+html[data-theme="light"] .transaction-main time,
+html[data-theme="light"] .transaction-reference,
+html[data-theme="light"] .transaction-reason,
+html[data-theme="light"] .referral-header p,
+html[data-theme="light"] .referral-balance-card span,
+html[data-theme="light"] .referral-balance-card small,
+html[data-theme="light"] .referral-muted,
+html[data-theme="light"] .referral-rate-row span,
+html[data-theme="light"] .referral-history-row small,
+html[data-theme="light"] .deposit-amount-help,
+html[data-theme="light"] .deposit-guidelines p,
+html[data-theme="light"] .deposit-notice p{
+ color:#526579!important;
+}
+html[data-theme="light"] .account-shortcut,
+html[data-theme="light"] .account-shortcut:link,
+html[data-theme="light"] .account-shortcut:visited,
+html[data-theme="light"] .account-shortcut:hover,
+html[data-theme="light"] .account-shortcut:active,
+html[data-theme="light"] .account-shortcut:focus{
+ color:#33485D!important;text-decoration:none!important;
+}
+html[data-theme="light"] .shortcut-icon{color:#247C9B!important}
+html[data-theme="light"] .wallet-icon,
+html[data-theme="light"] .player-avatar{background:#E4F1F6!important;border-color:#B8D9E5!important}
+html[data-theme="light"] .player-avatar svg{stroke:#247C9B!important}
+html[data-theme="light"] .transactions-topbar,
+html[data-theme="light"] .deposit-topbar{
+ background:rgba(255,255,255,.97)!important;border-bottom:1px solid #D8E1EA!important;
+}
+html[data-theme="light"] .transactions-back,
+html[data-theme="light"] .transactions-refresh,
+html[data-theme="light"] .deposit-back{
+ background:#EAF1F6!important;border-color:#D5E0E9!important;color:#247C9B!important;
+}
+html[data-theme="light"] .transactions-tabs button{
+ background:#FFFFFF!important;border-color:#D5E0E9!important;color:#33485D!important;
+}
+html[data-theme="light"] .transactions-tabs button.active{
+ background:#E5F2F7!important;border-color:#247C9B!important;color:#176783!important;
+}
+html[data-theme="light"] .transactions-tab-icon,
+html[data-theme="light"] .transactions-empty-icon,
+html[data-theme="light"] .transaction-type-icon{
+ background:#E5F2F7!important;color:#247C9B!important;
+}
+html[data-theme="light"] .transaction-type-icon.withdrawal{background:#F0EAF7!important;color:#7952A3!important}
+html[data-theme="light"] .transaction-item{background:#FFFFFF!important;border-bottom-color:#E3E9EF!important}
+html[data-theme="light"] .transaction-amount,
+html[data-theme="light"] .transaction-reference-id{color:#176783!important}
+html[data-theme="light"] .transaction-status{background:#EDF2F7!important;color:#526579!important}
+html[data-theme="light"] .transaction-status.approved,
+html[data-theme="light"] .transaction-status.paid_out{background:#E3F4EE!important;color:#16734E!important}
+html[data-theme="light"] .transaction-status.pending{background:#FFF5D9!important;color:#946200!important}
+html[data-theme="light"] .transaction-status.rejected{background:#FCE9E9!important;color:#B42332!important}
+html[data-theme="light"] .referral-balance-card{
+ background:linear-gradient(135deg,#E5F3F8,#F5FAFC)!important;border-color:#C7E1EA!important;
+}
+html[data-theme="light"] .referral-balance-card span,
+html[data-theme="light"] .referral-balance-card small{color:#526579!important}
+html[data-theme="light"] .referral-balance-card strong,
+html[data-theme="light"] .referral-section-title span,
+html[data-theme="light"] .referral-rate-row b,
+html[data-theme="light"] .referral-history-row strong{color:#176783!important}
+html[data-theme="light"] .referral-link-field,
+html[data-theme="light"] .referral-transfer-row input{
+ background:#F5F8FB!important;border-color:#D5E0E9!important;color:#172638!important;
+}
+html[data-theme="light"] .referral-link-field span{color:#33485D!important}
+html[data-theme="light"] .referral-panel h2{color:#172638!important}
+html[data-theme="light"] .referral-rate-row,
+html[data-theme="light"] .referral-history-row{border-top-color:#E3E9EF!important}
+html[data-theme="light"] .deposit-panel{
+ background:#FFFFFF!important;border-color:#D8E1EA!important;color:#172638!important;
+ box-shadow:0 5px 18px rgba(23,38,56,.055)!important;
+}
+html[data-theme="light"] .deposit-method-grid{
+ background:#F1F5F9!important;border-color:#D8E1EA!important;
+}
+html[data-theme="light"] .deposit-method-card,
+html[data-theme="light"] .withdraw-page .deposit-method-card{
+ background:linear-gradient(155deg,#FFFFFF,#F0F5F9)!important;border-color:#D5E0E9!important;color:#33485D!important;
+}
+html[data-theme="light"] .deposit-method-card.selected,
+html[data-theme="light"] .withdraw-page .deposit-method-card.selected{
+ background:#E5F2F7!important;border-color:#247C9B!important;color:#176783!important;
+}
+html[data-theme="light"] .deposit-method-name{color:#33485D!important}
+html[data-theme="light"] .deposit-presets .preset-amount,
+html[data-theme="light"] .withdraw-presets .preset-amount{
+ background:#F1F5F9!important;border-color:#D5E0E9!important;color:#33485D!important;
+}
+html[data-theme="light"] .deposit-presets .preset-amount.active,
+html[data-theme="light"] .withdraw-presets .preset-amount.active{
+ background:#E5F2F7!important;border-color:#247C9B!important;color:#176783!important;
+}
+html[data-theme="light"] .deposit-panel input,
+html[data-theme="light"] .deposit-panel textarea,
+html[data-theme="light"] .deposit-panel select{
+ background:#F8FAFC!important;color:#172638!important;border-color:#D5E0E9!important;
+}
+html[data-theme="light"] .deposit-notice,
+html[data-theme="light"] .deposit-guidelines,
+html[data-theme="light"] .withdraw-policy-alert{
+ background:#EFF6FA!important;border-color:#D2E5EE!important;color:#33485D!important;
+}
+html[data-theme="light"] .details-value-field{background:#EAF0F5!important;border-color:#D1DCE6!important}
+html[data-theme="light"] .details-value-field strong{color:#536579!important}
+html[data-theme="light"] .details-verified{color:#247C9B!important}
+html[data-theme="light"] .details-verified svg{fill:#247C9B!important}
+html[data-theme="light"] .details-verified svg path:last-child{stroke:#FFFFFF!important}
+html[data-theme="light"] .settings-group .settings-row{background:#FFFFFF!important;color:#33485D!important;border-color:#E3E9EF!important}
+html[data-theme="light"] .settings-group .settings-row-title{color:#172638!important}
+html[data-theme="light"] .settings-group .settings-row-detail{color:#64788D!important}
+html[data-theme="light"] .display-mode-setting{background:#FFFFFF!important}
+html[data-theme="light"] .display-mode-options{background:#F1F5F9!important}
+html[data-theme="light"] .display-mode-options button{color:#526579!important}
+html[data-theme="light"] .display-mode-options button.active{background:#E2F1F6!important;color:#176783!important;border-color:#B8DCE8!important}
+
+
+/* Premium Light Mode: a separate white/slate/cyan palette.
+   All selectors are gated by data-theme=light so the existing Dark design is untouched. */
+html[data-theme="light"]{
+ color-scheme:light;
+ --lm-page:#F3F6FA;
+ --lm-surface:#FFFFFF;
+ --lm-surface-soft:#F7F9FC;
+ --lm-surface-muted:#EAF0F5;
+ --lm-border:#D7E0E9;
+ --lm-border-strong:#B9CCD9;
+ --lm-text:#172638;
+ --lm-text-secondary:#40566C;
+ --lm-muted:#64788D;
+ --lm-accent:#176783;
+ --lm-accent-soft:#E2F1F6;
+ --lm-button:#176783;
+ --lm-button-hover:#12566E;
+ --lm-button-text:#FFFFFF;
+ --lm-shadow:0 5px 18px rgba(25,45,65,.07);
+}
+html[data-theme="light"] body{background:var(--lm-page)!important;color:var(--lm-text)!important}
+html[data-theme="light"] :is(.profile-page,.transactions-page,.referral-page,.notice-page,.submit-details-page,.deposit-page,.withdraw-page,.admin-shell,.admin-main){
+ background:var(--lm-page)!important;color:var(--lm-text)!important;
+}
+html[data-theme="light"] :is(.profile-topbar,.transactions-topbar,.deposit-topbar,.admin-topbar,.admin-sidebar,.notice-top){
+ background:var(--lm-surface)!important;color:var(--lm-text)!important;border-color:var(--lm-border)!important;
+ box-shadow:0 2px 10px rgba(25,45,65,.035);
+}
+html[data-theme="light"] :is(.profile-topbar h1,.transactions-topbar h1,.deposit-topbar h1,.admin-topbar h1,.admin-brand,.notice-top h1){color:var(--lm-text)!important}
+html[data-theme="light"] :is(.profile-back,.transactions-back,.transactions-refresh,.deposit-back,.referral-header>button){
+ background:var(--lm-surface-muted)!important;color:var(--lm-accent)!important;border:1px solid var(--lm-border)!important;
+}
+html[data-theme="light"] :is(.player-card,.level-card,.wallet-actions,.account-shortcuts,.settings-group,.details-card,.transactions-list,.referral-panel,.deposit-panel,.withdraw-page .deposit-panel,.notice-card,.notice-toolbar,.admin-panel-card,.admin-metric-card,.adm-card,.anm-form,.anm-list,.adc-card,.withdraw-admin-settings,.withdraw-admin-table-wrap,.ref-admin-table-panel){
+ background:var(--lm-surface)!important;color:var(--lm-text)!important;border:1px solid var(--lm-border)!important;box-shadow:var(--lm-shadow)!important;
+}
+html[data-theme="light"] :is(.player-identity strong,.wallet-overview>strong,.transactions-heading h2,.transactions-list-head h3,.transaction-title-row>strong,.referral-header h1,.referral-panel h2,.referral-section-title h2,.details-heading h2,.details-form label,.admin-welcome h2,.admin-panel-heading h3,.adm-head h2,.anm-form h2,.anm-list h2,.adc-card h2){
+ color:var(--lm-text)!important;
+}
+html[data-theme="light"] :is(.player-identity span,.wallet-title,.transactions-heading p,.transactions-list-head>span,.transaction-main p,.transaction-main time,.transaction-reference,.transaction-reason,.referral-header p,.referral-balance-card span,.referral-balance-card small,.referral-muted,.referral-rate-row,.referral-history-row,.details-value-label,.details-privacy-note,.admin-topbar p,.admin-breadcrumb,.admin-footer,.admin-welcome p,.admin-panel-heading p,.adm-head p,.adm-footnote,.settings-row-detail,.notice-body p,.notice-body time){
+ color:var(--lm-muted)!important;
+}
+html[data-theme="light"] :is(.account-shortcut,.account-shortcut:link,.account-shortcut:visited,.account-shortcut:hover,.account-shortcut:active,.account-shortcut:focus){
+ color:var(--lm-text-secondary)!important;text-decoration:none!important;
+}
+html[data-theme="light"] .shortcut-icon,
+html[data-theme="light"] .settings-row-icon{color:var(--lm-accent)!important}
+html[data-theme="light"] :is(.wallet-icon,.player-avatar,.transaction-type-icon,.transactions-tab-icon,.transactions-empty-icon,.notice-icon){
+ background:var(--lm-accent-soft)!important;color:var(--lm-accent)!important;border-color:var(--lm-border-strong)!important;
+}
+html[data-theme="light"] .player-avatar svg{stroke:var(--lm-accent)!important}
+html[data-theme="light"] .transactions-tabs button{
+ background:var(--lm-surface)!important;color:var(--lm-text-secondary)!important;border:1px solid var(--lm-border)!important;
+}
+html[data-theme="light"] .transactions-tabs button.active{
+ background:var(--lm-accent-soft)!important;color:var(--lm-accent)!important;border-color:var(--lm-accent)!important;
+}
+html[data-theme="light"] .transaction-item{background:var(--lm-surface)!important;border-bottom:1px solid #E7EDF2!important}
+html[data-theme="light"] .transaction-amount,
+html[data-theme="light"] .transaction-reference-id,
+html[data-theme="light"] .referral-balance-card strong,
+html[data-theme="light"] .referral-section-title span,
+html[data-theme="light"] .referral-rate-row b,
+html[data-theme="light"] .referral-history-row strong{color:var(--lm-accent)!important}
+html[data-theme="light"] .referral-balance-card{
+ background:linear-gradient(135deg,#EAF4F8,#FFFFFF)!important;border:1px solid #C9DFE8!important;
+}
+html[data-theme="light"] :is(.referral-link-field,.referral-transfer-row input,.deposit-currency,.deposit-amount-field,.deposit-extra-field input,.deposit-instructions,.deposit-history,.deposit-payment-instructions){
+ background:var(--lm-surface-soft)!important;border:1px solid var(--lm-border)!important;color:var(--lm-text)!important;
+}
+html[data-theme="light"] .referral-link-field span{color:var(--lm-text-secondary)!important}
+html[data-theme="light"] .deposit-method-grid,
+html[data-theme="light"] .withdraw-page .deposit-method-grid{
+ background:var(--lm-surface-muted)!important;border:1px solid var(--lm-border)!important;
+}
+html[data-theme="light"] :is(.deposit-page .deposit-method-card,.withdraw-page .deposit-method-card){
+ background:linear-gradient(155deg,#FFFFFF,#F0F5F9)!important;color:var(--lm-text-secondary)!important;border:1px solid var(--lm-border)!important;
+}
+html[data-theme="light"] :is(.deposit-page .deposit-method-card.selected,.withdraw-page .deposit-method-card.selected){
+ background:var(--lm-accent-soft)!important;color:var(--lm-accent)!important;border:1.5px solid var(--lm-accent)!important;
+}
+html[data-theme="light"] :is(.deposit-method-mark,.withdraw-page .deposit-method-mark){background:#FFFFFF!important}
+html[data-theme="light"] :is(.deposit-method-name,.withdraw-page .deposit-method-name){color:var(--lm-text-secondary)!important}
+html[data-theme="light"] :is(.deposit-section-label,.deposit-amount-heading,.deposit-currency-row,.deposit-content,.deposit-amount-help,.deposit-guidelines,.deposit-guidelines ol,.deposit-instructions p,.deposit-history>p,.deposit-extra-field){
+ color:var(--lm-text-secondary)!important;
+}
+html[data-theme="light"] :is(.deposit-page .deposit-amount-field input,.deposit-page .deposit-amount-field input[type=number],.deposit-extra-field input,.deposit-panel input,.deposit-panel textarea,.deposit-panel select,.withdraw-page input){
+ background:var(--lm-surface-soft)!important;color:var(--lm-text)!important;border-color:var(--lm-border)!important;
+}
+html[data-theme="light"] .deposit-page .deposit-amount-field input{background:transparent!important}
+html[data-theme="light"] :is(.deposit-guidelines,.deposit-notice,.withdraw-policy-alert,.deposit-receiver-list){
+ background:#EFF6FA!important;border:1px solid #D4E7EF!important;color:var(--lm-text-secondary)!important;
+}
+html[data-theme="light"] :is(.deposit-page .deposit-submit,.withdraw-page .deposit-submit,.referral-primary,.referral-link-field button,.details-submit,.button-primary,.button-submit,.admin-page-content button:not(.admin-side-link):not(.admin-display-mode-options button):not(.display-mode-options button),.admin-display-mode-options button.active,.display-mode-options button.active){
+ background:var(--lm-button)!important;color:var(--lm-button-text)!important;border-color:var(--lm-button)!important;box-shadow:0 3px 9px rgba(23,103,131,.16)!important;
+}
+html[data-theme="light"] :is(.deposit-page .deposit-submit,.withdraw-page .deposit-submit,.referral-primary,.referral-link-field button,.details-submit,.button-primary,.button-submit):hover{
+ background:var(--lm-button-hover)!important;
+}
+html[data-theme="light"] :is(.deposit-page .deposit-presets button,.withdraw-page .deposit-presets button,.withdraw-page .withdraw-presets button){
+ background:var(--lm-surface-soft)!important;color:var(--lm-text-secondary)!important;border:1px solid var(--lm-border)!important;
+}
+html[data-theme="light"] :is(.deposit-page .deposit-presets button.active,.withdraw-page .deposit-presets button.active,.withdraw-page .withdraw-presets button.active){
+ background:var(--lm-accent-soft)!important;color:var(--lm-accent)!important;border-color:var(--lm-accent)!important;
+}
+html[data-theme="light"] :is(.deposit-bonus-link,.deposit-bonus-link span){color:var(--lm-accent)!important}
+html[data-theme="light"] :is(.details-value-field,.details-form input:disabled){
+ background:var(--lm-surface-muted)!important;border-color:var(--lm-border)!important;
+}
+html[data-theme="light"] .details-value-field strong{color:#40566C!important}
+html[data-theme="light"] .details-verified{color:var(--lm-accent)!important}
+html[data-theme="light"] .details-verified svg{fill:var(--lm-accent)!important}
+html[data-theme="light"] .details-verified svg path:last-child{stroke:#FFFFFF!important}
+html[data-theme="light"] :is(.settings-row,.display-mode-setting){background:var(--lm-surface)!important;color:var(--lm-text)!important;border-color:#E5EBF0!important}
+html[data-theme="light"] :is(.settings-row-title,.settings-row strong,.display-mode-setting-copy strong){color:var(--lm-text)!important}
+html[data-theme="light"] :is(.settings-row-detail,.display-mode-setting-copy small){color:var(--lm-muted)!important}
+html[data-theme="light"] :is(.display-mode-options,.admin-display-mode-options){background:var(--lm-surface-muted)!important;border-color:var(--lm-border)!important}
+html[data-theme="light"] :is(.display-mode-options button,.admin-display-mode-options button){background:transparent!important;color:var(--lm-text-secondary)!important}
+html[data-theme="light"] :is(.display-mode-options button.active,.admin-display-mode-options button.active){background:var(--lm-accent-soft)!important;color:var(--lm-accent)!important;border-color:var(--lm-border-strong)!important}
+html[data-theme="light"] :is(input,textarea,select,.password-dialog-input,.adm-filters input,.adm-filters select,.adc-settings input,.adc-method-form input,.adc-method-form textarea,.anm-form input,.anm-form textarea,.anm-form select){
+ background:var(--lm-surface-soft)!important;color:var(--lm-text)!important;border-color:var(--lm-border)!important;
+}
+html[data-theme="light"] input::placeholder,
+html[data-theme="light"] textarea::placeholder{color:#8192A4!important;opacity:1}
+html[data-theme="light"] :is(.admin-side-link,.admin-exit-link){color:var(--lm-text-secondary)!important}
+html[data-theme="light"] .admin-side-link.active{background:var(--lm-accent-soft)!important;color:var(--lm-accent)!important;border-color:var(--lm-border-strong)!important}
+html[data-theme="light"] :is(.admin-access-card,.admin-display-mode){background:var(--lm-surface-soft)!important;border-color:var(--lm-border)!important}
+html[data-theme="light"] .admin-access-card b{color:var(--lm-text)!important}
+html[data-theme="light"] .admin-display-mode strong{color:var(--lm-text)!important}
+html[data-theme="light"] :is(.admin-table-wrap,.adm-table-wrap,.withdraw-admin-table-wrap,.ref-admin-table-wrap){background:var(--lm-surface)!important}
+html[data-theme="light"] :is(.admin-table-wrap th,.adm-table-wrap th,.withdraw-admin-table-wrap th,.ref-admin-table-wrap th){background:var(--lm-surface-muted)!important;color:var(--lm-text-secondary)!important;border-color:var(--lm-border)!important}
+html[data-theme="light"] :is(.admin-table-wrap td,.adm-table-wrap td,.withdraw-admin-table-wrap td,.ref-admin-table-wrap td){color:var(--lm-text-secondary)!important;border-color:#E5EBF0!important}
+html[data-theme="light"] :is(.logout-dialog,.withdraw-review-modal,.adm-reject-modal){background:#FFFFFF!important;color:var(--lm-text)!important;border-color:var(--lm-border)!important}
+html[data-theme="light"] :is(.logout-dialog h2,.withdraw-review-modal h2,.adm-reject-modal h2){color:var(--lm-text)!important}
+
+
+/* Complete Player Frontend Light Mode coverage — auth, shell navigation,
+   notifications, turnover and remaining player states. Dark Mode remains untouched. */
+html[data-theme="light"] :is(.auth-page,.landing-page,.turnover-page){
+ background:var(--lm-page,#F3F6FA)!important;color:var(--lm-text,#172638)!important;
+}
+html[data-theme="light"] .auth-card{
+ background:var(--lm-surface,#FFFFFF)!important;color:var(--lm-text,#172638)!important;
+ border:1px solid var(--lm-border,#D7E0E9)!important;
+ box-shadow:var(--lm-shadow,0 5px 18px rgba(25,45,65,.07))!important;
+}
+html[data-theme="light"] :is(.auth-form label,.auth-switch,.auth-form,.auth-switch a,.game-id-result span){
+ color:var(--lm-text-secondary,#40566C)!important;
+}
+html[data-theme="light"] :is(.auth-form input,.phone-field,.phone-field input,.game-id-result){
+ background:var(--lm-surface-soft,#F7F9FC)!important;
+ color:var(--lm-text,#172638)!important;
+ border-color:var(--lm-border,#D7E0E9)!important;
+}
+html[data-theme="light"] :is(.auth-form input::placeholder,.phone-field input::placeholder){color:#8192A4!important;opacity:1}
+html[data-theme="light"] .phone-prefix{color:var(--lm-accent,#176783)!important;border-color:var(--lm-border,#D7E0E9)!important}
+html[data-theme="light"] :is(.form-notice,.auth-form .form-notice){color:#40566C!important}
+html[data-theme="light"] .game-id-result strong{color:var(--lm-accent,#176783)!important}
+html[data-theme="light"] .auth-switch a{color:var(--lm-accent,#176783)!important}
+html[data-theme="light"] .site-header{
+ background:rgba(255,255,255,.97)!important;color:var(--lm-text,#172638)!important;
+ border-bottom:1px solid var(--lm-border,#D7E0E9)!important;
+ box-shadow:0 2px 10px rgba(25,45,65,.035);
+}
+html[data-theme="light"] :is(.header-left .brand,.header-balance,.header-balance strong){color:var(--lm-text,#172638)!important}
+html[data-theme="light"] .brand-mark{background:var(--lm-accent,#176783)!important;color:#FFFFFF!important}
+html[data-theme="light"] .brand-dot{color:var(--lm-accent,#176783)!important}
+html[data-theme="light"] .balance-label{color:var(--lm-muted,#64788D)!important}
+html[data-theme="light"] .notification-button{
+ background:var(--lm-accent-soft,#E2F1F6)!important;color:var(--lm-accent,#176783)!important;
+ border-color:var(--lm-border,#D7E0E9)!important;
+}
+html[data-theme="light"] .notification-button svg{stroke:currentColor!important}
+html[data-theme="light"] .notification-dot{background:#C53C55!important;color:#FFFFFF!important}
+html[data-theme="light"] .bottom-nav{
+ background:rgba(255,255,255,.98)!important;color:var(--lm-text-secondary,#40566C)!important;
+ border-top:1px solid var(--lm-border,#D7E0E9)!important;
+ box-shadow:0 -4px 16px rgba(25,45,65,.055)!important;
+}
+html[data-theme="light"] .bottom-nav-item{color:#526579!important}
+html[data-theme="light"] .bottom-nav-item svg{stroke:currentColor!important}
+html[data-theme="light"] .bottom-nav-item.active{color:var(--lm-accent,#176783)!important}
+html[data-theme="light"] .bottom-nav-item.active svg{stroke:var(--lm-accent,#176783)!important}
+html[data-theme="light"] .notice-page{background:var(--lm-page,#F3F6FA)!important;color:var(--lm-text,#172638)!important}
+html[data-theme="light"] .notice-top>a,
+html[data-theme="light"] .notice-top>button{color:var(--lm-accent,#176783)!important}
+html[data-theme="light"] .notice-top p{color:var(--lm-muted,#64788D)!important}
+html[data-theme="light"] .notice-toolbar{background:#FFFFFF!important;color:var(--lm-text-secondary,#40566C)!important;border-color:var(--lm-border,#D7E0E9)!important}
+html[data-theme="light"] .notice-toolbar button{color:var(--lm-accent,#176783)!important}
+html[data-theme="light"] .notice-card{background:#FFFFFF!important;color:var(--lm-text,#172638)!important;border-color:var(--lm-border,#D7E0E9)!important}
+html[data-theme="light"] .notice-card.unread{background:#EDF6FA!important;border-color:#B9D9E5!important}
+html[data-theme="light"] .notice-title b{color:var(--lm-text,#172638)!important}
+html[data-theme="light"] .notice-title i{color:var(--lm-accent,#176783)!important}
+html[data-theme="light"] .notice-body p{color:var(--lm-text-secondary,#40566C)!important}
+html[data-theme="light"] .notice-body time{color:var(--lm-muted,#64788D)!important}
+html[data-theme="light"] .notice-body a{color:var(--lm-accent,#176783)!important}
+html[data-theme="light"] .notice-state{color:var(--lm-muted,#64788D)!important}
+html[data-theme="light"] .notice-state button{background:var(--lm-accent-soft,#E2F1F6)!important;color:var(--lm-accent,#176783)!important;border-color:var(--lm-border-strong,#B9CCD9)!important}
+html[data-theme="light"] .turnover-page{background:var(--lm-page,#F3F6FA)!important;color:var(--lm-text,#172638)!important}
+html[data-theme="light"] .turnover-top{
+ background:rgba(255,255,255,.97)!important;border-bottom:1px solid var(--lm-border,#D7E0E9)!important;
+}
+html[data-theme="light"] .turnover-top h1{color:var(--lm-text,#172638)!important}
+html[data-theme="light"] .turnover-top>a,
+html[data-theme="light"] .turnover-top>button{
+ background:var(--lm-surface-muted,#EAF0F5)!important;color:var(--lm-accent,#176783)!important;border-color:var(--lm-border,#D7E0E9)!important;
+}
+html[data-theme="light"] :is(.turnover-intro,.turnover-card){
+ background:#FFFFFF!important;color:var(--lm-text,#172638)!important;border-color:var(--lm-border,#D7E0E9)!important;box-shadow:var(--lm-shadow)!important;
+}
+html[data-theme="light"] .turnover-intro b,
+html[data-theme="light"] .turnover-card-head b{color:var(--lm-text,#172638)!important}
+html[data-theme="light"] :is(.turnover-intro p,.turnover-summary span,.turnover-numbers span,.turnover-queue,.turnover-meta,.turnover-progress-label,.turnover-card-head small){color:var(--lm-muted,#64788D)!important}
+html[data-theme="light"] .turnover-summary>div{
+ background:#EDF6FA!important;border-color:#D1E5ED!important;
+}
+html[data-theme="light"] .turnover-summary b,
+html[data-theme="light"] .turnover-queue b,
+html[data-theme="light"] .turnover-numbers b{color:var(--lm-text,#172638)!important}
+html[data-theme="light"] .turnover-summary>div:last-child b{color:var(--lm-accent,#176783)!important}
+html[data-theme="light"] .turnover-numbers>div{background:#F3F6FA!important}
+html[data-theme="light"] .turnover-track{background:#DCE6ED!important}
+html[data-theme="light"] .turnover-track i{background:linear-gradient(90deg,#176783,#55A9C3)!important}
+html[data-theme="light"] .turnover-status{background:#EAF0F5!important;color:#526579!important}
+html[data-theme="light"] .turnover-status.active{background:#E2F1F6!important;color:#176783!important}
+html[data-theme="light"] .turnover-status.queued{background:#FFF4D8!important;color:#805B08!important}
+html[data-theme="light"] .turnover-status.completed,
+html[data-theme="light"] .turnover-status.cleared{background:#E4F4EC!important;color:#176B49!important}
+html[data-theme="light"] .turnover-state{color:var(--lm-muted,#64788D)!important}
+html[data-theme="light"] .turnover-state.error{color:#B42332!important}
+html[data-theme="light"] .turnover-state button,
+html[data-theme="light"] .turnover-back{
+ background:var(--lm-button,#176783)!important;color:#FFFFFF!important;border-color:var(--lm-button,#176783)!important;
+}
+html[data-theme="light"] .profile-loading{color:var(--lm-muted,#64788D)!important}
+html[data-theme="light"] .profile-loading__text{color:var(--lm-text-secondary,#40566C)!important}
+html[data-theme="light"] .profile-loading__spinner{border-color:#D6E6EC!important;border-top-color:var(--lm-accent,#176783)!important;border-right-color:#55A9C3!important}
+html[data-theme="light"] .details-loading-dots i{background:var(--lm-accent,#176783)!important;box-shadow:0 0 12px rgba(23,103,131,.18)!important}
+html[data-theme="light"] :is(.deposit-preparing-screen,.deposit-payment-modal,.deposit-bonus-modal){
+ background:#FFFFFF!important;color:var(--lm-text,#172638)!important;border-color:var(--lm-border,#D7E0E9)!important;
+}
+html[data-theme="light"] :is(.deposit-preparing-screen h2,.deposit-payment-modal h2,.deposit-bonus-modal h2){color:var(--lm-text,#172638)!important}
+html[data-theme="light"] :is(.deposit-payment-instructions,.deposit-payment-modal .deposit-extra-field,.deposit-bonus-modal>p:last-of-type){color:var(--lm-text-secondary,#40566C)!important}
+html[data-theme="light"] .deposit-preparing-dots i{background:var(--lm-accent,#176783)!important}
+html[data-theme="light"] .deposit-success-check{color:#16845B!important}
+html[data-theme="light"] .deposit-secure-warning{background:#FFF6E5!important;color:#805B08!important;border-color:#F1DDAF!important}
+html[data-theme="light"] .deposit-secure-instructions{background:#F7F9FC!important;color:var(--lm-text-secondary,#40566C)!important;border-color:var(--lm-border,#D7E0E9)!important}
+html[data-theme="light"] .deposit-secure-instructions h3{color:var(--lm-text,#172638)!important}
+html[data-theme="light"] .deposit-secure-receiver{background:#FFFFFF!important;color:var(--lm-text,#172638)!important;border-color:var(--lm-border,#D7E0E9)!important}
+html[data-theme="light"] .deposit-secure-receiver small{color:var(--lm-muted,#64788D)!important}
+html[data-theme="light"] .deposit-secure-receiver strong{color:var(--lm-text,#172638)!important}
+html[data-theme="light"] .deposit-secure-receiver button{background:var(--lm-accent-soft,#E2F1F6)!important;color:var(--lm-accent,#176783)!important;border-color:var(--lm-border-strong,#B9CCD9)!important}
+html[data-theme="light"] :is(.referral-warning,.referral-notice,.referral-error){
+ background:#EFF6FA!important;color:var(--lm-text-secondary,#40566C)!important;border-color:var(--lm-border,#D7E0E9)!important;
+}
+html[data-theme="light"] .referral-error{background:#FCEEEF!important;color:#A52A39!important;border-color:#F1C7CD!important}
+html[data-theme="light"] .referral-blocked{background:#FFF6E5!important;color:#805B08!important;border-color:#F1DDAF!important}
+html[data-theme="light"] :is(.transaction-turnover,.transaction-turnover-grid>div){background:#F3F6FA!important;color:var(--lm-text-secondary,#40566C)!important;border-color:var(--lm-border,#D7E0E9)!important}
+html[data-theme="light"] .transaction-turnover-head>b,
+html[data-theme="light"] .transaction-turnover-grid strong{color:var(--lm-text,#172638)!important}
+html[data-theme="light"] .transactions-note{background:#EFF6FA!important;color:var(--lm-text-secondary,#40566C)!important;border-color:#D4E7EF!important}
+html[data-theme="light"] :is(.transactions-state,.transactions-empty,.transactions-error){color:var(--lm-muted,#64788D)!important}
+html[data-theme="light"] .transactions-error strong,
+html[data-theme="light"] .transactions-empty strong{color:var(--lm-text,#172638)!important}
+html[data-theme="light"] .transactions-error p,
+html[data-theme="light"] .transactions-empty p{color:var(--lm-muted,#64788D)!important}
+html[data-theme="light"] .transactions-error button{background:var(--lm-button,#176783)!important;color:#FFFFFF!important}
+html[data-theme="light"] :is(.deposit-history article,.withdraw-page .deposit-history article){border-top-color:#E5EBF0!important}
+html[data-theme="light"] :is(.deposit-history article b,.withdraw-page .deposit-history article b){color:var(--lm-text,#172638)!important}
+html[data-theme="light"] :is(.deposit-history article small,.withdraw-page .deposit-history article small){color:var(--lm-muted,#64788D)!important}
+html[data-theme="light"] .deposit-history-status{background:#EAF0F5!important;color:#526579!important}
+html[data-theme="light"] :is(.deposit-history-status.approved,.deposit-history-status.completed,.deposit-history-status.cleared,.withdraw-page .deposit-history-status.approved,.withdraw-page .deposit-history-status.paid_out){background:#E4F4EC!important;color:#176B49!important}
+html[data-theme="light"] :is(.deposit-history-status.rejected,.withdraw-page .deposit-history-status.rejected){background:#FCEEEF!important;color:#A52A39!important}
+html[data-theme="light"] .withdraw-policy-alert strong{color:#A52A39!important}
+html[data-theme="light"] .withdraw-policy-alert p{color:#6E3440!important}
+html[data-theme="light"] .withdraw-policy-alert.turnover-submit-info strong{color:var(--lm-accent,#176783)!important}
+html[data-theme="light"] .withdraw-policy-alert.turnover-submit-info p{color:var(--lm-text-secondary,#40566C)!important}
+html[data-theme="light"] .withdraw-history-reason{color:#A52A39!important}
+html[data-theme="light"] .withdraw-loading{color:var(--lm-muted,#64788D)!important}
+html[data-theme="light"] :is(.password-dialog,.logout-dialog){
+ background:#FFFFFF!important;color:var(--lm-text,#172638)!important;border-color:var(--lm-border,#D7E0E9)!important;
+}
+html[data-theme="light"] :is(.password-dialog h2,.password-dialog>p,.logout-dialog h2,.logout-dialog>p){color:var(--lm-text-secondary,#40566C)!important}
+html[data-theme="light"] :is(.password-field-label,.password-dialog-input){color:var(--lm-text,#172638)!important}
+html[data-theme="light"] .logout-cancel{background:#EAF0F5!important;color:var(--lm-text-secondary,#40566C)!important;border-color:var(--lm-border,#D7E0E9)!important}
+html[data-theme="light"] .logout-confirm{background:#176783!important;color:#FFFFFF!important}
+html[data-theme="light"] .logout-dialog .logout-dialog-error{background:#FCEEEF!important;color:#A52A39!important}
+html[data-theme="light"] :is(.button-primary,.button-submit,.button-small){background:var(--lm-button,#176783)!important;color:#FFFFFF!important;border-color:var(--lm-button,#176783)!important}
+html[data-theme="light"] :is(.button-primary:hover,.button-submit:hover,.button-small:hover){background:var(--lm-button-hover,#12566E)!important;color:#FFFFFF!important}
+html[data-theme="light"] :is(.site-header a,.bottom-nav a,.notice-page a,.turnover-page a){text-decoration:none}
+
+
+/* Player 404 / fallback route */
+html[data-theme="light"] .not-found-page{background:var(--lm-page,#F3F6FA)!important;color:var(--lm-text,#172638)!important}
+html[data-theme="light"] .not-found-card{background:#FFFFFF!important;color:var(--lm-text,#172638)!important;border:1px solid var(--lm-border,#D7E0E9)!important;box-shadow:var(--lm-shadow)!important}
+html[data-theme="light"] :is(.not-found-card h1,.not-found-card p){color:var(--lm-text-secondary,#40566C)!important}
+html[data-theme="light"] .not-found-code{color:var(--lm-accent,#176783)!important}
+html[data-theme="light"] .not-found-home{background:var(--lm-button,#176783)!important;color:#FFFFFF!important;border-color:var(--lm-button,#176783)!important}
+
+
+/* PLAYER LIGHT MODE — high-contrast typography pass.
+   All rules are player-scoped; Dark Mode and Admin Mode are not affected. */
+html[data-theme="light"][data-theme-scope="player"]{
+ --lm-text:#101D2B;
+ --lm-text-secondary:#263B50;
+ --lm-muted:#435A70;
+ --lm-subtle:#536A80;
+ --lm-accent:#075D7A;
+ --lm-accent-soft:#E3F2F7;
+ --lm-border:#C7D3DE;
+ --lm-border-strong:#91B6C8;
+ --lm-button:#075D7A;
+ --lm-button-hover:#064A62;
+}
+html[data-theme="light"][data-theme-scope="player"] body{color:#101D2B!important}
+html[data-theme="light"][data-theme-scope="player"] :is(
+ .profile-page,.profile-content,.transactions-page,.transactions-content,
+ .referral-page,.notice-page,.submit-details-page,.details-form,
+ .deposit-page,.withdraw-page,.turnover-page,.turnover-content,
+ .landing-page,.auth-page,.auth-card,.not-found-page
+){color:#101D2B!important}
+
+/* Default readable ink for all normal text elements on light surfaces. */
+html[data-theme="light"][data-theme-scope="player"] :is(
+ h1,h2,h3,h4,h5,h6,p,label,legend,
+ .player-identity strong,.wallet-overview>strong,.wallet-title,
+ .account-shortcut,.settings-row-title,.settings-row strong,
+ .details-heading h2,.details-form label,.details-value-field strong,
+ .transactions-heading h2,.transactions-list-head h3,
+ .transaction-title-row>strong,.transaction-amount,
+ .referral-header h1,.referral-panel h2,.referral-section-title h2,
+ .referral-rate-row b,.referral-history-row strong,
+ .notice-title b,.notice-body p,
+ .turnover-intro b,.turnover-card-head b,.turnover-summary b,.turnover-numbers b,
+ .auth-form label,.auth-switch,.not-found-card h1
+){color:#101D2B!important}
+
+/* Secondary copy remains clearly readable — not pale grey. */
+html[data-theme="light"][data-theme-scope="player"] :is(
+ small,time,figcaption,.player-identity span,.player-chevron,
+ .settings-row-detail,.details-value-label,.details-privacy-note,
+ .transactions-heading p,.transactions-list-head>span,
+ .transaction-main p,.transaction-main time,.transaction-reference,.transaction-reason,
+ .referral-header p,.referral-muted,.referral-rate-row span,.referral-history-row small,
+ .notice-body time,.notice-top p,.turnover-intro p,.turnover-summary span,
+ .turnover-numbers span,.turnover-queue,.turnover-meta,.turnover-progress-label,
+ .turnover-card-head small,.profile-loading,.profile-loading__text,
+ .transactions-state,.transactions-empty,.transactions-error p,
+ .withdraw-loading,.deposit-amount-help,.deposit-guidelines p,.deposit-notice p,
+ .auth-switch,.not-found-card p
+){color:#435A70!important}
+
+/* Links and interactive text use a darker accessible blue. */
+html[data-theme="light"][data-theme-scope="player"] :is(
+ .auth-switch a,.notice-body a,.referral-link-field span,
+ .deposit-bonus-link,.deposit-bonus-link span,.transaction-reference-id,
+ .referral-section-title span,.referral-balance-card strong,
+ .referral-rate-row b,.referral-history-row strong
+){color:#075D7A!important}
+
+/* Inputs: dark text, visible placeholder, firm borders and focus ring. */
+html[data-theme="light"][data-theme-scope="player"] :is(
+ input,textarea,select,.phone-field,.phone-field input,
+ .referral-transfer-row input,.referral-link-field,
+ .deposit-panel input,.deposit-panel textarea,.deposit-panel select,
+ .deposit-extra-field input,.password-dialog-input
+){
+ color:#101D2B!important;background:#FFFFFF!important;border-color:#AFC0CE!important;
+}
+html[data-theme="light"][data-theme-scope="player"] :is(input,textarea,select)::placeholder{
+ color:#62778A!important;opacity:1!important;
+}
+html[data-theme="light"][data-theme-scope="player"] :is(input,textarea,select):focus{
+ border-color:#075D7A!important;outline:2px solid rgba(7,93,122,.18)!important;outline-offset:1px;
+}
+html[data-theme="light"][data-theme-scope="player"] .phone-prefix{color:#075D7A!important}
+
+/* Buttons keep white text only when they have a solid primary fill. */
+html[data-theme="light"][data-theme-scope="player"] :is(
+ .button-primary,.button-submit,.button-small,.deposit-submit,
+ .withdraw-page .deposit-submit,.referral-primary,.details-submit,
+ .turnover-state button,.turnover-back,.transactions-error button,
+ .not-found-home,.logout-confirm
+){background:#075D7A!important;color:#FFFFFF!important;border-color:#075D7A!important}
+html[data-theme="light"][data-theme-scope="player"] :is(
+ .button-primary,.button-submit,.button-small,.deposit-submit,
+ .withdraw-page .deposit-submit,.referral-primary,.details-submit,
+ .turnover-state button,.turnover-back,.transactions-error button,
+ .not-found-home,.logout-confirm
+):is(:hover,:focus-visible){background:#064A62!important;color:#FFFFFF!important}
+html[data-theme="light"][data-theme-scope="player"] :is(
+ .transactions-tabs button,.deposit-presets button,.withdraw-presets button,
+ .notice-toolbar button,.notice-state button,.settings-row,
+ .logout-cancel,.turnover-top>a,.turnover-top>button,
+ .transactions-back,.transactions-refresh,.deposit-back,.referral-header>button
+){color:#263B50!important}
+html[data-theme="light"][data-theme-scope="player"] :is(
+ .transactions-tabs button.active,.deposit-presets button.active,
+ .withdraw-presets button.active,.notice-toolbar button.active
+){color:#075D7A!important}
+
+/* High-contrast status labels retain semantic colors on soft status backgrounds. */
+html[data-theme="light"][data-theme-scope="player"] .transaction-status.approved,
+html[data-theme="light"][data-theme-scope="player"] .transaction-status.paid_out,
+html[data-theme="light"][data-theme-scope="player"] .deposit-history-status.approved,
+html[data-theme="light"][data-theme-scope="player"] .deposit-history-status.paid_out,
+html[data-theme="light"][data-theme-scope="player"] .turnover-status.completed,
+html[data-theme="light"][data-theme-scope="player"] .turnover-status.cleared{color:#145A3C!important}
+html[data-theme="light"][data-theme-scope="player"] .transaction-status.pending,
+html[data-theme="light"][data-theme-scope="player"] .turnover-status.queued{color:#704900!important}
+html[data-theme="light"][data-theme-scope="player"] .transaction-status.rejected,
+html[data-theme="light"][data-theme-scope="player"] .deposit-history-status.rejected,
+html[data-theme="light"][data-theme-scope="player"] .withdraw-history-reason{color:#982638!important}
+html[data-theme="light"][data-theme-scope="player"] .turnover-status.active{color:#075D7A!important}
+
+/* Important notices use strong foreground contrast on tinted backgrounds. */
+html[data-theme="light"][data-theme-scope="player"] :is(
+ .deposit-notice,.deposit-guidelines,.withdraw-policy-alert,
+ .transactions-note,.referral-warning,.referral-notice,.referral-error,
+ .referral-blocked,.deposit-secure-warning,.deposit-secure-instructions
+){color:#263B50!important}
+html[data-theme="light"][data-theme-scope="player"] :is(
+ .deposit-notice p,.deposit-guidelines p,.withdraw-policy-alert p,
+ .transactions-note p,.referral-warning p,.referral-notice p,
+ .referral-error p,.referral-blocked p,.deposit-secure-instructions p
+){color:#263B50!important}
+html[data-theme="light"][data-theme-scope="player"] .referral-error{color:#982638!important}
+html[data-theme="light"][data-theme-scope="player"] .withdraw-policy-alert:not(.turnover-submit-info) strong{color:#982638!important}
+html[data-theme="light"][data-theme-scope="player"] .deposit-secure-warning{color:#704900!important}
+
+
+/* Player Light Mode — clean white / black / charcoal palette */
+html[data-theme="light"][data-theme-scope="player"]{
+ --lm-page:#FFFFFF; --lm-surface:#FFFFFF; --lm-card:#FFFFFF;
+ --lm-text:#000000; --lm-text-secondary:#2A3439; --lm-muted:#2A3439;
+ --lm-subtle:#2A3439; --lm-accent:#2A3439; --lm-accent-soft:#F1F3F4;
+ --lm-border:#D6DADD; --lm-border-strong:#AEB7BC;
+ --lm-button:#1F51FF; --lm-button-hover:#1743E8;
+}
+html[data-theme="light"][data-theme-scope="player"] body,
+html[data-theme="light"][data-theme-scope="player"] :is(
+ .profile-page,.profile-content,.transactions-page,.transactions-content,
+ .referral-page,.notice-page,.submit-details-page,.details-form,
+ .deposit-page,.withdraw-page,.turnover-page,.turnover-content,
+ .landing-page,.auth-page,.not-found-page
+){background:#FFFFFF!important;color:#000000!important}
+html[data-theme="light"][data-theme-scope="player"] :is(
+ .profile-card,.profile-panel,.wallet-overview,.account-shortcuts,
+ .transactions-card,.transactions-list,.transaction-row,
+ .referral-panel,.referral-card,.referral-history,
+ .notice-card,.notice-item,.details-form,.details-card,
+ .deposit-panel,.deposit-method-card,.withdraw-panel,
+ .turnover-card,.auth-card,.not-found-card,
+ .settings-card,.password-dialog,.logout-dialog
+){background:#FFFFFF!important;color:#000000!important;border-color:#D6DADD!important}
+html[data-theme="light"][data-theme-scope="player"] :is(
+ h1,h2,h3,h4,h5,h6,p,label,legend,strong,b,
+ .player-identity strong,.wallet-overview>strong,.wallet-title,
+ .settings-row-title,.settings-row strong,.details-heading h2,
+ .transactions-heading h2,.transactions-list-head h3,
+ .transaction-title-row>strong,.transaction-amount,
+ .referral-header h1,.referral-panel h2,.referral-section-title h2,
+ .notice-title b,.notice-body p,.auth-form label,.not-found-card h1
+){color:#000000!important}
+html[data-theme="light"][data-theme-scope="player"] :is(
+ small,time,figcaption,.player-identity span,.settings-row-detail,
+ .details-value-label,.details-privacy-note,.transactions-heading p,
+ .transactions-list-head>span,.transaction-main p,.transaction-main time,
+ .transaction-reference,.transaction-reason,.referral-header p,
+ .referral-muted,.notice-body time,.turnover-intro p,
+ .turnover-summary span,.turnover-numbers span,.turnover-meta,
+ .turnover-progress-label,.profile-loading,.profile-loading__text,
+ .transactions-state,.transactions-empty,.transactions-error p,
+ .withdraw-loading,.deposit-amount-help
+){color:#2A3439!important}
+html[data-theme="light"][data-theme-scope="player"] :is(
+ input,textarea,select,.phone-field,.phone-field input,
+ .referral-transfer-row input,.deposit-panel input,
+ .deposit-panel textarea,.deposit-panel select,.password-dialog-input
+){background:#FFFFFF!important;color:#000000!important;border-color:#AEB7BC!important}
+html[data-theme="light"][data-theme-scope="player"] :is(input,textarea,select)::placeholder{color:#2A3439!important;opacity:1!important}
+html[data-theme="light"][data-theme-scope="player"] :is(
+ .button-primary,.button-submit,.button-small,.deposit-submit,
+ .withdraw-page .deposit-submit,.referral-primary,.details-submit,
+ .turnover-state button,.turnover-back,.transactions-error button,
+ .not-found-home,.logout-confirm
+ ){background:#1F51FF!important;color:#FFFFFF!important;border-color:#1F51FF!important}
+html[data-theme="light"][data-theme-scope="player"] :is(
+ .transactions-tabs button,.deposit-presets button,.withdraw-presets button,
+ .notice-toolbar button,.notice-state button,.settings-row,
+ .logout-cancel,.turnover-top>a,.turnover-top>button,
+ .transactions-back,.transactions-refresh,.deposit-back
+){color:#2A3439!important}
+
+
+/* PLAYER DARK MODE — permanent monochrome text + blue primary actions.
+   Replaces the previous cyan/teal text and button palette in player Dark Mode only. */
+html:not([data-theme="light"])[data-theme-scope="player"]{
+ --cp-text:#FFFFFF;
+ --cp-muted:#F2F3F4;
+ --cp-subtle:#F2F3F4;
+ --cp-accent:#1F51FF;
+ --cp-accent-bright:#1F51FF;
+ --cp-accent-deep:#1743E8;
+ --cp-border:rgba(242,243,244,.16);
+}
+html:not([data-theme="light"])[data-theme-scope="player"] body,
+html:not([data-theme="light"])[data-theme-scope="player"] :is(
+ .profile-page,.profile-content,.transactions-page,.transactions-content,
+ .referral-page,.notice-page,.submit-details-page,.details-form,
+ .deposit-page,.withdraw-page,.turnover-page,.turnover-content,
+ .landing-page,.auth-page,.not-found-page
+){color:#FFFFFF}
+html:not([data-theme="light"])[data-theme-scope="player"] :is(
+ h1,h2,h3,h4,h5,h6,p,label,legend,
+ .player-identity strong,.wallet-overview>strong,.wallet-title,
+ .settings-row-title,.settings-row strong,.details-heading h2,
+ .transactions-heading h2,.transactions-list-head h3,
+ .transaction-title-row>strong,.transaction-amount,
+ .referral-header h1,.referral-panel h2,.referral-section-title h2,
+ .notice-title b,.notice-body p,.auth-form label,.not-found-card h1
+){color:#FFFFFF}
+html:not([data-theme="light"])[data-theme-scope="player"] :is(
+ small,time,figcaption,.player-identity span,.settings-row-detail,
+ .details-value-label,.details-privacy-note,.transactions-heading p,
+ .transactions-list-head>span,.transaction-main p,.transaction-main time,
+ .transaction-reference,.transaction-reason,.referral-header p,
+ .referral-muted,.notice-body time,.turnover-intro p,
+ .turnover-summary span,.turnover-numbers span,.turnover-meta,
+ .turnover-progress-label,.profile-loading,.profile-loading__text,
+ .transactions-state,.transactions-empty,.transactions-error p,
+ .withdraw-loading,.deposit-amount-help
+){color:#F2F3F4}
+html:not([data-theme="light"])[data-theme-scope="player"] :is(
+ .auth-switch a,.notice-body a,.referral-link-field span,
+ .deposit-bonus-link,.deposit-bonus-link span,.transaction-reference-id,
+ .referral-section-title span
+){color:#1F51FF}
+html:not([data-theme="light"])[data-theme-scope="player"] :is(
+ .button-primary,.button-submit,.button-small,.deposit-submit,
+ .withdraw-page .deposit-submit,.referral-primary,.details-submit,
+ .turnover-state button,.turnover-back,.transactions-error button,
+ .not-found-home,.logout-confirm
+){background:#1F51FF!important;color:#FFFFFF!important;border-color:#1F51FF!important}
+html:not([data-theme="light"])[data-theme-scope="player"] :is(
+ .button-primary,.button-submit,.button-small,.deposit-submit,
+ .withdraw-page .deposit-submit,.referral-primary,.details-submit,
+ .turnover-state button,.turnover-back,.transactions-error button,
+ .not-found-home,.logout-confirm
+):is(:hover,:focus-visible){background:#1743E8!important;color:#FFFFFF!important}
+html:not([data-theme="light"])[data-theme-scope="player"] :is(
+ .transactions-tabs button,.deposit-presets button,.withdraw-presets button,
+ .notice-toolbar button,.notice-state button,.settings-row,
+ .logout-cancel,.turnover-top>a,.turnover-top>button,
+ .transactions-back,.transactions-refresh,.deposit-back
+){color:#F2F3F4}
+html:not([data-theme="light"])[data-theme-scope="player"] :is(
+ .transactions-tabs button.active,.deposit-presets button.active,
+ .withdraw-presets button.active,.notice-toolbar button.active
+){color:#1F51FF}
+
+
+/* FULL PLAYER COLOR AUDIT — authoritative palette overrides for every player route.
+   Component CSS may retain layout/semantic colors; this scoped layer owns theme text and actions.
+   Admin scope is intentionally excluded. */
+html:not([data-theme="light"])[data-theme-scope="player"]{
+ --cp-text:#FFFFFF!important;
+ --cp-muted:#F2F3F4!important;
+ --cp-subtle:#F2F3F4!important;
+ --cp-accent:#1F51FF!important;
+ --cp-accent-bright:#1F51FF!important;
+ --cp-accent-deep:#1743E8!important;
+ --lm-text:#FFFFFF!important;
+ --lm-text-secondary:#F2F3F4!important;
+ --lm-muted:#F2F3F4!important;
+ --lm-button:#1F51FF!important;
+ --lm-button-hover:#1743E8!important;
+}
+html:not([data-theme="light"])[data-theme-scope="player"] :is(
+ .profile-page,.profile-content,.transactions-page,.transactions-content,
+ .referral-page,.notice-page,.submit-details-page,.details-form,
+ .deposit-page,.withdraw-page,.turnover-page,.turnover-content,
+ .landing-page,.auth-page,.auth-card,.not-found-page
+){color:#FFFFFF!important}
+html:not([data-theme="light"])[data-theme-scope="player"] :is(
+ h1,h2,h3,h4,h5,h6,p,label,legend,strong,b,
+ .player-identity strong,.wallet-overview>strong,.wallet-title,
+ .account-shortcut,.settings-row-title,.settings-row strong,
+ .details-heading h2,.details-form label,.details-value-field strong,
+ .transactions-heading h2,.transactions-list-head h3,
+ .transaction-title-row>strong,.transaction-amount,
+ .referral-header h1,.referral-panel h2,.referral-section-title h2,
+ .referral-rate-row b,.referral-history-row strong,
+ .notice-title b,.notice-body p,.turnover-intro b,
+ .turnover-card-head b,.turnover-summary b,.turnover-numbers b,
+ .auth-form label,.auth-switch,.not-found-card h1,
+ .deposit-topbar h1,.transactions-topbar h1,.profile-topbar h1,
+ .turnover-top h1,.referral-balance-card strong,.deposit-history h2,
+ .deposit-instructions b,.deposit-history article b,
+ .transaction-reference-id,.withdraw-history-id
+){color:#FFFFFF!important}
+html:not([data-theme="light"])[data-theme-scope="player"] :is(
+ small,time,figcaption,.player-identity span,.player-chevron,
+ .settings-row-detail,.settings-row-icon,.settings-row-chevron,
+ .details-value-label,.details-privacy-note,.transactions-heading p,
+ .transactions-list-head>span,.transaction-main p,.transaction-main time,
+ .transaction-reference,.transaction-reason,.referral-header p,
+ .referral-muted,.referral-rate-row span,.referral-history-row small,
+ .notice-body time,.notice-top p,.turnover-intro p,.turnover-summary span,
+ .turnover-numbers span,.turnover-queue,.turnover-meta,.turnover-progress-label,
+ .turnover-card-head small,.profile-loading,.profile-loading__text,
+ .transactions-state,.transactions-empty,.transactions-error p,
+ .withdraw-loading,.deposit-amount-help,.deposit-currency-row,
+ .deposit-section-label,.deposit-amount-heading,.deposit-extra-field,
+ .deposit-guidelines,.deposit-guidelines ol,.deposit-instructions p,
+ .deposit-history>p,.deposit-history article small,.withdraw-available-row,
+ .withdraw-reserved,.withdraw-page .deposit-section-label,
+ .withdraw-page .deposit-amount-heading,.withdraw-page .deposit-extra-field small,
+ .withdraw-page .deposit-amount-help,.withdraw-page .deposit-history>p,
+ .withdraw-page .deposit-history article small,.auth-switch,.not-found-card p
+){color:#F2F3F4!important}
+html:not([data-theme="light"])[data-theme-scope="player"] :is(
+ .auth-switch a,.notice-body a,.referral-link-field span,
+ .deposit-bonus-link,.deposit-bonus-link span,.referral-section-title span,
+ .referral-link-field button,.transaction-type-icon,.transactions-tab-icon,
+ .deposit-back,.transactions-back,.transactions-refresh,.profile-back,
+ .turnover-top>a,.turnover-top>button
+){color:#1F51FF!important}
+html:not([data-theme="light"])[data-theme-scope="player"] :is(
+ .button-primary,.button-submit,.button-small,.deposit-submit,
+ .deposit-page .deposit-submit,.withdraw-page .deposit-submit,
+ .referral-primary,.referral-link-field button,.details-submit,
+ .turnover-state button,.turnover-back,.transactions-error button,
+ .not-found-home,.logout-confirm,.password-save,.wallet-action-primary,
+ .bonus-modal-done,.deposit-page .bonus-modal-done
+){background:#1F51FF!important;color:#FFFFFF!important;border-color:#1F51FF!important;box-shadow:none}
+html:not([data-theme="light"])[data-theme-scope="player"] :is(
+ .button-primary,.button-submit,.button-small,.deposit-submit,
+ .deposit-page .deposit-submit,.withdraw-page .deposit-submit,
+ .referral-primary,.referral-link-field button,.details-submit,
+ .turnover-state button,.turnover-back,.transactions-error button,
+ .not-found-home,.logout-confirm,.password-save,.wallet-action-primary,
+ .bonus-modal-done,.deposit-page .bonus-modal-done
+):is(:hover,:focus-visible){background:#1743E8!important;color:#FFFFFF!important;border-color:#1743E8!important}
+html:not([data-theme="light"])[data-theme-scope="player"] :is(
+ .transactions-tabs button.active,.deposit-presets button.active,
+ .withdraw-presets button.active,.notice-toolbar button.active,
+ .deposit-page .deposit-method-card.selected,
+ .withdraw-page .deposit-method-card.selected
+){border-color:#1F51FF!important;color:#FFFFFF!important}
+html:not([data-theme="light"])[data-theme-scope="player"] :is(
+ .deposit-page .deposit-method-check,.withdraw-page .deposit-method-check,
+ .deposit-method-card.selected .deposit-method-check
+){background:#1F51FF!important;color:#FFFFFF!important}
+html:not([data-theme="light"])[data-theme-scope="player"] :is(
+ .transactions-tabs button.active,.deposit-presets button.active,
+ .withdraw-presets button.active
+){background:rgba(31,81,255,.16)!important}
+html:not([data-theme="light"])[data-theme-scope="player"] :is(
+ input,textarea,select,.phone-field,.phone-field input,
+ .deposit-amount-field,.deposit-extra-field input,
+ .withdraw-page .deposit-extra-field input,.referral-transfer-row input,
+ .referral-link-field,.password-dialog-input
+){color:#FFFFFF!important}
+html:not([data-theme="light"])[data-theme-scope="player"] :is(input,textarea,select)::placeholder{color:#F2F3F4!important;opacity:.82!important}
+html:not([data-theme="light"])[data-theme-scope="player"] :is(input,textarea,select):focus{border-color:#1F51FF!important;outline-color:rgba(31,81,255,.38)!important}
+html:not([data-theme="light"])[data-theme-scope="player"] :is(
+ .deposit-page .deposit-method-card.selected,.withdraw-page .deposit-method-card.selected
+){background:rgba(31,81,255,.15)!important;box-shadow:inset 0 0 0 1px rgba(31,81,255,.18)!important}
+
+
+/* Complete Light Mode parity for all player primary actions and utility controls. */
+html[data-theme="light"][data-theme-scope="player"] :is(
+ .button-primary,.button-submit,.button-small,.deposit-submit,
+ .deposit-page .deposit-submit,.withdraw-page .deposit-submit,
+ .referral-primary,.referral-link-field button,.details-submit,
+ .turnover-state button,.turnover-back,.transactions-error button,
+ .not-found-home,.logout-confirm,.password-save,.wallet-action-primary,
+ .bonus-modal-done,.deposit-page .bonus-modal-done
+){background:#1F51FF!important;color:#FFFFFF!important;border-color:#1F51FF!important;box-shadow:none!important}
+html[data-theme="light"][data-theme-scope="player"] :is(
+ .button-primary,.button-submit,.button-small,.deposit-submit,
+ .deposit-page .deposit-submit,.withdraw-page .deposit-submit,
+ .referral-primary,.referral-link-field button,.details-submit,
+ .turnover-state button,.turnover-back,.transactions-error button,
+ .not-found-home,.logout-confirm,.password-save,.wallet-action-primary,
+ .bonus-modal-done,.deposit-page .bonus-modal-done
+):is(:hover,:focus-visible){background:#1743E8!important;color:#FFFFFF!important;border-color:#1743E8!important}
+html[data-theme="light"][data-theme-scope="player"] :is(
+ .transaction-reference-id,.withdraw-history-id,.deposit-history article b,
+ .deposit-instructions b,.transaction-amount,.referral-balance-card strong
+){color:#2A3439!important}
+html[data-theme="light"][data-theme-scope="player"] :is(
+ .transactions-tabs button.active,.deposit-presets button.active,
+ .withdraw-presets button.active,.deposit-page .deposit-method-card.selected,
+ .withdraw-page .deposit-method-card.selected
+){border-color:#1F51FF!important;color:#000000!important}
+html[data-theme="light"][data-theme-scope="player"] :is(
+ .deposit-page .deposit-method-card.selected,.withdraw-page .deposit-method-card.selected
+){background:#EEF2FF!important;box-shadow:inset 0 0 0 1px rgba(31,81,255,.12)!important}
+html[data-theme="light"][data-theme-scope="player"] :is(
+ .deposit-page .deposit-method-check,.withdraw-page .deposit-method-check,
+ .deposit-method-card.selected .deposit-method-check
+){background:#1F51FF!important;color:#FFFFFF!important}
+
+
+/* OBSIDIAN ROYALE — unified Player theme tokens (2026-12-10).
+   Scope is deliberately Player-only; Admin palette and payment logo artwork remain independent. */
+html[data-theme-scope="player"] {
+  --or-bg: #080D18;
+  --or-surface: #111B2B;
+  --or-raised: #1A2940;
+  --or-soft: #0D1726;
+  --or-border: rgba(184, 196, 214, .16);
+  --or-border-strong: rgba(214, 177, 94, .42);
+  --or-text: #F7F8FC;
+  --or-muted: #B8C2D2;
+  --or-subtle: #8996AA;
+  --or-gold: #D6B15E;
+  --or-blue: #426BFF;
+  --or-blue-hover: #3157E8;
+  --or-success: #22A879;
+  --or-danger: #E56B75;
+  --or-warning: #E4B85C;
+  color-scheme: dark;
+}
+html[data-theme="light"][data-theme-scope="player"] {
+  --or-bg: #F7F5EF;
+  --or-surface: #FFFFFF;
+  --or-raised: #F0EEE7;
+  --or-soft: #FAF9F5;
+  --or-border: rgba(38, 47, 61, .14);
+  --or-border-strong: rgba(154, 114, 42, .38);
+  --or-text: #171B24;
+  --or-muted: #48515D;
+  --or-subtle: #687383;
+  --or-gold: #9A722A;
+  --or-blue: #315BFF;
+  --or-blue-hover: #2449D8;
+  --or-success: #167A55;
+  --or-danger: #B83F4B;
+  --or-warning: #8A641C;
+  color-scheme: light;
+}
+html[data-theme-scope="player"] body,
+html[data-theme-scope="player"] .landing-page,
+html[data-theme-scope="player"] .profile-page,
+html[data-theme-scope="player"] .transactions-page,
+html[data-theme-scope="player"] .referral-page,
+html[data-theme-scope="player"] .notice-page,
+html[data-theme-scope="player"] .submit-details-page,
+html[data-theme-scope="player"] .deposit-page,
+html[data-theme-scope="player"] .withdraw-page,
+html[data-theme-scope="player"] .turnover-page {
+  background: var(--or-bg) !important;
+  color: var(--or-text) !important;
+}
+html[data-theme-scope="player"] :is(
+  .auth-card,.not-found-card,.header-inner,.notification-popover,
+  .profile-content .settings-group,.account-shortcuts,.level-card,
+  .wallet-actions,.deposit-panel,.deposit-instructions,.deposit-history,
+  .deposit-bonus-modal,.transactions-list,.transactions-tabs button,
+  .turnover-intro,.turnover-card,.notice-card,.notice-toolbar,
+  .referral-panel,.referral-balance-card,.details-card,.details-value-field,
+  .logout-dialog,.password-dialog,.user-modal
+) {
+  background-color: var(--or-surface) !important;
+  border-color: var(--or-border) !important;
+  color: var(--or-text) !important;
+}
+html[data-theme-scope="player"] :is(
+  .deposit-method-grid,.deposit-amount-field,.deposit-currency,
+  .deposit-extra-field input,.withdraw-page .deposit-extra-field input,
+  .transactions-tab-icon,.transaction-turnover,.turnover-numbers > div,
+  .referral-link-field,.referral-transfer-row input,.details-form input,
+  .details-form textarea,.password-dialog-input,.auth-form input,
+  .phone-field,.user-search-box,.user-modal input,.user-modal textarea,
+  .user-modal select
+) {
+  background-color: var(--or-soft) !important;
+  border-color: var(--or-border) !important;
+  color: var(--or-text) !important;
+}
+html[data-theme-scope="player"] :is(
+  .deposit-page .deposit-method-card,.withdraw-page .deposit-method-card,
+  .deposit-presets button,.withdraw-presets button,
+  .transactions-tabs button,.turnover-summary > div,
+  .user-filter-row button,.display-mode-options
+) {
+  background-color: var(--or-raised) !important;
+  border-color: var(--or-border) !important;
+  color: var(--or-text) !important;
+}
+html[data-theme-scope="player"] :is(
+  h1,h2,h3,h4,h5,h6,strong,b,label,legend,
+  .player-identity strong,.wallet-overview > strong,.wallet-title,
+  .settings-row-title,.details-heading h2,.transactions-heading h2,
+  .transactions-list-head h3,.transaction-title-row > strong,
+  .referral-header h1,.referral-panel h2,.notice-title b,
+  .deposit-topbar h1,.transactions-topbar h1,.profile-topbar h1,
+  .turnover-top h1,.deposit-history h2,.deposit-instructions b
+) { color: var(--or-text) !important; }
+html[data-theme-scope="player"] :is(
+  p,small,time,figcaption,.player-identity span,.player-chevron,
+  .settings-row-detail,.settings-row-icon,.settings-row-chevron,
+  .details-value-label,.details-privacy-note,.transactions-heading p,
+  .transactions-list-head > span,.transaction-main p,.transaction-main time,
+  .transaction-reference,.referral-header p,.referral-muted,
+  .notice-body p,.notice-body time,.turnover-intro p,
+  .turnover-summary span,.turnover-numbers span,.turnover-meta,
+  .turnover-progress-label,.profile-loading,.transactions-state,
+  .transactions-empty,.withdraw-loading,.deposit-amount-help,
+  .deposit-guidelines ol,.deposit-instructions p,.deposit-history > p
+) { color: var(--or-muted) !important; }
+html[data-theme-scope="player"] :is(
+  .brand-dot,.transactions-kicker,.transaction-reference-id,
+  .withdraw-history-id,.referral-section-title span,
+  .deposit-page .deposit-back,.transactions-back,.transactions-refresh,
+  .profile-back,.turnover-top > a,.turnover-top > button,
+  .auth-switch a,.notice-body a,.deposit-bonus-link,
+  .deposit-amount-field strong,.withdraw-page .deposit-amount-field strong,
+  .wallet-icon,.shortcut-icon
+) { color: var(--or-gold) !important; }
+html[data-theme-scope="player"] :is(
+  .button-primary,.button-submit,.button-small,.deposit-submit,
+  .deposit-page .deposit-submit,.withdraw-page .deposit-submit,
+  .referral-primary,.referral-link-field button,.details-submit,
+  .turnover-state button,.turnover-back,.transactions-error button,
+  .not-found-home,.logout-confirm,.password-save,.wallet-action-primary,
+  .bonus-modal-done,.deposit-page .bonus-modal-done
+) {
+  background: var(--or-blue) !important;
+  border-color: var(--or-blue) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 5px 16px rgba(49, 91, 255, .18) !important;
+}
+html[data-theme-scope="player"] :is(
+  .button-primary,.button-submit,.button-small,.deposit-submit,
+  .deposit-page .deposit-submit,.withdraw-page .deposit-submit,
+  .referral-primary,.referral-link-field button,.details-submit,
+  .turnover-state button,.turnover-back,.transactions-error button,
+  .not-found-home,.logout-confirm,.password-save,.wallet-action-primary,
+  .bonus-modal-done,.deposit-page .bonus-modal-done
+):is(:hover,:focus-visible) {
+  background: var(--or-blue-hover) !important;
+  border-color: var(--or-blue-hover) !important;
+  color: #FFFFFF !important;
+}
+html[data-theme-scope="player"] :is(
+  .deposit-page .deposit-method-card.selected,
+  .withdraw-page .deposit-method-card.selected,
+  .deposit-presets button.active,.withdraw-presets button.active,
+  .transactions-tabs button.active,.display-mode-options button.active
+) {
+  border-color: var(--or-gold) !important;
+  background: color-mix(in srgb, var(--or-gold) 13%, var(--or-surface)) !important;
+  color: var(--or-text) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--or-gold) 22%, transparent) !important;
+}
+html[data-theme-scope="player"] :is(
+  .deposit-page .deposit-method-check,.withdraw-page .deposit-method-check
+) { background: var(--or-gold) !important; color: #171B24 !important; }
+html[data-theme-scope="player"] :is(
+  input,textarea,select,.phone-field,.deposit-amount-field
+):focus,
+html[data-theme-scope="player"] :is(input,textarea,select):focus-visible {
+  border-color: var(--or-blue) !important;
+  outline-color: color-mix(in srgb, var(--or-blue) 45%, transparent) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--or-blue) 14%, transparent) !important;
+}
+html[data-theme-scope="player"] :is(input,textarea,select)::placeholder {
+  color: var(--or-subtle) !important;
+  opacity: 1 !important;
+}
+html[data-theme-scope="player"] :is(
+  .transaction-status.approved,.transaction-status.paid_out,
+  .deposit-history-status.approved,.deposit-history-status.completed,
+  .deposit-history-status.cleared,.turnover-status.completed,
+  .turnover-status.cleared,.user-alert.success
+) { color: var(--or-success) !important; }
+html[data-theme-scope="player"] :is(
+  .transaction-status.rejected,.deposit-history-status.rejected,
+  .deposit-notice.error,.withdraw-policy-alert,.details-error
+) { color: var(--or-danger) !important; }
+html[data-theme-scope="player"] :is(
+  .transaction-status.pending,.turnover-status.queued,.referral-warning,
+  .referral-lock,.user-warning
+) { color: var(--or-warning) !important; }
+html[data-theme-scope="player"] :is(
+  .deposit-method-mark,.deposit-method-mark img,
+  .withdraw-page .deposit-method-mark,.withdraw-page .deposit-method-mark img,
+  .transaction-method-logo,.withdraw-admin-logo-fields img
+) { background: #FFFFFF !important; }
+html[data-theme-scope="player"] :where(
+  .notification-button,.transactions-back,.transactions-refresh,
+  .deposit-back,.profile-back,.turnover-top > a,.turnover-top > button
+):focus-visible {
+  outline: 2px solid var(--or-gold) !important;
+  outline-offset: 3px;
+}
+
+
+/* Obsidian Royale audit pass: align legacy shared tokens with the selected palette.
+   This keeps older page/component rules on the same tokens without touching Admin. */
+html[data-theme-scope="player"] {
+  --bg: var(--or-bg);
+  --panel: var(--or-surface);
+  --panel2: var(--or-raised);
+  --panel3: var(--or-soft);
+  --surface: var(--or-surface);
+  --accent: var(--or-gold);
+  --accent2: var(--or-blue);
+  --accent-strong: var(--or-blue);
+  --accent-deep: var(--or-blue-hover);
+  --muted: var(--or-muted);
+  --text: var(--or-text);
+  --cp-bg: var(--or-bg);
+  --cp-surface: var(--or-surface);
+  --cp-surface-raised: var(--or-raised);
+  --cp-surface-soft: var(--or-soft);
+  --cp-border: var(--or-border);
+  --cp-border-strong: var(--or-border-strong);
+  --cp-text: var(--or-text);
+  --cp-muted: var(--or-muted);
+  --cp-subtle: var(--or-subtle);
+  --cp-accent: var(--or-gold);
+  --cp-accent-bright: var(--or-blue);
+  --cp-accent-deep: var(--or-blue-hover);
+  --cp-success: var(--or-success);
+  --lm-page: var(--or-bg);
+  --lm-surface: var(--or-surface);
+  --lm-surface-soft: var(--or-soft);
+  --lm-surface-muted: var(--or-raised);
+  --lm-border: var(--or-border);
+  --lm-border-strong: var(--or-border-strong);
+  --lm-text: var(--or-text);
+  --lm-text-secondary: var(--or-muted);
+  --lm-muted: var(--or-subtle);
+  --lm-accent: var(--or-gold);
+  --lm-button: var(--or-blue);
+  --lm-button-hover: var(--or-blue-hover);
+  --lm-button-text: #FFFFFF;
+}
+html[data-theme-scope="player"] :is(
+  .profile-page,.transactions-page,.referral-page,.notice-page,
+  .submit-details-page,.deposit-page,.withdraw-page,.turnover-page,
+  .landing-page,.auth-layout,.not-found-page
+) { background-color: var(--or-bg) !important; color: var(--or-text) !important; }
+html[data-theme-scope="player"] :is(
+  .profile-page [class*="card"],.profile-page [class*="panel"],
+  .transactions-page [class*="card"],.transactions-page [class*="panel"],
+  .referral-page [class*="card"],.referral-page [class*="panel"],
+  .notice-page [class*="card"],.notice-page [class*="panel"],
+  .submit-details-page [class*="card"],.submit-details-page [class*="panel"],
+  .turnover-page [class*="card"],.turnover-page [class*="panel"]
+) {
+  border-color: var(--or-border);
+}
+html[data-theme-scope="player"] :is(
+  .deposit-page .deposit-method-card,.withdraw-page .deposit-method-card
+) { color: var(--or-text) !important; }
+html[data-theme-scope="player"] :is(
+  .deposit-page .deposit-method-mark,.withdraw-page .deposit-method-mark,
+  .deposit-page .deposit-method-mark img,.withdraw-page .deposit-method-mark img
+) { background-color: #FFFFFF !important; }
+
+
+/* FINAL PLAYER PALETTE — Midnight Royale (approved 2026-12-10). */
+/* Central Player-only visual override. Admin scope is intentionally untouched. */
+html[data-theme-scope="player"] {
+  --or-bg: #080D18;
+  --or-surface: #151F31;
+  --or-raised: #151F31;
+  --or-soft: #0D1726;
+  --or-border: #29364B;
+  --or-border-strong: #64748B;
+  --or-text: #F5F7FC;
+  --or-muted: #AAB5C7;
+  --or-subtle: #AAB5C7;
+  --or-blue: #3563EB;
+  --or-blue-hover: #2854D8;
+  --or-success: #F5F7FC;
+  --or-danger: #F5F7FC;
+  --or-warning: #AAB5C7;
+
+  --bg: var(--or-bg);
+  --panel: var(--or-surface);
+  --panel2: var(--or-raised);
+  --panel3: var(--or-soft);
+  --surface: var(--or-surface);
+  --accent: var(--or-blue);
+  --accent2: var(--or-blue);
+  --accent-strong: var(--or-blue);
+  --accent-deep: var(--or-blue-hover);
+  --muted: var(--or-muted);
+  --text: var(--or-text);
+
+  --cp-bg: var(--or-bg);
+  --cp-surface: var(--or-surface);
+  --cp-surface-raised: var(--or-raised);
+  --cp-surface-soft: var(--or-soft);
+  --cp-border: var(--or-border);
+  --cp-border-strong: var(--or-border-strong);
+  --cp-text: var(--or-text);
+  --cp-muted: var(--or-muted);
+  --cp-subtle: var(--or-subtle);
+  --cp-accent: var(--or-blue);
+  --cp-accent-bright: var(--or-text);
+  --cp-accent-deep: var(--or-blue-hover);
+}
+html[data-theme-scope="player"] :is(
+  body,.landing-page,.profile-page,.transactions-page,.referral-page,
+  .notice-page,.submit-details-page,.deposit-page,.withdraw-page,
+  .turnover-page,.auth-page,.not-found-page
+) {
+  background: var(--or-bg) !important;
+  color: var(--or-text) !important;
+}
+html[data-theme-scope="player"] :is(
+  .auth-card,.not-found-card,.profile-card,.profile-panel,.wallet-card,
+  .deposit-card,.withdraw-card,.turnover-card,.transactions-list,
+  .notice-card,.notice-toolbar,.referral-panel,.referral-balance-card,
+  .details-card,.details-value-field,.settings-card,.account-card,
+  .deposit-panel,.deposit-instructions,.deposit-history,.turnover-intro,
+  .logout-dialog,.password-dialog,.user-modal,.level-card,.wallet-actions
+) {
+  background: var(--or-surface) !important;
+  border-color: var(--or-border) !important;
+  color: var(--or-text) !important;
+}
+html[data-theme-scope="player"] :is(
+  .deposit-method-grid,.deposit-method-card,.withdraw-page .deposit-method-card,
+  .deposit-presets button,.withdraw-presets button,.transactions-tabs button,
+  .turnover-summary > div,.user-filter-row button,.display-mode-options,
+  .deposit-amount-field,.deposit-extra-field input,.auth-form input,
+  .phone-field,.referral-link-field,.details-form input,.details-form textarea,
+  .password-dialog-input
+) {
+  background-color: var(--or-soft) !important;
+  border-color: var(--or-border) !important;
+  color: var(--or-text) !important;
+}
+html[data-theme-scope="player"] :is(
+  h1,h2,h3,h4,h5,h6,p,label,strong,b,legend,
+  .player-identity strong,.wallet-title,.settings-row-title,
+  .transactions-heading h2,.transactions-list-head h3,
+  .transaction-title-row > strong,.referral-header h1,
+  .referral-panel h2,.notice-title b,.deposit-topbar h1,
+  .transactions-topbar h1,.profile-topbar h1,.turnover-top h1
+) { color: var(--or-text) !important; }
+html[data-theme-scope="player"] :is(
+  small,time,figcaption,.player-identity span,.settings-row-detail,
+  .details-value-label,.details-privacy-note,.transactions-heading p,
+  .transaction-main p,.transaction-main time,.referral-header p,
+  .referral-muted,.notice-body time,.turnover-intro p,
+  .deposit-amount-help,.deposit-guidelines,.deposit-history > p
+) { color: var(--or-muted) !important; }
+
+/* All Player icons use Soft White; no blue/gold/cyan icon treatment. */
+html[data-theme-scope="player"] :is(svg,.icon,[class*="icon"],[class*="Icon"]) {
+  color: var(--or-text);
+}
+html[data-theme-scope="player"] :is(
+  .button-primary,.button-submit,.button-small,.deposit-submit,
+  .referral-primary,.details-submit,.turnover-state button,
+  .transactions-error button,.not-found-home,.logout-confirm,
+  .password-save,.wallet-action-primary,.bonus-modal-done,
+  .referral-link-field button
+) {
+  background: var(--or-blue) !important;
+  border-color: var(--or-blue) !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+html[data-theme-scope="player"] :is(
+  .button-primary,.button-submit,.button-small,.deposit-submit,
+  .referral-primary,.details-submit,.turnover-state button,
+  .transactions-error button,.not-found-home,.logout-confirm,
+  .password-save,.wallet-action-primary,.bonus-modal-done,
+  .referral-link-field button
+):is(:hover,:focus-visible) {
+  background: var(--or-blue-hover) !important;
+  border-color: var(--or-blue-hover) !important;
+  color: #FFFFFF !important;
+}
+
+/* Quiet selection state: slate border, not bright white or blue. */
+html[data-theme-scope="player"] :is(
+  .deposit-method-card.selected,.withdraw-page .deposit-method-card.selected,
+  .deposit-presets button.active,.withdraw-presets button.active,
+  .transactions-tabs button.active,.display-mode-options button.active,
+  .selectable-card.selected,[aria-pressed="true"]
+) {
+  border-color: #64748B !important;
+  box-shadow: none !important;
+}
+html[data-theme-scope="player"] :is(
+  .deposit-method-card.selected,.withdraw-page .deposit-method-card.selected,
+  .deposit-presets button.active,.withdraw-presets button.active,
+  .transactions-tabs button.active,.display-mode-options button.active
+) { color: var(--or-text) !important; }
+html[data-theme-scope="player"] :is(
+  input,textarea,select,.phone-field,.deposit-amount-field
+):focus,
+html[data-theme-scope="player"] :is(input,textarea,select):focus-visible {
+  border-color: #64748B !important;
+  outline-color: rgba(100,116,139,.35) !important;
+  box-shadow: 0 0 0 2px rgba(100,116,139,.12) !important;
+}
+html[data-theme-scope="player"] :is(input,textarea,select)::placeholder {
+  color: var(--or-muted) !important;
+}
+html[data-theme-scope="player"] :is(
+  .deposit-method-mark,.deposit-method-mark img,
+  .withdraw-page .deposit-method-mark,.withdraw-page .deposit-method-mark img,
+  .transaction-method-logo
+) { background: #FFFFFF !important; }
+
+
+/* Transactions — enforce approved Midnight Royale roles over legacy global theme rules.
+   Higher-specificity Player Dark selectors intentionally override the legacy !important theme map. */
+html[data-theme="dark"][data-theme-scope="player"] .transactions-page .transactions-heading .transactions-kicker{
+  color:#AAB5C7 !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .transactions-page .transactions-topbar .transactions-back{
+  color:#F5F7FC !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .transactions-page .transactions-tabs > button.active,
+html[data-theme="dark"][data-theme-scope="player"] .transactions-page .transactions-tabs > button[aria-selected="true"]{
+  background:#151F31 !important;
+  color:#F5F7FC !important;
+  border:1.5px solid #64748B !important;
+  box-shadow:none !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] .transactions-page .transactions-tabs > button:not(.active):not([aria-selected="true"]){
+  background:#151F31 !important;
+  color:#AAB5C7 !important;
+  border:1px solid #29364B !important;
+  box-shadow:none !important;
+}
+
+
+/* Auth pages: force the approved Casino Red/Black primary action palette.
+   Scoped only to Login and Signup so the global player button palette is untouched. */
+html[data-theme-scope="player"] .auth-page:has(.login-form) .login-form button.button.button-primary.button-submit,
+html[data-theme-scope="player"] .auth-page:has(.signup-form) .signup-form button.button.button-primary.button-submit {
+  background:linear-gradient(100deg,#F21D49,#B90032) !important;
+  background-color:#C90036 !important;
+  border:1px solid rgba(255,120,143,.55) !important;
+  color:#FFFFFF !important;
+  box-shadow:0 4px 14px rgba(220,0,48,.28) !important;
+}
+html[data-theme-scope="player"] .auth-page:has(.login-form) .login-form button.button.button-primary.button-submit:hover,
+html[data-theme-scope="player"] .auth-page:has(.signup-form) .signup-form button.button.button-primary.button-submit:hover {
+  background:linear-gradient(100deg,#FF315B,#D0003B) !important;
+  background-color:#D0003B !important;
+  border-color:rgba(255,150,170,.7) !important;
+  color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] .auth-page:has(.login-form) .login-form button.button.button-primary.button-submit:disabled,
+html[data-theme-scope="player"] .auth-page:has(.signup-form) .signup-form button.button.button-primary.button-submit:disabled {
+  background:linear-gradient(100deg,#B91C3C,#850024) !important;
+  background-color:#850024 !important;
+  color:#FFFFFF !important;
+  opacity:.7 !important;
+}
+
+
+/* RRGD888 final mobile alignment fixes (2026-12-15).
+   Auth routes: center the form card and use the same black/wine surface as the fixed player footer.
+   Referral: force the referral-link field and its actions onto the casino red/black palette.
+   These rules are player-only and page-scoped; authentication/referral behavior is unchanged. */
+html[data-theme-scope="player"] body .auth-page:has(.login-form),
+html[data-theme-scope="player"] body .auth-page:has(.signup-form) {
+  display:grid !important;
+  place-items:center !important;
+  align-content:center !important;
+  box-sizing:border-box !important;
+  width:100% !important;
+  min-height:100svh !important;
+  min-height:100dvh !important;
+  margin:0 !important;
+  padding:24px 16px !important;
+  background:linear-gradient(180deg,rgba(22,7,13,.98),rgba(7,5,9,.99)) !important;
+  color:#FFF4F5 !important;
+}
+html[data-theme-scope="player"] body .auth-page:has(.login-form) .auth-card,
+html[data-theme-scope="player"] body .auth-page:has(.signup-form) .auth-card {
+  display:block !important;
+  box-sizing:border-box !important;
+  width:100% !important;
+  max-width:680px !important;
+  margin:auto !important;
+  background:linear-gradient(180deg,rgba(22,7,13,.98),rgba(7,5,9,.99)) !important;
+  border:1px solid rgba(255,55,86,.55) !important;
+  border-radius:22px !important;
+  box-shadow:0 10px 28px rgba(0,0,0,.32),0 0 18px rgba(220,0,48,.08) !important;
+}
+html[data-theme-scope="player"] body .auth-page:has(.login-form) .auth-form,
+html[data-theme-scope="player"] body .auth-page:has(.signup-form) .auth-form {
+  width:100% !important;
+}
+
+/* Match the Referral Link field surface to the footer/card palette, not the old navy theme. */
+html[data-theme-scope="player"] body .referral-page .referral-link-field {
+  background:linear-gradient(145deg,#1B1017,#100B10 72%) !important;
+  border:1px solid rgba(255,55,86,.42) !important;
+  border-radius:10px !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.035),0 4px 12px rgba(0,0,0,.2) !important;
+}
+html[data-theme-scope="player"] body .referral-page .referral-link-field span {
+  color:#FFF4F5 !important;
+}
+html[data-theme-scope="player"] body .referral-page .referral-link-field button {
+  background:linear-gradient(100deg,#F21D49,#B90032) !important;
+  background-color:#B90032 !important;
+  border:1px solid rgba(255,120,143,.55) !important;
+  color:#FFFFFF !important;
+  box-shadow:0 4px 14px rgba(220,0,48,.22) !important;
+}
+html[data-theme-scope="player"] body .referral-page .referral-link-field button:hover {
+  background:linear-gradient(100deg,#FF315B,#D0003B) !important;
+  background-color:#D0003B !important;
+  color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body .referral-page .referral-link-field button:disabled {
+  background:linear-gradient(100deg,#6E1B30,#43101F) !important;
+  background-color:#43101F !important;
+  border-color:rgba(255,55,86,.25) !important;
+  color:#C6B8BE !important;
+  opacity:.65 !important;
+}
+html[data-theme-scope="player"] body .referral-page .referral-link-field button:focus-visible {
+  outline:2px solid #F4C75E !important;
+  outline-offset:2px !important;
+}
+
+
+/* RRGD888 wallet pages — authoritative Global Aviator/Home/Footer palette.
+   Final high-specificity rules intentionally supersede the legacy Midnight/Navy
+   theme and global blue button map. UI only; no wallet behavior is affected. */
+html[data-theme="dark"][data-theme-scope="player"] body {
+  background:#080507 !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body :is(
+  .deposit-page,.withdraw-page,.turnover-page,.transactions-page
+) {
+  background:#080507 !important;
+  color:#FFFFFF !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body :is(
+  .deposit-page .deposit-topbar,.withdraw-page .deposit-topbar,
+  .turnover-page .turnover-top,.transactions-page .transactions-topbar
+) {
+  background:linear-gradient(180deg,rgba(24,0,5,.98),rgba(10,4,8,.97)) !important;
+  border-color:rgba(255,35,70,.72) !important;
+  color:#FFFFFF !important;
+  box-shadow:0 4px 16px rgba(255,0,45,.08) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body :is(
+  .deposit-page .deposit-back,.withdraw-page .deposit-back,
+  .turnover-page .turnover-back,.transactions-page .transactions-back,
+  .transactions-page .transactions-refresh
+) {
+  background:rgba(24,0,5,.98) !important;
+  border:1px solid rgba(255,35,70,.55) !important;
+  color:#FFFFFF !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body :is(
+  .deposit-page .deposit-panel,.withdraw-page .deposit-panel,
+  .deposit-page .deposit-instructions,.withdraw-page .deposit-instructions,
+  .deposit-page .deposit-history,.withdraw-page .deposit-history,
+  .deposit-page .deposit-method-grid,.withdraw-page .deposit-method-grid,
+  .turnover-page .turnover-intro,.turnover-page .turnover-summary,
+  .turnover-page .turnover-card,.transactions-page .transactions-list,
+  .transactions-page .transaction-turnover
+) {
+  background:linear-gradient(180deg,rgba(24,0,5,.98),rgba(10,4,8,.97)) !important;
+  border-color:rgba(255,35,70,.55) !important;
+  color:#FFFFFF !important;
+  box-shadow:0 5px 18px rgba(0,0,0,.2) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body :is(
+  .deposit-page .deposit-method-card,.withdraw-page .deposit-method-card,
+  .deposit-page .deposit-amount-field,.withdraw-page .deposit-amount-field,
+  .deposit-page .deposit-extra-field input,.withdraw-page .deposit-extra-field input,
+  .deposit-page .deposit-transfer-row input,.withdraw-page .deposit-transfer-row input,
+  .deposit-page .deposit-currency,.withdraw-page .deposit-currency,
+  .deposit-page .deposit-presets button,.withdraw-page .withdraw-presets button,
+  .withdraw-page .withdraw-available-row,
+  .turnover-page .turnover-numbers>div,
+  .transactions-page .transactions-tabs>button,
+  .transactions-page .transactions-list-head
+) {
+  background:#100D13 !important;
+  border-color:rgba(255,35,70,.38) !important;
+  color:#FFFFFF !important;
+  box-shadow:none !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body :is(
+  .deposit-page .deposit-method-card.selected,
+  .withdraw-page .deposit-method-card.selected,
+  .deposit-page .deposit-presets button.active,
+  .deposit-page .deposit-presets button[aria-pressed="true"],
+  .withdraw-page .withdraw-presets button.active,
+  .withdraw-page .withdraw-presets button[aria-pressed="true"],
+  .transactions-page .transactions-tabs>button.active,
+  .transactions-page .transactions-tabs>button[aria-selected="true"]
+) {
+  background:linear-gradient(145deg,#3A0009,#241018) !important;
+  border:1.5px solid #FF2453 !important;
+  color:#FFFFFF !important;
+  box-shadow:0 0 12px rgba(255,0,45,.22) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body :is(
+  .deposit-page .deposit-submit,.withdraw-page .deposit-submit,
+  .deposit-page .bonus-modal-done,.turnover-page .turnover-state button,
+  .turnover-page .turnover-back,
+  .transactions-page .transactions-error button
+) {
+  background:linear-gradient(180deg,#FF1744,#B90032) !important;
+  background-color:#FF1744 !important;
+  border:1px solid rgba(255,35,70,.72) !important;
+  color:#FFFFFF !important;
+  box-shadow:0 4px 14px rgba(255,0,45,.24) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body :is(
+  .deposit-page .deposit-submit:disabled,.withdraw-page .deposit-submit:disabled,
+  .deposit-page .bonus-modal-done:disabled,.turnover-page .turnover-state button:disabled,
+  .transactions-page .transactions-error button:disabled
+) {
+  background:#24131A !important;
+  border-color:rgba(255,35,70,.3) !important;
+  color:#BCB1B5 !important;
+  box-shadow:none !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body :is(
+  .deposit-page .deposit-method-card .deposit-method-mark,
+  .withdraw-page .deposit-method-card .deposit-method-mark,
+  .deposit-page .deposit-method-card .deposit-method-mark img,
+  .withdraw-page .deposit-method-card .deposit-method-mark img
+) { background:#FFFFFF !important; }
+html[data-theme="dark"][data-theme-scope="player"] body :is(
+  .deposit-page .currency-symbol,.withdraw-page .currency-symbol
+) {
+  background:#24131A !important;
+  border:1px solid #D6AE00 !important;
+  color:#FFD21C !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body :is(
+  .deposit-page .preset-bonus
+) {
+  background:#FFD21C !important;
+  color:#190B00 !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body :is(
+  .deposit-page .deposit-bonus-link,.deposit-page .deposit-bonus-link-row .deposit-bonus-link
+) {
+  color:#FFD21C !important;
+  background:transparent !important;
+  border-color:transparent !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body :is(
+  .deposit-page .deposit-amount-field,.withdraw-page .deposit-amount-field,
+  .deposit-page .deposit-extra-field input,.withdraw-page .deposit-extra-field input,
+  .transactions-page .transactions-tabs>button
+):focus,
+html[data-theme="dark"][data-theme-scope="player"] body :is(
+  .deposit-page .deposit-amount-field,.withdraw-page .deposit-amount-field,
+  .deposit-page .deposit-extra-field input,.withdraw-page .deposit-extra-field input
+):focus-within {
+  border-color:#FF1744 !important;
+  outline-color:rgba(255,23,68,.35) !important;
+  box-shadow:0 0 0 2px rgba(255,23,68,.14) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body :is(
+  .deposit-page h1,.deposit-page h2,.deposit-page h3,
+  .withdraw-page h1,.withdraw-page h2,.withdraw-page h3,
+  .turnover-page h1,.turnover-page h2,.turnover-page h3,
+  .transactions-page h1,.transactions-page h2,.transactions-page h3,
+  .deposit-page label,.withdraw-page label,
+  .turnover-page strong,.transactions-page strong,
+  .transactions-page b
+) { color:#FFFFFF !important; }
+html[data-theme="dark"][data-theme-scope="player"] body :is(
+  .deposit-page p,.deposit-page small,.deposit-page .deposit-amount-help,
+  .deposit-page .deposit-guidelines,.deposit-page .deposit-protection,
+  .withdraw-page p,.withdraw-page small,.withdraw-page .deposit-amount-help,
+  .withdraw-page .deposit-guidelines,.withdraw-page .withdraw-policy-alert,
+  .turnover-page p,.turnover-page small,.turnover-page .turnover-meta,
+  .transactions-page p,.transactions-page small,.transactions-page time,
+  .transactions-page .transactions-kicker,.transactions-page .transaction-main
+) { color:#BCB1B5 !important; }
+html[data-theme="dark"][data-theme-scope="player"] body :is(
+  .turnover-page .turnover-track
+) { background:#24131A !important; }
+html[data-theme="dark"][data-theme-scope="player"] body :is(
+  .turnover-page .turnover-track>span,
+  .turnover-page .turnover-track>div
+) { background:linear-gradient(90deg,#FF1744,#FF304D) !important; }
+html[data-theme="dark"][data-theme-scope="player"] body .transactions-page .transaction-item {
+  background:linear-gradient(180deg,rgba(24,0,5,.98),rgba(10,4,8,.97)) !important;
+  border-color:rgba(255,35,70,.38) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .transactions-page .transaction-status.approved,
+html[data-theme="dark"][data-theme-scope="player"] body .transactions-page .transaction-status.paid_out {
+  background:#102418 !important;color:#8FE0A2 !important;border-color:rgba(68,190,100,.35) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .transactions-page .transaction-status.pending,
+html[data-theme="dark"][data-theme-scope="player"] body .transactions-page .transaction-status.processing {
+  background:#241A0B !important;color:#FFD37A !important;border-color:rgba(255,189,0,.35) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .transactions-page .transaction-status.rejected {
+  background:#30121B !important;color:#FF8AA1 !important;border-color:rgba(255,35,70,.4) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body :is(
+  .deposit-page button,.withdraw-page button,.turnover-page button,
+  .transactions-page button,.deposit-page input,.withdraw-page input
+):focus-visible {
+  outline:2px solid #FFD21C !important;outline-offset:2px !important;
+}
+
+
+/* Login route: final authority over legacy card/grid auth rules.
+   The flat login screen must not inherit the old centered bordered card. */
+html[data-theme-scope="player"] body .auth-page:has(.login-screen) {
+  display:block !important;
+  place-items:initial !important;
+  align-content:initial !important;
+  justify-content:flex-start !important;
+  align-items:stretch !important;
+  box-sizing:border-box !important;
+  width:100% !important;
+  min-height:100svh !important;
+  min-height:100dvh !important;
+  margin:0 !important;
+  padding:0 !important;
+  overflow-x:hidden !important;
+  background:radial-gradient(ellipse at 50% 35%,rgba(150,0,35,.18),transparent 58%),#080609 !important;
+  color:#FFF4F5 !important;
+}
+html[data-theme-scope="player"] body .auth-page:has(.login-screen) > .auth-card {
+  display:block !important;
+  box-sizing:border-box !important;
+  width:100% !important;
+  max-width:none !important;
+  min-height:100svh !important;
+  min-height:100dvh !important;
+  height:auto !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  overflow:visible !important;
+}
+html[data-theme-scope="player"] body .auth-page:has(.login-screen) .login-screen {
+  display:flex !important;
+  visibility:visible !important;
+  opacity:1 !important;
+  width:100% !important;
+  min-height:100svh !important;
+  min-height:100dvh !important;
+  color:#FFF4F5 !important;
+}
+html[data-theme-scope="player"] body .auth-page:has(.login-screen) .login-screen :is(
+  .login-topbar,.login-content,.login-brand-logo,.login-form,.login-connect,.login-signup
+) {
+  visibility:visible !important;
+  opacity:1 !important;
+}
+html[data-theme-scope="player"] body .auth-page:has(.login-screen) .login-topbar {
+  display:grid !important;
+}
+html[data-theme-scope="player"] body .auth-page:has(.login-screen) .login-content {
+  display:flex !important;
+}
+
+
+/* Login-only focus reset: suppress legacy yellow focus ring and navy input fill. */
+html[data-theme-scope="player"] body .auth-page:has(.login-screen) .login-screen :is(input,button,a):focus,
+html[data-theme-scope="player"] body .auth-page:has(.login-screen) .login-screen :is(input,button,a):focus-visible {
+  outline:0 !important;
+  box-shadow:none !important;
+}
+html[data-theme-scope="player"] body .auth-page:has(.login-screen) .login-screen .login-input-shell,
+html[data-theme-scope="player"] body .auth-page:has(.login-screen) .login-screen .login-password-shell,
+html[data-theme-scope="player"] body .auth-page:has(.login-screen) .login-screen .login-input-shell input,
+html[data-theme-scope="player"] body .auth-page:has(.login-screen) .login-screen .login-password-shell input {
+  background:#080609 !important;
+  background-color:#080609 !important;
+}
