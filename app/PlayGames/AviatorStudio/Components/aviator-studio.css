@@ -1067,7 +1067,7 @@ body:has(.aviator-studio-page) .bottom-nav{
 }
 
 
-/* Reference-matched compact betting cards — Aviator Studio only. */
+/* Single authoritative mobile sizing block — matched to the supplied 709px reference capture. */
 @media(max-width:600px){
   .aviator-studio-page .studio-bet-panels{
     flex:0 0 auto!important;
@@ -1080,17 +1080,18 @@ body:has(.aviator-studio-page) .bottom-nav{
     box-sizing:border-box!important;
   }
   .aviator-studio-page .studio-bet-panel{
+    position:relative!important;
     display:grid!important;
     grid-template-columns:minmax(0,1fr)!important;
-    grid-template-rows:66px 20px 22px!important;
-    row-gap:3px!important;
+    grid-template-rows:67px 20px 22px!important;
+    row-gap:0!important;
     width:100%!important;
-    height:124px!important;
-    min-height:124px!important;
-    max-height:124px!important;
+    height:123px!important;
+    min-height:123px!important;
+    max-height:123px!important;
     min-width:0!important;
     box-sizing:border-box!important;
-    padding:5px 11px!important;
+    padding:12px 11px 11px!important;
     border:0!important;
     border-radius:20px!important;
     background:#1b1b1b!important;
@@ -1100,16 +1101,17 @@ body:has(.aviator-studio-page) .bottom-nav{
     display:grid!important;
     grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
     gap:10px!important;
-    align-items:stretch!important;
+    align-items:start!important;
     width:100%!important;
-    height:66px!important;
-    min-height:66px!important;
+    height:67px!important;
+    min-height:67px!important;
     margin:0!important;
   }
   .aviator-studio-page .studio-amount-control{
+    align-self:start!important;
     width:100%!important;
-    height:66px!important;
-    min-height:66px!important;
+    height:39px!important;
+    min-height:39px!important;
     box-sizing:border-box!important;
     border:1px solid #303030!important;
     border-radius:36px!important;
@@ -1122,17 +1124,22 @@ body:has(.aviator-studio-page) .bottom-nav{
     font-size:25px!important;
     color:#fff!important;
   }
-  .aviator-studio-page .studio-amount-control strong,
   .aviator-studio-page .studio-amount-input{
+    width:calc(100% - 56px)!important;
+    height:100%!important;
+    min-height:0!important;
+    padding:0!important;
     font-size:17px!important;
+    line-height:1!important;
     font-weight:500!important;
+    text-align:center!important;
     color:#fff!important;
   }
   .aviator-studio-page .studio-bet-button{
     width:100%!important;
-    height:66px!important;
-    min-height:66px!important;
-    max-height:66px!important;
+    height:67px!important;
+    min-height:67px!important;
+    max-height:67px!important;
     box-sizing:border-box!important;
     border:0!important;
     border-radius:15px!important;
@@ -1157,7 +1164,7 @@ body:has(.aviator-studio-page) .bottom-nav{
     width:calc(50% - 5px)!important;
     height:20px!important;
     min-height:20px!important;
-    margin:0!important;
+    margin:-21px 0 0!important;
     padding:0!important;
     box-sizing:border-box!important;
   }
@@ -1183,7 +1190,7 @@ body:has(.aviator-studio-page) .bottom-nav{
     width:100%!important;
     height:22px!important;
     min-height:22px!important;
-    margin:0!important;
+    margin:-10px 0 0!important;
     padding:0!important;
   }
   .aviator-studio-page .studio-auto-row button{
@@ -1201,63 +1208,18 @@ body:has(.aviator-studio-page) .bottom-nav{
   .aviator-studio-page .studio-auto-row button.active{
     background:#246d19!important;
   }
-}
-
-
-/* Fine sizing correction from the latest mobile reference screenshot. */
-@media(max-width:600px){
-  .aviator-studio-page .studio-bet-panel{
-    grid-template-rows:42px 20px 22px!important;
-    row-gap:3px!important;
-    height:100px!important;
-    min-height:100px!important;
-    max-height:100px!important;
-    padding:5px 11px!important;
-  }
-  .aviator-studio-page .studio-bet-top{
-    height:42px!important;
-    min-height:42px!important;
-  }
-  .aviator-studio-page .studio-amount-control{
-    height:42px!important;
-    min-height:42px!important;
-    border-radius:26px!important;
-  }
-  .aviator-studio-page .studio-amount-control button{
-    width:25px!important;
-    min-width:25px!important;
-    font-size:18px!important;
-  }
-  .aviator-studio-page .studio-amount-input{
-    width:calc(100% - 50px)!important;
-    height:100%!important;
-    min-height:0!important;
-    padding:0!important;
-    font-size:12px!important;
-    line-height:1!important;
-    text-align:center!important;
-  }
-  .aviator-studio-page .studio-bet-button{
-    height:42px!important;
-    min-height:42px!important;
-    max-height:42px!important;
-    border-radius:13px!important;
-    gap:1px!important;
-  }
-  .aviator-studio-page .studio-bet-button span{
-    font-size:11px!important;
-    line-height:1!important;
-  }
-  .aviator-studio-page .studio-bet-button strong{
-    font-size:15px!important;
-    line-height:1!important;
+  .aviator-studio-page .studio-stats{
+    flex-basis:40px!important;
+    height:40px!important;
+    min-height:40px!important;
+    padding:0 10px!important;
   }
   .aviator-studio-page .studio-stats span{
-    font-size:4px!important;
-    line-height:1!important;
+    font-size:6px!important;
+    line-height:1.1!important;
   }
   .aviator-studio-page .studio-stats strong{
-    font-size:6.5px!important;
-    line-height:1!important;
+    font-size:9px!important;
+    line-height:1.1!important;
   }
 }
