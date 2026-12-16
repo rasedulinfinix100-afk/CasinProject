@@ -5613,3 +5613,12 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - Kept the fill opacity constant and scoped the styling to Aviator Studio.
 - No game logic, multiplier formula, bet/cashout/refund/settlement behavior, database schema, Supabase functions, Project 1 wallet, Universal Gaming Bridge, or existing Aviator game was changed.
 - Deployment and visual device verification remain subject to the GitHub Pages workflow and a live round check.
+
+
+## Aviator Studio Mobile Betting Cards Reference Match — 2026-12-16
+
+- Backed up the current Studio stylesheet and roadmap under `backups/2026-12-16/aviator-studio-reference-card-layout-before/`.
+- Updated the two mobile betting panels to follow the supplied reference: dark charcoal rounded cards, black amount control and quick-amount pills, bright green Bet button, and grey rounded Autoplay / Auto Cash Out controls.
+- Matched the compact two-column amount/Bet row, quick-amount row width, spacing, corner radii, typography, and consistent card heights for both betting slots.
+- CSS-only, scoped to the Aviator Studio page at mobile widths. No component behavior, bet amount state, Bet/Cancel/Cashout/Refund handlers, auto-play logic, game calculations, backend functions, database schema, Project 1 wallet, Universal Gaming Bridge, or existing Aviator game changed.
+- The supplied screenshot is the visual reference; exact device pixel equivalence still requires checking the live page at the same viewport/device scale after a successful GitHub Pages deployment.
