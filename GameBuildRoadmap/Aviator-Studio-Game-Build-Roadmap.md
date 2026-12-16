@@ -781,3 +781,17 @@ This section supersedes the earlier Phase 2 statuses in sections 22–24 where l
 - [x] This entry records investigation and rollout status only; no code, SQL, migration, Supabase function, deployment, Bridge, wallet or bet data was changed.
 
 **Current gate:** Frontend is reported not working. Root cause and live runtime status remain unverified. Keep production-readiness and all end-to-end acceptance gates open.
+
+
+### 27.1. Mobile stuck-screen capture and Project 2 live stream evidence — 2026-12-17
+- [x] Reviewed the owner's 6.35-second mobile recording: balance and previous multiplier history load; the aircraft stage remains at `WAITING FOR THE NEXT ROUND` throughout the capture.
+- [x] Confirmed from the Project 2 deployment inventory that Engine v7 and Player API v10 are ACTIVE.
+- [x] Read-only function-edge logs confirm HTTP 200 responses with `text/event-stream; charset=utf-8` for both Engine and Player API.
+- [x] Sampled request durations show Engine SSE finishing in about 713 ms and Player API SSE finishing in about 906 ms, with repeated short-lived requests/reconnects. This supports a stream-lifecycle failure rather than a balance-loading failure.
+- [x] Balance and prior round-history display are visible in the owner's recording; do not change those unrelated paths.
+- [ ] Isolate why the SSE responses close after approximately one 900ms engine interval. Inspect client disconnect propagation, upstream reader completion, and Edge runtime stream lifetime without verbose logging.
+- [ ] Capture/verify the first Engine SSE frame and distinguish a valid active-round payload from a structured Engine error payload.
+- [ ] Make no code or configuration change until the exact termination point is established and the owner approves the targeted Studio-only fix.
+- [x] Investigation was read-only: no Edge Function, SQL, Bridge, wallet, bet, balance, or deployment was modified.
+
+**Status:** Frontend remains stuck on the waiting screen. Engine v7 / Player API v10 are deployed, but their SSE connections are closing prematurely in the sampled logs. Exact root cause and corrective change remain pending.
