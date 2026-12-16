@@ -5830,3 +5830,14 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [ ] GitHub Pages Actions run for the latest frontend commit was not returned by the workflow-run lookup; Pages deployment and live browser rendering remain unverified.
 - [ ] Confirm user-facing game UI updates live, then reconcile Bet/Debit, Cancel/Refund, Auto Bet, Cash Out, Win Credit and crash-loss settlement with the intended test transactions.
 - [x] No Project 1, wallet ledger, SQL/schema, Bridge, or Original Aviator modifications.
+
+
+## Aviator Studio — Auto Cash Out investigation (2026-12-17)
+- [x] Read-only reconciliation of the authenticated player's Studio bets: 39 total; 13 cashed_out (payout total ৳2,686.50); 21 lost (stake total ৳3,150); 5 refunded (stake total ৳750); no unresolved statuses at query time.
+- [x] Auto-target audit: 17 bets carried an auto_cashout_multiplier; 4 paid exactly at target, 4 lost despite the recorded crash multiplier exceeding their target, 6 crashed below target, and 2 were refunded. One additional target-configured bet cashed out manually below target.
+- [x] Confirmed code-order defect in Engine v8: it transitions RUNNING to CRASHED before running the RUNNING-only Auto Cash Out scan. If the tick crosses the crash point, eligible auto bets can be skipped and then marked lost by crash settlement.
+- [x] Committed a focused Engine patch that runs eligible Auto Cash Out claims before the crash transition: commit `bd40174a91823e488710025150585a5fea023833`.
+- [ ] Deploy of the patched Engine was blocked by the deployment safety gate; Project 2 remains on Engine v8. Do not claim the fix is live until deployment is completed and verified.
+- [x] Read-only API log summary: Player API v11 had 130 HTTP 200 requests (avg ~913ms, max ~4314ms), 137 OPTIONS/204 preflights, 2 HTTP 409 responses, 1 HTTP 202 response and 1 transient 520 with no version tag in the queried log window. Engine v8 had 84 HTTP 200 requests (avg ~432ms, max ~3760ms). No request bodies, secrets, or client identifiers were copied into the roadmap.
+- [ ] After Engine patch deployment, verify auto cashout target crossing, Win Credit, and crash settlement using a controlled test and reconcile the resulting bet records.
+- [x] No SQL, schema, wallet, Bridge, Project 1, or Original Aviator change was made.
