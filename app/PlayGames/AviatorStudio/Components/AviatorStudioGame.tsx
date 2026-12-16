@@ -16,6 +16,9 @@ type Bet = {
   stake_bdt: number; status: string; auto_cashout_multiplier?: number | null;
   cashout_multiplier?: number | null; payout_bdt?: number | null; created_at: string; settled_at?: string | null;
 };
+type RoundHistoryItem = {
+  round_no: number; crash_multiplier: number; crashed_at: string | null; proof_status?: string;
+};
 type Slot = { amount: number; autoplay: boolean; autoCashout: boolean; target: number; autoRoundsPlayed: number };
 type Modal = "rules" | "limits" | "bets" | "free" | "fairness" | null;
 const quickAmounts = [200, 500, 1000, 2000];
@@ -37,6 +40,7 @@ export default function AviatorStudioGame() {
   const [config, setConfig] = useState<any>(null);
   const [myBets, setMyBets] = useState<Bet[]>([]);
   const [history, setHistory] = useState<Bet[]>([]);
+  const [roundHistory, setRoundHistory] = useState<RoundHistoryItem[]>([]);
   const [menu, setMenu] = useState(false);
   const [modal, setModal] = useState<Modal>(null);
   const [darkMode, setDarkMode] = useState(true);
@@ -80,6 +84,15 @@ export default function AviatorStudioGame() {
     if (result.error) setNotice(result.error.message);
     else setHistory(Array.isArray(result.data?.bets) ? result.data.bets : []);
     setHistoryLoading(false);
+  }, []);
+
+  const refreshRoundHistory = useCallback(async () => {
+    const result = await aviatorStudioRequest("aviator-studio-player-api", { action: "round_history" });
+    if (!result.error && Array.isArray(result.data?.rounds)) {
+      setRoundHistory(result.data.rounds.filter((item: RoundHistoryItem) =>
+        Number.isFinite(Number(item.round_no)) && Number.isFinite(Number(item.crash_multiplier))
+      ));
+    }
   }, []);
 
   useEffect(() => {
@@ -134,6 +147,7 @@ export default function AviatorStudioGame() {
     };
     void refresh();
     void refreshBalance();
+    void refreshRoundHistory();
     void connect();
     const balanceTimer = window.setInterval(() => void refreshBalance(), 15000);
     const fallbackTimer = window.setInterval(() => { if (!streamConnected) void refresh(); }, 2000);
@@ -144,7 +158,13 @@ export default function AviatorStudioGame() {
       window.clearInterval(balanceTimer);
       window.clearInterval(fallbackTimer);
     };
-  }, [account.loading, account.userId, refresh, refreshBalance]);
+  }, [account.loading, account.userId, refresh, refreshBalance, refreshRoundHistory]);
+
+  useEffect(() => {
+    if (round?.phase === "CRASHED" || round?.phase === "SETTLED") {
+      void refreshRoundHistory();
+    }
+  }, [round?.round_no, round?.phase, refreshRoundHistory]);
 
   useEffect(() => {
     if (modal === "bets") void refreshHistory();
@@ -312,6 +332,13 @@ export default function AviatorStudioGame() {
       <span>ROUND {round?.round_no ?? "—"}</span>
       <span>{phaseLabel}</span>
       <span>{round?.proof_status === "verified" ? "FAIRNESS VERIFIED" : "PROVABLY FAIR"}</span>
+    </div>
+    <div className="studio-multiplier-history" aria-label="Recent round results">
+      {roundHistory.map(item => (
+        <span className="studio-round-history-item" key={item.round_no} title={"Round #" + item.round_no}>
+          {item.crash_multiplier.toFixed(2)}x
+        </span>
+      ))}
     </div>
     <section className={`studio-stage ${round?.phase === "CRASHED" || round?.phase === "SETTLED" ? "studio-stage-result" : ""}`}>
       <div className="studio-stars" />
