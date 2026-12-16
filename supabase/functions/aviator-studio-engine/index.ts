@@ -122,19 +122,6 @@ async function advanceRound(round: any) {
   }
 
   if (round.phase === "RUNNING" && round.started_at) {
-    const elapsed = Math.max(0, now - Date.parse(round.started_at));
-    const duration = Math.log(Number(round.crash_multiplier)) / curveRate;
-    if (elapsed >= duration) {
-      const crashAt = new Date(Date.parse(round.started_at) + duration).toISOString();
-      const stamp = new Date().toISOString();
-      const { data, error } = await db.from("aviator_studio_rounds")
-        .update({ phase: "CRASHED", crashed_at: crashAt, updated_at: stamp })
-        .eq("id", round.id).eq("phase", "RUNNING").select("*").maybeSingle();
-      if (error) throw new Error("STUDIO_CRASH_TRANSITION_FAILED");
-      if (data) round = data;
-    }
-  }
-  if (round.phase === "RUNNING" && round.started_at) {
     const elapsed = Math.max(0, Date.now() - Date.parse(round.started_at));
     const liveMultiplier = Math.floor(Math.exp(curveRate * elapsed) * 100) / 100;
     const { data: autoBets, error: autoError } = await db.from("aviator_studio_bets")
@@ -152,6 +139,19 @@ async function advanceRound(round: any) {
       });
       if (claimError || !claim?.ok || claim.bet?.status !== "settlement_pending") continue;
       await settleWinCredit(claim.bet);
+    }
+  }
+  if (round.phase === "RUNNING" && round.started_at) {
+    const elapsed = Math.max(0, now - Date.parse(round.started_at));
+    const duration = Math.log(Number(round.crash_multiplier)) / curveRate;
+    if (elapsed >= duration) {
+      const crashAt = new Date(Date.parse(round.started_at) + duration).toISOString();
+      const stamp = new Date().toISOString();
+      const { data, error } = await db.from("aviator_studio_rounds")
+        .update({ phase: "CRASHED", crashed_at: crashAt, updated_at: stamp })
+        .eq("id", round.id).eq("phase", "RUNNING").select("*").maybeSingle();
+      if (error) throw new Error("STUDIO_CRASH_TRANSITION_FAILED");
+      if (data) round = data;
     }
   }
 
