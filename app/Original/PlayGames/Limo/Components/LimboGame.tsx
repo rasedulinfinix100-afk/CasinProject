@@ -89,6 +89,9 @@ export default function LimboGame() {
           await animate(response.bet);
           if(response.balance!=null)setBalance(Number(response.balance));
           setPendingRequestId(null);setErrorMsg("");
+        }else if(response.bet.status==="failed"){
+          setPendingRequestId(null);
+          setErrorMsg("Bet was not accepted. Check your balance and try again.");
         }else{
           setPendingRequestId(requestId);
           setErrorMsg("Round result is pending settlement. Press Bet again to safely retry.");
