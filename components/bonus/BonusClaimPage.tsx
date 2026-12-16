@@ -80,7 +80,7 @@ export default function BonusClaimPage() {
       <section className="promo-bonus-content">
         <form className="promo-bonus-card promo-bonus-card--hero" onSubmit={submit}>
           <div className="promo-bonus-watermark" aria-hidden="true">
-            <svg viewBox="0 0 320 190"><path d="M28 36h264v18c-15 0-24 10-24 25s9 25 24 25v18H28v-18c15 0 24-10 24-25S43 54 28 54z"/><circle cx="122" cy="79" r="23"/><circle cx="208" cy="110" r="23"/><path d="M226 45 105 143"/></svg>
+            <svg viewBox="0 0 320 190"><path d="M28 36h264v18c-15 0-24 10-24 25s9 25 24 25v18H28v-18c15 0 24-10 24-25S43 54 28 54z"/><circle cx="122" cy="79" r="23"/><circle cx="208" cy="110" r="23"/><path d="M226 45 105 143"/></svg><span className="promo-watermark-orbit-dot" aria-hidden="true"/>
           </div>
           <div className="promo-bonus-prompt">
             <span className="promo-prompt-line" aria-hidden="true"/>
