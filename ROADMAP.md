@@ -5462,3 +5462,11 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Back up the pre-change Profile shortcut and Master Roadmap under `backups/2026-12-16/bet-history-before/`.
 - [ ] Verify deployed Edge Function with an authenticated user, all four filters, pagination beyond 12 records, signed-out access, Android Chrome layout and GitHub Pages deployment.
 - [x] No Project 1 SQL, Wallet API, Universal Gaming Bridge, bet placement, refund, cashout, settlement or existing game function was modified.
+
+## Bet History Theme and Filter Cache Refinement — 2026-12-16
+
+- [x] Replace the Bet History page's blue interactive accent with the site's Casino primary red (`#FF315B`), retaining the existing dark surfaces and readable text.
+- [x] Cache the first fetched result independently for All Bets, Aviator, Aviator Studio and Jackpot A while the page remains mounted; switching among already-loaded filters restores cached records without another API request.
+- [x] Keep Load More as the only normal action that requests the next page; clear the in-memory cache when the authenticated user changes.
+- [x] Preserve the existing read-only Bet History Edge Function, query filters, pagination contract and all game/wallet/Bridge logic.
+- [ ] Verify filter switching causes no repeat network request in browser DevTools and verify Load More fetches only the next page.
