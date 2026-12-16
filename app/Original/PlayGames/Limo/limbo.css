@@ -1121,3 +1121,20 @@ html, body, .stake-app, .stake-main {
   .limbo-result-payout { min-width: 78px; }
   .limbo-result-payout strong { font-size: clamp(.95rem,4vw,1.25rem); }
 }
+
+
+/* Limbo classic multiplier display: no surrounding result card or payout grid */
+.limbo-display-area {
+  height: 160px;
+  margin: 0 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.limbo-display-area > .limbo-multiplier-text {
+  width: 100%;
+  text-align: center;
+  font-size: clamp(3.25rem, 13vw, 4rem);
+  font-weight: 900;
+  line-height: 1.05;
+}
