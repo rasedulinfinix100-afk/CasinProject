@@ -5572,3 +5572,13 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Load the strip on page entry and refresh it after a round reaches CRASHED/SETTLED; no repeated polling query was added to the 900ms stream.
 - [x] No SQL/schema changes, new tables, wallet/ledger calls, Bridge changes, engine changes, or bet/cashout/settlement logic changes.
 - [ ] Verify Edge Function deployment, GitHub Pages build, and live Android display of the latest round multipliers.
+
+
+## Aviator Studio Transparent Header Reference Match — 2026-12-16
+
+- [x] Back up the current Aviator Studio game component, stylesheet and master roadmap before editing under `backups/2026-12-16/aviator-studio-transparent-header-before/`.
+- [x] Remove the separate solid header-bar appearance: make the Studio logo, balance and menu transparent over the same dark starry background as the aircraft stage.
+- [x] Place the recent completed-round multiplier row directly below the logo/balance/menu row, then retain the round/phase/fairness information as a compact transparent status row.
+- [x] Remove the separate solid backgrounds, borders and shadows from the multiplier and round-status rows; preserve their existing data and rendering.
+- [x] Keep the change limited to Aviator Studio component ordering and CSS presentation. No bet, cancel/refund, cashout, auto-bet, settlement, fairness, API, SQL, Project 1 wallet/ledger, Universal Gaming Bridge or existing Aviator logic changed.
+- [ ] Verify GitHub Actions build and compare the deployed Aviator Studio page on Android Chrome with the supplied transparent-header reference.
