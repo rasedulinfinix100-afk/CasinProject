@@ -6221,3 +6221,10 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Preserve the existing settings/history/fairness content and behavior, Bet History eight-at-a-time pagination, seed verification, and all game/wallet logic.
 - [x] Only Limbo CSS and this roadmap changed in this correction. No Supabase, SQL, Project 1, Project 2, Wallet API, Universal Gaming Bridge, or other game code/function was changed.
 - [ ] Verify the Amount buttons remain inside their row on Android and confirm Settings, Bet History, and Provably Fair each open edge-to-edge full-screen with no footer overlap.
+
+
+## Limbo — Android Amount arrow glyph containment (2026-12-17)
+- [x] Replace the Amount stepper's font-based up/down arrow glyphs with compact CSS-drawn chevrons to avoid Android Chrome font ascender/line-box overflow.
+- [x] Clip and contain each arrow button and its chevron within the existing 36×18px button and 36×36px control; preserve the Amount row position and surrounding layout.
+- [x] Only `app/Original/PlayGames/Limo/limbo.css` and this roadmap changed. No component behavior, game logic, backend, Supabase, SQL, Wallet API, Universal Gaming Bridge, or other game code changed.
+- [ ] Verify on Android that both chevrons remain fully inside their button borders at the deployed viewport size.
