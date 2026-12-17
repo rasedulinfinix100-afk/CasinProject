@@ -6106,3 +6106,11 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Animate the multiplier toward the server-confirmed result with an accelerating ease-in curve; no multiplier is animated or revealed before the authoritative result is returned.
 - [x] Updated only Limbo frontend components/styles and this roadmap. No backend, SQL, Supabase, Project 1, Wallet API, Universal Gaming Bridge, or other game was changed.
 - [ ] Verify GitHub Pages build/deployment and owner-run browser test for countdown, result history and multiplier animation.
+
+
+## Limbo — remove finalizing copy and compact mobile screen (2026-12-17)
+- [x] Removed the accepted-round `Bet accepted. Finalizing the round result…` banner copy; countdown/progress remains the active wait indicator.
+- [x] Removed the `Manual single round` sublabel from the Bet button in every state; active/settling button copy is consistently `Bet Accept`.
+- [x] Reduced the result stage and controls sizing to remove the oversized/zoomed appearance, especially on mobile; preserved the countdown, progress bar, recent results and server-confirmed multiplier animation.
+- [x] Only Limbo frontend component/style files and this roadmap entry changed; no Supabase, SQL, Wallet, Bridge or other game changes.
+- [ ] Verify deployment and compare the live Android viewport with the supplied reference video.
