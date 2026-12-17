@@ -1841,3 +1841,18 @@ html, body, .stake-app, .stake-main { background:#202827 !important; color:#f7f9
 .limbo-countdown-fill {
   --limbo-accent: #FF304D;
 }
+
+
+/* Remove the colored rectangle behind the multiplier number only.
+   Keep the winning multiplier text coral-red; loss/crash text stays white. */
+.limbo-display-area > .limbo-multiplier-text.win {
+  color: #FF304D !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+.limbo-display-area > .limbo-multiplier-text.lose {
+  color: #ffffff !important;
+  background: transparent !important;
+}
