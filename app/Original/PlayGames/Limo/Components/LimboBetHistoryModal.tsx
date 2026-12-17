@@ -1,12 +1,15 @@
 "use client";
 import {useEffect,useState} from "react";
+import {createPortal} from "react-dom";
 import type { LimboBet } from "./limbo.types";
 export default function LimboBetHistoryModal(p:{open:boolean;bets:LimboBet[];onClose:()=>void}) {
   const [visibleCount,setVisibleCount]=useState(6);
+  const [portalTarget,setPortalTarget]=useState<HTMLElement|null>(null);
+  useEffect(()=>{setPortalTarget(document.body);},[]);
   useEffect(()=>{if(p.open)setVisibleCount(6);},[p.open]);
-  if(!p.open) return null;
+  if(!p.open||!portalTarget) return null;
   const visibleBets=p.bets.slice(0,visibleCount);
-  return <div className="limbo-unified-modal-overlay" onClick={p.onClose}>
+  return createPortal(<div className="limbo-unified-modal-overlay limbo-history-portal-overlay" onClick={p.onClose}>
     <section className="limbo-unified-modal-card limbo-history-modal-card" role="dialog" aria-modal="true" aria-labelledby="limbo-history-title" onClick={e=>e.stopPropagation()}>
       <header className="limbo-unified-modal-header"><h3 id="limbo-history-title">Bet History</h3><button type="button" onClick={p.onClose} aria-label="Close">×</button></header>
       <div className="limbo-unified-modal-body limbo-history-modal-body">
@@ -27,5 +30,5 @@ export default function LimboBetHistoryModal(p:{open:boolean;bets:LimboBet[];onC
         <button type="button" className="limbo-history-load-more" onClick={()=>setVisibleCount(count=>Math.min(count+6,p.bets.length))}>Load more</button>
       </div>}
     </section>
-  </div>;
+  </div>,portalTarget);
 }
