@@ -2361,3 +2361,59 @@ body > .limbo-tools-bar button {
   .limbo-unified-modal-overlay,
   .limbo-unified-modal-card { animation:none !important; }
 }
+
+
+/* Falling white particles in the Limbo multiplier card: 7 existing dots
+   plus 10 additional dots, all moving smoothly from top to bottom. */
+.limbo-falling-particles {
+  position:absolute !important;
+  inset:0 !important;
+  z-index:0 !important;
+  overflow:hidden !important;
+  pointer-events:none !important;
+  contain:layout paint !important;
+}
+.limbo-falling-dot {
+  position:absolute !important;
+  top:-10px !important;
+  left:var(--dot-x) !important;
+  width:var(--dot-size) !important;
+  height:var(--dot-size) !important;
+  border-radius:50% !important;
+  background:rgba(255,255,255,.96) !important;
+  box-shadow:0 0 5px rgba(255,255,255,.32) !important;
+  opacity:0 !important;
+  animation:limbo-dot-fall var(--dot-duration) linear var(--dot-delay) infinite !important;
+  will-change:transform,opacity !important;
+}
+.limbo-falling-dot:nth-child(1)  {--dot-x:5%;  --dot-size:4px; --dot-duration:5.8s; --dot-delay:-2.1s;}
+.limbo-falling-dot:nth-child(2)  {--dot-x:11%; --dot-size:3px; --dot-duration:7.1s; --dot-delay:-5.4s;}
+.limbo-falling-dot:nth-child(3)  {--dot-x:17%; --dot-size:5px; --dot-duration:6.4s; --dot-delay:-1.7s;}
+.limbo-falling-dot:nth-child(4)  {--dot-x:23%; --dot-size:3px; --dot-duration:5.2s; --dot-delay:-4.3s;}
+.limbo-falling-dot:nth-child(5)  {--dot-x:29%; --dot-size:4px; --dot-duration:7.6s; --dot-delay:-3.2s;}
+.limbo-falling-dot:nth-child(6)  {--dot-x:35%; --dot-size:3px; --dot-duration:6.8s; --dot-delay:-.8s;}
+.limbo-falling-dot:nth-child(7)  {--dot-x:41%; --dot-size:5px; --dot-duration:5.9s; --dot-delay:-4.9s;}
+.limbo-falling-dot:nth-child(8)  {--dot-x:47%; --dot-size:3px; --dot-duration:7.3s; --dot-delay:-2.7s;}
+.limbo-falling-dot:nth-child(9)  {--dot-x:53%; --dot-size:4px; --dot-duration:6.1s; --dot-delay:-5.8s;}
+.limbo-falling-dot:nth-child(10) {--dot-x:59%; --dot-size:3px; --dot-duration:5.5s; --dot-delay:-1.3s;}
+.limbo-falling-dot:nth-child(11) {--dot-x:65%; --dot-size:5px; --dot-duration:7.8s; --dot-delay:-6.2s;}
+.limbo-falling-dot:nth-child(12) {--dot-x:71%; --dot-size:3px; --dot-duration:6.6s; --dot-delay:-3.8s;}
+.limbo-falling-dot:nth-child(13) {--dot-x:77%; --dot-size:4px; --dot-duration:5.7s; --dot-delay:-.5s;}
+.limbo-falling-dot:nth-child(14) {--dot-x:83%; --dot-size:3px; --dot-duration:7.4s; --dot-delay:-4.6s;}
+.limbo-falling-dot:nth-child(15) {--dot-x:89%; --dot-size:5px; --dot-duration:6.3s; --dot-delay:-2.4s;}
+.limbo-falling-dot:nth-child(16) {--dot-x:94%; --dot-size:3px; --dot-duration:5.4s; --dot-delay:-5.1s;}
+.limbo-falling-dot:nth-child(17) {--dot-x:99%; --dot-size:4px; --dot-duration:7s; --dot-delay:-1.9s;}
+@keyframes limbo-dot-fall {
+  0% {transform:translate3d(0,-8px,0);opacity:0;}
+  12% {opacity:.88;}
+  82% {opacity:.72;}
+  100% {transform:translate3d(8px,calc(100% + 24px),0);opacity:0;}
+}
+.limbo-display-area > .limbo-recent-results,
+.limbo-display-area > .limbo-countdown-panel,
+.limbo-display-area > .limbo-multiplier-text {
+  z-index:1;
+}
+@media(prefers-reduced-motion:reduce) {
+  .limbo-falling-dot {animation:none !important;opacity:.5 !important;}
+}
