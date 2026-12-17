@@ -1394,3 +1394,28 @@ html, body, .stake-app, .stake-main { background:#202827 !important; color:#f7f9
 .limbo-bet-btn:focus-visible { outline:2px solid #fff; outline-offset:3px; }
 @keyframes limbo-processing-pulse { 0%{box-shadow:0 0 0 0 rgba(39,217,130,.55)} 100%{box-shadow:0 0 0 8px rgba(39,217,130,0)} }
 @media (prefers-reduced-motion:reduce) { .limbo-result-caption.is-processing::after { animation:none; } }
+
+
+/* Full-screen Limbo bootstrap gate: stays visible until required data is ready. */
+.limbo-loading-screen {
+  min-height:100svh;width:100%;display:flex;align-items:center;justify-content:center;
+  box-sizing:border-box;padding:24px;background:#080507;color:#fff;
+}
+.limbo-loading-card {
+  width:min(340px,100%);display:flex;flex-direction:column;align-items:center;
+  gap:14px;padding:30px 22px;border:1px solid #303b36;border-radius:18px;
+  background:#171218;text-align:center;box-shadow:0 18px 60px rgba(0,0,0,.35);
+}
+.limbo-loading-card strong {font-size:19px;font-weight:800;}
+.limbo-loading-card span {font-size:13px;line-height:1.5;color:#a0aaa5;overflow-wrap:anywhere;}
+.limbo-loading-spinner {
+  width:42px;height:42px;border:4px solid rgba(39,217,130,.18);
+  border-top-color:#27d982;border-right-color:#27d982;border-radius:50%;
+  animation:limbo-loading-spin .8s linear infinite;
+}
+.limbo-loading-card button {
+  min-height:42px;padding:0 22px;border:0;border-radius:10px;
+  background:#27d982;color:#071b12;font-weight:800;cursor:pointer;
+}
+@keyframes limbo-loading-spin {to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce) {.limbo-loading-spinner{animation:none;border-color:#27d982;}}
