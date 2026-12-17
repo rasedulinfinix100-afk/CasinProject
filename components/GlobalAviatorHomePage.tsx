@@ -16,8 +16,8 @@ export default function GlobalAviatorHomePage() {
     <main className="rr-home">
       <SiteHeader />
       <div className="rr-home-content">
-        <HomeCrashGames />
         <HomeBanner />
+        <HomeCrashGames />
       </div>
     </main>
   );
