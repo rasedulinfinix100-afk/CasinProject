@@ -28,8 +28,11 @@ export default function AppDownloadModal() {
       isInstalledApp = false;
     }
 
-    const isAdminRoute = window.location.pathname.toLowerCase().includes('/admin/');
-    setVisible(!isInstalledApp && !isAdminRoute);
+    const currentPath = window.location.pathname.toLowerCase();
+    const isAdminRoute = currentPath.includes('/admin/');
+    const isGameRoute = currentPath.includes('/playgames/');
+    const isEmbedRoute = new URLSearchParams(window.location.search).get('__game_modal_embed') === '1';
+    setVisible(!isInstalledApp && !isAdminRoute && !isGameRoute && !isEmbedRoute);
     setReady(true);
   }, []);
 
