@@ -187,6 +187,7 @@ export default function LimboGame() {
         <div className="limbo-main-area">
           <LimboErrorBanner message={errorMsg==="Bet accepted. Finalizing the round result…"?"":errorMsg}/>
           <section className="limbo-display-area" aria-label="Limbo game result">
+            <div className="limbo-falling-particles" aria-hidden="true">{Array.from({length:17},(_,i)=><span className="limbo-falling-dot" key={i}/>)}</div>
             <div className="limbo-recent-results" aria-label="Recent results">
               {settledBets.slice(0,6).reverse().map(bet=><span key={bet.id} className={`limbo-recent-result ${bet.is_win?"win":"lose"}`}>{Number(bet.result_multiplier??0).toFixed(2)}x</span>)}
             </div>
