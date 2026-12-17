@@ -6228,3 +6228,11 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Clip and contain each arrow button and its chevron within the existing 36×18px button and 36×36px control; preserve the Amount row position and surrounding layout.
 - [x] Only `app/Original/PlayGames/Limo/limbo.css` and this roadmap changed. No component behavior, game logic, backend, Supabase, SQL, Wallet API, Universal Gaming Bridge, or other game code changed.
 - [ ] Verify on Android that both chevrons remain fully inside their button borders at the deployed viewport size.
+
+
+## Limbo — Bet History pagination changed to six records (2026-12-17)
+- [x] On each Bet History modal opening, display the first 6 records.
+- [x] Each Load more click reveals up to 6 additional records.
+- [x] Preserve the four-column history grid, record order, result/profit display, and full-screen modal behavior.
+- [x] Only `LimboBetHistoryModal.tsx` and this roadmap changed; no game logic, backend, Supabase, SQL, Wallet API, Universal Gaming Bridge, or other game code changed.
+- [ ] Verify on Android that the first view shows 6 records and Load more reveals 6 more.
