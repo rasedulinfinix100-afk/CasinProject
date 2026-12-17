@@ -6096,3 +6096,13 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Countdown resets for each new attempt and stops when the request/round leaves the rolling state.
 - [x] Changed only `app/Original/PlayGames/Limo/Components/LimboGame.tsx` and this roadmap entry. No Supabase function, SQL/schema, Project 1, Wallet API, Universal Gaming Bridge, or other game code changed.
 - [ ] Verify GitHub Pages build/deployment and owner-run Limbo browser test; seven seconds is a UI target, not a guarantee that backend settlement completes within seven seconds.
+
+
+## Limbo — Bet Accept, countdown progress and result reveal refinement (2026-12-17)
+- [x] On bet submission, the button label changes to `Bet Accept`; the `Manual single round` sublabel is hidden during the active round.
+- [x] Removed the `Game result will be displayed` and processing-caption strip from the result area.
+- [x] During the seven-second wait, replace the idle `1.00x` display with a large seconds countdown and an animated progress bar beneath it; show `Finalizing result…` only if the countdown ends before server confirmation.
+- [x] Added up to six recent settled multiplier results above the main multiplier display.
+- [x] Animate the multiplier toward the server-confirmed result with an accelerating ease-in curve; no multiplier is animated or revealed before the authoritative result is returned.
+- [x] Updated only Limbo frontend components/styles and this roadmap. No backend, SQL, Supabase, Project 1, Wallet API, Universal Gaming Bridge, or other game was changed.
+- [ ] Verify GitHub Pages build/deployment and owner-run browser test for countdown, result history and multiplier animation.
