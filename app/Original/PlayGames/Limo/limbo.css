@@ -1970,3 +1970,9 @@ html, body, .stake-app, .stake-main { background:#202827 !important; color:#f7f9
   font-weight: 900 !important;
   line-height: 1 !important;
 }
+
+
+/* Keep a small visual gap between the balance amount and the taka circle. */
+.limbo-topbar-wallet {
+  gap: 7px !important;
+}
