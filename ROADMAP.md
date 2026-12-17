@@ -2530,11 +2530,11 @@ Submit Details cannot use the same instant data snapshot as non-sensitive page l
 - [x] Deploy new Project 1 Edge Function `game-wallet-api` (ACTIVE v2; verify_jwt=false with custom game-key + Bridge-session validation).
 - [x] Integrate Project 1 API with Project 2 Bridge through session-bound authorization callback; update the same Universal Bridge function (ACTIVE v7), no per-game Bridge function.
 - [x] Store only SHA-256 game-key hashes in Project 1 allowlist; never share Project 1 service-role key with Project 2.
-- [ ] Register each actual game key hash in both Project 1 `game_wallet_clients` and Project 2 `bridge_games` using the same game UUID before enabling money operations.
+- [x] Register approved game key hashes in both Project 1 `game_wallet_clients` and Project 2 `bridge_games` using the same game UUID. Subsequent game-specific registrations are recorded in their sections; Limbo was verified ACTIVE in both projects on 2026-12-17.
 - [ ] Run HTTP conformance tests with a registered test game and dedicated test account, including insufficient funds, replay/idempotency, duplicate event, bet debit, payout, refund and turnover completion. No live transaction was run in this implementation.
 - [ ] Verify game lifecycle end-to-end before marking real-money game play production-ready.
 
-**Verified status:** The isolated Project 1 API and additive migrations are deployed/applied; the Project 2 Universal Bridge v7 is updated to call it. The zero-payout validation fix is committed to main but not yet deployed. Existing Project 1 Edge Functions were not modified. No game is registered yet, so no live game wallet transaction can be tested and production readiness is not claimed.
+**Historical status at the time of this entry:** The isolated Project 1 API and additive migrations were deployed/applied; the Project 2 Universal Bridge v7 was updated to call it. Later game-specific sections record subsequent registrations. Limbo registration is now verified ACTIVE in Project 1 `game_wallet_clients` and Project 2 `bridge_games` (2026-12-17). This historical entry does not assert that no game is currently registered.
 
 
 ### Follow-up hardening — terminal settlement and zero-payout outcomes (2026-12-10)
@@ -5846,7 +5846,7 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 ## Limbo Game — Original Reference Integration Plan (2026-12-17)
 
 ### Owner-approved scope and non-negotiable constraints
-- [x] Record the owner's confirmation that Limbo uses a Stake-style manual single-round flow: the player sets a bet amount and target multiplier, presses Play once, receives one completed round result, and manually starts the next round. No Auto Bet or automatic rounds.
+- [x] Record the original owner-approved Stake-style manual single-round flow. This was the initial scope; the owner later explicitly authorized the Auto Bet frontend on 2026-12-17, as recorded in the newer Limbo Auto Bet section.
 - [x] Record that the supplied legacy site's Original Limbo game files are the reference for gameplay rules and presentation.
 - [x] Preserve the original Limbo design exactly: no changes to layout, styling, visual assets, animations, or UI behavior unless the owner separately authorizes a specific design change.
 - [x] Minimize API calls and database queries. Do not add polling, repeated balance refreshes, duplicate requests, or unnecessary logs. Retain only calls required for security, authoritative game state, and correct financial settlement.
@@ -5864,7 +5864,7 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [ ] Determine the minimum necessary request sequence for one Play action; avoid proposing a single-call design if it would weaken authorization, idempotency, or settlement correctness.
 - [ ] Present findings, file scope, API/query budget, and an implementation plan to the owner for approval before changing any source, schema, function, or deployment.
 
-### Implementation and verification gates (not yet authorized)
+### Original implementation and verification gates (later approvals are recorded in newer dated entries)
 - [ ] After explicit implementation approval, create only the separately scoped Limbo Edge Function entrypoint and its isolated Limbo-specific code; preserve the original design and existing game files outside the approved scope.
 - [ ] Reuse existing tables and the existing Bridge; no new tables and no direct Project 1 wallet/ledger access.
 - [ ] Enforce server-authoritative result generation, target-multiplier validation, bet authorization, idempotency, and correct win/loss settlement.
