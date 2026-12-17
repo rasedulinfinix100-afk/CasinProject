@@ -1627,11 +1627,11 @@ html, body, .stake-app, .stake-main { background:#202827 !important; color:#f7f9
   padding: 9.2px 9.2px 6.44px;
 }
 .limbo-bet-btn {
-  min-height: 47.84px;
-  margin-bottom: 6.44px;
-  padding: 7.36px 9.2px;
+  min-height: 49.4px;
+  margin-bottom: 6.65px;
+  padding: 6.65px 9.5px;
 }
-.limbo-bet-btn strong { font-size: 1.0304rem; }
+.limbo-bet-btn strong { font-size: 1.064rem; }
 .limbo-mode-notice {
   min-height: 29.44px;
   margin-bottom: 8.28px;
