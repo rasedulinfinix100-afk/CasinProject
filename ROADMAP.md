@@ -6323,3 +6323,11 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Kept existing admin-managed game data, routes, card media and game behavior unchanged.
 - [x] Frontend CSS and roadmap only; no Supabase, SQL, Edge Function, API, wallet or game logic changes.
 - [ ] Verify the three-card row and horizontal scrolling on desktop/mobile after deployment.
+
+
+## Homepage — match three-card reference layout (2026-12-18)
+- [x] Corrected the previous fixed-width overflow: three game cards now remain side-by-side within the available viewport instead of showing one oversized cropped card on mobile.
+- [x] Preserved the reference card aspect ratio of 436:610. At the reference desktop layout width, each card renders approximately 436px × 610px; on narrow screens all three scale down proportionally to fit in one row.
+- [x] Kept the existing game card content, admin-managed routes, modal click behavior and game logic unchanged.
+- [x] Only `components/HomeCrashGames.css` and this roadmap were changed. No Supabase project, Edge Function, SQL, API, wallet or game logic changes.
+- [ ] Verify the three-card row on mobile and the 436px × 610px card dimensions at the reference desktop width after deployment.
