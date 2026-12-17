@@ -1615,3 +1615,52 @@ html, body, .stake-app, .stake-main { background:#202827 !important; color:#f7f9
     margin: 4px auto;
   }
 }
+
+
+/* Owner-requested Limbo sizing refinement: recent-result chips +5%, controls -8%. */
+.limbo-recent-results { gap: 5.25px; }
+.limbo-recent-result {
+  font-size: 10.5px;
+  padding: 3.15px 7.35px;
+}
+.limbo-controls-card {
+  padding: 9.2px 9.2px 6.44px;
+}
+.limbo-bet-btn {
+  min-height: 47.84px;
+  margin-bottom: 6.44px;
+  padding: 7.36px 9.2px;
+}
+.limbo-bet-btn strong { font-size: 1.0304rem; }
+.limbo-mode-notice {
+  min-height: 29.44px;
+  margin-bottom: 8.28px;
+  padding: 3.68px 7.36px;
+}
+.limbo-control-group { margin-bottom: 9.2px; }
+.limbo-label-row { margin-bottom: 5.52px; }
+.limbo-amount-input-wrap {
+  height: 44.16px;
+  padding: 0 6.44px 0 9.2px;
+}
+.limbo-currency-badge {
+  width: 25.76px;
+  height: 25.76px;
+  flex-basis: 25.76px;
+  margin-right: 7.36px;
+  font-size: 16.56px;
+}
+.limbo-quick-btns button,
+.limbo-target-arrows button {
+  width: 38.64px;
+  height: 34.96px;
+  font-size: 13.8px;
+}
+.limbo-target-x { font-size: 16.56px; padding: 0 6.44px; }
+.limbo-payout-preview { padding: 3.68px 3.68px 0; font-size: 10.12px; }
+.limbo-bottom-tabs { margin-top: 3.68px; }
+.limbo-bottom-tabs button {
+  min-height: 38.64px;
+  padding: 7.36px 2.76px;
+  font-size: 11.96px;
+}
