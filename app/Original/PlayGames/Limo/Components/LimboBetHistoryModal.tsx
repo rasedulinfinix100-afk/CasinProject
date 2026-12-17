@@ -1,24 +1,27 @@
 "use client";
+import {useState} from "react";
 import type { LimboBet } from "./limbo.types";
 export default function LimboBetHistoryModal(p:{open:boolean;bets:LimboBet[];onClose:()=>void}) {
+  const [visibleCount,setVisibleCount]=useState(8);
   if(!p.open) return null;
+  const visibleBets=p.bets.slice(0,visibleCount);
   return <div className="limbo-unified-modal-overlay" onClick={p.onClose}>
     <section className="limbo-unified-modal-card" role="dialog" aria-modal="true" aria-labelledby="limbo-history-title" onClick={e=>e.stopPropagation()}>
       <header className="limbo-unified-modal-header"><h3 id="limbo-history-title">Bet History</h3><button type="button" onClick={p.onClose} aria-label="Close">×</button></header>
       <div className="limbo-unified-modal-body">
         {!p.bets.length ? <p style={{textAlign:"center",color:"#aaa"}}>No bets placed yet.</p> :
-        <table style={{width:"100%",borderCollapse:"collapse",fontSize:12,color:"#fff"}}>
-          <thead><tr style={{borderBottom:"1px solid #23332b",textAlign:"left"}}>
-            <th style={{padding:"8px 4px"}}>Nonce</th><th style={{padding:"8px 4px"}}>Multiplier</th><th style={{padding:"8px 4px"}}>Result</th>
-            <th style={{padding:"8px 4px",textAlign:"right"}}>Profit</th>
-          </tr></thead>
-          <tbody>{p.bets.map(b=><tr key={b.id} style={{borderBottom:"1px dashed #23332b"}}>
-            <td style={{padding:"8px 4px",color:"#a0aab2"}}>{b.nonce??"—"}</td>
-            <td style={{padding:"8px 4px"}}>{Number(b.result_multiplier??0).toFixed(2)}x</td>
-            <td style={{padding:"8px 4px",color:b.is_win?"#00e701":"#ff4d4d"}}>{b.status==="settled"?(b.is_win?"Win":"Loss"):"Pending"}</td>
-            <td style={{padding:"8px 4px",textAlign:"right",color:b.profit_bdt>0?"#00e701":"#ff4d4d"}}>{b.profit_bdt>0?"+":""}{b.profit_bdt.toFixed(2)}</td>
-          </tr>)}</tbody>
-        </table>}
+        <>
+          <div className="limbo-history-grid">
+            <div className="limbo-history-grid-head"><span>Nonce</span><span>Multiplier</span><span>Result</span><span>Profit</span></div>
+            {visibleBets.map(b=><div className="limbo-history-grid-row" key={b.id}>
+              <span className="nonce">{b.nonce??"—"}</span>
+              <span>{Number(b.result_multiplier??0).toFixed(2)}x</span>
+              <span className={b.status==="settled"?(b.is_win?"win":"loss"):"pending"}>{b.status==="settled"?(b.is_win?"Win":"Loss"):"Pending"}</span>
+              <span className={b.profit_bdt>0?"win":"loss"}>{b.profit_bdt>0?"+":""}{b.profit_bdt.toFixed(2)}</span>
+            </div>)}
+          </div>
+          {visibleCount<p.bets.length&&<button type="button" className="limbo-history-load-more" onClick={()=>setVisibleCount(count=>Math.min(count+8,p.bets.length))}>Load more</button>}
+        </>}
       </div>
     </section>
   </div>;
