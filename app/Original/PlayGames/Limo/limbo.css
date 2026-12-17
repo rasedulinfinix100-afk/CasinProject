@@ -2915,3 +2915,39 @@ body > .limbo-tools-bar .limbo-audio-panel-toggle button.is-on {
   box-shadow:none !important;
   z-index:auto !important;
 }
+
+
+/* Bet History is portaled directly to body, above the separately portaled tools bar. */
+body > .limbo-history-portal-overlay {
+  position:fixed !important;
+  inset:0 !important;
+  z-index:2147483647 !important;
+  width:100vw !important;
+  height:100vh !important;
+  height:100dvh !important;
+  padding:0 !important;
+  margin:0 !important;
+  overflow:hidden !important;
+}
+body > .limbo-history-portal-overlay > .limbo-history-modal-card {
+  width:100vw !important;
+  height:100vh !important;
+  height:100dvh !important;
+  max-height:100dvh !important;
+  min-height:0 !important;
+  margin:0 !important;
+  border-radius:0 !important;
+  overflow:hidden !important;
+}
+body > .limbo-history-portal-overlay .limbo-history-modal-body {
+  min-height:0 !important;
+  flex:1 1 0% !important;
+  overflow-y:auto !important;
+  overscroll-behavior:contain !important;
+  -webkit-overflow-scrolling:touch !important;
+}
+body > .limbo-history-portal-overlay .limbo-history-load-more-wrap {
+  position:relative !important;
+  z-index:2 !important;
+  flex:0 0 auto !important;
+}
