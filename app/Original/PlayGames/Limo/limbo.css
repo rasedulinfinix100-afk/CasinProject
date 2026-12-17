@@ -2633,3 +2633,131 @@ body > .limbo-tools-bar .limbo-audio-panel-toggle button.is-on {
     max-height:calc(100dvh - 96px - env(safe-area-inset-bottom)) !important;
   }
 }
+
+
+/* FINAL Android correction: keep the Amount controls inside their input row. */
+.limbo-stake-input { overflow:hidden !important; }
+.limbo-stake-input .limbo-quick-btns {
+  display:flex !important;
+  flex:0 0 auto !important;
+  width:auto !important;
+  min-width:0 !important;
+  height:100% !important;
+  align-items:center !important;
+  justify-content:flex-end !important;
+  gap:4px !important;
+  margin:0 !important;
+}
+.limbo-stake-input .limbo-quick-btns > button {
+  display:flex !important;
+  flex:0 0 36px !important;
+  width:36px !important;
+  min-width:36px !important;
+  max-width:36px !important;
+  height:36px !important;
+  min-height:36px !important;
+  max-height:36px !important;
+  padding:0 !important;
+  align-items:center !important;
+  justify-content:center !important;
+  border:0 !important;
+  border-radius:10px !important;
+  background:#35413f !important;
+  color:#fff !important;
+  font-size:15px !important;
+  line-height:1 !important;
+  font-weight:800 !important;
+}
+.limbo-stake-input .limbo-amount-arrows {
+  display:flex !important;
+  flex:0 0 36px !important;
+  width:36px !important;
+  min-width:36px !important;
+  max-width:36px !important;
+  height:36px !important;
+  min-height:36px !important;
+  max-height:36px !important;
+  align-self:center !important;
+  flex-direction:column !important;
+  align-items:stretch !important;
+  justify-content:center !important;
+  gap:0 !important;
+  overflow:hidden !important;
+  border-radius:10px !important;
+  background:#35413f !important;
+}
+.limbo-stake-input .limbo-amount-arrows button {
+  display:flex !important;
+  flex:0 0 18px !important;
+  width:36px !important;
+  min-width:36px !important;
+  max-width:36px !important;
+  height:18px !important;
+  min-height:18px !important;
+  max-height:18px !important;
+  padding:0 !important;
+  align-items:center !important;
+  justify-content:center !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  color:#fff !important;
+  font-size:22px !important;
+  line-height:18px !important;
+  font-weight:700 !important;
+}
+.limbo-stake-input .limbo-quick-btns > button:disabled,
+.limbo-stake-input .limbo-amount-arrows button:disabled { opacity:.45 !important; }
+
+/* All three Limbo information dialogs are true edge-to-edge full-screen modals. */
+.limbo-unified-modal-overlay {
+  position:fixed !important;
+  inset:0 !important;
+  z-index:2147483600 !important;
+  display:flex !important;
+  align-items:stretch !important;
+  justify-content:stretch !important;
+  width:100vw !important;
+  height:100vh !important;
+  height:100dvh !important;
+  min-height:100dvh !important;
+  padding:0 !important;
+  margin:0 !important;
+  box-sizing:border-box !important;
+  overflow:hidden !important;
+  background:rgba(8,13,12,.96) !important;
+}
+.limbo-unified-modal-card {
+  position:relative !important;
+  display:flex !important;
+  flex:1 1 auto !important;
+  flex-direction:column !important;
+  width:100vw !important;
+  max-width:none !important;
+  height:100vh !important;
+  height:100dvh !important;
+  max-height:100dvh !important;
+  min-height:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+  overflow:hidden !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  background:#26312e !important;
+  animation:none !important;
+}
+.limbo-unified-modal-header {
+  flex:0 0 calc(58px + env(safe-area-inset-top)) !important;
+  min-height:calc(58px + env(safe-area-inset-top)) !important;
+  padding:env(safe-area-inset-top) 18px 0 !important;
+}
+.limbo-unified-modal-body {
+  flex:1 1 auto !important;
+  min-height:0 !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  padding:18px 18px calc(20px + env(safe-area-inset-bottom)) !important;
+  overscroll-behavior:contain !important;
+  -webkit-overflow-scrolling:touch !important;
+}
