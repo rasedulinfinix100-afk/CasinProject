@@ -31,6 +31,8 @@ export default function LimboGame() {
   const [commitmentHash,setCommitmentHash]=useState<string|null>(null);
   const [instantBet,setInstantBet]=useState(false);
   const [soundEnabled,setSoundEnabled]=useState(true);
+  const [soundVolume,setSoundVolume]=useState(70);
+  const [audioSettingsLoaded,setAudioSettingsLoaded]=useState(false);
   const [isSettingsOpen,setIsSettingsOpen]=useState(false);
   const [isGraphOpen,setIsGraphOpen]=useState(false);
   const [isFairnessOpen,setIsFairnessOpen]=useState(false);
@@ -40,8 +42,37 @@ export default function LimboGame() {
   const [bootstrapAttempt,setBootstrapAttempt]=useState(0);
   const [optimisticBalance,setOptimisticBalance]=useState<number|null>(null);
   const resolvingRequestRef=useRef<string|null>(null);
+  const playedFlyingRequestIdsRef=useRef<Set<string>>(new Set());
+  const playedCashoutBetIdsRef=useRef<Set<string>>(new Set());
   const multiplierFrameRef=useRef<number|null>(null);
   const displayedBalance=optimisticBalance??balance;
+
+  useEffect(()=>{
+    try{
+      const savedEnabled=window.localStorage.getItem("limbo-game-sound-enabled");
+      const savedVolume=window.localStorage.getItem("limbo-game-sound-volume");
+      if(savedEnabled!==null)setSoundEnabled(savedEnabled==="true");
+      if(savedVolume!==null){const parsed=Number(savedVolume);if(Number.isFinite(parsed))setSoundVolume(Math.max(0,Math.min(100,parsed)));}
+    }catch{}
+    setAudioSettingsLoaded(true);
+  },[]);
+  useEffect(()=>{
+    if(!audioSettingsLoaded)return;
+    try{
+      window.localStorage.setItem("limbo-game-sound-enabled",String(soundEnabled));
+      window.localStorage.setItem("limbo-game-sound-volume",String(soundVolume));
+    }catch{}
+  },[audioSettingsLoaded,soundEnabled,soundVolume]);
+
+  const playLimboAudio=(file:string)=>{
+    if(!soundEnabled||soundVolume<=0)return;
+    try{
+      const audio=new Audio(file);
+      audio.preload="auto";
+      audio.volume=Math.max(0,Math.min(1,soundVolume/100));
+      void audio.play().catch(()=>{});
+    }catch{}
+  };
 
   useEffect(()=>{
     if(!isRolling)return;
@@ -107,11 +138,19 @@ export default function LimboGame() {
     let backgroundResolutionStarted=false;
     if(!retrying)setOptimisticBalance(Math.max(0,Number((balance-amount).toFixed(2))));
     setCountdownRemaining(7);setIsRolling(true);setPlayStage(retrying?"resolving":"debiting");setErrorMsg("");setDisplayMultiplier(1);
-    if(soundEnabled){try{const audio=new Audio("https://assets.mixkit.co/active_storage/sfx/2358/2358-preview.mp3");audio.volume=.5;void audio.play().catch(()=>{});}catch{}}
+    if(soundEnabled&&soundVolume>0){try{const audio=new Audio("https://assets.mixkit.co/active_storage/sfx/2358/2358-preview.mp3");audio.volume=.5*(soundVolume/100);void audio.play().catch(()=>{});}catch{}}
     const applyBet=(bet:LimboBet)=>{
       setBets(current=>[bet,...current.filter(b=>b.id!==bet.id)].slice(0,50));
       setCommitmentHash(bet.server_seed_hash??null);
+      if((bet.status==="accepted"||bet.status==="settled")&&!playedFlyingRequestIdsRef.current.has(requestId)){
+        playedFlyingRequestIdsRef.current.add(requestId);
+        playLimboAudio("/audio/aviator/Limbo/Limo-flying-sound.mp3");
+      }
       if(bet.status==="settled"){
+        if(bet.is_win===true&&!playedCashoutBetIdsRef.current.has(bet.id)){
+          playedCashoutBetIdsRef.current.add(bet.id);
+          playLimboAudio("/audio/aviator/Limbo/Limbo-cash-out-sound.mp3");
+        }
         animateResultMultiplier(Number(bet.result_multiplier??1),()=>setVisibleResultIds(current=>new Set([...current,bet.id])));setPendingRequestId(null);setErrorMsg("");
       }else if(bet.status==="failed"){
         setDisplayMultiplier(1);setPendingRequestId(null);setCommitmentHash(null);setOptimisticBalance(null);
@@ -211,7 +250,7 @@ export default function LimboGame() {
     </main>
     <LimboGameBottomBar onSettingsClick={()=>setIsSettingsOpen(true)}
       onFairnessClick={()=>setIsFairnessOpen(true)} onHistoryClick={()=>setIsBetHistoryOpen(true)}
-      onMusicClick={()=>setSoundEnabled(value=>!value)} soundEnabled={soundEnabled}/>
+      onMusicClick={()=>{}} soundEnabled={soundEnabled} soundVolume={soundVolume} onVolumeChange={setSoundVolume} onToggleSound={()=>setSoundEnabled(value=>!value)}/>
     <LimboSettingsModal open={isSettingsOpen} onClose={()=>setIsSettingsOpen(false)}/>
     <LimboBetHistoryModal open={isBetHistoryOpen} bets={bets} onClose={()=>setIsBetHistoryOpen(false)}/>
     <LimboStatsModal open={isGraphOpen} bets={bets} onClose={()=>setIsGraphOpen(false)}/>
