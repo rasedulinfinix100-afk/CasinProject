@@ -84,9 +84,11 @@ export default function LimboGame() {
   const settledBets=useMemo(()=>bets.filter(b=>b.status==="settled"&&visibleResultIds.has(b.id)),[bets,visibleResultIds]);
   const profit=Number((Number(betAmount)*targetMultiplier-Number(betAmount)).toFixed(2));
 
-  const animateResultMultiplier=(target:number,onComplete?:()=>void)=>{
+  const animateResultMultiplier=(target:number,onComplete?:()=>void,playRoundStartSound=false)=>{
     if(multiplierFrameRef.current!==null)cancelAnimationFrame(multiplierFrameRef.current);
     const finalValue=Math.max(1,Number.isFinite(target)?target:1);
+    setDisplayMultiplier(1);
+    if(playRoundStartSound)playLimboAudio("/audio/aviator/Limbo/Limo-flying-sound.mp3");
     if(finalValue<=1){setDisplayMultiplier(finalValue);onComplete?.();return;}
     const startedAt=performance.now();
     const duration=Math.min(1900,850+Math.log10(finalValue)*220);
@@ -142,16 +144,17 @@ export default function LimboGame() {
     const applyBet=(bet:LimboBet)=>{
       setBets(current=>[bet,...current.filter(b=>b.id!==bet.id)].slice(0,50));
       setCommitmentHash(bet.server_seed_hash??null);
-      if(!retrying&&!flyingSoundPlayed&&(bet.status==="accepted"||bet.status==="settled")){
-        flyingSoundPlayed=true;
-        playLimboAudio("/audio/aviator/Limbo/Limo-flying-sound.mp3");
-      }
       if(bet.status==="settled"){
         if(bet.is_win===true&&!playedCashoutBetIdsRef.current.has(bet.id)){
           playedCashoutBetIdsRef.current.add(bet.id);
           playLimboAudio("/audio/aviator/Limbo/Limbo-cash-out-sound.mp3");
         }
-        animateResultMultiplier(Number(bet.result_multiplier??1),()=>setVisibleResultIds(current=>new Set([...current,bet.id])));setPendingRequestId(null);setErrorMsg("");
+        if(!retrying&&!flyingSoundPlayed){
+          flyingSoundPlayed=true;
+          animateResultMultiplier(Number(bet.result_multiplier??1),()=>setVisibleResultIds(current=>new Set([...current,bet.id])),true);
+        }else{
+          animateResultMultiplier(Number(bet.result_multiplier??1),()=>setVisibleResultIds(current=>new Set([...current,bet.id])));
+        }setPendingRequestId(null);setErrorMsg("");
       }else if(bet.status==="failed"){
         setDisplayMultiplier(1);setPendingRequestId(null);setCommitmentHash(null);setOptimisticBalance(null);
         setErrorMsg("Bet was not accepted. Check your balance and try again.");
