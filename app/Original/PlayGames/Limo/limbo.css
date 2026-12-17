@@ -1953,3 +1953,20 @@ html, body, .stake-app, .stake-main { background:#202827 !important; color:#f7f9
     line-height: 1.1 !important;
   }
 }
+
+
+/* Header taka symbol: compact coral-red circular badge. */
+.limbo-topbar-currency {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 28px !important;
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50% !important;
+  background: #FF304D !important;
+  color: #ffffff !important;
+  font-size: 19px !important;
+  font-weight: 900 !important;
+  line-height: 1 !important;
+}
