@@ -6236,3 +6236,12 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Preserve the four-column history grid, record order, result/profit display, and full-screen modal behavior.
 - [x] Only `LimboBetHistoryModal.tsx` and this roadmap changed; no game logic, backend, Supabase, SQL, Wallet API, Universal Gaming Bridge, or other game code changed.
 - [ ] Verify on Android that the first view shows 6 records and Load more reveals 6 more.
+
+
+## Limbo — Keep Bet History Load more visible above footer (2026-12-17)
+- [x] Added history-modal-specific scroll layout so the record list and Load more action remain inside the modal's scrollable body.
+- [x] Added sufficient bottom scroll padding for the fixed tools footer and device safe area.
+- [x] Made Load more sticky near the bottom of the history scroll area, offset above the fixed footer so it remains tappable after the initial 6 records and subsequent batches.
+- [x] Preserved the six-at-a-time pagination, four-column history grid, and full-screen modal design.
+- [x] Only `LimboBetHistoryModal.tsx`, `limbo.css`, and this roadmap changed. No game logic, backend, Supabase, SQL, Wallet API, Universal Gaming Bridge, or other game code changed.
+- [ ] Verify on Android that Load more remains fully visible and tappable above the fixed footer before and after loading more records.
