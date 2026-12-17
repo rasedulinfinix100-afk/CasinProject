@@ -1555,6 +1555,7 @@ html, body, .stake-app, .stake-main { background:#202827 !important; color:#f7f9
   max-width: none;
   box-sizing: border-box;
   min-width: 0;
+  align-self: flex-start;
   margin-left: 0;
   margin-right: 0;
 }
