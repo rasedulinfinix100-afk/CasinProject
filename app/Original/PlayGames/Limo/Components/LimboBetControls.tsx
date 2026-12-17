@@ -8,11 +8,11 @@ type Props = {
 };
 export default function LimboBetControls(p: Props) {
   const settling = p.pending && p.playStage === "resolving";
-  const locked = p.isRolling || p.pending;
+  const locked = p.isRolling || p.pending || p.autoBetRunning;
   const payout = Number(p.betAmount || 0) * p.targetMultiplier;
   const stage = p.isRolling || settling ? "Bet Accept" : p.pending ? "Retry Pending Round" : "Bet";
   return <section className="limbo-controls-card">
-    <button className={`limbo-bet-btn ${p.isRolling ? "rolling" : ""}`} onClick={p.onPlay} disabled={p.isRolling || settling} aria-busy={p.isRolling || settling} aria-label={p.isRolling ? "Bet Accept" : settling ? "Bet accepted and settling" : p.pending ? "Retry pending round" : "Place bet"}>
+    <button className={`limbo-bet-btn ${p.isRolling ? "rolling" : ""}`} onClick={p.onPlay} disabled={p.isRolling || settling || p.autoBetRunning} aria-busy={p.isRolling || settling} aria-label={p.isRolling ? "Bet Accept" : settling ? "Bet accepted and settling" : p.pending ? "Retry pending round" : "Place bet"}>
       <strong>{stage}</strong>
     </button>
     <div className="limbo-mode-notice"><span className="limbo-info-icon">i</span> One manual round per bet</div>
