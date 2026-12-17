@@ -14,7 +14,7 @@ type Game = {
 };
 
 function normalizedPath(value: string) {
-  const path = value.toLowerCase().replace(/\\/+$/, '');
+  const path = value.toLowerCase().replace(/\/+$/, '');
   return path || '/';
 }
 
