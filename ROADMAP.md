@@ -6314,3 +6314,12 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Removed the local reduced-motion rule that was disabling the dots' animation on devices/browser profiles requesting reduced motion; this loading indicator follows the user's explicit requested animation.
 - [x] GIF dimensions, asset, loading/bootstrap/retry behavior, and game logic remain unchanged.
 - [ ] Verify the wave visually on Android after deployment.
+
+
+## Homepage — fixed game card dimensions (2026-12-18)
+- [x] Set each dynamic homepage game card to exactly 436px wide and 610px high.
+- [x] Set the desktop grid to three fixed-width cards in one row.
+- [x] On narrower screens, preserve the exact card dimensions and allow horizontal scrolling rather than shrinking cards or breaking the layout.
+- [x] Kept existing admin-managed game data, routes, card media and game behavior unchanged.
+- [x] Frontend CSS and roadmap only; no Supabase, SQL, Edge Function, API, wallet or game logic changes.
+- [ ] Verify the three-card row and horizontal scrolling on desktop/mobile after deployment.
