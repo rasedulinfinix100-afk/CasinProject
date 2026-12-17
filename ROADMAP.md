@@ -6050,3 +6050,11 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] No new table, column, index, SQL, or migration was added. No Project 1 data/schema/functions/config, Universal Gaming Bridge, Aviator, Aviator Studio, Jackpot A, or frontend game logic was changed.
 - [ ] Owner-driven controlled Limbo testing is still required to verify consecutive bets reuse the same Bridge session, renewal after the safe window works, and debit/credit/pending recovery remain correct. The assistant did not place real bets or run authenticated wallet transactions.
 - [ ] Measure actual request latency before claiming a quantified speed improvement; this change removes repeated session creation/closure overhead but does not eliminate wallet-service or network latency.
+
+
+### Limbo — Reusable Session factory correction (2026-12-17)
+- [x] Owner completed two test rounds after the first reusable-session deployment. Read-only reconciliation confirmed both rounds settled and each had a recorded debit and credit operation.
+- [x] The two rounds used different Bridge Session IDs. Investigation found a code-placement defect in v12: the reusable-session helper called itself recursively while the bet-reservation path still created a fresh session. No wallet operation was duplicated by this inspection; the two observed rounds each show one debit and one credit record.
+- [x] Corrected the helper and the actual bet-reservation call site, then deployed Project 2 `limbo-player-api` v13 ACTIVE. Verified the deployed source contains a non-recursive session factory and that `prepareBet` calls it.
+- [ ] Owner-driven test of two further consecutive rounds is required to confirm both records share one Bridge Session ID and both rounds still settle correctly. Do not claim reuse is proven until those records are checked.
+- [ ] No real bet, wallet transaction, SQL/schema change, Project 1 change, Bridge change, or other game change was initiated during the correction.
