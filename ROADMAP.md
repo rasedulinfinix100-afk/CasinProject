@@ -6114,3 +6114,9 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Reduced the result stage and controls sizing to remove the oversized/zoomed appearance, especially on mobile; preserved the countdown, progress bar, recent results and server-confirmed multiplier animation.
 - [x] Only Limbo frontend component/style files and this roadmap entry changed; no Supabase, SQL, Wallet, Bridge or other game changes.
 - [ ] Verify deployment and compare the live Android viewport with the supplied reference video.
+
+
+## Limbo — additional 20% compact zoom (2026-12-17)
+- [x] Reduced the overall Limbo play-card visual scale by 20% using CSS zoom while compensating the layout width so the card remains aligned with the viewport.
+- [x] Applied only to the Limbo main play card; game logic, multiplier/countdown behavior, wallet calls, Supabase, Project 1, Universal Gaming Bridge and other games are unchanged.
+- [ ] Verify the updated layout on the live Android viewport for readable controls and no horizontal overflow.
