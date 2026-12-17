@@ -1,8 +1,9 @@
 "use client";
-import {useState} from "react";
+import {useEffect,useState} from "react";
 import type { LimboBet } from "./limbo.types";
 export default function LimboBetHistoryModal(p:{open:boolean;bets:LimboBet[];onClose:()=>void}) {
   const [visibleCount,setVisibleCount]=useState(8);
+  useEffect(()=>{if(p.open)setVisibleCount(8);},[p.open]);
   if(!p.open) return null;
   const visibleBets=p.bets.slice(0,visibleCount);
   return <div className="limbo-unified-modal-overlay" onClick={p.onClose}>
