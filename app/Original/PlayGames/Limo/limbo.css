@@ -2822,3 +2822,44 @@ body > .limbo-tools-bar .limbo-audio-panel-toggle button.is-on {
   border-bottom-width:2px !important;
   transform:translateY(-2px) rotate(45deg) !important;
 }
+
+
+/* Bet History: keep Load more clear of the fixed bottom tools footer. */
+.limbo-history-modal-card {
+  min-height:0 !important;
+  overflow:hidden !important;
+}
+.limbo-history-modal-card .limbo-history-modal-body {
+  position:relative !important;
+  flex:1 1 auto !important;
+  min-height:0 !important;
+  height:0 !important;
+  max-height:none !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  padding-bottom:calc(112px + env(safe-area-inset-bottom)) !important;
+  scroll-padding-bottom:calc(112px + env(safe-area-inset-bottom)) !important;
+  overscroll-behavior:contain !important;
+  -webkit-overflow-scrolling:touch !important;
+}
+.limbo-history-modal-card .limbo-history-load-more {
+  position:sticky !important;
+  bottom:calc(72px + env(safe-area-inset-bottom)) !important;
+  z-index:5 !important;
+  margin:14px 0 0 !important;
+  min-height:48px !important;
+  width:100% !important;
+  box-sizing:border-box !important;
+  border:1px solid #66756e !important;
+  background:#35413f !important;
+  box-shadow:0 4px 16px rgba(0,0,0,.38) !important;
+}
+@media(max-width:500px) {
+  .limbo-history-modal-card .limbo-history-modal-body {
+    padding-bottom:calc(124px + env(safe-area-inset-bottom)) !important;
+    scroll-padding-bottom:calc(124px + env(safe-area-inset-bottom)) !important;
+  }
+  .limbo-history-modal-card .limbo-history-load-more {
+    bottom:calc(72px + env(safe-area-inset-bottom)) !important;
+  }
+}
