@@ -6306,3 +6306,11 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Changed the dot motion to a staggered, smoother wave using eased transform/opacity/scale animation.
 - [x] Preserved the 50%-reduced GIF size, source asset, loading lifecycle, retry behavior, and all game/backend logic.
 - [ ] Verify smooth wave motion and closer spacing on Android after deployment.
+
+
+## Limbo — Correct loading dot vertical wave motion (2026-12-18)
+- [x] Reworked the six dot animations with explicit per-dot staggered negative delays and a distinct keyframe name.
+- [x] Each dot now travels vertically through a continuous up/down cycle, rather than only pulsing/fading.
+- [x] Removed the local reduced-motion rule that was disabling the dots' animation on devices/browser profiles requesting reduced motion; this loading indicator follows the user's explicit requested animation.
+- [x] GIF dimensions, asset, loading/bootstrap/retry behavior, and game logic remain unchanged.
+- [ ] Verify the wave visually on Android after deployment.
