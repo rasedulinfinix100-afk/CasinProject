@@ -21,6 +21,7 @@ export default function LimboGame() {
   const [chance,setChance]=useState(49.5);
   const [bets,setBets]=useState<LimboBet[]>([]);
   const [isRolling,setIsRolling]=useState(false);
+  const [countdownRemaining,setCountdownRemaining]=useState(7);
   const [playStage,setPlayStage]=useState<"idle"|"debiting"|"accepted"|"resolving">("idle");
   const [displayMultiplier,setDisplayMultiplier]=useState(1);
   const [errorMsg,setErrorMsg]=useState("");
@@ -39,6 +40,12 @@ export default function LimboGame() {
   const [optimisticBalance,setOptimisticBalance]=useState<number|null>(null);
   const resolvingRequestRef=useRef<string|null>(null);
   const displayedBalance=optimisticBalance??balance;
+
+  useEffect(()=>{
+    if(!isRolling)return;
+    const timer=window.setInterval(()=>setCountdownRemaining(current=>Math.max(0,current-1)),1000);
+    return ()=>window.clearInterval(timer);
+  },[isRolling]);
 
   const latestBet=bets.find(b=>b.status==="settled")??null;
   const fairnessBet=bets.find(b=>["pending_debit","accepted","settlement_pending"].includes(b.status))??latestBet;
@@ -78,7 +85,7 @@ export default function LimboGame() {
     const retrying=Boolean(pendingRequestId);
     let backgroundResolutionStarted=false;
     if(!retrying)setOptimisticBalance(Math.max(0,Number((balance-amount).toFixed(2))));
-    setIsRolling(true);setPlayStage(retrying?"resolving":"debiting");setErrorMsg("");setDisplayMultiplier(1);
+    setCountdownRemaining(7);setIsRolling(true);setPlayStage(retrying?"resolving":"debiting");setErrorMsg("");setDisplayMultiplier(1);
     if(soundEnabled){try{const audio=new Audio("https://assets.mixkit.co/active_storage/sfx/2358/2358-preview.mp3");audio.volume=.5;void audio.play().catch(()=>{});}catch{}}
     const applyBet=(bet:LimboBet)=>{
       setBets(current=>[bet,...current.filter(b=>b.id!==bet.id)].slice(0,50));
@@ -160,7 +167,7 @@ export default function LimboGame() {
         <div className="limbo-main-area">
           <LimboErrorBanner message={errorMsg}/>
           <section className="limbo-display-area" aria-label="Limbo game result">
-            <div className={`limbo-result-caption ${isRolling?"is-processing":pendingRequestId?"needs-retry":""}`} role="status" aria-live="polite">{isRolling?"Processing your bet securely…":pendingRequestId&&playStage==="resolving"?"Bet accepted — finalizing round…":pendingRequestId?"Previous round needs confirmation — tap Retry":"Game result will be displayed"}</div>
+            <div className={`limbo-result-caption ${isRolling?"is-processing":pendingRequestId?"needs-retry":""}`} role="status" aria-live="polite">{isRolling?(countdownRemaining>0?`Result countdown: ${countdownRemaining}s · Processing securely…`:"Finalizing result…"):pendingRequestId&&playStage==="resolving"?"Bet accepted — finalizing round…":pendingRequestId?"Previous round needs confirmation — tap Retry":"Game result will be displayed"}</div>
             <div className={`limbo-multiplier-text ${isRolling?"rolling":latestBet?.is_win===true?"win":latestBet?.is_win===false?"lose":""}`}>{displayMultiplier.toFixed(2)}x</div>
           </section>
           <LimboBetControls betAmount={betAmount} setBetAmount={setBetAmount} targetMultiplier={targetMultiplier}
