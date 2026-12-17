@@ -6331,3 +6331,10 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Kept the existing game card content, admin-managed routes, modal click behavior and game logic unchanged.
 - [x] Only `components/HomeCrashGames.css` and this roadmap were changed. No Supabase project, Edge Function, SQL, API, wallet or game logic changes.
 - [ ] Verify the three-card row on mobile and the 436px × 610px card dimensions at the reference desktop width after deployment.
+
+
+## Homepage — display existing managed banners (2026-12-18)
+- [x] Connected the existing `HomeBanner` UI component to the active `GlobalAviatorHomePage`, directly below the site header and above the hero section.
+- [x] Reused the existing public banner list request, active banner ordering, click destination and automatic carousel/dot behavior without changing its implementation.
+- [x] Only the homepage component and roadmap changed. No banner API, Supabase Edge Function, SQL, table, admin management, or other backend behavior was modified.
+- [ ] Verify configured active banners display in the intended position on the deployed homepage; when no active banners exist, the banner area should remain hidden.
