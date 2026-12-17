@@ -6354,3 +6354,11 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Existing banner API, carousel and click behavior remain unchanged.
 - [x] Only banner CSS and roadmap changed; no Supabase/backend changes.
 - [ ] Verify the banner touches both viewport edges on mobile after deployment.
+
+
+## Homepage — game cards first, banner below (2026-12-18)
+- [x] Reordered homepage content so admin-managed game cards appear directly below the header and the banner appears beneath the cards.
+- [x] Removed the Aviator hero section and its Play Aviator button from the homepage.
+- [x] Removed other intervening homepage content; retained the site header, dynamic game cards and managed banner only.
+- [x] No game routes, game logic, banner API, Supabase functions, SQL, tables or configuration changed.
+- [ ] Verify the new homepage order and absence of the removed hero content after deployment.
