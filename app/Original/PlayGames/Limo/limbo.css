@@ -1913,14 +1913,15 @@ html, body, .stake-app, .stake-main { background:#202827 !important; color:#f7f9
 }
 
 
-/* Recent results: each newly settled chip enters from the right, then older
-   chips shift left. Keep the row clipped inside the game display. */
+/* Recent results: keep the full row inside the display. The newest chip
+   is rendered last so it enters at the right edge without clipping older chips. */
 .limbo-recent-results {
   display: flex !important;
-  flex-direction: row-reverse !important;
-  justify-content: flex-start !important;
+  flex-direction: row !important;
+  justify-content: flex-end !important;
   overflow: hidden !important;
   direction: ltr !important;
+  min-width: 0 !important;
 }
 .limbo-recent-result {
   animation: limbo-result-enter-right 280ms ease-out both;
