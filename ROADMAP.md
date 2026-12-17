@@ -6264,3 +6264,13 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Preserve history data, sorting/order, grid display, and existing backend/game behavior.
 - [x] Only `LimboBetHistoryModal.tsx`, `limbo.css`, and this roadmap changed. No Supabase, SQL, Wallet API, Universal Gaming Bridge, backend functions, or other game code changed.
 - [ ] Verify on Android that the first, second, and subsequent Load more clicks keep the button visible and that the history list does not jump unexpectedly.
+
+
+## Limbo — Rasquora Studios branded loading GIF (2026-12-17)
+- [x] Use the user-supplied Rasquora Studios animated GIF as the Limbo bootstrap/loading artwork.
+- [x] Remove the existing CSS spinner and the standard Loading Limbo / wallet-and-game-data text from the normal loading state.
+- [x] Preserve the original `isBootstrapping || bootstrapError` gate, bootstrap lifecycle, retry action, and all loading/data-fetch functions unchanged; only replace the visual presentation during successful loading.
+- [x] Keep the existing error message and Retry Loading action when bootstrap fails.
+- [x] Add an optimized 176×176, 8-frame GIF asset at `public/images/rasquora-studios-loader.gif`; its animation timing and loop are retained from the uploaded GIF.
+- [x] Only Limbo loading presentation, the new GIF asset, and this roadmap changed. No game logic, Supabase, SQL, Wallet API, Universal Gaming Bridge, backend functions, or other games changed.
+- [ ] Verify on Android that the GIF displays clearly and animates until Limbo bootstrap completes; confirm the loading condition and retry behavior remain unchanged.
