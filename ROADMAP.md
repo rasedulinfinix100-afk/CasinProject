@@ -1,6 +1,6 @@
 # CasinProject — Master Roadmap
 
-Last reviewed: 2026-12-16 (centralized player Bet History implementation)
+Last reviewed: 2026-12-17 (Limbo authorization verification and Auto Bet frontend implementation)
 Repository: https://github.com/rasedulinfinix100-afk/CasinProject
 Primary branch: `main`
 
@@ -6086,7 +6086,7 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Changed only Limbo frontend files (LimboGame.tsx, LimboBetControls.tsx, limbo.css). No Project 1 Wallet API/SQL/config, Universal Gaming Bridge, Project 2 schema, or other game code/function was changed.
 - [ ] Verify GitHub Pages build/deployment and the live browser loading/instant animation behavior.
 - [ ] Owner-driven test is required to reconcile provisional UI deduction, actual Bridge debit, server result, win credit, and final balance. No real player bet was initiated by the assistant.
-- [ ] Project 1 game_wallet_clients still lacks Limbo authorization; actual Bridge wallet debit/credit remains blocked until the owner separately authorizes the Limbo-only registration row. Never treat the provisional UI balance as a real debit.
+- [x] Historical authorization note corrected on 2026-12-17: Limbo is now registered and ACTIVE in both Project 1 `game_wallet_clients` and Project 2 `bridge_games`; matching Game ID and API-key SHA-256 hash were verified, and the required debit/credit/refund scopes are present. The previous “registration missing” statement is superseded. Never treat a provisional UI balance as a real debit.
 
 
 ## Limbo — seven-second result countdown (2026-12-17)
@@ -6120,3 +6120,14 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Reduced the overall Limbo play-card visual scale by 20% using CSS zoom while compensating the layout width so the card remains aligned with the viewport.
 - [x] Applied only to the Limbo main play card; game logic, multiplier/countdown behavior, wallet calls, Supabase, Project 1, Universal Gaming Bridge and other games are unchanged.
 - [ ] Verify the updated layout on the live Android viewport for readable controls and no horizontal overflow.
+
+
+## Limbo — Auto Bet frontend (2026-12-17)
+- [x] Owner explicitly authorized adding Auto Bet to the existing Limbo game.
+- [x] Add a bottom-sheet Auto Bet modal with Bet Amount, Number of Bets (`∞`, `10`, `100`) and Start Auto Bet; dismiss by tapping outside, with no close button.
+- [x] Auto Bet submits each round through the existing Limbo Player API `prepare` then `play` flow; each round uses a fresh idempotency request ID, and the next round starts only after the previous round is authoritatively settled.
+- [x] Stop Auto Bet prevents any subsequent round from starting; an already accepted round is allowed to finish settlement.
+- [x] Stop automatically on a failed/insufficient-funds bet or unresolved/pending settlement; require manual reconciliation before another Auto Bet run.
+- [x] Reuse the existing active Limbo registrations in Project 1 `game_wallet_clients` and Project 2 `bridge_games`; no registration mutation was needed.
+- [x] No Supabase Edge Function, SQL/schema, wallet API, Universal Gaming Bridge, or other game function was changed. Only Limbo frontend files and this roadmap were updated.
+- [ ] Verify the GitHub Pages build and owner-driven browser tests for `∞`, 10 and 100 rounds, Stop during an active round, insufficient balance, and pending settlement recovery.
