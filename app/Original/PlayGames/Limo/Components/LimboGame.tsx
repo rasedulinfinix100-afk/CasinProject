@@ -225,7 +225,7 @@ export default function LimboGame() {
   return <div className="stake-app">
     <main className="stake-main">
       <div className="limbo-game-container">
-        <LimboTopBar balance={displayedBalance} onBack={()=>router.back()}/>
+        <LimboTopBar balance={displayedBalance} onBack={()=>{if(window.parent!==window)window.parent.postMessage({type:"rrgd-game-modal-close"},window.location.origin);else router.back();}}/>
         <div className="limbo-main-area">
           <LimboErrorBanner message={errorMsg==="Bet accepted. Finalizing the round result…"?"":errorMsg}/>
           <section className="limbo-display-area" aria-label="Limbo game result">
