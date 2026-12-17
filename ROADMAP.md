@@ -6274,3 +6274,11 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Add an optimized 176×176, 8-frame GIF asset at `public/images/rasquora-studios-loader.gif`; its animation timing and loop are retained from the uploaded GIF.
 - [x] Only Limbo loading presentation, the new GIF asset, and this roadmap changed. No game logic, Supabase, SQL, Wallet API, Universal Gaming Bridge, backend functions, or other games changed.
 - [ ] Verify on Android that the GIF displays clearly and animates until Limbo bootstrap completes; confirm the loading condition and retry behavior remain unchanged.
+
+
+## Limbo — Replace broken loader asset with uploaded GIF (2026-12-17)
+- [x] Diagnosed the broken image as an invalid GIF binary in the previous repository asset, not a Limbo loading/bootstrap function failure.
+- [x] Replaced `public/images/rasquora-studios-loader.gif` with a valid GIF89a asset derived from the user's newly uploaded original GIF.
+- [x] Verified the replacement asset is served from the expected path and begins with the GIF89a base64 signature (`R0lGODl`).
+- [x] Preserved 8 animation frames, 140 ms per frame, and infinite looping. The loader component still references the same path; no loading state, bootstrap, retry, wallet, game, backend, Supabase, SQL, or bridge logic was changed.
+- [ ] Verify the updated deployment on Android and confirm the broken-image icon is gone and animation plays.
