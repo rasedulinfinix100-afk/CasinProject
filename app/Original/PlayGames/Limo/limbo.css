@@ -1939,3 +1939,17 @@ html, body, .stake-app, .stake-main { background:#202827 !important; color:#f7f9
 @media (prefers-reduced-motion: reduce) {
   .limbo-recent-result { animation: none !important; }
 }
+
+
+/* Header balance-only layout after removing currency label and deposit action. */
+@media (max-width: 500px) {
+  .limbo-topbar-wallet {
+    gap: 0 !important;
+    padding: 3px 10px !important;
+    min-width: 0 !important;
+  }
+  .limbo-topbar-wallet strong {
+    font-size: clamp(13.8px, 3.68vw, 17.25px) !important;
+    line-height: 1.1 !important;
+  }
+}
