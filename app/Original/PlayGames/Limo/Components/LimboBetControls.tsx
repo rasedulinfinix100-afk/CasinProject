@@ -39,10 +39,5 @@ export default function LimboBetControls(p: Props) {
       </div>
       <div className="limbo-payout-preview">Potential payout <strong>৳{payout.toLocaleString("en-BD",{minimumFractionDigits:2,maximumFractionDigits:2})}</strong></div>
     </div>
-    <div className="limbo-bottom-tabs">
-      <button className="active" type="button">Manual</button>
-      <button type="button" disabled aria-disabled="true" title="Automatic betting is unavailable">Auto</button>
-      <button type="button" disabled aria-disabled="true" title="Advanced betting is unavailable">Advanced <span className="limbo-new-tag">New ✦</span></button>
-    </div>
   </section>;
 }
