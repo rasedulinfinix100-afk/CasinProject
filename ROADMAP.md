@@ -6163,3 +6163,16 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Preserve the existing Amount input, quick controls, payout calculation, and game/wallet behavior.
 - [x] Only `app/Original/PlayGames/Limo/Components/LimboBetControls.tsx` and this roadmap changed; no backend, Supabase, SQL, Wallet API, Universal Gaming Bridge, or other game code changed.
 - [ ] Verify on the live Android browser that the Payout value can be fully selected/deleted and manually re-entered.
+
+## Dynamic Admin Game Modal Routing (2026-12-17)
+- [x] Added a reusable client-side GameModalProvider and responsive modal styling for admin-managed game routes.
+- [x] Connected the active / homepage (GlobalAviatorHomePage.tsx) to the existing HomeCrashGames dynamic list so saved admin game tiles are displayed on the actual homepage.
+- [x] Updated enabled game cards to preserve the existing configured game_route and mark navigation origin for modal close behavior.
+- [x] Added same-origin route matching against the existing public home-crash-games-api list. A configured game route opens in the shared modal; direct visits to a matching generated route also show the homepage behind the modal.
+- [x] The modal embeds the existing game route with the __game_modal_embed=1 query marker to prevent recursive modal rendering. The existing game page/component remains responsible for game behavior.
+- [x] Added Escape, backdrop, close-button, browser-history and Limbo in-game Back-to-modal-close handling.
+- [x] Suppressed the app-download prompt on game routes so it cannot cover the game modal.
+- [x] No Admin CRUD, Supabase SQL/functions/configuration, Wallet APIs, Universal Gaming Bridge, betting, payout, settlement, or game engine logic was changed.
+- [ ] Run a production Next.js build and verify GitHub Pages/static-export output.
+- [ ] Verify on the deployed site: click an admin-managed game card, direct-open its URL, browser Back, modal close, Limbo in-game Back, mobile viewport, and a second admin-managed game route.
+- [ ] This feature requires each configured same-origin game_route to correspond to a route included in the static export. External-origin game URLs are not intercepted by this same-origin modal router.
