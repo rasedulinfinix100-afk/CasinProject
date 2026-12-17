@@ -2363,17 +2363,18 @@ body > .limbo-tools-bar button {
 }
 
 
-/* Falling white particles in the Limbo multiplier card: 7 existing dots
-   plus 10 additional dots, all moving smoothly from top to bottom. */
-.limbo-display-area { isolation:isolate !important; }
+/* Falling white particles: render 17 moving dots; keep recent results anchored at the top. */
+.limbo-display-area {
+  isolation:isolate !important;
+  background-image:none !important;
+}
 .limbo-falling-particles {
   display:block !important;
   position:absolute !important;
   inset:0 !important;
-  z-index:2 !important;
+  z-index:1 !important;
   overflow:hidden !important;
   pointer-events:none !important;
-  contain:layout paint !important;
 }
 .limbo-falling-dot {
   display:block !important;
@@ -2412,12 +2413,22 @@ body > .limbo-tools-bar button {
   88% {opacity:.82;}
   100% {top:calc(100% + 8px);transform:translate3d(8px,0,0);opacity:0;}
 }
-.limbo-display-area > .limbo-recent-results,
+/* Preserve the original absolute top-row placement of recent result chips. */
+.limbo-display-area > .limbo-recent-results {
+  position:absolute !important;
+  top:8px !important;
+  left:8px !important;
+  right:8px !important;
+  z-index:3 !important;
+}
 .limbo-display-area > .limbo-countdown-panel,
 .limbo-display-area > .limbo-multiplier-text {
   position:relative;
-  z-index:3;
+  z-index:2;
 }
+/* The game explicitly requests visible falling particles, including reduced-motion devices. */
 @media(prefers-reduced-motion:reduce) {
-  .limbo-falling-dot {animation:none !important;opacity:.5 !important;}
+  .limbo-falling-dot {
+    animation:limbo-dot-fall var(--dot-duration) linear var(--dot-delay) infinite !important;
+  }
 }
