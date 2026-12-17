@@ -69,9 +69,10 @@ export default function GameModalProvider({ children }: { children: React.ReactN
   const activeGame = useMemo(() => {
     if (isEmbed || !loaded) return null;
     const current = normalizedPath(pathname);
-    return games.find(game =>
-      game.is_enabled && normalizedPath(routePath(game.game_route)) === current
-    ) ?? null;
+    return games.find(game => {
+      const target = routePath(game.game_route);
+      return game.is_enabled && target !== '' && target !== '/' && target === current;
+    }) ?? null;
   }, [games, isEmbed, loaded, pathname]);
 
   useEffect(() => {
