@@ -20,7 +20,8 @@ function normalizedPath(value: string) {
 
 function routePath(route: string) {
   try {
-    return normalizedPath(new URL(route, window.location.origin).pathname);
+    const url = new URL(route, window.location.origin);
+    return url.origin === window.location.origin ? normalizedPath(url.pathname) : '';
   } catch {
     return '';
   }
@@ -98,10 +99,15 @@ export default function GameModalProvider({ children }: { children: React.ReactN
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') closeModal();
     };
+    const onMessage = (event: MessageEvent) => {
+      if (event.origin === window.location.origin && event.data?.type === 'rrgd-game-modal-close') closeModal();
+    };
     window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('message', onMessage);
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('message', onMessage);
     };
   // closeModal uses the current route and origin state.
   // eslint-disable-next-line react-hooks/exhaustive-deps
