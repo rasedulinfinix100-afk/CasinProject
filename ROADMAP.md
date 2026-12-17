@@ -6338,3 +6338,11 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Reused the existing public banner list request, active banner ordering, click destination and automatic carousel/dot behavior without changing its implementation.
 - [x] Only the homepage component and roadmap changed. No banner API, Supabase Edge Function, SQL, table, admin management, or other backend behavior was modified.
 - [ ] Verify configured active banners display in the intended position on the deployed homepage; when no active banners exist, the banner area should remain hidden.
+
+
+## Homepage banner — full-bleed square-corner display (2026-12-18)
+- [x] Removed left/right horizontal padding from the banner wrapper so the image reaches both screen edges.
+- [x] Removed rounded corners on desktop and mobile.
+- [x] Kept existing banner data/API, image behavior, carousel timing, dots and click destinations unchanged.
+- [x] CSS and roadmap only; no Supabase or backend changes.
+- [ ] Verify edge-to-edge banner on mobile after deployment.
