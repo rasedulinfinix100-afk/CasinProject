@@ -1545,3 +1545,18 @@ html, body, .stake-app, .stake-main { background:#202827 !important; color:#f7f9
 @media(max-height:760px) and (max-width:500px) {
   .limbo-display-area {height:210px !important;min-height:210px !important;}
 }
+
+
+/* Requested additional 20% compact zoom for the complete Limbo play card. */
+.limbo-main-area {
+  zoom: 0.8;
+  width: 125%;
+  max-width: 750px;
+  box-sizing: border-box;
+}
+@media (max-width: 500px) {
+  .limbo-main-area {
+    width: 125%;
+    max-width: 750px;
+  }
+}
