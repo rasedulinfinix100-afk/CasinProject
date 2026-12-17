@@ -213,11 +213,12 @@ export default function LimboGame() {
 
   if(isBootstrapping||bootstrapError){
     return <div className="limbo-loading-screen" role="status" aria-live="polite">
-      <div className="limbo-loading-card">
-        <div className="limbo-loading-spinner" aria-hidden="true" />
-        <strong>{bootstrapError?"Unable to load Limbo":"Loading Limbo"}</strong>
-        <span>{bootstrapError?bootstrapError:"Loading wallet balance and game data…"}</span>
-        {bootstrapError&&<button type="button" onClick={()=>setBootstrapAttempt(v=>v+1)}>Retry Loading</button>}
+      <div className={`limbo-loading-card ${bootstrapError?"has-error": "has-brand-animation"}`}>
+        {bootstrapError ? <>
+          <strong>Unable to load Limbo</strong>
+          <span>{bootstrapError}</span>
+          <button type="button" onClick={()=>setBootstrapAttempt(v=>v+1)}>Retry Loading</button>
+        </> : <img className="limbo-loading-brand-gif" src="/images/rasquora-studios-loader.gif" alt="Rasquora Studios" />}
       </div>
     </div>;
   }
