@@ -6192,3 +6192,12 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Kept the rest of the homepage, game cards, game routes and game functionality unchanged.
 - [x] No Supabase project, Edge Function, SQL, table, API, configuration or backend resource was modified or deleted; this change only stops the homepage from requesting and displaying Live Activity.
 - [ ] Verify the deployed homepage no longer displays the Live Activity section.
+
+
+## Limbo — Payout minimum validation and header balance +20% (2026-12-17)
+- [x] Keep the Payout field fully clearable, including deleting the default value; an empty value remains empty instead of being auto-filled on blur.
+- [x] Treat an empty, non-numeric, below-1.01, or above-1,000,000 payout as invalid; show the Bet button in red and disable its action until a valid value is entered.
+- [x] Accept valid manual decimal input from 1.01x through 1,000,000x; restore the normal Bet button state for valid input.
+- [x] Increase only the header balance amount font size by 20%, including the mobile sizing rule; preserve the currency badge and other header layout.
+- [x] Only Limbo frontend component/style files and this roadmap changed. No backend, Supabase, SQL, Wallet API, Universal Gaming Bridge, or other game code changed.
+- [ ] Verify on Android that the field can be emptied, invalid values turn Bet red and disable it, valid values restore Bet, and the header balance appears 20% larger without clipping.
