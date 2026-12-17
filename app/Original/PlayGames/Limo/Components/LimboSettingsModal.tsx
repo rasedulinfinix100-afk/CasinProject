@@ -1,13 +1,13 @@
 "use client";
 export default function LimboSettingsModal(p:{open:boolean;onClose:()=>void}) {
   if(!p.open) return null;
-  return <div className="limbo-settings-corner-dismiss" onClick={p.onClose}>
-    <section className="limbo-settings-corner-card" role="dialog" aria-modal="true" aria-labelledby="limbo-settings-title" onClick={e=>e.stopPropagation()}>
-      <header className="limbo-settings-corner-header">
+  return <div className="limbo-unified-modal-overlay" onClick={p.onClose}>
+    <section className="limbo-unified-modal-card" role="dialog" aria-modal="true" aria-labelledby="limbo-settings-title" onClick={e=>e.stopPropagation()}>
+      <header className="limbo-unified-modal-header">
         <h3 id="limbo-settings-title">Game Information</h3>
         <button type="button" onClick={p.onClose} aria-label="Close">×</button>
       </header>
-      <div className="limbo-settings-corner-content">
+      <div className="limbo-unified-modal-body">
         <section className="limbo-info-section">
           <h4>Free Bet</h4>
           <p className="limbo-freebet-status">No Free Bet Available Now</p>
