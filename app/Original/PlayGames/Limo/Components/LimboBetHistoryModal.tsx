@@ -2,8 +2,8 @@
 import {useEffect,useState} from "react";
 import type { LimboBet } from "./limbo.types";
 export default function LimboBetHistoryModal(p:{open:boolean;bets:LimboBet[];onClose:()=>void}) {
-  const [visibleCount,setVisibleCount]=useState(8);
-  useEffect(()=>{if(p.open)setVisibleCount(8);},[p.open]);
+  const [visibleCount,setVisibleCount]=useState(6);
+  useEffect(()=>{if(p.open)setVisibleCount(6);},[p.open]);
   if(!p.open) return null;
   const visibleBets=p.bets.slice(0,visibleCount);
   return <div className="limbo-unified-modal-overlay" onClick={p.onClose}>
@@ -21,7 +21,7 @@ export default function LimboBetHistoryModal(p:{open:boolean;bets:LimboBet[];onC
               <span className={b.profit_bdt>0?"win":"loss"}>{b.profit_bdt>0?"+":""}{b.profit_bdt.toFixed(2)}</span>
             </div>)}
           </div>
-          {visibleCount<p.bets.length&&<button type="button" className="limbo-history-load-more" onClick={()=>setVisibleCount(count=>Math.min(count+8,p.bets.length))}>Load more</button>}
+          {visibleCount<p.bets.length&&<button type="button" className="limbo-history-load-more" onClick={()=>setVisibleCount(count=>Math.min(count+6,p.bets.length))}>Load more</button>}
         </>}
       </div>
     </section>
