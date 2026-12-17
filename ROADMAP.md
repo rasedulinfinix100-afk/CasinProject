@@ -5846,7 +5846,7 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 ## Limbo Game — Original Reference Integration Plan (2026-12-17)
 
 ### Owner-approved scope and non-negotiable constraints
-- [x] Record the original owner-approved Stake-style manual single-round flow. This was the initial scope; the owner later explicitly authorized the Auto Bet frontend on 2026-12-17, as recorded in the newer Limbo Auto Bet section.
+- [x] Record the original owner-approved Stake-style manual single-round flow. Auto Bet frontend was briefly authorized and implemented on 2026-12-17, then removed at the owner's request; the manual single-round flow is restored.
 - [x] Record that the supplied legacy site's Original Limbo game files are the reference for gameplay rules and presentation.
 - [x] Preserve the original Limbo design exactly: no changes to layout, styling, visual assets, animations, or UI behavior unless the owner separately authorizes a specific design change.
 - [x] Minimize API calls and database queries. Do not add polling, repeated balance refreshes, duplicate requests, or unnecessary logs. Retain only calls required for security, authoritative game state, and correct financial settlement.
@@ -6123,11 +6123,6 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 
 
 ## Limbo — Auto Bet frontend (2026-12-17)
-- [x] Owner explicitly authorized adding Auto Bet to the existing Limbo game.
-- [x] Add a bottom-sheet Auto Bet modal with Bet Amount, Number of Bets (`∞`, `10`, `100`) and Start Auto Bet; dismiss by tapping outside, with no close button.
-- [x] Auto Bet submits each round through the existing Limbo Player API `prepare` then `play` flow; each round uses a fresh idempotency request ID, and the next round starts only after the previous round is authoritatively settled.
-- [x] Stop Auto Bet prevents any subsequent round from starting; an already accepted round is allowed to finish settlement.
-- [x] Stop automatically on a failed/insufficient-funds bet or unresolved/pending settlement; require manual reconciliation before another Auto Bet run.
-- [x] Reuse the existing active Limbo registrations in Project 1 `game_wallet_clients` and Project 2 `bridge_games`; no registration mutation was needed.
-- [x] No Supabase Edge Function, SQL/schema, wallet API, Universal Gaming Bridge, or other game function was changed. Only Limbo frontend files and this roadmap were updated.
-- [ ] Verify the GitHub Pages build and owner-driven browser tests for `∞`, 10 and 100 rounds, Stop during an active round, insufficient balance, and pending settlement recovery.
+- [x] Owner later requested removal of the Auto Bet frontend and restoration of the previous Limbo manual single-round code.
+- [x] Restored `LimboBetControls.tsx`, `LimboGame.tsx`, and `limbo.css` to their pre-Auto-Bet versions; deleted `AutoBetModal.tsx`.
+- [x] Auto Bet frontend is not present in the current Limbo UI. This rollback did not change Supabase Edge Functions, SQL, wallet APIs, or either project's database.
