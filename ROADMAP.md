@@ -6154,3 +6154,12 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Preserve cash-out sound behavior and bottom-bar sound ON/OFF and volume settings.
 - [x] Only Limbo frontend code and this roadmap changed. No Supabase, SQL, Wallet API, Universal Gaming Bridge, backend, or other game code changed.
 - [ ] Verify on the live Android browser that the sound starts precisely with the new round's `1.00x` multiplier and plays once.
+
+
+## Limbo — editable Payout input (2026-12-17)
+- [x] Owner approved fixing the Payout field so its existing value can be fully cleared and manually replaced.
+- [x] Changed the Payout control to accept decimal text input, including an empty editing state, while keeping the live target multiplier synchronized for valid values.
+- [x] On leaving the field, normalize an empty/invalid value to the minimum supported multiplier (1.01x) and clamp values to the supported range (1.01x–1,000,000x).
+- [x] Preserve the existing Amount input, quick controls, payout calculation, and game/wallet behavior.
+- [x] Only `app/Original/PlayGames/Limo/Components/LimboBetControls.tsx` and this roadmap changed; no backend, Supabase, SQL, Wallet API, Universal Gaming Bridge, or other game code changed.
+- [ ] Verify on the live Android browser that the Payout value can be fully selected/deleted and manually re-entered.
