@@ -4,15 +4,14 @@ type Props = {
   targetMultiplier: number; onTargetChange: (value: string) => void;
   chance: number; balance: number; profit: number;
   isRolling: boolean; pending: boolean; playStage: "idle"|"debiting"|"accepted"|"resolving"; onPlay: () => void;
-  autoBetRunning: boolean; onAutoBetClick: () => void; onAutoBetStop: () => void;
 };
 export default function LimboBetControls(p: Props) {
   const settling = p.pending && p.playStage === "resolving";
-  const locked = p.isRolling || p.pending || p.autoBetRunning;
+  const locked = p.isRolling || p.pending;
   const payout = Number(p.betAmount || 0) * p.targetMultiplier;
   const stage = p.isRolling || settling ? "Bet Accept" : p.pending ? "Retry Pending Round" : "Bet";
   return <section className="limbo-controls-card">
-    <button className={`limbo-bet-btn ${p.isRolling ? "rolling" : ""}`} onClick={p.onPlay} disabled={p.isRolling || settling || p.autoBetRunning} aria-busy={p.isRolling || settling} aria-label={p.isRolling ? "Bet Accept" : settling ? "Bet accepted and settling" : p.pending ? "Retry pending round" : "Place bet"}>
+    <button className={`limbo-bet-btn ${p.isRolling ? "rolling" : ""}`} onClick={p.onPlay} disabled={p.isRolling || settling} aria-busy={p.isRolling || settling} aria-label={p.isRolling ? "Bet Accept" : settling ? "Bet accepted and settling" : p.pending ? "Retry pending round" : "Place bet"}>
       <strong>{stage}</strong>
     </button>
     <div className="limbo-mode-notice"><span className="limbo-info-icon">i</span> One manual round per bet</div>
@@ -42,7 +41,7 @@ export default function LimboBetControls(p: Props) {
     </div>
     <div className="limbo-bottom-tabs">
       <button className="active" type="button">Manual</button>
-      <button type="button" className={p.autoBetRunning ? "auto-running" : ""} onClick={p.autoBetRunning ? p.onAutoBetStop : p.onAutoBetClick} disabled={locked&&!p.autoBetRunning}>{p.autoBetRunning ? "Stop Auto Bet" : "Auto"}</button>
+      <button type="button" disabled aria-disabled="true" title="Automatic betting is unavailable">Auto</button>
       <button type="button" disabled aria-disabled="true" title="Advanced betting is unavailable">Advanced <span className="limbo-new-tag">New ✦</span></button>
     </div>
   </section>;
