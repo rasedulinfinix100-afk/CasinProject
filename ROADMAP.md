@@ -6145,3 +6145,12 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Do not play the flying sound during Retry/reconciliation of an existing round.
 - [x] No backend, wallet, SQL, Supabase, Universal Gaming Bridge, or other game code changed.
 - [ ] Verify on the live Android browser that each newly accepted round plays the flying sound once and retry/result reconciliation does not replay it.
+
+## Limbo — flying sound trigger aligned to new 1.00x multiplier start (2026-12-17)
+- [x] Owner approved moving the `Limo-flying-sound.mp3` trigger away from Bet Accept/settlement status updates.
+- [x] Play the sound exactly when a newly initiated round begins its result multiplier animation from `1.00x`, after the countdown has ended and the server-confirmed result is ready to display.
+- [x] Play at most once for that new round; accepted/settled response updates cannot cause a second play.
+- [x] Retry/reconciliation of an existing round does not play the new-round sound.
+- [x] Preserve cash-out sound behavior and bottom-bar sound ON/OFF and volume settings.
+- [x] Only Limbo frontend code and this roadmap changed. No Supabase, SQL, Wallet API, Universal Gaming Bridge, backend, or other game code changed.
+- [ ] Verify on the live Android browser that the sound starts precisely with the new round's `1.00x` multiplier and plays once.
