@@ -1856,3 +1856,12 @@ html, body, .stake-app, .stake-main { background:#202827 !important; color:#f7f9
   color: #ffffff !important;
   background: transparent !important;
 }
+
+
+/* Header wallet amount card: reduce the complete card by 30% on mobile. */
+@media (max-width: 500px) {
+  .limbo-topbar-wallet {
+    transform: scale(.7);
+    transform-origin: right center;
+  }
+}
