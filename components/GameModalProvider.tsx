@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import GlobalAviatorHomePage from './GlobalAviatorHomePage';
 import { homeCrashGamesRequest } from '../lib/homeCrashGamesApi';
@@ -12,6 +12,8 @@ type Game = {
   game_route: string;
   is_enabled: boolean;
 };
+
+type OpenGameDetail = { id: string; game_name: string; game_route: string };
 
 function normalizedPath(value: string) {
   const path = value.toLowerCase().replace(/\/+$/, '');
@@ -45,7 +47,8 @@ export default function GameModalProvider({ children }: { children: React.ReactN
   const [games, setGames] = useState<Game[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [isEmbed, setIsEmbed] = useState(false);
-  const [openedFromHome, setOpenedFromHome] = useState(false);
+  const [selectedGame, setSelectedGame] = useState<OpenGameDetail | null>(null);
+  const modalHistoryEntry = useRef(false);
 
   useEffect(() => {
     const embed = new URLSearchParams(window.location.search).get('__game_modal_embed') === '1';
@@ -73,7 +76,40 @@ export default function GameModalProvider({ children }: { children: React.ReactN
     return () => { active = false; };
   }, [pathname]);
 
-  const activeGame = useMemo(() => {
+  useEffect(() => {
+    const onOpen = (event: Event) => {
+      const detail = (event as CustomEvent<OpenGameDetail>).detail;
+      if (!detail?.game_route || !detail?.game_name) return;
+      const target = routePath(detail.game_route);
+      if (!target) return;
+
+      // Add a same-URL history entry so Android/browser Back closes the modal
+      // without navigating the address bar away from the homepage.
+      window.history.pushState(
+        { ...(window.history.state ?? {}), rrgdGameModal: true },
+        '',
+        window.location.href
+      );
+      modalHistoryEntry.current = true;
+      setSelectedGame(detail);
+    };
+
+    const onPopState = () => {
+      if (modalHistoryEntry.current) {
+        modalHistoryEntry.current = false;
+        setSelectedGame(null);
+      }
+    };
+
+    window.addEventListener('rrgd-open-game-modal', onOpen as EventListener);
+    window.addEventListener('popstate', onPopState);
+    return () => {
+      window.removeEventListener('rrgd-open-game-modal', onOpen as EventListener);
+      window.removeEventListener('popstate', onPopState);
+    };
+  }, []);
+
+  const directGame = useMemo(() => {
     if (isEmbed || !loaded) return null;
     const current = normalizedPath(pathname);
     return games.find(game => {
@@ -83,57 +119,45 @@ export default function GameModalProvider({ children }: { children: React.ReactN
   }, [games, isEmbed, loaded, pathname]);
 
   useEffect(() => {
-    if (!activeGame) {
-      setOpenedFromHome(false);
-      return;
-    }
-    try {
-      const target = sessionStorage.getItem('rrgd-game-modal-target');
-      if (target && routePath(target) === normalizedPath(pathname)) {
-        setOpenedFromHome(true);
-        sessionStorage.removeItem('rrgd-game-modal-target');
-      } else {
-        setOpenedFromHome(false);
-      }
-    } catch {
-      setOpenedFromHome(false);
-    }
-  }, [activeGame, pathname]);
-
-  useEffect(() => {
-    if (!activeGame || isEmbed) return;
+    if (!selectedGame && !directGame) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') closeModal();
     };
-    const onMessage = (event: MessageEvent) => {
-      if (event.origin === window.location.origin && event.data?.type === 'rrgd-game-modal-close') closeModal();
-    };
     window.addEventListener('keydown', onKeyDown);
-    window.addEventListener('message', onMessage);
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', onKeyDown);
-      window.removeEventListener('message', onMessage);
     };
-  // closeModal uses the current route and origin state.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeGame, isEmbed, openedFromHome]);
+  }, [selectedGame, directGame]);
 
   function closeModal() {
-    if (openedFromHome) router.back();
-    else router.replace('/');
+    if (selectedGame) {
+      if (modalHistoryEntry.current) {
+        window.history.back();
+      } else {
+        setSelectedGame(null);
+      }
+      return;
+    }
+    router.replace('/');
   }
 
   if (isEmbed) return <>{children}</>;
 
+  const activeGame = selectedGame ?? directGame;
   if (activeGame) {
     return (
       <>
-        <div className="rrgd-game-modal-background" aria-hidden="true">
-          <GlobalAviatorHomePage />
-        </div>
+        {selectedGame ? (
+          <>{children}</>
+        ) : (
+          <div className="rrgd-game-modal-background" aria-hidden="true">
+            <GlobalAviatorHomePage />
+          </div>
+        )}
         <div className="rrgd-game-modal-overlay" role="presentation" onMouseDown={event => {
           if (event.target === event.currentTarget) closeModal();
         }}>
