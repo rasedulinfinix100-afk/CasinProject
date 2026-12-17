@@ -6201,3 +6201,13 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Increase only the header balance amount font size by 20%, including the mobile sizing rule; preserve the currency badge and other header layout.
 - [x] Only Limbo frontend component/style files and this roadmap changed. No backend, Supabase, SQL, Wallet API, Universal Gaming Bridge, or other game code changed.
 - [ ] Verify on Android that the field can be emptied, invalid values turn Bet red and disable it, valid values restore Bet, and the header balance appears 20% larger without clipping.
+
+
+## Limbo — Amount arrows, paginated Bet History, and footer-safe Fairness modal (2026-12-17)
+- [x] Match the Amount stepper arrow glyph size and dark button styling to the Payout arrow controls, with compact vertically stacked increase/decrease actions.
+- [x] Keep the Amount decrease action at or above the existing minimum amount of ৳1.00.
+- [x] Redesign Bet History records as a four-column grid (Nonce, Multiplier, Result, Profit).
+- [x] Show the first 8 records on each modal opening; each Load more click reveals up to 8 additional records until the currently loaded history is exhausted.
+- [x] Adjust the shared Limbo modal viewport so its bottom edge and scrollable content remain above the fixed game footer, including Provably Fair.
+- [x] Preserve existing bet records, result calculations, seed verification, backend requests, and game/wallet behavior. Only Limbo frontend components/styles and this roadmap changed; no Supabase, SQL, Wallet API, Universal Gaming Bridge, or other game code changed.
+- [ ] Verify on Android that Amount arrows match Payout sizing, Bet History reveals 8 then 8 more without clipping, and all Provably Fair content/actions remain reachable above the footer.
