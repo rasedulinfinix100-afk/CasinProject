@@ -5,6 +5,7 @@ export default function LimboTopBar({balance,onBack}:{balance:number;onBack:()=>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18 9 12l6-6"/></svg>
     </button>
     <div className="limbo-topbar-wallet">
+      <span className="limbo-topbar-currency" aria-label="Bangladeshi taka">৳</span>
       <strong>{Number(balance||0).toLocaleString("en-BD",{minimumFractionDigits:2,maximumFractionDigits:2})}</strong>
     </div>
   </header>;
