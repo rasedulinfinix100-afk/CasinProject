@@ -2042,3 +2042,144 @@ html, body, .stake-app, .stake-main { background:#202827 !important; color:#f7f9
     min-height: 58px !important;
   }
 }
+
+
+/* Keep the tools footer attached to the viewport, outside the scrolling game tree. */
+html, body { min-height:100%; }
+.stake-app { min-height:100vh; }
+.limbo-tools-bar {
+  position:fixed !important;
+  inset:auto 0 0 0 !important;
+  z-index:1200 !important;
+  width:100vw !important;
+  min-height:64px !important;
+  padding:0 12px env(safe-area-inset-bottom) !important;
+  margin:0 !important;
+  box-sizing:border-box !important;
+  display:grid !important;
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  align-items:center !important;
+  justify-items:center !important;
+  background:rgba(24,34,30,.96) !important;
+  border:0 !important;
+  border-top:1px solid rgba(255,255,255,.06) !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  transform:none !important;
+}
+.limbo-tools-bar button {
+  width:48px !important;
+  height:48px !important;
+}
+@media(max-width:500px) {
+  .limbo-tools-bar { min-height:60px !important; }
+  .limbo-game-container { padding-bottom:calc(78px + env(safe-area-inset-bottom)) !important; }
+}
+
+/* Small corner popover opened from the settings gear. */
+.limbo-settings-corner-dismiss {
+  position:fixed !important;
+  inset:0 !important;
+  z-index:1300 !important;
+  background:transparent !important;
+}
+.limbo-settings-corner-card {
+  position:fixed !important;
+  right:12px !important;
+  bottom:calc(76px + env(safe-area-inset-bottom)) !important;
+  width:min(360px,calc(100vw - 24px)) !important;
+  max-height:min(72svh,620px) !important;
+  display:flex !important;
+  flex-direction:column !important;
+  overflow:hidden !important;
+  border:1px solid #4b5854 !important;
+  border-radius:16px !important;
+  background:#26312e !important;
+  color:#fff !important;
+  box-shadow:0 12px 40px rgba(0,0,0,.48) !important;
+  animation:limbo-settings-pop .18s ease-out both;
+}
+.limbo-settings-corner-header {
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:12px 14px;
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+.limbo-settings-corner-header h3 {
+  margin:0;
+  color:#fff;
+  font-size:16px;
+  font-weight:800;
+}
+.limbo-settings-corner-header button {
+  width:30px;
+  height:30px;
+  border:0;
+  border-radius:50%;
+  background:#374440;
+  color:#fff;
+  font-size:22px;
+  line-height:1;
+}
+.limbo-settings-corner-content {
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:12px;
+}
+.limbo-info-section {
+  margin:0 0 12px;
+  padding:11px 12px;
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:11px;
+  background:#202a27;
+}
+.limbo-info-section h4 {
+  margin:0 0 9px;
+  color:#fff;
+  font-size:14px;
+  font-weight:800;
+}
+.limbo-info-section p {
+  margin:0 0 9px;
+  color:#c5ceca;
+  font-size:12px;
+  line-height:1.5;
+}
+.limbo-info-section p:last-child { margin-bottom:0; }
+.limbo-freebet-status {
+  color:#FF304D !important;
+  font-weight:700;
+}
+.limbo-limit-line {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:5px 0;
+  color:#bac5c0;
+  font-size:12px;
+  border-top:1px solid rgba(255,255,255,.06);
+}
+.limbo-limit-line:first-of-type { border-top:0; }
+.limbo-limit-line strong {
+  color:#fff;
+  font-size:12px;
+  font-variant-numeric:tabular-nums;
+}
+.limbo-rules-article p strong { color:#fff; }
+.limbo-rules-note {
+  padding-top:8px;
+  border-top:1px solid rgba(255,255,255,.08);
+  color:#FF8797 !important;
+}
+@keyframes limbo-settings-pop {
+  from { opacity:0; transform:translate(10px,10px) scale(.97); }
+  to { opacity:1; transform:translate(0,0) scale(1); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .limbo-settings-corner-card { animation:none; }
+}
