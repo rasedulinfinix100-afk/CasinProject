@@ -1865,3 +1865,49 @@ html, body, .stake-app, .stake-main { background:#202827 !important; color:#f7f9
     transform-origin: right center;
   }
 }
+
+
+/* Header refinement: slimmer bar and a compact card-style back control. */
+@media (max-width: 500px) {
+  .limbo-topbar {
+    min-height: 52px !important;
+    height: 52px !important;
+    padding: 4px 12px !important;
+    gap: 8px !important;
+  }
+  .limbo-topbar-back {
+    flex: 0 0 34px !important;
+    width: 34px !important;
+    height: 34px !important;
+    border: 1px solid #46514f !important;
+    border-radius: 10px !important;
+    background: #252d2c !important;
+    color: #ffffff !important;
+  }
+  .limbo-topbar-back svg {
+    width: 21px !important;
+    height: 21px !important;
+  }
+  .limbo-topbar-wallet {
+    gap: 5px !important;
+    min-height: 40px !important;
+    padding: 3px 4px 3px 6px !important;
+  }
+  .limbo-topbar-currency {
+    width: 28px !important;
+    height: 28px !important;
+    flex-basis: 28px !important;
+    font-size: 18px !important;
+  }
+  .limbo-topbar-wallet strong {
+    font-size: clamp(12px, 3.2vw, 15px) !important;
+  }
+  .limbo-topbar-add {
+    width: 34px !important;
+    height: 34px !important;
+    flex-basis: 34px !important;
+    font-size: 24px !important;
+    border-radius: 9px !important;
+  }
+  .limbo-topbar-chevron { display: none !important; }
+}
