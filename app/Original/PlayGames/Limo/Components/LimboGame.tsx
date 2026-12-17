@@ -39,6 +39,7 @@ export default function LimboGame() {
   const [bootstrapAttempt,setBootstrapAttempt]=useState(0);
   const [optimisticBalance,setOptimisticBalance]=useState<number|null>(null);
   const resolvingRequestRef=useRef<string|null>(null);
+  const multiplierFrameRef=useRef<number|null>(null);
   const displayedBalance=optimisticBalance??balance;
 
   useEffect(()=>{
@@ -51,6 +52,24 @@ export default function LimboGame() {
   const fairnessBet=bets.find(b=>["pending_debit","accepted","settlement_pending"].includes(b.status))??latestBet;
   const settledBets=useMemo(()=>bets.filter(b=>b.status==="settled"),[bets]);
   const profit=Number((Number(betAmount)*targetMultiplier-Number(betAmount)).toFixed(2));
+
+  const animateResultMultiplier=(target:number)=>{
+    if(multiplierFrameRef.current!==null)cancelAnimationFrame(multiplierFrameRef.current);
+    const finalValue=Math.max(1,Number.isFinite(target)?target:1);
+    if(finalValue<=1){setDisplayMultiplier(finalValue);return;}
+    const startedAt=performance.now();
+    const duration=Math.min(1900,850+Math.log10(finalValue)*220);
+    const tick=(now:number)=>{
+      const progress=Math.min(1,(now-startedAt)/duration);
+      const accelerated=(Math.pow(2,5*progress)-1)/31;
+      setDisplayMultiplier(1+(finalValue-1)*accelerated);
+      if(progress<1)multiplierFrameRef.current=requestAnimationFrame(tick);
+      else{multiplierFrameRef.current=null;setDisplayMultiplier(finalValue);}
+    };
+    multiplierFrameRef.current=requestAnimationFrame(tick);
+  };
+
+  useEffect(()=>()=>{if(multiplierFrameRef.current!==null)cancelAnimationFrame(multiplierFrameRef.current);},[]);
 
   useEffect(()=>{
     let active=true;
@@ -91,7 +110,7 @@ export default function LimboGame() {
       setBets(current=>[bet,...current.filter(b=>b.id!==bet.id)].slice(0,50));
       setCommitmentHash(bet.server_seed_hash??null);
       if(bet.status==="settled"){
-        setDisplayMultiplier(Number(bet.result_multiplier??1));setPendingRequestId(null);setErrorMsg("");
+        animateResultMultiplier(Number(bet.result_multiplier??1));setPendingRequestId(null);setErrorMsg("");
       }else if(bet.status==="failed"){
         setDisplayMultiplier(1);setPendingRequestId(null);setCommitmentHash(null);setOptimisticBalance(null);
         setErrorMsg("Bet was not accepted. Check your balance and try again.");
@@ -167,8 +186,20 @@ export default function LimboGame() {
         <div className="limbo-main-area">
           <LimboErrorBanner message={errorMsg}/>
           <section className="limbo-display-area" aria-label="Limbo game result">
-            <div className={`limbo-result-caption ${isRolling?"is-processing":pendingRequestId?"needs-retry":""}`} role="status" aria-live="polite">{isRolling?(countdownRemaining>0?`Result countdown: ${countdownRemaining}s · Processing securely…`:"Finalizing result…"):pendingRequestId&&playStage==="resolving"?"Bet accepted — finalizing round…":pendingRequestId?"Previous round needs confirmation — tap Retry":"Game result will be displayed"}</div>
-            <div className={`limbo-multiplier-text ${isRolling?"rolling":latestBet?.is_win===true?"win":latestBet?.is_win===false?"lose":""}`}>{displayMultiplier.toFixed(2)}x</div>
+            <div className="limbo-recent-results" aria-label="Recent results">
+              {settledBets.slice(0,6).map(bet=><span key={bet.id} className={`limbo-recent-result ${bet.is_win?"win":"lose"}`}>{Number(bet.result_multiplier??0).toFixed(2)}x</span>)}
+            </div>
+            {isRolling?(
+              <div className="limbo-countdown-panel" role="status" aria-live="polite">
+                <div className="limbo-countdown-value">{countdownRemaining>0?`${countdownRemaining}s`:"…"}</div>
+                <div className="limbo-countdown-track" aria-label={`Countdown ${countdownRemaining} seconds remaining`}>
+                  <div className="limbo-countdown-fill" style={{width:`${((7-countdownRemaining)/7)*100}%`}}/>
+                </div>
+                {countdownRemaining===0&&<span className="limbo-finalizing-label">Finalizing result…</span>}
+              </div>
+            ):(
+              <div className={`limbo-multiplier-text ${latestBet?.is_win===true?"win":latestBet?.is_win===false?"lose":""}`}>{displayMultiplier.toFixed(2)}x</div>
+            )}
           </section>
           <LimboBetControls betAmount={betAmount} setBetAmount={setBetAmount} targetMultiplier={targetMultiplier}
             onTargetChange={handleTargetChange} chance={chance} balance={displayedBalance} profit={profit}
