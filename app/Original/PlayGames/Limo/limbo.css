@@ -1792,3 +1792,18 @@ html, body, .stake-app, .stake-main { background:#202827 !important; color:#f7f9
   background: #27d982 !important;
   border-color: #27d982 !important;
 }
+
+
+/* Owner request: winning multiplier and winning history use coral-red;
+   crash/loss multiplier remains white. */
+.limbo-display-area > .limbo-multiplier-text.win {
+  color: #FF304D !important;
+}
+.limbo-display-area > .limbo-multiplier-text.lose {
+  color: #ffffff !important;
+}
+.limbo-recent-result.win {
+  color: #ffffff !important;
+  background: #FF304D !important;
+  border-color: #FF304D !important;
+}
