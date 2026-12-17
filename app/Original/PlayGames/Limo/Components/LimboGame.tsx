@@ -74,6 +74,7 @@ export default function LimboGame() {
   };
 
   useEffect(()=>()=>{if(multiplierFrameRef.current!==null)cancelAnimationFrame(multiplierFrameRef.current);},[]);
+  useEffect(()=>()=>{autoBetRunRef.current=false;},[]);
 
   useEffect(()=>{
     let active=true;
