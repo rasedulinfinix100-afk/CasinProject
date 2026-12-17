@@ -6176,3 +6176,11 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [ ] Run a production Next.js build and verify GitHub Pages/static-export output.
 - [ ] Verify on the deployed site: click an admin-managed game card, direct-open its URL, browser Back, modal close, Limbo in-game Back, mobile viewport, and a second admin-managed game route.
 - [ ] This feature requires each configured same-origin game_route to correspond to a route included in the static export. External-origin game URLs are not intercepted by this same-origin modal router.
+
+
+## Dynamic Game Modal — remove visible close icon (2026-12-17)
+- [x] Removed the top-right X close button from the shared game modal as requested.
+- [x] Kept modal dismissal through Android/browser Back, Escape key and backdrop click.
+- [x] Changed only the shared frontend modal component and its stylesheet plus this roadmap note.
+- [x] No Supabase project, Edge Function, SQL, API, table, configuration, wallet logic or game logic was changed.
+- [ ] Verify the deployed mobile modal has no visible X icon and browser Back still closes it.
