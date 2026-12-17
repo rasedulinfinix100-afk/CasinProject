@@ -1911,3 +1911,30 @@ html, body, .stake-app, .stake-main { background:#202827 !important; color:#f7f9
   }
   .limbo-topbar-chevron { display: none !important; }
 }
+
+
+/* Recent results: each newly settled chip enters from the right, then older
+   chips shift left. Keep the row clipped inside the game display. */
+.limbo-recent-results {
+  display: flex !important;
+  flex-direction: row-reverse !important;
+  justify-content: flex-start !important;
+  overflow: hidden !important;
+  direction: ltr !important;
+}
+.limbo-recent-result {
+  animation: limbo-result-enter-right 280ms ease-out both;
+}
+@keyframes limbo-result-enter-right {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .limbo-recent-result { animation: none !important; }
+}
