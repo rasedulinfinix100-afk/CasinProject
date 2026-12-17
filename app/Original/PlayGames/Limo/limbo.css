@@ -2955,20 +2955,23 @@ body > .limbo-history-portal-overlay .limbo-history-load-more-wrap {
 
 /* Rasquora Studios branded bootstrap artwork; loading lifecycle remains unchanged. */
 .limbo-loading-card.has-brand-animation {
-  width:min(280px,100%) !important;
-  min-height:220px !important;
+  width:100% !important;
+  min-height:0 !important;
   justify-content:center !important;
   gap:0 !important;
-  padding:20px !important;
-  background:#f6ebed !important;
-  border-color:#e7dadd !important;
+  padding:0 !important;
+  background:transparent !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
 }
 .limbo-loading-brand-gif {
   display:block !important;
-  width:min(220px,100%) !important;
+  width:min(280px,78vw) !important;
   height:auto !important;
-  aspect-ratio:1/1 !important;
+  aspect-ratio:auto !important;
   object-fit:contain !important;
+  background:transparent !important;
   border:0 !important;
   border-radius:0 !important;
   margin:0 auto !important;
