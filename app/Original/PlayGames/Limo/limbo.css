@@ -2258,3 +2258,106 @@ body > .limbo-tools-bar button {
     height:calc(58px + env(safe-area-inset-bottom)) !important;
   }
 }
+
+
+/* Shared modal design: identical card dimensions, centered position and
+   right-side entrance for Game Information, Bet History and Provably Fair. */
+.limbo-unified-modal-overlay {
+  position:fixed !important;
+  inset:0 !important;
+  z-index:2147483001 !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  padding:16px !important;
+  box-sizing:border-box !important;
+  background:rgba(8,13,12,.82) !important;
+  backdrop-filter:blur(5px) !important;
+  -webkit-backdrop-filter:blur(5px) !important;
+  animation:limbo-unified-overlay-in .18s ease-out both !important;
+}
+.limbo-unified-modal-card {
+  position:relative !important;
+  display:flex !important;
+  flex-direction:column !important;
+  width:min(400px,calc(100vw - 32px)) !important;
+  height:min(620px,84dvh) !important;
+  max-height:84dvh !important;
+  min-height:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+  overflow:hidden !important;
+  box-sizing:border-box !important;
+  background:#26312e !important;
+  color:#fff !important;
+  border:1px solid #46534f !important;
+  border-radius:16px !important;
+  box-shadow:0 14px 42px rgba(0,0,0,.48) !important;
+  animation:limbo-unified-modal-from-right .28s cubic-bezier(.2,.75,.25,1) both !important;
+}
+.limbo-unified-modal-header {
+  flex:0 0 58px !important;
+  min-height:58px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:12px !important;
+  padding:0 16px !important;
+  box-sizing:border-box !important;
+  background:#26312e !important;
+  border-bottom:1px solid rgba(255,255,255,.1) !important;
+}
+.limbo-unified-modal-header h3 {
+  margin:0 !important;
+  color:#fff !important;
+  font-size:17px !important;
+  line-height:1.2 !important;
+  font-weight:800 !important;
+}
+.limbo-unified-modal-header button {
+  flex:0 0 34px !important;
+  width:34px !important;
+  height:34px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:50% !important;
+  background:#374440 !important;
+  color:#fff !important;
+  font-size:24px !important;
+  line-height:1 !important;
+  cursor:pointer !important;
+}
+.limbo-unified-modal-body {
+  flex:1 1 auto !important;
+  min-height:0 !important;
+  width:100% !important;
+  box-sizing:border-box !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  overscroll-behavior:contain !important;
+  -webkit-overflow-scrolling:touch !important;
+  padding:16px !important;
+  background:#26312e !important;
+}
+@keyframes limbo-unified-overlay-in {
+  from { opacity:0; }
+  to { opacity:1; }
+}
+@keyframes limbo-unified-modal-from-right {
+  from { opacity:0; transform:translateX(52px); }
+  to { opacity:1; transform:translateX(0); }
+}
+@media(max-width:500px) {
+  .limbo-unified-modal-card {
+    width:calc(100vw - 32px) !important;
+    height:min(620px,84dvh) !important;
+    max-height:84dvh !important;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .limbo-unified-modal-overlay,
+  .limbo-unified-modal-card { animation:none !important; }
+}
