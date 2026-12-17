@@ -1744,3 +1744,51 @@ html, body, .stake-app, .stake-main { background:#202827 !important; color:#f7f9
     padding: 6px 2px !important;
   }
 }
+
+
+/* Limbo accent refresh: replace interface greens with the requested coral-red.
+   Preserve green multiplier-win text and green winning result-history chips. */
+.limbo-game-container {
+  --limbo-accent: #FF304D;
+}
+.limbo-bet-btn,
+.limbo-bet-btn:hover,
+.limbo-loading-card button {
+  background: #FF304D !important;
+  color: #ffffff !important;
+}
+.limbo-info-dot,
+.limbo-topbar-add {
+  color: #ffffff !important;
+}
+.limbo-topbar-add,
+.limbo-topbar-currency,
+.limbo-currency-badge,
+.limbo-bottom-tabs button.active:after {
+  background: #FF304D !important;
+}
+.limbo-info-dot { color: #FF304D !important; }
+.limbo-result-caption.is-processing::after {
+  background: #FF304D !important;
+  box-shadow: 0 0 0 0 rgba(255,48,77,.55) !important;
+}
+.limbo-countdown-fill {
+  background: linear-gradient(90deg,#d91f3c,#FF304D,#ff8da0) !important;
+  box-shadow: 0 0 12px rgba(255,48,77,.42) !important;
+}
+.limbo-loading-spinner {
+  border-color: rgba(255,48,77,.18) !important;
+  border-top-color: #FF304D !important;
+  border-right-color: #FF304D !important;
+}
+@keyframes limbo-processing-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255,48,77,.55); }
+  100% { box-shadow: 0 0 0 8px rgba(255,48,77,0); }
+}
+/* Explicit exclusions: preserve green multiplier wins and green winning history chips. */
+.limbo-display-area > .limbo-multiplier-text.win,
+.limbo-recent-result.win {
+  color: #071b12 !important;
+  background: #27d982 !important;
+  border-color: #27d982 !important;
+}
