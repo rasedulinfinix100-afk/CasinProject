@@ -2,10 +2,10 @@
 import type { LimboBet } from "./limbo.types";
 export default function LimboBetHistoryModal(p:{open:boolean;bets:LimboBet[];onClose:()=>void}) {
   if(!p.open) return null;
-  return <div className="limbo-modal-overlay" onClick={p.onClose}>
-    <div className="limbo-modal-content" onClick={e=>e.stopPropagation()}>
-      <div className="limbo-modal-header"><h3>Bet History</h3><button onClick={p.onClose}>✕</button></div>
-      <div className="limbo-modal-body" style={{maxHeight:400,overflowY:"auto"}}>
+  return <div className="limbo-unified-modal-overlay" onClick={p.onClose}>
+    <section className="limbo-unified-modal-card" role="dialog" aria-modal="true" aria-labelledby="limbo-history-title" onClick={e=>e.stopPropagation()}>
+      <header className="limbo-unified-modal-header"><h3 id="limbo-history-title">Bet History</h3><button type="button" onClick={p.onClose} aria-label="Close">×</button></header>
+      <div className="limbo-unified-modal-body">
         {!p.bets.length ? <p style={{textAlign:"center",color:"#aaa"}}>No bets placed yet.</p> :
         <table style={{width:"100%",borderCollapse:"collapse",fontSize:12,color:"#fff"}}>
           <thead><tr style={{borderBottom:"1px solid #23332b",textAlign:"left"}}>
@@ -20,6 +20,6 @@ export default function LimboBetHistoryModal(p:{open:boolean;bets:LimboBet[];onC
           </tr>)}</tbody>
         </table>}
       </div>
-    </div>
+    </section>
   </div>;
 }
