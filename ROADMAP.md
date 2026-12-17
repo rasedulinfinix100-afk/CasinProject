@@ -6126,3 +6126,15 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Owner later requested removal of the Auto Bet frontend and restoration of the previous Limbo manual single-round code.
 - [x] Restored `LimboBetControls.tsx`, `LimboGame.tsx`, and `limbo.css` to their pre-Auto-Bet versions; deleted `AutoBetModal.tsx`.
 - [x] Auto Bet frontend is not present in the current Limbo UI. This rollback did not change Supabase Edge Functions, SQL, wallet APIs, or either project's database.
+
+
+## Limbo — Round audio cues and bottom-bar sound controls (2026-12-17)
+- [x] Verified both supplied audio assets exist at `public/audio/aviator/Limbo/Limbo-cash-out-sound.mp3` and `public/audio/aviator/Limbo/Limo-flying-sound.mp3`; preserve the exact existing filenames and paths.
+- [x] Play `Limo-flying-sound.mp3` once per unique round request when the server first confirms the round as accepted or settled; deduplicate by client request ID so accepted-to-settled processing cannot replay it.
+- [x] Play `Limbo-cash-out-sound.mp3` only for an authoritative settled winning bet (`is_win === true`); never play it for a loss, and deduplicate by bet ID.
+- [x] Extend the bottom music control to open a compact Sound Settings popover with master ON/OFF and 0–100% volume. Persist the user's sound preference and volume locally in the browser.
+- [x] Keep the pre-existing round-start sound asset and trigger in place; its playback remains governed by the master switch and volume control.
+- [x] Scope changes to Limbo frontend components/styles and this roadmap only. No Supabase Edge Functions, SQL/schema, Project 1, wallet API, Universal Gaming Bridge, or other game code changed.
+- [ ] Verify both MP3s play in a real Android browser: one flying sound per newly accepted round; cash-out sound only on a server-confirmed win; no cash-out sound on loss.
+- [ ] Verify bottom music popover opens/closes, volume changes audibly, ON/OFF mutes/unmutes all Limbo game sounds, and settings persist after refresh.
+- [ ] Verify GitHub Actions production build and Pages deployment; do not claim live verification until the workflow succeeds.
