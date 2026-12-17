@@ -2761,3 +2761,64 @@ body > .limbo-tools-bar .limbo-audio-panel-toggle button.is-on {
   overscroll-behavior:contain !important;
   -webkit-overflow-scrolling:touch !important;
 }
+
+
+/* Final arrow containment: draw compact CSS chevrons instead of font glyphs,
+   which can exceed their line box on Android Chrome. */
+.limbo-stake-input .limbo-amount-arrows {
+  flex:0 0 36px !important;
+  width:36px !important;
+  min-width:36px !important;
+  max-width:36px !important;
+  height:36px !important;
+  min-height:36px !important;
+  max-height:36px !important;
+  padding:0 !important;
+  box-sizing:border-box !important;
+  overflow:hidden !important;
+  contain:layout paint !important;
+  clip-path:inset(0 round 10px) !important;
+}
+.limbo-stake-input .limbo-amount-arrows button {
+  position:relative !important;
+  display:flex !important;
+  flex:0 0 18px !important;
+  width:36px !important;
+  min-width:36px !important;
+  max-width:36px !important;
+  height:18px !important;
+  min-height:18px !important;
+  max-height:18px !important;
+  padding:0 !important;
+  margin:0 !important;
+  box-sizing:border-box !important;
+  overflow:hidden !important;
+  align-items:center !important;
+  justify-content:center !important;
+  font-size:0 !important;
+  line-height:0 !important;
+  text-indent:-9999px !important;
+  white-space:nowrap !important;
+  clip-path:inset(0) !important;
+}
+.limbo-stake-input .limbo-amount-arrows button::before {
+  content:"" !important;
+  display:block !important;
+  flex:0 0 8px !important;
+  width:8px !important;
+  height:8px !important;
+  box-sizing:border-box !important;
+  border-color:#fff !important;
+  border-style:solid !important;
+  border-width:0 !important;
+}
+.limbo-stake-input .limbo-amount-arrows button:first-child::before {
+  border-top-width:2px !important;
+  border-left-width:2px !important;
+  transform:translateY(2px) rotate(45deg) !important;
+}
+.limbo-stake-input .limbo-amount-arrows button:last-child::before {
+  border-right-width:2px !important;
+  border-bottom-width:2px !important;
+  transform:translateY(-2px) rotate(45deg) !important;
+}
