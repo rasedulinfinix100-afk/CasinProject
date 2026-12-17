@@ -55,6 +55,13 @@ export default function GameModalProvider({ children }: { children: React.ReactN
       return () => document.body.classList.remove('rrgd-game-modal-embed');
     }
 
+    if (normalizedPath(pathname) === '/') {
+      setGames([]);
+      setLoaded(true);
+      return;
+    }
+
+    setLoaded(false);
     let active = true;
     homeCrashGamesRequest({ action: 'public_list' }).then(({ data }) => {
       if (!active) return;
@@ -64,7 +71,7 @@ export default function GameModalProvider({ children }: { children: React.ReactN
       if (active) setLoaded(true);
     });
     return () => { active = false; };
-  }, []);
+  }, [pathname]);
 
   const activeGame = useMemo(() => {
     if (isEmbed || !loaded) return null;
