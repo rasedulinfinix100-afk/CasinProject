@@ -8,8 +8,12 @@ export default function LimboGameBottomBar(p: {
   onFairnessClick:()=>void;
   onMusicClick:()=>void;
   soundEnabled:boolean;
+  soundVolume:number;
+  onVolumeChange:(volume:number)=>void;
+  onToggleSound:()=>void;
 }) {
   const [portalTarget,setPortalTarget]=useState<HTMLElement|null>(null);
+  const [audioPanelOpen,setAudioPanelOpen]=useState(false);
   useEffect(()=>{setPortalTarget(document.body);},[]);
   if(!portalTarget) return null;
   return createPortal(
@@ -23,9 +27,29 @@ export default function LimboGameBottomBar(p: {
       <button type="button" onClick={p.onFairnessClick} aria-label="Fairness" title="Fairness">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12c2.4-7 4.7-7 7.1 0s4.7 7 7.1 0 4.7-7 6.8 0"/></svg>
       </button>
-      <button type="button" onClick={p.onMusicClick} aria-label={p.soundEnabled?"Mute game music":"Enable game music"} title={p.soundEnabled?"Mute":"Enable sound"} aria-pressed={p.soundEnabled}>
+      <button type="button" onClick={()=>setAudioPanelOpen(value=>!value)} aria-label="Sound settings" title="Sound settings" aria-expanded={audioPanelOpen}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
       </button>
+      {audioPanelOpen&&<>
+        <button type="button" className="limbo-audio-panel-dismiss" aria-label="Close sound settings" onClick={()=>setAudioPanelOpen(false)}/>
+        <section className="limbo-audio-panel" aria-label="Sound settings">
+          <div className="limbo-audio-panel-heading">
+            <strong>Sound Settings</strong>
+            <button type="button" className="limbo-audio-panel-close" onClick={()=>setAudioPanelOpen(false)} aria-label="Close">×</button>
+          </div>
+          <div className="limbo-audio-panel-toggle">
+            <span>Game Sound</span>
+            <button type="button" className={p.soundEnabled?"is-on":""} onClick={p.onToggleSound} aria-pressed={p.soundEnabled}>
+              {p.soundEnabled?"ON":"OFF"}
+            </button>
+          </div>
+          <label className="limbo-audio-volume">
+            <span><span>Volume</span><strong>{p.soundVolume}%</strong></span>
+            <input type="range" min="0" max="100" step="1" value={p.soundVolume}
+              onChange={event=>p.onVolumeChange(Number(event.target.value))} disabled={!p.soundEnabled}/>
+          </label>
+        </section>
+      </>}
     </nav>,
     portalTarget
   );
