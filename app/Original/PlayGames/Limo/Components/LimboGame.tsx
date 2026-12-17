@@ -205,15 +205,13 @@ export default function LimboGame() {
           <LimboBetControls betAmount={betAmount} setBetAmount={setBetAmount} targetMultiplier={targetMultiplier}
             onTargetChange={handleTargetChange} chance={chance} balance={displayedBalance} profit={profit}
             isRolling={isRolling} pending={Boolean(pendingRequestId)} playStage={playStage} onPlay={handlePlay}/>
-          <LimboGameBottomBar onSettingsClick={()=>setIsSettingsOpen(true)}
-            onFairnessClick={()=>setIsFairnessOpen(true)} onHistoryClick={()=>setIsBetHistoryOpen(true)}
-            onMusicClick={()=>setSoundEnabled(value=>!value)} soundEnabled={soundEnabled}/>
         </div>
       </div>
     </main>
-    <LimboSettingsModal open={isSettingsOpen} instantBet={instantBet} soundEnabled={soundEnabled}
-      setInstantBet={setInstantBet} setSoundEnabled={setSoundEnabled} onClose={()=>setIsSettingsOpen(false)}
-      onHistory={()=>{setIsSettingsOpen(false);setIsBetHistoryOpen(true);}}/>
+    <LimboGameBottomBar onSettingsClick={()=>setIsSettingsOpen(true)}
+      onFairnessClick={()=>setIsFairnessOpen(true)} onHistoryClick={()=>setIsBetHistoryOpen(true)}
+      onMusicClick={()=>setSoundEnabled(value=>!value)} soundEnabled={soundEnabled}/>
+    <LimboSettingsModal open={isSettingsOpen} onClose={()=>setIsSettingsOpen(false)}/>
     <LimboBetHistoryModal open={isBetHistoryOpen} bets={bets} onClose={()=>setIsBetHistoryOpen(false)}/>
     <LimboStatsModal open={isGraphOpen} bets={bets} onClose={()=>setIsGraphOpen(false)}/>
     <LimboFairnessModal open={isFairnessOpen} bet={fairnessBet} clientSeed={clientSeed}
