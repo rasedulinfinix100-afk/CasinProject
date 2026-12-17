@@ -1547,19 +1547,71 @@ html, body, .stake-app, .stake-main { background:#202827 !important; color:#f7f9
 }
 
 
-/* Limbo mobile fit correction: 85% card zoom with viewport-width compensation. */
+/* Limbo mobile viewport fit: visual 85% scale with exact width compensation. */
 .limbo-main-area {
-  zoom: 0.85;
+  zoom: 1;
+  transform: scale(0.85);
+  transform-origin: top center;
   width: 117.64705882%;
-  max-width: 705.882353px;
+  max-width: none;
   box-sizing: border-box;
+  min-width: 0;
   margin-left: auto;
   margin-right: auto;
+}
+.limbo-controls-card,
+.limbo-control-group,
+.limbo-amount-input-wrap,
+.limbo-bottom-tabs {
   min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.limbo-amount-input-wrap input {
+  min-width: 0;
+  flex: 1 1 0;
+}
+.limbo-quick-btns {
+  flex: 0 1 auto;
+  min-width: 0;
+  gap: 3px;
+}
+.limbo-quick-btns button {
+  flex: 0 1 34px;
+  width: 34px;
+  min-width: 28px;
+}
+.limbo-target-arrows {
+  flex: 0 0 auto;
+  gap: 3px;
+}
+.limbo-target-arrows button {
+  width: 34px;
+  min-width: 30px;
+}
+.limbo-label-row {
+  min-width: 0;
+  gap: 8px;
+}
+.limbo-chance-label {
+  min-width: 0;
+  white-space: nowrap;
+}
+.limbo-bottom-tabs button {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 @media (max-width: 500px) {
   .limbo-main-area {
     width: 117.64705882%;
-    max-width: 705.882353px;
+    max-width: none;
+  }
+  .limbo-quick-btns button {
+    flex-basis: 32px;
+    width: 32px;
+  }
+  .limbo-target-arrows button {
+    width: 32px;
   }
 }
