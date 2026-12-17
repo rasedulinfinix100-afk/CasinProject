@@ -34,7 +34,11 @@ export default function LimboGame() {
   const [isFairnessOpen,setIsFairnessOpen]=useState(false);
   const [isBetHistoryOpen,setIsBetHistoryOpen]=useState(false);
   const [isBootstrapping,setIsBootstrapping]=useState(true);
+  const [bootstrapError,setBootstrapError]=useState("");
+  const [bootstrapAttempt,setBootstrapAttempt]=useState(0);
+  const [optimisticBalance,setOptimisticBalance]=useState<number|null>(null);
   const resolvingRequestRef=useRef<string|null>(null);
+  const displayedBalance=optimisticBalance??balance;
 
   const latestBet=bets.find(b=>b.status==="settled")??null;
   const fairnessBet=bets.find(b=>["pending_debit","accepted","settlement_pending"].includes(b.status))??latestBet;
@@ -43,9 +47,10 @@ export default function LimboGame() {
 
   useEffect(()=>{
     let active=true;
+    setIsBootstrapping(true);setBootstrapError("");
     callLimboApi({action:"bootstrap"}).then(data=>{
       if(!active)return;
-      setBalance(Number(data.balance??0));
+      setBalance(Number(data.balance??0));setOptimisticBalance(null);
       setBets(data.bets??[]);
       const pending=(data.bets??[]).find(b=>["pending_debit","accepted","settlement_pending"].includes(b.status));
       if(pending){setPendingRequestId(pending.client_request_id);setCommitmentHash(pending.server_seed_hash??null);}
@@ -53,10 +58,10 @@ export default function LimboGame() {
     }).catch((error:any)=>{
       if(!active)return;
       if(error?.status===401||error?.message==="SIGN_IN_REQUIRED")router.replace("/User/Account/login/");
-      else setErrorMsg(error?.message??"Unable to load Limbo data.");
+      else {setBootstrapError(error?.message??"Unable to load Limbo data.");setErrorMsg("");}
     }).finally(()=>{if(active)setIsBootstrapping(false);});
     return ()=>{active=false;};
-  },[router]);
+  },[router,bootstrapAttempt]);
 
 
   const handleTargetChange=(value:string)=>{
@@ -72,6 +77,7 @@ export default function LimboGame() {
     const payload={client_request_id:requestId,stake_bdt:amount,target_multiplier:targetMultiplier,client_seed:clientSeed};
     const retrying=Boolean(pendingRequestId);
     let backgroundResolutionStarted=false;
+    if(!retrying)setOptimisticBalance(Math.max(0,Number((balance-amount).toFixed(2))));
     setIsRolling(true);setPlayStage(retrying?"resolving":"debiting");setErrorMsg("");setDisplayMultiplier(1);
     if(soundEnabled){try{const audio=new Audio("https://assets.mixkit.co/active_storage/sfx/2358/2358-preview.mp3");audio.volume=.5;void audio.play().catch(()=>{});}catch{}}
     const applyBet=(bet:LimboBet)=>{
@@ -85,21 +91,21 @@ export default function LimboGame() {
       }else setPendingRequestId(requestId);
     };
     try{
-      // First request returns after the wallet debit is authoritatively accepted.
+      // Start the visual round immediately; the server remains authoritative for debit and result.
       const response=await callLimboApi({action:retrying?"play":"prepare",...payload});
       if(response.bet){
         applyBet(response.bet);
-        if(response.balance!=null)setBalance(Number(response.balance));
+        if(response.balance!=null){setBalance(Number(response.balance));setOptimisticBalance(null);}
         if(response.bet.status==="accepted"&&!retrying){
           setPendingRequestId(requestId);setPlayStage("resolving");
           setErrorMsg("Bet accepted. Finalizing the round result…");
-          setIsRolling(false);resolvingRequestRef.current=requestId;backgroundResolutionStarted=true;
+          resolvingRequestRef.current=requestId;backgroundResolutionStarted=true;
           void (async()=>{
             try{
               const settled=await callLimboApi({action:"play",...payload});
               if(settled.bet){
                 applyBet(settled.bet);
-                if(settled.balance!=null)setBalance(Number(settled.balance));
+                if(settled.balance!=null){setBalance(Number(settled.balance));setOptimisticBalance(null);}
                 if(settled.bet.status!=="settled"&&settled.bet.status!=="failed")
                   setErrorMsg("Round result is pending confirmation. Tap Retry to reconcile safely.");
               }else{
@@ -128,14 +134,29 @@ export default function LimboGame() {
           setPendingRequestId(details.bet.client_request_id);
       }
       if(error?.status===401)router.replace("/User/Account/login/");
-      else{setErrorMsg(error?.message??"Bet request failed.");if(error?.status===202||details?.pending)setPendingRequestId(requestId);}
+      else{
+        setErrorMsg(error?.message??"Bet request failed.");
+        if(error?.status===202||details?.pending||!error?.status){setPendingRequestId(requestId);}
+        else setOptimisticBalance(null);
+      }
     }finally{if(!backgroundResolutionStarted){setIsRolling(false);setPlayStage("idle");}}
   };
+
+  if(isBootstrapping||bootstrapError){
+    return <div className="limbo-loading-screen" role="status" aria-live="polite">
+      <div className="limbo-loading-card">
+        <div className="limbo-loading-spinner" aria-hidden="true" />
+        <strong>{bootstrapError?"Unable to load Limbo":"Loading Limbo"}</strong>
+        <span>{bootstrapError?bootstrapError:"Loading wallet balance and game data…"}</span>
+        {bootstrapError&&<button type="button" onClick={()=>setBootstrapAttempt(v=>v+1)}>Retry Loading</button>}
+      </div>
+    </div>;
+  }
 
   return <div className="stake-app">
     <main className="stake-main">
       <div className="limbo-game-container">
-        <LimboTopBar balance={balance} onBack={()=>router.back()}/>
+        <LimboTopBar balance={displayedBalance} onBack={()=>router.back()}/>
         <div className="limbo-main-area">
           <LimboErrorBanner message={errorMsg}/>
           <section className="limbo-display-area" aria-label="Limbo game result">
@@ -143,11 +164,10 @@ export default function LimboGame() {
             <div className={`limbo-multiplier-text ${isRolling?"rolling":latestBet?.is_win===true?"win":latestBet?.is_win===false?"lose":""}`}>{displayMultiplier.toFixed(2)}x</div>
           </section>
           <LimboBetControls betAmount={betAmount} setBetAmount={setBetAmount} targetMultiplier={targetMultiplier}
-            onTargetChange={handleTargetChange} chance={chance} balance={balance} profit={profit}
+            onTargetChange={handleTargetChange} chance={chance} balance={displayedBalance} profit={profit}
             isRolling={isRolling} pending={Boolean(pendingRequestId)} playStage={playStage} onPlay={handlePlay}/>
           <LimboGameBottomBar onSettingsClick={()=>setIsSettingsOpen(true)} onStatsClick={()=>setIsGraphOpen(true)}
             onFairnessClick={()=>setIsFairnessOpen(true)} onHistoryClick={()=>setIsBetHistoryOpen(true)}/>
-          {isBootstrapping&&<div style={{color:"#a0aab2",textAlign:"center",fontSize:12,padding:8}}>Loading game data…</div>}
         </div>
       </div>
     </main>
