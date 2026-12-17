@@ -1807,3 +1807,37 @@ html, body, .stake-app, .stake-main { background:#202827 !important; color:#f7f9
   background: #FF304D !important;
   border-color: #FF304D !important;
 }
+
+
+/* Final green removal: all Limbo win accents/cards use #FF304D.
+   Crash/loss multiplier text must remain white. */
+.limbo-display-area > .limbo-multiplier-text.win {
+  color: #ffffff !important;
+  background: #FF304D !important;
+  border-color: #FF304D !important;
+  border-radius: 10px;
+}
+.limbo-display-area > .limbo-multiplier-text.lose {
+  color: #ffffff !important;
+  background: transparent !important;
+}
+.limbo-recent-result.win {
+  color: #ffffff !important;
+  background: #FF304D !important;
+  border-color: #FF304D !important;
+}
+.limbo-stat-value.text-green,
+.limbo-fairness-input code {
+  color: #FF304D !important;
+}
+.limbo-bet-btn span { color: #ffffff !important; }
+.limbo-bet-btn.rolling {
+  background: #FF304D !important;
+  color: #ffffff !important;
+}
+.limbo-display-area > .limbo-multiplier-text.win,
+.limbo-recent-result.win,
+.limbo-bottom-tabs button.active:after,
+.limbo-countdown-fill {
+  --limbo-accent: #FF304D;
+}
