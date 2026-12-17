@@ -6211,3 +6211,13 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Adjust the shared Limbo modal viewport so its bottom edge and scrollable content remain above the fixed game footer, including Provably Fair.
 - [x] Preserve existing bet records, result calculations, seed verification, backend requests, and game/wallet behavior. Only Limbo frontend components/styles and this roadmap changed; no Supabase, SQL, Wallet API, Universal Gaming Bridge, or other game code changed.
 - [ ] Verify on Android that Amount arrows match Payout sizing, Bet History reveals 8 then 8 more without clipping, and all Provably Fair content/actions remain reachable above the footer.
+
+
+## Limbo — Android Amount control repair and true full-screen information modals (2026-12-17)
+- [x] Correct the Amount quick-control layout so the ½, 2x, and compact stacked up/down arrows stay within the Amount input row; explicitly constrain arrow group and button dimensions to prevent vertical overflow.
+- [x] Keep the Amount controls aligned at the right edge of the input without shifting the amount field or overlapping the Payout section.
+- [x] Convert the shared modal shell used by Settings/Game Information, Bet History, and Provably Fair into a true edge-to-edge full-screen overlay/card on mobile and desktop.
+- [x] Ensure the modal body is independently scrollable and includes safe-area padding; the modal overlay covers the fixed Limbo footer while open.
+- [x] Preserve the existing settings/history/fairness content and behavior, Bet History eight-at-a-time pagination, seed verification, and all game/wallet logic.
+- [x] Only Limbo CSS and this roadmap changed in this correction. No Supabase, SQL, Project 1, Project 2, Wallet API, Universal Gaming Bridge, or other game code/function was changed.
+- [ ] Verify the Amount buttons remain inside their row on Android and confirm Settings, Bet History, and Provably Fair each open edge-to-edge full-screen with no footer overlap.
