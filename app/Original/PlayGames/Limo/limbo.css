@@ -2965,9 +2965,17 @@ body > .limbo-history-portal-overlay .limbo-history-load-more-wrap {
   border-radius:0 !important;
   box-shadow:none !important;
 }
+.limbo-loading-brand-wrap {
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:15px !important;
+  width:100% !important;
+}
 .limbo-loading-brand-gif {
   display:block !important;
-  width:min(280px,78vw) !important;
+  width:min(140px,39vw) !important;
   height:auto !important;
   aspect-ratio:auto !important;
   object-fit:contain !important;
@@ -2975,6 +2983,36 @@ body > .limbo-history-portal-overlay .limbo-history-load-more-wrap {
   border:0 !important;
   border-radius:0 !important;
   margin:0 auto !important;
+}
+.limbo-loading-wave-dots {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:5px !important;
+  height:16px !important;
+  line-height:1 !important;
+}
+.limbo-loading-wave-dots span {
+  display:block !important;
+  color:#fff !important;
+  font-size:26px !important;
+  font-weight:900 !important;
+  line-height:10px !important;
+  opacity:.9 !important;
+  transform:translateY(0) !important;
+  animation:limbo-loader-dot-wave 1.05s ease-in-out infinite !important;
+}
+.limbo-loading-wave-dots span:nth-child(2) {animation-delay:.09s !important;}
+.limbo-loading-wave-dots span:nth-child(3) {animation-delay:.18s !important;}
+.limbo-loading-wave-dots span:nth-child(4) {animation-delay:.27s !important;}
+.limbo-loading-wave-dots span:nth-child(5) {animation-delay:.36s !important;}
+.limbo-loading-wave-dots span:nth-child(6) {animation-delay:.45s !important;}
+@keyframes limbo-loader-dot-wave {
+  0%,60%,100% { transform:translateY(3px); opacity:.55; }
+  30% { transform:translateY(-7px); opacity:1; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .limbo-loading-wave-dots span { animation:none !important; }
 }
 .limbo-loading-card.has-error {
   background:#171218 !important;
