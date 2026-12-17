@@ -86,7 +86,7 @@ export default function LimboGame() {
       if(bet.status==="settled"){
         setDisplayMultiplier(Number(bet.result_multiplier??1));setPendingRequestId(null);setErrorMsg("");
       }else if(bet.status==="failed"){
-        setDisplayMultiplier(1);setPendingRequestId(null);setCommitmentHash(null);
+        setDisplayMultiplier(1);setPendingRequestId(null);setCommitmentHash(null);setOptimisticBalance(null);
         setErrorMsg("Bet was not accepted. Check your balance and try again.");
       }else setPendingRequestId(requestId);
     };
@@ -115,7 +115,7 @@ export default function LimboGame() {
               const details=error?.details;if(details?.bet)applyBet(details.bet);
               setPendingRequestId(requestId);
               setErrorMsg(error?.message??"Round result is pending confirmation. Tap Retry to reconcile safely.");
-            }finally{resolvingRequestRef.current=null;setPlayStage("idle");}
+            }finally{resolvingRequestRef.current=null;setPlayStage("idle");setIsRolling(false);}
           })();
         }else if(response.bet.status==="settled"&&response.balance!=null)setBalance(Number(response.balance));
         else if(response.bet.status!=="failed"){
@@ -136,7 +136,7 @@ export default function LimboGame() {
       if(error?.status===401)router.replace("/User/Account/login/");
       else{
         setErrorMsg(error?.message??"Bet request failed.");
-        if(error?.status===202||details?.pending||!error?.status){setPendingRequestId(requestId);}
+        if(error?.status===202||details?.pending||!error?.status||error?.status>=500){setPendingRequestId(requestId);}
         else setOptimisticBalance(null);
       }
     }finally{if(!backgroundResolutionStarted){setIsRolling(false);setPlayStage("idle");}}
