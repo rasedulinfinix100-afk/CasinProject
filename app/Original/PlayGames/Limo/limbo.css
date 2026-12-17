@@ -2536,3 +2536,100 @@ body > .limbo-tools-bar .limbo-audio-panel-toggle button.is-on {
     font-size:calc(clamp(13.8px,3.68vw,17.25px) * 1.2) !important;
   }
 }
+
+
+/* Amount stepper: same arrow glyph scale as Payout, stacked in the compact amount slot. */
+.limbo-amount-arrows {
+  display:flex !important;
+  flex:0 0 clamp(38px,11vw,54px) !important;
+  width:clamp(38px,11vw,54px) !important;
+  height:62px !important;
+  flex-direction:column !important;
+  align-items:stretch !important;
+  justify-content:center !important;
+  gap:0 !important;
+  overflow:hidden !important;
+  border-radius:12px !important;
+  background:#35413f !important;
+}
+.limbo-quick-btns .limbo-amount-arrows button {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  flex:1 1 50% !important;
+  width:100% !important;
+  min-width:0 !important;
+  height:31px !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  color:#fff !important;
+  font-size:30px !important;
+  font-weight:500 !important;
+  line-height:1 !important;
+}
+
+/* Bet History: four-column grid with eight records per page. */
+.limbo-history-grid { width:100%; display:flex; flex-direction:column; gap:0; }
+.limbo-history-grid-head,
+.limbo-history-grid-row {
+  display:grid;
+  grid-template-columns:.72fr 1.08fr .78fr 1.2fr;
+  align-items:center;
+  column-gap:6px;
+}
+.limbo-history-grid-head {
+  position:sticky;
+  top:-16px;
+  z-index:1;
+  padding:10px 2px 12px;
+  background:#26312e;
+  border-bottom:1px solid #46534f;
+  color:#fff;
+  font-size:clamp(11px,3.2vw,14px);
+  font-weight:800;
+}
+.limbo-history-grid-row {
+  min-height:58px;
+  padding:7px 2px;
+  border-bottom:1px dashed rgba(255,255,255,.12);
+  color:#fff;
+  font-size:clamp(11px,3.2vw,14px);
+  font-variant-numeric:tabular-nums;
+}
+.limbo-history-grid-row > span { min-width:0; white-space:nowrap; }
+.limbo-history-grid-row > span:last-child,
+.limbo-history-grid-head > span:last-child { text-align:right; }
+.limbo-history-grid-row .nonce { color:#a0aab2; }
+.limbo-history-grid-row .win { color:#00e701; }
+.limbo-history-grid-row .loss { color:#ff6b75; }
+.limbo-history-grid-row .pending { color:#e8c66a; }
+.limbo-history-load-more {
+  display:block;
+  width:100%;
+  min-height:44px;
+  margin:14px 0 2px;
+  border:1px solid #53645c;
+  border-radius:10px;
+  background:#35413f;
+  color:#fff;
+  font-size:14px;
+  font-weight:800;
+}
+
+/* Keep every modal, including Provably Fair, fully above the fixed game footer. */
+.limbo-unified-modal-overlay {
+  inset:0 0 calc(60px + env(safe-area-inset-bottom)) 0 !important;
+  padding:12px !important;
+}
+.limbo-unified-modal-card {
+  height:min(620px,calc(100dvh - 96px - env(safe-area-inset-bottom))) !important;
+  max-height:calc(100dvh - 96px - env(safe-area-inset-bottom)) !important;
+}
+@media(max-width:500px) {
+  .limbo-unified-modal-card {
+    height:min(620px,calc(100dvh - 96px - env(safe-area-inset-bottom))) !important;
+    max-height:calc(100dvh - 96px - env(safe-area-inset-bottom)) !important;
+  }
+}
