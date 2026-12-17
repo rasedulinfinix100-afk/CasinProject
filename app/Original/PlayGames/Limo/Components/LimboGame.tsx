@@ -11,7 +11,6 @@ import LimboSettingsModal from "./LimboSettingsModal";
 import LimboBetHistoryModal from "./LimboBetHistoryModal";
 import LimboStatsModal from "./LimboStatsModal";
 import LimboFairnessModal from "./LimboFairnessModal";
-import AutoBetModal from "./AutoBetModal";
 import "../limbo.css";
 
 export default function LimboGame() {
@@ -35,9 +34,6 @@ export default function LimboGame() {
   const [isGraphOpen,setIsGraphOpen]=useState(false);
   const [isFairnessOpen,setIsFairnessOpen]=useState(false);
   const [isBetHistoryOpen,setIsBetHistoryOpen]=useState(false);
-  const [isAutoBetModalOpen,setIsAutoBetModalOpen]=useState(false);
-  const [isAutoBetRunning,setIsAutoBetRunning]=useState(false);
-  const autoBetRunRef=useRef(false);
   const [isBootstrapping,setIsBootstrapping]=useState(true);
   const [bootstrapError,setBootstrapError]=useState("");
   const [bootstrapAttempt,setBootstrapAttempt]=useState(0);
@@ -74,7 +70,6 @@ export default function LimboGame() {
   };
 
   useEffect(()=>()=>{if(multiplierFrameRef.current!==null)cancelAnimationFrame(multiplierFrameRef.current);},[]);
-  useEffect(()=>()=>{autoBetRunRef.current=false;},[]);
 
   useEffect(()=>{
     let active=true;
@@ -100,15 +95,15 @@ export default function LimboGame() {
     if(!Number.isFinite(n)||n<1.01){setTargetMultiplier(1.01);setChance(99/1.01);return;}
     const bounded=Math.min(n,1000000);setTargetMultiplier(bounded);setChance(99/bounded);
   };
-  type PlayOutcome = "settled" | "failed" | "pending";
-  const handlePlay=async(options?:{amount?:number;auto?:boolean}):Promise<PlayOutcome>=>{
-    if(isRolling||resolvingRequestRef.current)return "pending";
-    const amount=Number(options?.amount??betAmount);
-    if(!pendingRequestId&&(!Number.isFinite(amount)||amount<=0)){setErrorMsg("Please enter a valid bet amount.");return "failed";}
+  const handlePlay=async()=>{
+    if(isRolling||resolvingRequestRef.current)return;
+    const amount=Number(betAmount);
+    if(!pendingRequestId&&(!Number.isFinite(amount)||amount<=0)){setErrorMsg("Please enter a valid bet amount.");return;}
     const requestId=pendingRequestId??crypto.randomUUID();
     const payload={client_request_id:requestId,stake_bdt:amount,target_multiplier:targetMultiplier,client_seed:clientSeed};
     const retrying=Boolean(pendingRequestId);
-    if(!retrying&&!options?.auto)setOptimisticBalance(Math.max(0,Number((balance-amount).toFixed(2))));
+    let backgroundResolutionStarted=false;
+    if(!retrying)setOptimisticBalance(Math.max(0,Number((balance-amount).toFixed(2))));
     setCountdownRemaining(7);setIsRolling(true);setPlayStage(retrying?"resolving":"debiting");setErrorMsg("");setDisplayMultiplier(1);
     if(soundEnabled){try{const audio=new Audio("https://assets.mixkit.co/active_storage/sfx/2358/2358-preview.mp3");audio.volume=.5;void audio.play().catch(()=>{});}catch{}}
     const applyBet=(bet:LimboBet)=>{
@@ -121,37 +116,34 @@ export default function LimboGame() {
         setErrorMsg("Bet was not accepted. Check your balance and try again.");
       }else setPendingRequestId(requestId);
     };
-    let outcome:PlayOutcome="pending";
     try{
+      // Start the visual round immediately; the server remains authoritative for debit and result.
       const response=await callLimboApi({action:retrying?"play":"prepare",...payload});
       if(response.bet){
         applyBet(response.bet);
         if(response.balance!=null){setBalance(Number(response.balance));setOptimisticBalance(null);}
         if(response.bet.status==="accepted"&&!retrying){
           setPendingRequestId(requestId);setPlayStage("resolving");
-          resolvingRequestRef.current=requestId;
-          try{
-            const settled=await callLimboApi({action:"play",...payload});
-            if(settled.bet){
-              applyBet(settled.bet);
-              if(settled.balance!=null){setBalance(Number(settled.balance));setOptimisticBalance(null);}
-              if(settled.bet.status==="settled")outcome="settled";
-              else if(settled.bet.status==="failed")outcome="failed";
-              else setErrorMsg("Round result is pending confirmation. Tap Retry to reconcile safely.");
-            }else{
-              setPendingRequestId(requestId);setErrorMsg("Round result is pending confirmation. Tap Retry to reconcile safely.");
-            }
-          }catch(error:any){
-            const details=error?.details;if(details?.bet)applyBet(details.bet);
-            setPendingRequestId(requestId);
-            setErrorMsg(error?.message??"Round result is pending confirmation. Tap Retry to reconcile safely.");
-          }finally{resolvingRequestRef.current=null;}
-        }else if(response.bet.status==="settled"){
-          if(response.balance!=null)setBalance(Number(response.balance));
-          outcome="settled";
-        }else if(response.bet.status==="failed"){
-          outcome="failed";
-        }else{
+          resolvingRequestRef.current=requestId;backgroundResolutionStarted=true;
+          void (async()=>{
+            try{
+              const settled=await callLimboApi({action:"play",...payload});
+              if(settled.bet){
+                applyBet(settled.bet);
+                if(settled.balance!=null){setBalance(Number(settled.balance));setOptimisticBalance(null);}
+                if(settled.bet.status!=="settled"&&settled.bet.status!=="failed")
+                  setErrorMsg("Round result is pending confirmation. Tap Retry to reconcile safely.");
+              }else{
+                setPendingRequestId(requestId);setErrorMsg("Round result is pending confirmation. Tap Retry to reconcile safely.");
+              }
+            }catch(error:any){
+              const details=error?.details;if(details?.bet)applyBet(details.bet);
+              setPendingRequestId(requestId);
+              setErrorMsg(error?.message??"Round result is pending confirmation. Tap Retry to reconcile safely.");
+            }finally{resolvingRequestRef.current=null;setPlayStage("idle");setIsRolling(false);}
+          })();
+        }else if(response.bet.status==="settled"&&response.balance!=null)setBalance(Number(response.balance));
+        else if(response.bet.status!=="failed"){
           setPendingRequestId(requestId);
           setErrorMsg("Round result is pending confirmation. Tap Retry to reconcile safely.");
         }
@@ -165,44 +157,14 @@ export default function LimboGame() {
         applyBet(details.bet);
         if(["pending_debit","accepted","settlement_pending"].includes(details.bet.status))
           setPendingRequestId(details.bet.client_request_id);
-        if(details.bet.status==="settled")outcome="settled";
-        if(details.bet.status==="failed")outcome="failed";
       }
       if(error?.status===401)router.replace("/User/Account/login/");
       else{
         setErrorMsg(error?.message??"Bet request failed.");
         if(error?.status===202||details?.pending||!error?.status||error?.status>=500){setPendingRequestId(requestId);}
-        else {setOptimisticBalance(null);outcome="failed";}
+        else setOptimisticBalance(null);
       }
-    }finally{setPlayStage("idle");setIsRolling(false);}
-    return outcome;
-  };
-
-  const startAutoBet=async(amount:number,roundLimit:number)=>{
-    if(autoBetRunRef.current||isRolling||pendingRequestId)return;
-    if(!Number.isFinite(amount)||amount<1||amount>10000||Math.round(amount*100)!==amount*100){
-      setErrorMsg("Enter a valid Auto Bet amount between ৳1 and ৳10,000.");return;
-    }
-    if(balance<amount){setErrorMsg("Insufficient balance to start Auto Bet.");return;}
-    autoBetRunRef.current=true;setIsAutoBetRunning(true);setIsAutoBetModalOpen(false);
-    setBetAmount(amount.toFixed(2));setErrorMsg("");
-    let completed=0;
-    try{
-      while(autoBetRunRef.current&&(roundLimit===0||completed<roundLimit)){
-        const outcome=await handlePlay({amount,auto:true});
-        if(outcome!=="settled"){
-          if(outcome==="pending")setErrorMsg("Auto Bet stopped: the current round needs reconciliation. Retry it manually before starting again.");
-          break;
-        }
-        completed++;
-      }
-      if(roundLimit>0&&completed>=roundLimit)setErrorMsg("Auto Bet completed: "+completed+" rounds.");
-    }finally{
-      autoBetRunRef.current=false;setIsAutoBetRunning(false);
-    }
-  };
-  const stopAutoBet=()=>{
-    autoBetRunRef.current=false;setIsAutoBetRunning(false);
+    }finally{if(!backgroundResolutionStarted){setIsRolling(false);setPlayStage("idle");}}
   };
 
   if(isBootstrapping||bootstrapError){
@@ -240,14 +202,12 @@ export default function LimboGame() {
           </section>
           <LimboBetControls betAmount={betAmount} setBetAmount={setBetAmount} targetMultiplier={targetMultiplier}
             onTargetChange={handleTargetChange} chance={chance} balance={displayedBalance} profit={profit}
-            isRolling={isRolling} pending={Boolean(pendingRequestId)} playStage={playStage} onPlay={()=>{void handlePlay();}}
-            autoBetRunning={isAutoBetRunning} onAutoBetClick={()=>setIsAutoBetModalOpen(true)} onAutoBetStop={stopAutoBet}/>
+            isRolling={isRolling} pending={Boolean(pendingRequestId)} playStage={playStage} onPlay={handlePlay}/>
           <LimboGameBottomBar onSettingsClick={()=>setIsSettingsOpen(true)} onStatsClick={()=>setIsGraphOpen(true)}
             onFairnessClick={()=>setIsFairnessOpen(true)} onHistoryClick={()=>setIsBetHistoryOpen(true)}/>
         </div>
       </div>
     </main>
-    <AutoBetModal open={isAutoBetModalOpen} initialAmount={betAmount} onStart={startAutoBet} onDismiss={()=>setIsAutoBetModalOpen(false)}/>
     <LimboSettingsModal open={isSettingsOpen} instantBet={instantBet} soundEnabled={soundEnabled}
       setInstantBet={setInstantBet} setSoundEnabled={setSoundEnabled} onClose={()=>setIsSettingsOpen(false)}
       onHistory={()=>{setIsSettingsOpen(false);setIsBetHistoryOpen(true);}}/>
