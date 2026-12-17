@@ -162,9 +162,6 @@ export default function GameModalProvider({ children }: { children: React.ReactN
           if (event.target === event.currentTarget) closeModal();
         }}>
           <section className="rrgd-game-modal" role="dialog" aria-modal="true" aria-label={activeGame.game_name}>
-            <button className="rrgd-game-modal-close" type="button" onClick={closeModal} aria-label="Close game">
-              <span aria-hidden="true">×</span>
-            </button>
             <iframe
               className="rrgd-game-modal-frame"
               src={embeddedUrl(activeGame.game_route)}
