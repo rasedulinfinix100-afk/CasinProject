@@ -6,7 +6,6 @@ export default function LimboGameBottomBar(p: {
   onSettingsClick:()=>void;
   onHistoryClick:()=>void;
   onFairnessClick:()=>void;
-  onMusicClick:()=>void;
   soundEnabled:boolean;
   soundVolume:number;
   onVolumeChange:(volume:number)=>void;
