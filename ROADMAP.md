@@ -6087,3 +6087,12 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [ ] Verify GitHub Pages build/deployment and the live browser loading/instant animation behavior.
 - [ ] Owner-driven test is required to reconcile provisional UI deduction, actual Bridge debit, server result, win credit, and final balance. No real player bet was initiated by the assistant.
 - [ ] Project 1 game_wallet_clients still lacks Limbo authorization; actual Bridge wallet debit/credit remains blocked until the owner separately authorizes the Limbo-only registration row. Never treat the provisional UI balance as a real debit.
+
+
+## Limbo — seven-second result countdown (2026-12-17)
+- [x] Owner approved a seven-second countdown for the Limbo round experience.
+- [x] Added a visible, accessible 7-to-0 countdown while the existing server-authoritative bet request and settlement are processing.
+- [x] When the seven-second window expires before the server confirms the result, the UI changes to `Finalizing result…`; it never invents or reveals a multiplier before the server response.
+- [x] Countdown resets for each new attempt and stops when the request/round leaves the rolling state.
+- [x] Changed only `app/Original/PlayGames/Limo/Components/LimboGame.tsx` and this roadmap entry. No Supabase function, SQL/schema, Project 1, Wallet API, Universal Gaming Bridge, or other game code changed.
+- [ ] Verify GitHub Pages build/deployment and owner-run Limbo browser test; seven seconds is a UI target, not a guarantee that backend settlement completes within seven seconds.
