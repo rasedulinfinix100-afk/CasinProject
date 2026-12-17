@@ -6378,3 +6378,11 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Kept square corners and existing banner image ratio, carousel and click behavior.
 - [x] CSS and roadmap only; no Supabase or backend changes.
 - [ ] Verify banner left/right edges align with the game-card grid after deployment.
+
+
+## Homepage game cards — apply global primary border color (2026-12-18)
+- [x] Changed game-card border to the supplied primary card border color `rgba(255,30,67,0.55)`.
+- [x] Updated card background to the supplied Shortcut/Shortcut Bottom palette `#24131A` and `#100D13`, and card text to white.
+- [x] Preserved card sizing, three-column responsive layout, thumbnails, admin data and modal behavior.
+- [x] CSS and roadmap only; no Supabase, backend or game logic changes.
+- [ ] Verify the red card border and matching palette after deployment.
