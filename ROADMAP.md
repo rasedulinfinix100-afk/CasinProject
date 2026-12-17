@@ -6038,3 +6038,15 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] No Project 1 Wallet API/SQL/functions, Universal Gaming Bridge, database schema/table, other games, or additional logs/queries were changed.
 - [ ] Verify function deployment/health, GitHub Pages build, and deployed browser layout.
 - [ ] Measure real authenticated bet latency and reconcile debit/result/credit with owner-run test rounds; do not claim 100% instant or financial correctness without these measurements.
+
+
+### Limbo — reusable player-scoped Bridge Session (2026-12-17)
+- [x] Owner explicitly approved implementing reusable Bridge Sessions for Limbo only.
+- [x] Updated only Project 2 `limbo-player-api` and deployed version 12 ACTIVE; `verify_jwt=false` remains unchanged because the function validates the Project 1 player token itself.
+- [x] Reuse the most recent terminal bet's encrypted Bridge session for the same player and Limbo game; session tokens remain AES-GCM encrypted at rest in the existing `limbo_bets` records.
+- [x] Reuse is limited to an 11-hour window, below the Bridge's 12-hour maximum TTL; an older session is closed asynchronously and replaced.
+- [x] Successful settlements and ordinary pre-debit failures no longer close a reusable session or erase its encrypted token. Newly created sessions are still closed if their bet reservation fails.
+- [x] Existing one-open-round-per-player unique index and per-bet debit/settlement idempotency keys remain unchanged; pending debit/credit recovery continues to use the original bet's session credentials.
+- [x] No new table, column, index, SQL, or migration was added. No Project 1 data/schema/functions/config, Universal Gaming Bridge, Aviator, Aviator Studio, Jackpot A, or frontend game logic was changed.
+- [ ] Owner-driven controlled Limbo testing is still required to verify consecutive bets reuse the same Bridge session, renewal after the safe window works, and debit/credit/pending recovery remain correct. The assistant did not place real bets or run authenticated wallet transactions.
+- [ ] Measure actual request latency before claiming a quantified speed improvement; this change removes repeated session creation/closure overhead but does not eliminate wallet-service or network latency.
