@@ -6058,3 +6058,13 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Corrected the helper and the actual bet-reservation call site, then deployed Project 2 `limbo-player-api` v13 ACTIVE. Verified the deployed source contains a non-recursive session factory and that `prepareBet` calls it.
 - [ ] Owner-driven test of two further consecutive rounds is required to confirm both records share one Bridge Session ID and both rounds still settle correctly. Do not claim reuse is proven until those records are checked.
 - [ ] No real bet, wallet transaction, SQL/schema change, Project 1 change, Bridge change, or other game change was initiated during the correction.
+
+
+### Limbo — frontend processing feedback polish (2026-12-17)
+- [x] Owner authorized a narrowly scoped Limbo frontend update after confirming reusable Bridge Session behavior.
+- [x] Show a live, accessible processing status while the single idempotent play request is in flight; show a clear retry state when an unresolved round needs reconciliation.
+- [x] Clarify the Bet button processing/retry labels and expose its busy state to assistive technology.
+- [x] Add a subtle processing indicator, visible keyboard focus, disabled-button feedback, and reduced-motion support.
+- [x] Keep the wallet balance authoritative: no optimistic/provisional balance, fabricated multiplier, or result is displayed. The frontend updates the balance only from the backend response after its confirmed wallet operations.
+- [x] Preserve the existing one-request play API contract, request idempotency, manual-only betting, and all existing game/backend logic. No Supabase, Bridge, Project 1, Aviator, Aviator Studio, or Jackpot A changes.
+- [ ] Verify the GitHub Pages build and deployed Limbo route, then have the owner perform a normal browser test. A visual processing indicator improves feedback but does not shorten server/network transaction time.
