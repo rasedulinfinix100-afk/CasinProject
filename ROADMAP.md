@@ -6138,3 +6138,10 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [ ] Verify both MP3s play in a real Android browser: one flying sound per newly accepted round; cash-out sound only on a server-confirmed win; no cash-out sound on loss.
 - [ ] Verify bottom music popover opens/closes, volume changes audibly, ON/OFF mutes/unmutes all Limbo game sounds, and settings persist after refresh.
 - [ ] Verify GitHub Actions production build and Pages deployment; do not claim live verification until the workflow succeeds.
+
+## Limbo — prevent duplicate flying sound on a single round (2026-12-17)
+- [x] Scope the flying sound to a single newly initiated (non-retry) round request.
+- [x] Use a per-request execution guard so repeated accepted/settled response handling in the same request cannot replay the sound.
+- [x] Do not play the flying sound during Retry/reconciliation of an existing round.
+- [x] No backend, wallet, SQL, Supabase, Universal Gaming Bridge, or other game code changed.
+- [ ] Verify on the live Android browser that each newly accepted round plays the flying sound once and retry/result reconciliation does not replay it.
