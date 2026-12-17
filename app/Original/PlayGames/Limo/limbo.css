@@ -1419,3 +1419,85 @@ html, body, .stake-app, .stake-main { background:#202827 !important; color:#f7f9
 }
 @keyframes limbo-loading-spin {to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce) {.limbo-loading-spinner{animation:none;border-color:#27d982;}}
+
+
+/* Limbo countdown, recent results and accelerating authoritative result reveal. */
+.limbo-display-area {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:14px;
+}
+.limbo-recent-results {
+  position:absolute;
+  top:8px;
+  left:8px;
+  right:8px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-height:24px;
+  overflow:hidden;
+}
+.limbo-recent-result {
+  flex:0 0 auto;
+  padding:4px 8px;
+  border-radius:999px;
+  font-size:11px;
+  line-height:1;
+  font-weight:800;
+  background:#111815;
+  color:#dce8e1;
+  border:1px solid #2b4236;
+}
+.limbo-recent-result.win {color:#071b12;background:#27d982;border-color:#27d982;}
+.limbo-recent-result.lose {color:#f2f5f3;background:#27302c;border-color:#3b4942;}
+.limbo-countdown-panel {
+  width:min(78%,340px);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:15px;
+  margin-top:16px;
+}
+.limbo-countdown-value {
+  color:#fff;
+  font-size:clamp(4.2rem,18vw,6rem);
+  line-height:1;
+  font-weight:900;
+  letter-spacing:-2px;
+  font-variant-numeric:tabular-nums;
+  text-shadow:0 4px 18px rgba(0,0,0,.38);
+}
+.limbo-countdown-track {
+  width:100%;
+  height:7px;
+  overflow:hidden;
+  border-radius:999px;
+  background:rgba(255,255,255,.12);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.3);
+}
+.limbo-countdown-fill {
+  height:100%;
+  border-radius:inherit;
+  background:linear-gradient(90deg,#0ca978,#27d982,#8bffc2);
+  box-shadow:0 0 12px rgba(39,217,130,.48);
+  transition:width 1s linear;
+}
+.limbo-finalizing-label {
+  color:#c6d2cb;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.03em;
+}
+.limbo-multiplier-text {
+  font-variant-numeric:tabular-nums;
+  will-change:contents;
+}
+@media(prefers-reduced-motion:reduce) {
+  .limbo-countdown-fill {transition:none;}
+}
