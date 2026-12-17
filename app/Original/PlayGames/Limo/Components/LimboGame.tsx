@@ -218,7 +218,7 @@ export default function LimboGame() {
           <strong>Unable to load Limbo</strong>
           <span>{bootstrapError}</span>
           <button type="button" onClick={()=>setBootstrapAttempt(v=>v+1)}>Retry Loading</button>
-        </> : <img className="limbo-loading-brand-gif" src="/images/rasquora-studios-loader.gif" alt="Rasquora Studios" />}
+        </> : <div className="limbo-loading-brand-wrap"><img className="limbo-loading-brand-gif" src="/images/rasquora-studios-loader.gif" alt="Rasquora Studios" /><div className="limbo-loading-wave-dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span><span>.</span><span>.</span><span>.</span></div></div>}
       </div>
     </div>;
   }
