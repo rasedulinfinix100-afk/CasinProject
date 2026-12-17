@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import SiteHeader from './SiteHeader';
+import HomeCrashGames from './HomeCrashGames';
 import { GAMING_ANON_KEY, GAMING_URL } from '../lib/aviatorAdmin';
 import './GlobalAviatorHomePage.css';
 
@@ -115,6 +116,8 @@ export default function GlobalAviatorHomePage() {
             <span aria-hidden="true">▶</span> PLAY AVIATOR
           </Link>
         </section>
+
+        <HomeCrashGames />
 
         <section className="rr-winners" id="winners" aria-label="Live Activity">
           <div className="rr-section-heading">
