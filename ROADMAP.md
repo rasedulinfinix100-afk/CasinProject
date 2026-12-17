@@ -6184,3 +6184,11 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Changed only the shared frontend modal component and its stylesheet plus this roadmap note.
 - [x] No Supabase project, Edge Function, SQL, API, table, configuration, wallet logic or game logic was changed.
 - [ ] Verify the deployed mobile modal has no visible X icon and browser Back still closes it.
+
+
+## Homepage — remove Live Activity section (2026-12-17)
+- [x] Removed the complete “Live Activity / LIVE” section from the active homepage.
+- [x] Removed its homepage-only polling, state handling and request to the existing `home-live-activity` endpoint from `GlobalAviatorHomePage.tsx`.
+- [x] Kept the rest of the homepage, game cards, game routes and game functionality unchanged.
+- [x] No Supabase project, Edge Function, SQL, table, API, configuration or backend resource was modified or deleted; this change only stops the homepage from requesting and displaying Live Activity.
+- [ ] Verify the deployed homepage no longer displays the Live Activity section.
