@@ -250,7 +250,7 @@ export default function LimboGame() {
     </main>
     <LimboGameBottomBar onSettingsClick={()=>setIsSettingsOpen(true)}
       onFairnessClick={()=>setIsFairnessOpen(true)} onHistoryClick={()=>setIsBetHistoryOpen(true)}
-      onMusicClick={()=>{}} soundEnabled={soundEnabled} soundVolume={soundVolume} onVolumeChange={setSoundVolume} onToggleSound={()=>setSoundEnabled(value=>!value)}/>
+      soundEnabled={soundEnabled} soundVolume={soundVolume} onVolumeChange={setSoundVolume} onToggleSound={()=>setSoundEnabled(value=>!value)}/>
     <LimboSettingsModal open={isSettingsOpen} onClose={()=>setIsSettingsOpen(false)}/>
     <LimboBetHistoryModal open={isBetHistoryOpen} bets={bets} onClose={()=>setIsBetHistoryOpen(false)}/>
     <LimboStatsModal open={isGraphOpen} bets={bets} onClose={()=>setIsGraphOpen(false)}/>
