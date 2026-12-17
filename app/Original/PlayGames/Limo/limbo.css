@@ -2863,3 +2863,55 @@ body > .limbo-tools-bar .limbo-audio-panel-toggle button.is-on {
     bottom:calc(72px + env(safe-area-inset-bottom)) !important;
   }
 }
+
+
+/* Structural pagination fix: Load more is outside the scrolling list,
+   in its own non-shrinking modal footer, so adding another batch cannot push it
+   behind the game's fixed bottom toolbar. */
+.limbo-history-modal-card {
+  display:flex !important;
+  flex-direction:column !important;
+  min-height:0 !important;
+  overflow:hidden !important;
+}
+.limbo-history-modal-card .limbo-history-modal-body {
+  position:static !important;
+  display:block !important;
+  flex:1 1 0% !important;
+  width:100% !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  padding:18px 18px 20px !important;
+  scroll-padding-bottom:20px !important;
+  overscroll-behavior:contain !important;
+  -webkit-overflow-scrolling:touch !important;
+}
+.limbo-history-modal-card .limbo-history-load-more-wrap {
+  position:relative !important;
+  display:block !important;
+  flex:0 0 auto !important;
+  width:100% !important;
+  box-sizing:border-box !important;
+  padding:10px 18px calc(14px + env(safe-area-inset-bottom)) !important;
+  margin:0 !important;
+  background:#26312e !important;
+  border-top:1px solid rgba(255,255,255,.12) !important;
+  z-index:10 !important;
+}
+.limbo-history-modal-card .limbo-history-load-more {
+  position:static !important;
+  display:block !important;
+  width:100% !important;
+  min-height:48px !important;
+  margin:0 !important;
+  box-sizing:border-box !important;
+  border:1px solid #66756e !important;
+  border-radius:10px !important;
+  background:#35413f !important;
+  color:#fff !important;
+  box-shadow:none !important;
+  z-index:auto !important;
+}
