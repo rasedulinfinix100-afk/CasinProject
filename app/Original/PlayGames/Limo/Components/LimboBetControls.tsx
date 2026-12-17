@@ -42,7 +42,7 @@ export default function LimboBetControls(p: Props) {
           onFocus={()=>{payoutInputFocused.current=true;}}
           onChange={e=>{
             const value=e.target.value;
-            if(value===""||/^\\d*\\.?\\d*$/.test(value)){
+            if(value===""||/^\d*\.?\d*$/.test(value)){
               setPayoutInput(value);
               const parsed=Number(value);
               if(value!==""&&Number.isFinite(parsed)&&parsed>=1.01&&parsed<=1000000)p.onTargetChange(value);
