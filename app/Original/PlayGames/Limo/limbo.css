@@ -2519,3 +2519,20 @@ body > .limbo-tools-bar .limbo-audio-panel-toggle button.is-on {
   cursor:pointer !important;
 }
 .limbo-audio-volume input[type="range"]:disabled { opacity:.4 !important; cursor:not-allowed !important; }
+
+/* Owner-approved Limbo payout validation and header balance sizing. */
+.limbo-bet-btn.invalid-payout,
+.limbo-bet-btn.invalid-payout:hover {
+  background:#ff304d !important;
+  color:#fff !important;
+  cursor:not-allowed !important;
+  opacity:1 !important;
+}
+.limbo-topbar-wallet strong {
+  font-size:calc(clamp(17px,4.5vw,25px) * 1.2) !important;
+}
+@media(max-width:500px) {
+  .limbo-topbar-wallet strong {
+    font-size:calc(clamp(13.8px,3.68vw,17.25px) * 1.2) !important;
+  }
+}
