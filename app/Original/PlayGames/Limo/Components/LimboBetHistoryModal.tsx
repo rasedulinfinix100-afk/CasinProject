@@ -7,9 +7,9 @@ export default function LimboBetHistoryModal(p:{open:boolean;bets:LimboBet[];onC
   if(!p.open) return null;
   const visibleBets=p.bets.slice(0,visibleCount);
   return <div className="limbo-unified-modal-overlay" onClick={p.onClose}>
-    <section className="limbo-unified-modal-card" role="dialog" aria-modal="true" aria-labelledby="limbo-history-title" onClick={e=>e.stopPropagation()}>
+    <section className="limbo-unified-modal-card limbo-history-modal-card" role="dialog" aria-modal="true" aria-labelledby="limbo-history-title" onClick={e=>e.stopPropagation()}>
       <header className="limbo-unified-modal-header"><h3 id="limbo-history-title">Bet History</h3><button type="button" onClick={p.onClose} aria-label="Close">×</button></header>
-      <div className="limbo-unified-modal-body">
+      <div className="limbo-unified-modal-body limbo-history-modal-body">
         {!p.bets.length ? <p style={{textAlign:"center",color:"#aaa"}}>No bets placed yet.</p> :
         <>
           <div className="limbo-history-grid">
