@@ -33,7 +33,7 @@ export default function LimboBetControls(p: Props) {
           <button type="button" onClick={()=>p.setBetAmount((Number(p.betAmount)*2).toFixed(2))} disabled={locked}>2x</button>
           <div className="limbo-amount-arrows">
             <button type="button" onClick={()=>p.setBetAmount((Number(p.betAmount)+1).toFixed(2))} disabled={locked} aria-label="Increase amount">⌃</button>
-            <button type="button" onClick={()=>p.setBetAmount((Number(p.betAmount)-1).toFixed(2))} disabled={locked} aria-label="Decrease amount">⌄</button>
+            <button type="button" onClick={()=>p.setBetAmount(Math.max(1,Number((Number(p.betAmount)-1).toFixed(2))).toFixed(2))} disabled={locked} aria-label="Decrease amount">⌄</button>
           </div>
         </div>
       </div>
