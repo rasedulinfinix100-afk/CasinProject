@@ -112,6 +112,10 @@ export default function LimboGame() {
             }finally{resolvingRequestRef.current=null;setPlayStage("idle");}
           })();
         }else if(response.bet.status==="settled"&&response.balance!=null)setBalance(Number(response.balance));
+        else if(response.bet.status!=="failed"){
+          setPendingRequestId(requestId);
+          setErrorMsg("Round result is pending confirmation. Tap Retry to reconcile safely.");
+        }
       }else if(response.pending){
         setPendingRequestId(requestId);setErrorMsg("Round is being reconciled. Tap Retry to continue safely.");
       }else setErrorMsg("The server did not confirm bet acceptance. Please retry.");
