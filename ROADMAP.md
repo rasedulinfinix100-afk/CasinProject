@@ -6370,3 +6370,11 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Kept admin-managed game cards, thumbnails, enabled state, modal opening and routes unchanged.
 - [x] Only homepage presentation components and roadmap changed; no Supabase, Edge Function, SQL, API, banner backend or game logic changes.
 - [ ] Verify banner-first order and heading-free game cards after deployment.
+
+
+## Homepage banner — align side padding with game cards (2026-12-18)
+- [x] Removed full-viewport breakout from the banner.
+- [x] Set banner horizontal spacing to 12px, matching the game-card section's horizontal inset inside the homepage content.
+- [x] Kept square corners and existing banner image ratio, carousel and click behavior.
+- [x] CSS and roadmap only; no Supabase or backend changes.
+- [ ] Verify banner left/right edges align with the game-card grid after deployment.
