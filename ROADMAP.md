@@ -6074,3 +6074,16 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Continue settlement in a separate follow-up request; keep the accepted round locked against duplicate bets until settlement completes or needs an explicit idempotent retry.
 - [x] Preserve existing server-side debit/credit idempotency keys, seed commitment, pending-round reconciliation and Bridge-only wallet path.
 - [ ] Verify with owner-initiated test bets that acceptance latency improves and wins/losses settle exactly once; no real player bets are run during implementation.
+
+
+## Limbo — instant frontend experience and data-gated startup (2026-12-17)
+- [x] On a new Bet click, immediately begin the frontend round animation and show a provisional local balance deduction while the request is in flight; this display is explicitly not a wallet transaction or proof of debit.
+- [x] After the prepare action confirms the Bridge debit, replace the provisional display with the authoritative post-debit balance, then request server-side result/settlement using the same idempotent client request ID.
+- [x] Apply the authoritative final balance only when returned by the backend; on definite pre-debit rejection, remove the provisional deduction. For uncertain/network/5xx outcomes, retain the same request ID and pending state for safe reconciliation rather than risking a duplicate debit.
+- [x] Keep the round animation active while backend resolution is in progress; show the final multiplier only from the server response.
+- [x] Gate the entire Limbo game behind an indefinite loading screen. The game UI appears only after bootstrap successfully returns the wallet balance and required bet/recovery data. A failed bootstrap shows an explicit retry action instead of rendering the game with a fake zero balance.
+- [x] Updated the Bet button copy to Playing… during the immediate frontend round.
+- [x] Changed only Limbo frontend files (LimboGame.tsx, LimboBetControls.tsx, limbo.css). No Project 1 Wallet API/SQL/config, Universal Gaming Bridge, Project 2 schema, or other game code/function was changed.
+- [ ] Verify GitHub Pages build/deployment and the live browser loading/instant animation behavior.
+- [ ] Owner-driven test is required to reconcile provisional UI deduction, actual Bridge debit, server result, win credit, and final balance. No real player bet was initiated by the assistant.
+- [ ] Project 1 game_wallet_clients still lacks Limbo authorization; actual Bridge wallet debit/credit remains blocked until the owner separately authorizes the Limbo-only registration row. Never treat the provisional UI balance as a real debit.
