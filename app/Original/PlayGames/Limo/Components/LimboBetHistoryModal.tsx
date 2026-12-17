@@ -7,6 +7,12 @@ export default function LimboBetHistoryModal(p:{open:boolean;bets:LimboBet[];onC
   const [portalTarget,setPortalTarget]=useState<HTMLElement|null>(null);
   useEffect(()=>{setPortalTarget(document.body);},[]);
   useEffect(()=>{if(p.open)setVisibleCount(6);},[p.open]);
+  useEffect(()=>{
+    if(!p.open)return;
+    const previousOverflow=document.body.style.overflow;
+    document.body.style.overflow="hidden";
+    return()=>{document.body.style.overflow=previousOverflow;};
+  },[p.open]);
   if(!p.open||!portalTarget) return null;
   const visibleBets=p.bets.slice(0,visibleCount);
   return createPortal(<div className="limbo-unified-modal-overlay limbo-history-portal-overlay" onClick={p.onClose}>
