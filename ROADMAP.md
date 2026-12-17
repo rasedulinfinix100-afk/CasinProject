@@ -6254,3 +6254,13 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Preserved six-record increments, the four-column grid, record order, and modal close behavior.
 - [x] Only `LimboBetHistoryModal.tsx`, `limbo.css`, and this roadmap changed. No game logic, backend, Supabase, SQL, Wallet API, Universal Gaming Bridge, or other game code changed.
 - [ ] Verify on Android that Load more remains visible and tappable after the first, second, and subsequent clicks.
+
+
+## Limbo — Bet History video diagnosis and portal/scroll correction (2026-12-17)
+- [x] Reviewed the supplied Android screen recording frame by frame. The history overlay and fixed tools footer were being rendered in different stacking contexts: the footer is portaled to `document.body`, while Bet History was rendered under the game component tree. This explains why footer controls could paint over the modal's lower area despite modal z-index and sticky/footer CSS adjustments.
+- [x] Render Bet History itself through a React portal directly into `document.body`, with a top-level overlay z-index above the tools bar.
+- [x] Lock background document scrolling while the history modal is open and restore the previous body overflow setting on close.
+- [x] Keep the history rows in their own scrollable region and Load more in a separate non-shrinking modal footer; each click continues to add 6 records.
+- [x] Preserve history data, sorting/order, grid display, and existing backend/game behavior.
+- [x] Only `LimboBetHistoryModal.tsx`, `limbo.css`, and this roadmap changed. No Supabase, SQL, Wallet API, Universal Gaming Bridge, backend functions, or other game code changed.
+- [ ] Verify on Android that the first, second, and subsequent Load more clicks keep the button visible and that the history list does not jump unexpectedly.
