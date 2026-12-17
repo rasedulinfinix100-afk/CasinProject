@@ -6346,3 +6346,11 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Kept existing banner data/API, image behavior, carousel timing, dots and click destinations unchanged.
 - [x] CSS and roadmap only; no Supabase or backend changes.
 - [ ] Verify edge-to-edge banner on mobile after deployment.
+
+
+## Homepage banner — remove parent container side gutters (2026-12-18)
+- [x] Made the banner break out of the centered, max-width homepage content container using viewport width positioning.
+- [x] Banner image now spans exactly the viewport width with no left/right padding or rounded corners.
+- [x] Existing banner API, carousel and click behavior remain unchanged.
+- [x] Only banner CSS and roadmap changed; no Supabase/backend changes.
+- [ ] Verify the banner touches both viewport edges on mobile after deployment.
