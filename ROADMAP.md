@@ -1,6 +1,14 @@
 # CasinProject — Master Roadmap
 
-Last reviewed: 2026-12-17 (Limbo authorization verification and Auto Bet frontend implementation)
+Last reviewed: 2026-12-18 (Homepage banner rounded corners and deployment queue audit)
+
+### Homepage banner corner refinement and deployment queue audit — 2026-12-18
+- [x] Restore rounded corners on the homepage banner image container (10px desktop and mobile) while preserving the existing banner width, alignment, aspect ratios, image crop and spacing.
+- [x] Audit the latest 100 GitHub Actions runs: 0 queued/pending and 0 in progress at review time; all 100 returned runs were completed.
+- [x] Batch the banner CSS and roadmap updates into one commit to trigger only one deployment workflow run.
+- [x] Keep game-card dimensions, three-column responsive layout, border color and click/modal behavior unchanged.
+- [x] No Supabase, Edge Function, SQL, database, wallet or game logic changes.
+
 Repository: https://github.com/rasedulinfinix100-afk/CasinProject
 Primary branch: `main`
 
