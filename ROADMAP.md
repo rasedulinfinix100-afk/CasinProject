@@ -6282,3 +6282,11 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Verified the replacement asset is served from the expected path and begins with the GIF89a base64 signature (`R0lGODl`).
 - [x] Preserved 8 animation frames, 140 ms per frame, and infinite looping. The loader component still references the same path; no loading state, bootstrap, retry, wallet, game, backend, Supabase, SQL, or bridge logic was changed.
 - [ ] Verify the updated deployment on Android and confirm the broken-image icon is gone and animation plays.
+
+
+## Limbo — Remove branded loader card background (2026-12-18)
+- [x] Removed the pale card background, border, rounded corners, shadow, padding, and fixed minimum height from the branded GIF loading wrapper.
+- [x] Removed the forced square aspect ratio from the GIF element so the logo uses its natural image ratio on the black loading screen.
+- [x] Kept the same GIF path, image animation, bootstrap/loading lifecycle, and retry/error behavior unchanged.
+- [x] Only `limbo.css` and this roadmap changed; no game logic, backend, Supabase, SQL, Wallet API, Universal Gaming Bridge, or other game code changed.
+- [ ] Verify on Android that the branded loader appears without a surrounding pale card.
