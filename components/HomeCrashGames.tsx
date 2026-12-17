@@ -16,7 +16,7 @@ export default function HomeCrashGames() {
     <div className="home-crash-heading"><div><span>LIVE MULTIPLIER GAMES</span><h2>CRASH GAMES</h2></div><i>{games.length} GAMES</i></div>
     <div className="home-crash-grid">{games.map(game=>{
       const tile=<><div className="home-crash-art">{game.media_type==='video'?<video src={publicAssetUrl(game.image_path)} autoPlay muted loop playsInline preload="metadata" aria-label={game.game_name}/>:<img src={game.image_path} alt={game.game_name} loading="lazy"/>}{game.badge!=='none'&&<b className={'home-crash-badge '+game.badge}>{game.badge.toUpperCase()}</b>}{!game.is_enabled&&<span className="home-crash-disabled">UNAVAILABLE</span>}</div><strong>{game.game_name}</strong></>;
-      return game.is_enabled?<Link className="home-crash-card" href={game.game_route} key={game.id}>{tile}</Link>:<div className="home-crash-card disabled" key={game.id} aria-disabled="true">{tile}</div>;
+      return game.is_enabled?<Link className="home-crash-card" href={game.game_route} key={game.id} onClick={() => { try { sessionStorage.setItem("rrgd-game-modal-target", game.game_route); } catch {} }}>{tile}</Link>:<div className="home-crash-card disabled" key={game.id} aria-disabled="true">{tile}</div>;
     })}</div>
   </section>;
 }
