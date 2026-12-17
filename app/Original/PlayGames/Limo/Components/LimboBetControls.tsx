@@ -14,10 +14,12 @@ export default function LimboBetControls(p: Props) {
   },[p.targetMultiplier]);
   const settling = p.pending && p.playStage === "resolving";
   const locked = p.isRolling || p.pending;
+  const parsedPayout = payoutInput.trim()==="" ? NaN : Number(payoutInput);
+  const payoutInvalid = !Number.isFinite(parsedPayout) || parsedPayout < 1.01 || parsedPayout > 1000000;
   const payout = Number(p.betAmount || 0) * p.targetMultiplier;
   const stage = p.isRolling || settling ? "Bet Accept" : p.pending ? "Retry Pending Round" : "Bet";
   return <section className="limbo-controls-card">
-    <button className={`limbo-bet-btn ${p.isRolling ? "rolling" : ""}`} onClick={p.onPlay} disabled={p.isRolling || settling} aria-busy={p.isRolling || settling} aria-label={p.isRolling ? "Bet Accept" : settling ? "Bet accepted and settling" : p.pending ? "Retry pending round" : "Place bet"}>
+    <button className={`limbo-bet-btn ${p.isRolling ? "rolling" : ""} ${payoutInvalid ? "invalid-payout" : ""}`} onClick={()=>{if(!payoutInvalid)p.onPlay();}} disabled={p.isRolling || settling || payoutInvalid} aria-busy={p.isRolling || settling} aria-label={p.isRolling ? "Bet Accept" : settling ? "Bet accepted and settling" : p.pending ? "Retry pending round" : "Place bet"}>
       <strong>{stage}</strong>
     </button>
     <div className="limbo-mode-notice"><span className="limbo-info-icon">i</span> One manual round per bet</div>
@@ -49,9 +51,11 @@ export default function LimboBetControls(p: Props) {
           onBlur={()=>{
             payoutInputFocused.current=false;
             const parsed=Number(payoutInput);
-            const normalized=payoutInput!==""&&Number.isFinite(parsed)?Math.min(1000000,Math.max(1.01,parsed)):1.01;
-            setPayoutInput(String(normalized));
-            p.onTargetChange(String(normalized));
+            if(payoutInput!==""&&Number.isFinite(parsed)&&parsed>=1.01&&parsed<=1000000){
+              const normalized=String(parsed);
+              setPayoutInput(normalized);
+              p.onTargetChange(normalized);
+            }
           }}
           disabled={locked}/>
         <span className="limbo-target-x">×</span>
