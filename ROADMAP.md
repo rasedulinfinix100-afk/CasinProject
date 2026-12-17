@@ -6290,3 +6290,11 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Kept the same GIF path, image animation, bootstrap/loading lifecycle, and retry/error behavior unchanged.
 - [x] Only `limbo.css` and this roadmap changed; no game logic, backend, Supabase, SQL, Wallet API, Universal Gaming Bridge, or other game code changed.
 - [ ] Verify on Android that the branded loader appears without a surrounding pale card.
+
+
+## Limbo — Reduce branded GIF size and add wave dots (2026-12-18)
+- [x] Reduced the branded loading GIF CSS width from 280px to 140px (50% smaller), retaining its natural aspect ratio and original animation asset.
+- [x] Added six animated dots beneath the logo with staggered vertical movement to create a water-wave loading effect.
+- [x] Kept the GIF source, bootstrap/loading lifecycle, retry/error behavior, and all game logic unchanged.
+- [x] Only `LimboGame.tsx`, `limbo.css`, and this roadmap changed. No backend, Supabase, SQL, Wallet API, Universal Gaming Bridge, or other game code changed.
+- [ ] Verify visual size and wave animation on Android after deployment.
