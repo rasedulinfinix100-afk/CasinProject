@@ -2183,3 +2183,78 @@ html, body { min-height:100%; }
 @media(prefers-reduced-motion:reduce) {
   .limbo-settings-corner-card { animation:none; }
 }
+
+
+/* Settings information panel: preserve the compact settings-modal dimensions,
+   center it in the viewport, and animate its entrance from the right. */
+.limbo-settings-corner-dismiss {
+  position:fixed !important;
+  inset:0 !important;
+  z-index:1400 !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  padding:16px !important;
+  box-sizing:border-box !important;
+  background:rgba(10,15,14,.78) !important;
+  backdrop-filter:blur(4px) !important;
+  -webkit-backdrop-filter:blur(4px) !important;
+}
+.limbo-settings-corner-card {
+  position:relative !important;
+  inset:auto !important;
+  right:auto !important;
+  bottom:auto !important;
+  width:100% !important;
+  max-width:400px !important;
+  max-height:90vh !important;
+  max-height:90dvh !important;
+  margin:0 auto !important;
+  box-sizing:border-box !important;
+  transform:translateX(0) !important;
+  animation:limbo-settings-enter-right .28s cubic-bezier(.2,.75,.25,1) both !important;
+}
+@keyframes limbo-settings-enter-right {
+  from { opacity:0; transform:translateX(56px) !important; }
+  to { opacity:1; transform:translateX(0) !important; }
+}
+
+/* The footer is portalled directly under document.body, so transformed game
+   wrappers cannot turn position:fixed into a scrolling absolute element. */
+body > .limbo-tools-bar {
+  position:fixed !important;
+  left:0 !important;
+  right:0 !important;
+  top:auto !important;
+  bottom:0 !important;
+  z-index:2147483000 !important;
+  width:100% !important;
+  min-height:64px !important;
+  height:calc(64px + env(safe-area-inset-bottom)) !important;
+  padding:0 12px env(safe-area-inset-bottom) !important;
+  margin:0 !important;
+  box-sizing:border-box !important;
+  display:grid !important;
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  align-items:center !important;
+  justify-items:center !important;
+  background:#202a27 !important;
+  border:0 !important;
+  border-top:1px solid rgba(255,255,255,.08) !important;
+  border-radius:0 !important;
+  box-shadow:0 -4px 16px rgba(0,0,0,.18) !important;
+  transform:none !important;
+  will-change:auto !important;
+}
+body > .limbo-tools-bar button {
+  width:48px !important;
+  height:48px !important;
+  margin:0 !important;
+  transform:none !important;
+}
+@media(max-width:500px) {
+  body > .limbo-tools-bar {
+    min-height:58px !important;
+    height:calc(58px + env(safe-area-inset-bottom)) !important;
+  }
+}
