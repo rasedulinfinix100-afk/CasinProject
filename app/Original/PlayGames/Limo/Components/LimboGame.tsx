@@ -119,7 +119,7 @@ export default function LimboGame() {
         <div className="limbo-main-area">
           <LimboErrorBanner message={errorMsg}/>
           <section className="limbo-display-area" aria-label="Limbo game result">
-            <div className="limbo-result-caption">Game result will be displayed</div>
+            <div className={`limbo-result-caption ${isRolling?"is-processing":pendingRequestId?"needs-retry":""}`} role="status" aria-live="polite">{isRolling?"Processing your bet securely…":pendingRequestId?"Previous round needs confirmation — tap Retry":"Game result will be displayed"}</div>
             <div className={`limbo-multiplier-text ${isRolling?"rolling":latestBet?.is_win===true?"win":latestBet?.is_win===false?"lose":""}`}>{displayMultiplier.toFixed(2)}x</div>
           </section>
           <LimboBetControls betAmount={betAmount} setBetAmount={setBetAmount} targetMultiplier={targetMultiplier}
