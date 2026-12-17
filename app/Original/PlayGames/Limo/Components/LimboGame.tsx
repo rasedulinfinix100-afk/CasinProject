@@ -42,7 +42,6 @@ export default function LimboGame() {
   const [bootstrapAttempt,setBootstrapAttempt]=useState(0);
   const [optimisticBalance,setOptimisticBalance]=useState<number|null>(null);
   const resolvingRequestRef=useRef<string|null>(null);
-  const playedFlyingRequestIdsRef=useRef<Set<string>>(new Set());
   const playedCashoutBetIdsRef=useRef<Set<string>>(new Set());
   const multiplierFrameRef=useRef<number|null>(null);
   const displayedBalance=optimisticBalance??balance;
@@ -136,14 +135,15 @@ export default function LimboGame() {
     const payload={client_request_id:requestId,stake_bdt:amount,target_multiplier:targetMultiplier,client_seed:clientSeed};
     const retrying=Boolean(pendingRequestId);
     let backgroundResolutionStarted=false;
+    let flyingSoundPlayed=false;
     if(!retrying)setOptimisticBalance(Math.max(0,Number((balance-amount).toFixed(2))));
     setCountdownRemaining(7);setIsRolling(true);setPlayStage(retrying?"resolving":"debiting");setErrorMsg("");setDisplayMultiplier(1);
     if(soundEnabled&&soundVolume>0){try{const audio=new Audio("https://assets.mixkit.co/active_storage/sfx/2358/2358-preview.mp3");audio.volume=.5*(soundVolume/100);void audio.play().catch(()=>{});}catch{}}
     const applyBet=(bet:LimboBet)=>{
       setBets(current=>[bet,...current.filter(b=>b.id!==bet.id)].slice(0,50));
       setCommitmentHash(bet.server_seed_hash??null);
-      if((bet.status==="accepted"||bet.status==="settled")&&!playedFlyingRequestIdsRef.current.has(requestId)){
-        playedFlyingRequestIdsRef.current.add(requestId);
+      if(!retrying&&!flyingSoundPlayed&&(bet.status==="accepted"||bet.status==="settled")){
+        flyingSoundPlayed=true;
         playLimboAudio("/audio/aviator/Limbo/Limo-flying-sound.mp3");
       }
       if(bet.status==="settled"){
