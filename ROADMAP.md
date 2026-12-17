@@ -6068,3 +6068,9 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Keep the wallet balance authoritative: no optimistic/provisional balance, fabricated multiplier, or result is displayed. The frontend updates the balance only from the backend response after its confirmed wallet operations.
 - [x] Preserve the existing one-request play API contract, request idempotency, manual-only betting, and all existing game/backend logic. No Supabase, Bridge, Project 1, Aviator, Aviator Studio, or Jackpot A changes.
 - [ ] Verify the GitHub Pages build and deployed Limbo route, then have the owner perform a normal browser test. A visual processing indicator improves feedback but does not shorten server/network transaction time.
+
+## Limbo — Fast Bet Acceptance
+- [x] Split the manual bet request into a debit-confirmation phase (prepare) and a separate result/settlement phase (play); frontend exits Processing immediately after an authoritative accepted-debit response.
+- [x] Continue settlement in a separate follow-up request; keep the accepted round locked against duplicate bets until settlement completes or needs an explicit idempotent retry.
+- [x] Preserve existing server-side debit/credit idempotency keys, seed commitment, pending-round reconciliation and Bridge-only wallet path.
+- [ ] Verify with owner-initiated test bets that acceptance latency improves and wins/losses settle exactly once; no real player bets are run during implementation.
