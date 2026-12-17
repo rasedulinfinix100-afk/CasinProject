@@ -1547,16 +1547,19 @@ html, body, .stake-app, .stake-main { background:#202827 !important; color:#f7f9
 }
 
 
-/* Requested additional 20% compact zoom for the complete Limbo play card. */
+/* Limbo mobile fit correction: 85% card zoom with viewport-width compensation. */
 .limbo-main-area {
-  zoom: 0.8;
-  width: 125%;
-  max-width: 750px;
+  zoom: 0.85;
+  width: 117.64705882%;
+  max-width: 705.882353px;
   box-sizing: border-box;
+  margin-left: auto;
+  margin-right: auto;
+  min-width: 0;
 }
 @media (max-width: 500px) {
   .limbo-main-area {
-    width: 125%;
-    max-width: 750px;
+    width: 117.64705882%;
+    max-width: 705.882353px;
   }
 }
