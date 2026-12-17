@@ -1501,3 +1501,47 @@ html, body, .stake-app, .stake-main { background:#202827 !important; color:#f7f9
 @media(prefers-reduced-motion:reduce) {
   .limbo-countdown-fill {transition:none;}
 }
+
+
+/* Compact Limbo viewport sizing — match the supplied mobile reference framing. */
+.limbo-game-container {padding-top:4px;padding-bottom:6px;}
+.limbo-main-area {width:calc(100% - 20px);max-width:600px;margin:4px auto;padding:0;border-radius:14px;}
+.limbo-display-area {
+  height:300px !important;
+  min-height:300px !important;
+  padding:34px 14px 14px !important;
+  margin:0 !important;
+  gap:10px !important;
+}
+.limbo-recent-results {top:7px;left:8px;right:8px;min-height:20px;gap:5px;}
+.limbo-recent-result {padding:3px 7px;font-size:10px;}
+.limbo-countdown-panel {width:min(76%,300px);gap:12px;margin-top:12px;}
+.limbo-countdown-value {font-size:clamp(3.4rem,14vw,4.8rem);}
+.limbo-display-area > .limbo-multiplier-text {font-size:clamp(3.2rem,12vw,4.6rem);letter-spacing:-2px;}
+.limbo-controls-card {padding:12px 12px 8px;}
+.limbo-bet-btn {min-height:58px;margin-bottom:8px;padding:8px 10px;}
+.limbo-bet-btn strong {font-size:1.12rem;line-height:1.15;}
+.limbo-mode-notice {min-height:36px;margin-bottom:12px;font-size:12px;}
+.limbo-control-group {margin-bottom:12px;}
+.limbo-amount-input-wrap {height:54px;}
+.limbo-quick-btns button,.limbo-target-arrows button {height:42px;}
+.limbo-bottom-tabs button {min-height:48px;padding:8px 3px;}
+.limbo-tools-bar {min-height:48px;}
+@media(max-width:500px) {
+  .limbo-main-area {width:calc(100% - 16px);margin:4px auto;border-radius:12px;}
+  .limbo-display-area {height:clamp(220px,27svh,270px) !important;min-height:220px !important;padding:30px 10px 10px !important;}
+  .limbo-countdown-panel {width:76%;gap:10px;margin-top:8px;}
+  .limbo-countdown-value {font-size:clamp(3.1rem,13vw,4.2rem);}
+  .limbo-display-area > .limbo-multiplier-text {font-size:clamp(3rem,13vw,4.2rem);}
+  .limbo-controls-card {padding:10px 10px 7px;}
+  .limbo-bet-btn {min-height:52px;margin-bottom:7px;}
+  .limbo-mode-notice {min-height:32px;margin-bottom:9px;}
+  .limbo-control-group {margin-bottom:10px;}
+  .limbo-amount-input-wrap {height:48px;}
+  .limbo-quick-btns button,.limbo-target-arrows button {height:38px;}
+  .limbo-bottom-tabs button {min-height:42px;}
+  .limbo-tools-bar {min-height:42px;}
+}
+@media(max-height:760px) and (max-width:500px) {
+  .limbo-display-area {height:210px !important;min-height:210px !important;}
+}
