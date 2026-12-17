@@ -4,6 +4,7 @@ type Props = {
   targetMultiplier: number; onTargetChange: (value: string) => void;
   chance: number; balance: number; profit: number;
   isRolling: boolean; pending: boolean; playStage: "idle"|"debiting"|"accepted"|"resolving"; onPlay: () => void;
+  autoBetRunning: boolean; onAutoBetClick: () => void; onAutoBetStop: () => void;
 };
 export default function LimboBetControls(p: Props) {
   const settling = p.pending && p.playStage === "resolving";
@@ -41,7 +42,7 @@ export default function LimboBetControls(p: Props) {
     </div>
     <div className="limbo-bottom-tabs">
       <button className="active" type="button">Manual</button>
-      <button type="button" disabled aria-disabled="true" title="Automatic betting is unavailable">Auto</button>
+      <button type="button" className={p.autoBetRunning ? "auto-running" : ""} onClick={p.autoBetRunning ? p.onAutoBetStop : p.onAutoBetClick} disabled={locked&&!p.autoBetRunning}>{p.autoBetRunning ? "Stop Auto Bet" : "Auto"}</button>
       <button type="button" disabled aria-disabled="true" title="Advanced betting is unavailable">Advanced <span className="limbo-new-tag">New ✦</span></button>
     </div>
   </section>;
