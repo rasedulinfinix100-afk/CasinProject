@@ -1615,3 +1615,35 @@ html, body, .stake-app, .stake-main { background:#202827 !important; color:#f7f9
     margin: 4px auto;
   }
 }
+
+
+/* Limbo Auto Bet sheet — frontend-only controls; existing server settlement remains authoritative. */
+.limbo-auto-modal-overlay {
+  position:fixed;inset:0;z-index:1000;display:flex;align-items:flex-end;justify-content:center;
+  padding:0 12px env(safe-area-inset-bottom);box-sizing:border-box;
+  background:rgba(0,0,0,.68);backdrop-filter:blur(3px);
+  animation:limbo-auto-overlay-in .18s ease-out;
+}
+.limbo-auto-modal {
+  width:min(100%,520px);box-sizing:border-box;margin:0 auto;
+  padding:12px 20px calc(22px + env(safe-area-inset-bottom));
+  border:1px solid #485351;border-bottom:0;border-radius:22px 22px 0 0;
+  background:#202a27;color:#f5faf7;box-shadow:0 -16px 50px rgba(0,0,0,.32);
+  animation:limbo-auto-sheet-in .24s cubic-bezier(.2,.8,.2,1);
+}
+.limbo-auto-modal-handle {width:42px;height:4px;margin:0 auto 16px;border-radius:99px;background:#74817b;}
+.limbo-auto-modal h2 {margin:0 0 6px;font-size:21px;font-weight:850;text-align:center;}
+.limbo-auto-modal-description {margin:0 0 20px;color:#aebbb4;font-size:12px;line-height:1.5;text-align:center;}
+.limbo-auto-field-label {display:block;margin:0 0 8px;color:#d4ded8;font-size:13px;font-weight:750;}
+.limbo-auto-amount-wrap {height:52px;display:flex;align-items:center;gap:10px;margin-bottom:18px;padding:0 14px;border:1px solid #52615a;border-radius:11px;background:#151d1a;}
+.limbo-auto-amount-wrap span {color:#27d982;font-size:20px;font-weight:900;}
+.limbo-auto-amount-wrap input {width:100%;min-width:0;border:0;outline:0;background:transparent;color:#fff;font-size:18px;font-weight:800;}
+.limbo-auto-round-options {display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 20px;}
+.limbo-auto-round-options button {height:44px;border:1px solid #52615a;border-radius:10px;background:#2b3731;color:#e7eee9;font-size:17px;font-weight:850;}
+.limbo-auto-round-options button.selected {border-color:#27d982;background:rgba(39,217,130,.16);color:#70f0ac;box-shadow:inset 0 0 0 1px #27d982;}
+.limbo-auto-start-btn {width:100%;min-height:50px;border:0;border-radius:11px;background:#27d982;color:#071b12;font-size:15px;font-weight:900;}
+.limbo-auto-start-btn:disabled {opacity:.45;cursor:not-allowed;}
+.limbo-bottom-tabs button.auto-running {color:#ffb1a8;background:rgba(255,90,75,.12);}
+@keyframes limbo-auto-overlay-in {from{opacity:0}to{opacity:1}}
+@keyframes limbo-auto-sheet-in {from{transform:translateY(100%)}to{transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.limbo-auto-modal-overlay,.limbo-auto-modal{animation:none;}}
