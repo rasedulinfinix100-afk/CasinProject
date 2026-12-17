@@ -23,10 +23,10 @@ export default function LimboFairnessModal(p:{
   const [view,setView]=useState<"main"|"change_seed"|"verify_seed">("main");
   if(!p.open) return null;
   const runVerify=async()=>{try{setVerified(p.bet?await verifyBet(p.bet):false);}catch{setVerified(false);}};
-  return <div className="limbo-modal-overlay" onClick={p.onClose}>
-    <div className="limbo-modal-content" onClick={e=>e.stopPropagation()}>
-      <div className="limbo-modal-header"><h3>Provably Fair</h3><button onClick={p.onClose}>✕</button></div>
-      <div className="limbo-modal-body">
+  return <div className="limbo-unified-modal-overlay" onClick={p.onClose}>
+    <section className="limbo-unified-modal-card" role="dialog" aria-modal="true" aria-labelledby="limbo-fairness-title" onClick={e=>e.stopPropagation()}>
+      <header className="limbo-unified-modal-header"><h3 id="limbo-fairness-title">Provably Fair</h3><button type="button" onClick={p.onClose} aria-label="Close">×</button></header>
+      <div className="limbo-unified-modal-body">
         {view==="main"&&<>
           <p style={{color:"#aaa",fontSize:13,marginBottom:15}}>Limbo uses a provably fair system to verify each completed roll.</p>
           <div className="limbo-fairness-group"><label>Server Seed (Hashed)</label><div className="limbo-fairness-input"><code>{p.bet?.server_seed_hash??p.commitmentHash??"Available after first round"}</code></div></div>
@@ -47,6 +47,6 @@ export default function LimboFairnessModal(p:{
           <button className={`limbo-btn-secondary ${verified?"verified":""}`} style={{width:"100%",marginTop:10}} onClick={runVerify}>{verified===null?"Run Verification":verified?"Verified ✓":"Verification Failed"}</button>
         </>}
       </div>
-    </div>
+    </section>
   </div>;
 }
