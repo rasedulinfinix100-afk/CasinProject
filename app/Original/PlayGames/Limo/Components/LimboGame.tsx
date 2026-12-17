@@ -124,7 +124,6 @@ export default function LimboGame() {
         if(response.balance!=null){setBalance(Number(response.balance));setOptimisticBalance(null);}
         if(response.bet.status==="accepted"&&!retrying){
           setPendingRequestId(requestId);setPlayStage("resolving");
-          setErrorMsg("Bet accepted. Finalizing the round result…");
           resolvingRequestRef.current=requestId;backgroundResolutionStarted=true;
           void (async()=>{
             try{
@@ -184,7 +183,7 @@ export default function LimboGame() {
       <div className="limbo-game-container">
         <LimboTopBar balance={displayedBalance} onBack={()=>router.back()}/>
         <div className="limbo-main-area">
-          <LimboErrorBanner message={errorMsg}/>
+          <LimboErrorBanner message={errorMsg==="Bet accepted. Finalizing the round result…"?"":errorMsg}/>
           <section className="limbo-display-area" aria-label="Limbo game result">
             <div className="limbo-recent-results" aria-label="Recent results">
               {settledBets.slice(0,6).map(bet=><span key={bet.id} className={`limbo-recent-result ${bet.is_win?"win":"lose"}`}>{Number(bet.result_multiplier??0).toFixed(2)}x</span>)}
