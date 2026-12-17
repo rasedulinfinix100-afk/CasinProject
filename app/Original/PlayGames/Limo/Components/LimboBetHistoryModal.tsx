@@ -21,9 +21,11 @@ export default function LimboBetHistoryModal(p:{open:boolean;bets:LimboBet[];onC
               <span className={b.profit_bdt>0?"win":"loss"}>{b.profit_bdt>0?"+":""}{b.profit_bdt.toFixed(2)}</span>
             </div>)}
           </div>
-          {visibleCount<p.bets.length&&<button type="button" className="limbo-history-load-more" onClick={()=>setVisibleCount(count=>Math.min(count+6,p.bets.length))}>Load more</button>}
         </>}
       </div>
+      {visibleCount<p.bets.length&&<div className="limbo-history-load-more-wrap">
+        <button type="button" className="limbo-history-load-more" onClick={()=>setVisibleCount(count=>Math.min(count+6,p.bets.length))}>Load more</button>
+      </div>}
     </section>
   </div>;
 }
