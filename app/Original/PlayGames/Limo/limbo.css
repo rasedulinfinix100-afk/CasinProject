@@ -1547,63 +1547,61 @@ html, body, .stake-app, .stake-main { background:#202827 !important; color:#f7f9
 }
 
 
-/* Limbo mobile fit: 85% zoom with width compensation and no horizontal offset. */
+/* Limbo mobile fit: remove oversized zoom compensation; use viewport-bounded card width. */
 .limbo-main-area {
-  zoom: 0.85;
+  zoom: 1;
   transform: none;
-  width: 117.64705882%;
-  max-width: none;
+  width: calc(100% - 16px);
+  max-width: 600px;
   box-sizing: border-box;
   min-width: 0;
-  align-self: flex-start;
-  margin-left: 0;
-  margin-right: 0;
+  align-self: center;
+  margin: 4px auto;
 }
-.limbo-main-area,
-.limbo-controls-card,
-.limbo-control-group,
-.limbo-amount-input-wrap,
-.limbo-bottom-tabs {
-  min-width: 0;
-  box-sizing: border-box;
-}
-.limbo-controls-card,
-.limbo-control-group,
-.limbo-amount-input-wrap,
-.limbo-bottom-tabs {
+.limbo-controls-card {
   width: 100%;
   max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.limbo-amount-input-wrap,
+.limbo-control-group {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 .limbo-amount-input-wrap input {
   min-width: 0;
   flex: 1 1 0;
 }
 .limbo-quick-btns {
-  flex: 0 0 auto;
+  flex: 0 1 auto;
   min-width: 0;
   gap: 3px;
 }
 .limbo-quick-btns button {
   flex: 0 1 32px;
   width: 32px;
-  min-width: 26px;
+  min-width: 24px;
 }
 .limbo-target-arrows {
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  min-width: 0;
   gap: 3px;
 }
 .limbo-target-arrows button {
   flex: 0 1 32px;
   width: 32px;
-  min-width: 26px;
+  min-width: 24px;
 }
-.limbo-label-row {
+.limbo-bottom-tabs {
+  width: auto;
+  max-width: none;
+  margin-left: -10px;
+  margin-right: -10px;
   min-width: 0;
-  gap: 8px;
-}
-.limbo-chance-label {
-  min-width: 0;
-  white-space: nowrap;
+  box-sizing: border-box;
 }
 .limbo-bottom-tabs button {
   min-width: 0;
@@ -1612,9 +1610,8 @@ html, body, .stake-app, .stake-main { background:#202827 !important; color:#f7f9
 }
 @media (max-width: 500px) {
   .limbo-main-area {
-    width: 117.64705882%;
-    margin-left: 0;
-    margin-right: 0;
+    width: calc(100% - 16px);
     max-width: none;
+    margin: 4px auto;
   }
 }
