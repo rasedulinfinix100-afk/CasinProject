@@ -34,6 +34,7 @@ export default function LimboGame() {
   const [isFairnessOpen,setIsFairnessOpen]=useState(false);
   const [isBetHistoryOpen,setIsBetHistoryOpen]=useState(false);
   const [isBootstrapping,setIsBootstrapping]=useState(true);
+  const resolvingRequestRef=useRef<string|null>(null);
 
   const latestBet=bets.find(b=>b.status==="settled")??null;
   const fairnessBet=bets.find(b=>["pending_debit","accepted","settlement_pending"].includes(b.status))??latestBet;
@@ -64,52 +65,67 @@ export default function LimboGame() {
     const bounded=Math.min(n,1000000);setTargetMultiplier(bounded);setChance(99/bounded);
   };
   const handlePlay=async()=>{
-    if(isRolling)return;
+    if(isRolling||resolvingRequestRef.current)return;
     const amount=Number(betAmount);
-    if(!Number.isFinite(amount)||amount<=0){setErrorMsg("Please enter a valid bet amount.");return;}
+    if(!pendingRequestId&&(!Number.isFinite(amount)||amount<=0)){setErrorMsg("Please enter a valid bet amount.");return;}
     const requestId=pendingRequestId??crypto.randomUUID();
-    setIsRolling(true);setPlayStage("debiting");setErrorMsg("");setDisplayMultiplier(1);
+    const payload={client_request_id:requestId,stake_bdt:amount,target_multiplier:targetMultiplier,client_seed:clientSeed};
+    const retrying=Boolean(pendingRequestId);
+    let backgroundResolutionStarted=false;
+    setIsRolling(true);setPlayStage(retrying?"resolving":"debiting");setErrorMsg("");setDisplayMultiplier(1);
     if(soundEnabled){try{const audio=new Audio("https://assets.mixkit.co/active_storage/sfx/2358/2358-preview.mp3");audio.volume=.5;void audio.play().catch(()=>{});}catch{}}
+    const applyBet=(bet:LimboBet)=>{
+      setBets(current=>[bet,...current.filter(b=>b.id!==bet.id)].slice(0,50));
+      setCommitmentHash(bet.server_seed_hash??null);
+      if(bet.status==="settled"){
+        setDisplayMultiplier(Number(bet.result_multiplier??1));setPendingRequestId(null);setErrorMsg("");
+      }else if(bet.status==="failed"){
+        setDisplayMultiplier(1);setPendingRequestId(null);setCommitmentHash(null);
+        setErrorMsg("Bet was not accepted. Check your balance and try again.");
+      }else setPendingRequestId(requestId);
+    };
     try{
-      const playPayload={action:"play",client_request_id:requestId,stake_bdt:amount,target_multiplier:targetMultiplier,client_seed:clientSeed};
-      // One browser-to-Limbo request: the server commits, debits, resolves and settles this round.
-      const response=await callLimboApi(playPayload);
+      // First request returns after the wallet debit is authoritatively accepted.
+      const response=await callLimboApi({action:retrying?"play":"prepare",...payload});
       if(response.bet){
-        setBets(current=>[response.bet!,...current.filter(b=>b.id!==response.bet!.id)].slice(0,50));
-        setCommitmentHash(response.bet.server_seed_hash??null);
-        if(response.bet.status==="settled"){
-          if(response.balance!=null)setBalance(Number(response.balance));
-          setDisplayMultiplier(Number(response.bet.result_multiplier??1));
-          setPendingRequestId(null);setErrorMsg("");
-        }else if(response.bet.status==="failed"){
-          setDisplayMultiplier(1);
-          setPendingRequestId(null);
-          setCommitmentHash(null);
-          setErrorMsg("Bet was not accepted. Check your balance and try again.");
-        }else{
-          setPendingRequestId(requestId);
-          setErrorMsg("Round result is pending settlement. Press Bet again to safely retry.");
-        }
+        applyBet(response.bet);
+        if(response.balance!=null)setBalance(Number(response.balance));
+        if(response.bet.status==="accepted"&&!retrying){
+          setPendingRequestId(requestId);setPlayStage("resolving");
+          setErrorMsg("Bet accepted. Finalizing the round result…");
+          setIsRolling(false);resolvingRequestRef.current=requestId;backgroundResolutionStarted=true;
+          void (async()=>{
+            try{
+              const settled=await callLimboApi({action:"play",...payload});
+              if(settled.bet){
+                applyBet(settled.bet);
+                if(settled.balance!=null)setBalance(Number(settled.balance));
+                if(settled.bet.status!=="settled"&&settled.bet.status!=="failed")
+                  setErrorMsg("Round result is pending confirmation. Tap Retry to reconcile safely.");
+              }else{
+                setPendingRequestId(requestId);setErrorMsg("Round result is pending confirmation. Tap Retry to reconcile safely.");
+              }
+            }catch(error:any){
+              const details=error?.details;if(details?.bet)applyBet(details.bet);
+              setPendingRequestId(requestId);
+              setErrorMsg(error?.message??"Round result is pending confirmation. Tap Retry to reconcile safely.");
+            }finally{resolvingRequestRef.current=null;setPlayStage("idle");}
+          })();
+        }else if(response.bet.status==="settled"&&response.balance!=null)setBalance(Number(response.balance));
       }else if(response.pending){
-        setPendingRequestId(requestId);
-        setErrorMsg("Round is being reconciled. Press Bet again to retry.");
-      }
+        setPendingRequestId(requestId);setErrorMsg("Round is being reconciled. Tap Retry to continue safely.");
+      }else setErrorMsg("The server did not confirm bet acceptance. Please retry.");
     }catch(error:any){
       const details=error?.details;
       if(details?.pending_request_id)setPendingRequestId(details.pending_request_id);
       if(details?.bet){
-        setBets(current=>[details.bet,...current.filter(b=>b.id!==details.bet.id)].slice(0,50));
-        if(["pending_debit","accepted","settlement_pending"].includes(details.bet.status)){
+        applyBet(details.bet);
+        if(["pending_debit","accepted","settlement_pending"].includes(details.bet.status))
           setPendingRequestId(details.bet.client_request_id);
-          setCommitmentHash(details.bet.server_seed_hash??null);
-        }
       }
       if(error?.status===401)router.replace("/User/Account/login/");
-      else{
-        setErrorMsg(error?.message??"Bet request failed.");
-        if(error?.status===202||details?.pending)setPendingRequestId(requestId);
-      }
-    }finally{setIsRolling(false);setPlayStage("idle");}
+      else{setErrorMsg(error?.message??"Bet request failed.");if(error?.status===202||details?.pending)setPendingRequestId(requestId);}
+    }finally{if(!backgroundResolutionStarted){setIsRolling(false);setPlayStage("idle");}}
   };
 
   return <div className="stake-app">
@@ -119,7 +135,7 @@ export default function LimboGame() {
         <div className="limbo-main-area">
           <LimboErrorBanner message={errorMsg}/>
           <section className="limbo-display-area" aria-label="Limbo game result">
-            <div className={`limbo-result-caption ${isRolling?"is-processing":pendingRequestId?"needs-retry":""}`} role="status" aria-live="polite">{isRolling?"Processing your bet securely…":pendingRequestId?"Previous round needs confirmation — tap Retry":"Game result will be displayed"}</div>
+            <div className={`limbo-result-caption ${isRolling?"is-processing":pendingRequestId?"needs-retry":""}`} role="status" aria-live="polite">{isRolling?"Processing your bet securely…":pendingRequestId&&playStage==="resolving"?"Bet accepted — finalizing round…":pendingRequestId?"Previous round needs confirmation — tap Retry":"Game result will be displayed"}</div>
             <div className={`limbo-multiplier-text ${isRolling?"rolling":latestBet?.is_win===true?"win":latestBet?.is_win===false?"lose":""}`}>{displayMultiplier.toFixed(2)}x</div>
           </section>
           <LimboBetControls betAmount={betAmount} setBetAmount={setBetAmount} targetMultiplier={targetMultiplier}
