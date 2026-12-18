@@ -1,6 +1,13 @@
 # CasinProject — Master Roadmap
 
-Last reviewed: 2026-12-18 (Homepage banner rounded corners and deployment queue audit)
+Last reviewed: 2026-12-18 (Homepage horizontal gutter reduction)
+
+### Homepage horizontal spacing correction — 2026-12-18
+- [x] Remove the 620px homepage content width cap that created large left/right blank gutters on mobile.
+- [x] Set homepage content to full available width with 4px outer gutters.
+- [x] Reduce banner and game-card horizontal padding to 4px while preserving the rounded banner, card proportions, three-column grid and existing content order.
+- [x] Keep all changes frontend-only; no Supabase, Edge Function, SQL, wallet or game logic changes.
+
 
 ### Homepage banner corner refinement and deployment queue audit — 2026-12-18
 - [x] Restore rounded corners on the homepage banner image container (10px desktop and mobile) while preserving the existing banner width, alignment, aspect ratios, image crop and spacing.
