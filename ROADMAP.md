@@ -1,6 +1,13 @@
 # CasinProject — Master Roadmap
 
-Last reviewed: 2026-12-18 (Homepage quick-action buttons)
+Last reviewed: 2026-12-18 (Homepage quick-action primary color and white SVG icons)
+
+## Homepage quick actions — primary red palette and white SVG icons (2026-12-18)
+- [x] Restyle all four quick-action buttons using the site's primary red palette (`#FF304D`) with a darker red gradient, subtle red shadow and white text.
+- [x] Set all inline SVG icons to white; Deposit uses a deposit/down-arrow-to-tray symbol, Withdrawal uses an upward withdrawal symbol, Cashback uses a circular cashback arrow, and Mission retains its own icon.
+- [x] Preserve the four-column row, existing destinations, and Mission placeholder behavior.
+- [x] CSS and roadmap only; no Supabase, SQL, Edge Function, Wallet API, database or game logic changes.
+
 
 ## Homepage — four quick-action buttons below banner (2026-12-18)
 - [x] Add four compact pill-style actions in one horizontal row immediately below the existing Home Page banner: Deposit, Withdrawal, Cashback and Mission.
