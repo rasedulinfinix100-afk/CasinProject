@@ -6513,7 +6513,7 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Kept Project 1 entirely unchanged. No Project 1 SQL, Wallet API, Edge Function, secret, trigger, policy, or financial logic was edited or redeployed.
 - [x] Added Project 2-only reward configuration, rebate-rate history, level definitions, game registry, settled-wager/rebate events, reward claims, separate turnover-allocation events, and Reward Admin audit storage with RLS/service-role-only access.
 - [x] Added atomic server-side RPCs for idempotent settled-bet ingestion, Level Bonus claims, Rebate claims, exact player/admin summaries, and independent turnover allocation.
-- [x] Deployed new Project 2 Edge Function reward-engine-api v9. Existing Universal Gaming Bridge v13 and all existing game settlement functions remain unchanged.
+- [x] Deployed new Project 2 Edge Function reward-engine-api v10. Existing Universal Gaming Bridge v13 and all existing game settlement functions remain unchanged.
 - [x] Registered current database adapters for Aviator, Aviator Studio and Limbo. Jackpot A is registered but remains disabled in the Reward registry until explicitly enabled after its game status is verified.
 - [x] Added Universal Wager & Reward push contract v1.0.0 for future games. Game API credentials are hashed in Project 2 and must remain server-side.
 - [x] Added player route /User/My/LevelUp/ with cumulative Wager, Level Bonus claim requests, per-Bet Rebate and claim history.

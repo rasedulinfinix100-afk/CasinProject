@@ -39,7 +39,7 @@ async function adminIdentity(req: Request) {
   const { data, error } = await db.from("game_admins").select("user_id,role,status,permissions")
     .eq("user_id", user.userId).eq("status", "active").maybeSingle();
   if (error || !data) return null;
-  const allowed = data.role === "super_admin" || data.permissions?.manage_rewards === true || data.permissions?.manage_settings === true;
+  const allowed = data.role === "super_admin" || data.permissions?.manage_rewards === true;
   return allowed ? { ...user, admin: data } : null;
 }
 async function writeAudit(actor: string, action: string, before: unknown, after: unknown, reason: string) {
