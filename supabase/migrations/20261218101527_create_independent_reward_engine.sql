@@ -79,6 +79,8 @@ create table if not exists public.reward_turnover_events (
 );
 
 
+create index if not exists reward_turnover_events_claim_idx on public.reward_turnover_events(claim_id,created_at);
+
 create table if not exists public.reward_admin_audit (
  id bigint generated always as identity primary key, actor_user_id uuid not null, target_user_id uuid,
  action text not null check(action in ('rebate_settings','level_save','level_disable','reconcile','claim_cancel','game_registry_save')),
