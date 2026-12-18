@@ -237,18 +237,10 @@ Deno.serve(async (req: Request) => {
     const claimId = body.claim_id;
     const reason = typeof body.reason === "string" ? body.reason.trim() : "";
     if (!uuid(claimId) || reason.length < 5 || reason.length > 500) return reply({ error: "INVALID_CLAIM_CANCEL" }, 400);
-    const { data: before } = await db.from("reward_claims").select("*").eq("id", claimId).maybeSingle();
-    if (!before || before.status !== "requested_wallet_pending") return reply({ error: "CLAIM_NOT_CANCELLABLE" }, 409);
-    const { data, error } = await db.from("reward_claims").update({ status: "cancelled", updated_at: new Date().toISOString() })
-      .eq("id", claimId).eq("status", "requested_wallet_pending").select("*").maybeSingle();
-    if (error || !data) return reply({ error: "CLAIM_CANCEL_FAILED" }, 409);
-    if (before.reward_type === "rebate") {
-      const { error: releaseError } = await db.from("reward_bet_events").update({ rebate_claim_id: null })
-        .eq("rebate_claim_id", claimId);
-      if (releaseError) return reply({ error: "CLAIM_CANCEL_RELEASE_FAILED" }, 500);
-    }
-    try { await writeAudit(admin.userId, "claim_cancel", before, data, reason); }
-    catch { return reply({ error: "CLAIM_CANCEL_AUDIT_FAILED" }, 500); }
+    const { data, error } = await db.rpc("reward_cancel_claim", {
+      p_claim_id: claimId, p_actor: admin.userId, p_reason: reason
+    });
+    if (error || !data) return reply({ error: error?.message || "CLAIM_CANCEL_FAILED" }, 409);
     return reply({ cancelled: true, claim: data });
   }
 
