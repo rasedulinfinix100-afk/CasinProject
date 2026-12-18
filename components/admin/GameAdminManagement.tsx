@@ -1,5 +1,5 @@
 'use client';
-import { useCallback,useEffect,useState } from 'react';
+import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { aviatorAdminAccessRequest } from '../../lib/aviatorAdmin';
 import './GameAdminManagement.css';
 const roles=['game_admin','game_operator','game_auditor'];
