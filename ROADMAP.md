@@ -1,6 +1,11 @@
 # CasinProject — Master Roadmap
 
-Last reviewed: 2026-12-18 (Homepage quick-action primary color and white SVG icons)
+Last reviewed: 2026-12-18 (Homepage quick-action button height refinement)
+
+## Homepage quick actions — slimmer button height (2026-12-18)
+- [x] Reduce the four quick-action buttons' vertical height and padding while retaining their primary red gradient, white SVG icons, labels, horizontal alignment and destinations.
+- [x] No Supabase, SQL, Edge Function, Wallet API, database or game logic changes.
+
 
 ## Homepage quick actions — primary red palette and white SVG icons (2026-12-18)
 - [x] Restyle all four quick-action buttons using the site's primary red palette (`#FF304D`) with a darker red gradient, subtle red shadow and white text.
