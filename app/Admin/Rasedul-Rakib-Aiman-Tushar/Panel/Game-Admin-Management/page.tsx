@@ -1,0 +1,3 @@
+import AdminShell from '../../../../../components/admin/AdminShell';
+import GameAdminManagement from '../../../../../components/admin/GameAdminManagement';
+export default function GameAdminManagementRoute(){return <AdminShell requireGameAdminManagement title="Game Admin Management" subtitle="Manage Project 2 Game Admin roles, game scopes, permissions and audit history."><GameAdminManagement /></AdminShell>;}

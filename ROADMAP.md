@@ -6505,3 +6505,30 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [ ] Build the `app/User/My/LevelUp/` page only after the owner approves the audited design and its UI/behavior.
 - [x] Status at recording: Planning only. No database, SQL, Edge Function, API, existing engine, wallet logic or frontend function was changed or authorized by this planning entry.
 
+
+
+## Level Up & Universal Wager Reward — implementation milestone (2026-12-18)
+
+- [x] Completed the read-only audit of Project 2 game settlement records and confirmed the existing Project 1 wallet adapter is bridge-session scoped to bet debit/settlement/refund; it is not a safe generic Level/Rebate payout adapter.
+- [x] Kept Project 1 entirely unchanged. No Project 1 SQL, Wallet API, Edge Function, secret, trigger, policy, or financial logic was edited or redeployed.
+- [x] Added Project 2-only reward configuration, rebate-rate history, level definitions, game registry, settled-wager/rebate events, reward claims, separate turnover-allocation events, and Reward Admin audit storage with RLS/service-role-only access.
+- [x] Added atomic server-side RPCs for idempotent settled-bet ingestion, Level Bonus claims, Rebate claims, exact player/admin summaries, and independent turnover allocation.
+- [x] Deployed new Project 2 Edge Function reward-engine-api v7. Existing Universal Gaming Bridge v13 and all existing game settlement functions remain unchanged.
+- [x] Registered current database adapters for Aviator, Aviator Studio and Limbo. Jackpot A is registered but remains disabled in the Reward registry until explicitly enabled after its game status is verified.
+- [x] Added Universal Wager & Reward push contract v1.0.0 for future games. Game API credentials are hashed in Project 2 and must remain server-side.
+- [x] Added player route /User/My/LevelUp/ with cumulative Wager, Level Bonus claim requests, per-Bet Rebate and claim history.
+- [x] Added Admin route /Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Reward-management/ for Level and Rebate settings, game registration, reconciliation, claim review and Reward Admin audit.
+- [x] Added Admin route /Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Game-Admin-Management/ using the existing Project 2 Game Admin API and existing Super Admin identity; no role was newly granted or changed.
+- [x] Added static-export artifact checks for the new player and Admin routes.
+- [x] Transactional database tests passed for cumulative Wager, ৳0.01 per-Bet Rebate, Level/Rebate claim idempotency, multiplier snapshots, settlement deduplication and non-overlapping turnover allocation. All synthetic test data was rolled back.
+- [ ] Current game settlement functions are intentionally unchanged. Current database-backed games are reconciled when a player opens Level Up or an Admin runs reconciliation; future registered push-contract games can send server-side settlement events.
+- [ ] Wallet credit is deliberately pending. Project 1 remains unchanged, so claim records stay in requested_wallet_pending; no wallet balance is credited and no Project 1 withdrawal-turnover guard is activated. A separate explicit authorization is required before wiring payouts to Project 1.
+- [ ] Complete GitHub Actions build/deployment and signed-in browser verification for the new routes and APIs.
+- [ ] Verify normal users are denied from Reward Admin and Game Admin APIs, and verify claims remain pending without any wallet mutation.
+
+## Main Admin Panel — Reward and Game Admin additions (2026-12-18)
+
+- [x] Add Level Up & Rebate to the Admin sidebar and dashboard Quick Access.
+- [x] Add role-scoped access checks for Reward Admin and Game Admin Management using Project 2 server-side authorization.
+- [x] Keep Main Admin dashboard's existing Central User System data source read-only; no Project 1 changes were made.
+- [ ] Complete mobile/browser UI checks and verify role denial with a normal user account.

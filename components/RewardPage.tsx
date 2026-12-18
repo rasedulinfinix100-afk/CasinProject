@@ -1,6 +1,7 @@
 'use client';
 
 import SiteHeader from './SiteHeader';
+import Link from 'next/link';
 import './RewardPage.css';
 
 const rewards = [
@@ -27,6 +28,7 @@ export default function RewardPage() {
           <h1>My Rewards</h1>
           <p>Choose a reward and claim it when available.</p>
         </section>
+        <Link href="/User/My/LevelUp/" className="rr-levelup-link"><span>LEVEL UP & REBATE</span><strong>View your Wager progress and rewards <i>›</i></strong></Link>
         <section className="rr-reward-list" aria-label="Reward categories">
           {rewards.map((reward) => (
             <article className={'rr-reward-row rr-reward-' + reward.tone} key={reward.title}>

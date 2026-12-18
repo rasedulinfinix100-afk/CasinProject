@@ -1,0 +1,287 @@
+import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+const P1_URL = "https://fvoufgrczbtjryguyekk.supabase.co";
+const P1_KEY = "sb_publishable_DmR9YH1jYVCPF-MsV6UNNg_BPuY6Msd";
+const URL = Deno.env.get("SUPABASE_URL") ?? "";
+const SERVICE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+const db = createClient(URL, SERVICE, { auth: { persistSession: false, autoRefreshToken: false } });
+const headers = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info, x-reward-game-key",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Content-Type": "application/json",
+  "Cache-Control": "no-store"
+};
+const reply = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers });
+const uuid = (v: unknown): v is string => typeof v === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(v);
+const roundMoney = (v: number) => Math.round((v + Number.EPSILON) * 100) / 100;
+const sha256 = async (value: string) => {
+  const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(bytes), x => x.toString(16).padStart(2, "0")).join("");
+};
+
+async function authenticate(req: Request) {
+  const authHeader = req.headers.get("Authorization") ?? "";
+  if (!authHeader.startsWith("Bearer ")) return null;
+  const token = authHeader.slice(7);
+  if (token.length < 40 || token.length > 8192) return null;
+  try {
+    const auth = createClient(P1_URL, P1_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
+    const { data, error } = await auth.auth.getUser(token);
+    if (error || !data.user || !uuid(data.user.id)) return null;
+    return { userId: data.user.id };
+  } catch { return null; }
+}
+async function adminIdentity(req: Request) {
+  const user = await authenticate(req);
+  if (!user) return null;
+  const { data, error } = await db.from("game_admins").select("user_id,role,status,permissions")
+    .eq("user_id", user.userId).eq("status", "active").maybeSingle();
+  if (error || !data) return null;
+  const allowed = data.role === "super_admin" || data.permissions?.manage_rewards === true || data.permissions?.manage_settings === true;
+  return allowed ? { ...user, admin: data } : null;
+}
+async function writeAudit(actor: string, action: string, before: unknown, after: unknown, reason: string) {
+  const target = (after as any)?.player_user_id ?? (before as any)?.player_user_id ?? actor;
+  const { error } = await db.from("reward_admin_audit").insert({
+    actor_user_id: actor, target_user_id: target, action,
+    before_state: before ?? null, after_state: after ?? null, reason
+  });
+  if (error) throw error;
+}
+async function readSettledBets(game: string, playerId?: string) {
+  const filterPlayer = (q: any) => playerId ? q.eq("player_user_id", playerId) : q;
+  if (game === "aviator") {
+    let q = db.from("aviator_bets").select("id,player_user_id,stake_bdt,payout_bdt,status,settled_at")
+      .in("status", ["cashed_out", "lost"]).not("settled_at", "is", null).order("settled_at", { ascending: true }).limit(5000);
+    const { data, error } = await filterPlayer(q);
+    if (error) throw error;
+    return (data ?? []).map((x: any) => ({ game_key: game, source_bet_id: x.id, player_user_id: x.player_user_id, bet_amount_bdt: x.stake_bdt, returned_amount_bdt: x.payout_bdt, source_status: x.status, settled_at: x.settled_at }));
+  }
+  if (game === "aviator_studio") {
+    let q = db.from("aviator_studio_bets").select("id,player_user_id,stake_bdt,payout_bdt,status,settled_at")
+      .in("status", ["cashed_out", "lost"]).not("settled_at", "is", null).order("settled_at", { ascending: true }).limit(5000);
+    const { data, error } = await filterPlayer(q);
+    if (error) throw error;
+    return (data ?? []).map((x: any) => ({ game_key: game, source_bet_id: x.id, player_user_id: x.player_user_id, bet_amount_bdt: x.stake_bdt, returned_amount_bdt: x.payout_bdt, source_status: x.status, settled_at: x.settled_at }));
+  }
+  if (game === "jackpot_a") {
+    let q = db.from("jackpot_a_spins").select("id,player_user_id,stake_bdt,payout_bdt,status,settled_at")
+      .eq("status", "settled").not("settled_at", "is", null).order("settled_at", { ascending: true }).limit(5000);
+    const { data, error } = await filterPlayer(q);
+    if (error) throw error;
+    return (data ?? []).map((x: any) => ({ game_key: game, source_bet_id: x.id, player_user_id: x.player_user_id, bet_amount_bdt: x.stake_bdt, returned_amount_bdt: x.payout_bdt, source_status: x.status, settled_at: x.settled_at }));
+  }
+  if (game === "limbo") {
+    let q = db.from("limbo_bets").select("id,player_user_id,stake_bdt,payout_bdt,status,settled_at")
+      .eq("status", "settled").not("settled_at", "is", null).order("settled_at", { ascending: true }).limit(5000);
+    const { data, error } = await filterPlayer(q);
+    if (error) throw error;
+    return (data ?? []).map((x: any) => ({ game_key: game, source_bet_id: x.id, player_user_id: x.player_user_id, bet_amount_bdt: x.stake_bdt, returned_amount_bdt: x.payout_bdt, source_status: x.status, settled_at: x.settled_at }));
+  }
+  return [];
+}
+async function processEvents(events: any[]) {
+  let processed = 0, duplicates = 0, turnoverAllocations = 0;
+  for (let i = 0; i < events.length; i += 500) {
+    const { data, error } = await db.rpc("reward_process_settlement_batch", { p_events: events.slice(i, i + 500) });
+    if (error) throw error;
+    processed += Number(data?.processed ?? 0);
+    duplicates += Number(data?.duplicates ?? 0);
+    turnoverAllocations += Number(data?.turnover_allocations ?? 0);
+  }
+  return { processed, duplicates, turnover_allocations: turnoverAllocations };
+}
+Deno.serve(async (req: Request) => {
+  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers });
+  if (req.method !== "POST") return reply({ error: "METHOD_NOT_ALLOWED" }, 405);
+  if (!URL || !SERVICE) return reply({ error: "FUNCTION_CONFIGURATION_UNAVAILABLE" }, 503);
+  const body = await req.json().catch(() => null);
+  if (!body || typeof body !== "object" || Array.isArray(body)) return reply({ error: "INVALID_JSON" }, 400);
+  const action = String(body.action ?? "");
+
+  if (action === "settlement_event") {
+    const gameKey = String(body.game_key ?? "").trim().toLowerCase();
+    const gameSecret = req.headers.get("x-reward-game-key") ?? "";
+    if (!/^[a-z0-9][a-z0-9_-]{1,63}$/.test(gameKey) || gameSecret.length < 32 || gameSecret.length > 256) return reply({ error: "GAME_CREDENTIALS_REQUIRED" }, 401);
+    const { data: game, error } = await db.from("reward_game_registry").select("game_key,status,source_type,api_key_hash")
+      .eq("game_key", gameKey).maybeSingle();
+    if (error || !game || game.status !== "active" || game.source_type !== "push" || !game.api_key_hash) return reply({ error: "GAME_NOT_AUTHORIZED_FOR_REWARD_EVENTS" }, 403);
+    if (await sha256(gameSecret) !== game.api_key_hash) return reply({ error: "INVALID_GAME_CREDENTIAL" }, 401);
+    const event = {
+      game_key: gameKey, source_bet_id: body.source_bet_id, player_user_id: body.player_user_id,
+      bet_amount_bdt: body.bet_amount_bdt, returned_amount_bdt: body.returned_amount_bdt ?? 0,
+      source_status: body.source_status, settled_at: body.settled_at
+    };
+    if (!uuid(event.source_bet_id) || !uuid(event.player_user_id) ||
+      !Number.isFinite(Number(event.bet_amount_bdt)) || Number(event.bet_amount_bdt) <= 0 ||
+      !Number.isFinite(Number(event.returned_amount_bdt)) || Number(event.returned_amount_bdt) < 0 ||
+      !["settled", "cashed_out", "lost", "completed"].includes(String(event.source_status)) ||
+      !Number.isFinite(Date.parse(String(event.settled_at)))) return reply({ error: "INVALID_SETTLEMENT_EVENT" }, 400);
+    try {
+      const result = await processEvents([{ ...event, bet_amount_bdt: roundMoney(Number(event.bet_amount_bdt)), returned_amount_bdt: roundMoney(Number(event.returned_amount_bdt)) }]);
+      return reply({ accepted: true, contract_version: "1.0.0", ...result });
+    } catch { return reply({ error: "REWARD_EVENT_PROCESSING_FAILED" }, 500); }
+  }
+
+  const user = await authenticate(req);
+  if (!user) return reply({ error: "AUTHENTICATION_REQUIRED" }, 401);
+
+  if (action === "player_summary") {
+    try {
+      const registry = await db.from("reward_game_registry").select("game_key").eq("status", "active").eq("source_type", "database");
+      if (registry.error) throw registry.error;
+      const events: any[] = [];
+      for (const game of registry.data ?? []) events.push(...await readSettledBets(game.game_key, user.userId));
+      const sync = await processEvents(events);
+      const { data, error } = await db.rpc("reward_player_summary", { p_user_id: user.userId });
+      if (error || !data) throw error ?? new Error("PLAYER_REWARD_READ_FAILED");
+      return reply({ ...data, sync });
+    } catch { return reply({ error: "PLAYER_REWARD_DATA_UNAVAILABLE" }, 500); }
+  }
+
+  if (action === "claim_level" || action === "claim_rebate") {
+    const idempotency = typeof body.idempotency_key === "string" ? body.idempotency_key : crypto.randomUUID();
+    if (idempotency.length < 8 || idempotency.length > 128) return reply({ error: "INVALID_IDEMPOTENCY_KEY" }, 400);
+    const rpc = action === "claim_level"
+      ? await db.rpc("reward_claim_level", { p_user_id: user.userId, p_level_number: Number(body.level_number), p_idempotency_key: idempotency })
+      : await db.rpc("reward_claim_rebate", { p_user_id: user.userId, p_idempotency_key: idempotency });
+    if (rpc.error) return reply({ error: rpc.error.message || "REWARD_CLAIM_FAILED" }, 409);
+    return reply({ claim: rpc.data, wallet_credit_enabled: false, message: "Claim request saved. Wallet credit is pending separate Project 1 authorization." });
+  }
+
+  const admin = await adminIdentity(req);
+  if (!admin) return reply({ error: "REWARD_ADMIN_PERMISSION_REQUIRED" }, 403);
+  if (action === "admin_check") return reply({ authorized: true, role: admin.admin.role, user_id: admin.userId });
+
+  if (action === "admin_summary") {
+    const { data, error } = await db.rpc("reward_admin_summary");
+    if (error || !data) return reply({ error: "REWARD_ADMIN_DATA_UNAVAILABLE" }, 500);
+    return reply(data);
+  }
+
+  if (action === "settings_save") {
+    const percent = Number(body.rebate_percent);
+    const multiplier = Number(body.rebate_turnover_multiplier);
+    if (!Number.isFinite(percent) || percent < 0 || percent > 100 || !Number.isFinite(multiplier) || multiplier < 0 || multiplier > 10000)
+      return reply({ error: "INVALID_REBATE_SETTINGS" }, 400);
+    const { data, error } = await db.rpc("reward_update_settings", {
+      p_rebate_enabled: body.rebate_enabled === true,
+      p_rebate_percent: percent,
+      p_turnover_multiplier: multiplier,
+      p_actor: admin.userId
+    });
+    if (error) return reply({ error: "REBATE_SETTINGS_SAVE_FAILED" }, 500);
+    return reply({ saved: true, settings: data });
+  }
+
+  if (action === "level_save") {
+    const level = Number(body.level_number);
+    const name = typeof body.level_name === "string" ? body.level_name.trim() : "";
+    const wager = Number(body.cumulative_wager_required_bdt);
+    const bonus = Number(body.bonus_amount_bdt);
+    const multiplier = Number(body.turnover_multiplier);
+    if (!Number.isInteger(level) || level < 1 || level > 1000 || name.length < 2 || name.length > 40 ||
+      ![wager, bonus, multiplier].every(Number.isFinite) || wager <= 0 || bonus <= 0 || multiplier < 0 || multiplier > 10000)
+      return reply({ error: "INVALID_LEVEL_CONFIGURATION" }, 400);
+    const { data: before } = await db.from("reward_levels").select("*").eq("level_number", level).maybeSingle();
+    const { data, error } = await db.from("reward_levels").upsert({
+      level_number: level, level_name: name, cumulative_wager_required_bdt: roundMoney(wager),
+      bonus_amount_bdt: roundMoney(bonus), turnover_multiplier: multiplier,
+      enabled: body.enabled !== false, updated_by: admin.userId, updated_at: new Date().toISOString()
+    }, { onConflict: "level_number" }).select("*").single();
+    if (error) return reply({ error: "LEVEL_SAVE_FAILED" }, 500);
+    try { await writeAudit(admin.userId, "level_save", before, data, "Level threshold and bonus configuration updated"); }
+    catch { return reply({ error: "LEVEL_SAVED_AUDIT_FAILED" }, 500); }
+    return reply({ saved: true, level: data });
+  }
+
+  if (action === "level_disable") {
+    const level = Number(body.level_number);
+    if (!Number.isInteger(level) || level < 1) return reply({ error: "INVALID_LEVEL" }, 400);
+    const { data: before } = await db.from("reward_levels").select("*").eq("level_number", level).maybeSingle();
+    if (!before) return reply({ error: "LEVEL_NOT_FOUND" }, 404);
+    const { data, error } = await db.from("reward_levels").update({ enabled: false, updated_by: admin.userId, updated_at: new Date().toISOString() }).eq("level_number", level).select("*").single();
+    if (error) return reply({ error: "LEVEL_DISABLE_FAILED" }, 500);
+    try { await writeAudit(admin.userId, "level_disable", before, data, "Level disabled"); }
+    catch { return reply({ error: "LEVEL_DISABLED_AUDIT_FAILED" }, 500); }
+    return reply({ saved: true, level: data });
+  }
+
+  if (action === "reconcile") {
+    try {
+      const { data: registry, error } = await db.from("reward_game_registry").select("game_key").eq("status", "active").eq("source_type", "database");
+      if (error) throw error;
+      const summary: any = { games: {}, processed: 0, duplicates: 0, turnover_allocations: 0 };
+      for (const game of registry ?? []) {
+        const events = await readSettledBets(game.game_key);
+        const result = await processEvents(events);
+        summary.games[game.game_key] = { scanned: events.length, ...result };
+        summary.processed += result.processed;
+        summary.duplicates += result.duplicates;
+        summary.turnover_allocations += result.turnover_allocations;
+      }
+      try { await writeAudit(admin.userId, "reconcile", null, summary, "Universal wager reward reconciliation completed"); } catch { /* processing remains idempotent */ }
+      return reply({ reconciled: true, ...summary });
+    } catch { return reply({ error: "REWARD_RECONCILIATION_FAILED" }, 500); }
+  }
+
+  if (action === "claim_cancel") {
+    const claimId = body.claim_id;
+    const reason = typeof body.reason === "string" ? body.reason.trim() : "";
+    if (!uuid(claimId) || reason.length < 5 || reason.length > 500) return reply({ error: "INVALID_CLAIM_CANCEL" }, 400);
+    const { data: before } = await db.from("reward_claims").select("*").eq("id", claimId).maybeSingle();
+    if (!before || before.status !== "requested_wallet_pending") return reply({ error: "CLAIM_NOT_CANCELLABLE" }, 409);
+    const { data, error } = await db.from("reward_claims").update({ status: "cancelled", updated_at: new Date().toISOString() })
+      .eq("id", claimId).eq("status", "requested_wallet_pending").select("*").maybeSingle();
+    if (error || !data) return reply({ error: "CLAIM_CANCEL_FAILED" }, 409);
+    if (before.reward_type === "rebate") {
+      const { error: releaseError } = await db.from("reward_bet_events").update({ rebate_claim_id: null })
+        .eq("rebate_claim_id", claimId);
+      if (releaseError) return reply({ error: "CLAIM_CANCEL_RELEASE_FAILED" }, 500);
+    }
+    try { await writeAudit(admin.userId, "claim_cancel", before, data, reason); }
+    catch { return reply({ error: "CLAIM_CANCEL_AUDIT_FAILED" }, 500); }
+    return reply({ cancelled: true, claim: data });
+  }
+
+  if (action === "game_registry_status") {
+    const gameKey = String(body.game_key ?? "").trim().toLowerCase();
+    const status = String(body.status ?? "");
+    if (!/^[a-z0-9][a-z0-9_-]{1,63}$/.test(gameKey) || !["active", "disabled"].includes(status))
+      return reply({ error: "INVALID_GAME_STATUS" }, 400);
+    const { data: before } = await db.from("reward_game_registry").select("game_key,display_name,contract_version,status,source_type").eq("game_key", gameKey).maybeSingle();
+    if (!before) return reply({ error: "GAME_NOT_REGISTERED" }, 404);
+    const { data, error } = await db.from("reward_game_registry").update({ status, updated_at: new Date().toISOString() })
+      .eq("game_key", gameKey).select("game_key,display_name,contract_version,status,source_type,updated_at").single();
+    if (error) return reply({ error: "GAME_STATUS_UPDATE_FAILED" }, 500);
+    try { await writeAudit(admin.userId, "game_registry_save", before, data, "Universal Wager game status changed to " + status); }
+    catch { return reply({ error: "GAME_STATUS_AUDIT_FAILED" }, 500); }
+    return reply({ saved: true, game: data });
+  }
+
+  if (action === "game_registry_save") {
+    const gameKey = String(body.game_key ?? "").trim().toLowerCase();
+    const name = typeof body.display_name === "string" ? body.display_name.trim() : "";
+    const sourceType = String(body.source_type ?? "push");
+    const status = String(body.status ?? "active");
+    const apiKey = typeof body.api_key === "string" ? body.api_key : "";
+    if (!/^[a-z0-9][a-z0-9_-]{1,63}$/.test(gameKey) || name.length < 2 || name.length > 60 ||
+      !["database", "push"].includes(sourceType) || !["active", "disabled"].includes(status) ||
+      (sourceType === "database" && !["aviator", "aviator_studio", "limbo", "jackpot_a"].includes(gameKey)) ||
+      (sourceType === "push" && apiKey.length < 32) || apiKey.length > 256)
+      return reply({ error: "INVALID_GAME_REGISTRATION" }, 400);
+    const { data: before } = await db.from("reward_game_registry").select("game_key,display_name,contract_version,status,source_type").eq("game_key", gameKey).maybeSingle();
+    const row: any = { game_key: gameKey, display_name: name, contract_version: "1.0.0", source_type: sourceType, status, updated_at: new Date().toISOString() };
+    if (sourceType === "push") row.api_key_hash = await sha256(apiKey);
+    else row.api_key_hash = null;
+    const { data, error } = await db.from("reward_game_registry").upsert(row, { onConflict: "game_key" })
+      .select("game_key,display_name,contract_version,status,source_type,updated_at").single();
+    if (error) return reply({ error: "GAME_REGISTRATION_SAVE_FAILED" }, 500);
+    try { await writeAudit(admin.userId, "game_registry_save", before, data, "Universal Wager game registration updated"); }
+    catch { return reply({ error: "GAME_REGISTRATION_AUDIT_FAILED" }, 500); }
+    return reply({ saved: true, game: data, contract_version: "1.0.0" });
+  }
+  return reply({ error: "UNKNOWN_ACTION" }, 400);
+});

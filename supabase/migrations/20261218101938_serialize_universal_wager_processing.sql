@@ -1,0 +1,1 @@
+-- Consolidated baseline already contains this incremental schema change.
