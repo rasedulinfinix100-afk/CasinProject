@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { rewardEngineRequest } from '../../lib/aviatorAdmin';
 import './RewardManagement.css';
 
@@ -37,7 +37,7 @@ export default function RewardManagement() {
     setBusy('');
   };
 
-  const saveLevel = async (event: React.FormEvent) => {
+  const saveLevel = async (event: FormEvent) => {
     event.preventDefault();
     await run('level', { action: 'level_save', ...level });
     setLevel(blankLevel);
