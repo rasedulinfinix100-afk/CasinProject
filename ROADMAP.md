@@ -1,6 +1,11 @@
 # CasinProject — Master Roadmap
 
-Last reviewed: 2026-12-18 (Promotion page banner-only layout and footer navigation)
+Last reviewed: 2026-12-18 (Promotion banner corner refinement)
+
+## Promotion banner corner refinement (2026-12-18)
+- [x] Apply 10px rounded corners to stacked Promotion Page banner images while preserving their size, order, spacing and image crop.
+- [x] No Home Page banner, admin management, Supabase, Edge Function, wallet or game logic changes.
+
 
 ## Promotion page — stacked banners and footer navigation (2026-12-18)
 - [x] Remove all headings, labels and descriptive copy from the Promotion page.
