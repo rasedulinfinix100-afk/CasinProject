@@ -50,35 +50,41 @@ async function writeAudit(actor: string, action: string, before: unknown, after:
   });
   if (error) throw error;
 }
+async function readPages(query: any) {
+  const rows: any[] = [];
+  for (let offset = 0; offset < 100000; offset += 1000) {
+    const { data, error } = await query.range(offset, offset + 999);
+    if (error) throw error;
+    rows.push(...(data ?? []));
+    if ((data ?? []).length < 1000) break;
+  }
+  return rows;
+}
 async function readSettledBets(game: string, playerId?: string) {
   const filterPlayer = (q: any) => playerId ? q.eq("player_user_id", playerId) : q;
   if (game === "aviator") {
     let q = db.from("aviator_bets").select("id,player_user_id,stake_bdt,payout_bdt,status,settled_at")
-      .in("status", ["cashed_out", "lost"]).not("settled_at", "is", null).order("settled_at", { ascending: true }).limit(5000);
-    const { data, error } = await filterPlayer(q);
-    if (error) throw error;
-    return (data ?? []).map((x: any) => ({ game_key: game, source_bet_id: x.id, player_user_id: x.player_user_id, bet_amount_bdt: x.stake_bdt, returned_amount_bdt: x.payout_bdt, source_status: x.status, settled_at: x.settled_at }));
+      .in("status", ["cashed_out", "lost"]).not("settled_at", "is", null).order("settled_at", { ascending: true }).order("id", { ascending: true });
+    const data = await readPages(filterPlayer(q));
+    return data.map((x: any) => ({ game_key: game, source_bet_id: x.id, player_user_id: x.player_user_id, bet_amount_bdt: x.stake_bdt, returned_amount_bdt: x.payout_bdt, source_status: x.status, settled_at: x.settled_at }));
   }
   if (game === "aviator_studio") {
     let q = db.from("aviator_studio_bets").select("id,player_user_id,stake_bdt,payout_bdt,status,settled_at")
-      .in("status", ["cashed_out", "lost"]).not("settled_at", "is", null).order("settled_at", { ascending: true }).limit(5000);
-    const { data, error } = await filterPlayer(q);
-    if (error) throw error;
-    return (data ?? []).map((x: any) => ({ game_key: game, source_bet_id: x.id, player_user_id: x.player_user_id, bet_amount_bdt: x.stake_bdt, returned_amount_bdt: x.payout_bdt, source_status: x.status, settled_at: x.settled_at }));
+      .in("status", ["cashed_out", "lost"]).not("settled_at", "is", null).order("settled_at", { ascending: true }).order("id", { ascending: true });
+    const data = await readPages(filterPlayer(q));
+    return data.map((x: any) => ({ game_key: game, source_bet_id: x.id, player_user_id: x.player_user_id, bet_amount_bdt: x.stake_bdt, returned_amount_bdt: x.payout_bdt, source_status: x.status, settled_at: x.settled_at }));
   }
   if (game === "jackpot_a") {
     let q = db.from("jackpot_a_spins").select("id,player_user_id,stake_bdt,payout_bdt,status,settled_at")
-      .eq("status", "settled").not("settled_at", "is", null).order("settled_at", { ascending: true }).limit(5000);
-    const { data, error } = await filterPlayer(q);
-    if (error) throw error;
-    return (data ?? []).map((x: any) => ({ game_key: game, source_bet_id: x.id, player_user_id: x.player_user_id, bet_amount_bdt: x.stake_bdt, returned_amount_bdt: x.payout_bdt, source_status: x.status, settled_at: x.settled_at }));
+      .eq("status", "settled").not("settled_at", "is", null).order("settled_at", { ascending: true }).order("id", { ascending: true });
+    const data = await readPages(filterPlayer(q));
+    return data.map((x: any) => ({ game_key: game, source_bet_id: x.id, player_user_id: x.player_user_id, bet_amount_bdt: x.stake_bdt, returned_amount_bdt: x.payout_bdt, source_status: x.status, settled_at: x.settled_at }));
   }
   if (game === "limbo") {
     let q = db.from("limbo_bets").select("id,player_user_id,stake_bdt,payout_bdt,status,settled_at")
-      .eq("status", "settled").not("settled_at", "is", null).order("settled_at", { ascending: true }).limit(5000);
-    const { data, error } = await filterPlayer(q);
-    if (error) throw error;
-    return (data ?? []).map((x: any) => ({ game_key: game, source_bet_id: x.id, player_user_id: x.player_user_id, bet_amount_bdt: x.stake_bdt, returned_amount_bdt: x.payout_bdt, source_status: x.status, settled_at: x.settled_at }));
+      .eq("status", "settled").not("settled_at", "is", null).order("settled_at", { ascending: true }).order("id", { ascending: true });
+    const data = await readPages(filterPlayer(q));
+    return data.map((x: any) => ({ game_key: game, source_bet_id: x.id, player_user_id: x.player_user_id, bet_amount_bdt: x.stake_bdt, returned_amount_bdt: x.payout_bdt, source_status: x.status, settled_at: x.settled_at }));
   }
   return [];
 }
