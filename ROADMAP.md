@@ -1,6 +1,14 @@
 # CasinProject — Master Roadmap
 
-Last reviewed: 2026-12-18 (Promotion banner corner refinement)
+Last reviewed: 2026-12-18 (Reward page UI and footer route)
+
+## Reward page — initial visual-only buttons (2026-12-18)
+- [x] Add `app/User/Reward/` page with a distinct original casino-themed layout, not a copy of the supplied reference.
+- [x] Add four visual-only buttons: Daily Bonus, Weekly Bonus, Monthly Bonus and Extra Bonus.
+- [x] Connect the global footer Reward item to `/User/Reward/` and highlight it as active on the Reward route.
+- [x] Do not add bonus claims, invite/referral, promo-code, coupon, wallet or reward business logic yet; buttons are presentation only for this phase.
+- [x] No Supabase, SQL, Edge Function, wallet or game logic changes.
+
 
 ## Promotion banner corner refinement (2026-12-18)
 - [x] Apply 10px rounded corners to stacked Promotion Page banner images while preserving their size, order, spacing and image crop.

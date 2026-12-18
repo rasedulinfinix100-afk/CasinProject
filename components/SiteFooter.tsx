@@ -48,7 +48,7 @@ export default function SiteFooter() {
     { label: t('Home'), href: '/', icon: 'home', active: normalizedPath === '/' || normalizedPath === '/casinproject' || normalizedPath === '/casinproject/' },
     { label: 'Promotion', href: '/User/Promotion/', icon: 'promotion', active: normalizedPath.startsWith('/user/promotion/') },
     { label: 'Invite', href: '#', icon: 'invite', floating: true },
-    { label: 'Reward', href: '#', icon: 'reward' },
+    { label: 'Reward', href: '/User/Reward/', icon: 'reward', active: normalizedPath.startsWith('/user/reward/') },
     { label: account.userId ? t('Profile') : t('Login'), href: profileHref, icon: account.userId ? 'profile' : 'login', active: normalizedPath.startsWith('/user/account/profiles/') || normalizedPath.startsWith('/user/account/login/') },
   ];
 
