@@ -1,6 +1,13 @@
 # CasinProject — Master Roadmap
 
-Last reviewed: 2026-12-18 (Footer floating Invite button)
+Last reviewed: 2026-12-18 (Footer Invite sizing and icon visibility fix)
+
+## Footer — reduce Invite size and restore navigation icon visibility (2026-12-18)
+- [x] Reduce the raised Invite circle from 78px to 69px (approximately 12% smaller); mobile size is 65px.
+- [x] Explicitly force the four non-floating navigation SVG icons to display as visible white outline icons, with fixed dimensions and no inherited dark fill/opacity.
+- [x] Keep Invite gold styling, overlap position, footer labels, layout and all navigation behavior unchanged.
+- [x] Only `components/SiteFooter.tsx` and this roadmap changed. No Supabase, SQL, Edge Functions, wallet, referral or game logic changed.
+
 
 ## Footer — floating Invite button (2026-12-18)
 - [x] Remove the Winners footer item and replace it with a raised, circular Invite button centered over the footer's top edge, matching the supplied reference.

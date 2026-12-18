@@ -80,7 +80,7 @@ export default function SiteFooter() {
         }
         .rr-home-footer-invite {
           position: relative; z-index: 2; justify-self: center; align-self: start;
-          width: 78px; height: 78px; margin-top: -35px; border-radius: 50%;
+          width: 69px; height: 69px; margin-top: -31px; border-radius: 50%;
           gap: 1px; color: #650b26; font-size: 13px; font-weight: 800;
           background: linear-gradient(160deg,#ffe879 0%,#ffc83f 55%,#ff9e20 100%);
           border: 3px solid rgba(255,225,112,.95);
@@ -88,10 +88,14 @@ export default function SiteFooter() {
           text-shadow: none;
         }
         .rr-home-footer-invite svg {
-          width: 32px; height: 32px; stroke: #8e1234; stroke-width: 2.7;
+          width: 28px; height: 28px; stroke: #8e1234; stroke-width: 2.7;
         }
         .rr-home-footer-invite:active { transform: scale(.96); }
         .rr-home-footer-invite[aria-disabled=true] { cursor: default; }
+        .rr-home-footer .rr-home-footer-item:not(.rr-home-footer-invite) svg {
+          display: block !important; width: 28px !important; height: 28px !important;
+          color: #fff !important; stroke: #fff !important; fill: none !important;
+          opacity: 1 !important; visibility: visible !important;
         }
         .rr-home-footer-item svg {
           width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.9;
@@ -108,8 +112,9 @@ export default function SiteFooter() {
         @media (max-width:390px) {
           .rr-home-footer-item { font-size:11px; }
           .rr-home-footer-item svg { width:25px; height:25px; }
-          .rr-home-footer-invite { width:74px; height:74px; margin-top:-33px; font-size:12px; }
-          .rr-home-footer-invite svg { width:30px; height:30px; }
+          .rr-home-footer-invite { width:65px; height:65px; margin-top:-29px; font-size:11px; }
+          .rr-home-footer-invite svg { width:26px; height:26px; }
+          .rr-home-footer .rr-home-footer-item:not(.rr-home-footer-invite) svg { width:25px !important; height:25px !important; }
         }
       `}</style>
     </nav>,
