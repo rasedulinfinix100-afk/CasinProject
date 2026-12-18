@@ -1,6 +1,14 @@
 # CasinProject — Master Roadmap
 
-Last reviewed: 2026-12-18 (Homepage horizontal gutter reduction)
+Last reviewed: 2026-12-18 (Footer Promotion and Reward visual-only buttons)
+
+## Footer — Promotion and Reward visual-only buttons (2026-12-18)
+- [x] Replace the second footer item label/icon from Play to Promotion.
+- [x] Replace the fourth footer item label/icon from Wallet to Reward.
+- [x] Keep Home, Winners and Profile/Login unchanged, including their existing routes and active states.
+- [x] Make Promotion and Reward visual-only, non-navigating items; no new pages or backend actions added.
+- [x] Only `components/SiteFooter.tsx` and this roadmap changed. No Supabase, SQL, Edge Functions, wallet or game logic changed.
+
 
 ### Homepage horizontal spacing correction — 2026-12-18
 - [x] Remove the 620px homepage content width cap that created large left/right blank gutters on mobile.

@@ -7,14 +7,14 @@ import { usePathname } from 'next/navigation';
 import { useAccountState } from '../lib/useAccountState';
 import { useLanguage } from './LanguageProvider';
 
-type IconName = 'home' | 'play' | 'winners' | 'wallet' | 'profile' | 'login';
+type IconName = 'home' | 'promotion' | 'winners' | 'reward' | 'profile' | 'login';
 
 function NavIcon({ name }: { name: IconName }) {
   const paths = {
     home: <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" />,
-    play: <><path d="M3 21 21 3l-5 18-4-7-9-4Z" /><path d="m12 14 4-4" /></>,
+    promotion: <><path d="M20.5 12.5 12 21l-9-9 8.5-8.5a2 2 0 0 1 2.8 0l6.2 6.2a2 2 0 0 1 0 2.8Z" /><path d="M7.5 7.5h.01M12 12l4-4m-6 6 4-4" /><path d="M14 3v4m-2-2h4" /></>,
     winners: <><path d="M8 21h8m-4-4v4M7 4h10v5a5 5 0 0 1-10 0V4Z" /><path d="M7 6H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4" /></>,
-    wallet: <><rect x="3" y="5" width="18" height="15" rx="2" /><path d="M3 8h18m-5 6h2" /><path d="M6 5V3h12" /></>,
+    reward: <><circle cx="12" cy="8" r="6" /><path d="m8.5 13-1 8 4.5-2.5 4.5 2.5-1-8" /><path d="m12 4 1.1 2.2 2.4.4-1.75 1.7.4 2.4L12 9.6l-2.15 1.1.4-2.4L8.5 6.6l2.4-.4Z" /></>,
     profile: <><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></>,
     login: <><path d="m10 17 5-5-5-5m5 5H3" /><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7" /></>,
   };
@@ -46,9 +46,9 @@ export default function SiteFooter() {
   const profileHref = account.userId ? '/User/Account/Profiles/' : '/User/Account/login/';
   const items: { label: string; href: string; icon: IconName; active?: boolean }[] = [
     { label: t('Home'), href: '/', icon: 'home', active: normalizedPath === '/' || normalizedPath === '/casinproject' || normalizedPath === '/casinproject/' },
-    { label: t('Play'), href: '/PlayGames/Aviator/', icon: 'play', active: normalizedPath.startsWith('/playgames/aviator/') },
+    { label: 'Promotion', href: '#', icon: 'promotion' },
     { label: t('Winners'), href: '/#winners', icon: 'winners', active: normalizedPath === '/#winners' },
-    { label: t('Wallet'), href: '/User/Wallets/Transactions/', icon: 'wallet', active: normalizedPath.startsWith('/user/wallets/') },
+    { label: 'Reward', href: '#', icon: 'reward' },
     { label: account.userId ? t('Profile') : t('Login'), href: profileHref, icon: account.userId ? 'profile' : 'login', active: normalizedPath.startsWith('/user/account/profiles/') || normalizedPath.startsWith('/user/account/login/') },
   ];
 
@@ -57,7 +57,7 @@ export default function SiteFooter() {
   return createPortal(
     <nav className="rr-home-footer" aria-label={t('Main navigation')}>
       {items.map(item => (
-        <Link key={item.label} className={`rr-home-footer-item${item.active ? ' active' : ''}`} href={item.href}>
+        <Link key={item.label} className={`rr-home-footer-item${item.active ? ' active' : ''}`} href={item.href} onClick={item.href === '#' ? (event) => event.preventDefault() : undefined} aria-disabled={item.href === '#' ? true : undefined}>
           <NavIcon name={item.icon} />
           <span>{item.label}</span>
         </Link>
