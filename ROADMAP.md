@@ -1,6 +1,17 @@
 # CasinProject — Master Roadmap
 
-Last reviewed: 2026-12-18 (Footer Invite sizing and icon visibility fix)
+Last reviewed: 2026-12-18 (Promotion page and banner placement support)
+
+## Promotion page and location-aware banner management (2026-12-18)
+- [x] Add `app/User/Promotion/` as a new user page; reuse the existing site header/footer and the existing banner carousel component.
+- [x] Place the Promotion Page banner carousel in the lower portion of the Promotion page.
+- [x] Extend the existing Banner Management form with a Display location selector: Home Page or Promotion Page; no separate admin management page.
+- [x] Separate the existing admin banner list into Home Page Banners and Promotion Page Banners, with independent reorder controls.
+- [x] Reuse the existing `home_banners` table and `home-banner-api`; add only a `display_location` column (default `home`) and a supporting index. No new table.
+- [x] Existing banners remain assigned to Home Page by default; home page public banner requests continue to show only Home Page banners.
+- [x] Project 2 (`CasinProject-Gaming`) only. Project 1, wallet APIs, game logic and unrelated Edge Functions remain untouched.
+- [ ] Verify admin create/edit, location filtering, independent ordering, and public Home/Promotion banner rendering after deployment.
+
 
 ## Footer — reduce Invite size and restore navigation icon visibility (2026-12-18)
 - [x] Reduce the raised Invite circle from 78px to 69px (approximately 12% smaller); mobile size is 65px.
