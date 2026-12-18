@@ -6484,3 +6484,24 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Preserved card sizing, three-column responsive layout, thumbnails, admin data and modal behavior.
 - [x] CSS and roadmap only; no Supabase, backend or game logic changes.
 - [ ] Verify the red card border and matching palette after deployment.
+
+## Level Up & Universal Wager Reward System — Planning (2026-12-18)
+- [x] Record the owner's planning decisions for `app/User/My/LevelUp/`; this entry documents requirements only and does not authorize implementation.
+- [x] Wager progression is cumulative across all eligible games: qualified settled Bet Amounts contribute to one user's combined Wager total and advance the next Level.
+- [x] Level Bonus is configured by Admin per Level, including the required cumulative Wager, bonus amount, and its own independent turnover multiplier.
+- [x] Level completion makes a manual Claim action available. A successfully claimed Level Bonus must become permanently non-claimable for that Level; duplicate claims must be prevented server-side.
+- [x] Rebate is calculated per eligible Bet from that Bet Amount using the Admin-configured percentage. Even a ৳1 eligible Bet can produce a claimable rebate; no minimum claim threshold. Rebate accruals may be presented as an available claim balance, and each underlying eligible Bet/rebate must only be credited once.
+- [x] Rebate Claim is manual. After a successful claim, the claimed rebate cannot be claimed again; new eligible Bets can accrue new rebate.
+- [x] Admin configures the Rebate percentage and Rebate turnover multiplier independently from Level Bonus settings.
+- [x] Level Bonus and Rebate Bonus each create/track a separate turnover obligation. Wager used to satisfy one reward's turnover must not also satisfy the other reward's turnover (no shared/double-counted turnover).
+- [x] Preserve the turnover multiplier/rule snapshot applicable at the time of each successful claim so later Admin setting changes do not retroactively alter an existing claimed reward's requirement.
+- [x] Future games should integrate through one versioned, game-agnostic Universal Wager & Reward contract; adding a compliant game should require integration/registration, not rewriting the shared reward engine.
+- [x] Architecture direction: implement only as a new isolated/additive Reward module in Supabase Project 2, consuming trusted successful settlement events; do not replace or modify existing game engines or settlement logic.
+- [x] Required protections to design: unique settlement/Bet ID deduplication, idempotent reward claims and wallet credits, server-side claim enforcement, and failure isolation so reward processing failures cannot change or block game settlement outcomes.
+- [x] Project 1's existing wallet/financial resources and APIs remain protected; reward credits must use only the already-approved secure wallet integration. No direct Project 2 writes to Project 1 wallet tables and no exposure of service-role secrets.
+- [ ] Before implementation, audit Project 2's existing game engines, settlement functions, tables, Universal Gaming Bridge contract and approved Project 1 wallet adapter; document dependencies and conflict risks.
+- [ ] Present the isolated architecture and integration plan for owner review and obtain explicit implementation approval before creating/changing any SQL, tables, Edge Functions, APIs, configuration or frontend behavior.
+- [ ] After approval and implementation, test cross-game cumulative Wager, per-Bet Rebate (including fractional amounts such as ৳0.01), one-time Level/Rebate claims, independent turnover progress, idempotency, refunds/cancellations, and reward-engine failure isolation.
+- [ ] Build the `app/User/My/LevelUp/` page only after the owner approves the audited design and its UI/behavior.
+- [x] Status at recording: Planning only. No database, SQL, Edge Function, API, existing engine, wallet logic or frontend function was changed or authorized by this planning entry.
+
