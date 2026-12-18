@@ -1,6 +1,14 @@
 # CasinProject — Master Roadmap
 
-Last reviewed: 2026-12-18 (Promotion page and banner placement support)
+Last reviewed: 2026-12-18 (Promotion page banner-only layout and footer navigation)
+
+## Promotion page — stacked banners and footer navigation (2026-12-18)
+- [x] Remove all headings, labels and descriptive copy from the Promotion page.
+- [x] Display every Promotion Page banner in a vertical stack, one below another, near the top of the page; no carousel rotation or pagination dots in this view.
+- [x] Preserve the existing Home Page banner carousel behavior.
+- [x] Link the global footer Promotion item to `/User/Promotion/` and show it as active on that route.
+- [x] No Supabase schema, Edge Function, wallet, or game logic changes for this UI-only update.
+
 
 ## Promotion page and location-aware banner management (2026-12-18)
 - [x] Add `app/User/Promotion/` as a new user page; reuse the existing site header/footer and the existing banner carousel component.

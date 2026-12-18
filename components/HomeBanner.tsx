@@ -13,7 +13,7 @@ type Banner = {
   click_url: string | null;
 };
 
-export default function HomeBanner({ location = 'home' }: { location?: 'home' | 'promotion' }) {
+export default function HomeBanner({ location = 'home', layout = 'carousel' }: { location?: 'home' | 'promotion'; layout?: 'carousel' | 'stack' }) {
   const [banners, setBanners] = useState<Banner[]>([]);
   const [active, setActive] = useState(0);
 
@@ -26,22 +26,26 @@ export default function HomeBanner({ location = 'home' }: { location?: 'home' | 
   }, [location]);
 
   useEffect(() => {
-    if (banners.length < 2) return;
+    if (layout === 'stack' || banners.length < 2) return;
     const timer = window.setInterval(() => setActive((index) => (index + 1) % banners.length), 5000);
     return () => window.clearInterval(timer);
-  }, [banners.length]);
+  }, [banners.length, layout]);
 
   useEffect(() => {
     if (active >= banners.length) setActive(0);
   }, [active, banners.length]);
 
   if (!banners.length) return null;
-  const banner = banners[active];
-  const image = <img src={banner.image_path} alt={banner.alt_text || banner.title || (location === 'promotion' ? 'Promotion banner' : 'Home banner')} loading={active === 0 ? 'eager' : 'lazy'} />;
+  const visibleBanners = layout === 'stack' ? banners : [banners[active]];
   return (
     <section className="home-banner" aria-label={location === 'promotion' ? "Promotion banners" : "Homepage banners"}>
-      {banner.click_url ? <a className="home-banner-image" href={banner.click_url}>{image}</a> : <div className="home-banner-image">{image}</div>}
-      {banners.length > 1 && <div className="home-banner-dots" aria-label="Choose banner">
+      {visibleBanners.map((item, index) => {
+        const image = <img src={item.image_path} alt={item.alt_text || item.title || (location === 'promotion' ? 'Promotion banner' : 'Home banner')} loading={index === 0 ? 'eager' : 'lazy'} />;
+        return item.click_url
+          ? <a className="home-banner-image" href={item.click_url} key={item.id}>{image}</a>
+          : <div className="home-banner-image" key={item.id}>{image}</div>;
+      })}
+      {layout === 'carousel' && banners.length > 1 && <div className="home-banner-dots" aria-label="Choose banner">
         {banners.map((item, index) => <button key={item.id} type="button" aria-label={'Show banner ' + (index + 1)} aria-current={index === active ? 'true' : undefined} onClick={() => setActive(index)} />)}
       </div>}
     </section>

@@ -46,7 +46,7 @@ export default function SiteFooter() {
   const profileHref = account.userId ? '/User/Account/Profiles/' : '/User/Account/login/';
   const items: { label: string; href: string; icon: IconName; active?: boolean; floating?: boolean }[] = [
     { label: t('Home'), href: '/', icon: 'home', active: normalizedPath === '/' || normalizedPath === '/casinproject' || normalizedPath === '/casinproject/' },
-    { label: 'Promotion', href: '#', icon: 'promotion' },
+    { label: 'Promotion', href: '/User/Promotion/', icon: 'promotion', active: normalizedPath.startsWith('/user/promotion/') },
     { label: 'Invite', href: '#', icon: 'invite', floating: true },
     { label: 'Reward', href: '#', icon: 'reward' },
     { label: account.userId ? t('Profile') : t('Login'), href: profileHref, icon: account.userId ? 'profile' : 'login', active: normalizedPath.startsWith('/user/account/profiles/') || normalizedPath.startsWith('/user/account/login/') },
@@ -57,7 +57,7 @@ export default function SiteFooter() {
   return createPortal(
     <nav className="rr-home-footer" aria-label={t('Main navigation')}>
       {items.map(item => (
-        <Link key={item.label} className={`rr-home-footer-item${item.active ? ' active' : ''}${item.floating ? ' rr-home-footer-invite' : ''}`} href={item.href} onClick={item.href === '#' ? (event) => event.preventDefault() : undefined} aria-disabled={item.href === '#' ? true : undefined}>
+        <Link key={item.label} className={`rr-home-footer-item${item.active ? ' active' : ''}${item.floating ? ' rr-home-footer-invite' : ''}`} href={item.href}>
           <NavIcon name={item.icon} />
           <span>{item.label}</span>
         </Link>
