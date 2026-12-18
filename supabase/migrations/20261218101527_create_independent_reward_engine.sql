@@ -69,6 +69,7 @@ create table if not exists public.reward_bet_events (
 create index if not exists reward_bet_events_player_time_idx on public.reward_bet_events(player_user_id,settled_at desc);
 create index if not exists reward_bet_events_unclaimed_rebate_idx on public.reward_bet_events(player_user_id,created_at)
  where rebate_amount_bdt>0 and rebate_claim_id is null;
+create index if not exists reward_bet_events_rebate_claim_idx on public.reward_bet_events(rebate_claim_id) where rebate_claim_id is not null;
 
 create table if not exists public.reward_turnover_events (
  id uuid primary key default gen_random_uuid(), claim_id uuid not null references public.reward_claims(id),
@@ -76,7 +77,7 @@ create table if not exists public.reward_turnover_events (
  source_bet_id uuid not null, wager_amount_bdt numeric(18,2) not null check(wager_amount_bdt>0),
  created_at timestamptz not null default now(), unique(game_key,source_bet_id)
 );
-create index if not exists reward_turnover_events_claim_idx on public.reward_turnover_events(claim_id,created_at);
+
 
 create table if not exists public.reward_admin_audit (
  id bigint generated always as identity primary key, actor_user_id uuid not null, target_user_id uuid,
