@@ -1,6 +1,14 @@
 # CasinProject — Master Roadmap
 
-Last reviewed: 2026-12-18 (Footer Promotion and Reward visual-only buttons)
+Last reviewed: 2026-12-18 (Footer floating Invite button)
+
+## Footer — floating Invite button (2026-12-18)
+- [x] Remove the Winners footer item and replace it with a raised, circular Invite button centered over the footer's top edge, matching the supplied reference.
+- [x] Use a share-network icon and warm gold/orange gradient treatment with compact Invite label inside the circle.
+- [x] Keep Home, Promotion, Reward and Profile/Login in their existing positions and preserve their current behavior.
+- [x] Invite is visual-only and does not navigate or trigger an invite/referral action.
+- [x] Only `components/SiteFooter.tsx` and this roadmap changed. No Supabase, SQL, Edge Functions, wallet, referral or game logic changed.
+
 
 ## Footer — Promotion and Reward visual-only buttons (2026-12-18)
 - [x] Replace the second footer item label/icon from Play to Promotion.
