@@ -1,6 +1,14 @@
 # CasinProject — Master Roadmap
 
-Last reviewed: 2026-12-18 (Reward page vertical claim-row redesign)
+Last reviewed: 2026-12-18 (Homepage quick-action buttons)
+
+## Homepage — four quick-action buttons below banner (2026-12-18)
+- [x] Add four compact pill-style actions in one horizontal row immediately below the existing Home Page banner: Deposit, Withdrawal, Cashback and Mission.
+- [x] Deposit links to `/User/Wallets/Deposit/`; Withdrawal links to `/User/Wallets/Withdrawal/`; Cashback links to `/User/Reward/`.
+- [x] Mission is a visual-only placeholder button with no route or function yet.
+- [x] Preserve the existing banner, game cards, footer and all current navigation behavior outside these links.
+- [x] Only homepage frontend components/styles and this roadmap changed; no Supabase, SQL, Edge Function, Wallet API, database or game logic changes.
+
 
 ## Reward page — vertical rows with Claim controls (2026-12-18)
 - [x] Replace the large hero and two-column reward cards with four compact vertical rows, one below another.

@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import SiteHeader from './SiteHeader';
 import HomeCrashGames from './HomeCrashGames';
 import HomeBanner from './HomeBanner';
+import HomeQuickActions from './HomeQuickActions';
 import './GlobalAviatorHomePage.css';
 
 export default function GlobalAviatorHomePage() {
@@ -17,6 +18,7 @@ export default function GlobalAviatorHomePage() {
       <SiteHeader />
       <div className="rr-home-content">
         <HomeBanner />
+        <HomeQuickActions />
         <HomeCrashGames />
       </div>
     </main>
