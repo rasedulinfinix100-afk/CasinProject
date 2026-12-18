@@ -1,6 +1,14 @@
 # CasinProject — Master Roadmap
 
-Last reviewed: 2026-12-18 (Reward page UI and footer route)
+Last reviewed: 2026-12-18 (Reward page vertical claim-row redesign)
+
+## Reward page — vertical rows with Claim controls (2026-12-18)
+- [x] Replace the large hero and two-column reward cards with four compact vertical rows, one below another.
+- [x] Each row contains its reward icon, name, short description and a right-aligned Claim button.
+- [x] Claim buttons are UI-only placeholders; no claim, bonus, wallet, referral or reward logic is connected yet.
+- [x] Preserve the existing global footer and Reward route active state.
+- [x] No Supabase, SQL, Edge Function, wallet or game logic changes.
+
 
 ## Reward page — initial visual-only buttons (2026-12-18)
 - [x] Add `app/User/Reward/` page with a distinct original casino-themed layout, not a copy of the supplied reference.

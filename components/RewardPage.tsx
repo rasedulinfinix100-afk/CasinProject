@@ -22,23 +22,22 @@ export default function RewardPage() {
     <main className="rr-reward-page">
       <SiteHeader />
       <div className="rr-reward-content">
-        <section className="rr-reward-hero">
-          <div className="rr-reward-hero-glow" />
-          <span className="rr-reward-eyebrow">REWARDS CLUB</span>
+        <section className="rr-reward-heading">
+          <span className="rr-reward-eyebrow">REWARDS</span>
           <h1>My Rewards</h1>
-          <p>Choose a reward category to explore.</p>
-          <div className="rr-reward-hero-emblem"><span>R</span><i>✦</i></div>
-          <div className="rr-reward-hero-line" />
+          <p>Choose a reward and claim it when available.</p>
         </section>
-        <section className="rr-reward-grid" aria-label="Reward categories">
+        <section className="rr-reward-list" aria-label="Reward categories">
           {rewards.map((reward) => (
-            <button className={'rr-reward-card rr-reward-' + reward.tone} type="button" key={reward.title}>
-              <span className="rr-reward-card-top"><span className="rr-reward-card-mark">{reward.mark}</span><span className="rr-reward-card-arrow">↗</span></span>
+            <article className={'rr-reward-row rr-reward-' + reward.tone} key={reward.title}>
+              <span className="rr-reward-mark">{reward.mark}</span>
               <span className="rr-reward-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><RewardIcon name={reward.icon} /></svg></span>
-              <span className="rr-reward-card-title">{reward.title}</span>
-              <span className="rr-reward-card-subtitle">{reward.subtitle}</span>
-              <span className="rr-reward-card-bottom"><span>COMING SOON</span><span className="rr-reward-card-dot" /></span>
-            </button>
+              <span className="rr-reward-info">
+                <span className="rr-reward-card-title">{reward.title}</span>
+                <span className="rr-reward-card-subtitle">{reward.subtitle}</span>
+              </span>
+              <button className="rr-reward-claim" type="button">Claim</button>
+            </article>
           ))}
         </section>
       </div>
