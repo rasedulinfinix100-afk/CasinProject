@@ -25,7 +25,7 @@ export default function LevelUpPage(){
  const [profileAvatar,setProfileAvatar]=useState<string|null>(null);
  useEffect(()=>{if(!account.userId){setProfileAvatar(null);return;}try{const saved=localStorage.getItem(getProfileAvatarStorageKey(account.userId));setProfileAvatar(saved&&PROFILE_AVATARS.includes(saved)?saved:null);}catch{setProfileAvatar(null);}},[account.userId]);
  const [data,setData]=useState<any>(null),[loading,setLoading]=useState(true),[busy,setBusy]=useState(''),[error,setError]=useState(''),[notice,setNotice]=useState('');
- const [levelsExpanded,setLevelsExpanded]=useState(false),[selectedTier,setSelectedTier]=useState<string|null>(null),[claimModal,setClaimModal]=useState<{title:string;amount:string;detail:string}|null>(null);
+ const [levelsExpanded,setLevelsExpanded]=useState(false),[selectedTier,setSelectedTier]=useState<string|null>(null),[claimModal,setClaimModal]=useState<{title:string;amount:string;detail:string}|null>(null),[historyExpanded,setHistoryExpanded]=useState(false),[historyFilter,setHistoryFilter]=useState<'rebate'|'level'|null>(null);
  useEffect(()=>{if(!claimModal)return;const timer=window.setTimeout(()=>setClaimModal(null),2700);return()=>window.clearTimeout(timer);},[claimModal]);
  const load=useCallback(async()=>{setLoading(true);setError('');const r=await rewardEngineRequest({action:'player_summary'});if(r.error)setError(r.error.message);else setData(r.data);setLoading(false);},[]);
  useEffect(()=>{void load();},[load]);
@@ -87,8 +87,26 @@ export default function LevelUpPage(){
    })}
   </div>}
  </section>
- <section className="rr-lu-panel"><h2>Claim History</h2>{(data?.claims??[]).map((c:any)=><article key={c.id}><div><b>{c.reward_type==='level_bonus'?'Level '+c.level_number+' Bonus':'Rebate'}</b><small>{new Date(c.created_at).toLocaleString('en-GB')}</small></div><strong>{money(c.amount_bdt)}</strong><em>{c.status==='credited_turnover_active'||c.status==='turnover_complete'?'CLAIMED':c.status==='requested_wallet_pending'?'REQUESTED':c.status.replaceAll('_',' ')}</em></article>)}{!data?.claims?.length&&<p>No claims yet.</p>}</section>
- <p className="rr-lu-note">Claims are saved securely. Wallet credit and withdrawal-turnover enforcement remain disabled while Project 1 is unchanged.</p>
- {loading&&<p className="rr-lu-loading">Loading verified Wager progress…</p>}<button className="rr-lu-refresh" disabled={loading} onClick={()=>void load()}>Refresh Progress</button>
+ <section className="rr-lu-panel rr-lu-history-panel">
+  <button type="button" className="rr-lu-history-toggle" aria-expanded={historyExpanded} onClick={()=>{setHistoryExpanded(v=>!v);setHistoryFilter(null);}}>
+   <span className="rr-lu-history-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Claim History</span>
+   <span className={'rr-lu-chevron'+(historyExpanded?' is-open':'')} aria-hidden="true">⌄</span>
+  </button>
+  {historyExpanded&&<>
+   <div className="rr-lu-history-filters">
+    <button type="button" className={historyFilter==='rebate'?'active':''} aria-pressed={historyFilter==='rebate'} onClick={()=>setHistoryFilter(historyFilter==='rebate'?null:'rebate')}>Rebate Bonus</button>
+    <button type="button" className={historyFilter==='level'?'active':''} aria-pressed={historyFilter==='level'} onClick={()=>setHistoryFilter(historyFilter==='level'?null:'level')}>Level Bonus</button>
+   </div>
+   {historyFilter&&<div className="rr-lu-history-list">
+    {(data?.claims??[]).filter((claim:any)=>historyFilter==='level'?claim.reward_type==='level_bonus':claim.reward_type!=='level_bonus').map((claim:any)=><article key={claim.id}>
+     <div><b>{historyFilter==='level'?'Level '+claim.level_number+' Bonus':'Rebate Bonus'}</b><small>{new Date(claim.created_at).toLocaleString('en-GB')}</small></div>
+     <strong>{money(claim.amount_bdt)}</strong>
+     <em>{claim.status==='credited_turnover_active'||claim.status==='turnover_complete'?'CLAIMED':claim.status==='requested_wallet_pending'?'REQUESTED':claim.status.replaceAll('_',' ')}</em>
+    </article>)}
+    {!(data?.claims??[]).some((claim:any)=>historyFilter==='level'?claim.reward_type==='level_bonus':claim.reward_type!=='level_bonus')&&<p>No {historyFilter==='level'?'Level':'Rebate'} Bonus history yet.</p>}
+   </div>}
+  </>}
+ </section>
+ {loading&&<p className="rr-lu-loading">Loading verified Wager progress…</p>}
  </div>{claimModal&&<div className="rr-lu-claim-overlay" role="dialog" aria-modal="true" aria-label="Claim success"><div className="rr-lu-claim-card"><div className="rr-lu-success-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 33l12 12 25-27"/></svg></div><span className="rr-lu-claim-kicker">REWARD CLAIM</span><h2>{claimModal.title}</h2><strong className="rr-lu-claim-amount">{claimModal.amount}</strong><p>{claimModal.detail}</p></div></div>}</main>;
 }
