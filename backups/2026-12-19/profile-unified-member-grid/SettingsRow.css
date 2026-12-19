@@ -1,0 +1,123 @@
+.settings-row{width:100%;min-height:54px;display:flex;align-items:center;gap:11px;padding:0 13px;border:0;border-bottom:1px solid rgba(186,205,229,.09);background:transparent;color:#E5EDF6;text-align:left}.settings-group .settings-row:last-child{border-bottom:0}.settings-row-icon{width:22px;height:22px;flex:0 0 22px;display:grid;place-items:center;color:#9EB2C8}.settings-row-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.settings-row-title{flex:1;min-width:0;font-size:13px;font-weight:600}.settings-row-detail{font-size:10px;color:#8296AD;white-space:nowrap}.settings-row-chevron{font-size:25px;line-height:1;color:#71869D}.settings-row-danger .settings-row-title,.settings-row-danger .settings-row-icon{color:#F28B93}.settings-row:disabled{opacity:1;cursor:default}@media(min-width:520px){.settings-row{min-height:60px;padding:0 16px}.settings-row-title{font-size:14px}.settings-row-detail{font-size:11px}}
+.settings-row:not(:disabled){cursor:pointer}.settings-row:not(:disabled):active{background:rgba(90,186,216,.06)}.settings-row:focus-visible{outline:2px solid #5ABAD8;outline-offset:-2px}.settings-row-danger:not(:disabled) .settings-row-detail{color:#F28B93}
+
+/* Midnight Royale — Profile settings rows, Dark Mode only. */
+html[data-theme="dark"][data-theme-scope="player"] .settings-row{border-bottom-color:#29364B;background:transparent;color:#F5F7FC}
+html[data-theme="dark"][data-theme-scope="player"] .settings-row-icon,
+html[data-theme="dark"][data-theme-scope="player"] .settings-row-chevron{color:#F5F7FC}
+html[data-theme="dark"][data-theme-scope="player"] .settings-row-title{color:#F5F7FC}
+html[data-theme="dark"][data-theme-scope="player"] .settings-row-detail{color:#AAB5C7}
+html[data-theme="dark"][data-theme-scope="player"] .settings-row:not(:disabled):active{background:#151F31}
+html[data-theme="dark"][data-theme-scope="player"] .settings-row:focus-visible{outline:2px solid #64748B;outline-offset:-2px}
+html[data-theme="dark"][data-theme-scope="player"] .settings-row-danger .settings-row-title,
+html[data-theme="dark"][data-theme-scope="player"] .settings-row-danger .settings-row-icon{color:#F5F7FC}
+
+
+/* Premium red/black settings rows — one shared card border, no individual row boxes. */
+.profile-page .profile-settings .settings-group .settings-row{
+  min-height:68px!important;gap:12px!important;padding:0 15px!important;border:0!important;
+  border-bottom:1px solid rgba(255,48,77,.20)!important;border-radius:0!important;
+  background:transparent!important;color:#FFF4F5!important;box-shadow:none!important;transition:background .16s ease!important;
+}
+.profile-page .profile-settings .settings-group .settings-row:last-child{border-bottom:0!important}
+.profile-page .profile-settings .settings-group .settings-row:not(:disabled):active{background:rgba(255,48,77,.075)!important}
+.profile-page .profile-settings .settings-row-icon{
+  width:38px!important;height:38px!important;flex:0 0 38px!important;display:grid!important;place-items:center!important;
+  border:1px solid rgba(255,48,77,.30)!important;border-radius:12px!important;
+  background:linear-gradient(145deg,#3A1824,#211018)!important;color:#FF526D!important;
+}
+.profile-page .profile-settings .settings-row-icon svg{width:20px!important;height:20px!important;stroke:currentColor!important}
+.profile-page .profile-settings .settings-row-title{color:#FFF4F5!important;font-size:14px!important;font-weight:750!important;letter-spacing:.1px!important}
+.profile-page .profile-settings .settings-row-detail{color:#BDAEB4!important;font-size:11px!important;font-weight:500!important}
+.profile-page .profile-settings .settings-row-chevron{color:#FF526D!important;font-size:27px!important;font-weight:400!important}
+.profile-page .profile-settings .settings-row:focus-visible{outline:2px solid #FF526D!important;outline-offset:-3px!important}
+@media(max-width:380px){
+ .profile-page .profile-settings .settings-group .settings-row{min-height:64px!important;padding:0 11px!important;gap:9px!important}
+ .profile-page .profile-settings .settings-row-detail{font-size:10px!important}
+ .profile-page .profile-settings .settings-row-icon{width:34px!important;height:34px!important;flex-basis:34px!important}
+}
+
+
+
+/* Theme-scope specificity guard: keep profile rows on the new palette against legacy cascades. */
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .profile-settings .settings-group .settings-row{border:0!important;border-bottom:1px solid rgba(255,48,77,.20)!important;background:transparent!important;color:#FFF4F5!important}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .profile-settings .settings-row-icon{background:linear-gradient(145deg,#3A1824,#211018)!important;border:1px solid rgba(255,48,77,.30)!important;color:#FF526D!important}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .profile-settings .settings-row-title{color:#FFF4F5!important}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .profile-settings .settings-row-detail{color:#BDAEB4!important}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .profile-settings .settings-row-chevron{color:#FF526D!important}
+
+
+
+/* Security + Change Password use the same icon-first shortcut treatment as Member Center. */
+.profile-page .profile-settings .security-shortcut-grid{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  align-items:start!important;
+  gap:14px 7px!important;
+  overflow:visible!important;
+  padding:0 2px 8px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.profile-page .profile-settings .security-shortcut-grid .settings-row{
+  width:100%!important;
+  min-width:0!important;
+  min-height:104px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:8px!important;
+  padding:0 2px!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#F3E9EC!important;
+  text-align:center!important;
+  box-shadow:none!important;
+}
+.profile-page .profile-settings .security-shortcut-grid .settings-row-icon{
+  width:58px!important;height:58px!important;flex:0 0 58px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  border:1px solid rgba(255,48,77,.36)!important;border-radius:50%!important;
+  background:radial-gradient(circle at 35% 25%,#3A1A25,#24131A 72%)!important;
+  color:#FF304D!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.07),0 4px 12px rgba(0,0,0,.22)!important;
+}
+.profile-page .profile-settings .security-shortcut-grid .settings-row-icon svg{
+  width:27px!important;height:27px!important;stroke:#FF304D!important;color:#FF304D!important;stroke-width:1.7!important;
+}
+.profile-page .profile-settings .security-shortcut-grid .settings-row-title{
+  width:100%!important;min-width:0!important;flex:0 0 auto!important;
+  color:#F3E9EC!important;text-align:center!important;overflow-wrap:anywhere!important;
+  font-size:11px!important;font-weight:600!important;line-height:1.25!important;
+}
+.profile-page .profile-settings .security-shortcut-grid .settings-row-detail,
+.profile-page .profile-settings .security-shortcut-grid .settings-row-chevron{display:none!important}
+.profile-page .profile-settings .security-shortcut-grid .settings-row:disabled{opacity:.72!important;cursor:default!important}
+.profile-page .profile-settings .security-shortcut-grid .settings-row:not(:disabled):active{
+  transform:scale(.98)!important;background:transparent!important;
+}
+.profile-page .profile-settings .security-shortcut-grid .settings-row:focus-visible{
+  outline:2px solid #FF304D!important;outline-offset:3px!important;border-radius:12px!important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .profile-settings .security-shortcut-grid{
+  border:0!important;background:transparent!important;box-shadow:none!important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .profile-settings .security-shortcut-grid .settings-row{
+  border:0!important;background:transparent!important;box-shadow:none!important;
+}
+@media(max-width:370px){
+  .profile-page .profile-settings .security-shortcut-grid{column-gap:3px!important;row-gap:12px!important}
+  .profile-page .profile-settings .security-shortcut-grid .settings-row{min-height:98px!important}
+  .profile-page .profile-settings .security-shortcut-grid .settings-row-icon{width:52px!important;height:52px!important;flex-basis:52px!important}
+  .profile-page .profile-settings .security-shortcut-grid .settings-row-title{font-size:10px!important}
+}
+@media(min-width:520px){
+  .profile-page .profile-settings .security-shortcut-grid .settings-row{min-height:112px!important}
+  .profile-page .profile-settings .security-shortcut-grid .settings-row-icon{width:64px!important;height:64px!important;flex-basis:64px!important}
+  .profile-page .profile-settings .security-shortcut-grid .settings-row-title{font-size:12px!important}
+}
