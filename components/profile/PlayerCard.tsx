@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabase';
 import { useAccountState } from '../../lib/useAccountState';
 import { useLanguage } from '../LanguageProvider';
+import { rewardEngineRequest } from '../../lib/aviatorAdmin';
 import './PlayerCard.css';
 import { PROFILE_AVATARS, getProfileAvatarStorageKey, getProfileAvatarUrl } from '../../lib/profileAvatars';
 
@@ -21,6 +22,7 @@ export default function PlayerCard() {
   const [pickerOpen, setPickerOpen] = useState(false);
   const [joinedAt, setJoinedAt] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [currentTier, setCurrentTier] = useState<{name:string;image:string}|null>(null);
 
   useEffect(() => {
     if (!account.userId) {
@@ -45,6 +47,33 @@ export default function PlayerCard() {
       }
     })();
 
+  }, [account.userId]);
+
+  useEffect(() => {
+    let active = true;
+    setCurrentTier(null);
+    if (!account.userId) return () => { active = false; };
+    void (async () => {
+      const result = await rewardEngineRequest({ action: 'player_summary' });
+      if (!active || result.error || !result.data) return;
+      const summary = result.data as { current_level?: number|string; levels?: Array<{level_number:number;level_name:string}> };
+      const row = (summary.levels ?? []).find((level) => Number(level.level_number) === Number(summary.current_level));
+      const tier = String(row?.level_name ?? '').trim().toLowerCase();
+      const assets: Record<string,{name:string;image:string}> = {
+        bronze:{name:'Bronze',image:'/images/level-badges/bronze.png'},
+        silver:{name:'Silver',image:'/images/level-badges/silver.png'},
+        gold:{name:'Gold',image:'/images/level-badges/gold.png'},
+        platinum:{name:'Platinum',image:'/images/level-badges/platinum.png'},
+        diamond:{name:'Diamond',image:'/images/level-badges/diamond.png'},
+        obsidian:{name:'Obsidian',image:'/images/level-badges/obsidian.png'},
+        obal:{name:'Obal',image:'/images/level-badges/obal.png'},
+        opal:{name:'Obal',image:'/images/level-badges/obal.png'},
+        plutonium:{name:'Plutonium',image:'/images/level-badges/plutonium.png'}
+      };
+      const found = assets[tier];
+      if (found) setCurrentTier(found);
+    })();
+    return () => { active = false; };
   }, [account.userId]);
 
   useEffect(() => {
@@ -104,10 +133,12 @@ export default function PlayerCard() {
         </button>
 
         <div className="player-card-details">
-          <div className="player-vip-badge" aria-label="VIP 3">
-            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 3h12v5l3 3v7l-5 3-4 8-4-8-5-3v-7l3-3z" fill="currentColor" opacity=".2"/><path d="M10 3h12v5l3 3v7l-5 3-4 8-4-8-5-3v-7l3-3zM10 8h12M7 11h18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/><circle cx="16" cy="14" r="5" fill="currentColor" opacity=".45"/></svg>
-            <strong>VIP3</strong>
-          </div>
+          {currentTier && (
+            <div className="player-vip-badge player-tier-badge" aria-label={currentTier.name}>
+              <img src={currentTier.image} alt="" />
+              <strong>{currentTier.name}</strong>
+            </div>
+          )}
 
           <div className="player-game-id-row">
             <strong>{account.loading ? '…' : account.gameId ?? '—'}</strong>
