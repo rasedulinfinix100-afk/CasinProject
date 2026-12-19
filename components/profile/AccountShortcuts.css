@@ -139,3 +139,54 @@ html[data-theme="dark"][data-theme-scope="player"] .account-shortcut:disabled{co
 .profile-page .account-shortcut:disabled{opacity:.58!important;cursor:not-allowed!important}
 .profile-page .account-shortcut:focus-visible{outline:2px solid #FFFFFF!important;outline-offset:2px!important}
 @media(min-width:700px){.profile-page .account-shortcut{min-height:64px!important;font-size:15px!important}}
+
+
+/* Reference-style Member Center icon grid; all existing links and destinations remain intact. */
+.profile-page .account-shortcuts{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:17px 7px!important;padding:13px 2px 15px!important;margin:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+.profile-page .account-shortcuts::before{
+  content:"Member Center";grid-column:1/-1;display:block;
+  width:max-content;max-width:100%;padding:5px 13px;border-radius:999px;
+  background:#24131A;border:1px solid rgba(255,48,77,.32);
+  color:#FFFFFF;font-size:13px;font-weight:650;line-height:1.3;
+  box-shadow:0 1px 0 rgba(255,255,255,.04);
+}
+.profile-page .account-shortcut,.profile-page .account-shortcut:visited{
+  min-width:0!important;min-height:104px!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:flex-start!important;gap:8px!important;padding:0 2px!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  color:#F3E9EC!important;text-align:center!important;text-decoration:none!important;
+  font-size:11px!important;font-weight:600!important;line-height:1.25!important;
+  box-shadow:none!important;
+}
+.profile-page .shortcut-icon{
+  width:58px!important;height:58px!important;flex:0 0 58px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  border:1px solid rgba(255,48,77,.36)!important;border-radius:50%!important;
+  background:radial-gradient(circle at 35% 25%,#3A1A25,#24131A 72%)!important;
+  color:#FF304D!important;box-shadow:inset 0 1px rgba(255,255,255,.07),0 4px 12px rgba(0,0,0,.22)!important;
+}
+.profile-page .shortcut-icon svg{
+  width:27px!important;height:27px!important;stroke:#FF304D!important;
+  color:#FF304D!important;stroke-width:1.7!important;
+}
+.profile-page .account-shortcut__label{
+  width:100%!important;flex:0 0 auto!important;min-height:28px!important;
+  color:#F3E9EC!important;text-align:center!important;overflow-wrap:anywhere!important;
+}
+.profile-page .account-shortcut__chevron{display:none!important}
+.profile-page .account-shortcut:disabled{opacity:.55!important}
+.profile-page .account-shortcut:focus-visible{outline:2px solid #FF304D!important;outline-offset:3px!important;border-radius:12px!important}
+@media(max-width:370px){
+  .profile-page .account-shortcuts{column-gap:3px!important;row-gap:14px!important}
+  .profile-page .account-shortcut{font-size:10px!important;min-height:98px!important}
+  .profile-page .shortcut-icon{width:52px!important;height:52px!important;flex-basis:52px!important}
+}
+@media(min-width:520px){
+  .profile-page .account-shortcut{font-size:12px!important;min-height:112px!important}
+  .profile-page .shortcut-icon{width:64px!important;height:64px!important;flex-basis:64px!important}
+}
