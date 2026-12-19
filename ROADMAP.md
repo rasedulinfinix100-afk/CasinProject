@@ -6640,3 +6640,10 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Add distinct visual badge styles for Bronze, Silver, Gold, Platinum, Diamond, Obsidian, Obal/Opal and Plutonium, selected from the configured level name.
 - [x] Preserve each level's existing displayed name, claim status, eligibility and claim action; no reward API, wager/turnover calculation, database or backend logic changed.
 - [ ] Verify GitHub Pages deployment and test accordion open/close plus reload reset on Android/mobile and desktop.
+
+
+## Level Up — user-provided Level Up banner placement (2026-12-19)
+- [x] Place `public/images/level-badges/levelup.png` directly above the collapsible **Level Rewards** button on the Level Up page.
+- [x] Keep the Level Rewards section collapsible and initially collapsed after page load/refresh.
+- [x] Confirm all eight tier badge PNG assets exist under `public/images/level-badges/` (bronze, silver, gold, platinum, diamond, obsidian, obal, plutonium); image badge rendering remains a separate frontend follow-up if needed.
+- [x] Limit this update to Level Up presentation and roadmap; claim handlers, reward API, wager calculations, turnover, database, and backend behavior remain unchanged.
