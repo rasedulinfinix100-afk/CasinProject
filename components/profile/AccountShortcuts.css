@@ -190,3 +190,17 @@ html[data-theme="dark"][data-theme-scope="player"] .account-shortcut:disabled{co
   .profile-page .account-shortcut{font-size:12px!important;min-height:112px!important}
   .profile-page .shortcut-icon{width:64px!important;height:64px!important;flex-basis:64px!important}
 }
+
+
+/* Final cleanup: remove individual shortcut tile/grid borders; keep icon badges only. */
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .profile-content > .account-shortcuts > .account-shortcut,
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .profile-content > .account-shortcuts > .account-shortcut:visited{
+  border:0!important;outline:0;border-radius:0!important;background:transparent!important;box-shadow:none!important;text-decoration:none!important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .profile-content > .account-shortcuts > .account-shortcut:active{
+  transform:scale(.98)!important;background:transparent!important;box-shadow:none!important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .profile-content > .account-shortcuts > .account-shortcut .account-shortcut__label{
+  border:0!important;background:transparent!important;box-shadow:none!important;
+}
+
