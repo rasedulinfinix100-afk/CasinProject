@@ -1,0 +1,115 @@
+.profile-settings{display:flex;flex-direction:column;gap:12px}.settings-group{overflow:hidden;border:1px solid rgba(186,205,229,.10);border-radius:13px;background:#101A2A}
+.logout-error,.logout-dialog-error{margin:0;padding:9px 11px;border:1px solid rgba(248,113,113,.22);border-radius:9px;background:rgba(248,113,113,.08);color:#FCA5A5;font-size:12px;line-height:1.45}
+.logout-dialog-backdrop{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:18px;overflow:hidden;overscroll-behavior:contain;background:rgba(2,8,18,.72);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.logout-dialog{width:min(100%,330px);max-height:calc(100dvh - 36px);overflow:hidden;overscroll-behavior:contain;padding:22px 18px 16px;border:1px solid rgba(163,184,207,.14);border-radius:15px;background:#101A2A;color:#EDF2F7;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.42);}
+.logout-dialog-icon{width:38px;height:38px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:rgba(248,113,113,.12);color:#F28B93;font-size:22px}
+.logout-dialog h2{margin:0 0 7px;font-size:17px;font-weight:700}.logout-dialog>p{margin:0 0 16px;color:#C0CBD8;font-size:12px;line-height:1.5}.logout-dialog .logout-dialog-error{margin:-5px 0 12px;text-align:left}
+.logout-dialog-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.logout-dialog-actions button{min-height:40px;padding:0 10px;border-radius:8px;font:600 12px 'Manrope',sans-serif}
+.logout-cancel{border:1px solid rgba(186,205,229,.18);background:#17263B;color:#DCE6F2}.logout-confirm{border:1px solid transparent;background:linear-gradient(135deg,#F28B93,#D95F6B);color:#24090D}.logout-dialog-actions button:disabled{opacity:.55;cursor:wait}
+
+.password-success{margin:0;padding:9px 11px;border:1px solid rgba(90,186,216,.25);border-radius:9px;background:rgba(90,186,216,.08);color:#7DD3FC;font-size:12px;line-height:1.45}
+.password-dialog{text-align:left}
+.password-dialog .password-dialog-icon{margin-left:0;background:rgba(90,186,216,.12);color:#7DD3FC}
+.password-dialog h2,.password-dialog>p{text-align:left}
+.password-dialog form{display:flex;flex-direction:column;gap:8px}
+.password-field-label{margin-top:3px;color:#DCE6F2;font-size:12px;font-weight:600}
+.password-dialog-input{width:100%;min-height:42px;padding:0 11px;border:1px solid rgba(186,205,229,.2);border-radius:8px;outline:none;background:#0B1525;color:#EDF2F7;font:500 13px 'Manrope',sans-serif}
+.password-dialog-input:focus{border-color:#5ABAD8;box-shadow:0 0 0 2px rgba(90,186,216,.12)}
+.password-dialog .logout-dialog-error{margin:4px 0}
+.password-save{background:linear-gradient(135deg,#5ABAD8,#267E9E);color:#061321}
+
+.display-mode-setting{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border-bottom:1px solid rgba(186,205,229,.08)}
+.display-mode-setting-copy{display:flex;align-items:center;gap:10px;min-width:0}
+.display-mode-setting-icon{width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(112,198,226,.18);border-radius:9px;background:rgba(112,198,226,.08);color:#70C6E2;font-size:21px}
+.display-mode-setting-copy>span:last-child{display:grid;gap:3px}
+.display-mode-setting-copy strong{color:#E7EEF7;font-size:12px}
+.display-mode-setting-copy small{color:#91A2B6;font-size:10px}
+.display-mode-options{display:flex;gap:5px;padding:3px;border:1px solid rgba(154,181,207,.14);border-radius:9px;background:#0D1726}
+.display-mode-options button{min-width:58px;min-height:32px;padding:0 8px;border:1px solid transparent;border-radius:7px;background:transparent;color:#AAB8C8;font-size:10px;font-weight:700}
+.display-mode-options button.active{border-color:rgba(112,198,226,.35);background:rgba(112,198,226,.14);color:#70C6E2}
+@media(max-width:360px){.display-mode-setting{align-items:flex-start;flex-direction:column}.display-mode-options{width:100%}.display-mode-options button{flex:1}}
+
+/* Midnight Royale — Settings groups and dialogs, Dark Mode only. */
+html[data-theme="dark"][data-theme-scope="player"] .profile-settings .settings-group{background:#151F31;border-color:#29364B}
+html[data-theme="dark"][data-theme-scope="player"] .logout-dialog{background:#151F31;border-color:#29364B;color:#F5F7FC}
+html[data-theme="dark"][data-theme-scope="player"] .logout-dialog h2,
+html[data-theme="dark"][data-theme-scope="player"] .password-dialog h2{color:#F5F7FC}
+html[data-theme="dark"][data-theme-scope="player"] .logout-dialog>p{color:#AAB5C7}
+html[data-theme="dark"][data-theme-scope="player"] .logout-cancel{background:#151F31;border-color:#29364B;color:#F5F7FC}
+html[data-theme="dark"][data-theme-scope="player"] .logout-confirm,
+html[data-theme="dark"][data-theme-scope="player"] .password-save{background:#3563EB;border-color:#3563EB;color:#F5F7FC}
+html[data-theme="dark"][data-theme-scope="player"] .logout-confirm:hover:not(:disabled),
+html[data-theme="dark"][data-theme-scope="player"] .password-save:hover:not(:disabled){background:#2854D8;border-color:#2854D8}
+html[data-theme="dark"][data-theme-scope="player"] .password-dialog-input{background:#080D18;border-color:#29364B;color:#F5F7FC}
+html[data-theme="dark"][data-theme-scope="player"] .password-dialog-input::placeholder{color:#AAB5C7}
+html[data-theme="dark"][data-theme-scope="player"] .password-dialog-input:focus{border-color:#64748B;box-shadow:0 0 0 2px rgba(100,116,139,.16)}
+html[data-theme="dark"][data-theme-scope="player"] .password-field-label{color:#F5F7FC}
+html[data-theme="dark"][data-theme-scope="player"] .display-mode-setting{border-bottom-color:#29364B}
+html[data-theme="dark"][data-theme-scope="player"] .display-mode-setting-icon{background:#151F31;border-color:#29364B;color:#F5F7FC}
+html[data-theme="dark"][data-theme-scope="player"] .display-mode-setting-copy strong{color:#F5F7FC}
+html[data-theme="dark"][data-theme-scope="player"] .display-mode-setting-copy small{color:#AAB5C7}
+html[data-theme="dark"][data-theme-scope="player"] .display-mode-options{background:#080D18;border-color:#29364B}
+html[data-theme="dark"][data-theme-scope="player"] .display-mode-options button{color:#AAB5C7}
+html[data-theme="dark"][data-theme-scope="player"] .display-mode-options button.active{background:#3563EB;border-color:#64748B;color:#F5F7FC}
+html[data-theme="dark"][data-theme-scope="player"] .display-mode-options button:focus-visible{outline:2px solid #64748B;outline-offset:2px}
+
+
+/* RRGD888 Security / Change Password and settings dialog theme. */
+.profile-page .profile-settings{gap:13px!important}
+.profile-page .profile-settings .settings-group{
+ overflow:hidden!important;border:1px solid rgba(255,48,77,.40)!important;border-radius:18px!important;
+ background:radial-gradient(ellipse at 100% 0%,rgba(255,48,77,.09),transparent 48%),linear-gradient(145deg,#1B1017,#100B10 78%)!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.035),0 7px 19px rgba(0,0,0,.22)!important;
+}
+.profile-page .logout-dialog-backdrop{background:rgba(3,0,3,.78)!important;backdrop-filter:blur(6px)!important;-webkit-backdrop-filter:blur(6px)!important}
+.profile-page .logout-dialog{
+ border:1px solid rgba(255,48,77,.48)!important;border-radius:19px!important;
+ background:linear-gradient(145deg,#24131A,#100B10 78%)!important;color:#FFF4F5!important;
+ box-shadow:0 22px 65px rgba(0,0,0,.58),0 0 24px rgba(255,48,77,.10)!important;
+}
+.profile-page .logout-dialog h2{color:#FFF4F5!important;font-size:19px!important}
+.profile-page .logout-dialog>p{color:#C6B8BE!important;font-size:13px!important}
+.profile-page .logout-dialog-icon,.profile-page .password-dialog .password-dialog-icon{
+ border:1px solid rgba(255,48,77,.35)!important;background:rgba(255,48,77,.12)!important;color:#FF526D!important;
+}
+.profile-page .password-field-label{color:#FFF4F5!important;font-size:12px!important}
+.profile-page .password-dialog-input{
+ min-height:45px!important;border:1px solid rgba(255,48,77,.32)!important;border-radius:11px!important;
+ background:#0B080B!important;color:#FFF4F5!important;
+}
+.profile-page .password-dialog-input:focus{border-color:#FF526D!important;box-shadow:0 0 0 3px rgba(255,48,77,.13)!important}
+.profile-page .logout-cancel{
+ min-height:42px!important;border:1px solid rgba(255,48,77,.36)!important;border-radius:11px!important;
+ background:#24131A!important;color:#FFF4F5!important;
+}
+.profile-page .logout-confirm,.profile-page .password-save{
+ min-height:42px!important;border:1px solid rgba(255,130,150,.42)!important;border-radius:11px!important;
+ background:linear-gradient(110deg,#FF304D,#C8103D)!important;color:#FFFFFF!important;
+ box-shadow:0 4px 13px rgba(255,48,77,.20)!important;
+}
+.profile-page .password-success{border-color:rgba(255,48,77,.30)!important;background:rgba(255,48,77,.08)!important;color:#FFB2BF!important}
+@media(prefers-reduced-motion:reduce){.profile-page .profile-settings .settings-group .settings-row{transition:none!important}}
+
+
+
+/* Theme-scope specificity guard for the shared Security / Change Password card and dialogs. */
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .profile-settings .settings-group{
+ border:1px solid rgba(255,48,77,.40)!important;border-radius:18px!important;
+ background:radial-gradient(ellipse at 100% 0%,rgba(255,48,77,.09),transparent 48%),linear-gradient(145deg,#1B1017,#100B10 78%)!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.035),0 7px 19px rgba(0,0,0,.22)!important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .logout-dialog{
+ border:1px solid rgba(255,48,77,.48)!important;border-radius:19px!important;
+ background:linear-gradient(145deg,#24131A,#100B10 78%)!important;color:#FFF4F5!important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .password-dialog-input{
+ border:1px solid rgba(255,48,77,.32)!important;background:#0B080B!important;color:#FFF4F5!important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .password-dialog-input:focus{
+ border-color:#FF526D!important;box-shadow:0 0 0 3px rgba(255,48,77,.13)!important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .logout-confirm,
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .password-save{
+ background:linear-gradient(110deg,#FF304D,#C8103D)!important;border-color:rgba(255,130,150,.42)!important;color:#FFFFFF!important;
+}
+
