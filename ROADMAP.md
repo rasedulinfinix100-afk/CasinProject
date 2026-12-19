@@ -6582,3 +6582,18 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] GitHub Actions run #3164 completed successfully and deployed the fix to GitHub Pages.
 - [x] User confirmed the Turnover Details page now works.
 - [x] Confirmed this correction changed no SQL, Edge Function source, wallet API, turnover calculation, game settlement, Bridge, or other business logic.
+
+
+## Withdrawal Guard — enforce every active turnover (2026-12-19)
+- [x] Audited the live Project 1 withdrawal lifecycle and confirmed auto-verification and Admin approval checked Deposit + Referral only; Promo, Level Bonus and Rebate were missing.
+- [x] Added an isolated Project 1 reward-turnover lock mirror with service-role-only writes, RLS enabled, and a five-minute freshness requirement; no legacy admin withdrawal-block row is reused or overwritten.
+- [x] Added the secure Project 2-to-Project 1 lock-sync action using the already-configured server-to-server shared secret. Project 2 calculates blocking claims only from wallet-credited claims in `credited_turnover_active` with remaining turnover.
+- [x] Project 1 withdrawal creation now performs a server-to-server Project 2 refresh before holding funds; if reward verification is unavailable, the request fails closed before any wallet debit.
+- [x] Updated the existing 3-minute withdrawal verification function to reject and refund when any Deposit, Promo, Referral, Level Bonus or Rebate turnover is incomplete, or reward verification is stale.
+- [x] Updated Admin approval to recheck the same complete turnover guard; updated withdrawal history to return the combined blocking-turnover details.
+- [x] Deployed Project 1 `withdrawal-api` v11 and `turnover-settlement-api` v3; deployed Project 2 `reward-engine-api` v20.
+- [x] Added SQL migration files `20261219131000_add_reward_turnover_withdrawal_lock_state.sql` and `20261219131100_enforce_all_turnover_withdrawal_guards.sql` to main.
+- [x] Verified the database guard detects an incomplete credited Rebate claim and returns a blocking status; Deposit and Promo turnover in the test account were already complete at verification time.
+- [ ] Run a signed-in end-to-end withdrawal test with a deliberately incomplete reward turnover, verify automatic rejection after the existing 3-minute verification and exactly-once refund, then complete turnover and verify the request can proceed to Admin review.
+- [ ] Verify the deployed Project 2 server-to-server refresh action from a real signed-in withdrawal request and confirm GitHub Actions deployment.
+- Existing Project 1 legacy Wallet API, deposit turnover calculation, game settlement functions, Universal Gaming Bridge and wallet financial ledger rules remain unchanged; only the explicitly authorized withdrawal guard functions and the new isolated lock adapter were changed.
