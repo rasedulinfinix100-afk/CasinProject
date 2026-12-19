@@ -2,9 +2,17 @@
 import {useCallback,useEffect,useMemo,useState} from 'react';
 import Link from 'next/link';
 import {useRouter} from 'next/navigation';
+import {createClient} from '@supabase/supabase-js';
 import {supabase} from '../../lib/supabase';
 import SiteFooter from '../SiteFooter';
 import './TurnoverDetailsPage.css';
+
+// Reward Engine lives in Gaming Project 2; the player session is still authenticated by Central Project 1.
+const gamingSupabase = createClient(
+ 'https://tvmzoquucfxtqddmftid.supabase.co',
+ 'sb_publishable_E5DJybCJxRurLQNsiRZ6gg_G9QbcPg-',
+ {auth:{persistSession:false,autoRefreshToken:false}}
+);
 
 type DepositTurnover={deposit_id:string;deposit_code:string;method:string;deposit_amount:number;bonus_amount:number;multiplier:number;required_amount:number;completed_amount:number;remaining_amount:number;status:string;created_at:string;activated_at:string|null;completed_at:string|null;cleared_at:string|null};
 type ReferralTurnover={transfer_id:string;required_amount:number;completed_amount:number;remaining_amount:number;status:string;created_at:string;completed_at:string|null};
@@ -23,7 +31,7 @@ export default function TurnoverDetailsPage(){
   const [turnoverResponse,promoResponse,rewardResponse]=await Promise.all([
    supabase.functions.invoke('withdrawal-api',{body:{action:'turnover_details'}}),
    supabase.functions.invoke('promo-bonus-api',{body:{action:'player_status'}}),
-   supabase.functions.invoke('reward-engine-api',{body:{action:'player_summary'}})
+   gamingSupabase.functions.invoke('reward-engine-api',{body:{action:'player_summary'},headers:{Authorization:`Bearer ${session.access_token}`}})
   ]);
   const {data:result,error:invokeError}=turnoverResponse;
   if(invokeError||result?.error){setError(result?.error||invokeError?.message||'Unable to load turnover details.');setLoading(false);return;}
