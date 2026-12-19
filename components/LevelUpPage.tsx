@@ -1,6 +1,5 @@
 'use client';
 import {useCallback,useEffect,useState} from 'react';
-import SiteHeader from './SiteHeader';
 import {useAccountState} from '../lib/useAccountState';
 import {PROFILE_AVATARS,getProfileAvatarStorageKey,getProfileAvatarUrl} from '../lib/profileAvatars';
 import {rewardEngineRequest} from '../lib/aviatorAdmin';
@@ -26,15 +25,26 @@ export default function LevelUpPage(){
  const [profileAvatar,setProfileAvatar]=useState<string|null>(null);
  useEffect(()=>{if(!account.userId){setProfileAvatar(null);return;}try{const saved=localStorage.getItem(getProfileAvatarStorageKey(account.userId));setProfileAvatar(saved&&PROFILE_AVATARS.includes(saved)?saved:null);}catch{setProfileAvatar(null);}},[account.userId]);
  const [data,setData]=useState<any>(null),[loading,setLoading]=useState(true),[busy,setBusy]=useState(''),[error,setError]=useState(''),[notice,setNotice]=useState('');
- const [levelsExpanded,setLevelsExpanded]=useState(false),[selectedTier,setSelectedTier]=useState<string|null>(null);
+ const [levelsExpanded,setLevelsExpanded]=useState(false),[selectedTier,setSelectedTier]=useState<string|null>(null),[claimModal,setClaimModal]=useState<{title:string;amount:string;detail:string}|null>(null);
  const load=useCallback(async()=>{setLoading(true);setError('');const r=await rewardEngineRequest({action:'player_summary'});if(r.error)setError(r.error.message);else setData(r.data);setLoading(false);},[]);
  useEffect(()=>{void load();},[load]);
- const claim=async(action:string,n?:number)=>{setBusy(action);setError('');setNotice('');const r=await rewardEngineRequest({action,...(n?{level_number:n}:{}),idempotency_key:crypto.randomUUID()});if(r.error)setError(r.error.message);else{setNotice('Claim request saved. Wallet credit is pending.');await load();}setBusy('');};
+ const claim=async(action:string,n?:number)=>{
+  setBusy(action);setError('');setNotice('');
+  const selectedLevel=(data?.levels??[]).find((l:any)=>Number(l.level_number)===Number(n));
+  const rewardAmount=action==='claim_rebate'?money(data?.available_rebate_bdt):money(selectedLevel?.bonus_amount_bdt);
+  const rewardName=action==='claim_rebate'?'Rebate':(tierBadge(String(selectedLevel?.level_name??''))?.label??String(selectedLevel?.level_name??'Level'))+' Bonus';
+  const r=await rewardEngineRequest({action,...(n?{level_number:n}:{}),idempotency_key:crypto.randomUUID()});
+  if(r.error)setError(r.error.message);
+  else{setClaimModal({title:rewardName,amount:rewardAmount,detail:'Claim request accepted. Wallet credit is pending.'});await load();}
+  setBusy('');
+ };
  const next=(data?.levels??[]).find((x:any)=>!x.reached),pct=next?Math.min(100,Number(data?.total_wager_bdt??0)/Number(next.cumulative_wager_required_bdt)*100):100;
  const tierOrder=['bronze','silver','gold','platinum','diamond','obsidian','obal','plutonium'];
  const tierGroups=tierOrder.map(name=>({name,levels:(data?.levels??[]).filter((l:any)=>{const n=String(l.level_name??'').trim().toLowerCase();return n===name||(name==='obal'&&n==='opal');})})).filter(group=>group.levels.length>0);
  const tierTitle=(name:string)=>name==='obal'?'Obal':name.charAt(0).toUpperCase()+name.slice(1);
- return <main className="rr-levelup-page"><SiteHeader/><div className="rr-levelup-content">
+ const currentLevelRow=(data?.levels??[]).find((l:any)=>Number(l.level_number)===Number(data?.current_level));
+ const currentTierName=tierBadge(String(currentLevelRow?.level_name??''))?.label??String(currentLevelRow?.level_name??'Starter');
+ return <main className="rr-levelup-page"><div className="rr-levelup-content">
  <section className="rr-lu-profile-card" aria-label="Player level profile">
   <div className="rr-lu-profile-identity">
    <div className="rr-lu-profile-avatar">{profileAvatar?<img src={getProfileAvatarUrl(profileAvatar)} alt="" />:<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>}</div>
@@ -42,7 +52,7 @@ export default function LevelUpPage(){
     <strong className="rr-lu-account-name">{account.fullName||'Player'}</strong>
     <span className="rr-lu-game-id">{account.gameId||'—'}</span>
    </div>
-   <div className="rr-lu-current-level">{data?.current_level?'LEVEL '+data.current_level:'STARTER'}</div>
+   <div className="rr-lu-current-level">{currentTierName}</div>
   </div>
   <div className="rr-lu-profile-progress"><div className="rr-lu-profile-progress-track"><i style={{width:pct+'%'}}/></div><span>{Math.round(pct)}%</span></div>
  </section>
@@ -79,5 +89,5 @@ export default function LevelUpPage(){
  <section className="rr-lu-panel"><h2>Claim History</h2>{(data?.claims??[]).map((c:any)=><article key={c.id}><div><b>{c.reward_type==='level_bonus'?'Level '+c.level_number+' Bonus':'Rebate'}</b><small>{new Date(c.created_at).toLocaleString('en-GB')}</small></div><strong>{money(c.amount_bdt)}</strong><em>{c.status==='credited_turnover_active'||c.status==='turnover_complete'?'CLAIMED':c.status==='requested_wallet_pending'?'REQUESTED':c.status.replaceAll('_',' ')}</em></article>)}{!data?.claims?.length&&<p>No claims yet.</p>}</section>
  <p className="rr-lu-note">Claims are saved securely. Wallet credit and withdrawal-turnover enforcement remain disabled while Project 1 is unchanged.</p>
  {loading&&<p className="rr-lu-loading">Loading verified Wager progress…</p>}<button className="rr-lu-refresh" disabled={loading} onClick={()=>void load()}>Refresh Progress</button>
- </div></main>;
+ </div>{claimModal&&<div className="rr-lu-claim-overlay" role="dialog" aria-modal="true" aria-label="Claim success"><div className="rr-lu-claim-card"><div className="rr-lu-success-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 33l12 12 25-27"/></svg></div><span className="rr-lu-claim-kicker">REWARD CLAIM</span><h2>{claimModal.title}</h2><strong className="rr-lu-claim-amount">{claimModal.amount}</strong><p>{claimModal.detail}</p></div></div>}</main>;
 }
