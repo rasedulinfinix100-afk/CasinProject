@@ -6,12 +6,18 @@ import './LevelUpPage.css';
 const money=(v:unknown)=>'৳'+Number(v??0).toLocaleString('en-BD',{minimumFractionDigits:2,maximumFractionDigits:2});
 const tierBadge=(name:string)=>{
  const tier=String(name??'').trim().toLowerCase();
- const badges:Record<string,{label:string;symbol:string}> = {
-  bronze:{label:'Bronze',symbol:'♜'},silver:{label:'Silver',symbol:'◇'},gold:{label:'Gold',symbol:'★'},
-  platinum:{label:'Platinum',symbol:'✦'},diamond:{label:'Diamond',symbol:'◆'},obsidian:{label:'Obsidian',symbol:'◉'},
-  obal:{label:'Obal',symbol:'✿'},opal:{label:'Obal',symbol:'✿'},plutonium:{label:'Plutonium',symbol:'⚛'}
+ const badges:Record<string,{label:string;src:string}> = {
+  bronze:{label:'Bronze',src:'/images/level-badges/bronze.png'},
+  silver:{label:'Silver',src:'/images/level-badges/silver.png'},
+  gold:{label:'Gold',src:'/images/level-badges/gold.png'},
+  platinum:{label:'Platinum',src:'/images/level-badges/platinum.png'},
+  diamond:{label:'Diamond',src:'/images/level-badges/diamond.png'},
+  obsidian:{label:'Obsidian',src:'/images/level-badges/obsidian.png'},
+  obal:{label:'Obal',src:'/images/level-badges/obal.png'},
+  opal:{label:'Obal',src:'/images/level-badges/obal.png'},
+  plutonium:{label:'Plutonium',src:'/images/level-badges/plutonium.png'}
  };
- return badges[tier]??{label:'Level',symbol:'✧'};
+ return badges[tier]??null;
 };
 export default function LevelUpPage(){
  const [data,setData]=useState<any>(null),[loading,setLoading]=useState(true),[busy,setBusy]=useState(''),[error,setError]=useState(''),[notice,setNotice]=useState('');
@@ -34,8 +40,8 @@ export default function LevelUpPage(){
   {levelsExpanded&&<div className="rr-lu-level-list">
    {(data?.levels??[]).map((l:any)=>{
     const badge=tierBadge(l.level_name);
-    return <article key={l.level_number} data-tier={badge.label.toLowerCase()}>
-     <span className="rr-lu-tier-badge" aria-label={badge.label+' badge'} title={badge.label}>{badge.symbol}</span>
+    return <article key={l.level_number} data-tier={(badge?.label??'level').toLowerCase()}>
+     <span className="rr-lu-tier-badge" aria-label={(badge?.label??l.level_name)+' badge'} title={badge?.label??l.level_name}>{badge?<img src={badge.src} alt="" loading="lazy"/>:<span aria-hidden="true">✧</span>}</span>
      <div><b>{l.level_name}</b><small>Level {l.level_number} · Wager {money(l.cumulative_wager_required_bdt)} · Bonus {money(l.bonus_amount_bdt)} · Turnover {l.turnover_multiplier}×</small></div>
      {l.claimed?<em>{l.claim_status==='credited_turnover_active'||l.claim_status==='turnover_complete'?'CLAIMED':'REQUESTED'}</em>:l.reached?<button disabled={busy!==''} onClick={()=>claim('claim_level',Number(l.level_number))}>{busy==='claim_level'?'…':'Claim'}</button>:<em>LOCKED</em>}
     </article>;
