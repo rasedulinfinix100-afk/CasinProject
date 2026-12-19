@@ -26,6 +26,7 @@ export default function LevelUpPage(){
  useEffect(()=>{if(!account.userId){setProfileAvatar(null);return;}try{const saved=localStorage.getItem(getProfileAvatarStorageKey(account.userId));setProfileAvatar(saved&&PROFILE_AVATARS.includes(saved)?saved:null);}catch{setProfileAvatar(null);}},[account.userId]);
  const [data,setData]=useState<any>(null),[loading,setLoading]=useState(true),[busy,setBusy]=useState(''),[error,setError]=useState(''),[notice,setNotice]=useState('');
  const [levelsExpanded,setLevelsExpanded]=useState(false),[selectedTier,setSelectedTier]=useState<string|null>(null),[claimModal,setClaimModal]=useState<{title:string;amount:string;detail:string}|null>(null);
+ useEffect(()=>{if(!claimModal)return;const timer=window.setTimeout(()=>setClaimModal(null),2700);return()=>window.clearTimeout(timer);},[claimModal]);
  const load=useCallback(async()=>{setLoading(true);setError('');const r=await rewardEngineRequest({action:'player_summary'});if(r.error)setError(r.error.message);else setData(r.data);setLoading(false);},[]);
  useEffect(()=>{void load();},[load]);
  const claim=async(action:string,n?:number)=>{
