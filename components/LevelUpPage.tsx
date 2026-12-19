@@ -25,6 +25,7 @@ export default function LevelUpPage(){
  {error&&<p className="rr-lu-error">{error}</p>}{notice&&<p className="rr-lu-notice">{notice}</p>}
  <section className="rr-lu-summary"><small>CURRENT LEVEL</small><strong>{data?.current_level?'LEVEL '+data.current_level:'STARTER'}</strong><small>TOTAL QUALIFIED WAGER</small><strong>{money(data?.total_wager_bdt)}</strong><div className="rr-lu-progress"><i style={{width:pct+'%'}}/></div><small>{next?money(data?.total_wager_bdt)+' / '+money(next.cumulative_wager_required_bdt)+' to '+next.level_name:'All configured Levels reached'}</small></section>
  <section className="rr-lu-rebate"><div><small>AVAILABLE PER-BET REBATE</small><h2>{money(data?.available_rebate_bdt)}</h2><p>No minimum claim threshold.</p></div><button disabled={busy!==''||loading||!data?.rebate_settings?.rebate_enabled||Number(data?.available_rebate_bdt??0)<=0} onClick={()=>claim('claim_rebate')}>{busy==='claim_rebate'?'…':'Claim Rebate'}</button></section>
+ <div className="rr-lu-levelup-banner"><img src="/images/level-badges/levelup.png" alt="Level Up rewards" loading="lazy"/></div>
  <section className="rr-lu-panel rr-lu-levels-panel">
   <button className="rr-lu-levels-toggle" type="button" aria-expanded={levelsExpanded} onClick={()=>setLevelsExpanded(v=>!v)}>
    <span className="rr-lu-toggle-title"><i aria-hidden="true">✦</i>Level Rewards</span>
