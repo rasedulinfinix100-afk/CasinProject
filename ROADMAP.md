@@ -6642,8 +6642,9 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [ ] Verify GitHub Pages deployment and test accordion open/close plus reload reset on Android/mobile and desktop.
 
 
-## Level Up — user-provided Level Up banner placement (2026-12-19)
-- [x] Place `public/images/level-badges/levelup.png` directly above the collapsible **Level Rewards** button on the Level Up page.
+## Level Up — user-provided Level Up artwork placement (2026-12-19)
+- [x] Place `public/images/level-badges/levelup.png` inside the **Level Rewards** toggle button, at the left side of its label, matching the user's annotated screenshot.
+- [x] Remove the separate large banner previously displayed above the toggle.
 - [x] Keep the Level Rewards section collapsible and initially collapsed after page load/refresh.
 - [x] Confirm all eight tier badge PNG assets exist under `public/images/level-badges/` (bronze, silver, gold, platinum, diamond, obsidian, obal, plutonium).
 - [x] Correct the tier rows to render the corresponding uploaded PNG file (including Obal/Opal alias) rather than placeholder Unicode symbols; keep a neutral fallback only for unrecognized tier names.
