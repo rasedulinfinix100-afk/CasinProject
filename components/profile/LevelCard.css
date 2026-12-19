@@ -9,3 +9,9 @@
 .level-track span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#FF1744,#FF6B45,#FFD21C);box-shadow:0 0 10px rgba(255,23,68,.35);transition:width .45s ease}
 .level-progress-label{margin:8px 0 0;color:#BCB1B5;font-size:11px}
 @media(prefers-reduced-motion:reduce){.level-track span{transition:none}}
+
+/* Live Level progress replaces the previous hardcoded VIP percentage. */
+.level-heading strong{text-transform:none}
+.level-heading>span{letter-spacing:1.2px}
+.level-progress-meta strong{color:#FF304D}
+.level-track span{background:linear-gradient(90deg,#C8103D,#FF304D,#FF8296);box-shadow:0 0 10px rgba(255,48,77,.35)}
