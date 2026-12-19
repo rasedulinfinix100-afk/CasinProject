@@ -53,7 +53,7 @@ export default function LevelUpPage(){
      {opened&&<div className="rr-lu-level-list">
       {group.levels.map((l:any)=><article key={l.level_number} data-tier={group.name}>
        <span className="rr-lu-tier-badge" aria-label={tierTitle(group.name)+' badge'} title={tierTitle(group.name)}>{badge?<img src={badge.src} alt="" loading="lazy"/>:<span aria-hidden="true">✧</span>}</span>
-       <div><b>Level {l.level_number}</b><small>Wager {money(l.cumulative_wager_required_bdt)} · Bonus {money(l.bonus_amount_bdt)} · Turnover {l.turnover_multiplier}×</small></div>
+       <div><b>Level {l.level_number}</b><small>Wager {money(l.cumulative_wager_required_bdt)} · Bonus {money(l.bonus_amount_bdt)}</small></div>
        {l.claimed?<em>{l.claim_status==='credited_turnover_active'||l.claim_status==='turnover_complete'?'CLAIMED':'REQUESTED'}</em>:l.reached?<button disabled={busy!==''} onClick={()=>claim('claim_level',Number(l.level_number))}>{busy==='claim_level'?'…':'Claim'}</button>:<em>LOCKED</em>}
       </article>)}
      </div>}
