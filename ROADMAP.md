@@ -6685,3 +6685,10 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Filter the existing claim history client-side by reward_type; show only the selected category's records.
 - [x] Remove the explanatory Project 1 wallet/turnover note and the Refresh Progress button from the page.
 - [x] Preserve existing player_summary request, claim records, reward API and all backend/financial logic.
+
+
+## Profile — live Level-based progress (2026-12-19)
+- [x] Replace the hardcoded VIP 3 / 65% display in `components/profile/LevelCard.tsx` with live Level Up summary data from the existing Project 2 `player_summary` action.
+- [x] Display the current configured tier name and the next configured tier name with progress derived from actual qualified wager and the next tier's cumulative wager requirement.
+- [x] Remove the temporary “VIP progress details coming soon” copy and show a neutral loading/maximum-level state instead of fabricated values.
+- [x] No Project 1 SQL, wallet API, database schema, reward calculations or backend logic changed.
