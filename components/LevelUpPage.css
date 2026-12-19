@@ -46,3 +46,34 @@
 @media(min-width:600px){.rr-levelup-content{padding:22px 16px 36px}.rr-levelup-content>header{padding:23px 22px}.rr-lu-summary,.rr-lu-rebate,.rr-lu-panel{padding:17px 18px}.rr-lu-panel article{min-height:56px}}
 @media(max-width:360px){.rr-levelup-content{padding:10px 8px 24px}.rr-lu-summary,.rr-lu-rebate,.rr-lu-panel{padding:11px}.rr-lu-panel article small{font-size:7.5px}.rr-lu-rebate button{padding:0 11px}}
 @media(prefers-reduced-motion:reduce){.rr-lu-progress i,.rr-lu-rebate button,.rr-lu-panel button{transition:none}}
+
+/* Screenshot-led polish: protect fixed header/footer clearance and add tier identity. */
+.rr-levelup-page{padding-top:22px;padding-bottom:calc(158px + env(safe-area-inset-bottom))}
+.rr-levelup-content{padding-top:18px;padding-bottom:34px}
+.rr-levelup-content>header{margin-top:2px}
+.rr-lu-summary{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);row-gap:9px}
+.rr-lu-summary small:nth-of-type(2){align-self:end}
+.rr-lu-summary strong{overflow-wrap:anywhere}
+.rr-lu-panel article{position:relative;padding:11px 0 11px 2px;min-height:59px}
+.rr-lu-panel article div{gap:5px}
+.rr-lu-panel article b{display:flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.1px}
+.rr-lu-panel article b:before{content:"";display:inline-block;width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#b8794a;box-shadow:0 0 8px rgba(184,121,74,.35)}
+.rr-lu-panel article:nth-of-type(2) b:before{background:#bfc5d0;box-shadow:0 0 8px rgba(191,197,208,.35)}
+.rr-lu-panel article:nth-of-type(3) b:before{background:#efbd55;box-shadow:0 0 8px rgba(239,189,85,.35)}
+.rr-lu-panel article:nth-of-type(4) b:before{background:#8ed5e8;box-shadow:0 0 8px rgba(142,213,232,.35)}
+.rr-lu-panel article:nth-of-type(5) b:before{background:#c9a6e8;box-shadow:0 0 8px rgba(201,166,232,.35)}
+.rr-lu-panel article:nth-of-type(6) b:before{background:#f4f0e7;box-shadow:0 0 8px rgba(244,240,231,.35)}
+.rr-lu-panel article em{min-width:58px;text-align:center;text-transform:uppercase}
+.rr-lu-panel article button{min-width:76px;min-height:34px;border-radius:11px;font-size:10px}
+.rr-lu-rebate{min-height:112px}
+.rr-lu-rebate button{min-width:112px;min-height:39px;border-radius:12px}
+.rr-lu-refresh{min-height:36px}
+@media(max-width:390px){
+ .rr-levelup-page{padding-top:28px;padding-bottom:calc(168px + env(safe-area-inset-bottom))}
+ .rr-levelup-content{padding:16px 9px 36px}
+ .rr-lu-panel article{gap:7px;min-height:57px}
+ .rr-lu-panel article small{font-size:8px;overflow-wrap:anywhere}
+ .rr-lu-panel article button{min-width:68px;padding:0 9px}
+ .rr-lu-panel article em{min-width:53px;padding:5px 5px}
+}
+@media(prefers-reduced-motion:reduce){.rr-lu-panel article button{transition:none}}
