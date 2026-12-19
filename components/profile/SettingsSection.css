@@ -90,3 +90,26 @@ html[data-theme="dark"][data-theme-scope="player"] .display-mode-options button:
 .profile-page .password-success{border-color:rgba(255,48,77,.30)!important;background:rgba(255,48,77,.08)!important;color:#FFB2BF!important}
 @media(prefers-reduced-motion:reduce){.profile-page .profile-settings .settings-group .settings-row{transition:none!important}}
 
+
+
+/* Theme-scope specificity guard for the shared Security / Change Password card and dialogs. */
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .profile-settings .settings-group{
+ border:1px solid rgba(255,48,77,.40)!important;border-radius:18px!important;
+ background:radial-gradient(ellipse at 100% 0%,rgba(255,48,77,.09),transparent 48%),linear-gradient(145deg,#1B1017,#100B10 78%)!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.035),0 7px 19px rgba(0,0,0,.22)!important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .logout-dialog{
+ border:1px solid rgba(255,48,77,.48)!important;border-radius:19px!important;
+ background:linear-gradient(145deg,#24131A,#100B10 78%)!important;color:#FFF4F5!important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .password-dialog-input{
+ border:1px solid rgba(255,48,77,.32)!important;background:#0B080B!important;color:#FFF4F5!important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .password-dialog-input:focus{
+ border-color:#FF526D!important;box-shadow:0 0 0 3px rgba(255,48,77,.13)!important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .logout-confirm,
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .password-save{
+ background:linear-gradient(110deg,#FF304D,#C8103D)!important;border-color:rgba(255,130,150,.42)!important;color:#FFFFFF!important;
+}
+
