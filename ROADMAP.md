@@ -6606,3 +6606,10 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Admin approval still refreshes and rechecks the complete turnover guard. Deposit Page, Deposit API/calculation, legacy Wallet API, game settlement and Universal Gaming Bridge were not changed.
 - [x] Deployed Project 1 `withdrawal-api` v13 and applied migration `restore_three_minute_withdrawal_submission`.
 - [ ] Verify end-to-end with a signed-in user: submit while reward turnover is incomplete, confirm `processing`, then confirm automatic rejection and exactly-once refund after 3 minutes; also verify completed turnover proceeds to Admin review.
+
+
+## Withdrawal Page — allow 3-minute server verification (2026-12-19)
+- [x] Removed the frontend-only `!locked` submission blocker. An incomplete turnover still displays the warning, but it no longer disables Submit Withdrawal Request.
+- [x] The existing Project 1 `withdrawal_create_request` and 3-minute server-side verification remain authoritative; incomplete turnover is still rejected/refunded by the backend after the hold.
+- [x] No Deposit, Wallet API, balance calculation, game settlement, Bridge, or database logic changed in this frontend correction.
+- [ ] Verify the live page after GitHub Pages deployment and complete a signed-in end-to-end 3-minute verification/refund test.
