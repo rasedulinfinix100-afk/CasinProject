@@ -1,6 +1,8 @@
 'use client';
 import {useCallback,useEffect,useState} from 'react';
 import SiteHeader from './SiteHeader';
+import {useAccountState} from '../lib/useAccountState';
+import {PROFILE_AVATARS,getProfileAvatarStorageKey,getProfileAvatarUrl} from '../lib/profileAvatars';
 import {rewardEngineRequest} from '../lib/aviatorAdmin';
 import './LevelUpPage.css';
 const money=(v:unknown)=>'৳'+Number(v??0).toLocaleString('en-BD',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -20,6 +22,9 @@ const tierBadge=(name:string)=>{
  return badges[tier]??null;
 };
 export default function LevelUpPage(){
+ const account=useAccountState();
+ const [profileAvatar,setProfileAvatar]=useState<string|null>(null);
+ useEffect(()=>{if(!account.userId){setProfileAvatar(null);return;}try{const saved=localStorage.getItem(getProfileAvatarStorageKey(account.userId));setProfileAvatar(saved&&PROFILE_AVATARS.includes(saved)?saved:null);}catch{setProfileAvatar(null);}},[account.userId]);
  const [data,setData]=useState<any>(null),[loading,setLoading]=useState(true),[busy,setBusy]=useState(''),[error,setError]=useState(''),[notice,setNotice]=useState('');
  const [levelsExpanded,setLevelsExpanded]=useState(false),[selectedTier,setSelectedTier]=useState<string|null>(null);
  const load=useCallback(async()=>{setLoading(true);setError('');const r=await rewardEngineRequest({action:'player_summary'});if(r.error)setError(r.error.message);else setData(r.data);setLoading(false);},[]);
@@ -30,9 +35,19 @@ export default function LevelUpPage(){
  const tierGroups=tierOrder.map(name=>({name,levels:(data?.levels??[]).filter((l:any)=>{const n=String(l.level_name??'').trim().toLowerCase();return n===name||(name==='obal'&&n==='opal');})})).filter(group=>group.levels.length>0);
  const tierTitle=(name:string)=>name==='obal'?'Obal':name.charAt(0).toUpperCase()+name.slice(1);
  return <main className="rr-levelup-page"><SiteHeader/><div className="rr-levelup-content">
- <header><span>UNIVERSAL WAGER REWARDS</span><h1>Level Up</h1><p>All eligible settled bets add to one cumulative Wager total.</p></header>
+ <section className="rr-lu-profile-card" aria-label="Player level profile">
+  <div className="rr-lu-profile-identity">
+   <div className="rr-lu-profile-avatar">{profileAvatar?<img src={getProfileAvatarUrl(profileAvatar)} alt="" />:<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>}</div>
+   <div className="rr-lu-profile-details">
+    <strong className="rr-lu-account-name">{account.fullName||'Player'}</strong>
+    <span className="rr-lu-game-id">{account.gameId||'—'}</span>
+   </div>
+   <div className="rr-lu-current-level">{data?.current_level?'LEVEL '+data.current_level:'STARTER'}</div>
+  </div>
+  <div className="rr-lu-profile-progress"><div className="rr-lu-profile-progress-track"><i style={{width:pct+'%'}}/></div><span>{Math.round(pct)}%</span></div>
+ </section>
  {error&&<p className="rr-lu-error">{error}</p>}{notice&&<p className="rr-lu-notice">{notice}</p>}
- <section className="rr-lu-summary"><small>CURRENT LEVEL</small><strong>{data?.current_level?'LEVEL '+data.current_level:'STARTER'}</strong><small>TOTAL QUALIFIED WAGER</small><strong>{money(data?.total_wager_bdt)}</strong><div className="rr-lu-progress"><i style={{width:pct+'%'}}/></div><small>{next?money(data?.total_wager_bdt)+' / '+money(next.cumulative_wager_required_bdt)+' to '+next.level_name:'All configured Levels reached'}</small></section>
+
  <section className="rr-lu-rebate"><div><small>AVAILABLE PER-BET REBATE</small><h2>{money(data?.available_rebate_bdt)}</h2><p>No minimum claim threshold.</p></div><button disabled={busy!==''||loading||!data?.rebate_settings?.rebate_enabled||Number(data?.available_rebate_bdt??0)<=0} onClick={()=>claim('claim_rebate')}>{busy==='claim_rebate'?'…':'Claim Rebate'}</button></section>
  <section className="rr-lu-panel rr-lu-levels-panel">
   <button className="rr-lu-levels-toggle" type="button" aria-expanded={levelsExpanded} onClick={()=>{setLevelsExpanded(v=>{if(v)setSelectedTier(null);return !v;});}}>
