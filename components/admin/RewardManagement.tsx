@@ -53,6 +53,22 @@ export default function RewardManagement() {
     }
     setBusy('');
   };
+  const generateGameKey = () => {
+    const bytes = crypto.getRandomValues(new Uint8Array(32));
+    const key = btoa(String.fromCharCode(...bytes)).replace(/\\+/g, '-').replace(/\\//g, '_').replace(/=+$/g, '');
+    setGame({ ...game, api_key: key });
+    setNotice('A unique server key was generated. Copy it and store it in the new game Edge Function secrets before enabling settlement delivery.');
+    setError('');
+  };
+  const copyGameKey = async () => {
+    if (!game.api_key) return;
+    try {
+      await navigator.clipboard.writeText(game.api_key);
+      setNotice('Game server key copied. Add it to the new game Edge Function as REWARD_GAME_SERVER_KEY.');
+    } catch {
+      setError('Clipboard access was blocked. Select and copy the key manually.');
+    }
+  };
   const registerGame = async (event: React.FormEvent) => {
     event.preventDefault();
     await run('game', { action: 'game_registry_save', ...game });
@@ -120,10 +136,10 @@ export default function RewardManagement() {
           <label>Game Key<input required maxLength={64} value={game.game_key} onChange={e => setGame({ ...game, game_key: e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, '') })}/></label>
           <label>Display Name<input required maxLength={60} value={game.display_name} onChange={e => setGame({ ...game, display_name: e.target.value })}/></label>
           <label>Event Source<select value={game.source_type} onChange={e => setGame({ ...game, source_type: e.target.value })}><option value="push">Secure server event (push)</option><option value="database">Built-in database adapter</option></select></label>
-          {game.source_type === 'push' && <label>Game Server API Key<input required minLength={32} maxLength={256} type="password" value={game.api_key} onChange={e => setGame({ ...game, api_key: e.target.value })}/></label>}
+          {game.source_type === 'push' && <label>Game Server API Key<div className="reward-admin-key-row"><input required minLength={32} maxLength={256} type="password" autoComplete="new-password" value={game.api_key} onChange={e => setGame({ ...game, api_key: e.target.value })}/><button type="button" onClick={generateGameKey}>Generate</button><button type="button" onClick={() => void copyGameKey()} disabled={!game.api_key}>Copy</button></div></label>}
           <button type="submit" disabled={!!busy || loading}>{busy === 'game' ? 'Saving…' : 'Register Game'}</button>
         </form>
-        <div className="reward-contract-note"><b>Push contract:</b> POST to <code>/functions/v1/reward-engine-api</code>, send <code>action: settlement_event</code>, the game key and settled Bet fields, plus the registered <code>x-reward-game-key</code> server secret. Never send this key from a browser.</div>
+        <div className="reward-contract-note"><b>New game setup:</b> 1) Generate a unique key and register the game. 2) Copy the key into that game's server-side Edge Function secret named <code>REWARD_GAME_SERVER_KEY</code>. 3) Add the shared server helper from <code>supabase/functions/_shared/reward-settlement.ts</code> to the game's final-settlement handler. 4) Send one event only after the bet is final. The helper calls <code>/functions/v1/reward-engine-api</code> with <code>action: settlement_event</code>. Never put the key in browser code or <code>NEXT_PUBLIC_</code> variables. Registration alone does not activate automatic wager delivery.</div>
       </section>
 
       <section className="reward-admin-panel">
