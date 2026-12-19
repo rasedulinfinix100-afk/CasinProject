@@ -6700,3 +6700,13 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Support Bronze, Silver, Gold, Platinum, Diamond, Obsidian, Obal/Opal and Plutonium image assets.
 - [x] Hide the former VIP badge while tier data is loading or unavailable rather than showing a fabricated rank.
 - [x] No Project 1 SQL, wallet API, database, reward calculations or backend logic changed.
+
+## Profile Page — reference-inspired Member Center redesign (2026-12-19)
+
+- [x] Back up the pre-change Profile page component and all directly affected profile styles under `backups/2026-12-19/profile-reference-redesign/`.
+- [x] Restyle the Profile page with the existing casino palette: `#080507` background, `#171015` / `#24131A` surfaces, `#FF304D` primary red, white primary text and muted secondary text.
+- [x] Place the existing Deposit and Withdrawal actions inside the profile identity card, matching the reference composition while preserving their existing destinations.
+- [x] Convert the existing Account Shortcuts into a four-column Member Center icon grid; preserve every existing shortcut label, enabled/disabled state and route.
+- [x] Preserve existing PlayerCard, LevelCard, avatar selection, Game ID copy, level summary, account state, settings, logout and footer behavior.
+- [x] No Supabase, SQL, Edge Function, Wallet API, database, balance or financial logic changed.
+- [ ] Verify GitHub Actions static export build and deployed Profile page at 320px, 360px, 390px and desktop widths; test all existing Profile links and avatar/Game ID interactions.
