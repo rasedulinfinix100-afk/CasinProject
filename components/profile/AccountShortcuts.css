@@ -204,3 +204,9 @@ html[data-theme="dark"][data-theme-scope="player"] body .profile-page .profile-c
   border:0!important;background:transparent!important;box-shadow:none!important;
 }
 
+
+
+/* Account links participate directly in the shared Member Center grid. */
+.profile-page .profile-member-area>.account-shortcuts{display:contents!important}
+.profile-page .profile-member-area>.account-shortcuts::before{content:"Member Center";grid-column:1/-1;display:block;width:max-content;max-width:calc(100% - 20px);padding:5px 13px;border:1px solid rgba(255,48,77,.32);border-radius:999px;background:#24131A;color:#FFFFFF;font-size:13px;font-weight:650;line-height:1.3}
+.profile-page .profile-member-area>.account-shortcuts>.account-shortcut{grid-column:auto!important}
