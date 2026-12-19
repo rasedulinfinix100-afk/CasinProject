@@ -143,3 +143,22 @@
 .rr-lu-profile-progress-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#c8103d,#ff304d,#ff91a3);box-shadow:0 0 10px rgba(255,48,77,.4);transition:width .25s ease}
 .rr-lu-profile-progress>span{min-width:31px;color:#f5dce2;font-size:10px;font-weight:800;text-align:right}
 @media(max-width:390px){.rr-lu-profile-card{margin:11px 0 15px;padding:13px 12px}.rr-lu-profile-avatar{width:43px;height:43px;flex-basis:43px}.rr-lu-account-name{font-size:13px}.rr-lu-current-level{padding:6px 7px;font-size:9px}}
+
+/* Dedicated full-screen Level Up view with no global navigation. */
+body:has(.rr-levelup-page){padding-top:0!important;padding-bottom:0!important;overflow:hidden}
+.rr-levelup-page{position:fixed;inset:0;z-index:10050;width:100%;height:100vh;height:100dvh;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);box-sizing:border-box}
+.rr-levelup-content{min-height:100%;padding:14px 10px 28px}
+.rr-lu-current-level{max-width:110px;overflow:hidden;text-overflow:ellipsis}
+.rr-lu-claim-overlay{position:fixed;inset:0;z-index:10060;display:grid;place-items:center;padding:22px;background:rgba(5,3,6,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);animation:rrLuModalFade .22s ease both}
+.rr-lu-claim-card{width:min(100%,340px);padding:28px 22px 25px;border:1px solid rgba(255,75,105,.52);border-radius:24px;background:radial-gradient(circle at 50% 0,rgba(255,48,77,.22),transparent 48%),linear-gradient(150deg,#29121b,#100b10 78%);box-shadow:0 20px 70px rgba(255,20,65,.2),inset 0 1px rgba(255,255,255,.08);text-align:center;animation:rrLuClaimPop .42s cubic-bezier(.18,.85,.25,1.2) both}
+.rr-lu-success-mark{width:82px;height:82px;margin:0 auto 17px;display:grid;place-items:center;border:2px solid #ff4967;border-radius:50%;background:rgba(255,48,77,.13);box-shadow:0 0 0 9px rgba(255,48,77,.07),0 0 35px rgba(255,48,77,.35);animation:rrLuSuccessPulse 1.1s ease-in-out infinite alternate}
+.rr-lu-success-mark svg{width:53px;height:53px;fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:rrLuDrawCheck .55s .2s ease forwards}
+.rr-lu-claim-kicker{color:#ff8296;font-size:9px;font-weight:900;letter-spacing:2px}
+.rr-lu-claim-card h2{margin:8px 0;color:#fff;font-size:22px;font-weight:900}
+.rr-lu-claim-amount{display:block;color:#ff7188;font-size:29px;font-weight:950}
+.rr-lu-claim-card p{margin:12px 0 0;color:#d0bfc5;font-size:11px;line-height:1.6}
+@keyframes rrLuModalFade{from{opacity:0}to{opacity:1}}
+@keyframes rrLuClaimPop{from{opacity:0;transform:translateY(18px) scale(.88)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes rrLuSuccessPulse{from{transform:scale(.94);box-shadow:0 0 0 5px rgba(255,48,77,.05),0 0 20px rgba(255,48,77,.2)}to{transform:scale(1.04);box-shadow:0 0 0 10px rgba(255,48,77,.08),0 0 38px rgba(255,48,77,.4)}}
+@keyframes rrLuDrawCheck{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.rr-lu-claim-overlay,.rr-lu-claim-card,.rr-lu-success-mark,.rr-lu-success-mark svg{animation:none}.rr-lu-success-mark svg{stroke-dashoffset:0}}
