@@ -15,10 +15,14 @@ Deno.serve(async(req:Request)=>{
  try{
   const b=await req.json();
   if(b.action==="create"){
+   // Best-effort refresh only: never prevent a user from submitting a request.
+   // The authoritative turnover decision happens after the 3-minute processing hold.
    const rewardSecret=Deno.env.get("REWARD_ENGINE_SHARED_SECRET")??"";
-   if(rewardSecret.length<32)return reply({error:"Reward turnover verification is unavailable. Please retry shortly."},503);
-   const verify=await fetch("https://tvmzoquucfxtqddmftid.supabase.co/functions/v1/reward-engine-api",{method:"POST",headers:{"Content-Type":"application/json","x-reward-engine-secret":rewardSecret},body:JSON.stringify({action:"sync_player_withdrawal_lock",player_user_id:user.id}),signal:AbortSignal.timeout(15000)});
-   if(!verify.ok)return reply({error:"Reward turnover verification is unavailable. Please retry shortly."},503);
+   if(rewardSecret.length>=32){
+    try{
+     await fetch("https://tvmzoquucfxtqddmftid.supabase.co/functions/v1/reward-engine-api",{method:"POST",headers:{"Content-Type":"application/json","x-reward-engine-secret":rewardSecret},body:JSON.stringify({action:"sync_player_withdrawal_lock",player_user_id:user.id}),signal:AbortSignal.timeout(15000)});
+    }catch{}
+   }
    const {data,error}=await db.rpc("withdrawal_create_request",{p_user_id:user.id,p_method:String(b.method??""),p_account:String(b.account??""),p_account_name:String(b.account_name??""),p_amount:Number(b.amount),p_idempotency_key:String(b.idempotency_key??"")});
    if(error)throw error;return reply(data,201);
   }
