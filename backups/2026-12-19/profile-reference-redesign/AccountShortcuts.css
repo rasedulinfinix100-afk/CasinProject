@@ -1,0 +1,141 @@
+.account-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:13px 8px;border:1px solid rgba(186,205,229,.09);border-radius:13px;background:#101A2A}.account-shortcut{min-width:0;min-height:65px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border:0;background:transparent;color:#C7D4E3;font-size:10px;font-weight:600}.shortcut-icon{font-size:21px;line-height:1;color:#91A9C1}.account-shortcut:disabled{opacity:1;cursor:not-allowed}@media(min-width:520px){.account-shortcut{font-size:12px;min-height:72px}}
+/* Shortcut links should look like consistent icon tiles, not browser hyperlinks. */
+.account-shortcut,.account-shortcut:visited,.account-shortcut:hover,.account-shortcut:active{text-decoration:none}
+
+/* Midnight Royale — Profile shortcuts, Dark Mode only. */
+html[data-theme="dark"][data-theme-scope="player"] .account-shortcuts{background:#151F31;border-color:#29364B}
+html[data-theme="dark"][data-theme-scope="player"] .account-shortcut{color:#F5F7FC}
+html[data-theme="dark"][data-theme-scope="player"] .shortcut-icon{color:#F5F7FC}
+html[data-theme="dark"][data-theme-scope="player"] .account-shortcut:focus-visible{outline:2px solid #64748B;outline-offset:2px;border-radius:8px}
+html[data-theme="dark"][data-theme-scope="player"] .account-shortcut:disabled{color:#AAB5C7}
+
+
+/* Profile shortcuts — vertical standalone rows with white outline SVG icons. */
+.profile-page .account-shortcuts{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:0!important;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.profile-page .account-shortcut,
+.profile-page .account-shortcut:visited{
+  width:100%!important;
+  min-width:0!important;
+  min-height:52px!important;
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:13px!important;
+  padding:0 15px!important;
+  margin:0!important;
+  border:0!important;
+  border-bottom:1px solid rgba(255,55,86,.16)!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#FFF4F5!important;
+  text-align:left!important;
+  text-decoration:none!important;
+  font-size:14px!important;
+  font-weight:600!important;
+  line-height:1.25!important;
+  box-shadow:none!important;
+}
+.profile-page .account-shortcut:last-child{border-bottom:0!important}
+.profile-page .shortcut-icon{
+  width:24px!important;
+  height:24px!important;
+  flex:0 0 24px!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  color:#FFFFFF!important;
+  font-size:0!important;
+  line-height:1!important;
+}
+.profile-page .shortcut-icon svg{
+  display:block!important;
+  width:21px!important;
+  height:21px!important;
+  stroke:#FFFFFF!important;
+}
+.profile-page .account-shortcut__label{flex:1 1 auto!important}
+.profile-page .account-shortcut__chevron{
+  width:17px!important;
+  height:17px!important;
+  flex:0 0 17px!important;
+  fill:none!important;
+  stroke:#FFFFFF!important;
+  stroke-width:2!important;
+  opacity:.72;
+}
+.profile-page .account-shortcut:disabled{
+  opacity:.58!important;
+  cursor:not-allowed!important;
+}
+.profile-page .account-shortcut:focus-visible{
+  outline:2px solid #FFFFFF!important;
+  outline-offset:-2px!important;
+}
+@media(min-width:700px){
+  .profile-page .account-shortcut{min-height:56px!important;font-size:15px!important}
+}
+
+
+/* Each profile shortcut is its own rounded card. */
+.profile-page .account-shortcuts{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:9px!important;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.profile-page .account-shortcut,
+.profile-page .account-shortcut:visited{
+  width:100%!important;
+  min-width:0!important;
+  min-height:60px!important;
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:14px!important;
+  padding:0 17px!important;
+  margin:0!important;
+  border:1px solid rgba(255,55,86,.34)!important;
+  border-radius:16px!important;
+  background:linear-gradient(145deg,#1B1017,#100B10 72%)!important;
+  color:#FFF4F5!important;
+  text-align:left!important;
+  text-decoration:none!important;
+  font-size:14px!important;
+  font-weight:650!important;
+  line-height:1.25!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.035),0 5px 14px rgba(0,0,0,.20)!important;
+  transition:background .16s ease,border-color .16s ease,transform .16s ease!important;
+}
+.profile-page .account-shortcut:active{transform:scale(.99)}
+.profile-page .account-shortcut:last-child{border-bottom:1px solid rgba(255,55,86,.34)!important}
+.profile-page .shortcut-icon{
+  width:26px!important;height:26px!important;flex:0 0 26px!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  color:#FFFFFF!important;font-size:0!important;line-height:1!important;
+}
+.profile-page .shortcut-icon svg{display:block!important;width:22px!important;height:22px!important;stroke:#FFFFFF!important}
+.profile-page .account-shortcut__label{flex:1 1 auto!important}
+.profile-page .account-shortcut__chevron{
+  width:17px!important;height:17px!important;flex:0 0 17px!important;
+  fill:none!important;stroke:#FFFFFF!important;stroke-width:2!important;opacity:.72;
+}
+.profile-page .account-shortcut:disabled{opacity:.58!important;cursor:not-allowed!important}
+.profile-page .account-shortcut:focus-visible{outline:2px solid #FFFFFF!important;outline-offset:2px!important}
+@media(min-width:700px){.profile-page .account-shortcut{min-height:64px!important;font-size:15px!important}}
