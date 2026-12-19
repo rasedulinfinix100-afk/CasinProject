@@ -127,3 +127,19 @@
 
 /* Hide the decorative colored dot on individual Level rows only. */
 .rr-lu-level-list article b:before{display:none!important;content:none!important}
+
+/* Compact identity and level progress card replacing the long hero and summary panels. */
+.rr-lu-profile-card{margin:14px 0 18px;padding:16px 15px 14px;border:1px solid rgba(255,48,77,.42);border-radius:17px;background:radial-gradient(ellipse at 90% 0%,rgba(255,48,77,.13),transparent 48%),linear-gradient(135deg,#211017,#100b10 72%);box-shadow:0 8px 24px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.045)}
+.rr-lu-profile-identity{display:flex;align-items:center;gap:11px;min-width:0}
+.rr-lu-profile-avatar{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;overflow:hidden;border-radius:14px;border:1px solid rgba(255,75,103,.7);background:linear-gradient(145deg,#5a192c,#210d17);color:#fff}
+.rr-lu-profile-avatar img{width:100%;height:100%;object-fit:cover}
+.rr-lu-profile-avatar svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rr-lu-profile-details{display:flex;flex:1;min-width:0;flex-direction:column;gap:5px}
+.rr-lu-account-name{overflow:hidden;color:#fff;font-size:14px;font-weight:850;text-overflow:ellipsis;white-space:nowrap}
+.rr-lu-game-id{color:#bdaeb5;font-size:10px;letter-spacing:.35px}
+.rr-lu-current-level{flex:0 0 auto;padding:7px 9px;border:1px solid rgba(255,65,95,.42);border-radius:9px;background:rgba(255,48,77,.12);color:#ff8094;font-size:10px;font-weight:900;white-space:nowrap}
+.rr-lu-profile-progress{display:flex;align-items:center;gap:10px;margin-top:15px}
+.rr-lu-profile-progress-track{height:8px;flex:1;overflow:hidden;border:1px solid rgba(255,255,255,.09);border-radius:99px;background:#38252d}
+.rr-lu-profile-progress-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#c8103d,#ff304d,#ff91a3);box-shadow:0 0 10px rgba(255,48,77,.4);transition:width .25s ease}
+.rr-lu-profile-progress>span{min-width:31px;color:#f5dce2;font-size:10px;font-weight:800;text-align:right}
+@media(max-width:390px){.rr-lu-profile-card{margin:11px 0 15px;padding:13px 12px}.rr-lu-profile-avatar{width:43px;height:43px;flex-basis:43px}.rr-lu-account-name{font-size:13px}.rr-lu-current-level{padding:6px 7px;font-size:9px}}
