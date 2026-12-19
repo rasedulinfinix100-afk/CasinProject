@@ -6619,3 +6619,10 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Refreshed only `components/LevelUpPage.css` with a premium dark casino presentation, warm gold accents, refined reward/progress panels, compact responsive spacing and clearer status styling.
 - [x] Kept `components/LevelUpPage.tsx` and route `app/User/My/LevelUp/page.tsx` unchanged; no reward claim actions, API payloads, wager calculations, turnover rules, database or backend logic changed.
 - [ ] Verify GitHub Pages deployment and inspect the Level Up page on mobile and desktop.
+
+
+## Level Up Page — refined premium dashboard pass (2026-12-19)
+- [x] Reworked only `components/LevelUpPage.css` with a cleaner premium dashboard direction: stronger visual hierarchy, sharper red accents, calmer surfaces, clearer wager progress and more consistent claim/status controls.
+- [x] Improved mobile spacing, typography, tabular money figures, button feedback and reduced-motion handling.
+- [x] Kept `components/LevelUpPage.tsx`, route, reward actions, API payloads, wager calculations, turnover rules, database and backend logic unchanged.
+- [ ] Verify GitHub Actions deployment and inspect the updated page on mobile and desktop.
