@@ -11,3 +11,29 @@ html[data-theme="dark"][data-theme-scope="player"] .settings-row:not(:disabled):
 html[data-theme="dark"][data-theme-scope="player"] .settings-row:focus-visible{outline:2px solid #64748B;outline-offset:-2px}
 html[data-theme="dark"][data-theme-scope="player"] .settings-row-danger .settings-row-title,
 html[data-theme="dark"][data-theme-scope="player"] .settings-row-danger .settings-row-icon{color:#F5F7FC}
+
+
+/* Premium red/black settings rows — one shared card border, no individual row boxes. */
+.profile-page .profile-settings .settings-group .settings-row{
+  min-height:68px!important;gap:12px!important;padding:0 15px!important;border:0!important;
+  border-bottom:1px solid rgba(255,48,77,.20)!important;border-radius:0!important;
+  background:transparent!important;color:#FFF4F5!important;box-shadow:none!important;transition:background .16s ease!important;
+}
+.profile-page .profile-settings .settings-group .settings-row:last-child{border-bottom:0!important}
+.profile-page .profile-settings .settings-group .settings-row:not(:disabled):active{background:rgba(255,48,77,.075)!important}
+.profile-page .profile-settings .settings-row-icon{
+  width:38px!important;height:38px!important;flex:0 0 38px!important;display:grid!important;place-items:center!important;
+  border:1px solid rgba(255,48,77,.30)!important;border-radius:12px!important;
+  background:linear-gradient(145deg,#3A1824,#211018)!important;color:#FF526D!important;
+}
+.profile-page .profile-settings .settings-row-icon svg{width:20px!important;height:20px!important;stroke:currentColor!important}
+.profile-page .profile-settings .settings-row-title{color:#FFF4F5!important;font-size:14px!important;font-weight:750!important;letter-spacing:.1px!important}
+.profile-page .profile-settings .settings-row-detail{color:#BDAEB4!important;font-size:11px!important;font-weight:500!important}
+.profile-page .profile-settings .settings-row-chevron{color:#FF526D!important;font-size:27px!important;font-weight:400!important}
+.profile-page .profile-settings .settings-row:focus-visible{outline:2px solid #FF526D!important;outline-offset:-3px!important}
+@media(max-width:380px){
+ .profile-page .profile-settings .settings-group .settings-row{min-height:64px!important;padding:0 11px!important;gap:9px!important}
+ .profile-page .profile-settings .settings-row-detail{font-size:10px!important}
+ .profile-page .profile-settings .settings-row-icon{width:34px!important;height:34px!important;flex-basis:34px!important}
+}
+
