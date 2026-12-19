@@ -6669,3 +6669,11 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Show the user's existing profile avatar (when selected), Game ID, account name, current Level name, and wager progress bar.
 - [x] Read identity from the existing shared account state and avatar from the existing local profile-avatar preference; no new profile query or database changes.
 - [x] Keep rebate, tier navigation, individual Level rewards, claim history, and all reward/claim calculations unchanged.
+
+
+## Level Up — tier name, full-screen view and claim animation (2026-12-19)
+- [x] Replace the numeric current-level label in the profile card with the configured tier name (Bronze, Silver, Gold, etc.) resolved from the current level's existing reward row.
+- [x] Make Level Up a dedicated full-screen view; hide the global SiteHeader and SiteFooter on the Level Up route.
+- [x] After a successful claim API response, show a full-screen animated reward confirmation with the reward name, amount and animated success checkmark for approximately 2.7 seconds.
+- [x] Keep confirmation wording explicit that wallet credit is pending; do not imply funds have already been credited.
+- [x] Preserve existing reward API, claim eligibility, idempotency key, wager/turnover calculations and all backend/database behavior.
