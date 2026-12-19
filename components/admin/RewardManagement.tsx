@@ -55,7 +55,7 @@ export default function RewardManagement() {
   };
   const generateGameKey = () => {
     const bytes = crypto.getRandomValues(new Uint8Array(32));
-    const key = btoa(String.fromCharCode(...bytes)).replace(/\\+/g, '-').replace(/\\//g, '_').replace(/=+$/g, '');
+    const key = btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
     setGame({ ...game, api_key: key });
     setNotice('A unique server key was generated. Copy it and store it in the new game Edge Function secrets before enabling settlement delivery.');
     setError('');
