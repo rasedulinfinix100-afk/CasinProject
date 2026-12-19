@@ -127,6 +127,17 @@ async function creditRewardClaim(claim: any) {
 }
 
 
+async function syncRewardTurnoverLock(userId:string){
+ const {data,error}=await db.from("reward_claims").select("id,reward_type,turnover_required_bdt,turnover_progress_bdt").eq("player_user_id",userId).eq("status","credited_turnover_active");
+ if(error)throw error;
+ const active=(data??[]).filter((c:any)=>Number(c.turnover_required_bdt)>Number(c.turnover_progress_bdt));
+ const reason=active.length?active.map((c:any)=>c.reward_type==="rebate"?"Rebate turnover incomplete":"Level Up Bonus turnover incomplete").join("; "):"All credited Level Up and Rebate turnovers are complete.";
+ const secret=Deno.env.get("REWARD_WALLET_CREDIT_SECRET")??"";
+ if(secret.length<32)throw new Error("REWARD_SYNC_SECRET_UNAVAILABLE");
+ const response=await fetch(P1_URL+"/functions/v1/turnover-settlement-api",{method:"POST",headers:{"Content-Type":"application/json","x-reward-engine-secret":secret},body:JSON.stringify({action:"sync_reward_turnover_lock",player_user_id:userId,is_blocked:active.length>0,blocking_claim_count:active.length,reason}),signal:AbortSignal.timeout(10000)});
+ if(!response.ok)throw new Error("REWARD_TURNOVER_LOCK_SYNC_FAILED");
+ return await response.json();
+}
 async function syncCentralTurnovers(events: any[]) {
   const secret = Deno.env.get("REWARD_WALLET_CREDIT_SECRET") ?? "";
   if (secret.length < 32) return { configured: false, processed: 0, pending: events.length };
@@ -184,6 +195,22 @@ Deno.serve(async (req: Request) => {
   const body = await req.json().catch(() => null);
   if (!body || typeof body !== "object" || Array.isArray(body)) return reply({ error: "INVALID_JSON" }, 400);
   const action = String(body.action ?? "");
+
+  if(action==="sync_player_withdrawal_lock"){
+    const secret=Deno.env.get("REWARD_WALLET_CREDIT_SECRET")??"";
+    const supplied=req.headers.get("x-reward-engine-secret")??"";
+    if(secret.length<32||supplied!==secret||!uuid(body.player_user_id))return reply({error:"INTERNAL_AUTHORIZATION_REQUIRED"},401);
+    try{
+      const registry=await db.from("reward_game_registry").select("game_key").eq("status","active").eq("source_type","database");
+      if(registry.error)throw registry.error;
+      const events:any[]=[];
+      for(const game of registry.data??[])events.push(...await readSettledBets(game.game_key,body.player_user_id));
+      const sync=await processEvents(events);
+      const central_turnover=await syncCentralTurnovers(events);
+      const reward_lock=await syncRewardTurnoverLock(body.player_user_id);
+      return reply({synced:true,sync,central_turnover,reward_lock});
+    }catch{return reply({error:"REWARD_TURNOVER_VERIFICATION_FAILED"},503);}
+  }
 
   if (action === "settlement_event") {
     const gameKey = String(body.game_key ?? "").trim().toLowerCase();
