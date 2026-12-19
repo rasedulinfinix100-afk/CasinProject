@@ -6532,3 +6532,13 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Add role-scoped access checks for Reward Admin and Game Admin Management using Project 2 server-side authorization.
 - [x] Keep Main Admin dashboard's existing Central User System data source read-only; no Project 1 changes were made.
 - [ ] Complete mobile/browser UI checks and verify role denial with a normal user account.
+
+
+## Universal Game Registry — reusable push settlement integration (2026-12-19)
+- [x] Add a reusable server-only helper at `supabase/functions/_shared/reward-settlement.ts` for future games to send final settled wager events to Project 2 Reward Engine.
+- [x] Require server-side environment secrets for the Reward Engine endpoint, Project 2 publishable key and per-game `REWARD_GAME_SERVER_KEY`; no game secret is placed in frontend bundles.
+- [x] Helper validates the settlement payload, makes bounded retries, treats idempotent duplicate acknowledgements as success, and returns delivery status without changing or reversing the game's own settlement.
+- [x] Improve Universal Game Registry form with secure 256-bit key generation and copy controls; explain the exact server-secret name and integration steps.
+- [x] Expand the v1.0.0 contract with the server-side helper usage and explicit Bet/Win/Loss field mapping.
+- [x] Keep Project 1, existing Wallet APIs, existing game settlement functions and game database schemas unchanged.
+- [ ] For each actual future game, add one call to the shared helper at that game's own final-settlement point and test a real settled bet, a win/cashout, a loss and duplicate delivery. Registration alone does not perform this game-specific wiring.
