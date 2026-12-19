@@ -6573,3 +6573,12 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [ ] Verify GitHub Actions static export build and deployed mobile browser page.
 - [ ] Verify new live settlements update all active eligible turnover streams after deployment; duplicate replay must leave progress unchanged.
 - Existing Project 1 SQL, wallet APIs, wallet functions and game settlement functions were not modified.
+
+
+## Turnover Details — Project 2 endpoint routing correction (2026-12-19)
+- [x] Confirmed the Turnover page's Reward Engine request was incorrectly sent through the Central User System (Project 1) Supabase client, while `reward-engine-api` is deployed in Gaming Project 2.
+- [x] Updated only `components/wallet/TurnoverDetailsPage.tsx` to call the Reward Engine using a dedicated Project 2 Supabase client and the authenticated Project 1 user's access token.
+- [x] Kept the existing Project 1 clients for `withdrawal-api` and `promo-bonus-api`; no other API routing was changed.
+- [x] GitHub Actions run #3164 completed successfully and deployed the fix to GitHub Pages.
+- [x] User confirmed the Turnover Details page now works.
+- [x] Confirmed this correction changed no SQL, Edge Function source, wallet API, turnover calculation, game settlement, Bridge, or other business logic.
