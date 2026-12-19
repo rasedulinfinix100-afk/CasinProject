@@ -379,3 +379,13 @@ html[data-theme="dark"][data-theme-scope="player"] body .profile-page .profile-i
 @media(min-width:700px){
   .profile-page .profile-content{padding:22px 24px 32px!important;gap:16px!important}
 }
+
+
+/* One continuous Member Center grid: links and security actions share the same grid/card. */
+.profile-page .profile-member-area{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:start!important;column-gap:7px!important;row-gap:14px!important;width:100%!important;min-width:0!important;padding:0 2px 14px!important;border:1px solid rgba(255,48,77,.32)!important;border-radius:18px!important;background:linear-gradient(145deg,rgba(36,19,26,.34),rgba(16,11,16,.16))!important;box-shadow:inset 0 1px rgba(255,255,255,.025)!important}
+.profile-page .profile-member-area>.account-shortcuts,.profile-page .profile-member-area>.profile-settings{display:contents!important}
+.profile-page .profile-member-area>.account-shortcuts::before{grid-column:1/-1!important;margin:13px 0 2px 10px!important}
+.profile-page .profile-member-area .security-shortcut-grid{display:contents!important}
+.profile-page .profile-member-area>.profile-settings>.settings-group:not(.security-shortcut-grid),.profile-page .profile-member-area>.profile-settings>.password-success,.profile-page .profile-member-area>.profile-settings>.logout-error{grid-column:1/-1!important;width:100%!important;min-width:0!important;box-sizing:border-box!important;margin:0!important}
+.profile-page .profile-member-area .security-shortcut-grid>.settings-row{min-height:104px!important}
+@media(max-width:370px){.profile-page .profile-member-area{column-gap:3px!important;row-gap:12px!important}.profile-page .profile-member-area .security-shortcut-grid>.settings-row{min-height:98px!important}}
