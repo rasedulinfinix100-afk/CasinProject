@@ -6719,3 +6719,12 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Restyle the existing password dialog controls to match the Casino red/black theme; preserve password update, validation, session and logout behavior.
 - [x] No Supabase, SQL, Wallet API, database, Edge Function or financial logic changed.
 - [ ] Verify GitHub Actions build and deployed mobile Profile page; test Change Password flow and all existing shortcuts.
+
+## Profile Security shortcuts — Member Center tile style (2026-12-19)
+
+- [x] Back up SettingsSection component and styles before the visual update under `backups/2026-12-19/profile-settings-shortcut-grid/`.
+- [x] Present Security and Change Password as icon-above-label shortcuts matching the Member Center / Transactions / Bet History treatment.
+- [x] Remove their row-card borders, details and chevrons; preserve the existing Security disabled state and Change Password click handler.
+- [x] Preserve password validation, Supabase Auth update, session handling, dialogs and all other settings behavior.
+- [x] No backend, SQL, Wallet API, database or financial logic changed.
+- [ ] Verify build and deployed mobile layout; confirm Change Password dialog still opens and password update works.
