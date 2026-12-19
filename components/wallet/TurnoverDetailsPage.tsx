@@ -81,6 +81,7 @@ export default function TurnoverDetailsPage(){
        <div className="turnover-track"><i style={{width:pct+'%'}}/></div><div className="turnover-progress-label">{pct.toFixed(1)}% completed <span>Referral Transfer</span></div>
       </article>;
      }
+     if(entry.kind==='promo'){
      const item=entry.promo;
      const pct=item.required>0?Math.min(100,Math.max(0,item.completed/item.required*100)):100;
      return <article className="turnover-card promo-turnover-card" key={'promo-'+item.code+'-'+item.created_at}>
@@ -89,6 +90,7 @@ export default function TurnoverDetailsPage(){
       <div className="turnover-numbers"><div><span>Total Required</span><b>{money(item.required)}</b></div><div><span>Completed</span><b>{money(item.completed)}</b></div><div><span>Remaining</span><b>{money(item.remaining)}</b></div></div>
       <div className="turnover-track"><i style={{width:pct+'%'}}/></div><div className="turnover-progress-label">{pct.toFixed(1)}% completed <span>Promo Bonus</span></div>
      </article>;
+     }
      const reward=entry.reward;
      const rewardPct=reward.required_amount_bdt>0?Math.min(100,Math.max(0,reward.completed_amount_bdt/reward.required_amount_bdt*100)):100;
      const rewardName=reward.reward_type==='level_bonus'?'LEVEL BONUS':'REBATE';
