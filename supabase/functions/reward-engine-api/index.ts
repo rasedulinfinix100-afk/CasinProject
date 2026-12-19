@@ -88,6 +88,66 @@ async function readSettledBets(game: string, playerId?: string) {
   }
   return [];
 }
+async function creditRewardClaim(claim: any) {
+  const endpoint = Deno.env.get("REWARD_WALLET_CREDIT_URL") ?? "https://fvoufgrczbtjryguyekk.supabase.co/functions/v1/reward-wallet-credit";
+  const secret = Deno.env.get("REWARD_WALLET_CREDIT_SECRET") ?? "";
+  if (secret.length < 32) return { credited: false, pending: true, reason: "WALLET_CREDIT_NOT_CONFIGURED" };
+  try {
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-reward-engine-secret": secret },
+      body: JSON.stringify({
+        claim_id: claim.id,
+        player_user_id: claim.player_user_id,
+        reward_type: claim.reward_type,
+        amount_bdt: claim.amount_bdt
+      }),
+      signal: AbortSignal.timeout(12000)
+    });
+    const result = await response.json().catch(() => null);
+    if (!response.ok || result?.operation?.credited !== true) {
+      return { credited: false, pending: true, reason: result?.error ?? "WALLET_CREDIT_UNAVAILABLE" };
+    }
+    const ledgerId = result.operation.ledger_id;
+    const { data, error } = await db.from("reward_claims")
+      .update({ status: "credited_turnover_active", wallet_operation_reference: String(ledgerId), updated_at: new Date().toISOString() })
+      .eq("id", claim.id)
+      .eq("status", "requested_wallet_pending")
+      .select("*").maybeSingle();
+    if (error) return { credited: true, pending: true, ledger_id: ledgerId, reason: "CLAIM_STATUS_UPDATE_PENDING" };
+    if (data) return { credited: true, pending: false, claim: data, ledger_id: ledgerId };
+    const { data: current, error: readError } = await db.from("reward_claims").select("*").eq("id", claim.id).maybeSingle();
+    if (readError || !current || current.wallet_operation_reference !== String(ledgerId)) {
+      return { credited: true, pending: true, ledger_id: ledgerId, reason: "CLAIM_STATUS_RECONCILIATION_REQUIRED" };
+    }
+    return { credited: true, pending: false, claim: current, ledger_id: ledgerId, already_marked: true };
+  } catch {
+    return { credited: false, pending: true, reason: "WALLET_CREDIT_REQUEST_FAILED" };
+  }
+}
+
+
+async function syncCentralTurnovers(events: any[]) {
+  const secret = Deno.env.get("REWARD_WALLET_CREDIT_SECRET") ?? "";
+  if (secret.length < 32) return { configured: false, processed: 0, pending: events.length };
+  const endpoint = "https://fvoufgrczbtjryguyekk.supabase.co/functions/v1/turnover-settlement-api";
+  let processed = 0, pending = 0;
+  const orderedEvents = [...events].sort((a, b) => Date.parse(String(a.settled_at)) - Date.parse(String(b.settled_at)) || String(a.game_key).localeCompare(String(b.game_key)) || String(a.source_bet_id).localeCompare(String(b.source_bet_id)));
+  for (const event of orderedEvents) {
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-reward-engine-secret": secret },
+        body: JSON.stringify(event),
+        signal: AbortSignal.timeout(10000)
+      });
+      if (response.ok) processed++;
+      else pending++;
+    } catch { pending++; }
+  }
+  return { configured: true, processed, pending };
+}
+
 async function processEvents(events: any[]) {
   let processed = 0, duplicates = 0, turnoverAllocations = 0;
   for (let i = 0; i < events.length; i += 500) {
@@ -126,8 +186,10 @@ Deno.serve(async (req: Request) => {
       !["settled", "cashed_out", "lost", "completed"].includes(String(event.source_status)) ||
       !Number.isFinite(Date.parse(String(event.settled_at)))) return reply({ error: "INVALID_SETTLEMENT_EVENT" }, 400);
     try {
-      const result = await processEvents([{ ...event, bet_amount_bdt: roundMoney(Number(event.bet_amount_bdt)), returned_amount_bdt: roundMoney(Number(event.returned_amount_bdt)) }]);
-      return reply({ accepted: true, contract_version: "1.0.0", ...result });
+      const normalizedEvent = { ...event, bet_amount_bdt: roundMoney(Number(event.bet_amount_bdt)), returned_amount_bdt: roundMoney(Number(event.returned_amount_bdt)) };
+      const result = await processEvents([normalizedEvent]);
+      const central_turnover = await syncCentralTurnovers([normalizedEvent]);
+      return reply({ accepted: true, contract_version: "1.0.0", ...result, central_turnover });
     } catch { return reply({ error: "REWARD_EVENT_PROCESSING_FAILED" }, 500); }
   }
 
@@ -141,9 +203,18 @@ Deno.serve(async (req: Request) => {
       const events: any[] = [];
       for (const game of registry.data ?? []) events.push(...await readSettledBets(game.game_key, user.userId));
       const sync = await processEvents(events);
+      const central_turnover = await syncCentralTurnovers(events);
+      const { data: pendingClaims, error: pendingError } = await db.from("reward_claims")
+        .select("*").eq("player_user_id", user.userId).eq("status", "requested_wallet_pending")
+        .order("created_at", { ascending: true }).limit(25);
+      if (pendingError) throw pendingError;
+      const walletRetries: any[] = [];
+      for (const pendingClaim of pendingClaims ?? []) {
+        walletRetries.push({ claim_id: pendingClaim.id, ...(await creditRewardClaim(pendingClaim)) });
+      }
       const { data, error } = await db.rpc("reward_player_summary", { p_user_id: user.userId });
       if (error || !data) throw error ?? new Error("PLAYER_REWARD_READ_FAILED");
-      return reply({ ...data, sync });
+      return reply({ ...data, sync, central_turnover, wallet_retries: walletRetries });
     } catch { return reply({ error: "PLAYER_REWARD_DATA_UNAVAILABLE" }, 500); }
   }
 
@@ -154,7 +225,17 @@ Deno.serve(async (req: Request) => {
       ? await db.rpc("reward_claim_level", { p_user_id: user.userId, p_level_number: Number(body.level_number), p_idempotency_key: idempotency })
       : await db.rpc("reward_claim_rebate", { p_user_id: user.userId, p_idempotency_key: idempotency });
     if (rpc.error) return reply({ error: rpc.error.message || "REWARD_CLAIM_FAILED" }, 409);
-    return reply({ claim: rpc.data, wallet_credit_enabled: false, message: "Claim request saved. Wallet credit is pending separate Project 1 authorization." });
+    const credit = await creditRewardClaim(rpc.data);
+    if (credit.credited && !credit.pending) {
+      return reply({ claim: credit.claim, wallet_credit_enabled: true, wallet_credit: { credited: true, already_applied: credit.already_marked === true, ledger_id: credit.ledger_id } });
+    }
+    const { data: latest } = await db.from("reward_claims").select("*").eq("id", rpc.data.id).maybeSingle();
+    return reply({
+      claim: latest ?? rpc.data,
+      wallet_credit_enabled: true,
+      wallet_credit: { credited: credit.credited === true, pending: true, reason: credit.reason ?? "WALLET_CREDIT_PENDING" },
+      message: credit.credited ? "Wallet credit succeeded; claim status will reconcile automatically." : "Claim saved. Wallet credit is pending and can be safely retried."
+    }, 202);
   }
 
   const admin = await adminIdentity(req);
