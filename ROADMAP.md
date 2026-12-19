@@ -6556,3 +6556,20 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [ ] Verify a real level bonus and rebate credit, repeat-click idempotency, and wallet ledger/balance consistency after secrets are configured. Existing two pending claims remain pending until this is configured and a claim retry occurs.
 - [ ] Confirm GitHub Actions deployment and signed-in browser verification of the Level Up page.
 - Project 1 legacy Wallet API, game-wallet API, existing wallet RPCs, and existing game financial logic were not modified.
+
+
+## Turnover System — four independent progress streams (2026-12-19)
+- [x] Audited the existing Turnover Details page and confirmed it displayed Deposit, Referral Transfer and Promo Code only; Level Bonus and Rebate claims were omitted.
+- [x] Fixed Project 2 reward settlement replay: duplicate wager events are now reconsidered for a not-yet-allocated reward turnover, while a unique game/bet key prevents double allocation.
+- [x] Enforced claim-time eligibility: a wager can only contribute to a reward claim when the wager settlement timestamp is at or after that claim's creation time.
+- [x] Kept one settled wager assignable to at most one reward claim; active claims are processed in FIFO order and progress is capped at the claim's required turnover.
+- [x] Extended reward_player_summary with per-claim Level Bonus and Rebate turnover details.
+- [x] Added a separate Project 1 server-to-server turnover-settlement-api; it invokes the existing Deposit and Promo turnover processors without changing Project 1 SQL, wallet APIs, wallet functions, or game settlement logic.
+- [x] Added active-turnover time guards in the new adapter so delayed replay does not apply wagers settled before the currently active Deposit/Promo turnover began.
+- [x] Updated Project 2 reward-engine-api to sync settled events to Project 1 Deposit/Promo processors in chronological order; failures remain retryable and do not block game settlement.
+- [x] Updated Turnover Details page to show Deposit, Referral Transfer, Promo Code, Level Bonus and Rebate entries with combined Required/Completed/Remaining totals.
+- [x] Replayed the existing user's Project 2 wager events: 12 duplicates were safely rechecked and one eligible wager was allocated to the first Level Bonus claim. That claim reached turnover_complete; other claims did not receive pre-claim wagers.
+- [x] Replayed two post-activation Limbo settlements into Project 1 using existing processors: Deposit Turnover advanced by ৳1,000; Promo Turnover advanced by ৳1,000. The winning bet with returned amount greater than stake correctly contributed ৳0 net loss.
+- [ ] Verify GitHub Actions static export build and deployed mobile browser page.
+- [ ] Verify new live settlements update all active eligible turnover streams after deployment; duplicate replay must leave progress unchanged.
+- Existing Project 1 SQL, wallet APIs, wallet functions and game settlement functions were not modified.
