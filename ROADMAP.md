@@ -6692,3 +6692,11 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Display the current configured tier name and the next configured tier name with progress derived from actual qualified wager and the next tier's cumulative wager requirement.
 - [x] Remove the temporary “VIP progress details coming soon” copy and show a neutral loading/maximum-level state instead of fabricated values.
 - [x] No Project 1 SQL, wallet API, database schema, reward calculations or backend logic changed.
+
+
+## Profile — live tier PNG badge and name (2026-12-19)
+- [x] Replace the hardcoded VIP3 badge in the Player Card with the current configured Level tier name and matching uploaded badge PNG.
+- [x] Resolve the active tier using the same Project 2 `player_summary` data and `current_level` mapping used by Level progress.
+- [x] Support Bronze, Silver, Gold, Platinum, Diamond, Obsidian, Obal/Opal and Plutonium image assets.
+- [x] Hide the former VIP badge while tier data is loading or unavailable rather than showing a fabricated rank.
+- [x] No Project 1 SQL, wallet API, database, reward calculations or backend logic changed.
