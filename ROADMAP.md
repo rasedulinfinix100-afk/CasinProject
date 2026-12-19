@@ -6662,3 +6662,10 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Remove the decorative colored dot before each individual Level title.
 - [x] Hide the Turnover multiplier text from the individual Level row details; retain Wager and Bonus.
 - [x] Keep turnover values and all reward/claim calculations and backend data unchanged.
+
+
+## Level Up — compact player identity card (2026-12-19)
+- [x] Replace the large Universal Wager Rewards hero and separate Current Level summary with one compact profile card.
+- [x] Show the user's existing profile avatar (when selected), Game ID, account name, current Level name, and wager progress bar.
+- [x] Read identity from the existing shared account state and avatar from the existing local profile-avatar preference; no new profile query or database changes.
+- [x] Keep rebate, tier navigation, individual Level rewards, claim history, and all reward/claim calculations unchanged.
