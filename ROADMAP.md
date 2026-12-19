@@ -6633,3 +6633,10 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Refined reward rows, claim/status controls, rebate sizing and mobile spacing; added subtle tier-color markers for visual distinction.
 - [x] Changed only `components/LevelUpPage.css`; Level Up component, displayed tier names/data, claim functions, API, wager/turnover calculations, database and backend remain unchanged.
 - [ ] Verify GitHub Pages deployment and inspect the live page on Android/mobile and desktop.
+
+
+## Level Up — collapsible rewards and tier badges (2026-12-19)
+- [x] Convert the Level Rewards heading into a toggle button; the level list starts collapsed on every fresh page load/reload and opens only after the user taps it.
+- [x] Add distinct visual badge styles for Bronze, Silver, Gold, Platinum, Diamond, Obsidian, Obal/Opal and Plutonium, selected from the configured level name.
+- [x] Preserve each level's existing displayed name, claim status, eligibility and claim action; no reward API, wager/turnover calculation, database or backend logic changed.
+- [ ] Verify GitHub Pages deployment and test accordion open/close plus reload reset on Android/mobile and desktop.
