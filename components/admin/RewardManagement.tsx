@@ -72,7 +72,7 @@ export default function RewardManagement() {
   const registerGame = async (event: React.FormEvent) => {
     event.preventDefault();
     await run('game', { action: 'game_registry_save', ...game });
-    setGame({ game_key: '', display_name: '', source_type: 'push', status: 'active', api_key: '' });
+    setGame({ game_key: '', display_name: '', source_type: 'push', status: 'active', api_key: game.api_key });
   };
   const cancelClaim = async (claimId: string) => {
     const reason = window.prompt('Enter a reason to cancel this reward claim (minimum 5 characters):');
