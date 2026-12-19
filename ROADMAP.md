@@ -6613,3 +6613,9 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] The existing Project 1 `withdrawal_create_request` and 3-minute server-side verification remain authoritative; incomplete turnover is still rejected/refunded by the backend after the hold.
 - [x] No Deposit, Wallet API, balance calculation, game settlement, Bridge, or database logic changed in this frontend correction.
 - [ ] Verify the live page after GitHub Pages deployment and complete a signed-in end-to-end 3-minute verification/refund test.
+
+
+## Level Up Page — premium UI refresh (2026-12-19)
+- [x] Refreshed only `components/LevelUpPage.css` with a premium dark casino presentation, warm gold accents, refined reward/progress panels, compact responsive spacing and clearer status styling.
+- [x] Kept `components/LevelUpPage.tsx` and route `app/User/My/LevelUp/page.tsx` unchanged; no reward claim actions, API payloads, wager calculations, turnover rules, database or backend logic changed.
+- [ ] Verify GitHub Pages deployment and inspect the Level Up page on mobile and desktop.
