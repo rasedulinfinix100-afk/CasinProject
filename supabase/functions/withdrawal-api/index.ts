@@ -55,6 +55,15 @@ Deno.serve(async(req:Request)=>{
    if(error)throw error;return reply({method:data});
   }
   if(b.action==="admin_review"){
+   if(String(b.decision??"")==="approve"){
+    const {data:request,error:lookupError}=await db.from("withdrawal_requests").select("user_id").eq("id",String(b.withdrawal_id??"")).maybeSingle();
+    if(lookupError)throw lookupError;
+    if(!request)return reply({error:"Withdrawal request not found"},404);
+    const rewardSecret=Deno.env.get("REWARD_ENGINE_SHARED_SECRET")??"";
+    if(rewardSecret.length<32)return reply({error:"Reward turnover verification is unavailable. Please retry shortly."},503);
+    const verify=await fetch("https://tvmzoquucfxtqddmftid.supabase.co/functions/v1/reward-engine-api",{method:"POST",headers:{"Content-Type":"application/json","x-reward-engine-secret":rewardSecret},body:JSON.stringify({action:"sync_player_withdrawal_lock",player_user_id:request.user_id}),signal:AbortSignal.timeout(15000)});
+    if(!verify.ok)return reply({error:"Reward turnover verification is unavailable. Approval was not completed."},503);
+   }
    const {data,error}=await db.rpc("withdrawal_review_request",{p_admin_id:user.id,p_withdrawal_id:String(b.withdrawal_id??""),p_decision:String(b.decision??""),p_reason:b.reason==null?null:String(b.reason),p_admin_note:b.admin_note==null?null:String(b.admin_note)});
    if(error)throw error;return reply(data);
   }
