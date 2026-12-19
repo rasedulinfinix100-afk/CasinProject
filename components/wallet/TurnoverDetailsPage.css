@@ -39,3 +39,5 @@ html[data-theme-scope="player"] .turnover-page .turnover-status{
 html[data-theme-scope="player"] .turnover-page .turnover-status.completed,
 html[data-theme-scope="player"] .turnover-page .turnover-status.cleared{color:#8FE0A2 !important;border-color:rgba(68,190,100,.35) !important;}
 html[data-theme-scope="player"] .turnover-page .turnover-status.active{color:#FF8AA1 !important;}
+
+.reward-turnover-card{border-color:rgba(255,48,77,.42)}.reward-turnover-card .turnover-card-head b{font-size:10px;overflow-wrap:anywhere}
