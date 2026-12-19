@@ -162,3 +162,16 @@ body:has(.rr-levelup-page){padding-top:0!important;padding-bottom:0!important;ov
 @keyframes rrLuSuccessPulse{from{transform:scale(.94);box-shadow:0 0 0 5px rgba(255,48,77,.05),0 0 20px rgba(255,48,77,.2)}to{transform:scale(1.04);box-shadow:0 0 0 10px rgba(255,48,77,.08),0 0 38px rgba(255,48,77,.4)}}
 @keyframes rrLuDrawCheck{to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){.rr-lu-claim-overlay,.rr-lu-claim-card,.rr-lu-success-mark,.rr-lu-success-mark svg{animation:none}.rr-lu-success-mark svg{stroke-dashoffset:0}}
+
+/* Expandable Claim History with separate Rebate and Level Bonus filters. */
+.rr-lu-history-panel{padding:0;overflow:hidden}
+.rr-lu-history-toggle{width:100%;min-height:56px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:0;background:transparent;color:#fff;text-align:left;cursor:pointer}
+.rr-lu-history-heading{display:flex;align-items:center;gap:10px;color:#fff;font-size:14px;font-weight:900}
+.rr-lu-history-heading svg{width:21px;height:21px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.rr-lu-history-filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 12px;animation:rrLuReveal .2s ease both}
+.rr-lu-history-filters button{min-height:40px;padding:0 8px;border:1px solid rgba(255,48,77,.35);border-radius:10px;background:linear-gradient(120deg,#25131b,#171015);color:#e9dce1;font-size:10px;font-weight:850;white-space:nowrap}
+.rr-lu-history-filters button.active{border-color:#ff536d;background:linear-gradient(120deg,#ff536d,#c9133b);color:#fff;box-shadow:0 4px 14px rgba(255,48,77,.2)}
+.rr-lu-history-list{padding:0 13px 10px}
+.rr-lu-history-list article:first-child{border-top:1px solid rgba(255,255,255,.065)}
+.rr-lu-history-list>p{padding:9px 0;color:#b9aab0;font-size:10px}
+@media(prefers-reduced-motion:reduce){.rr-lu-history-filters{animation:none}}
