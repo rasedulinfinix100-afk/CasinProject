@@ -6549,7 +6549,7 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Audited existing Project 1 wallet API and confirmed existing game-wallet operations do not support standalone reward credits; existing wallet APIs and financial functions remain unchanged.
 - [x] Added a separate Project 1 `reward_wallet_credit` RPC using existing `bonus_credit` ledger type, unique claim-based idempotency key, atomic balance/ledger update, and service-role-only execution.
 - [x] Deployed separate Project 1 Edge Function `reward-wallet-credit` v2. It requires a server-to-server shared secret and never exposes the service role key.
-- [x] Deployed Project 2 `reward-engine-api` v12 with retry-safe claim credit orchestration; a successful wallet credit is followed by claim status `credited_turnover_active`.
+- [x] Deployed Project 2 `reward-engine-api` v13 with retry-safe claim credit orchestration and automatic pending-claim retry when the player opens Level Up; a successful wallet credit is followed by claim status `credited_turnover_active`.
 - [x] Updated player Level Up UI to show `CLAIMED` only after wallet credit is confirmed; pending claims remain `REQUESTED`.
 - [x] Updated `reward_player_summary` to return each level's claim status.
 - [ ] Configure the same private shared secret as Project 1 Edge Function secret `REWARD_ENGINE_SHARED_SECRET` and Project 2 Edge Function secret `REWARD_WALLET_CREDIT_SECRET`. Project 2 URL defaults to the deployed Project 1 endpoint; optional override: `REWARD_WALLET_CREDIT_URL`.
