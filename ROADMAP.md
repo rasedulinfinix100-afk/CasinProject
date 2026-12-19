@@ -6649,3 +6649,10 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Confirm all eight tier badge PNG assets exist under `public/images/level-badges/` (bronze, silver, gold, platinum, diamond, obsidian, obal, plutonium).
 - [x] Correct the tier rows to render the corresponding uploaded PNG file (including Obal/Opal alias) rather than placeholder Unicode symbols; keep a neutral fallback only for unrecognized tier names.
 - [x] Limit this update to Level Up presentation and roadmap; claim handlers, reward API, wager calculations, turnover, database, and backend behavior remain unchanged.
+
+
+## Level Up — tier-first reward navigation (2026-12-19)
+- [x] When Level Rewards is opened, show separate tier buttons in the configured order: Bronze, Silver, Gold, Platinum, Diamond, Obsidian, Obal and Plutonium.
+- [x] Clicking a tier button reveals only the individual Level rows belonging to that tier; clicking it again collapses that tier.
+- [x] Preserve existing per-Level eligibility, claim status and Claim action; group rows by the configured `level_name` (Obal/Opal treated as the same tier).
+- [x] No reward API, wager calculation, turnover, database, or backend behavior changed.
