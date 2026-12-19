@@ -121,3 +121,16 @@ html[data-theme="dark"][data-theme-scope="player"] body .profile-page .profile-s
   .profile-page .profile-settings .security-shortcut-grid .settings-row-icon{width:64px!important;height:64px!important;flex-basis:64px!important}
   .profile-page .profile-settings .security-shortcut-grid .settings-row-title{font-size:12px!important}
 }
+
+
+/* Security and Change Password are grid items in the same Member Center container. */
+.profile-page .profile-member-area>.profile-settings{display:contents!important}
+.profile-page .profile-member-area .security-shortcut-grid{display:contents!important}
+.profile-page .profile-member-area .security-shortcut-grid>.settings-row{width:100%!important;min-width:0!important;min-height:104px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;padding:0 2px!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;text-align:center!important}
+.profile-page .profile-member-area .security-shortcut-grid>.settings-row .settings-row-icon{width:58px!important;height:58px!important;flex:0 0 58px!important;border:1px solid rgba(255,48,77,.36)!important;border-radius:50%!important;background:radial-gradient(circle at 35% 25%,#3A1A25,#24131A 72%)!important;color:#FF304D!important}
+.profile-page .profile-member-area .security-shortcut-grid>.settings-row .settings-row-icon svg{width:27px!important;height:27px!important;stroke:#FF304D!important;color:#FF304D!important}
+.profile-page .profile-member-area .security-shortcut-grid>.settings-row .settings-row-title{width:100%!important;min-width:0!important;flex:0 0 auto!important;color:#F3E9EC!important;text-align:center!important;overflow-wrap:anywhere!important;font-size:11px!important;font-weight:600!important;line-height:1.25!important}
+.profile-page .profile-member-area .security-shortcut-grid>.settings-row .settings-row-detail,.profile-page .profile-member-area .security-shortcut-grid>.settings-row .settings-row-chevron{display:none!important}
+.profile-page .profile-member-area .security-shortcut-grid>.settings-row:disabled{opacity:.72!important}
+.profile-page .profile-member-area .profile-settings>.settings-group:not(.security-shortcut-grid),.profile-page .profile-member-area .profile-settings>.password-success,.profile-page .profile-member-area .profile-settings>.logout-error{grid-column:1/-1!important}
+@media(max-width:370px){.profile-page .profile-member-area .security-shortcut-grid>.settings-row{min-height:98px!important}.profile-page .profile-member-area .security-shortcut-grid>.settings-row .settings-row-icon{width:52px!important;height:52px!important;flex-basis:52px!important}.profile-page .profile-member-area .security-shortcut-grid>.settings-row .settings-row-title{font-size:10px!important}}
