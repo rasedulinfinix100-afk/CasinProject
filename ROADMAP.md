@@ -6677,3 +6677,11 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] After a successful claim API response, show a full-screen animated reward confirmation with the reward name, amount and animated success checkmark for approximately 2.7 seconds.
 - [x] Keep confirmation wording explicit that wallet credit is pending; do not imply funds have already been credited.
 - [x] Preserve existing reward API, claim eligibility, idempotency key, wager/turnover calculations and all backend/database behavior.
+
+
+## Level Up — expandable Claim History filters (2026-12-19)
+- [x] Add a white SVG icon beside the Claim History heading and make the heading expandable/collapsible.
+- [x] Show separate Rebate Bonus and Level Bonus filter buttons when Claim History is expanded.
+- [x] Filter the existing claim history client-side by reward_type; show only the selected category's records.
+- [x] Remove the explanatory Project 1 wallet/turnover note and the Refresh Progress button from the page.
+- [x] Preserve existing player_summary request, claim records, reward API and all backend/financial logic.
