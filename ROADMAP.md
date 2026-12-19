@@ -6626,3 +6626,10 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Improved mobile spacing, typography, tabular money figures, button feedback and reduced-motion handling.
 - [x] Kept `components/LevelUpPage.tsx`, route, reward actions, API payloads, wager calculations, turnover rules, database and backend logic unchanged.
 - [ ] Verify GitHub Actions deployment and inspect the updated page on mobile and desktop.
+
+
+## Level Up Page — screenshot-led VIP mobile polish (2026-12-19)
+- [x] Increased safe visual clearance around the fixed site header and floating bottom navigation so page content has more room and is less likely to be obscured.
+- [x] Refined reward rows, claim/status controls, rebate sizing and mobile spacing; added subtle tier-color markers for visual distinction.
+- [x] Changed only `components/LevelUpPage.css`; Level Up component, displayed tier names/data, claim functions, API, wager/turnover calculations, database and backend remain unchanged.
+- [ ] Verify GitHub Pages deployment and inspect the live page on Android/mobile and desktop.
