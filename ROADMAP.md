@@ -6710,3 +6710,12 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Preserve existing PlayerCard, LevelCard, avatar selection, Game ID copy, level summary, account state, settings, logout and footer behavior.
 - [x] No Supabase, SQL, Edge Function, Wallet API, database, balance or financial logic changed.
 - [ ] Verify GitHub Actions static export build and deployed Profile page at 320px, 360px, 390px and desktop widths; test all existing Profile links and avatar/Game ID interactions.
+
+## Profile UI cleanup — Member Center borders and Security styling (2026-12-19)
+
+- [x] Back up the current Member Center, Settings Section and Settings Row styles under `backups/2026-12-19/profile-reference-cleanup/`.
+- [x] Remove individual shortcut tile borders/background boxes while retaining the four-column icon-and-label grid and circular icon treatment.
+- [x] Restyle Security and Change Password rows with the shared red/black settings card, refined icons, typography and subtle row divider.
+- [x] Restyle the existing password dialog controls to match the Casino red/black theme; preserve password update, validation, session and logout behavior.
+- [x] No Supabase, SQL, Wallet API, database, Edge Function or financial logic changed.
+- [ ] Verify GitHub Actions build and deployed mobile Profile page; test Change Password flow and all existing shortcuts.
