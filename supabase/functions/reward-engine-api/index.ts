@@ -131,8 +131,18 @@ async function syncCentralTurnovers(events: any[]) {
   const secret = Deno.env.get("REWARD_WALLET_CREDIT_SECRET") ?? "";
   if (secret.length < 32) return { configured: false, processed: 0, pending: events.length };
   const endpoint = "https://fvoufgrczbtjryguyekk.supabase.co/functions/v1/turnover-settlement-api";
+  const userIds = [...new Set(events.map((event: any) => String(event.player_user_id)))];
+  if (!userIds.length) return { configured: true, processed: 0, pending: 0 };
+  const { data: unsynced, error: lookupError } = await db.from("reward_bet_events")
+    .select("game_key,source_bet_id,player_user_id")
+    .in("player_user_id", userIds)
+    .is("central_turnover_synced_at", null);
+  if (lookupError) return { configured: true, processed: 0, pending: events.length, reason: "SYNC_LOOKUP_FAILED" };
+  const pendingKeys = new Set((unsynced ?? []).map((row: any) => row.player_user_id + ":" + row.game_key + ":" + row.source_bet_id));
   let processed = 0, pending = 0;
-  const orderedEvents = [...events].sort((a, b) => Date.parse(String(a.settled_at)) - Date.parse(String(b.settled_at)) || String(a.game_key).localeCompare(String(b.game_key)) || String(a.source_bet_id).localeCompare(String(b.source_bet_id)));
+  const orderedEvents = [...events]
+    .filter((event: any) => pendingKeys.has(event.player_user_id + ":" + event.game_key + ":" + event.source_bet_id))
+    .sort((a, b) => Date.parse(String(a.settled_at)) - Date.parse(String(b.settled_at)) || String(a.game_key).localeCompare(String(b.game_key)) || String(a.source_bet_id).localeCompare(String(b.source_bet_id)));
   for (const event of orderedEvents) {
     try {
       const response = await fetch(endpoint, {
@@ -141,8 +151,16 @@ async function syncCentralTurnovers(events: any[]) {
         body: JSON.stringify(event),
         signal: AbortSignal.timeout(10000)
       });
-      if (response.ok) processed++;
-      else pending++;
+      if (response.ok) {
+        const { error } = await db.from("reward_bet_events")
+          .update({ central_turnover_synced_at: new Date().toISOString() })
+          .eq("player_user_id", event.player_user_id)
+          .eq("game_key", event.game_key)
+          .eq("source_bet_id", event.source_bet_id)
+          .is("central_turnover_synced_at", null);
+        if (error) pending++;
+        else processed++;
+      } else pending++;
     } catch { pending++; }
   }
   return { configured: true, processed, pending };
