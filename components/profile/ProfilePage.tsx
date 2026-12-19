@@ -35,8 +35,10 @@ export default function ProfilePage() {
           <WalletActions />
           <LevelCard />
         </section>
-        <AccountShortcuts />
-        <SettingsSection />
+        <div className="profile-member-area">
+          <AccountShortcuts />
+          <SettingsSection />
+        </div>
       </div>
       <SiteFooter />
     </main>
