@@ -100,3 +100,9 @@
 .rr-lu-levels-toggle:focus-visible{outline:2px solid #ff526b;outline-offset:-3px}
 @keyframes rrLuReveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.rr-lu-chevron,.rr-lu-level-list{transition:none;animation:none}}
+
+
+/* User-provided Level Up artwork above the collapsible Level Rewards control. */
+.rr-lu-levelup-banner{width:100%;margin:0 0 10px;overflow:hidden;border:1px solid rgba(255,48,77,.75);border-radius:16px;background:linear-gradient(120deg,#24050d,#10090d);box-shadow:0 0 16px rgba(255,48,77,.12)}
+.rr-lu-levelup-banner img{display:block;width:100%;height:auto;max-height:150px;object-fit:contain;object-position:center}
+@media(max-width:390px){.rr-lu-levelup-banner{margin-bottom:9px;border-radius:14px}.rr-lu-levelup-banner img{max-height:126px}}
