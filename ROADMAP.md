@@ -6656,3 +6656,9 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Clicking a tier button reveals only the individual Level rows belonging to that tier; clicking it again collapses that tier.
 - [x] Preserve existing per-Level eligibility, claim status and Claim action; group rows by the configured `level_name` (Obal/Opal treated as the same tier).
 - [x] No reward API, wager calculation, turnover, database, or backend behavior changed.
+
+
+## Level Up — simplify individual Level rows (2026-12-19)
+- [x] Remove the decorative colored dot before each individual Level title.
+- [x] Hide the Turnover multiplier text from the individual Level row details; retain Wager and Bonus.
+- [x] Keep turnover values and all reward/claim calculations and backend data unchanged.
