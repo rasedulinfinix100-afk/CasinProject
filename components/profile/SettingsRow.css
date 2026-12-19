@@ -37,3 +37,12 @@ html[data-theme="dark"][data-theme-scope="player"] .settings-row-danger .setting
  .profile-page .profile-settings .settings-row-icon{width:34px!important;height:34px!important;flex-basis:34px!important}
 }
 
+
+
+/* Theme-scope specificity guard: keep profile rows on the new palette against legacy cascades. */
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .profile-settings .settings-group .settings-row{border:0!important;border-bottom:1px solid rgba(255,48,77,.20)!important;background:transparent!important;color:#FFF4F5!important}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .profile-settings .settings-row-icon{background:linear-gradient(145deg,#3A1824,#211018)!important;border:1px solid rgba(255,48,77,.30)!important;color:#FF526D!important}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .profile-settings .settings-row-title{color:#FFF4F5!important}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .profile-settings .settings-row-detail{color:#BDAEB4!important}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .profile-settings .settings-row-chevron{color:#FF526D!important}
+
