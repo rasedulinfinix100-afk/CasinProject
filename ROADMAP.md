@@ -6588,7 +6588,7 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Audited the live Project 1 withdrawal lifecycle and confirmed auto-verification and Admin approval checked Deposit + Referral only; Promo, Level Bonus and Rebate were missing.
 - [x] Added an isolated Project 1 reward-turnover lock mirror with service-role-only writes, RLS enabled, and a five-minute freshness requirement; no legacy admin withdrawal-block row is reused or overwritten.
 - [x] Added the secure Project 2-to-Project 1 lock-sync action using the already-configured server-to-server shared secret. Project 2 calculates blocking claims only from wallet-credited claims in `credited_turnover_active` with remaining turnover.
-- [x] Project 1 withdrawal creation now performs a server-to-server Project 2 refresh before holding funds; if reward verification is unavailable, the request fails closed before any wallet debit.
+- [x] Project 1 withdrawal creation performs only a best-effort Project 2 lock refresh; a refresh outage never blocks request submission.
 - [x] Updated the existing 3-minute withdrawal verification function to reject and refund when any Deposit, Promo, Referral, Level Bonus or Rebate turnover is incomplete, or reward verification is stale.
 - [x] Updated Admin approval to recheck the same complete turnover guard; updated withdrawal history to return the combined blocking-turnover details.
 - [x] Deployed Project 1 `withdrawal-api` v11 and `turnover-settlement-api` v3; deployed Project 2 `reward-engine-api` v21, including server-to-server refresh before withdrawal creation and approval.
@@ -6597,3 +6597,12 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [ ] Run a signed-in end-to-end withdrawal test with a deliberately incomplete reward turnover, verify automatic rejection after the existing 3-minute verification and exactly-once refund, then complete turnover and verify the request can proceed to Admin review.
 - [ ] Verify the deployed Project 2 server-to-server refresh action from a real signed-in withdrawal request and confirm GitHub Actions deployment.
 - Existing Project 1 legacy Wallet API, deposit turnover calculation, game settlement functions, Universal Gaming Bridge and wallet financial ledger rules remain unchanged; only the explicitly authorized withdrawal guard functions and the new isolated lock adapter were changed.
+
+
+## Withdrawal — restore original 3-minute submission behavior (2026-12-19)
+- [x] Restored the original behavior: users may submit a Withdrawal Request even while turnover remains incomplete; the request enters `processing` and the existing 3-minute hold begins.
+- [x] Project 2 reward-lock refresh during request creation is best-effort only; its failure no longer prevents request submission.
+- [x] Removed the pre-submission reward-verification rejection from `withdrawal_create_request`; the authoritative 3-minute due-request processor still checks Deposit, Promo, Referral, Level Up and Rebate turnover and auto-rejects/refunds if incomplete or unverifiable.
+- [x] Admin approval still refreshes and rechecks the complete turnover guard. Deposit Page, Deposit API/calculation, legacy Wallet API, game settlement and Universal Gaming Bridge were not changed.
+- [x] Deployed Project 1 `withdrawal-api` v13 and applied migration `restore_three_minute_withdrawal_submission`.
+- [ ] Verify end-to-end with a signed-in user: submit while reward turnover is incomplete, confirm `processing`, then confirm automatic rejection and exactly-once refund after 3 minutes; also verify completed turnover proceeds to Admin review.
