@@ -6728,3 +6728,13 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Preserve password validation, Supabase Auth update, session handling, dialogs and all other settings behavior.
 - [x] No backend, SQL, Wallet API, database or financial logic changed.
 - [ ] Verify build and deployed mobile layout; confirm Change Password dialog still opens and password update works.
+
+## Unified Member Center grid — Security actions joined with shortcuts (2026-12-19)
+
+- [x] Back up ProfilePage and affected styles under `backups/2026-12-19/profile-unified-member-grid/`.
+- [x] Combine Transactions, Bet History, Bonus, Turnover, Level Up Bonus, Referral, Security and Change Password into one continuous four-column Member Center grid and shared outer container.
+- [x] Remove the separate Security/Change Password card; both actions now follow the same icon-above-label grid treatment.
+- [x] Keep Display mode, Language, Help & Support and Logout as separate settings sections below the unified grid.
+- [x] Preserve all existing navigation, disabled Security state, Change Password dialog, Supabase Auth update and account/session logic.
+- [x] No SQL, database, Wallet API, Edge Function or financial logic changed.
+- [ ] Verify CI build and deployed mobile layout; test Change Password and existing shortcut destinations.
