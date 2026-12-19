@@ -16,6 +16,7 @@ const headers = {
 const reply = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers });
 const uuid = (v: unknown): v is string => typeof v === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(v);
 const roundMoney = (v: number) => Math.round((v + Number.EPSILON) * 100) / 100;
+const safeEqual = (a: string, b: string) => { const x=new TextEncoder().encode(a), y=new TextEncoder().encode(b); let d=x.length^y.length; for(let i=0;i<Math.max(x.length,y.length);i++)d|=(x[i]??0)^(y[i]??0); return d===0; };
 const sha256 = async (value: string) => {
   const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
   return Array.from(new Uint8Array(bytes), x => x.toString(16).padStart(2, "0")).join("");
@@ -199,7 +200,7 @@ Deno.serve(async (req: Request) => {
   if(action==="sync_player_withdrawal_lock"){
     const secret=Deno.env.get("REWARD_WALLET_CREDIT_SECRET")??"";
     const supplied=req.headers.get("x-reward-engine-secret")??"";
-    if(secret.length<32||supplied!==secret||!uuid(body.player_user_id))return reply({error:"INTERNAL_AUTHORIZATION_REQUIRED"},401);
+    if(secret.length<32||!safeEqual(supplied,secret)||!uuid(body.player_user_id))return reply({error:"INTERNAL_AUTHORIZATION_REQUIRED"},401);
     try{
       const registry=await db.from("reward_game_registry").select("game_key").eq("status","active").eq("source_type","database");
       if(registry.error)throw registry.error;
@@ -234,7 +235,8 @@ Deno.serve(async (req: Request) => {
       const normalizedEvent = { ...event, bet_amount_bdt: roundMoney(Number(event.bet_amount_bdt)), returned_amount_bdt: roundMoney(Number(event.returned_amount_bdt)) };
       const result = await processEvents([normalizedEvent]);
       const central_turnover = await syncCentralTurnovers([normalizedEvent]);
-      return reply({ accepted: true, contract_version: "1.0.0", ...result, central_turnover });
+      let reward_lock=null; try { reward_lock=await syncRewardTurnoverLock(normalizedEvent.player_user_id); } catch { reward_lock={synced:false}; }
+      return reply({ accepted: true, contract_version: "1.0.0", ...result, central_turnover, reward_lock });
     } catch { return reply({ error: "REWARD_EVENT_PROCESSING_FAILED" }, 500); }
   }
 
@@ -257,9 +259,10 @@ Deno.serve(async (req: Request) => {
       for (const pendingClaim of pendingClaims ?? []) {
         walletRetries.push({ claim_id: pendingClaim.id, ...(await creditRewardClaim(pendingClaim)) });
       }
+      const reward_lock = await syncRewardTurnoverLock(user.userId);
       const { data, error } = await db.rpc("reward_player_summary", { p_user_id: user.userId });
       if (error || !data) throw error ?? new Error("PLAYER_REWARD_READ_FAILED");
-      return reply({ ...data, sync, central_turnover, wallet_retries: walletRetries });
+      return reply({ ...data, sync, central_turnover, reward_lock, wallet_retries: walletRetries });
     } catch { return reply({ error: "PLAYER_REWARD_DATA_UNAVAILABLE" }, 500); }
   }
 
@@ -271,14 +274,15 @@ Deno.serve(async (req: Request) => {
       : await db.rpc("reward_claim_rebate", { p_user_id: user.userId, p_idempotency_key: idempotency });
     if (rpc.error) return reply({ error: rpc.error.message || "REWARD_CLAIM_FAILED" }, 409);
     const credit = await creditRewardClaim(rpc.data);
+    let reward_lock=null; try { reward_lock=await syncRewardTurnoverLock(user.userId); } catch { return reply({error:"REWARD_TURNOVER_LOCK_SYNC_FAILED",claim:rpc.data},503); }
     if (credit.credited && !credit.pending) {
-      return reply({ claim: credit.claim, wallet_credit_enabled: true, wallet_credit: { credited: true, already_applied: credit.already_marked === true, ledger_id: credit.ledger_id } });
+      return reply({ claim: credit.claim, wallet_credit_enabled: true, wallet_credit: { credited: true, already_applied: credit.already_marked === true, ledger_id: credit.ledger_id }, reward_lock });
     }
     const { data: latest } = await db.from("reward_claims").select("*").eq("id", rpc.data.id).maybeSingle();
     return reply({
       claim: latest ?? rpc.data,
       wallet_credit_enabled: true,
-      wallet_credit: { credited: credit.credited === true, pending: true, reason: credit.reason ?? "WALLET_CREDIT_PENDING" },
+      wallet_credit: { credited: credit.credited === true, pending: true, reason: credit.reason ?? "WALLET_CREDIT_PENDING" }, reward_lock,
       message: credit.credited ? "Wallet credit succeeded; claim status will reconcile automatically." : "Claim saved. Wallet credit is pending and can be safely retried."
     }, 202);
   }
