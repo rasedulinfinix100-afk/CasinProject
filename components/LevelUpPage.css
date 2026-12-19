@@ -77,3 +77,26 @@
  .rr-lu-panel article em{min-width:53px;padding:5px 5px}
 }
 @media(prefers-reduced-motion:reduce){.rr-lu-panel article button{transition:none}}
+
+/* Collapsible Level Rewards and named VIP tier badges. */
+.rr-lu-levels-panel{padding:0;overflow:hidden}
+.rr-lu-levels-toggle{width:100%;min-height:54px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:0;border-radius:15px;background:linear-gradient(110deg,rgba(44,17,27,.96),rgba(21,15,19,.98));color:#fff;text-align:left;cursor:pointer}
+.rr-lu-toggle-title{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:900}
+.rr-lu-toggle-title i{display:grid;place-items:center;width:23px;height:23px;border-radius:7px;background:rgba(255,48,77,.13);color:#ff7187;font-size:14px;font-style:normal}
+.rr-lu-chevron{display:grid;place-items:center;width:27px;height:27px;border:1px solid rgba(255,255,255,.1);border-radius:50%;color:#ff8a9b;font-size:19px;line-height:1;transform:rotate(0deg);transition:transform .2s ease}
+.rr-lu-chevron.is-open{transform:rotate(180deg)}
+.rr-lu-level-list{padding:0 14px 9px;animation:rrLuReveal .2s ease both}
+.rr-lu-level-list article{gap:10px}
+.rr-lu-level-list article>div{gap:5px}
+.rr-lu-level-list article b{font-size:11px}
+.rr-lu-tier-badge{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:linear-gradient(145deg,#8b5a36,#3a2418);color:#ffe0c1;font-size:21px;font-weight:900;text-shadow:0 1px 5px rgba(0,0,0,.45);box-shadow:inset 0 1px rgba(255,255,255,.2),0 4px 12px rgba(0,0,0,.25)}
+.rr-lu-level-list article[data-tier="silver"] .rr-lu-tier-badge{background:linear-gradient(145deg,#e7edf5,#737f91);color:#fff;border-color:#dce3ed}
+.rr-lu-level-list article[data-tier="gold"] .rr-lu-tier-badge{background:linear-gradient(145deg,#ffe58a,#a66a08);color:#fff4c4;border-color:#f5d16c}
+.rr-lu-level-list article[data-tier="platinum"] .rr-lu-tier-badge{background:linear-gradient(145deg,#d9f4fa,#718f9d);color:#fff;border-color:#b9e8f2}
+.rr-lu-level-list article[data-tier="diamond"] .rr-lu-tier-badge{background:linear-gradient(145deg,#9ef3ff,#287fba);color:#f2fdff;border-color:#83e8ff;clip-path:polygon(50% 0,91% 25%,91% 75%,50% 100%,9% 75%,9% 25%);border-radius:0}
+.rr-lu-level-list article[data-tier="obsidian"] .rr-lu-tier-badge{background:linear-gradient(145deg,#77717f,#09080d 70%);color:#e8d9f5;border-color:#9b8ca8}
+.rr-lu-level-list article[data-tier="obal"] .rr-lu-tier-badge{background:linear-gradient(145deg,#d9b8ff,#6c42a2);color:#fff;border-color:#c9a4f4}
+.rr-lu-level-list article[data-tier="plutonium"] .rr-lu-tier-badge{background:linear-gradient(145deg,#b8d4d2,#385b5d 60%,#15282b);color:#f1ffff;border-color:#9bcac7}
+.rr-lu-levels-toggle:focus-visible{outline:2px solid #ff526b;outline-offset:-3px}
+@keyframes rrLuReveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.rr-lu-chevron,.rr-lu-level-list{transition:none;animation:none}}
