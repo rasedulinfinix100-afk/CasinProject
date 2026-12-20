@@ -6757,7 +6757,8 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [ ] Count only verified, settled wager events and preserve source-bet idempotency.
 - [ ] Future games must register through the existing Universal Wager Bridge push settlement contract; registration alone is not enough unless the game sends valid settlement events.
 - [ ] Do not modify the existing reward-engine-api, reward_process_settlement_batch, existing reward RPCs, or any other existing Edge Function.
-- [x] Created isolated Project 2 tables for period configuration, player progress, wager-event allocations, claims, claim turnover allocations and admin audit; RLS is enabled on all six tables and service-role access is isolated.
+- [x] Created isolated Project 2 tables for period configuration, player progress, wager-event allocations, claims, claim turnover allocations and admin audit; RLS is enabled on all six tables, and all table privileges were explicitly revoked from `anon`/`authenticated` then granted to `service_role` only.
+- [x] Bonus wager accrual starts only from the period's first enable timestamp; historical wagers from before activation are not retroactively counted. Disabling stops new accrual, while existing claim turnover remains processable.
 - [x] Created service-role-only Project 2 RPCs for canonical wager allocation, atomic claim creation and wallet-credit finalization. The wager allocator uses `reward_bet_events`, only counts verified settled statuses, deduplicates by game/bet/period, carries remaining target progress forward, and processes each credited claim's turnover independently.
 - [x] Deployed a new Project 2 `wager-bonus-api` Edge Function (v1); it authenticates Project 1 users, triggers the existing reward engine's canonical wager sync without modifying it, and provides player summary, claim, admin configuration and claim-history actions.
 - [x] Keep existing reward/level/rebate behavior unchanged.
@@ -6766,7 +6767,7 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Owner explicitly approved (2026-12-20) a new, separate Project 1 Wager Bonus wallet-credit adapter and new isolated SQL RPC, provided no existing Project 1 function/RPC/table/policy/wallet logic is modified.
 - [x] Created the new additive Project 1 RPC `wager_bonus_wallet_credit`; it uses the existing `bonus_credit` ledger entry type, a separate `wager-bonus-claim:` idempotency namespace, atomic wallet balance update and service-role-only EXECUTE. Existing Project 1 RPCs, tables, constraints, triggers and Edge Functions were not changed.
 - [x] Deployed separate Project 1 `wager-bonus-wallet-credit` Edge Function adapter (v1); it uses a distinct header/secret contract and calls only the new isolated Project 1 RPC.
-- [ ] Provision the same dedicated `WAGER_BONUS_WALLET_SECRET` in Project 1 and Project 2 Edge Function secrets before real wallet credits can succeed.
+- [ ] Provision the same dedicated `WAGER_BONUS_WALLET_SECRET` in Project 1 and Project 2 Edge Function secrets before real wallet credits can succeed; the secret must be at least 32 characters and must never be placed in frontend code or GitHub.
 - [ ] Reuse the existing `wallet_accounts` balance and append-only `wallet_ledger` with the already-allowed `bonus_credit` entry type; write a new isolated RPC that inserts a uniquely keyed ledger entry and atomically updates balance. Do not change existing wallet table constraints, triggers, policies or RPCs.
 - [x] Keep the existing Project 1 reward-wallet-credit Edge Function and reward_wallet_credit RPC unchanged.
 - [ ] Keep the existing Project 1 game-wallet-api and all other Edge Functions unchanged.
