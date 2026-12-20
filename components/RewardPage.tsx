@@ -3,7 +3,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import SiteHeader from './SiteHeader';
 import Link from 'next/link';
-import { wagerBonusRequest } from '../lib/aviatorAdmin';
+import { wagerBonusRequest, rewardEngineRequest } from '../lib/aviatorAdmin';
+import { useAccountState } from '../lib/useAccountState';
+import { PROFILE_AVATARS, getProfileAvatarStorageKey, getProfileAvatarUrl } from '../lib/profileAvatars';
 import './RewardPage.css';
 
 const periods = [
@@ -29,6 +31,9 @@ function Crown() {
 }
 
 export default function RewardPage() {
+  const account = useAccountState();
+  const [levelData, setLevelData] = useState<any>(null);
+  const [profileAvatar, setProfileAvatar] = useState<string | null>(null);
   const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState('');
@@ -44,6 +49,26 @@ export default function RewardPage() {
     setLoading(false);
   }, []);
   useEffect(() => { void load(); }, [load]);
+
+  const loadLevelData = useCallback(async () => {
+    const result = await rewardEngineRequest({ action: 'player_summary' });
+    if (!result.error) setLevelData(result.data);
+  }, []);
+  useEffect(() => {
+    if (!account.userId) { setProfileAvatar(null); return; }
+    try {
+      const saved = localStorage.getItem(getProfileAvatarStorageKey(account.userId));
+      setProfileAvatar(saved && PROFILE_AVATARS.includes(saved) ? saved : null);
+    } catch { setProfileAvatar(null); }
+  }, [account.userId]);
+  useEffect(() => {
+    void loadLevelData();
+    const refresh = () => { if (document.visibilityState === 'visible') void loadLevelData(); };
+    const timer = window.setInterval(refresh, 30000);
+    window.addEventListener('focus', refresh);
+    document.addEventListener('visibilitychange', refresh);
+    return () => { window.clearInterval(timer); window.removeEventListener('focus', refresh); document.removeEventListener('visibilitychange', refresh); };
+  }, [loadLevelData]);
 
   const claim = async (period: string) => {
     setBusy(period); setError(''); setNotice('');
@@ -74,7 +99,16 @@ export default function RewardPage() {
     <main className="rr-reward-page">
       <SiteHeader />
       <div className="rr-reward-content">
-        <div className="rr-hub-title"><span>MEMBER EXCLUSIVE</span><h1>REWARDS <b>HUB</b></h1></div>
+        <section className="rr-reward-member-card" aria-label="Live member level">
+          <div className="rr-member-top">
+            <div className="rr-member-avatar">{profileAvatar ? <img src={getProfileAvatarUrl(profileAvatar)} alt="" /> : <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>}</div>
+            <div className="rr-member-identity"><strong>{account.fullName || 'Player'}</strong><span>{account.gameId || '—'}</span></div>
+            <span className="rr-member-tier">{String((levelData?.levels ?? []).find((l:any)=>Number(l.level_number)===Number(levelData?.current_level))?.level_name ?? 'Member')}</span>
+          </div>
+          <div className="rr-member-level-line"><span>LEVEL {Number(levelData?.current_level ?? 0)} <i>→</i> LEVEL {Number(levelData?.current_level ?? 0)+1}</span><strong>{Math.round(Math.min(100, Number(levelData?.total_wager_bdt ?? 0) / Math.max(1, Number((levelData?.levels ?? []).find((l:any)=>!l.reached)?.cumulative_wager_required_bdt ?? 0)) * 100))}%</strong></div>
+          <div className="rr-member-progress"><i style={{width:Math.min(100, Number(levelData?.total_wager_bdt ?? 0) / Math.max(1, Number((levelData?.levels ?? []).find((l:any)=>!l.reached)?.cumulative_wager_required_bdt ?? 0)) * 100)+'%'}}/></div>
+          <div className="rr-member-progress-foot"><span>{money(levelData?.total_wager_bdt)} wager completed</span><span>{money((levelData?.levels ?? []).find((l:any)=>!l.reached)?.cumulative_wager_required_bdt ?? 0)} target</span></div>
+        </section>
         {error && <p className="rr-wager-feedback is-error" role="alert">{error}</p>}
         {notice && <p className="rr-wager-feedback" role="status">{notice}</p>}
 
