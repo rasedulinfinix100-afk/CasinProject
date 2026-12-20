@@ -1,3 +1,8 @@
+## Profile duplicate shortcut cleanup (2026-12-20)
+- [x] Removed the duplicate second Help & Support / Log out shortcut group from SettingsSection; retain one pair above Language and Display mode.
+- [x] Preserved the existing support route, logout confirmation and sign-out/session cleanup behavior.
+- [x] Only components/profile/SettingsSection.tsx and this roadmap entry changed.
+
 ## Profile settings order adjustment (2026-12-20)
 - [x] Move the Language setting below the Member Center support/logout shortcuts and immediately above Display mode.
 - [x] Preserve language picker behavior, display mode controls, support navigation and logout confirmation.
