@@ -1,3 +1,11 @@
+## Profile page layout and red-gradient refresh (2026-12-20)
+- [x] Reorder the profile identity section so the Level Up progress bar sits directly below the Joined date and above Deposit/Withdrawal actions.
+- [x] Replace the LevelCard's visible tier labels, percentage, target and helper copy with only the live wager-progress bar; keep its existing reward-engine player_summary data source.
+- [x] Make the progress bar a link to the existing `/User/My/LevelUp/` page.
+- [x] Apply a stronger primary-red gradient to the Profile header and profile identity card.
+- [x] Only ProfilePage.tsx, LevelCard.tsx, LevelCard.css, ProfilePage.css and this roadmap entry changed; wallet and reward backend functions untouched.
+- [ ] Verify the layout and Level Up navigation on live mobile after deployment.
+
 ## Home/Profile fixed navigation size consistency (2026-12-20)
 - [x] Identified homepage-only `body.rr-main-compact` overrides that made the footer 62px tall with 25px icons, compared with the shared/profile 60px bar and 24px icons.
 - [x] Align Home Page header top padding/height, footer min-height, padding, icon dimensions and body bottom inset with the Profile Page shared navigation dimensions (56px header, 60px footer, 68px footer body inset; narrow-screen icons 22px).
