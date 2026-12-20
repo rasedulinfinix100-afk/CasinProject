@@ -1,3 +1,11 @@
+## Reward Page — selectable three-card layout (2026-12-20)
+- [x] Replace the previous Rewards Hub panels with three side-by-side selectable Daily Bonus, Weekly Bonus and Monthly Bonus cards.
+- [x] On selecting a period, show only that period's wager progress bar, completed/target amounts and its existing claim action beneath the cards.
+- [x] Add a two-column summary bar separated by a vertical divider: Total Claim Amount and remaining active Wager Bonus Turnover.
+- [x] Apply the site primary red #FF304D with #080507 dark background and high-contrast white labels.
+- [x] Preserve existing wager-bonus player_summary and claim API calls, eligibility, cooldown and calculations. Only RewardPage.tsx, RewardPage.css and this roadmap entry changed.
+- [ ] Verify GitHub Actions and Android rendering; confirm the three cards fit without horizontal overflow on narrow screens.
+
 ## Reward Page — reference-led primary-red Rewards Hub redesign (2026-12-20)
 - [x] Rebuild the page composition as a Rewards Hub dashboard inspired by the supplied mobile reference: hub title, featured VIP reward panel, secondary Level Up feature, stacked milestone panels and claim-history area.
 - [x] Use the site's primary red identity (#FF304D), deep black background (#080507), burgundy surfaces and white/high-contrast typography; gold is no longer the dominant accent.
