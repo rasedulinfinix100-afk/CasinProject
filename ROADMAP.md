@@ -1,3 +1,9 @@
+## Level Up page — consistent primary-red button styling (2026-12-20)
+- [x] Apply the reference red gradient based on primary #FF304D to Claim Rebate, Level Rewards, Claim History, tier selectors, history filters and enabled level-claim buttons.
+- [x] Preserve disabled states with clear muted styling and preserve all existing button actions and state behavior.
+- [x] Change only components/LevelUpPage.css and this roadmap entry; no claim handlers, reward calculations, API, SQL, database or Edge Function changed.
+- [ ] Verify the live mobile rendering and button contrast after deployment.
+
 ## Reward Page — selectable three-card layout (2026-12-20)
 - [x] Replace the previous Rewards Hub panels with three side-by-side selectable Daily Bonus, Weekly Bonus and Monthly Bonus cards.
 - [x] On selecting a period, show only that period's wager progress bar, completed/target amounts and its existing claim action beneath the cards.
