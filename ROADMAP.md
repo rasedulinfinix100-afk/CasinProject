@@ -2,7 +2,7 @@
 - [x] Preserve the existing Wager Bonus rule: every eligible settled wager contributes its full stake to Wager Bonus progress and Wager Bonus turnover, regardless of Win/Loss/Cash Out outcome. Existing Deposit and Promo turnover net-loss calculations remain unchanged.
 - [x] Add isolated Project 1 table `withdrawal_wager_bonus_locks` and service-role-only sync RPC `withdrawal_sync_wager_bonus_turnover_lock`.
 - [x] Deploy Project 1 Edge Function `wager-bonus-withdrawal-sync` (ACTIVE v1), authenticated with the existing dedicated Wager Bonus wallet secret; no secret value is stored in source.
-- [x] Update Project 2 `wager-bonus-api` to synchronize active Wager Bonus claim count and remaining turnover after canonical wager processing and after successful claim credit (ACTIVE v4).
+- [x] Update Project 2 `wager-bonus-api` to synchronize active Wager Bonus claim count and remaining turnover after canonical wager processing and after successful claim credit; pre-lock expected turnover before wallet credit to fail safely if reconciliation is interrupted (ACTIVE v5).
 - [x] Add isolated Project 1 processor `withdrawal_process_due_requests_with_wager_bonus`; it retains the existing 3-minute hold, rejection/refund and pending transition behavior while additionally checking the Wager Bonus lock.
 - [x] Switch the existing 5-second pg_cron job to the new processor; the old `withdrawal_process_due_requests()`, `withdrawal_get_turnover_lock_status()`, `withdrawal_create_request()` and Project 1 `withdrawal-api` remain unchanged.
 - [x] Verify the cron job is active at 5-second cadence, new table/RPC/processor exist, and a read-only processor smoke call completed with 0 due withdrawals.
