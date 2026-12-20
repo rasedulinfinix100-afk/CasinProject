@@ -194,3 +194,32 @@ body:has(.rr-levelup-page){padding-top:0!important;padding-bottom:0!important;ov
 .rr-lu-levels-toggle .rr-lu-chevron,.rr-lu-history-toggle .rr-lu-chevron,.rr-lu-tier-select .rr-lu-chevron{border-color:rgba(255,255,255,.42);color:#fff;background:rgba(80,0,20,.12)}
 .rr-lu-levels-toggle:focus-visible,.rr-lu-history-toggle:focus-visible,.rr-lu-tier-select:focus-visible,.rr-lu-history-filters button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .rr-lu-rebate button:disabled,.rr-lu-level-list article button:disabled{background:linear-gradient(110deg,#49343b,#30232a);border-color:rgba(255,255,255,.17);color:#d4c5ca;opacity:1}
+
+/* Member identity/progress card highlighted in the supplied screenshot: primary red gradient. */
+.rr-levelup-page .rr-lu-profile-card{
+  border:1px solid rgba(255,190,200,.72)!important;
+  background:linear-gradient(112deg,#FF536D 0%,#F32950 48%,#B90032 100%)!important;
+  box-shadow:0 9px 24px rgba(255,25,65,.24),inset 0 1px 0 rgba(255,255,255,.24)!important;
+}
+.rr-levelup-page .rr-lu-profile-card .rr-lu-profile-avatar{
+  border-color:rgba(255,255,255,.72)!important;
+  background:rgba(85,0,24,.22)!important;
+}
+.rr-levelup-page .rr-lu-profile-card .rr-lu-account-name,
+.rr-levelup-page .rr-lu-profile-card .rr-lu-game-id,
+.rr-levelup-page .rr-lu-profile-card .rr-lu-current-level,
+.rr-levelup-page .rr-lu-profile-card .rr-lu-profile-progress>span{
+  color:#fff!important;
+}
+.rr-levelup-page .rr-lu-profile-card .rr-lu-current-level{
+  border-color:rgba(255,255,255,.56)!important;
+  background:rgba(95,0,25,.2)!important;
+}
+.rr-levelup-page .rr-lu-profile-card .rr-lu-profile-progress-track{
+  border-color:rgba(255,255,255,.42)!important;
+  background:rgba(90,0,25,.32)!important;
+}
+.rr-levelup-page .rr-lu-profile-card .rr-lu-profile-progress-track i{
+  background:linear-gradient(90deg,#fff0f3,#fff 65%,#ffd6df)!important;
+  box-shadow:0 0 12px rgba(255,255,255,.42)!important;
+}
