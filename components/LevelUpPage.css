@@ -175,3 +175,22 @@ body:has(.rr-levelup-page){padding-top:0!important;padding-bottom:0!important;ov
 .rr-lu-history-list article:first-child{border-top:1px solid rgba(255,255,255,.065)}
 .rr-lu-history-list>p{padding:9px 0;color:#b9aab0;font-size:10px}
 @media(prefers-reduced-motion:reduce){.rr-lu-history-filters{animation:none}}
+
+/* Match every primary Level Up action button to the site's vivid red reference. */
+.rr-lu-rebate button:not(:disabled),
+.rr-lu-levels-toggle,
+.rr-lu-history-toggle,
+.rr-lu-tier-select,
+.rr-lu-history-filters button,
+.rr-lu-level-list article button:not(:disabled){
+  border:1px solid rgba(255,155,172,.62);
+  background:linear-gradient(112deg,#ff526d 0%,#f52b50 52%,#c80d38 100%);
+  color:#fff;
+  box-shadow:0 5px 15px rgba(255,48,77,.2),inset 0 1px rgba(255,255,255,.22);
+}
+.rr-lu-levels-toggle,.rr-lu-history-toggle{border-radius:13px}
+.rr-lu-tier-select{border-radius:10px}
+.rr-lu-history-filters button.active{background:linear-gradient(112deg,#ff526d 0%,#f52b50 52%,#c80d38 100%);color:#fff;border-color:#ff9bac}
+.rr-lu-levels-toggle .rr-lu-chevron,.rr-lu-history-toggle .rr-lu-chevron,.rr-lu-tier-select .rr-lu-chevron{border-color:rgba(255,255,255,.42);color:#fff;background:rgba(80,0,20,.12)}
+.rr-lu-levels-toggle:focus-visible,.rr-lu-history-toggle:focus-visible,.rr-lu-tier-select:focus-visible,.rr-lu-history-filters button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.rr-lu-rebate button:disabled,.rr-lu-level-list article button:disabled{background:linear-gradient(110deg,#49343b,#30232a);border-color:rgba(255,255,255,.17);color:#d4c5ca;opacity:1}
