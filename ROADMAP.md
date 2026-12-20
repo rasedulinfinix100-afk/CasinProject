@@ -1,3 +1,11 @@
+## Reward Page — reference-led primary-red Rewards Hub redesign (2026-12-20)
+- [x] Rebuild the page composition as a Rewards Hub dashboard inspired by the supplied mobile reference: hub title, featured VIP reward panel, secondary Level Up feature, stacked milestone panels and claim-history area.
+- [x] Use the site's primary red identity (#FF304D), deep black background (#080507), burgundy surfaces and white/high-contrast typography; gold is no longer the dominant accent.
+- [x] Keep Daily, Weekly and Monthly data, wager progress, availability, cooldown and claim actions sourced from the existing wager-bonus-api player_summary and claim actions.
+- [x] Keep Level Up & Rebate as the existing navigation link. Do not fabricate daily streak, wheel, mission or points features that have no existing backend support.
+- [x] Change only components/RewardPage.tsx, components/RewardPage.css and this roadmap entry. No API, SQL, database, Edge Function, wallet, bonus calculation or game logic changed.
+- [ ] Verify GitHub Actions static export and inspect the live Android layout at 360px/390px widths; test claim eligibility, cooldown and claim history.
+
 ## Reward Page — mobile readability and text contrast refinement (2026-12-20)
 - [x] Improve text hierarchy, font sizes, weights and contrast across the hero, Level Up link, Daily/Weekly/Monthly cards, wager progress, claim controls, insight and claim history.
 - [x] Make disabled Claim controls and muted labels more legible while retaining their existing state and behavior.
