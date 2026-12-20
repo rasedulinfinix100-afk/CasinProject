@@ -1,3 +1,10 @@
+## Member Center menu reorder (2026-12-20)
+- [x] Reorder Member Center shortcuts to the requested sequence: My Reward, Bet History, Profit And Loss, Deposit Record, Withdrawal Record, Transactions History, My Account, Security Center, Invite Friend, Mission, Internal Message, Suggestion, Download App, Customer Service.
+- [x] Restyle the shortcuts as a compact four-column circular icon grid consistent with the existing Transactions / Bet History shortcut treatment.
+- [x] Link items only to existing routes. Profit And Loss and Download App are shown disabled until their dedicated pages/actions are available; Deposit/Withdrawal Record currently open the existing Transactions page.
+- [x] Existing logout remains below the Member Center actions so its confirmed sign-out/session cleanup behavior is preserved; it is not replaced by a login link.
+- [ ] Verify all links and mobile layout after deployment.
+
 ## Profile settings shortcuts and Display Mode placement (2026-12-20)
 - [x] Move the Display mode control to the bottom of the Profile settings section, after Help & Support and Log out.
 - [x] Restyle Help & Support and Log out as circular icon shortcuts matching the Transactions / Bet History Member Center buttons; hide the secondary detail and chevron text in this compact treatment.
