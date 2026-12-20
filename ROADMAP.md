@@ -1,3 +1,11 @@
+## Reward Page — premium VIP rewards dashboard redesign (2026-12-20)
+- [x] Replace the basic reward heading and plain bonus rows with a luxury editorial hero, custom crown artwork, reward-club identity and refined Level Up / Rebate feature link.
+- [x] Rebuild Daily, Weekly and Monthly bonus cards with distinct period identity, emblem treatment, configured bonus/turnover terms, active state, wager progress, available bonus, cooldown and claim control.
+- [x] Add a reward insight section and upgraded claim history with total claimed and active-turnover summaries.
+- [x] Preserve the existing player_summary and claim API actions, idempotency key generation, eligibility, cooldown, bonus values, wager progress and all financial calculations; UI only.
+- [x] Change only components/RewardPage.tsx, components/RewardPage.css and this roadmap entry. No SQL, database, Supabase API, Edge Function, Wallet API or game logic changed.
+- [ ] Verify GitHub Actions static export build and inspect the deployed Reward page at 320px, 360px, 390px and desktop widths; test all three claim states and claim history in an authenticated session.
+
 ## Wager Bonus turnover history display (2026-12-20)
 - [x] Extend only `components/wallet/TurnoverDetailsPage.tsx` to retrieve Wager Bonus claim history from the existing Project 2 `wager-bonus-api` player_summary action.
 - [x] Add Daily, Weekly and Monthly Wager Bonus claim entries to the existing chronological Turnover History list.
