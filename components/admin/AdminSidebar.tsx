@@ -16,6 +16,7 @@ const items = [
   { label: 'Referral Control', href: root + 'Referral-Control/', icon: 'users' },
   { label: 'Promo Bonus', href: root + 'Promo-Bonus/', icon: 'shield' },
   { label: 'Level Up & Rebate', href: root + 'Reward-management/', icon: 'shield' },
+  { label: 'Wager Bonus', href: root + 'Wager-Bonus-management/', icon: 'shield' },
   { label: 'Game Admin Management', href: root + 'Game-Admin-Management/', icon: 'users' },
   { label: 'Support Management', href: root + 'Support-management/', icon: 'users' },
   { label: 'Aviator Controls', href: root + 'Aviator-Control/', icon: 'shield' },
