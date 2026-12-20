@@ -1,3 +1,8 @@
+## Reward Hub period card color correction (2026-12-20)
+- [x] Apply the site's primary #FF304D red gradient to all Daily, Weekly and Monthly Bonus selector cards, with a brighter selected state and stronger white icon/text contrast.
+- [x] Only components/RewardPage.css and this roadmap entry changed; reward calculations, claim handlers, API, SQL and Edge Functions remain untouched.
+- [ ] Verify the live mobile rendering after GitHub Pages deployment.
+
 ## Level Up page — consistent primary-red button styling (2026-12-20)
 - [x] Apply the reference red gradient based on primary #FF304D to Claim Rebate, Level Rewards, Claim History, tier selectors, history filters and enabled level-claim buttons.
 - [x] Preserve disabled states with clear muted styling and preserve all existing button actions and state behavior.
