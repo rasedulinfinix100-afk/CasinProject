@@ -6742,12 +6742,14 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 ## Wager-Based Bonus — Daily / Weekly / Monthly (2026-12-20)
 
 ### Owner-approved requirements
-- [ ] Add configurable Daily, Weekly and Monthly wager-target bonuses with administrator-defined fixed wager amounts and fixed bonus amounts (not percentage slabs unless separately requested).
+- [ ] Add configurable Daily, Weekly and Monthly wager-target bonuses. Admin configures each target's qualifying wager amount and bonus percentage; bonus amount is calculated from the qualifying wager target (target × percentage / 100).
 - [ ] Each period has an independent claim cooldown: 24 hours for Daily, 7 days for Weekly and 30 days for Monthly, measured from the user's successful claim timestamp.
 - [ ] A user may claim each period only once per active cooldown window.
 - [ ] Eligible targets completed after a claim remain banked for the next eligible claim; do not discard or overwrite completed-but-unclaimed rewards.
 - [ ] Keep Daily, Weekly and Monthly balances, cooldowns and claim histories independent.
-- [ ] Admin can create/edit/enable/disable each target and inspect/search user claim history.
+- [ ] Admin can create/edit/enable/disable each target, set its bonus percentage and its own turnover multiplier, and inspect/search user claim history.
+- [ ] On successful Claim, credit the calculated bonus directly to the user's central Project 1 wallet balance through the new isolated wallet adapter/RPC.
+- [ ] Snapshot the admin-configured turnover multiplier on each claim; required turnover = credited bonus amount × that claim's multiplier. Later admin edits must not alter existing claims.
 - [ ] Protect against duplicate target awards and duplicate wallet credit with database-enforced idempotency.
 
 ### Universal Wager Bridge integration
@@ -6760,13 +6762,17 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 ### Wallet integration gate and protected scope
 - [x] Owner explicitly approved (2026-12-20) a new, separate Project 1 Wager Bonus wallet-credit adapter and new isolated SQL RPC, provided no existing Project 1 function/RPC/table/policy/wallet logic is modified.
 - [ ] Design the new adapter as additive and isolated; accept only authenticated, server-to-server requests with a dedicated secret, strict amount/type validation and claim-ID idempotency.
+- [ ] Reuse the existing `wallet_accounts` balance and append-only `wallet_ledger` with the already-allowed `bonus_credit` entry type; write a new isolated RPC that inserts a uniquely keyed ledger entry and atomically updates balance. Do not change existing wallet table constraints, triggers, policies or RPCs.
 - [ ] Keep the existing Project 1 reward-wallet-credit Edge Function and reward_wallet_credit RPC unchanged.
 - [ ] Keep the existing Project 1 game-wallet-api and all other Edge Functions unchanged.
 - [ ] Existing Project 1 reward-wallet-credit / reward_wallet_credit currently allow only level_bonus and rebate; verify an isolated, additive credit path before enabling real bonus payouts.
 - [ ] Do not edit or replace any existing Project 1 function, RPC, table, policy, wallet logic or financial behavior.
-- [ ] If an additional isolated Project 1 wallet-credit adapter/RPC is required, pause and obtain explicit owner approval before creating it; claims must not be reported as paid while wallet credit is unavailable.
+- [x] Confirmed existing `wallet_ledger` already permits `bonus_credit`, has unique `idempotency_key`, and is append-only; existing `wallet_accounts` has a non-negative balance constraint. No table constraint/trigger change is needed for the additive credit path.
+- [ ] Implement and verify the new isolated adapter/RPC; do not report a claim as paid until the central wallet credit succeeds.
 
 ### Implementation and verification
+- [x] Owner confirmed bonus percentage configuration and independent Admin-configured turnover multiplier for each bonus target/period (2026-12-20).
+- [x] Read-only Project 1 wallet audit confirmed `wallet_accounts` balance columns, `wallet_ledger` append-only trigger, existing `bonus_credit` entry type and unique idempotency key; no wallet policies were returned by `pg_policies` for these tables.
 - [ ] Inspect and document exact period boundaries, wager timestamp semantics, target accumulation, claim concurrency and carry-forward rules before schema design.
 - [ ] Add separate player and admin interfaces without breaking existing Reward / Level Up flows.
 - [ ] Test cooldown boundaries, overlapping targets, carry-forward, concurrent claims, duplicate settlement events, disabled targets, admin history filters and wallet-credit retries.
