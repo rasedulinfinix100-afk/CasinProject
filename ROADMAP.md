@@ -6963,3 +6963,11 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Remove reserved footer padding and keep the GMT+6 reminder in normal report flow.
 - [x] Only `ProfitLossPage.css`, `SiteFooter.tsx` and this roadmap entry changed; no financial/API logic changed.
 - [ ] Verify after GitHub Pages deployment on Android.
+
+
+## Profit & Loss no-data viewport fit (2026-12-20)
+- [x] Vertically center and compact the No data illustration in the available space between date filters and the GMT+6 reminder.
+- [x] Prevent unnecessary page scrolling on the empty-report mobile view while retaining normal scrolling for populated reports.
+- [x] Scale the illustration down on short-height mobile screens.
+- [x] Only ProfitLossPage.css and this roadmap entry changed; no API or financial logic changed.
+- [ ] Verify on live Android viewport after deployment.
