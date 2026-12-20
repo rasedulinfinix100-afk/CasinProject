@@ -1,3 +1,9 @@
+## Reward Page — mobile readability and text contrast refinement (2026-12-20)
+- [x] Improve text hierarchy, font sizes, weights and contrast across the hero, Level Up link, Daily/Weekly/Monthly cards, wager progress, claim controls, insight and claim history.
+- [x] Make disabled Claim controls and muted labels more legible while retaining their existing state and behavior.
+- [x] Limit this refinement to RewardPage.css and this roadmap entry; no component logic, API, calculation, SQL, database, Edge Function or wallet behavior changed.
+- [ ] Verify the deployed page on Android widths and confirm no text wrapping or horizontal overflow.
+
 ## Reward Page — premium VIP rewards dashboard redesign (2026-12-20)
 - [x] Replace the basic reward heading and plain bonus rows with a luxury editorial hero, custom crown artwork, reward-club identity and refined Level Up / Rebate feature link.
 - [x] Rebuild Daily, Weekly and Monthly bonus cards with distinct period identity, emblem treatment, configured bonus/turnover terms, active state, wager progress, available bonus, cooldown and claim control.
