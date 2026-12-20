@@ -34,6 +34,7 @@ export default function RewardPage() {
   const [busy, setBusy] = useState('');
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+  const [selectedPeriod, setSelectedPeriod] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true); setError('');
@@ -56,7 +57,10 @@ export default function RewardPage() {
 
   const claims = data?.claims ?? [];
   const totalClaimed = claims.reduce((sum: number, item: any) => sum + Number(item.amount_bdt ?? 0), 0);
-  const activeClaims = claims.filter((item: any) => item.status === 'credited_turnover_active').length;
+  const totalRemainingTurnover = claims.reduce((sum: number, item: any) => {
+    if (item.status !== 'credited_turnover_active') return sum;
+    return sum + Math.max(0, Number(item.turnover_required_bdt ?? 0) - Number(item.turnover_progress_bdt ?? 0));
+  }, 0);
   const periodsData = periods.map(item => {
     const row = (data?.periods ?? []).find((x: any) => x.period === item.period);
     const config = row?.config;
@@ -64,53 +68,39 @@ export default function RewardPage() {
     const progress = Number(row?.progress_wager_bdt ?? 0);
     return { item, row, config, target, progress, pct: target > 0 ? Math.min(100, progress / target * 100) : 0, available: Number(row?.available_bonus_bdt ?? 0), cooldown: !!row?.cooldown_active, enabled: !!config?.enabled };
   });
-  const readyCount = periodsData.filter(x => x.enabled && x.available > 0 && !x.cooldown).length;
+  const selected = periodsData.find(x => x.item.period === selectedPeriod);
 
   return (
     <main className="rr-reward-page">
       <SiteHeader />
       <div className="rr-reward-content">
-        <div className="rr-hub-title"><span>MEMBER EXCLUSIVE</span><h1>REWARDS <b>HUB</b></h1><p>Your play. Your progress. Your rewards.</p></div>
-
-        <section className="rr-vip-panel">
-          <div className="rr-vip-top"><span className="rr-vip-crown"><Crown/></span><div><small>CASINO REWARDS CLUB</small><strong>VIP REWARD MEMBER</strong></div><span className="rr-vip-tag">EXCLUSIVE</span></div>
-          <div className="rr-vip-copy"><span>YOUR REWARD JOURNEY</span><h2>Every wager brings<br/><em>you closer.</em></h2><p>Unlock Daily, Weekly and Monthly bonuses as your verified wagers reach each milestone.</p></div>
-          <div className="rr-vip-stats"><div><small>REWARD CYCLES</small><strong>03</strong></div><i/><div><small>READY TO CLAIM</small><strong>{String(readyCount).padStart(2,'0')}</strong></div><i/><div><small>ACTIVE TURNOVER</small><strong>{String(activeClaims).padStart(2,'0')}</strong></div></div>
-          <div className="rr-vip-glow" aria-hidden="true"/>
-        </section>
-
-        <Link href="/User/My/LevelUp/" className="rr-level-feature">
-          <span className="rr-level-icon"><Crown/></span><span className="rr-level-copy"><small>MORE WAYS TO EARN</small><strong>Level Up & Rebate</strong><em>Explore your level rewards and rebate benefits</em></span><b>↗</b>
-        </Link>
-
+        <div className="rr-hub-title"><span>MEMBER EXCLUSIVE</span><h1>REWARDS <b>HUB</b></h1></div>
         {error && <p className="rr-wager-feedback is-error" role="alert">{error}</p>}
         {notice && <p className="rr-wager-feedback" role="status">{notice}</p>}
 
-        <section className="rr-hub-section">
-          <div className="rr-hub-section-head"><div><small>YOUR MILESTONES</small><h2>Wager rewards</h2></div><span>01 <i>/</i> 03</span></div>
-          <div className="rr-period-stack">
-            {periodsData.map(({item,row,config,target,progress,pct,available,cooldown,enabled}) => {
-              const canClaim = enabled && available > 0 && !cooldown && !loading && !busy;
-              return <article className={'rr-period-panel rr-period-' + item.tone} key={item.period}>
-                <div className="rr-period-top"><span>{item.number} / MILESTONE</span><span>{item.cadence}</span></div>
-                <div className="rr-period-body">
-                  <div className="rr-period-emblem"><svg viewBox="0 0 24 24" aria-hidden="true"><RewardIcon name={item.icon}/></svg></div>
-                  <div className="rr-period-name"><h3>{item.title}</h3><p>{item.sub}</p><small>{enabled ? 'BONUS ' + config.bonus_percent + '%  ·  ' + config.turnover_multiplier + '× TURNOVER' : 'AWAITING CONFIGURATION'}</small></div>
-                  <span className={'rr-period-status' + (enabled ? ' active' : '')}>{enabled ? 'ACTIVE' : 'INACTIVE'}</span>
-                </div>
-                <div className="rr-period-progress-head"><span>WAGER PROGRESS</span><strong>{pct.toFixed(1)}<small>%</small></strong></div>
-                <div className="rr-period-track"><i style={{width:pct+'%'}}/></div>
-                <div className="rr-period-values"><span>{money(progress)} <small>COMPLETED</small></span><span>{money(target)} <small>TARGET</small></span></div>
-                <div className="rr-period-bottom"><div><small>{cooldown ? 'NEXT CLAIM' : 'AVAILABLE BONUS'}</small><strong>{cooldown ? 'Locked' : money(available)}</strong>{cooldown && <em>{remaining(row?.cooldown_until)}</em>}</div><button type="button" disabled={!canClaim} onClick={()=>void claim(item.period)}>{busy===item.period ? 'Processing…' : cooldown ? 'Claim locked' : available>0 ? 'CLAIM BONUS  ↗' : 'KEEP WAGERING'}</button></div>
-              </article>;
-            })}
-          </div>
+        <section className="rr-reward-selector" aria-label="Choose bonus period">
+          {periodsData.map(({item, enabled}) => (
+            <button type="button" key={item.period} className={'rr-period-choice' + (selectedPeriod === item.period ? ' is-selected' : '')} aria-pressed={selectedPeriod === item.period} onClick={() => setSelectedPeriod(selectedPeriod === item.period ? null : item.period)}>
+              <span className="rr-choice-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><RewardIcon name={item.icon}/></svg></span>
+              <strong>{item.title}</strong>
+              <small>{enabled ? 'AVAILABLE' : 'INACTIVE'}</small>
+            </button>
+          ))}
         </section>
 
-        <section className="rr-history-panel">
-          <div className="rr-hub-section-head"><div><small>YOUR ACTIVITY</small><h2>Claim history</h2></div><span>{claims.length} <i>CLAIMS</i></span></div>
-          <div className="rr-history-metrics"><div><small>TOTAL BONUS CLAIMED</small><strong>{money(totalClaimed)}</strong></div><div><small>ACTIVE TURNOVER</small><strong>{String(activeClaims).padStart(2,'0')}</strong></div></div>
-          <div className="rr-history-list">{claims.length ? claims.map((claim:any)=><article key={claim.id}><span className="rr-history-emblem"><svg viewBox="0 0 24 24"><RewardIcon name={claim.period==='daily'?'gift':claim.period==='weekly'?'calendar':'medal'}/></svg></span><div><b>{claim.period.charAt(0).toUpperCase()+claim.period.slice(1)} Bonus</b><small>{new Date(claim.created_at).toLocaleString('en-GB')}</small><em>{claim.status.replaceAll('_',' ')}</em></div><strong>{money(claim.amount_bdt)}</strong></article>) : <p>{loading ? 'Loading claim history…' : 'Your reward journey starts with your first claim.'}</p>}</div>
+        {selected && (
+          <section className="rr-selected-progress" aria-live="polite">
+            <div className="rr-selected-heading"><div><small>{selected.item.title.toUpperCase()} WAGER TARGET</small><h2>Wager Progress</h2></div><strong>{selected.pct.toFixed(1)}<small>%</small></strong></div>
+            <div className="rr-selected-track"><i style={{width:selected.pct+'%'}}/></div>
+            <div className="rr-selected-values"><span>{money(selected.progress)} <small>COMPLETED</small></span><span>{money(selected.target)} <small>TARGET</small></span></div>
+            <div className="rr-selected-action"><div><small>{selected.cooldown ? 'NEXT CLAIM' : 'AVAILABLE BONUS'}</small><strong>{selected.cooldown ? 'Locked' : money(selected.available)}</strong>{selected.cooldown && <em>{remaining(selected.row?.cooldown_until)}</em>}</div><button type="button" disabled={!selected.enabled || selected.available <= 0 || selected.cooldown || loading || !!busy} onClick={() => void claim(selected.item.period)}>{busy === selected.item.period ? 'Processing…' : selected.cooldown ? 'Claim locked' : selected.available > 0 ? 'CLAIM BONUS' : 'KEEP WAGERING'}</button></div>
+          </section>
+        )}
+
+        <section className="rr-reward-summary" aria-label="Reward totals">
+          <div><small>TOTAL CLAIM AMOUNT</small><strong>{money(totalClaimed)}</strong></div>
+          <span className="rr-summary-divider"/>
+          <div><small>TURNOVER</small><strong>{money(totalRemainingTurnover)}</strong></div>
         </section>
         {loading && <p className="rr-wager-loading">Syncing verified wager progress…</p>}
       </div>
