@@ -6946,3 +6946,12 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [ ] Verify deployed API using an authenticated player session and confirm unauthorized requests are rejected; no synthetic bets or financial writes used.
 - [ ] Connect the existing Profit And Loss member-center route to this API in a separately approved frontend phase.
 - [ ] Add any newly integrated game to the canonical `reward_bet_events` ingestion pipeline before expecting it in this report.
+
+
+## Player Profit & Loss frontend (2026-12-20)
+- [x] Create `/User/My/Profit-And-Loss/` and connect it to the isolated Project 2 `profit-loss-api` using the signed-in Project 1 session token.
+- [x] Match the supplied Personal Report reference: black title bar, white report surface, blue selected date buttons, date-range controls, empty state illustration and GMT+6 reminder strip.
+- [x] Add Today, Yesterday, 7-days and custom inclusive date-range filters; show net P/L, bet, return, bet outcomes, game-wise totals and separate rebate.
+- [x] Enable the existing Member Center Profit And Loss shortcut to open the new route.
+- [x] Limit changes to the new report page/component/styles, the single Member Center shortcut destination and this roadmap entry. No existing Edge Function, SQL, wallet, wager or financial logic changed.
+- [ ] Verify authenticated live API response and visual layout in browser after GitHub Pages deployment.
