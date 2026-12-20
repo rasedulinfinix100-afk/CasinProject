@@ -4,7 +4,6 @@ import {useCallback,useEffect,useState} from 'react';
 import {useRouter} from 'next/navigation';
 import {createClient} from '@supabase/supabase-js';
 import {supabase} from '../../lib/supabase';
-import SiteFooter from '../SiteFooter';
 import './ProfitLossPage.css';
 
 const gamingSupabase=createClient(
@@ -60,6 +59,5 @@ export default function ProfitLossPage(){
    </>}
   </section>
   <footer className="pl-time-note"><span>!</span> Reminder: The data above is based on GMT +6 (Bangladesh Time)</footer>
-  <SiteFooter/>
  </main>;
 }
