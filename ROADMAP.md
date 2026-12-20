@@ -1,3 +1,10 @@
+## Reward Page — live member progress card (2026-12-20)
+- [x] Remove the MEMBER EXCLUSIVE / REWARDS HUB title heading and replace it with a member card inspired by the supplied VIP reference.
+- [x] Display the signed-in user's live full name, Game ID, saved profile avatar, current level/tier, wager progress percentage, total wager and next-level target.
+- [x] Read player level data through the existing reward-engine player_summary API and refresh on a 30-second visible-page cadence plus window focus/visibility return.
+- [x] Preserve existing wager bonus cards, claim flow, APIs and financial logic. Only RewardPage.tsx, RewardPage.css and this roadmap entry changed.
+- [ ] Verify authenticated user data and responsive rendering on the live Android page.
+
 ## Reward Hub summary turnover bar color correction (2026-12-20)
 - [x] Change the Total Claim Amount / Turnover summary bar to a visible primary-red gradient (#FF304D), with white labels and values and a clear white center divider.
 - [x] Only RewardPage.css and this roadmap entry changed; no reward logic or data source changed.
