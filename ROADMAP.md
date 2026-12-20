@@ -6761,14 +6761,15 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 
 ### Wallet integration gate and protected scope
 - [x] Owner explicitly approved (2026-12-20) a new, separate Project 1 Wager Bonus wallet-credit adapter and new isolated SQL RPC, provided no existing Project 1 function/RPC/table/policy/wallet logic is modified.
-- [ ] Design the new adapter as additive and isolated; accept only authenticated, server-to-server requests with a dedicated secret, strict amount/type validation and claim-ID idempotency.
+- [x] Created the new additive Project 1 RPC `wager_bonus_wallet_credit`; it uses the existing `bonus_credit` ledger entry type, a separate `wager-bonus-claim:` idempotency namespace, atomic wallet balance update and service-role-only EXECUTE. Existing Project 1 RPCs, tables, constraints, triggers and Edge Functions were not changed.
+- [ ] Deploy a separate Project 1 Edge Function adapter using a dedicated server-to-server secret; secret provisioning must be completed before live payouts.
 - [ ] Reuse the existing `wallet_accounts` balance and append-only `wallet_ledger` with the already-allowed `bonus_credit` entry type; write a new isolated RPC that inserts a uniquely keyed ledger entry and atomically updates balance. Do not change existing wallet table constraints, triggers, policies or RPCs.
-- [ ] Keep the existing Project 1 reward-wallet-credit Edge Function and reward_wallet_credit RPC unchanged.
+- [x] Keep the existing Project 1 reward-wallet-credit Edge Function and reward_wallet_credit RPC unchanged.
 - [ ] Keep the existing Project 1 game-wallet-api and all other Edge Functions unchanged.
 - [ ] Existing Project 1 reward-wallet-credit / reward_wallet_credit currently allow only level_bonus and rebate; verify an isolated, additive credit path before enabling real bonus payouts.
 - [ ] Do not edit or replace any existing Project 1 function, RPC, table, policy, wallet logic or financial behavior.
 - [x] Confirmed existing `wallet_ledger` already permits `bonus_credit`, has unique `idempotency_key`, and is append-only; existing `wallet_accounts` has a non-negative balance constraint. No table constraint/trigger change is needed for the additive credit path.
-- [ ] Implement and verify the new isolated adapter/RPC; do not report a claim as paid until the central wallet credit succeeds.
+- [ ] Implement and verify the new isolated adapter Edge Function and test RPC idempotency with a controlled test account; do not report a claim as paid until the central wallet credit succeeds.
 
 ### Implementation and verification
 - [x] Owner confirmed bonus percentage configuration and independent Admin-configured turnover multiplier for each bonus target/period (2026-12-20).
