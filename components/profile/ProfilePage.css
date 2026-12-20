@@ -389,3 +389,15 @@ html[data-theme="dark"][data-theme-scope="player"] body .profile-page .profile-i
 .profile-page .profile-member-area>.profile-settings>.settings-group:not(.security-shortcut-grid),.profile-page .profile-member-area>.profile-settings>.password-success,.profile-page .profile-member-area>.profile-settings>.logout-error{grid-column:1/-1!important;width:100%!important;min-width:0!important;box-sizing:border-box!important;margin:0!important}
 .profile-page .profile-member-area .security-shortcut-grid>.settings-row{min-height:104px!important}
 @media(max-width:370px){.profile-page .profile-member-area{column-gap:3px!important;row-gap:12px!important}.profile-page .profile-member-area .security-shortcut-grid>.settings-row{min-height:98px!important}}
+
+
+/* Final Profile header gradient override — match the site's primary red gradient. */
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .profile-topbar{
+  background:linear-gradient(105deg,#FF536D 0%,#F32950 48%,#B90032 100%)!important;
+  border-bottom:1px solid rgba(255,190,200,.62)!important;
+  box-shadow:0 5px 18px rgba(255,48,77,.20)!important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .profile-topbar h1,
+html[data-theme="dark"][data-theme-scope="player"] body .profile-page .profile-back{
+  color:#FFFFFF!important;
+}
