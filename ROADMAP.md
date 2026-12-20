@@ -1,3 +1,10 @@
+## Global header/footer — stronger red footer and slimmer bars (2026-12-20)
+- [x] Reduce fixed header height from 68px to 56px and tighten padding/corner radius.
+- [x] Reduce footer bar minimum height from 72px to 60px, reduce icon sizing and shrink the floating Invite button while retaining its overlap.
+- [x] Apply a high-specificity player-theme override to force the footer primary-red gradient (#FF536D → #F32950 → #B90032), with white navigation labels/icons.
+- [x] Preserve all navigation and header data behavior; only SiteHeader.tsx, SiteFooter.tsx and this roadmap entry changed.
+- [ ] Verify mobile visual result after deployment, including safe-area spacing and floating Invite button.
+
 ## Global player header and footer — primary red gradient (2026-12-20)
 - [x] Change the fixed global player header and bottom navigation backgrounds to a vivid primary-red gradient (#FF536D → #F32950 → #B90032), preserving white brand, notification and navigation icons/text.
 - [x] Preserve header/footer layout, fixed positioning, balance display, invite button and all navigation behavior.
