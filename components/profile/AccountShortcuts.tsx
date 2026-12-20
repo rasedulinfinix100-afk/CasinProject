@@ -26,7 +26,7 @@ export default function AccountShortcuts(){
  const items:{icon:ShortcutIconName;label:string;href?:string;available:boolean}[]=[
   {icon:'reward',label:'My Reward',href:'/User/Reward/',available:true},
   {icon:'history',label:'Bet History',href:'/User/My/BetHistory/',available:true},
-  {icon:'profit',label:'Profit And Loss',available:false},
+  {icon:'profit',label:'Profit And Loss',href:'/User/My/Profit-And-Loss/',available:true},
   {icon:'deposit',label:'Deposit Record',href:'/User/Wallets/Transactions/',available:true},
   {icon:'withdraw',label:'Withdrawal Record',href:'/User/Wallets/Transactions/',available:true},
   {icon:'transactions',label:'Transactions History',href:'/User/Wallets/Transactions/',available:true},
