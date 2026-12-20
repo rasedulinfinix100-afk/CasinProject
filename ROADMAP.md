@@ -1,3 +1,10 @@
+## Profile settings shortcuts and Display Mode placement (2026-12-20)
+- [x] Move the Display mode control to the bottom of the Profile settings section, after Help & Support and Log out.
+- [x] Restyle Help & Support and Log out as circular icon shortcuts matching the Transactions / Bet History Member Center buttons; hide the secondary detail and chevron text in this compact treatment.
+- [x] Preserve support navigation, logout confirmation/session cleanup, and display mode actions.
+- [x] Only SettingsSection.tsx, SettingsSection.css and this roadmap entry changed; no backend or auth logic changed.
+- [ ] Verify the final mobile Profile layout after deployment.
+
 ## Level Up member card — primary red gradient (2026-12-20)
 - [x] Apply the primary red gradient (#FF536D → #F32950 → #B90032) to the top member identity/progress card highlighted in the supplied screenshot.
 - [x] Increase contrast for member name, Game ID, level badge and progress track while preserving avatar, live progress and layout.
