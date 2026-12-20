@@ -6757,12 +6757,16 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [ ] Count only verified, settled wager events and preserve source-bet idempotency.
 - [ ] Future games must register through the existing Universal Wager Bridge push settlement contract; registration alone is not enough unless the game sends valid settlement events.
 - [ ] Do not modify the existing reward-engine-api, reward_process_settlement_batch, existing reward RPCs, or any other existing Edge Function.
-- [ ] Implement this feature in a separate new Project 2 Edge Function and isolated new Project 2 data objects; keep existing reward/level/rebate behavior unchanged.
+- [x] Created isolated Project 2 tables for period configuration, player progress, wager-event allocations, claims, claim turnover allocations and admin audit; RLS is enabled on all six tables and service-role access is isolated.
+- [x] Created service-role-only Project 2 RPCs for canonical wager allocation, atomic claim creation and wallet-credit finalization. The wager allocator uses `reward_bet_events`, only counts verified settled statuses, deduplicates by game/bet/period, carries remaining target progress forward, and processes each credited claim's turnover independently.
+- [x] Deployed a new Project 2 `wager-bonus-api` Edge Function (v1); it authenticates Project 1 users, triggers the existing reward engine's canonical wager sync without modifying it, and provides player summary, claim, admin configuration and claim-history actions.
+- [x] Keep existing reward/level/rebate behavior unchanged.
 
 ### Wallet integration gate and protected scope
 - [x] Owner explicitly approved (2026-12-20) a new, separate Project 1 Wager Bonus wallet-credit adapter and new isolated SQL RPC, provided no existing Project 1 function/RPC/table/policy/wallet logic is modified.
 - [x] Created the new additive Project 1 RPC `wager_bonus_wallet_credit`; it uses the existing `bonus_credit` ledger entry type, a separate `wager-bonus-claim:` idempotency namespace, atomic wallet balance update and service-role-only EXECUTE. Existing Project 1 RPCs, tables, constraints, triggers and Edge Functions were not changed.
-- [ ] Deploy a separate Project 1 Edge Function adapter using a dedicated server-to-server secret; secret provisioning must be completed before live payouts.
+- [x] Deployed separate Project 1 `wager-bonus-wallet-credit` Edge Function adapter (v1); it uses a distinct header/secret contract and calls only the new isolated Project 1 RPC.
+- [ ] Provision the same dedicated `WAGER_BONUS_WALLET_SECRET` in Project 1 and Project 2 Edge Function secrets before real wallet credits can succeed.
 - [ ] Reuse the existing `wallet_accounts` balance and append-only `wallet_ledger` with the already-allowed `bonus_credit` entry type; write a new isolated RPC that inserts a uniquely keyed ledger entry and atomically updates balance. Do not change existing wallet table constraints, triggers, policies or RPCs.
 - [x] Keep the existing Project 1 reward-wallet-credit Edge Function and reward_wallet_credit RPC unchanged.
 - [ ] Keep the existing Project 1 game-wallet-api and all other Edge Functions unchanged.
@@ -6775,6 +6779,10 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Owner confirmed bonus percentage configuration and independent Admin-configured turnover multiplier for each bonus target/period (2026-12-20).
 - [x] Read-only Project 1 wallet audit confirmed `wallet_accounts` balance columns, `wallet_ledger` append-only trigger, existing `bonus_credit` entry type and unique idempotency key; no wallet policies were returned by `pg_policies` for these tables.
 - [ ] Inspect and document exact period boundaries, wager timestamp semantics, target accumulation, claim concurrency and carry-forward rules before schema design.
-- [ ] Add separate player and admin interfaces without breaking existing Reward / Level Up flows.
-- [ ] Test cooldown boundaries, overlapping targets, carry-forward, concurrent claims, duplicate settlement events, disabled targets, admin history filters and wallet-credit retries.
-- [ ] Verify GitHub Actions static export and deployed UI; verify Project 2 function and database behavior without changing existing functions.
+- [x] Added player Daily/Weekly/Monthly progress, bonus preview, cooldown, Claim controls and Wager Bonus claim history to the existing Reward page through the new API.
+- [x] Added a separate Wager Bonus Admin page and navigation entry for target, percentage, per-period turnover multiplier, enable/disable, preview and claim-history search.
+- [ ] Verify deployed UI and signed-in user/admin authorization after GitHub Actions deployment.
+- [x] Verified Project 1 new wallet RPC EXECUTE is granted to `service_role` only (not `anon` or `authenticated`); confirmed existing wallet ledger permits `bonus_credit` and remains append-only.
+- [x] Verified all six new Project 2 Wager Bonus tables have RLS enabled; service-role-only processing RPC handles an empty test user without errors.
+- [ ] Test cooldown boundaries, overlapping targets, carry-forward, concurrent claims, duplicate settlement events, disabled targets, admin history filters and wallet-credit retries with controlled test accounts.
+- [ ] Verify GitHub Actions static export and deployed UI; latest push workflow was queued at review time. Verify Project 2 function and database behavior without changing existing functions.
