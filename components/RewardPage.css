@@ -20,3 +20,13 @@
   box-shadow:0 0 0 2px rgba(255,48,77,.22),0 0 22px rgba(255,48,77,.42),inset 0 0 20px rgba(255,255,255,.08);
 }
 .rr-period-choice:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* Total Claim Amount / Turnover summary bar — solid primary-red treatment. */
+.rr-reward-summary{
+  border:1px solid rgba(255,190,200,.72);
+  background:linear-gradient(110deg,#ff536d 0%,#f32950 52%,#c70d39 100%);
+  box-shadow:0 8px 20px rgba(255,48,77,.22),inset 0 1px rgba(255,255,255,.22);
+}
+.rr-reward-summary small{color:#fff;font-weight:950;text-shadow:0 1px 3px rgba(90,0,20,.28)}
+.rr-reward-summary strong{color:#fff;text-shadow:0 1px 3px rgba(90,0,20,.25)}
+.rr-summary-divider{width:2px;background:rgba(255,255,255,.72);height:46px}
