@@ -1,3 +1,8 @@
+## Reward Hub summary turnover bar color correction (2026-12-20)
+- [x] Change the Total Claim Amount / Turnover summary bar to a visible primary-red gradient (#FF304D), with white labels and values and a clear white center divider.
+- [x] Only RewardPage.css and this roadmap entry changed; no reward logic or data source changed.
+- [ ] Verify after deployment on mobile.
+
 ## Reward Hub period card color correction (2026-12-20)
 - [x] Apply the site's primary #FF304D red gradient to all Daily, Weekly and Monthly Bonus selector cards, with a brighter selected state and stronger white icon/text contrast.
 - [x] Only components/RewardPage.css and this roadmap entry changed; reward calculations, claim handlers, API, SQL and Edge Functions remain untouched.
