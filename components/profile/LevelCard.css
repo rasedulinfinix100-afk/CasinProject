@@ -15,3 +15,11 @@
 .level-heading>span{letter-spacing:1.2px}
 .level-progress-meta strong{color:#FF304D}
 .level-track span{background:linear-gradient(90deg,#C8103D,#FF304D,#FF8296);box-shadow:0 0 10px rgba(255,48,77,.35)}
+
+
+/* Profile compact clickable level progress — the bar is the only visible content. */
+.profile-page .level-card-progress-link{display:block;width:100%;box-sizing:border-box;padding:10px 16px 13px!important;margin:0!important;text-decoration:none!important;cursor:pointer;touch-action:manipulation}
+.profile-page .level-card-progress-link .level-track{height:12px;margin:0!important;background:rgba(20,4,10,.82)!important;border:1px solid rgba(255,170,185,.28)!important;box-shadow:inset 0 2px 5px rgba(0,0,0,.45)!important}
+.profile-page .level-card-progress-link .level-track span{background:linear-gradient(90deg,#B90032 0%,#FF1744 48%,#FF8296 100%)!important;box-shadow:0 0 12px rgba(255,48,77,.48)!important}
+.profile-page .level-card-progress-link:active{filter:brightness(1.12)}
+.profile-page .level-card-progress-link:focus-visible{outline:2px solid #FFD21C!important;outline-offset:-2px!important;border-radius:8px}
