@@ -6738,3 +6738,32 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Preserve all existing navigation, disabled Security state, Change Password dialog, Supabase Auth update and account/session logic.
 - [x] No SQL, database, Wallet API, Edge Function or financial logic changed.
 - [ ] Verify CI build and deployed mobile layout; test Change Password and existing shortcut destinations.
+
+## Wager-Based Bonus — Daily / Weekly / Monthly (2026-12-20)
+
+### Owner-approved requirements
+- [ ] Add configurable Daily, Weekly and Monthly wager-target bonuses with administrator-defined fixed wager amounts and fixed bonus amounts (not percentage slabs unless separately requested).
+- [ ] Each period has an independent claim cooldown: 24 hours for Daily, 7 days for Weekly and 30 days for Monthly, measured from the user's successful claim timestamp.
+- [ ] A user may claim each period only once per active cooldown window.
+- [ ] Eligible targets completed after a claim remain banked for the next eligible claim; do not discard or overwrite completed-but-unclaimed rewards.
+- [ ] Keep Daily, Weekly and Monthly balances, cooldowns and claim histories independent.
+- [ ] Admin can create/edit/enable/disable each target and inspect/search user claim history.
+- [ ] Protect against duplicate target awards and duplicate wallet credit with database-enforced idempotency.
+
+### Universal Wager Bridge integration
+- [ ] Use Project 2 reward_bet_events as the canonical wager source; do not create a second wager ingestion pipeline for this feature.
+- [ ] Count only verified, settled wager events and preserve source-bet idempotency.
+- [ ] Future games must register through the existing Universal Wager Bridge push settlement contract; registration alone is not enough unless the game sends valid settlement events.
+- [ ] Do not modify the existing reward-engine-api, reward_process_settlement_batch, existing reward RPCs, or any other existing Edge Function.
+- [ ] Implement this feature in a separate new Project 2 Edge Function and isolated new Project 2 data objects; keep existing reward/level/rebate behavior unchanged.
+
+### Wallet integration gate and protected scope
+- [ ] Existing Project 1 reward-wallet-credit / reward_wallet_credit currently allow only level_bonus and rebate; verify an isolated, additive credit path before enabling real bonus payouts.
+- [ ] Do not edit or replace any existing Project 1 function, RPC, table, policy, wallet logic or financial behavior.
+- [ ] If an additional isolated Project 1 wallet-credit adapter/RPC is required, pause and obtain explicit owner approval before creating it; claims must not be reported as paid while wallet credit is unavailable.
+
+### Implementation and verification
+- [ ] Inspect and document exact period boundaries, wager timestamp semantics, target accumulation, claim concurrency and carry-forward rules before schema design.
+- [ ] Add separate player and admin interfaces without breaking existing Reward / Level Up flows.
+- [ ] Test cooldown boundaries, overlapping targets, carry-forward, concurrent claims, duplicate settlement events, disabled targets, admin history filters and wallet-credit retries.
+- [ ] Verify GitHub Actions static export and deployed UI; verify Project 2 function and database behavior without changing existing functions.
