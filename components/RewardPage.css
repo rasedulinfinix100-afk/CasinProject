@@ -30,3 +30,16 @@
 .rr-reward-summary small{color:#fff;font-weight:950;text-shadow:0 1px 3px rgba(90,0,20,.28)}
 .rr-reward-summary strong{color:#fff;text-shadow:0 1px 3px rgba(90,0,20,.25)}
 .rr-summary-divider{width:2px;background:rgba(255,255,255,.72);height:46px}
+
+/* Live member card, styled after the supplied VIP progress reference. */
+.rr-reward-member-card{position:relative;overflow:hidden;margin:8px 0 20px;padding:18px 16px 15px;border:1px solid rgba(255,48,77,.62);border-radius:18px;background:linear-gradient(118deg,#2b1018 0%,#190b11 55%,#10080d 100%);box-shadow:0 12px 28px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.08)}
+.rr-reward-member-card:after{content:"";position:absolute;right:-45px;top:-90px;width:190px;height:190px;border:1px solid rgba(255,48,77,.15);border-radius:50%;box-shadow:0 0 0 15px rgba(255,48,77,.025),0 0 0 32px rgba(255,48,77,.018);pointer-events:none}
+.rr-member-top{position:relative;z-index:1;display:flex;align-items:center;gap:12px}
+.rr-member-avatar{width:56px;height:56px;flex:0 0 56px;display:grid;place-items:center;overflow:hidden;border:2px solid #ff536d;border-radius:16px;background:#241019;color:#ff9aaa}
+.rr-member-avatar img{width:100%;height:100%;object-fit:cover}.rr-member-avatar svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.5}
+.rr-member-identity{display:flex;flex:1;min-width:0;flex-direction:column;gap:5px}.rr-member-identity strong{overflow:hidden;color:#fff;font-size:clamp(13px,4vw,18px);font-weight:900;text-overflow:ellipsis;white-space:nowrap}.rr-member-identity span{color:#d9c8cd;font-size:12px;letter-spacing:.3px}
+.rr-member-tier{padding:8px 11px;border:1px solid rgba(255,106,131,.65);border-radius:10px;background:rgba(255,48,77,.13);color:#ff9aaa;font-size:11px;font-weight:900}
+.rr-member-level-line{display:flex;justify-content:space-between;gap:10px;margin-top:20px;color:#f0dfe3;font-size:11px;font-weight:800}.rr-member-level-line i{padding:0 5px;color:#ff8498;font-style:normal}.rr-member-level-line strong{color:#fff;font-size:14px}
+.rr-member-progress{height:10px;margin-top:9px;overflow:hidden;border:1px solid rgba(255,255,255,.18);border-radius:20px;background:#080507}.rr-member-progress i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#a9092c,#ff304d 65%,#ff9aaa);box-shadow:0 0 12px rgba(255,48,77,.45);transition:width .5s ease}
+.rr-member-progress-foot{display:flex;justify-content:space-between;gap:8px;margin-top:8px;color:#d9c8cd;font-size:10px;font-weight:700}.rr-member-progress-foot span:last-child{text-align:right}
+@media(max-width:360px){.rr-reward-member-card{padding:15px 12px}.rr-member-avatar{width:49px;height:49px;flex-basis:49px}.rr-member-identity strong{font-size:12px}.rr-member-tier{padding:7px 8px;font-size:10px}.rr-member-progress-foot{font-size:9px}}
