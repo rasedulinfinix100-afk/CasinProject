@@ -1,3 +1,11 @@
+## Wager Bonus turnover history display (2026-12-20)
+- [x] Extend only `components/wallet/TurnoverDetailsPage.tsx` to retrieve Wager Bonus claim history from the existing Project 2 `wager-bonus-api` player_summary action.
+- [x] Add Daily, Weekly and Monthly Wager Bonus claim entries to the existing chronological Turnover History list.
+- [x] Each Wager Bonus history entry displays bonus amount, total required turnover, completed turnover, remaining turnover, completion percentage/progress bar, claim date, status and the snapshotted turnover multiplier.
+- [x] Include Wager Bonus turnover values in the combined turnover summary and active count.
+- [x] Keep all existing API/SQL/Edge Functions unchanged for this display-only change; no new database tables or RPCs.
+- [ ] Verify in a logged-in browser session that all three periods render correctly and the displayed progress matches the claim records after wager settlement.
+
 ## Wager Bonus withdrawal turnover gate (2026-12-20)
 - [x] Preserve the existing Wager Bonus rule: every eligible settled wager contributes its full stake to Wager Bonus progress and Wager Bonus turnover, regardless of Win/Loss/Cash Out outcome. Existing Deposit and Promo turnover net-loss calculations remain unchanged.
 - [x] Add isolated Project 1 table `withdrawal_wager_bonus_locks` and service-role-only sync RPC `withdrawal_sync_wager_bonus_turnover_lock`.
