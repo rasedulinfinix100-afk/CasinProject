@@ -1,3 +1,9 @@
+## Global player header and footer — primary red gradient (2026-12-20)
+- [x] Change the fixed global player header and bottom navigation backgrounds to a vivid primary-red gradient (#FF536D → #F32950 → #B90032), preserving white brand, notification and navigation icons/text.
+- [x] Preserve header/footer layout, fixed positioning, balance display, invite button and all navigation behavior.
+- [x] Only components/SiteHeader.tsx, components/SiteFooter.tsx and this roadmap entry changed; no API or business logic changed.
+- [ ] Verify the header/footer on live mobile and desktop after deployment.
+
 ## Reward Page — live member progress card (2026-12-20)
 - [x] Remove the MEMBER EXCLUSIVE / REWARDS HUB title heading and replace it with a member card inspired by the supplied VIP reference.
 - [x] Display the signed-in user's live full name, Game ID, saved profile avatar, current level/tier, wager progress percentage, total wager and next-level target.
