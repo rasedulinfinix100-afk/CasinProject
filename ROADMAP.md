@@ -1,3 +1,9 @@
+## Level Up member card — primary red gradient (2026-12-20)
+- [x] Apply the primary red gradient (#FF536D → #F32950 → #B90032) to the top member identity/progress card highlighted in the supplied screenshot.
+- [x] Increase contrast for member name, Game ID, level badge and progress track while preserving avatar, live progress and layout.
+- [x] Only components/LevelUpPage.css and this roadmap entry changed; no data or reward logic changed.
+- [ ] Verify the card on the live mobile Level Up page after deployment.
+
 ## Profile page layout and red-gradient refresh (2026-12-20)
 - [x] Reorder the profile identity section so the Level Up progress bar sits directly below the Joined date and above Deposit/Withdrawal actions.
 - [x] Replace the LevelCard's visible tier labels, percentage, target and helper copy with only the live wager-progress bar; keep its existing reward-engine player_summary data source.
