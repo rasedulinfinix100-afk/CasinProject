@@ -63,13 +63,13 @@ export default function SiteFooter() {
         </Link>
       ))}
       <style jsx global>{`
-        body.has-global-player-footer { padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
+        body.has-global-player-footer { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
         .rr-home-footer {
           position: fixed !important; z-index: 9999; left: 0; right: 0; top: auto !important; bottom: 0 !important;
-          width: 100%; box-sizing: border-box; min-height: 72px;
-          padding: 7px 7px calc(7px + env(safe-area-inset-bottom));
+          width: 100%; box-sizing: border-box; min-height: 60px;
+          padding: 5px 7px calc(5px + env(safe-area-inset-bottom));
           display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 2px;
-          border: 1px solid rgba(255,35,70,.72); border-bottom: 0; border-radius: 23px 23px 0 0;
+          border: 1px solid rgba(255,35,70,.72); border-bottom: 0; border-radius: 17px 17px 0 0;
           background: linear-gradient(112deg,#FF536D 0%,#F32950 48%,#B90032 100%);
           box-shadow: 0 -5px 22px rgba(255,0,42,.28), inset 0 1px 0 rgba(255,255,255,.2);
           backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
@@ -80,7 +80,7 @@ export default function SiteFooter() {
         }
         .rr-home-footer-invite {
           position: relative; z-index: 2; justify-self: center; align-self: start;
-          width: 69px; height: 69px; margin-top: -31px; border-radius: 50%;
+          width: 58px; height: 58px; margin-top: -23px; border-radius: 50%;
           gap: 1px; color: #650b26; font-size: 13px; font-weight: 800;
           background: linear-gradient(160deg,#ffe879 0%,#ffc83f 55%,#ff9e20 100%);
           border: 3px solid rgba(255,225,112,.95);
@@ -88,17 +88,17 @@ export default function SiteFooter() {
           text-shadow: none;
         }
         .rr-home-footer-invite svg {
-          width: 28px; height: 28px; stroke: #8e1234; stroke-width: 2.7;
+          width: 24px; height: 24px; stroke: #8e1234; stroke-width: 2.7;
         }
         .rr-home-footer-invite:active { transform: scale(.96); }
         .rr-home-footer-invite[aria-disabled=true] { cursor: default; }
         .rr-home-footer .rr-home-footer-item:not(.rr-home-footer-invite) svg {
-          display: block !important; width: 28px !important; height: 28px !important;
+          display: block !important; width: 24px !important; height: 24px !important;
           color: #fff !important; stroke: #fff !important; fill: none !important;
           opacity: 1 !important; visibility: visible !important;
         }
         .rr-home-footer-item svg {
-          width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.9;
+          width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9;
           stroke-linecap: round; stroke-linejoin: round;
         }
         .rr-home-footer-item.active {
@@ -112,9 +112,27 @@ export default function SiteFooter() {
         @media (max-width:390px) {
           .rr-home-footer-item { font-size:11px; }
           .rr-home-footer-item svg { width:25px; height:25px; }
-          .rr-home-footer-invite { width:65px; height:65px; margin-top:-29px; font-size:11px; }
-          .rr-home-footer-invite svg { width:26px; height:26px; }
-          .rr-home-footer .rr-home-footer-item:not(.rr-home-footer-invite) svg { width:25px !important; height:25px !important; }
+          .rr-home-footer-invite { width:55px; height:55px; margin-top:-21px; font-size:10px; }
+          .rr-home-footer-invite svg { width:22px; height:22px; }
+          .rr-home-footer .rr-home-footer-item:not(.rr-home-footer-invite) svg { width:22px !important; height:22px !important; }
+        }
+
+        /* High-specificity player theme override: keep footer visibly red. */
+        html[data-theme-scope="player"] body .rr-home-footer {
+          background: linear-gradient(112deg,#FF536D 0%,#F32950 48%,#B90032 100%) !important;
+          background-color:#F32950 !important;
+          border-color:rgba(255,190,200,.72) !important;
+          box-shadow:0 -5px 20px rgba(255,0,42,.25),inset 0 1px 0 rgba(255,255,255,.2) !important;
+        }
+        html[data-theme-scope="player"] body .rr-home-footer .rr-home-footer-item:not(.rr-home-footer-invite) {
+          color:#fff !important;
+        }
+        html[data-theme-scope="player"] body .rr-home-footer .rr-home-footer-item.active {
+          background:rgba(120,0,30,.18) !important;
+        }
+        @media(max-width:390px) {
+          .rr-home-footer { min-height:58px; }
+          .rr-home-footer-item { gap:2px; }
         }
       `}</style>
     </nav>,
