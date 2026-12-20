@@ -102,9 +102,9 @@ export default function SiteHeader() {
           display: flex; align-items: center; justify-content: space-between;
           border: 1px solid rgba(255,35,70,.72) !important; border-top: 0 !important;
           border-radius: 0 0 23px 23px;
-          background: linear-gradient(180deg,rgba(22,7,13,.98),rgba(7,5,9,.99)) !important;
+          background: linear-gradient(112deg,#FF536D 0%,#F32950 48%,#B90032 100%) !important;
           color: #fff !important;
-          box-shadow: 0 5px 22px rgba(255,0,42,.2), inset 0 -1px 0 rgba(255,255,255,.05);
+          box-shadow: 0 5px 22px rgba(255,0,42,.28), inset 0 -1px 0 rgba(255,255,255,.2);
           backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
         }
         .site-header .brand,.site-header .brand > span:last-child { color:#fff !important; }
