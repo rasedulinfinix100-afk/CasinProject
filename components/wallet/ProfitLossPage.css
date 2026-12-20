@@ -40,3 +40,21 @@
 .pl-time-note{position:fixed;z-index:5;left:0;right:0;bottom:calc(60px + env(safe-area-inset-bottom));min-height:47px;box-sizing:border-box;padding:8px 12px;display:flex;align-items:center;gap:10px;background:#fff0f0;border-top:2px solid #ed626b;color:#c93e46;font-size:12px}
 .pl-time-note span{width:25px;height:25px;flex:0 0 25px;border-radius:50%;background:#f47b20;color:#fff;font-weight:800;font-size:17px;display:inline-flex;align-items:center;justify-content:center}
 @media(min-width:700px){.pl-report-content{padding-top:28px}.pl-time-note{left:50%;right:auto;transform:translateX(-50%);width:min(100%,680px)}}
+
+
+/* Profit & Loss page visual correction — isolate this page from global theme styles. */
+.profit-loss-page{padding-bottom:calc(12px + env(safe-area-inset-bottom))!important;background:#fff!important;color:#26343b!important}
+.profit-loss-page .pl-report-content{min-height:0!important;padding:20px 14px 34px!important}
+.profit-loss-page .pl-net-card{color:#fff!important}
+.profit-loss-page .pl-net-card span,.profit-loss-page .pl-net-card strong,.profit-loss-page .pl-net-card small{color:#fff!important;opacity:1!important}
+.profit-loss-page .pl-metrics article{background:#fff!important;border-color:#dce6e9!important}
+.profit-loss-page .pl-metrics article span{display:block!important;color:#718087!important;font-size:14px!important;opacity:1!important}
+.profit-loss-page .pl-metrics article b{display:block!important;color:#26343b!important;font-size:20px!important;font-weight:750!important;line-height:1.35!important;opacity:1!important}
+.profit-loss-page .pl-counts div{background:#eff9fb!important}
+.profit-loss-page .pl-counts b{display:block!important;color:#168fbe!important;font-size:19px!important;font-weight:750!important;opacity:1!important}
+.profit-loss-page .pl-counts span{color:#657b85!important;opacity:1!important}
+.profit-loss-page .pl-game-section h2,.profit-loss-page .pl-game-row b{color:#293c46!important}
+.profit-loss-page .pl-game-row small,.profit-loss-page .pl-game-sub{color:#71828a!important}
+.profit-loss-page .pl-rebate-note{color:#53707d!important}
+.profit-loss-page .pl-time-note{position:static!important;margin:0!important;width:100%!important;transform:none!important}
+@media(min-width:700px){.profit-loss-page .pl-time-note{width:min(100%,680px)!important;margin:0 auto!important}}
