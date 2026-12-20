@@ -94,14 +94,14 @@ export default function SiteHeader() {
         ) : <span className="header-loading" aria-hidden="true"/>}
       </div>
       <style jsx global>{`
-        body.has-fixed-player-header { padding-top: calc(68px + env(safe-area-inset-top)); }
+        body.has-fixed-player-header { padding-top: calc(56px + env(safe-area-inset-top)); }
         .site-header {
           position: fixed !important; z-index: 10000; top: 0 !important; left: 0; right: 0;
-          width: 100%; min-height: calc(68px + env(safe-area-inset-top));
-          box-sizing: border-box; padding: calc(9px + env(safe-area-inset-top)) 14px 9px;
+          width: 100%; min-height: calc(56px + env(safe-area-inset-top));
+          box-sizing: border-box; padding: calc(5px + env(safe-area-inset-top)) 12px 5px;
           display: flex; align-items: center; justify-content: space-between;
           border: 1px solid rgba(255,35,70,.72) !important; border-top: 0 !important;
-          border-radius: 0 0 23px 23px;
+          border-radius: 0 0 17px 17px;
           background: linear-gradient(112deg,#FF536D 0%,#F32950 48%,#B90032 100%) !important;
           color: #fff !important;
           box-shadow: 0 5px 22px rgba(255,0,42,.28), inset 0 -1px 0 rgba(255,255,255,.2);
@@ -146,7 +146,7 @@ export default function SiteHeader() {
           .site-header { gap:8px; padding-left:11px; padding-right:11px; }
           .site-header .header-left { gap:8px; }
           .site-header .brand { font-size:14px; letter-spacing:1px; }
-          .site-header .brand-mark { width:28px; height:28px; }
+          .site-header .brand-mark { width:26px; height:26px; }
           .site-header .header-balance strong { font-size:14px; }
         }
       `}</style>
