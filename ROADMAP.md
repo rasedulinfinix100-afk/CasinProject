@@ -1,3 +1,9 @@
+## Home/Profile fixed navigation size consistency (2026-12-20)
+- [x] Identified homepage-only `body.rr-main-compact` overrides that made the footer 62px tall with 25px icons, compared with the shared/profile 60px bar and 24px icons.
+- [x] Align Home Page header top padding/height, footer min-height, padding, icon dimensions and body bottom inset with the Profile Page shared navigation dimensions (56px header, 60px footer, 68px footer body inset; narrow-screen icons 22px).
+- [x] Only components/GlobalAviatorHomePage.css and this roadmap entry changed; no navigation actions or page content logic changed.
+- [ ] Verify Home and Profile side-by-side on Android after deployment.
+
 ## Global header/footer — stronger red footer and slimmer bars (2026-12-20)
 - [x] Reduce fixed header height from 68px to 56px and tighten padding/corner radius.
 - [x] Reduce footer bar minimum height from 72px to 60px, reduce icon sizing and shrink the floating Invite button while retaining its overlap.
