@@ -70,8 +70,8 @@ export default function SiteFooter() {
           padding: 7px 7px calc(7px + env(safe-area-inset-bottom));
           display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 2px;
           border: 1px solid rgba(255,35,70,.72); border-bottom: 0; border-radius: 23px 23px 0 0;
-          background: linear-gradient(180deg,rgba(22,7,13,.98),rgba(7,5,9,.99));
-          box-shadow: 0 -5px 22px rgba(255,0,42,.2), inset 0 1px 0 rgba(255,255,255,.05);
+          background: linear-gradient(112deg,#FF536D 0%,#F32950 48%,#B90032 100%);
+          box-shadow: 0 -5px 22px rgba(255,0,42,.28), inset 0 1px 0 rgba(255,255,255,.2);
           backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
         }
         .rr-home-footer-item {
