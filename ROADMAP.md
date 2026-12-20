@@ -6955,3 +6955,11 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Enable the existing Member Center Profit And Loss shortcut to open the new route.
 - [x] Limit changes to the new report page/component/styles, the single Member Center shortcut destination and this roadmap entry. No existing Edge Function, SQL, wallet, wager or financial logic changed.
 - [ ] Verify authenticated live API response and visual layout in browser after GitHub Pages deployment.
+
+
+## Profit & Loss report CSS and footer correction (2026-12-20)
+- [x] Correct report metric text contrast so Total Bet, Total Return and bet outcome counts remain visible against white/light-blue cards.
+- [x] Remove the global fixed player footer from `/User/My/Profit-And-Loss/` only; all other routes retain their existing footer.
+- [x] Remove reserved footer padding and keep the GMT+6 reminder in normal report flow.
+- [x] Only `ProfitLossPage.css`, `SiteFooter.tsx` and this roadmap entry changed; no financial/API logic changed.
+- [ ] Verify after GitHub Pages deployment on Android.
