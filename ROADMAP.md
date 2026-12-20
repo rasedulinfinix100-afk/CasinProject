@@ -1,6 +1,6 @@
 # CasinProject — Master Roadmap
 
-Last reviewed: 2026-12-18 (Homepage quick-action button height refinement)
+Last reviewed: 2026-12-20 (Wager-Based Bonus secret provisioning and deployment verification checkpoint)
 
 ## Homepage quick actions — slimmer button height (2026-12-18)
 - [x] Reduce the four quick-action buttons' vertical height and padding while retaining their primary red gradient, white SVG icons, labels, horizontal alignment and destinations.
@@ -6787,3 +6787,19 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Verified all six new Project 2 Wager Bonus tables have RLS enabled; service-role-only processing RPC handles an empty test user without errors.
 - [ ] Test cooldown boundaries, overlapping targets, carry-forward, concurrent claims, duplicate settlement events, disabled targets, admin history filters and wallet-credit retries with controlled test accounts.
 - [ ] Verify GitHub Actions static export and deployed UI; latest push workflow was queued at review time. Verify Project 2 function and database behavior without changing existing functions.
+
+## Wager-Based Bonus — verification checkpoint (2026-12-20)
+
+- [x] Owner reports that the same dedicated `WAGER_BONUS_WALLET_SECRET` has now been configured in both Project 1 and Project 2 Edge Function secrets (owner confirmation received 2026-12-20). Secret value is not stored in this repository and must never be disclosed.
+- [x] Verified both Supabase projects are `ACTIVE_HEALTHY`.
+- [x] Verified Project 1 `wager-bonus-wallet-credit` Edge Function is ACTIVE (version 2).
+- [x] Verified Project 2 `wager-bonus-api` Edge Function is ACTIVE (version 3); existing `reward-engine-api` remains ACTIVE and was not redeployed as part of this feature checkpoint.
+- [x] Verified GitHub Actions `Deploy Casino to GitHub Pages` for commit `c2dff542de999ad7805c20b1844474df2531e6af` completed with conclusion `success` (run #3274).
+- [x] Read-only database check found 355 rows in canonical Project 2 `reward_bet_events`; no Wager Bonus config, player-state or claim rows existed at checkpoint time.
+- [ ] Admin must configure and enable Daily, Weekly and Monthly targets, percentages and turnover multipliers before players can qualify.
+- [ ] Perform authenticated player-summary test and verify canonical wager progress is allocated correctly from settled events.
+- [ ] Perform controlled claim-to-wallet test: verify Project 1 balance and exactly one `bonus_credit` ledger row, retry/idempotency behavior, and successful claim finalization. Do not use an uncontrolled real-money test.
+- [ ] Verify cooldown, turnover progress/completion, carry-forward, duplicate events, concurrent claims, disabled-period behavior and Admin history/search with controlled test accounts.
+- [ ] Verify deployed Player Reward page and Wager Bonus Admin page in an authenticated browser session on mobile and desktop.
+- [ ] Do not mark Wager-Based Bonus Production-ready until all live end-to-end checks above pass. Existing Project 1 Wallet APIs/RPCs and existing Project 2 reward engine/RPCs remain protected and unchanged.
+
