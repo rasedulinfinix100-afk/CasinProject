@@ -6934,3 +6934,15 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [ ] Verify deployed Player Reward page and Wager Bonus Admin page in an authenticated browser session on mobile and desktop.
 - [ ] Do not mark Wager-Based Bonus Production-ready until all live end-to-end checks above pass. Existing Project 1 Wallet APIs/RPCs and existing Project 2 reward engine/RPCs remain protected and unchanged.
 
+
+
+## Player Profit & Loss API (2026-12-20)
+- [x] Add a separate Project 2 `profit-loss-api` Edge Function; existing Edge Functions and financial logic are not modified.
+- [x] Authenticate the bearer token against Project 1 Auth; derive the player ID only from the verified identity and scope every read to that player.
+- [x] Read only canonical settled `reward_bet_events`; no database schema, SQL/RPC, wallet, wager, rebate or settlement writes.
+- [x] Return all-time, Bangladesh-local daily/weekly/monthly, optional inclusive custom date range, game-wise totals, total bets, wins/losses/break-even and net player P/L (return minus bet).
+- [x] Display rebate as a separate amount; exclude bonus and refund from wager-only P/L.
+- [x] Bound paginated reads to 50,000 rows and fail explicitly rather than silently returning a partial report.
+- [ ] Verify deployed API using an authenticated player session and confirm unauthorized requests are rejected; no synthetic bets or financial writes used.
+- [ ] Connect the existing Profit And Loss member-center route to this API in a separately approved frontend phase.
+- [ ] Add any newly integrated game to the canonical `reward_bet_events` ingestion pipeline before expecting it in this report.
