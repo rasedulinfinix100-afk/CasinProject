@@ -1,3 +1,8 @@
+## Profile settings order adjustment (2026-12-20)
+- [x] Move the Language setting below the Member Center support/logout shortcuts and immediately above Display mode.
+- [x] Preserve language picker behavior, display mode controls, support navigation and logout confirmation.
+- [x] Only components/profile/SettingsSection.tsx and this roadmap entry changed.
+
 ## Member Center menu reorder (2026-12-20)
 - [x] Reorder Member Center shortcuts to the requested sequence: My Reward, Bet History, Profit And Loss, Deposit Record, Withdrawal Record, Transactions History, My Account, Security Center, Invite Friend, Mission, Internal Message, Suggestion, Download App, Customer Service.
 - [x] Restyle the shortcuts as a compact four-column circular icon grid consistent with the existing Transactions / Bet History shortcut treatment.
