@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { supabase } from '../../lib/supabase';
 import { useAccountState } from '../../lib/useAccountState';
 import { useLanguage } from '../LanguageProvider';
-import { rewardEngineRequest } from '../../lib/aviatorAdmin';
+import { loadPlayerTierForUser } from '../../lib/playerRewardSummaryCache';
 import './PlayerCard.css';
 import { PROFILE_AVATARS, getProfileAvatarStorageKey, getProfileAvatarUrl } from '../../lib/profileAvatars';
 
@@ -36,26 +36,13 @@ export default function PlayerCard() {
     let active = true;
     setCurrentTier(null);
     if (!account.userId) return () => { active = false; };
-    void (async () => {
-      const result = await rewardEngineRequest({ action: 'player_summary' });
-      if (!active || result.error || !result.data) return;
-      const summary = result.data as { current_level?: number|string; levels?: Array<{level_number:number;level_name:string}> };
-      const row = (summary.levels ?? []).find((level) => Number(level.level_number) === Number(summary.current_level));
-      const tier = String(row?.level_name ?? '').trim().toLowerCase();
-      const assets: Record<string,{name:string;image:string}> = {
-        bronze:{name:'Bronze',image:'/images/level-badges/bronze.png'},
-        silver:{name:'Silver',image:'/images/level-badges/silver.png'},
-        gold:{name:'Gold',image:'/images/level-badges/gold.png'},
-        platinum:{name:'Platinum',image:'/images/level-badges/platinum.png'},
-        diamond:{name:'Diamond',image:'/images/level-badges/diamond.png'},
-        obsidian:{name:'Obsidian',image:'/images/level-badges/obsidian.png'},
-        obal:{name:'Obal',image:'/images/level-badges/obal.png'},
-        opal:{name:'Obal',image:'/images/level-badges/obal.png'},
-        plutonium:{name:'Plutonium',image:'/images/level-badges/plutonium.png'}
-      };
-      const found = assets[tier];
-      if (found) setCurrentTier(found);
-    })();
+
+    void loadPlayerTierForUser(account.userId).then((tier) => {
+      if (active) setCurrentTier(tier);
+    }).catch(() => {
+      // The cache helper records the attempt so this session does not spam retries.
+    });
+
     return () => { active = false; };
   }, [account.userId]);
 
