@@ -9,6 +9,7 @@ import { invalidateRewardSummaries, loadRewardLevelSummary, loadRewardWagerSumma
 import { useAccountState } from '../lib/useAccountState';
 import { PROFILE_AVATARS, getProfileAvatarStorageKey, getProfileAvatarUrl } from '../lib/profileAvatars';
 import './RewardPage.css';
+import {useLanguage} from './LanguageProvider';
 
 const periods = [
   { period: 'daily', title: 'Daily Bonus', sub: '24-hour reward cycle', icon: 'gift', tone: 'daily', cadence: 'EVERY 24 HOURS', number: '01' },
@@ -33,6 +34,7 @@ function Crown() {
 }
 
 export default function RewardPage() {
+  const {t}=useLanguage();
   const account = useAccountState();
   const [levelData, setLevelData] = useState<any>(null);
   const [profileAvatar, setProfileAvatar] = useState<string | null>(null);
@@ -112,7 +114,7 @@ export default function RewardPage() {
     <main className="rr-reward-page">
       <SiteHeader />
       <div className="rr-reward-content">
-        <section className="rr-reward-member-card" aria-label="Live member level">
+        <section className="rr-reward-member-card" aria-label={t("Live member level")}>
           <div className="rr-member-top">
             <div className="rr-member-avatar">{profileAvatar ? <img src={getProfileAvatarUrl(profileAvatar)} alt="" /> : <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>}</div>
             <div className="rr-member-identity"><strong>{account.fullName || 'Player'}</strong><span>{account.gameId || '—'}</span></div>
@@ -137,7 +139,7 @@ export default function RewardPage() {
 
         {selected && (
           <section className="rr-selected-progress" aria-live="polite">
-            <div className="rr-selected-heading"><div><small>{selected.item.title.toUpperCase()} WAGER TARGET</small><h2>Wager Progress</h2></div><strong>{selected.pct.toFixed(1)}<small>%</small></strong></div>
+            <div className="rr-selected-heading"><div><small>{selected.item.title.toUpperCase()} WAGER TARGET</small><h2>{t("Wager Progress")}</h2></div><strong>{selected.pct.toFixed(1)}<small>%</small></strong></div>
             <div className="rr-selected-track"><i style={{width:selected.pct+'%'}}/></div>
             <div className="rr-selected-values"><span>{money(selected.progress)} <small>COMPLETED</small></span><span>{money(selected.target)} <small>TARGET</small></span></div>
             <div className="rr-selected-action"><div><small>{selected.cooldown ? 'NEXT CLAIM' : 'AVAILABLE BONUS'}</small><strong>{selected.cooldown ? 'Locked' : money(selected.available)}</strong>{selected.cooldown && <em>{remaining(selected.row?.cooldown_until)}</em>}</div><button type="button" disabled={!selected.enabled || selected.available <= 0 || selected.cooldown || loading || !!busy} onClick={() => void claim(selected.item.period)}>{busy === selected.item.period ? 'Processing…' : selected.cooldown ? 'Claim locked' : selected.available > 0 ? 'CLAIM BONUS' : 'KEEP WAGERING'}</button></div>
@@ -149,7 +151,7 @@ export default function RewardPage() {
           <span className="rr-summary-divider"/>
           <div><small>TURNOVER</small><strong>{money(totalRemainingTurnover)}</strong></div>
         </section>
-        {(loading || levelLoading) && <p className="rr-wager-loading">Syncing verified wager progress…</p>}
+        {(loading || levelLoading) && <p className="rr-wager-loading">{t("Syncing verified wager progress…")}</p>}
       </div>
     </main>
     <SiteFooter />
