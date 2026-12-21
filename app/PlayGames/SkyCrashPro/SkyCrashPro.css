@@ -105,3 +105,39 @@
 .slot-card__auto-mult input{width:42px;padding:3px;border:1px solid var(--border-subtle,rgba(255,255,255,.1));border-radius:6px;background:#0c101d;color:var(--text-main,#f4f7ff);font-size:11px}
 .slot-card__status{font-size:9px;color:var(--dim,#8b96ad);text-align:right;min-height:11px}
 @media(max-width:390px){.sky-deck.slot-card{padding:9px;gap:9px}.slot-card__top{grid-template-columns:minmax(0,1fr) 124px;gap:7px}.slot-card__stepper{padding:0 8px}.slot-card__input{font-size:19px}.slot-card__action-btn{font-size:12px}.slot-card__presets{gap:4px}.slot-card__preset-btn{font-size:11px;padding:7px 0}.slot-card__auto-row{font-size:10px}}
+
+
+/* Exact compact phone-frame sizing and typography spec (mapped to SkyCrash DOM classes). */
+.sky-app{width:100%;max-width:430px;min-height:100vh;padding:10px 12px 14px;gap:10px;display:flex;flex-direction:column}
+.sky-header{padding:4px 2px}
+.sky-header-left{gap:14px}
+.sky-balance{gap:8px;padding:6px 12px;border-radius:10px;font-size:15px}
+.sky-menu-button,.sky-balance button{font-size:20px;padding:4px}
+.sky-brand b{font-size:22px}
+.sky-round-strip{gap:6px;padding-bottom:2px}
+.sky-recent-list{gap:6px}
+.sky-recent-list button{padding:6px 11px;border-radius:999px;font-size:12px}
+.sky-stage{height:270px;border-radius:18px}
+.sky-hud-x{font-size:42px;letter-spacing:-1px}
+.sky-deck.slot-card{border-radius:18px;padding:12px;gap:10px}
+.slot-card__top{grid-template-columns:minmax(0,1fr) 132px;gap:10px}
+.slot-card__stepper{height:56px;border-radius:14px;padding:0 12px}
+.slot-card__step-btn{width:34px;height:34px;border-radius:10px;font-size:20px}
+.slot-card__input{font-size:22px}
+.slot-card__action-btn{height:56px;border-radius:14px;font-size:14px}
+.slot-card__presets{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.slot-card__preset-btn{border-radius:9px;padding:7px 0;font-size:12px}
+.slot-card__auto-row{padding:2px 4px 0;font-size:13px}
+.slot-card__auto-toggle{gap:8px}
+.slot-card__radio-dot{width:14px;height:14px;border-radius:50%}
+.sky-foot-bar{border-radius:16px;padding:5px;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.sky-foot-bar button{border-radius:12px;padding:11px 0;font-size:14px}
+.sky-foot-bar span{font-size:12px;margin-left:4px}
+@media(max-width:390px){
+ .sky-app{padding:10px 12px 14px}
+ .sky-stage{height:270px}
+ .sky-brand b{font-size:22px}
+ .slot-card__top{grid-template-columns:minmax(0,1fr) 132px;gap:10px}
+ .slot-card__input{font-size:22px}
+ .slot-card__action-btn{font-size:14px}
+}
