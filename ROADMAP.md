@@ -6990,3 +6990,9 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Give each date filter enough width for its selected check icon and label; selected 7-days no longer overlays Yesterday.
 - [x] Force readable text paint and explicit contrast for Total Bet/Return values, count figures, game rows and rebate in mobile browsers.
 - [x] CSS-only changes scoped to the Profit & Loss report.
+
+
+## Member Center shortcut cleanup (2026-12-21)
+- [x] Remove Mission, Internal Message, Suggestion and Security Center shortcuts from the player Member Center.
+- [x] Suppress the legacy CSS pseudo-heading so the real "Member Center" heading appears only once.
+- [x] No destination APIs, account/security behavior, database or financial logic changed.
