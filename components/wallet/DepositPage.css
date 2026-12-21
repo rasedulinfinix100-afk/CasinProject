@@ -401,7 +401,7 @@
 .deposit-preparing-screen{min-height:calc(100dvh - 50px);display:grid;place-items:center;padding:24px}
 .deposit-orbit-loader{width:132px;height:132px;overflow:visible;perspective:420px}
 .deposit-orbit-plane{transform-box:view-box;transform-origin:60px 60px;fill:none}
-.deposit-orbit-stroke{fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:178 64;filter:drop-shadow(0 0 1.4px rgba(255,255,255,.34))}
+.deposit-orbit-stroke{fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:178 64;filter:drop-shadow(0 0 1.4px rgba(0,0,0,.34))}
 .deposit-orbit-stroke-a{stroke:url(#deposit-orbit-fade-a)}
 .deposit-orbit-stroke-b{stroke:url(#deposit-orbit-fade-b);stroke-width:1.65}
 .deposit-orbit-plane-a{animation:deposit-orbit-a 1.7s linear infinite}
