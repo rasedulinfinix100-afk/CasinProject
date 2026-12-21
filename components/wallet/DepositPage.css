@@ -2420,3 +2420,122 @@ html[data-theme="dark"][data-theme-scope="player"] body main.deposit-page.page-e
   box-shadow:none !important;
   -webkit-tap-highlight-color:transparent !important;
 }
+
+
+/* Match Deposit payment-method cards to the Withdrawal page dimensions and layout. */
+html[data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid,
+html[data-theme="dark"][data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid {
+  display:grid !important;
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  gap:6px !important;
+  padding:5px !important;
+  margin:0 0 14px !important;
+}
+html[data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card,
+html[data-theme="dark"][data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card {
+  min-width:0 !important;
+  min-height:68px !important;
+  height:auto !important;
+  padding:5px 3px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:5px !important;
+  border:1px solid rgba(255,36,83,.48) !important;
+  border-radius:10px !important;
+  background:linear-gradient(145deg,#241019 0%,#160B11 100%) !important;
+  color:#FFF4F5 !important;
+  font:600 10px 'Manrope',sans-serif !important;
+  text-align:center !important;
+  box-shadow:inset 0 1px 0 rgba(255,100,125,.05) !important;
+}
+html[data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card.selected,
+html[data-theme="dark"][data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card.selected {
+  border:1.5px solid #FF2453 !important;
+  background:linear-gradient(145deg,#3A0009 0%,#8B001C 52%,#3B001C 100%) !important;
+  color:#FFFFFF !important;
+  box-shadow:0 0 0 1px rgba(255,36,83,.28),0 0 14px rgba(255,0,45,.2) !important;
+}
+html[data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card .deposit-method-mark,
+html[data-theme="dark"][data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card .deposit-method-mark {
+  width:100% !important;
+  height:26px !important;
+  min-height:26px !important;
+  display:grid !important;
+  place-items:center !important;
+  overflow:hidden !important;
+  border-radius:6px !important;
+  background:#10090E !important;
+}
+html[data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card .deposit-method-mark img,
+html[data-theme="dark"][data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card .deposit-method-mark img {
+  display:block !important;
+  width:auto !important;
+  height:auto !important;
+  max-width:90% !important;
+  max-height:22px !important;
+  object-fit:contain !important;
+  object-position:center !important;
+  border:0 !important;
+  border-radius:0 !important;
+  padding:0 !important;
+  background:transparent !important;
+}
+html[data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card .deposit-method-name,
+html[data-theme="dark"][data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card .deposit-method-name {
+  color:#FFF4F5 !important;
+  -webkit-text-fill-color:#FFF4F5 !important;
+  font-size:10px !important;
+  font-weight:600 !important;
+  white-space:nowrap !important;
+}
+html[data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card.selected .deposit-method-name,
+html[data-theme="dark"][data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card.selected .deposit-method-name {
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card .deposit-method-check,
+html[data-theme="dark"][data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card .deposit-method-check {
+  top:3px !important;
+  right:3px !important;
+  width:15px !important;
+  height:15px !important;
+  font-size:9px !important;
+}
+@media(min-width:560px) {
+  html[data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card,
+  html[data-theme="dark"][data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card {
+    min-height:82px !important;
+  }
+}
+@media(max-width:390px) {
+  html[data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid,
+  html[data-theme="dark"][data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid {
+    gap:5px !important;
+    padding:5px !important;
+  }
+  html[data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card,
+  html[data-theme="dark"][data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card {
+    min-height:64px !important;
+  }
+  html[data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card .deposit-method-mark,
+  html[data-theme="dark"][data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card .deposit-method-mark {
+    height:24px !important;
+    min-height:24px !important;
+  }
+  html[data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card .deposit-method-name,
+  html[data-theme="dark"][data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card .deposit-method-name {
+    font-size:9px !important;
+  }
+}
+@media(max-width:320px) {
+  html[data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid,
+  html[data-theme="dark"][data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  }
+  html[data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card,
+  html[data-theme="dark"][data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card {
+    min-height:68px !important;
+  }
+}
