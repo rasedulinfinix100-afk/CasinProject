@@ -2362,3 +2362,9 @@ html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-verified
   color:#111111 !important;
   -webkit-text-fill-color:#111111 !important;
 }
+
+
+/* Deposit success animation checkmark: render the tick in black. */
+html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-verified-screen .deposit-success-check path {
+  stroke:#111111 !important;
+}
