@@ -339,7 +339,12 @@ const bn:Record<string,string>={
 "Overview":"সারসংক্ষেপ",
 "Settings":"সেটিংস",
 "Help":"সাহায্য",
-"Support":"সাপোর্ট"
+"Support":"সাপোর্ট",
+"Invite sections":"আমন্ত্রণ বিভাগ",
+"Signup":"নিবন্ধন",
+"No account yet?":"এখনো অ্যাকাউন্ট নেই?",
+"Already have an account?":"ইতিমধ্যে অ্যাকাউন্ট আছে?",
+"Login now":"এখনই লগইন করুন"
 };
 
 const textOriginals=new WeakMap<Text,string>();
