@@ -7,7 +7,6 @@ type PlayerPage = { id: string; label: string; path: string };
 type DesignDraft = { pageId: string; css: string; updatedAt: string; version: number };
 const PLAYER_PAGES: PlayerPage[] = [
   { id: 'home', label: 'Home', path: '/' },
-  { id: 'promotion', label: 'Promotion', path: '/Promotion/' },
   { id: 'profile', label: 'Profile', path: '/User/Account/Profiles/' },
   { id: 'deposit', label: 'Deposit', path: '/User/Wallets/Deposit/' },
   { id: 'withdrawal', label: 'Withdrawal', path: '/User/Wallets/Withdrawal/' },
