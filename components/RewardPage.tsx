@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import SiteHeader from './SiteHeader';
 import Link from 'next/link';
-import { wagerBonusRequest, rewardEngineRequest } from '../lib/aviatorAdmin';
+import { wagerBonusRequest } from '../lib/aviatorAdmin';
+import { invalidateRewardSummaries, loadRewardLevelSummary, loadRewardWagerSummary } from '../lib/rewardPageSummaryCache';
 import { useAccountState } from '../lib/useAccountState';
 import { PROFILE_AVATARS, getProfileAvatarStorageKey, getProfileAvatarUrl } from '../lib/profileAvatars';
 import './RewardPage.css';
@@ -36,24 +37,38 @@ export default function RewardPage() {
   const [profileAvatar, setProfileAvatar] = useState<string | null>(null);
   const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
+  const [levelLoading, setLevelLoading] = useState(true);
   const [busy, setBusy] = useState('');
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [selectedPeriod, setSelectedPeriod] = useState<string | null>(null);
 
-  const load = useCallback(async () => {
+  const load = useCallback(async (force = false) => {
+    if (!account.userId) return;
     setLoading(true); setError('');
-    const result = await wagerBonusRequest({ action: 'player_summary' });
+    if (force) invalidateRewardSummaries(account.userId);
+    const result = await loadRewardWagerSummary(account.userId);
     if (result.error) setError(result.error.message);
     else setData(result.data);
     setLoading(false);
-  }, []);
-  useEffect(() => { void load(); }, [load]);
+  }, [account.userId]);
 
-  const loadLevelData = useCallback(async () => {
-    const result = await rewardEngineRequest({ action: 'player_summary' });
+  const loadLevelData = useCallback(async (force = false) => {
+    if (!account.userId) return;
+    setLevelLoading(true);
+    if (force) invalidateRewardSummaries(account.userId);
+    const result = await loadRewardLevelSummary(account.userId);
     if (!result.error) setLevelData(result.data);
-  }, []);
+    else setError((current) => current || result.error!.message);
+    setLevelLoading(false);
+  }, [account.userId]);
+
+  useEffect(() => {
+    if (account.loading) return;
+    if (!account.userId) { setLoading(false); setLevelLoading(false); setData(null); setLevelData(null); return; }
+    void load();
+    void loadLevelData();
+  }, [account.loading, account.userId, load, loadLevelData]);
   useEffect(() => {
     if (!account.userId) { setProfileAvatar(null); return; }
     try {
@@ -62,19 +77,15 @@ export default function RewardPage() {
     } catch { setProfileAvatar(null); }
   }, [account.userId]);
   useEffect(() => {
-    void loadLevelData();
-    const refresh = () => { if (document.visibilityState === 'visible') void loadLevelData(); };
-    const timer = window.setInterval(refresh, 30000);
-    window.addEventListener('focus', refresh);
-    document.addEventListener('visibilitychange', refresh);
-    return () => { window.clearInterval(timer); window.removeEventListener('focus', refresh); document.removeEventListener('visibilitychange', refresh); };
-  }, [loadLevelData]);
+    document.body.classList.add('rr-reward-performance-mode');
+    return () => document.body.classList.remove('rr-reward-performance-mode');
+  }, []);
 
   const claim = async (period: string) => {
     setBusy(period); setError(''); setNotice('');
     const result = await wagerBonusRequest({ action: 'claim', period, idempotency_key: crypto.randomUUID() });
     if (result.error) setError(result.data?.wallet_pending ? 'Claim is saved, but wallet credit is pending. Please try again shortly.' : result.error.message);
-    else if (result.data?.wallet_credited) { setNotice('Bonus successfully added to your wallet balance.'); await load(); }
+    else if (result.data?.wallet_credited) { setNotice('Bonus successfully added to your wallet balance.'); await load(true); await loadLevelData(true); }
     else if (result.data?.wallet_pending) setError('Claim is saved, but wallet credit is pending. Your bonus has not been marked as paid.');
     else { setNotice('Claim status updated.'); await load(); }
     setBusy('');
@@ -136,7 +147,7 @@ export default function RewardPage() {
           <span className="rr-summary-divider"/>
           <div><small>TURNOVER</small><strong>{money(totalRemainingTurnover)}</strong></div>
         </section>
-        {loading && <p className="rr-wager-loading">Syncing verified wager progress…</p>}
+        {(loading || levelLoading) && <p className="rr-wager-loading">Syncing verified wager progress…</p>}
       </div>
     </main>
   );
