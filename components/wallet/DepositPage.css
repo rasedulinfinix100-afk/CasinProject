@@ -798,7 +798,7 @@ html[data-theme-scope="player"] .deposit-page{
  background:radial-gradient(ellipse at 50% 0%,rgba(117,8,28,.2),transparent 42%),#080609 !important;
  color:#FFF4F5 !important;
 }
-html[data-theme-scope="player"] .deposit-page :is(.deposit-topbar,.deposit-panel,.deposit-instructions,.deposit-history,.deposit-bonus-modal,.deposit-method-grid){
+html[data-theme-scope="player"] .deposit-page :is(.deposit-panel,.deposit-instructions,.deposit-history,.deposit-bonus-modal,.deposit-method-grid){
  background:linear-gradient(145deg,#1B1017,#100B10 72%) !important;
  border-color:rgba(255,55,86,.38) !important;
  color:#FFF4F5 !important;
@@ -914,4 +914,19 @@ html[data-theme-scope="player"] body .deposit-page .deposit-method-card.selected
   outline-color:transparent !important;
   box-shadow:0 0 0 1px rgba(255,36,83,.28),0 0 14px rgba(255,0,45,.2) !important;
   -webkit-tap-highlight-color:transparent !important;
+}
+
+
+/* Header bar: final explicit red gradient after legacy grouped theme rules. */
+html[data-theme-scope="player"] body .deposit-page > .deposit-topbar {
+  background:linear-gradient(180deg,#FF1744 0%,#C90036 55%,#79001F 100%) !important;
+  background-color:#C90036 !important;
+  border:0 !important;
+  border-bottom:1px solid rgba(255,35,70,.85) !important;
+  color:#FFFFFF !important;
+  box-shadow:0 4px 18px rgba(255,0,45,.2) !important;
+}
+html[data-theme-scope="player"] body .deposit-page > .deposit-topbar h1 {
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
 }
