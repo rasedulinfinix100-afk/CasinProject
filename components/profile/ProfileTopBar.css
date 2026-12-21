@@ -4,3 +4,6 @@ html[data-theme="dark"][data-theme-scope="player"] .profile-topbar{background:rg
 html[data-theme="dark"][data-theme-scope="player"] .profile-topbar h1{color:#F5F7FC}
 html[data-theme="dark"][data-theme-scope="player"] .profile-back{color:#F5F7FC}
 html[data-theme="dark"][data-theme-scope="player"] .profile-back:focus-visible{outline:2px solid #64748B;outline-offset:2px;border-radius:8px}
+
+/* Keep the sticky profile header lightweight during mobile scrolling. */
+.profile-page .profile-topbar{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
