@@ -7014,3 +7014,10 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Reuse Supabase Auth password update and local sign-out behavior; E-wallet and Transaction Password are visual placeholders only and perform no backend action.
 - [x] No SQL, migrations, existing Supabase Functions, wallet APIs, financial logic, or Project 2 resources changed.
 - [ ] Verify GitHub Actions build, live route, profile modal save/locked states, password update, logout, and responsive layout on Android and desktop.
+
+
+## Security Center — compact mobile viewport and text contrast fix (2026-12-21)
+- [x] Reduce the Security Center page scale, score-card height, row heights, icon sizes, typography, modal spacing and profile-field padding for a more zoomed-out mobile presentation.
+- [x] Force dark, readable text for security descriptions, modal headings, profile field labels and values, and form inputs; preserve status colors and existing page palette.
+- [x] CSS-only refinement; no component behavior, Supabase queries, SQL, Auth functions, wallet APIs or financial logic changed.
+- [ ] Verify the updated layout on Android after GitHub Pages deployment, including the full Personal Information modal scroll.
