@@ -1652,3 +1652,97 @@ html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-referenc
     min-height:58px !important;
   }
 }
+
+
+/* Deposit method cards and balance symbol matched to Withdrawal primary red styling. */
+/* Match the compact method-card geometry used by WithdrawalPage. */
+html[data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card,
+html[data-theme="dark"][data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card {
+  min-height:68px !important;
+  padding:5px 3px !important;
+  gap:5px !important;
+  border-radius:10px !important;
+  font:600 10px 'Manrope',sans-serif !important;
+  box-shadow:none !important;
+  -webkit-tap-highlight-color:transparent !important;
+}
+html[data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card:not(.selected),
+html[data-theme="dark"][data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card:not(.selected) {
+  background:linear-gradient(145deg,#241019 0%,#160B11 100%) !important;
+  background-color:#160B11 !important;
+  border:1px solid rgba(255,36,83,.48) !important;
+  color:#FFF4F5 !important;
+  -webkit-text-fill-color:#FFF4F5 !important;
+  box-shadow:inset 0 1px 0 rgba(255,100,125,.05) !important;
+}
+html[data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card.selected,
+html[data-theme="dark"][data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card.selected,
+html[data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card.selected:is(:hover,:active,:focus,:focus-visible),
+html[data-theme="dark"][data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card.selected:is(:hover,:active,:focus,:focus-visible) {
+  background:linear-gradient(145deg,#3A0009 0%,#8B001C 52%,#3B001C 100%) !important;
+  background-color:#8B001C !important;
+  border:1.5px solid #FF2453 !important;
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+  outline:0 !important;
+  outline-color:transparent !important;
+  box-shadow:0 0 0 1px rgba(255,36,83,.28),0 0 14px rgba(255,0,45,.2) !important;
+}
+html[data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card .deposit-method-mark,
+html[data-theme="dark"][data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card .deposit-method-mark {
+  height:26px !important;
+  min-height:26px !important;
+  border-radius:6px !important;
+  background:#10090E !important;
+}
+html[data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card .deposit-method-mark img,
+html[data-theme="dark"][data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card .deposit-method-mark img {
+  max-width:90% !important;
+  max-height:22px !important;
+}
+html[data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card .deposit-method-name,
+html[data-theme="dark"][data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card .deposit-method-name {
+  color:#FFF4F5 !important;
+  -webkit-text-fill-color:#FFF4F5 !important;
+  font-size:10px !important;
+  font-weight:600 !important;
+}
+html[data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card.selected .deposit-method-name,
+html[data-theme="dark"][data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card.selected .deposit-method-name {
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card .deposit-method-check,
+html[data-theme="dark"][data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card .deposit-method-check {
+  background:#FF1744 !important;
+  color:#FFFFFF !important;
+  border:1px solid rgba(255,255,255,.4) !important;
+  box-shadow:0 1px 5px rgba(255,0,45,.35) !important;
+}
+/* Replace the BDT symbol's gold/legacy tint with the same red gradient. */
+html[data-theme-scope="player"] body main.deposit-page.page-enter .deposit-currency .currency-symbol,
+html[data-theme="dark"][data-theme-scope="player"] body main.deposit-page.page-enter .deposit-currency .currency-symbol {
+  background:linear-gradient(145deg,#FF536D 0%,#F32950 48%,#B90032 100%) !important;
+  background-color:#F32950 !important;
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+  border:1px solid rgba(255,190,200,.55) !important;
+  box-shadow:0 0 10px rgba(255,23,68,.22) !important;
+}
+/* Use exactly the Withdrawal header gradient, including dark theme. */
+html[data-theme-scope="player"] body main.deposit-page.page-enter > header.deposit-topbar,
+html[data-theme="dark"][data-theme-scope="player"] body main.deposit-page.page-enter > header.deposit-topbar {
+  background:linear-gradient(105deg,#FF536D 0%,#F32950 48%,#B90032 100%) !important;
+  background-color:#F32950 !important;
+  border:0 !important;
+  border-bottom:1px solid rgba(255,190,200,.62) !important;
+  color:#FFFFFF !important;
+  box-shadow:0 4px 18px rgba(255,0,45,.2) !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+}
+html[data-theme-scope="player"] body main.deposit-page.page-enter > header.deposit-topbar > h1,
+html[data-theme="dark"][data-theme-scope="player"] body main.deposit-page.page-enter > header.deposit-topbar > h1 {
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+}
