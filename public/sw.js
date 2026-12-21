@@ -7,12 +7,27 @@ const HOME_URL = '/';
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    await Promise.all([HOME_URL, OFFLINE_URL].map(async (url) => {
-      try {
-        const response = await fetch(url, { cache: 'reload' });
-        if (response.ok) await cache.put(url, response);
-      } catch (_) {}
-    }));
+    try {
+      const response = await fetch(HOME_URL, { cache: 'reload' });
+      if (response.ok) {
+        const html = await response.clone().text();
+        await cache.put(HOME_URL, response);
+        // Pre-cache local CSS, JavaScript, fonts and images referenced by Home.
+        const paths = [...html.matchAll(/(?:src|href)=["']([^"']+)["']/gi)]
+          .map((match) => match[1])
+          .filter((path) => path.startsWith('/') && !path.startsWith('//'));
+        await Promise.all([...new Set(paths)].map(async (path) => {
+          try {
+            const asset = await fetch(path, { cache: 'reload' });
+            if (asset.ok) await cache.put(path, asset);
+          } catch (_) {}
+        }));
+      }
+    } catch (_) {}
+    try {
+      const offline = await fetch(OFFLINE_URL, { cache: 'reload' });
+      if (offline.ok) await cache.put(OFFLINE_URL, offline);
+    } catch (_) {}
     await self.skipWaiting();
   })());
 });
@@ -53,7 +68,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Keep same-origin static files available offline and refresh them when online.
   if (url.pathname.startsWith('/_next/static/') || /\.(?:css|js|png|jpe?g|webp|svg|ico|woff2?)$/i.test(url.pathname)) {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
