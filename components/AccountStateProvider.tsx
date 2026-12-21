@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { supabase } from '../lib/supabase';
 import { clearPlayerRewardSummaryCache } from '../lib/playerRewardSummaryCache';
+import { clearRewardPageSummaryCache } from '../lib/rewardPageSummaryCache';
 import { clearAviatorGameCache } from '../lib/aviatorGameSessionCache';
 
 export type AccountState = {
@@ -52,6 +53,7 @@ function writeAccountCache(account: AccountState) {
 function clearAccountCache() {
   try { sessionStorage.removeItem(ACCOUNT_CACHE_KEY); } catch {}
   clearPlayerRewardSummaryCache();
+  clearRewardPageSummaryCache();
 }
 
 export function AccountStateProvider({ children }: { children: ReactNode }) {
