@@ -830,3 +830,70 @@ html[data-theme-scope="player"] .deposit-page .deposit-submit:disabled{
 html[data-theme-scope="player"] .deposit-page :is(h1,h2,h3,label,strong,b,.deposit-currency,.currency-symbol){color:#FFF4F5 !important;}
 html[data-theme-scope="player"] .deposit-page :is(p,small,.deposit-amount-help,.deposit-guidelines,.deposit-protection,.deposit-extra-field small){color:#C6B8BE !important;}
 html[data-theme-scope="player"] .deposit-page :is(input,button,a):focus-visible{outline:2px solid #F4C75E !important;outline-offset:2px !important;}
+
+
+/* Deposit red interaction states — verified selectors.
+   Overrides the legacy Midnight Royale and global Player blue declarations.
+   CSS only: no component handlers, API calls, functions, triggers or financial rules changed. */
+html[data-theme="dark"][data-theme-scope="player"] body .deposit-page .deposit-method-card.selected,
+html[data-theme="dark"][data-theme-scope="player"] body .deposit-page .deposit-method-card.selected:hover,
+html[data-theme="dark"][data-theme-scope="player"] body .deposit-page .deposit-method-card.selected:active,
+html[data-theme="dark"][data-theme-scope="player"] body .deposit-page .deposit-method-card.selected:focus,
+html[data-theme="dark"][data-theme-scope="player"] body .deposit-page .deposit-method-card.selected:focus-visible {
+  background:linear-gradient(145deg,#3A0009 0%,#8B001C 52%,#3B001C 100%) !important;
+  border:1.5px solid #FF2453 !important;
+  color:#FFFFFF !important;
+  outline:0 !important;
+  outline-color:transparent !important;
+  box-shadow:0 0 0 1px rgba(255,36,83,.28),0 0 14px rgba(255,0,45,.2) !important;
+  -webkit-tap-highlight-color:transparent !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .deposit-page .deposit-method-check {
+  background:#FF1744 !important;
+  background-color:#FF1744 !important;
+  border:1px solid rgba(255,255,255,.4) !important;
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+  box-shadow:0 1px 5px rgba(255,0,45,.35) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .deposit-page .deposit-submit,
+html[data-theme="dark"][data-theme-scope="player"] body .deposit-page .deposit-submit:hover,
+html[data-theme="dark"][data-theme-scope="player"] body .deposit-page .deposit-submit:active,
+html[data-theme="dark"][data-theme-scope="player"] body .deposit-page .deposit-submit:focus,
+html[data-theme="dark"][data-theme-scope="player"] body .deposit-page .deposit-submit:focus-visible {
+  background:linear-gradient(180deg,#FF1744 0%,#B90032 100%) !important;
+  background-color:#FF1744 !important;
+  border:1px solid rgba(255,35,70,.85) !important;
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+  outline:0 !important;
+  outline-color:transparent !important;
+  box-shadow:0 4px 14px rgba(255,0,45,.24) !important;
+  -webkit-tap-highlight-color:transparent !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .deposit-page .deposit-submit:disabled,
+html[data-theme="dark"][data-theme-scope="player"] body .deposit-page .deposit-submit:disabled:hover,
+html[data-theme="dark"][data-theme-scope="player"] body .deposit-page .deposit-submit:disabled:active {
+  background:#24131A !important;
+  background-color:#24131A !important;
+  border-color:rgba(255,35,70,.3) !important;
+  color:#BCB1B5 !important;
+  -webkit-text-fill-color:#BCB1B5 !important;
+  box-shadow:none !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .deposit-page .deposit-presets button.active,
+html[data-theme="dark"][data-theme-scope="player"] body .deposit-page .deposit-presets button[aria-pressed="true"],
+html[data-theme="dark"][data-theme-scope="player"] body .deposit-page .deposit-presets button.active:hover,
+html[data-theme="dark"][data-theme-scope="player"] body .deposit-page .deposit-presets button.active:active,
+html[data-theme="dark"][data-theme-scope="player"] body .deposit-page .deposit-presets button.active:focus {
+  background:linear-gradient(145deg,#3A0009 0%,#8B001C 52%,#3B001C 100%) !important;
+  border:1.5px solid #FF2453 !important;
+  color:#FFFFFF !important;
+  outline:0 !important;
+  box-shadow:0 0 10px rgba(255,0,45,.18) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .deposit-page .deposit-presets .preset-bonus {
+  background:#FF1744 !important;
+  color:#FFFFFF !important;
+  border-color:rgba(255,255,255,.3) !important;
+}
