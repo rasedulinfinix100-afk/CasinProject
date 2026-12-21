@@ -1,3 +1,9 @@
+## Deposit payment-method logo sizing aligned with Withdrawal (2026-12-21)
+- [x] Match Deposit method logo container geometry to Withdrawal: full card-content width, 26px base height, 31px on wider screens, 24px on screens up to 390px, and 7px rounded corners.
+- [x] Match logo image fit behavior with full container sizing and `object-fit: contain`; preserve the existing white logo surface.
+- [x] CSS-only change in `components/wallet/DepositPage.css`; DepositMethodCard component, method selection, payment method data, deposit API, validation, submission and financial logic unchanged.
+- [ ] Verify Deposit method logos on Android after GitHub Pages deployment at narrow and standard mobile widths.
+
 ## Profile Member Center — remove marked shortcuts (2026-12-21)
 - [x] Remove the marked My Account and Download App shortcuts from the Member Center grid.
 - [x] Remove the separate Security and Change Password shortcut buttons from the Profile settings grid.
