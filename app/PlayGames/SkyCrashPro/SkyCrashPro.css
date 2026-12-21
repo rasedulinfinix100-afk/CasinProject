@@ -16,3 +16,9 @@
 .sky-jet.parked{transform:translate(-52px,-26px) rotate(-3deg);opacity:.9}.sky-jet.in-flight{transform:translate(-28px,-26px) rotate(-12deg)}
 .sky-recent-list button{animation:skyChipIn .25s ease-out}@keyframes skyChipIn{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:translateX(0)}}@keyframes skyStarDrift{from{background-position:0 0,0 0,0 0,0 0,0 0}to{background-position:-180px 120px,140px -130px,-120px 170px,160px 110px,-90px -120px}}
 .sky-app:before{z-index:0}.sky-app>*:not(.sky-drawer):not(.sky-scrim):not(.sky-full-modal):not(.sky-modal-backdrop){position:relative;z-index:1}
+
+/* Shared requestAnimationFrame clock keeps aircraft and flight trail in lockstep. */
+.sky-jet{will-change:left,top;transform:translate(-28px,-26px) rotate(-12deg)}
+.sky-jet.parked{transform:translate(-52px,-26px) rotate(-3deg)}
+.sky-stage-fx{will-change:contents}
+@media(prefers-reduced-motion:reduce){.sky-jet{will-change:auto}}
