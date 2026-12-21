@@ -268,3 +268,34 @@
  .invite-link-copy span{font-size:9px !important}
  .invite-record-row strong{font-size:10px !important}
 }
+
+
+/* Primary site red gradient for Invite overview stat tiles and commission balance. */
+.referral-page.invite-page .invite-stat-grid>div{
+ background:linear-gradient(115deg,#FF1744 0%,#C90035 52%,#72001F 100%) !important;
+ border:1px solid rgba(255,210,28,.48) !important;
+ color:#FFFFFF !important;
+ box-shadow:0 4px 13px rgba(255,0,45,.2),inset 0 1px rgba(255,255,255,.12) !important;
+}
+.referral-page.invite-page .invite-stat-grid small,
+.referral-page.invite-page .invite-stat-grid b{color:#FFFFFF !important}
+.referral-page.invite-page .invite-panel:has(.invite-panel-title){
+ background:linear-gradient(115deg,#FF1744 0%,#C90035 52%,#72001F 100%) !important;
+ border:1px solid rgba(255,210,28,.55) !important;
+ box-shadow:0 5px 17px rgba(255,0,45,.23),inset 0 1px rgba(255,255,255,.12) !important;
+}
+.referral-page.invite-page .invite-panel:has(.invite-panel-title) .invite-panel-title h2,
+.referral-page.invite-page .invite-panel:has(.invite-panel-title) .invite-panel-title strong,
+.referral-page.invite-page .invite-panel:has(.invite-panel-title)>p,
+.referral-page.invite-page .invite-panel:has(.invite-panel-title)>small{color:#FFFFFF !important}
+.referral-page.invite-page .invite-panel:has(.invite-panel-title) .invite-transfer input{
+ background:rgba(8,5,7,.88) !important;
+ color:#FFFFFF !important;
+ border:1px solid rgba(255,210,28,.55) !important;
+}
+.referral-page.invite-page .invite-panel:has(.invite-panel-title) .invite-transfer button{
+ background:linear-gradient(180deg,#FFD21C,#FF8B00) !important;
+ border:1px solid #FFE46B !important;
+ color:#190B00 !important;
+ box-shadow:0 3px 10px rgba(0,0,0,.22) !important;
+}
