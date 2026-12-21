@@ -54,3 +54,23 @@
 @keyframes skyCrashPop{0%{opacity:0;scale:.25}25%{opacity:1;scale:1.2}100%{opacity:.85;scale:1}}
 @keyframes skySpark{0%{opacity:0;scale:.3}35%{opacity:1;scale:1.5}100%{opacity:0;scale:.2;translate:0 -14px}}
 @media(prefers-reduced-motion:reduce){.sky-stage.is-running .sky-jet.high-speed,.sky-high-wave,.sky-crash-burst,.sky-crash-burst i{animation:none}}
+
+
+/* AEROFLIGHT multiplier tiers: shared thresholds for live HUD and history pills */
+.sky-recent-list button,.sky-hud-x{transition:color .22s ease,background-image .22s ease,border-color .22s ease,box-shadow .22s ease,filter .22s ease}
+.sky-recent-list button.tier-low{background:rgba(248,113,113,.17);color:#F87171;border-color:rgba(239,68,68,.58)}
+.sky-recent-list button.tier-base{background:rgba(96,165,250,.17);color:#60A5FA;border-color:rgba(89,210,254,.58)}
+.sky-recent-list button.tier-purple{background:rgba(192,132,252,.17);color:#C084FC;border-color:rgba(139,92,246,.62)}
+.sky-recent-list button.tier-gold{background:rgba(251,191,36,.18);color:#FBBF24;border-color:rgba(245,158,11,.68);box-shadow:0 0 10px rgba(245,158,11,.12)}
+.sky-stage .sky-hud-x.tier-low{background-image:linear-gradient(180deg,#FCA5A5 0%,#EF4444 100%);filter:drop-shadow(0 0 22px rgba(239,68,68,.35))}
+.sky-stage .sky-hud-x.tier-base{background-image:linear-gradient(180deg,#DBEAFE 0%,#60A5FA 55%,#59D2FE 100%);filter:drop-shadow(0 0 24px rgba(89,210,254,.38))}
+.sky-stage .sky-hud-x.tier-purple{background-image:linear-gradient(180deg,#E9D5FF 0%,#C084FC 55%,#8B5CF6 100%);filter:drop-shadow(0 0 26px rgba(139,92,246,.42))}
+.sky-stage .sky-hud-x.tier-gold{background-image:linear-gradient(180deg,#FEF3C7 0%,#FBBF24 55%,#F59E0B 100%);filter:drop-shadow(0 0 28px rgba(245,158,11,.5))}
+.sky-stage.is-crashed .sky-hud-x.crashed{background-image:none;color:#64748B;-webkit-text-fill-color:#64748B;filter:none;text-shadow:0 0 16px rgba(220,38,38,.28)}
+.sky-stage.is-crashed{border-color:#DC2626}
+.sky-stage.is-crashed .sky-hud-sub{color:#64748B}
+.sky-stage.is-running .sky-jet{transition:filter .22s ease}
+.sky-stage.is-running.tier-low .sky-jet{filter:drop-shadow(0 0 13px rgba(239,68,68,.62))}
+.sky-stage.is-running.tier-base .sky-jet{filter:drop-shadow(0 0 13px rgba(89,210,254,.62))}
+.sky-stage.is-running.tier-purple .sky-jet{filter:drop-shadow(0 0 16px rgba(139,92,246,.7))}
+.sky-stage.is-running.tier-gold .sky-jet{filter:drop-shadow(0 0 19px rgba(245,158,11,.8))}
