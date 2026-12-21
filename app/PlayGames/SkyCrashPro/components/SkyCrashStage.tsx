@@ -10,7 +10,7 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
  const displayRef=useRef(1),targetRef=useRef(serverValue);
  targetRef.current=serverValue;
  useEffect(()=>{
-  if(!running){displayRef.current=serverValue;setDisplayValue(serverValue);return;}
+  if(!running){const frozen=targetRef.current;displayRef.current=frozen;setDisplayValue(frozen);return;}
   displayRef.current=1;setDisplayValue(1);
   let raf=0,live=true,last=performance.now(),paint=0;
   const tick=(now:number)=>{
@@ -29,7 +29,7 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
   };
   raf=requestAnimationFrame(tick);
   return()=>{live=false;cancelAnimationFrame(raf);};
- },[running,round?.id,serverValue]);
+ },[running,round?.id]);
  // Visual value is a monotonic interpolation toward server snapshots; betting and settlement still use server values.
  const value=running?Math.min(serverValue,Math.max(1,displayValue)):serverValue;
  const progress=Math.max(0,Math.min(1,(1-Math.exp(-Math.log(value)*0.42))));
