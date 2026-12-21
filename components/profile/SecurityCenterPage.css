@@ -197,3 +197,108 @@
  .security-row-content strong{font-size:15px}
  .security-row-content small{font-size:12px}
 }
+
+
+/* Root-cause fix: global.css dark-player typography rules (lines 1216-1252)
+   force generic headings/paragraphs/labels/strong/small to white with !important.
+   Scope a stronger, page-specific override so this light Security Center stays readable. */
+html:not([data-theme="light"])[data-theme-scope="player"] body .security-center-page{
+  color:#171717 !important;
+}
+html:not([data-theme="light"])[data-theme-scope="player"] body .security-center-page :is(
+  h2,h3,h4,h5,h6,p,label,legend,strong,b,small,time
+){
+  color:#171717 !important;
+}
+html:not([data-theme="light"])[data-theme-scope="player"] body .security-center-page .security-topbar h1{
+  color:#FFFFFF !important;
+}
+html:not([data-theme="light"])[data-theme-scope="player"] body .security-center-page .security-warning{
+  color:#D84C48 !important;
+}
+html:not([data-theme="light"])[data-theme-scope="player"] body .security-center-page .security-ring span{
+  color:#8C83E9 !important;
+}
+html:not([data-theme="light"])[data-theme-scope="player"] body .security-center-page .security-bolts{
+  color:#BDBDBD !important;
+}
+html:not([data-theme="light"])[data-theme-scope="player"] body .security-center-page .security-bolts .active{
+  color:#E2C900 !important;
+}
+html:not([data-theme="light"])[data-theme-scope="player"] body .security-center-page .security-status{
+  color:#FFFFFF !important;
+}
+html:not([data-theme="light"])[data-theme-scope="player"] body .security-center-page .security-row-icon{
+  color:#8A8A8A !important;
+}
+html:not([data-theme="light"])[data-theme-scope="player"] body .security-center-page .security-row-icon.icon-person{
+  color:#65A9D8 !important;
+}
+html:not([data-theme="light"])[data-theme-scope="player"] body .security-center-page .security-row-icon.icon-lock{
+  color:#55BBD6 !important;
+}
+html:not([data-theme="light"])[data-theme-scope="player"] body .security-center-page .security-chevron,
+html:not([data-theme="light"])[data-theme-scope="player"] body .security-center-page .security-edit{
+  color:#777777 !important;
+}
+html:not([data-theme="light"])[data-theme-scope="player"] body .security-center-page .security-modal{
+  color:#171717 !important;
+  background:#FFFFFF !important;
+}
+html:not([data-theme="light"])[data-theme-scope="player"] body .security-center-page .security-modal :is(
+  h2,h3,h4,p,label,legend,strong,b,small,span,time
+){
+  color:#171717 !important;
+}
+html:not([data-theme="light"])[data-theme-scope="player"] body .security-center-page .security-modal .security-readonly-field b{
+  color:#13B96E !important;
+}
+html:not([data-theme="light"])[data-theme-scope="player"] body .security-center-page .security-modal .security-privacy-title{
+  color:#398FC7 !important;
+}
+html:not([data-theme="light"])[data-theme-scope="player"] body .security-center-page .security-modal .security-modal-error{
+  color:#C62836 !important;
+}
+html:not([data-theme="light"])[data-theme-scope="player"] body .security-center-page .security-modal input{
+  color:#171717 !important;
+  -webkit-text-fill-color:#171717 !important;
+}
+html:not([data-theme="light"])[data-theme-scope="player"] body .security-center-page .security-modal>header button{
+  color:#333333 !important;
+}
+
+/* Personal Information uses the entire viewport; its own content scrolls.
+   The modal backdrop sits above the fixed global player footer. */
+.security-modal-backdrop{
+  z-index:10050 !important;
+  padding:0 !important;
+  align-items:stretch !important;
+}
+.security-modal-wide{
+  box-sizing:border-box !important;
+  width:100vw !important;
+  max-width:none !important;
+  height:100vh !important;
+  height:100dvh !important;
+  max-height:100vh !important;
+  max-height:100dvh !important;
+  margin:0 !important;
+  padding:0 18px calc(18px + env(safe-area-inset-bottom)) !important;
+  border:0 !important;
+  border-radius:0 !important;
+  overflow-y:auto !important;
+  overscroll-behavior:contain;
+  background:#FFFFFF !important;
+}
+.security-modal-wide>header{
+  min-height:58px !important;
+  margin:0 -18px 16px !important;
+  padding:0 52px !important;
+  background:#FFFFFF !important;
+}
+.security-modal-wide>header h2{
+  color:#171717 !important;
+}
+.security-modal-wide>header button{
+  color:#333333 !important;
+}
