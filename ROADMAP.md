@@ -1,3 +1,14 @@
+## Universal Design Management System (UDMS) — full page preview and advanced CSS validation (2026-12-22)
+- [x] Replace the sample preview with a read-only snapshot of the selected page's actual static-export HTML for Home, Profile, Deposit, Withdrawal, Transactions and Reward.
+- [x] Preview fetches only the static HTML route with credentials omitted; it removes scripts, embedded frames and event handlers, disables controls and links, and loads only same-origin built CSS assets.
+- [x] Apply the local draft CSS only inside the sandboxed preview iframe. No player page is edited or published by preview.
+- [x] Upgrade validation to use the browser CSS parser/CSSOM plus normalized-rule checks and security restrictions for imports, remote/embedded resources, executable legacy declarations and HTML/style-tag injection patterns.
+- [x] Keep the 150 KB CSS limit, browser-local drafts, package export, existing Admin permission gate and main-branch-only promotion workflow.
+- [ ] Verify GitHub Actions build, static route artifact check and Pages deployment for these enhancements.
+- [ ] Owner verification: open each of the six page previews and test valid/invalid CSS cases on mobile and desktop.
+- Note: the preview is the actual static-export HTML snapshot with scripts and interactive behavior disabled; pages whose initial HTML is a loading state will show that state. It never runs live page JavaScript, account/wallet APIs or user-specific requests.
+- Protected Admin UI, Auth/session, Wallet, Deposit, Withdrawal, turnover, Rewards, Bridge, games, SQL, Edge Functions and cron jobs remain unchanged. Live publishing remains disabled in the browser.
+
 ## Universal Design Management System (UDMS) — production release (2026-12-22)
 - [x] Add the Admin-only Design Management workspace using the existing AdminShell and existing User Management permission check.
 - [x] Add a direct Admin sidebar navigation entry to the Design Management route; no Admin panel redesign.
