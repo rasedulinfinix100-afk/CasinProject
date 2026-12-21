@@ -2209,3 +2209,160 @@ html[data-theme-scope="player"] body .profile-page .profile-identity-shell .wall
   box-shadow:none !important;
   -webkit-tap-highlight-color:transparent !important;
 }
+
+
+/* Deposit page — final Global Aviator red palette.
+   Page-scoped visual rules only; payment functions, triggers and API behavior are untouched. */
+html[data-theme-scope="player"] body .deposit-page {
+  --rr-red:#FF1744;
+  --rr-gold:#FFD21C;
+  background:radial-gradient(ellipse at 50% 0%,rgba(255,0,45,.12),transparent 42%),#080507 !important;
+  color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body .deposit-page .deposit-topbar {
+  background:linear-gradient(180deg,rgba(24,0,5,.98),rgba(10,4,8,.97)) !important;
+  border:0 !important;
+  border-bottom:1px solid rgba(255,35,70,.72) !important;
+  color:#FFFFFF !important;
+  box-shadow:0 4px 16px rgba(255,0,45,.12) !important;
+}
+html[data-theme-scope="player"] body .deposit-page .deposit-topbar h1,
+html[data-theme-scope="player"] body .deposit-page .deposit-section-label,
+html[data-theme-scope="player"] body .deposit-page .deposit-amount-heading,
+html[data-theme-scope="player"] body .deposit-page .deposit-amount-heading label {
+  color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body .deposit-page .deposit-back {
+  background:#24131A !important;
+  border:1px solid rgba(255,35,70,.55) !important;
+  color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body .deposit-page .deposit-currency {
+  background:#171015 !important;
+  border:1px solid rgba(255,35,70,.45) !important;
+  color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body .deposit-page .currency-symbol {
+  background:#24131A !important;
+  border:1px solid rgba(255,35,70,.65) !important;
+  color:#FF1744 !important;
+}
+html[data-theme-scope="player"] body .deposit-page .deposit-method-grid {
+  background:#100D13 !important;
+  border:1px solid rgba(255,35,70,.55) !important;
+}
+html[data-theme-scope="player"] body .deposit-page .deposit-method-card {
+  background:#100D13 !important;
+  border:1px solid rgba(255,35,70,.38) !important;
+  color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body .deposit-page .deposit-method-card.selected {
+  background:linear-gradient(145deg,#3A0009,#241018) !important;
+  border:1.5px solid #FF2453 !important;
+  color:#FFFFFF !important;
+  box-shadow:0 0 12px rgba(255,0,45,.28) !important;
+}
+html[data-theme-scope="player"] body .deposit-page .deposit-method-check {
+  background:#FF1744 !important;
+  border:1px solid rgba(255,255,255,.35) !important;
+  color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body .deposit-page .deposit-method-mark,
+html[data-theme-scope="player"] body .deposit-page .deposit-method-mark img {
+  background:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body .deposit-page .deposit-amount-field {
+  background:#100D13 !important;
+  border:1px solid rgba(255,35,70,.45) !important;
+  color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body .deposit-page .deposit-amount-field:focus-within {
+  border-color:#FF1744 !important;
+  outline:0 !important;
+  box-shadow:0 0 0 2px rgba(255,23,68,.2) !important;
+}
+html[data-theme-scope="player"] body .deposit-page .deposit-amount-field input,
+html[data-theme-scope="player"] body .deposit-page .deposit-amount-field input[type="number"] {
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body .deposit-page .deposit-amount-field strong {
+  color:#FF536D !important;
+}
+html[data-theme-scope="player"] body .deposit-page .deposit-presets button {
+  background:#100D13 !important;
+  border:1px solid rgba(255,35,70,.38) !important;
+  color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body .deposit-page .deposit-presets button.active,
+html[data-theme-scope="player"] body .deposit-page .deposit-presets button[aria-pressed="true"] {
+  background:linear-gradient(145deg,#3A0009,#241018) !important;
+  border:1.5px solid #FF2453 !important;
+  color:#FFFFFF !important;
+  box-shadow:0 0 12px rgba(255,0,45,.22) !important;
+}
+html[data-theme-scope="player"] body .deposit-page .preset-bonus {
+  background:#FF1744 !important;
+  border:1px solid rgba(255,255,255,.25) !important;
+  color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body .deposit-page .deposit-bonus-link,
+html[data-theme-scope="player"] body .deposit-page .deposit-bonus-link-row .deposit-bonus-link,
+html[data-theme-scope="player"] body .deposit-page .deposit-bonus-link span {
+  color:#FF536D !important;
+  background:transparent !important;
+  border-color:transparent !important;
+}
+html[data-theme-scope="player"] body .deposit-page .deposit-amount-help,
+html[data-theme-scope="player"] body .deposit-page .deposit-guidelines,
+html[data-theme-scope="player"] body .deposit-page .deposit-guidelines ol,
+html[data-theme-scope="player"] body .deposit-page .deposit-protection {
+  color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body .deposit-page .deposit-guidelines {
+  background:linear-gradient(145deg,#171015,#100D13) !important;
+  border:1px solid rgba(255,35,70,.48) !important;
+  box-shadow:0 5px 18px rgba(0,0,0,.2) !important;
+}
+html[data-theme-scope="player"] body .deposit-page .guideline-alert {
+  background:#FF1744 !important;
+  border:1px solid rgba(255,255,255,.25) !important;
+  color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body .deposit-page .deposit-protection {
+  color:#FF536D !important;
+}
+html[data-theme-scope="player"] body .deposit-page .deposit-notice {
+  background:#171015 !important;
+  border-color:rgba(255,35,70,.4) !important;
+  color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body .deposit-page .deposit-page .deposit-submit,
+html[data-theme-scope="player"] body .deposit-page .deposit-submit,
+html[data-theme-scope="player"] body .deposit-page .bonus-modal-done {
+  background:linear-gradient(180deg,#FF1744,#B90032) !important;
+  background-color:#FF1744 !important;
+  border:1px solid rgba(255,35,70,.72) !important;
+  color:#FFFFFF !important;
+  box-shadow:0 4px 14px rgba(255,0,45,.24) !important;
+}
+html[data-theme-scope="player"] body .deposit-page .deposit-submit:disabled {
+  background:#24131A !important;
+  border-color:rgba(255,35,70,.3) !important;
+  color:#BCB1B5 !important;
+  box-shadow:none !important;
+}
+html[data-theme-scope="player"] body .deposit-page :is(input,button,a):focus-visible {
+  outline:2px solid #FF1744 !important;
+  outline-offset:2px !important;
+}
+html[data-theme-scope="player"] body .deposit-page .deposit-bonus-modal,
+html[data-theme-scope="player"] body .deposit-page .deposit-payment-modal {
+  background:linear-gradient(145deg,#1B1017,#100B10 72%) !important;
+  border-color:rgba(255,35,70,.5) !important;
+  color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body .deposit-page .bonus-preview-rate,
+html[data-theme-scope="player"] body .deposit-page .deposit-payment-instructions strong {
+  color:#FF536D !important;
+}
