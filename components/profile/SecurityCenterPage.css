@@ -365,3 +365,106 @@ html[data-theme-scope="player"] body .security-center-page .security-status.aler
 }
 .security-modal-wide>header h2{color:#171717 !important}
 .security-modal-wide>header button{color:#333333 !important}
+
+
+/* Portal modal typography: the modal is mounted under body, outside the
+   .security-center-page wrapper, so explicitly defeat the global dark theme. */
+html:not([data-theme="light"])[data-theme-scope="player"] body :is(.security-modal,.security-modal-wide){
+  background:#FFFFFF !important;
+  color:#171717 !important;
+  -webkit-text-fill-color:#171717 !important;
+}
+html:not([data-theme="light"])[data-theme-scope="player"] body :is(.security-modal,.security-modal-wide) :is(
+  h1,h2,h3,h4,h5,h6,p,label,legend,strong,b,small,span,time,div
+){
+  color:#171717 !important;
+  -webkit-text-fill-color:#171717 !important;
+}
+html:not([data-theme="light"])[data-theme-scope="player"] body :is(.security-modal,.security-modal-wide) .security-readonly-field{
+  background:#EEEEEE !important;
+}
+html:not([data-theme="light"])[data-theme-scope="player"] body :is(.security-modal,.security-modal-wide) .security-readonly-field span{
+  color:#555555 !important;
+  -webkit-text-fill-color:#555555 !important;
+}
+html:not([data-theme="light"])[data-theme-scope="player"] body :is(.security-modal,.security-modal-wide) .security-readonly-field strong{
+  color:#171717 !important;
+  -webkit-text-fill-color:#171717 !important;
+  font-weight:500 !important;
+}
+html:not([data-theme="light"])[data-theme-scope="player"] body :is(.security-modal,.security-modal-wide) .security-readonly-field b{
+  color:#13B96E !important;
+  -webkit-text-fill-color:#13B96E !important;
+  font-size:21px !important;
+  font-weight:800 !important;
+}
+html:not([data-theme="light"])[data-theme-scope="player"] body :is(.security-modal,.security-modal-wide) .security-privacy-title{
+  color:#398FC7 !important;
+  -webkit-text-fill-color:#398FC7 !important;
+}
+html:not([data-theme="light"])[data-theme-scope="player"] body :is(.security-modal,.security-modal-wide) .security-modal-error{
+  color:#C62836 !important;
+  -webkit-text-fill-color:#C62836 !important;
+}
+html:not([data-theme="light"])[data-theme-scope="player"] body :is(.security-modal,.security-modal-wide) :is(input,textarea,select){
+  color:#171717 !important;
+  -webkit-text-fill-color:#171717 !important;
+  background:#EEEEEE !important;
+  caret-color:#171717 !important;
+}
+html:not([data-theme="light"])[data-theme-scope="player"] body :is(.security-modal,.security-modal-wide) input::placeholder{
+  color:#777777 !important;
+  -webkit-text-fill-color:#777777 !important;
+  opacity:1 !important;
+}
+html:not([data-theme="light"])[data-theme-scope="player"] body :is(.security-modal,.security-modal-wide) input:disabled{
+  color:#555555 !important;
+  -webkit-text-fill-color:#555555 !important;
+  opacity:1 !important;
+}
+html:not([data-theme="light"])[data-theme-scope="player"] body :is(.security-modal,.security-modal-wide)>header{
+  background:#FFFFFF !important;
+  border-bottom:1px solid #E5E5E5 !important;
+}
+html:not([data-theme="light"])[data-theme-scope="player"] body :is(.security-modal,.security-modal-wide)>header h2{
+  color:#171717 !important;
+  -webkit-text-fill-color:#171717 !important;
+}
+html:not([data-theme="light"])[data-theme-scope="player"] body :is(.security-modal,.security-modal-wide)>header button{
+  color:#222222 !important;
+  -webkit-text-fill-color:#222222 !important;
+  background:transparent !important;
+}
+html:not([data-theme="light"])[data-theme-scope="player"] body :is(.security-modal,.security-modal-wide) .security-personal-form label,
+html:not([data-theme="light"])[data-theme-scope="player"] body :is(.security-modal,.security-modal-wide) .security-design-panel label{
+  color:#333333 !important;
+  -webkit-text-fill-color:#333333 !important;
+}
+html:not([data-theme="light"])[data-theme-scope="player"] body :is(.security-modal,.security-modal-wide) .security-submit{
+  background:linear-gradient(180deg,#FF1744,#B90032) !important;
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+}
+html:not([data-theme="light"])[data-theme-scope="player"] body :is(.security-modal,.security-modal-wide) .security-submit:disabled{
+  background:#BDBDBD !important;
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+}
+html:not([data-theme="light"])[data-theme-scope="player"] body :is(.security-modal,.security-modal-wide) .security-modal-actions button:last-child{
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body .security-center-page .security-row-icon{
+  color:#777777 !important;
+  opacity:1 !important;
+}
+html[data-theme-scope="player"] body .security-center-page .security-row-icon svg{
+  opacity:1 !important;
+  stroke:#777777 !important;
+}
+html[data-theme-scope="player"] body .security-center-page .security-row-icon.icon-person svg{
+  stroke:#666666 !important;
+}
+html[data-theme-scope="player"] body .security-center-page .security-row-icon.icon-lock svg{
+  stroke:#666666 !important;
+}
