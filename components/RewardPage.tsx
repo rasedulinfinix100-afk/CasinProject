@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import SiteHeader from './SiteHeader';
+import SiteFooter from './SiteFooter';
 import Link from 'next/link';
 import { wagerBonusRequest } from '../lib/aviatorAdmin';
 import { invalidateRewardSummaries, loadRewardLevelSummary, loadRewardWagerSummary } from '../lib/rewardPageSummaryCache';
@@ -107,6 +108,7 @@ export default function RewardPage() {
   const selected = periodsData.find(x => x.item.period === selectedPeriod);
 
   return (
+    <>
     <main className="rr-reward-page">
       <SiteHeader />
       <div className="rr-reward-content">
@@ -150,5 +152,7 @@ export default function RewardPage() {
         {(loading || levelLoading) && <p className="rr-wager-loading">Syncing verified wager progress…</p>}
       </div>
     </main>
+    <SiteFooter />
+    </>
   );
 }
