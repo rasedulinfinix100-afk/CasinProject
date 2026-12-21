@@ -79,3 +79,129 @@
 .referral-loading{min-height:60svh;display:grid;place-items:center;color:#7e8292;font-size:12px}
 .referral-error{margin:12px;padding:10px;border:1px solid #e9a7ad;border-radius:7px;background:#fff3f4;color:#9f2639;font-size:11px}
 @media(min-width:600px){.referral-page.invite-page{border-left:1px solid #eceef3;border-right:1px solid #eceef3}.invite-tabs button{padding:0 16px;font-size:11px}.invite-content,.invite-panel{margin-left:14px;margin-right:14px}}
+
+
+/* GLOBAL AVIATOR HOME PAGE & FOOTER primary palette — Invite page visual only. */
+.referral-page.invite-page{
+ --rr-red:#FF1744;
+ --rr-gold:#FFD21C;
+ background:#080507 !important;
+ color:#FFFFFF !important;
+}
+.invite-topbar{
+ background:linear-gradient(180deg,rgba(24,0,5,.98),rgba(10,4,8,.97)) !important;
+ color:#FFFFFF !important;
+ border-bottom:1px solid rgba(255,35,70,.38);
+}
+.invite-topbar>b{color:#FFFFFF !important}
+.invite-topbar>button{color:#FFFFFF !important}
+.invite-topbar>.invite-share-top{color:#FFD21C !important}
+.invite-tabs{
+ background:#100D13 !important;
+ border-bottom:1px solid rgba(255,35,70,.55) !important;
+}
+.invite-tabs button{
+ background:transparent !important;
+ color:#BCB1B5 !important;
+}
+.invite-tabs button.active{
+ color:#FFD21C !important;
+ border-bottom-color:#FF1744 !important;
+ text-shadow:0 0 8px rgba(255,35,65,.7);
+}
+.invite-leaderboard>h2,.invite-section-heading h2{color:#FFFFFF !important}
+.invite-reward-highlight{
+ background:linear-gradient(110deg,#3A0009 0%,#8B001C 52%,#3B001C 100%) !important;
+ border:1px solid #FF2453 !important;
+ box-shadow:0 5px 18px rgba(255,0,45,.18) !important;
+}
+.invite-winner{
+ background:#171218 !important;
+ color:#FFFFFF !important;
+ border:1px solid rgba(255,35,70,.38) !important;
+}
+.invite-winner b{color:#FFD21C !important}
+.invite-winner strong{color:#FF1744 !important}
+.invite-stat-grid>div{
+ background:linear-gradient(135deg,#24131A,#100D13) !important;
+ border:1px solid rgba(255,30,67,.55) !important;
+ color:#FFFFFF !important;
+}
+.invite-share-card,.invite-panel,.invite-content{
+ background:linear-gradient(145deg,#171218,#100D13) !important;
+ border:1px solid rgba(255,35,70,.38) !important;
+ color:#FFFFFF !important;
+ box-shadow:0 5px 18px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.025) !important;
+}
+.invite-share-card>div:first-child>b,
+.invite-panel h2,.invite-panel-title h2,
+.invite-section-heading h2,
+.invite-reward-card b,.invite-record-row b{color:#FFFFFF !important}
+.invite-share-card p,.invite-panel>p,.invite-panel>small,
+.invite-footnote,.invite-section-heading span,
+.invite-record-row small,.invite-record-toolbar span{color:#BCB1B5 !important}
+.invite-link-copy,.invite-earnings-list,.invite-record-toolbar{
+ background:#080507 !important;
+ border:1px solid rgba(255,35,70,.38) !important;
+}
+.invite-link-copy span{color:#FFFFFF !important}
+.invite-link-copy button,.invite-share-actions button,
+.invite-transfer button,.invite-action{
+ background:linear-gradient(180deg,#FF1744,#B90032) !important;
+ color:#FFFFFF !important;
+ border:1px solid rgba(255,120,143,.45) !important;
+ box-shadow:0 3px 12px rgba(255,0,45,.2) !important;
+}
+.invite-share-actions button+button{
+ background:linear-gradient(180deg,#FFD21C,#FF8B00) !important;
+ color:#190B00 !important;
+ border-color:#FFE46B !important;
+}
+.invite-transfer input,.invite-record-toolbar select{
+ background:#080507 !important;
+ color:#FFFFFF !important;
+ border:1px solid rgba(255,35,70,.55) !important;
+}
+.invite-transfer input::placeholder{color:#BCB1B5 !important}
+.invite-reward-card{
+ background:linear-gradient(135deg,#24131A,#100D13) !important;
+ border:1px solid rgba(255,30,67,.55) !important;
+}
+.invite-medal{
+ background:linear-gradient(135deg,#FFD21C,#FF8B00) !important;
+ color:#190B00 !important;
+ box-shadow:0 0 12px rgba(255,179,0,.25) !important;
+}
+.invite-reward-card strong,.invite-panel-title strong,
+.invite-record-row strong,.invite-earning-row b{color:#FFD21C !important}
+.invite-reward-card em{
+ background:#24131A !important;
+ border:1px solid rgba(255,35,70,.55) !important;
+ color:#FFD21C !important;
+}
+.invite-total-card{
+ background:linear-gradient(110deg,#3A0009,#8B001C 52%,#3B001C) !important;
+ border:1px solid #FF2453 !important;
+ color:#FFFFFF !important;
+}
+.invite-earning-row{color:#FFFFFF !important;border-bottom-color:rgba(255,35,70,.25) !important}
+.invite-record-row{border-bottom-color:rgba(255,35,70,.25) !important}
+.invite-invited-summary>div{
+ background:linear-gradient(135deg,#3A0009,#8B001C) !important;
+ border:1px solid #FF2453 !important;
+ color:#FFFFFF !important;
+}
+.invite-no-data{color:#BCB1B5 !important}
+.invite-no-data span{color:#FF1744 !important}
+.invite-notice{
+ background:#171218 !important;
+ color:#FFFFFF !important;
+ border:1px solid rgba(255,35,70,.55) !important;
+}
+.invite-blocked,.referral-error{
+ background:#24131A !important;
+ color:#FFFFFF !important;
+ border:1px solid #FF2453 !important;
+}
+.invite-blocked span{color:#BCB1B5 !important}
+.referral-loading{color:#BCB1B5 !important}
