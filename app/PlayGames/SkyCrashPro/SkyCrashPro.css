@@ -74,3 +74,34 @@
 .sky-stage.is-running.tier-base .sky-jet{filter:drop-shadow(0 0 13px rgba(89,210,254,.62))}
 .sky-stage.is-running.tier-purple .sky-jet{filter:drop-shadow(0 0 16px rgba(139,92,246,.7))}
 .sky-stage.is-running.tier-gold .sky-jet{filter:drop-shadow(0 0 19px rgba(245,158,11,.8))}
+
+
+/* Slot card redesign — presentation only; existing bet handlers and state remain intact. */
+.sky-deck.slot-card{background:var(--bg-card,#121728);border:1px solid var(--border-subtle,rgba(255,255,255,.06));border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.slot-card__top{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:10px;align-items:center}
+.slot-card__stepper{height:56px;background:#0c101d;border-radius:14px;border:1px solid var(--border-subtle,rgba(255,255,255,.06));display:flex;align-items:center;justify-content:space-between;padding:0 12px;min-width:0}
+.slot-card__step-btn{width:34px;height:34px;flex:0 0 34px;border-radius:10px;border:0;background:#1b223a;color:var(--text-main,#f4f7ff);font-size:20px;font-weight:700;cursor:pointer}
+.slot-card__step-btn:disabled{opacity:.45}
+.slot-card__input{width:100%;min-width:0;background:transparent;border:0;color:var(--text-main,#f4f7ff);text-align:center;font-size:22px;font-weight:800;outline:none;font-variant-numeric:tabular-nums}
+.slot-card__input:focus{outline:none;box-shadow:none}
+.slot-card__action-btn{height:56px;min-width:0;border:0;border-radius:14px;color:#fff;font-weight:800;font-size:13px;letter-spacing:.35px;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px}
+.slot-card__action-btn small{font-size:10px;font-weight:700;letter-spacing:0;text-transform:none}
+.slot-card__action-btn--orange{background:linear-gradient(180deg,var(--accent-orange,#ff4d1a),var(--accent-orange-2,#e62e00))}
+.slot-card__action-btn--blue,.slot-card__action-btn.ready{background:linear-gradient(180deg,var(--accent-blue,#1677ff),var(--accent-blue-2,#0055e5))}
+.slot-card__action-btn.collect{background:linear-gradient(180deg,#34D399,#059669);color:#042F2E}
+.slot-card__action-btn.cancel{background:linear-gradient(180deg,#F87171,#DC2626)}
+.slot-card__action-btn.collected{background:linear-gradient(180deg,#3B82F6,#1D4ED8)}
+.slot-card__action-btn.ended,.slot-card__action-btn.pending{background:linear-gradient(180deg,#334155,#1E293B);color:#AAB5C7;box-shadow:none}
+.slot-card__action-btn:disabled{cursor:default;opacity:1}
+.slot-card__presets{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.slot-card__preset-btn{min-width:0;background:var(--bg-control,#1a2138);border:1px solid var(--border-subtle,rgba(255,255,255,.06));color:#c5cde6;border-radius:9px;padding:7px 0;font-size:12px;font-weight:700;cursor:pointer}
+.slot-card__preset-btn:disabled{opacity:.45}
+.slot-card__auto-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 4px 0;font-size:11px;color:#d6dcf0;font-weight:600}
+.slot-card__auto-toggle{display:flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap}
+.slot-card__auto-toggle input{position:absolute;opacity:0;width:1px;height:1px}
+.slot-card__radio-dot{width:14px;height:14px;flex:0 0 14px;border-radius:50%;background:#4b5578;display:inline-block;transition:background .15s ease,box-shadow .15s ease}
+.slot-card__auto-toggle.active .slot-card__radio-dot{background:var(--accent-green,#16c784);box-shadow:0 0 10px rgba(22,199,132,.7)}
+.slot-card__auto-mult{display:flex;align-items:center;gap:4px;color:var(--text-main,#f4f7ff);font-weight:700;white-space:nowrap;font-size:10px}
+.slot-card__auto-mult input{width:42px;padding:3px;border:1px solid var(--border-subtle,rgba(255,255,255,.1));border-radius:6px;background:#0c101d;color:var(--text-main,#f4f7ff);font-size:11px}
+.slot-card__status{font-size:9px;color:var(--dim,#8b96ad);text-align:right;min-height:11px}
+@media(max-width:390px){.sky-deck.slot-card{padding:9px;gap:9px}.slot-card__top{grid-template-columns:minmax(0,1fr) 124px;gap:7px}.slot-card__stepper{padding:0 8px}.slot-card__input{font-size:19px}.slot-card__action-btn{font-size:12px}.slot-card__presets{gap:4px}.slot-card__preset-btn{font-size:11px;padding:7px 0}.slot-card__auto-row{font-size:10px}}
