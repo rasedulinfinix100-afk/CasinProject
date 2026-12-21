@@ -7060,3 +7060,9 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Automatically populated Mobile Number, Game ID and Account Created are excluded from the user-completion denominator.
 - [x] No database schema, SQL, Supabase functions, auth or financial logic changed.
 - [ ] Verify the progress ring on the live site with partial and complete profile records.
+
+
+## Security Center footer visibility (2026-12-21)
+- [x] Hide the global player footer on `/User/Account/Securitysetting/` using the existing pathname-based footer visibility rule.
+- [x] The same rule applies to both the root-layout footer and the page-level footer instance.
+- [x] Existing footer behavior on all other routes is unchanged.
