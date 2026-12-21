@@ -129,7 +129,7 @@ export default function DesignManagement() {
       const stylesheets = Array.from(parsed.head.querySelectorAll('link[rel~="stylesheet"][href]'))
         .map(link => {
           try {
-            const url = new URL((link as HTMLLinkElement).href, responseUrl);
+            const url = new URL(link.getAttribute('href') || '', responseUrl);
             return url.origin === window.location.origin ? url.href : '';
           } catch { return ''; }
         }).filter(Boolean);
