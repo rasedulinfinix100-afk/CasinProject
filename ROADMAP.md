@@ -7114,15 +7114,29 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Add four isolated Project 2 tables: `skycrash_rounds`, `skycrash_bets`, `skycrash_player_sessions`, `skycrash_events`; RLS enabled and service-role-only access.
 - [x] Add only new SkyCrash SQL functions: `skycrash_claim_cashout` and `skycrash_runtime_secrets`; no existing SQL function replaced or modified.
 - [x] After explicit owner approval, add one new Project 1 `game_wallet_clients` registration row for the SkyCrash Game UUID; register the matching Project 2 `bridge_games` and `reward_game_registry` entries.
-- [x] Deploy new Project 2 Edge Functions: `skycrash-player-api` v7, `skycrash-round-engine` v2, `skycrash-admin-control` v4.
+- [x] Deploy new Project 2 Edge Functions: `skycrash-player-api` v8, `skycrash-round-engine` v6, `skycrash-admin-control` v5.
 - [x] Add the player route `/PlayGames/SkyCrashPro/` with two independent slots, manual/auto mode, auto-bet, auto-cashout, queue/cancel, live round stage, masked bet feed, recent rounds and fairness modal.
 - [x] Add Admin route `/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/SkyCrashPro-Control/` with game enable, maintenance, emergency stop, BDT/risk/timing controls, operations, audit and Game Admin role management.
 - [x] Update the GitHub Pages workflow to require both SkyCrash Pro static routes in the build artifact.
 - [x] Add the detailed implementation, data flow, fairness, wallet/reward integration, security and test plan in `GameBuildRoadmap/SkyCrashPro-Game-Build-Roadmap.md`.
 - [x] Keep SkyCrash Pro disabled by default. Project 2 Bridge registration remains active so any accepted operation can still settle while new bets are blocked by game config.
-- [ ] GitHub Actions build and Pages deployment verification.
-- [ ] Authenticated player/admin smoke tests and round lifecycle verification.
+- [x] GitHub Actions run #3600: static export, route artifact checks and Pages deployment succeeded.
+- [x] Static player and admin routes included in the exported artifact; Admin Panel shortcut added.
+- [ ] Owner browser confirms authenticated player/admin access and round lifecycle.
 - [ ] Test debit, two slots, queued refund, manual/auto cashout, loss settlement, payout cap, idempotency/recovery, reward event and turnover reconciliation.
 - [ ] Owner live test and final confirmation.
 
 **Important:** No real-money bet was submitted during implementation. Do not enable SkyCrash Pro or mark it Live-Test Ready until the remaining checks pass. No Supabase log query or saved log query was created. The detailed status and next steps are maintained in `GameBuildRoadmap/SkyCrashPro-Game-Build-Roadmap.md`.
+
+
+### SkyCrash Pro verification update — 2026-12-22
+
+- [x] Runtime game-key hash verified against the Project 1 Wallet Client, Project 2 Bridge registration and Reward registry; all match.
+- [x] Exactly one new Project 1 wallet registration row exists with only debit/settlement/refund scopes.
+- [x] Four new Project 2 SkyCrash tables have RLS enabled; public/authenticated direct table access and public secret-function execution are denied.
+- [x] New Edge Functions are ACTIVE: player API v8, round engine v6, admin control v5.
+- [x] Existing protected function versions remain unchanged: Project 1 wallet API v5 and balance API v4; Project 2 Universal Bridge v18, Reward Engine v23, Wager Bonus v5, Limbo v18, Aviator v19, Aviator Studio engine v14/player v16/admin v9, Game Admin Access v12.
+- [x] Bridge registration stays active while `game_enabled=false`; this prevents new bets but permits in-flight settlement/refund.
+- [x] No SkyCrash rounds, bets, sessions or events were created; no real-money test was submitted.
+- [x] GitHub Actions run #3600 completed successfully and deployed the Pages artifact.
+- [ ] Owner-only authenticated browser and minimum-stake live wallet/reward/turnover test remains.
