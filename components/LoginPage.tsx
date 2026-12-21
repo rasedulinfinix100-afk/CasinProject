@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import type { FormEvent } from 'react';
 import AuthLayout from './AuthLayout';
 import { supabase, supabaseConfigReady } from '../lib/supabase';
@@ -102,7 +103,7 @@ export default function LoginPage() {
             </svg>
           </div>
         </div>
-        <p className="login-signup">{t('No account yet?')} <a href="/CasinProject/User/Account/signup/">{t('Sign Up')}</a></p>
+        <p className="login-signup">{t('No account yet?')} <Link href="/User/Account/signup/">{t('Sign Up')}</Link></p>
       </div>
     </div>
 
