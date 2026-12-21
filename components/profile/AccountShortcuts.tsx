@@ -31,6 +31,7 @@ export default function AccountShortcuts(){
   {icon:'withdraw',label:'Withdrawal Record',href:'/User/Wallets/Transactions/',available:true},
   {icon:'transactions',label:'Transactions History',href:'/User/Wallets/Transactions/',available:true},
   {icon:'account',label:'My Account',href:'/User/Account/Profiles/',available:true},
+  {icon:'security',label:'Security Center',href:'/User/Account/Securitysetting/',available:true},
   {icon:'invite',label:'Invite Friend',href:'/User/Account/Referral/',available:true},
   {icon:'download',label:'Download App',available:false},
   {icon:'support',label:'Customer Service',href:'/Support-trick/',available:true},
