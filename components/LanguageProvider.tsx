@@ -351,13 +351,14 @@ const bn:Record<string,string>={
 "Support":"সাপোর্ট"
 };
 
+const textOriginals=new WeakMap<Text,string>();
+const attributeOriginals=new WeakMap<Element,Map<string,string>>();
+
 export function LanguageProvider({children}:{children:ReactNode}){
  const [language,setLanguageState]=useState<Language>('en');
  useEffect(()=>{try{const saved=localStorage.getItem('casino-language');if(saved==='bn'||saved==='en')setLanguageState(saved);}catch{}},[]);
  useEffect(()=>{document.documentElement.lang=language;},[language]);
  useEffect(()=>{
-  const textOriginals=new WeakMap<Text,string>();
-  const attributeOriginals=new WeakMap<Element,Map<string,string>>();
   const attributes=['placeholder','title','aria-label'];
   const translateText=(node:Text)=>{
    const parent=node.parentElement;
