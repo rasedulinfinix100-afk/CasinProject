@@ -7029,3 +7029,11 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Make the Personal Information modal fill the full viewport, scroll internally, and render above the fixed global footer.
 - [x] Only the Security Center stylesheet and this roadmap entry changed; no global stylesheet, component logic, SQL, Supabase functions, wallet APIs or financial logic changed.
 - [ ] Verify deployed Android rendering and confirm all labels/values are black and the Personal Information modal covers the entire screen.
+
+
+## Security Center follow-up — remaining white text and true full-screen Personal Information (2026-12-21)
+- [x] Force remaining row subtitles and supporting copy to readable dark text while preserving white header and colored status indicators.
+- [x] Remove page-level CSS zoom that was shrinking modal viewport dimensions.
+- [x] Portal modal rendering to `document.body` so fixed footer/ancestor stacking cannot cover or constrain it.
+- [x] Make Personal Information modal viewport width/height with internal vertical scrolling and safe-area padding.
+- [ ] Verify GitHub Actions build and live Android screenshots after deployment.
