@@ -43,7 +43,26 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   const url = new URL(request.url);
-  if (request.method !== 'GET' || url.origin !== self.location.origin) return;
+  if (request.method !== 'GET') return;
+  if (url.origin !== self.location.origin) {
+    // Banner and game artwork may be hosted on the public asset bucket.
+    if (request.destination !== 'image') return;
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      const cached = await cache.match(request);
+      if (cached) return cached;
+      try {
+        const response = await fetch(request);
+        if (response && (response.ok || response.type === 'opaque')) {
+          await cache.put(request, response.clone());
+        }
+        return response;
+      } catch (_) {
+        return new Response('', { status: 504 });
+      }
+    })());
+    return;
+  }
   if (/\/(functions|auth|rest)\//.test(url.pathname)) return;
 
   if (request.mode === 'navigate') {
