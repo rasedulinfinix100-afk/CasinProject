@@ -3,7 +3,6 @@
 import './HomeQuickActions.css';
 
 const announcementBn = "বন্ধুদের আমন্ত্রণ জানান এবং ছাড় উপভোগ করুন RRGD888 অন্যদের আমন্ত্রণ জানান এবং বাজি ধরার সুযোগ করে দিন—এতে আপনি পাবেন ৪টি বড় সুবিধা। আর আপনি জিতুন বা হারুন, প্রতিদিন আপনার উপার্জনের সুযোগ থাকবে।";
-const announcementEn = "Invite your friends and enjoy exclusive offers at RRGD888. Give others the chance to play and unlock 4 great benefits. Whether you win or lose, you get an opportunity to earn every day.";
 
 
 export default function HomeQuickActions() {
