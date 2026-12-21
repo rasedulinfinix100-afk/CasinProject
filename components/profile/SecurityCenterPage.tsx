@@ -8,6 +8,7 @@ import { supabase } from '../../lib/supabase';
 import { clearWalletSessionCache, readWalletPageCache, writeWalletPageCache } from '../wallet/WalletSessionCache';
 import SiteFooter from '../SiteFooter';
 import './SecurityCenterPage.css';
+import {useLanguage} from '../LanguageProvider';
 
 type Profile = {
   id: string;
@@ -38,6 +39,7 @@ function formatLoginTime(value?: string | null) {
 }
 
 export default function SecurityCenterPage() {
+  const {t}=useLanguage();
   const router = useRouter();
   const [profile, setProfile] = useState<Profile | null>(null);
   const [lastLogin, setLastLogin] = useState('');
@@ -182,7 +184,7 @@ export default function SecurityCenterPage() {
   }
 
   if (loading) {
-    return <main className="security-center-page"><SecurityHeader/><div className="security-loading" role="status">Loading security information…</div></main>;
+    return <main className="security-center-page"><SecurityHeader/><div className="security-loading" role="status">{t("Loading security information…")}</div></main>;
   }
 
   return (
@@ -195,8 +197,8 @@ export default function SecurityCenterPage() {
         <div className="security-score-copy">
           <h2>Security Level: {securityLevel}</h2>
           <div className="security-bolts" aria-label={`Security progress: ${securityLevel}`}>{Array.from({ length: 5 }, (_, index) => <span key={index} className={index < activeSecurityBolts ? "active" : ""}>ϟ</span>)}</div>
-          <p>Last login</p>
-          <p className="security-last-time">Last login time: <strong>{lastLogin}</strong></p>
+          <p>{t("Last login")}</p>
+          <p className="security-last-time">{t("Last login time:")} <strong>{lastLogin}</strong></p>
         </div>
       </section>
       {error && !personalOpen && !passwordOpen && <p className="security-page-error" role="alert">{error}</p>}
@@ -208,7 +210,7 @@ export default function SecurityCenterPage() {
       <SiteFooter />
 
       {personalOpen && profile && <Modal title="Personal information" onClose={() => setPersonalOpen(false)} wide>
-        <div className="security-username">Game ID: <strong>{profile.game_id || '—'}</strong></div>
+        <div className="security-username">{t("Game ID")}: <strong>{profile.game_id || '—'}</strong></div>
         <div className="security-profile-metadata">
           <ReadOnlyField label="Game ID" value={profile.game_id}/>
           <ReadOnlyField label="Account Created" value={profile.created_at}/>
@@ -222,25 +224,25 @@ export default function SecurityCenterPage() {
             <ReadOnlyField label="Birth Date" value={profile.birth_date}/>
             <ReadOnlyField label="Last Profile Update" value={profile.updated_at}/>
             <ReadOnlyField label="Submitted At" value={profile.submitted_at}/>
-            <p className="security-locked-note">Your personal information has been saved and is permanently locked. You cannot edit it.</p>
+            <p className="security-locked-note">{t("Your personal information has been saved and is permanently locked. You cannot edit it.")}</p>
           </div>
         ) : (
           <form className="security-personal-form" onSubmit={savePersonalDetails}>
-            <label htmlFor="security-full-name">Full Name</label>
-            <input id="security-full-name" name="full_name" defaultValue={profile.full_name || ''} placeholder="Please fill in Full Name" minLength={2} maxLength={120} required/>
-            <label htmlFor="security-mobile">Mobile Number</label>
+            <label htmlFor="security-full-name">{t("Full Name")}</label>
+            <input id="security-full-name" name="full_name" defaultValue={profile.full_name || ''} placeholder={t("Please fill in Full Name")} minLength={2} maxLength={120} required/>
+            <label htmlFor="security-mobile">{t("Mobile Number")}</label>
             <input id="security-mobile" value={profile.phone || ''} readOnly disabled/>
-            <label htmlFor="security-email">Email</label>
-            <input id="security-email" name="email" type="email" defaultValue={profile.email || ''} placeholder="Please fill in Email" maxLength={254} required/>
-            <label htmlFor="security-address">Full Address</label>
-            <input id="security-address" name="full_address" defaultValue={profile.full_address || ''} placeholder="Please fill in Full Address" minLength={5} maxLength={500} required/>
-            <label htmlFor="security-birth-date">Birth Date</label>
+            <label htmlFor="security-email">{t("Email Address")}</label>
+            <input id="security-email" name="email" type="email" defaultValue={profile.email || ''} placeholder={t("Please fill in Email")} maxLength={254} required/>
+            <label htmlFor="security-address">{t("Full Address")}</label>
+            <input id="security-address" name="full_address" defaultValue={profile.full_address || ''} placeholder={t("Please fill in Full Address")} minLength={5} maxLength={500} required/>
+            <label htmlFor="security-birth-date">{t("Birth Date")}</label>
             <input id="security-birth-date" name="birth_date" type="date" defaultValue={profile.birth_date || ''} max={new Date().toISOString().slice(0,10)} required/>
             <ReadOnlyField label="Last Profile Update" value={profile.updated_at}/>
             <ReadOnlyField label="Submitted At" value={profile.submitted_at}/>
             {error && <p className="security-modal-error" role="alert">{error}</p>}
-            <p className="security-privacy-title">We care about your privacy</p>
-            <p className="security-privacy-copy">All user data is encrypted to protect your privacy.</p>
+            <p className="security-privacy-title">{t("We care about your privacy")}</p>
+            <p className="security-privacy-copy">{t("All user data is encrypted to protect your privacy.")}</p>
             <button className="security-submit" type="submit" disabled={saving}>{saving ? 'Saving…' : 'Save'}</button>
           </form>
         )}
@@ -248,9 +250,9 @@ export default function SecurityCenterPage() {
 
       {passwordOpen && <Modal title="Change login password" onClose={() => { if (!busy) { setPasswordOpen(false); setPassword(''); setConfirmPassword(''); setError(''); } }}>
         <form className="security-personal-form" onSubmit={changePassword}>
-          <label htmlFor="security-new-password">New Password</label>
+          <label htmlFor="security-new-password">{t("New Password")}</label>
           <input id="security-new-password" type="password" autoComplete="new-password" minLength={8} value={password} onChange={e => setPassword(e.target.value)} required/>
-          <label htmlFor="security-confirm-password">Confirm New Password</label>
+          <label htmlFor="security-confirm-password">{t("Confirm New Password")}</label>
           <input id="security-confirm-password" type="password" autoComplete="new-password" minLength={8} value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} required/>
           {error && <p className="security-modal-error" role="alert">{error}</p>}
           <button className="security-submit" type="submit" disabled={busy}>{busy ? 'Updating…' : 'Update Password'}</button>
@@ -258,14 +260,14 @@ export default function SecurityCenterPage() {
       </Modal>}
 
       {logoutOpen && <Modal title="Logout" onClose={() => setLogoutOpen(false)}>
-        <div className="security-placeholder"><strong>Are you sure you want to log out?</strong>{error && <p className="security-modal-error">{error}</p>}<div className="security-modal-actions"><button type="button" onClick={() => setLogoutOpen(false)} disabled={busy}>Cancel</button><button type="button" onClick={logout} disabled={busy}>{busy ? 'Logging out…' : 'Logout'}</button></div></div>
+        <div className="security-placeholder"><strong>{t("Are you sure you want to log out?")}</strong>{error && <p className="security-modal-error">{error}</p>}<div className="security-modal-actions"><button type="button" onClick={() => setLogoutOpen(false)} disabled={busy}>{t("Cancel")}</button><button type="button" onClick={logout} disabled={busy}>{busy ? 'Logging out…'  : t('Log out')}</button></div></div>
       </Modal>}
     </main>
   );
 }
 
 function SecurityHeader() {
-  return <header className="security-topbar"><Link href="/User/Account/Profiles/" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></Link><h1>Security Center</h1><span/></header>;
+  return <header className="security-topbar"><Link href="/User/Account/Profiles/" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></Link><h1>{t("Security Center")}</h1><span/></header>;
 }
 
 function SecurityRow({ icon, title, detail, status, onClick }: { icon: string; title: string; detail: string; status?: 'alert' | 'done'; onClick: () => void }) {
