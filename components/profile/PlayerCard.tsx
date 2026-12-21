@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { supabase } from '../../lib/supabase';
 import { useAccountState } from '../../lib/useAccountState';
 import { useLanguage } from '../LanguageProvider';
@@ -8,26 +9,17 @@ import { rewardEngineRequest } from '../../lib/aviatorAdmin';
 import './PlayerCard.css';
 import { PROFILE_AVATARS, getProfileAvatarStorageKey, getProfileAvatarUrl } from '../../lib/profileAvatars';
 
-function formatJoinedDate(value: string | null) {
-  if (!value) return '—';
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return '—';
-  return date.toLocaleDateString('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit' });
-}
-
 export default function PlayerCard() {
   const account = useAccountState();
   const { t } = useLanguage();
   const [selectedAvatar, setSelectedAvatar] = useState<string | null>(null);
   const [pickerOpen, setPickerOpen] = useState(false);
-  const [joinedAt, setJoinedAt] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [currentTier, setCurrentTier] = useState<{name:string;image:string}|null>(null);
 
   useEffect(() => {
     if (!account.userId) {
       setSelectedAvatar(null);
-      setJoinedAt(null);
       return;
     }
     try {
@@ -37,15 +29,6 @@ export default function PlayerCard() {
       setSelectedAvatar(null);
     }
 
-    setJoinedAt(null);
-    // Account creation timestamp is already part of the authenticated session metadata.
-    // No wallet/balance API is called from the profile card.
-    void (async () => {
-      const { data } = await supabase.auth.getSession();
-      if (data.session?.user.id === account.userId) {
-        setJoinedAt(data.session.user.created_at ?? null);
-      }
-    })();
 
   }, [account.userId]);
 
@@ -134,10 +117,10 @@ export default function PlayerCard() {
 
         <div className="player-card-details">
           {currentTier && (
-            <div className="player-vip-badge player-tier-badge" aria-label={currentTier.name}>
+            <Link href="/User/My/LevelUp/" className="player-vip-badge player-tier-badge player-tier-badge-link" aria-label={`Open ${currentTier.name} level details`}>
               <img src={currentTier.image} alt="" />
               <strong>{currentTier.name}</strong>
-            </div>
+            </Link>
           )}
 
           <div className="player-game-id-row">
@@ -152,9 +135,6 @@ export default function PlayerCard() {
             <span className="player-nickname-edit" aria-hidden="true">✎</span>
           </div>
 
-          <div className="player-joined-row">
-            <span>{t('Joined')}: <strong>{formatJoinedDate(joinedAt)}</strong></span>
-          </div>
         </div>
 
 
