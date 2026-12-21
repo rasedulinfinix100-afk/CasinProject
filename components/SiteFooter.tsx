@@ -82,8 +82,8 @@ export default function SiteFooter() {
           gap: 3px; color: #fff; text-decoration: none; font-size: 12px; font-weight: 600;
         }
         .rr-home-footer-invite {
-          position: relative; z-index: 2; justify-self: center; align-self: start;
-          width: 58px; height: 58px; margin-top: -23px; border-radius: 50%;
+          position: relative; z-index: 2; justify-self: center; align-self: center;
+          width: 54px; height: 54px; margin-top: 0; border-radius: 50%;
           gap: 1px; color: #650b26; font-size: 13px; font-weight: 800;
           background: linear-gradient(160deg,#ffe879 0%,#ffc83f 55%,#ff9e20 100%);
           border: 3px solid rgba(255,225,112,.95);
@@ -115,7 +115,7 @@ export default function SiteFooter() {
         @media (max-width:390px) {
           .rr-home-footer-item { font-size:11px; }
           .rr-home-footer-item svg { width:25px; height:25px; }
-          .rr-home-footer-invite { width:55px; height:55px; margin-top:-21px; font-size:10px; }
+          .rr-home-footer-invite { width:50px; height:50px; margin-top:0; font-size:10px; }
           .rr-home-footer-invite svg { width:22px; height:22px; }
           .rr-home-footer .rr-home-footer-item:not(.rr-home-footer-invite) svg { width:22px !important; height:22px !important; }
         }
