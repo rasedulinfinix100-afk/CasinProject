@@ -32,8 +32,8 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
  return <section className={'sky-stage '+(running?'is-running':crashed?'is-crashed':'is-waiting')+(high?' is-high':'')+(running?' tier-'+tier:'')}>
   <svg className="sky-stage-fx" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
    <defs>
-    <linearGradient id="sky-flight-glow" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stopColor="#2563eb" stopOpacity=".05"/><stop offset="55%" stopColor={high?'#f59e0b':'#38bdf8'} stopOpacity=".2"/><stop offset="100%" stopColor={high?'#fbbf24':'#38bdf8'} stopOpacity=".48"/></linearGradient>
-    <linearGradient id="sky-flight-line" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stopColor="#2563eb"/><stop offset="58%" stopColor={high?'#f59e0b':'#38bdf8'}/><stop offset="100%" stopColor={crashed?'#ef4444':high?'#fde68a':'#f59e0b'}/></linearGradient>
+    <linearGradient id="sky-flight-glow" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stopColor={trailColor} stopOpacity=".05"/><stop offset="55%" stopColor={trailColor} stopOpacity=".2"/><stop offset="100%" stopColor={trailColor} stopOpacity=".48"/></linearGradient>
+    <linearGradient id="sky-flight-line" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stopColor={trailColor}/><stop offset="58%" stopColor={trailColor}/><stop offset="100%" stopColor={trailColor}/></linearGradient>
     <filter id="sky-trail-glow"><feGaussianBlur stdDeviation="1.2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
    </defs>
    {Array.from({length:6},(_,i)=>{const v=18+i*14;return <path key={'h'+i} d={'M0 '+v+' H100'} stroke="#94a3b8" strokeOpacity=".10" strokeWidth=".25"/>;})}
