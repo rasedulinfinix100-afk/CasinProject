@@ -6,7 +6,6 @@ import { useAccountState } from '../../lib/useAccountState';
 import SiteFooter from '../SiteFooter';
 import ProfileTopBar from './ProfileTopBar';
 import PlayerCard from './PlayerCard';
-import LevelCard from './LevelCard';
 import WalletActions from './WalletActions';
 import AccountShortcuts from './AccountShortcuts';
 import SettingsSection from './SettingsSection';
@@ -32,7 +31,6 @@ export default function ProfilePage() {
       <div className="profile-content">
         <section className="profile-identity-shell" aria-label="Profile identity, wallet actions and VIP progress">
           <PlayerCard />
-          <LevelCard />
           <WalletActions />
         </section>
         <div className="profile-member-area">
