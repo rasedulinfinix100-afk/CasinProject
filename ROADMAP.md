@@ -1,3 +1,18 @@
+## SkyCrash Pro — background engine scheduler and Admin Cron trigger (2026-12-22)
+- [x] Project 2 only: enabled pg_cron 1.6.4 and pg_net 0.20.4; no Project 1 extension/schema changes.
+- [x] Added isolated SkyCrash scheduler SQL functions: `skycrash_cron_tick()`, `skycrash_set_engine_cron(boolean)`, and `skycrash_engine_cron_status()`; execute access restricted to service_role.
+- [x] Stored the scheduler URL, internal SkyCrash engine credential and gateway publishable key in Supabase Vault; the credential is never placed in browser code.
+- [x] Added an internal `cron_tick` action to `skycrash-round-engine` v7. It validates the Vault-backed internal engine key before running a tick; normal player actions retain Project 1 authentication.
+- [x] Added `cron_control` and scheduler status to `skycrash-admin-control` v8, protected by existing `manage_settings` authorization.
+- [x] Added Admin Panel START ENGINE CRON / STOP ENGINE CRON trigger, live status and explanatory separation from Game Enabled.
+- [x] One direct non-betting scheduler invocation returned HTTP 200 with `availability: disabled`; no round or bet was created.
+- [x] Verified pg_cron and pg_net installed, Vault secret names present, Cron job currently stopped/not scheduled, and game_enabled=false.
+- [ ] Owner opens Admin Panel and tests START then STOP Cron trigger. Do not start it automatically.
+- [ ] Confirm GitHub Pages build/deploy for the latest frontend commits and verify the custom-domain Admin route.
+- [ ] Complete authenticated browser tests and a separately approved controlled real-money test before any Live-Test Ready claim.
+- Note: Supabase Cron records scheduled executions in `cron.job_run_details`; this is platform-generated scheduler history, not a saved Supabase Logs query. No Supabase Logs queries or saved log queries were created.
+- Protected Bridge, Wallet, Reward Engine, existing games, existing financial SQL and existing tables remain unchanged. Game remains disabled.
+
 ## Deposit payment-method logo sizing aligned with Withdrawal (2026-12-21)
 - [x] Match Deposit method logo container geometry to Withdrawal: full card-content width, 26px base height, 31px on wider screens, 24px on screens up to 390px, and 7px rounded corners.
 - [x] Match logo image fit behavior with full container sizing and `object-fit: contain`; preserve the existing white logo surface.
