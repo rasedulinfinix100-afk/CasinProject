@@ -7003,3 +7003,14 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Remove the Joined date row from the Profile identity card.
 - [x] Make the existing current Level badge (e.g. Gold) the single clickable entry to `/User/My/LevelUp/`.
 - [x] No LevelUp business logic, reward engine API, database or financial logic changed.
+
+
+## Security Center — reference-matched account security page (2026-12-21)
+- [x] Add the player route `/User/Account/Securitysetting/` and a Security Center entry in Member Center.
+- [x] Build the black title bar, light-gray page, white security score card, circular progress, security rows, warning text and mobile-first spacing based on the supplied reference screenshots.
+- [x] Read the signed-in user's `public.profiles` row only; show Game ID, phone, full name, email, address, birth date and profile timestamps in Personal Information.
+- [x] Allow one-time save only when personal fields have not previously been submitted; once any personal field or `submitted_at` exists, show the saved values read-only. Existing Project 1 trigger `private.enforce_profile_details_one_time()` already enforces the one-time lock.
+- [x] Show the signed-in Auth user's `last_sign_in_at` as Bangladesh local time; IP is not recorded by the available profile/Auth user fields and is labelled accordingly.
+- [x] Reuse Supabase Auth password update and local sign-out behavior; E-wallet and Transaction Password are visual placeholders only and perform no backend action.
+- [x] No SQL, migrations, existing Supabase Functions, wallet APIs, financial logic, or Project 2 resources changed.
+- [ ] Verify GitHub Actions build, live route, profile modal save/locked states, password update, logout, and responsive layout on Android and desktop.
