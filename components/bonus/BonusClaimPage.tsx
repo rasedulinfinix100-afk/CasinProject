@@ -5,8 +5,10 @@ import { useRouter } from 'next/navigation';
 import SiteFooter from '../SiteFooter';
 import { supabase } from '../../lib/supabase';
 import './BonusClaimPage.css';
+import {useLanguage} from '../LanguageProvider';
 
 export default function BonusClaimPage() {
+  const {t}=useLanguage();
   const router = useRouter();
   const [code, setCode] = useState('');
   const [animatedPlaceholder, setAnimatedPlaceholder] = useState('');
@@ -76,7 +78,7 @@ export default function BonusClaimPage() {
 
   return <>
     <main className="promo-bonus-page">
-      <header className="promo-bonus-topbar"><a href="/User/Account/Profiles/" aria-label="Back to Profile">‹</a><h1>Bonus</h1><span/></header>
+      <header className="promo-bonus-topbar"><a href="/User/Account/Profiles/" aria-label="Back to Profile">‹</a><h1>{t("Bonus")}</h1><span/></header>
       <section className="promo-bonus-content">
         <form className="promo-bonus-card promo-bonus-card--hero" onSubmit={submit}>
           <div className="promo-bonus-watermark" aria-hidden="true">
@@ -87,7 +89,7 @@ export default function BonusClaimPage() {
             <h2>Enter your promo code to claim<br/>bonus rewards instantly!</h2>
             <span className="promo-prompt-line" aria-hidden="true"/>
           </div>
-          <label className="promo-code-label" htmlFor="promo-code-input">Promo Code</label>
+          <label className="promo-code-label" htmlFor="promo-code-input">{t("Promo Code")}</label>
           <div className="promo-code-entry">
             <svg className="promo-ticket-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 14 36 7l5 9a6 6 0 0 0 2 11l-4 10-29 7-3-10a6 6 0 0 0 0-11z"/><path d="m19 18 15 15M31 17a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM17 28a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
             <span className="promo-code-divider" aria-hidden="true"/>
@@ -106,19 +108,19 @@ export default function BonusClaimPage() {
           {!claimComplete ? <>
             <div className="promo-celebration-orbit" aria-hidden="true"><span/><span/><span/><span/><span/><span/><div className="promo-gift-box"><i/><b/></div></div>
             <p className="promo-claim-eyebrow">A LITTLE SURPRISE FOR YOU</p>
-            <h2 id="promo-claim-title">Your Bonus Is On Its Way!</h2>
+            <h2 id="promo-claim-title">{t("Your Bonus Is On Its Way!")}</h2>
             <p className="promo-claim-subtitle">We are securely verifying your Promo Code…</p>
             <div className="promo-claim-progress"><span/></div>
-            <small>Please wait a moment</small>
+            <small>{t("Please wait a moment")}</small>
           </> : <>
             <div className="promo-win-confetti" aria-hidden="true"><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/></div>
             <div className="promo-win-icon" aria-hidden="true">🎉</div>
-            <p className="promo-claim-eyebrow">CONGRATULATIONS!</p>
-            <h2 id="promo-claim-title">You Got a Bonus!</h2>
+            <p className="promo-claim-eyebrow">{t("CONGRATULATIONS!")}</p>
+            <h2 id="promo-claim-title">{t("You Got a Bonus!")}</h2>
             <p className="promo-win-amount">{money(amount ?? 0)}</p>
             <p className="promo-claim-subtitle">{message}</p>
             <div className="promo-win-wallet"><span>✦</span> Added to your Main Wallet</div>
-            <button type="button" className="promo-win-close" onClick={() => { setShowClaimModal(false); setClaimComplete(false); }}>Awesome! <span>✦</span></button>
+            <button type="button" className="promo-win-close" onClick={() => { setShowClaimModal(false); setClaimComplete(false); }}>{t("Awesome!")} <span>✦</span></button>
           </>}
         </section>
       </div>}
@@ -129,7 +131,7 @@ export default function BonusClaimPage() {
           <h2 id="promo-duplicate-title">{noticeTitle}</h2>
           <p className="promo-duplicate-message">{noticeMessage}</p>
           <p className="promo-duplicate-hint">{noticeHint}</p>
-          <button type="button" onClick={() => setShowDuplicateModal(false)}>Got it</button>
+          <button type="button" onClick={() => setShowDuplicateModal(false)}>{t("Got it")}</button>
         </section>
       </div>}
       </section>
