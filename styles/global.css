@@ -2366,3 +2366,68 @@ html[data-theme-scope="player"] body .deposit-page .bonus-preview-rate,
 html[data-theme-scope="player"] body .deposit-page .deposit-payment-instructions strong {
   color:#FF536D !important;
 }
+
+
+/* Deposit page — dark-theme specificity correction.
+   Match the active dark/player theme selectors so these Deposit-only values win
+   over legacy theme overrides. No shared theme or wallet logic is changed. */
+html[data-theme="dark"][data-theme-scope="player"] body .deposit-page .deposit-topbar {
+  background:linear-gradient(180deg,rgba(24,0,5,.98),rgba(10,4,8,.97)) !important;
+  border-bottom:1px solid rgba(255,35,70,.72) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .deposit-page .currency-symbol {
+  background:#24131A !important;
+  border:1px solid rgba(255,35,70,.65) !important;
+  color:#FF1744 !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .deposit-page .deposit-method-card {
+  background:#100D13 !important;
+  border:1px solid rgba(255,35,70,.38) !important;
+  color:#FFFFFF !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .deposit-page .deposit-method-card.selected {
+  background:linear-gradient(145deg,#3A0009,#241018) !important;
+  border:1.5px solid #FF2453 !important;
+  color:#FFFFFF !important;
+  box-shadow:0 0 12px rgba(255,0,45,.22) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .deposit-page .deposit-method-check {
+  background:#FF1744 !important;
+  color:#FFFFFF !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .deposit-page .deposit-presets button.active,
+html[data-theme="dark"][data-theme-scope="player"] body .deposit-page .deposit-presets button[aria-pressed="true"] {
+  background:linear-gradient(145deg,#3A0009,#241018) !important;
+  border:1.5px solid #FF2453 !important;
+  color:#FFFFFF !important;
+  box-shadow:0 0 12px rgba(255,0,45,.22) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .deposit-page .deposit-presets .no-bonus-preset.active {
+  background:linear-gradient(145deg,#3A0009,#241018) !important;
+  border:1.5px solid #FF2453 !important;
+  color:#FFFFFF !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .deposit-page .preset-bonus {
+  background:#FF1744 !important;
+  color:#FFFFFF !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .deposit-page .deposit-bonus-link,
+html[data-theme="dark"][data-theme-scope="player"] body .deposit-page .deposit-bonus-link-row .deposit-bonus-link,
+html[data-theme="dark"][data-theme-scope="player"] body .deposit-page .deposit-bonus-link span {
+  color:#FF536D !important;
+  background:transparent !important;
+  border-color:transparent !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .deposit-page .deposit-amount-field:focus-within {
+  border-color:#FF1744 !important;
+  outline:0 !important;
+  box-shadow:0 0 0 2px rgba(255,23,68,.2) !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .deposit-page .guideline-alert {
+  background:#FF1744 !important;
+  color:#FFFFFF !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body .deposit-page :is(input,button,a):focus-visible {
+  outline:2px solid #FF1744 !important;
+  outline-offset:2px !important;
+}
