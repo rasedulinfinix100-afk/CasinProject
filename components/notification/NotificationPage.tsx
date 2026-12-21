@@ -32,31 +32,7 @@ function clearCache(){
 function delay(ms:number){return new Promise(resolve=>window.setTimeout(resolve,ms));}
 function NoticeTypeIcon({type}:{type:string}){if(type.startsWith('deposit'))return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5h17v10a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-10Z"/><path d="M3.5 8.5 5 5.8A2 2 0 0 1 6.8 4.5h10.4A2 2 0 0 1 19 5.8l1.5 2.7"/><path d="M12 1.8v10m-3.5-3.5L12 11.8l3.5-3.5"/><path d="M16.5 14.5h1"/></svg>;if(type.startsWith('withdrawal'))return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5h17v10a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-10Z"/><path d="M3.5 8.5 5 5.8A2 2 0 0 1 6.8 4.5h10.4A2 2 0 0 1 19 5.8l1.5 2.7"/><path d="M12 13.8v-10m-3.5 3.5L12 3.8l3.5 3.5"/><path d="M16.5 14.5h1"/></svg>;return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 14.8 9l6.2.8-4.5 4.3 1.1 6.2L12 17.2l-5.6 3.1 1.1-6.2L3 9.8 9.2 9 12 3Z"/></svg>;}
 
-const noticeTranslations:Record<string,string>={
- 'Unable to load notifications':'নোটিফিকেশন লোড করা যায়নি',
- 'Deposit request submitted':'ডিপোজিট অনুরোধ জমা হয়েছে',
- 'Your deposit request is pending review.':'আপনার ডিপোজিট অনুরোধ পর্যালোচনার অপেক্ষায় আছে।',
- 'Deposit approved':'ডিপোজিট অনুমোদিত হয়েছে',
- 'Your deposit has been approved and added to your balance.':'আপনার ডিপোজিট অনুমোদিত হয়েছে এবং ব্যালেন্সে যোগ হয়েছে।',
- 'Deposit rejected':'ডিপোজিট বাতিল হয়েছে',
- 'Your deposit request was rejected.':'আপনার ডিপোজিট অনুরোধ বাতিল করা হয়েছে।',
- 'Withdrawal request submitted':'উত্তোলনের অনুরোধ জমা হয়েছে',
- 'Your withdrawal request is pending review.':'আপনার উত্তোলনের অনুরোধ পর্যালোচনার অপেক্ষায় আছে।',
- 'Withdrawal approved':'উত্তোলন অনুমোদিত হয়েছে',
- 'Your withdrawal request has been approved.':'আপনার উত্তোলনের অনুরোধ অনুমোদিত হয়েছে।',
- 'Withdrawal paid':'উত্তোলন পরিশোধ করা হয়েছে',
- 'Your withdrawal has been paid successfully.':'আপনার উত্তোলন সফলভাবে পরিশোধ করা হয়েছে।',
- 'Withdrawal rejected':'উত্তোলন বাতিল হয়েছে',
- 'Your withdrawal request was rejected.':'আপনার উত্তোলনের অনুরোধ বাতিল করা হয়েছে।',
- 'Promotion':'প্রমোশন',
- 'Announcement':'ঘোষণা',
- 'New promotion':'নতুন প্রমোশন',
- 'Bonus credited':'বোনাস যোগ হয়েছে',
- 'Your bonus has been credited to your wallet.':'আপনার বোনাস ওয়ালেটে যোগ হয়েছে।',
- 'Turnover completed':'টার্নওভার সম্পন্ন হয়েছে',
- 'Your turnover requirement has been completed.':'আপনার টার্নওভারের শর্ত পূরণ হয়েছে।'
-};
-const getNoticeText=(value:string,t:(value:string)=>string)=>t(noticeTranslations[value]??value);
+const getNoticeText=(value:string,t:(value:string)=>string)=>t(value);
 
 export default function NotificationPage(){
  const router=useRouter();const {t}=useLanguage();
