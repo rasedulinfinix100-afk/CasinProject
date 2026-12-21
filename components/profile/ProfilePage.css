@@ -401,3 +401,6 @@ html[data-theme="dark"][data-theme-scope="player"] body .profile-page .profile-t
 html[data-theme="dark"][data-theme-scope="player"] body .profile-page .profile-back{
   color:#FFFFFF!important;
 }
+
+/* Profile page has no fixed bottom navigation; avoid reserving footer space. */
+.profile-page{padding-bottom:calc(18px + env(safe-area-inset-bottom))!important}
