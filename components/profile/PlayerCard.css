@@ -36,3 +36,13 @@
 .player-tier-badge img{width:34px;height:34px;flex:0 0 34px;object-fit:contain}
 .player-tier-badge strong{font-size:17px;font-weight:850;letter-spacing:.2px;color:#fff}
 @media(max-width:370px){.player-tier-badge{height:38px;padding:3px 10px}.player-tier-badge img{width:29px;height:29px;flex-basis:29px}.player-tier-badge strong{font-size:15px}}
+
+/* The tier badge is the sole Level entry point; keep its existing badge appearance. */
+.profile-page .player-tier-badge-link,
+.profile-page .player-tier-badge-link:visited{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  color:#fff4f5!important;text-decoration:none!important;cursor:pointer!important;
+  -webkit-tap-highlight-color:transparent;
+}
+.profile-page .player-tier-badge-link:active{transform:scale(.97)!important;filter:brightness(1.12)!important}
+.profile-page .player-tier-badge-link:focus-visible{outline:2px solid #FFD21C!important;outline-offset:3px!important}
