@@ -2368,3 +2368,55 @@ html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-verified
 html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-verified-screen .deposit-success-check path {
   stroke:#111111 !important;
 }
+
+
+/* Final logo plate correction: restore the white, rounded logo tile from the reference. */
+html[data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card .deposit-method-mark,
+html[data-theme="dark"][data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card .deposit-method-mark {
+  width:88% !important;
+  height:48px !important;
+  min-height:48px !important;
+  display:grid !important;
+  place-items:center !important;
+  overflow:hidden !important;
+  border-radius:10px !important;
+  background:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card .deposit-method-mark img,
+html[data-theme="dark"][data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card .deposit-method-mark img {
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  max-width:none !important;
+  max-height:none !important;
+  object-fit:contain !important;
+  object-position:center !important;
+  border:0 !important;
+  border-radius:10px !important;
+  padding:5px 12px !important;
+  background:#FFFFFF !important;
+}
+@media(max-width:390px) {
+  html[data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card .deposit-method-mark,
+  html[data-theme="dark"][data-theme-scope="player"] body main.deposit-page.page-enter .deposit-method-grid .deposit-method-card .deposit-method-mark {
+    height:46px !important;
+    min-height:46px !important;
+  }
+}
+
+/* Remove the extra square focus frame around the amount field on touch devices. */
+html[data-theme-scope="player"] body main.deposit-page.page-enter .deposit-amount-field:focus-within,
+html[data-theme="dark"][data-theme-scope="player"] body main.deposit-page.page-enter .deposit-amount-field:focus-within {
+  outline:none !important;
+  outline-offset:0 !important;
+  box-shadow:none !important;
+}
+html[data-theme-scope="player"] body main.deposit-page.page-enter .deposit-amount-field input:focus,
+html[data-theme-scope="player"] body main.deposit-page.page-enter .deposit-amount-field input:focus-visible,
+html[data-theme="dark"][data-theme-scope="player"] body main.deposit-page.page-enter .deposit-amount-field input:focus,
+html[data-theme="dark"][data-theme-scope="player"] body main.deposit-page.page-enter .deposit-amount-field input:focus-visible {
+  outline:none !important;
+  outline-offset:0 !important;
+  box-shadow:none !important;
+  -webkit-tap-highlight-color:transparent !important;
+}
