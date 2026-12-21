@@ -135,7 +135,7 @@ export default function SiteHeader() {
           box-sizing: border-box; padding: calc(5px + env(safe-area-inset-top)) 12px 5px;
           display: flex; align-items: center; justify-content: space-between;
           border: 1px solid rgba(255,35,70,.72) !important; border-top: 0 !important;
-          border-radius: 0 0 17px 17px;
+          border-radius: 0 !important;
           background: linear-gradient(112deg,#FF536D 0%,#F32950 48%,#B90032 100%) !important;
           color: #fff !important;
           box-shadow: 0 5px 22px rgba(255,0,42,.28), inset 0 -1px 0 rgba(255,255,255,.2);
@@ -179,8 +179,9 @@ export default function SiteHeader() {
           border:1px solid rgba(255,35,70,.72) !important;
         }
         .site-header .notification-dot { background:#ff1744 !important; border:1px solid #fff; }
-        .site-header .button-primary {
-          background:linear-gradient(180deg,#ff3458,#b90032) !important;
+        .site-header .header-right > .button.button-primary {
+          background:linear-gradient(112deg,#FF536D 0%,#F32950 48%,#B90032 100%) !important;
+          background-color:#F32950 !important;
           border:1px solid rgba(255,100,125,.8) !important; color:#fff !important;
           box-shadow:0 0 12px rgba(255,0,42,.2) !important;
         }
