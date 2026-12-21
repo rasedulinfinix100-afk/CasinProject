@@ -25,10 +25,11 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
  const angle=Math.atan2(dy,dx)*180/Math.PI;
  const curve='M '+p0.x+' '+p0.y+' C '+p1.x+' '+p1.y+' '+p2.x+' '+p2.y+' '+p3.x+' '+p3.y;
  const fill=curve+' L '+p3.x+' 100 L 5 100 Z';
- const high=value>=5,altitude=running?Math.min(99999,Math.floor((value-1)*125)):0;
+ const tier=value<1.2?'low':value<4?'base':value<10?'purple':'gold';
+ const high=value>=10,altitude=running?Math.min(99999,Math.floor((value-1)*125)):0;
  const speed=running?Math.max(1,Math.round(value*18)):0;
- const trailColor=crashed?'#ef4444':high?'#fbbf24':'#38bdf8';
- return <section className={'sky-stage '+(running?'is-running':crashed?'is-crashed':'is-waiting')+(high?' is-high':'')}>
+ const trailColor=crashed?'#DC2626':tier==='low'?'#EF4444':tier==='base'?'#59D2FE':tier==='purple'?'#8B5CF6':'#F59E0B';
+ return <section className={'sky-stage '+(running?'is-running':crashed?'is-crashed':'is-waiting')+(high?' is-high':'')+(running?' tier-'+tier:'')}>
   <svg className="sky-stage-fx" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
    <defs>
     <linearGradient id="sky-flight-glow" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stopColor="#2563eb" stopOpacity=".05"/><stop offset="55%" stopColor={high?'#f59e0b':'#38bdf8'} stopOpacity=".2"/><stop offset="100%" stopColor={high?'#fbbf24':'#38bdf8'} stopOpacity=".48"/></linearGradient>
@@ -45,7 +46,7 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
   <div className="sky-telemetry"><span>ALT {String(altitude).padStart(4,'0')}m</span><span className="sky-speed">{running?'SPD '+speed+' KM/H':crashed?'FLIGHT ENDED':'SPD --'}</span><button onClick={onFairness}>PROVABLY FAIR</button></div>
   {!crashed&&<div className={'sky-jet '+(running?'in-flight':'parked')+(high?' high-speed':'')} style={{left:(running?x:8)+'%',top:(running?y:89)+'%',transform:'translate(-28px,-26px) rotate('+(running?angle:0)+'deg)'}}><svg viewBox="0 0 108 52" aria-hidden="true"><defs><linearGradient id="jet-body" x1="16" y1="16" x2="93" y2="36"><stop stopColor="#f8fafc"/><stop offset=".55" stopColor="#cbd5e1"/><stop offset="1" stopColor="#64748b"/></linearGradient><radialGradient id="jet-exhaust"><stop stopColor={high?'#fbbf24':'#38bdf8'}/><stop offset="1" stopColor="#3563eb" stopOpacity="0"/></radialGradient></defs><ellipse cx="12" cy="26" rx="12" ry="5" fill="url(#jet-exhaust)"/><path d="M36 27L20 46H42L58 27H36Z" fill="#334155"/><path d="M16 25L6 9H19L29 25H16Z" fill="#e11d48"/><path d="M16 26C24 18 40 15 68 17C82 18 90 22 93 26C90 30 82 34 68 35C40 37 24 34 16 26Z" fill="url(#jet-body)"/><path d="M56 17.5C65 17.5 72 19.5 76 23H56V17.5Z" fill="#0f172a"/><path d="M58 19.5L70 22.5H58V19.5Z" fill="#38bdf8" opacity=".8"/><path d="M89 22L97 26L89 30V22Z" fill="#f59e0b"/><g className="sky-propeller"><ellipse cx="94" cy="26" rx="2.2" ry="16" fill="#f8fafc"/></g></svg></div>}
   {crashed&&<div className="sky-crash-burst" key={round?.id??'crash'} style={{left:x+"%",top:y+"%"}}><i/><i/><i/><i/><b>✦</b></div>}
-  <div className="sky-hud"><div className="sky-hud-sub">{running?(value>=5?'CRUISING...':'ASCENDING...'):crashed?'FLIGHT CRASHED':remain>0?'LAUNCHING...':'READY'}</div>{running||crashed?<strong className={'sky-hud-x '+(crashed?'crashed':'')}>{value.toFixed(2)}x</strong>:<strong className="sky-hud-count">{remain>0?remain:availability==='disabled'?'—':'READY'}</strong>}{running&&<small>{high?'HIGH MULTIPLIER · ':'LIVE MULTIPLIER · '}SERVER SYNC</small>}{crashed&&<small>SERVER CRASH RESULT · ROUND COMPLETE</small>}{!running&&!crashed&&<small>{availability==='disabled'?'GAME UNAVAILABLE':'PLANE READY AT RUNWAY'}</small>}</div>
+  <div className="sky-hud"><div className="sky-hud-sub">{running?(value>=5?'CRUISING...':'ASCENDING...'):crashed?'FLIGHT CRASHED':remain>0?'LAUNCHING...':'READY'}</div>{running||crashed?<strong className={'sky-hud-x '+(crashed?'crashed':'tier-'+tier)}>{value.toFixed(2)}x</strong>:<strong className="sky-hud-count">{remain>0?remain:availability==='disabled'?'—':'READY'}</strong>}{running&&<small>{high?'HIGH MULTIPLIER · ':'LIVE MULTIPLIER · '}SERVER SYNC</small>}{crashed&&<small>SERVER CRASH RESULT · ROUND COMPLETE</small>}{!running&&!crashed&&<small>{availability==='disabled'?'GAME UNAVAILABLE':'PLANE READY AT RUNWAY'}</small>}</div>
   {crashed&&<div className="sky-crash-flash">CRASHED</div>}
   <div className="sky-stage-bottom"><span>ROUND #{round?.round_no??'—'}</span><span>{round?.server_seed_hash?'HASH '+round.server_seed_hash.slice(0,12)+'…':'SERVER VERIFIED ROUND'}</span></div>
  </section>;
