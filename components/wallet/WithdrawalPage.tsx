@@ -95,7 +95,7 @@ export default function WithdrawalPage(){
  const cards:DepositMethod[]=enabledMethods.map(m=>({id:m.code,name:m.name,mark:BRANDS[m.code].mark,logoPath:m.logo_path||BRANDS[m.code].logoPath,logoUrl:m.logo_url||undefined,officialUrl:BRANDS[m.code].officialUrl}));
 
  return <main className="withdraw-page page-enter">
-  <header className="deposit-topbar"><Link href="/User/Account/Profiles/" className="deposit-back" aria-label="Back to profile">‹</Link><h1>Withdraw</h1><span className="deposit-topbar-space"/></header>
+  <header className="deposit-topbar"><Link href="/User/Account/Profiles/" className="deposit-back" aria-label="Back to profile">‹</Link><h1>{t('Withdraw')}</h1><span className="deposit-topbar-space"/></header>
   <div className="deposit-content">
    <section className="deposit-panel">
     <div className="deposit-currency-row"><span>{t('Wallet Balance')}</span><div className="deposit-currency"><span className="currency-symbol">৳</span>{balanceLoading?<span className="withdraw-balance-skeleton" aria-label="Loading wallet balance"/>:<strong>{fmt(balance)}</strong>}</div></div>
@@ -106,10 +106,10 @@ export default function WithdrawalPage(){
      <div className="deposit-method-grid withdraw-method-grid">{cards.map(m=><DepositMethodCard key={m.id} method={m} selected={method===m.id} onSelect={choose}/>)}</div>
      <form onSubmit={submit}>
       <div className="deposit-amount-heading"><label htmlFor="withdraw-amount">{t('Min')} <span>({fmt(Number(config?.min_amount||0))} – {fmt(Number(config?.max_amount||0))})</span></label></div>
-      <div className={'deposit-amount-field'+(amount&&(amountN<Number(config?.min_amount)||amountN>Number(config?.max_amount)||amountN>available)?' invalid':'')}><input id="withdraw-amount" type="number" inputMode="decimal" min={config?.min_amount} max={config?.max_amount} step="0.01" value={amount} onChange={e=>setAmount(e.target.value)} placeholder="Enter amount"/><strong>BDT</strong></div>
+      <div className={'deposit-amount-field'+(amount&&(amountN<Number(config?.min_amount)||amountN>Number(config?.max_amount)||amountN>available)?' invalid':'')}><input id="withdraw-amount" type="number" inputMode="decimal" min={config?.min_amount} max={config?.max_amount} step="0.01" value={amount} onChange={e=>setAmount(e.target.value)} placeholder={t("Enter amount")}/><strong>{t("BDT")}</strong></div>
       <p className="deposit-amount-help">{amount&&amountN>available?t('Amount exceeds available balance.'):amount&&(amountN<Number(config?.min_amount)||amountN>Number(config?.max_amount))?t('Enter an amount within the configured limits.'):t('Admin-configured minimum and maximum withdrawal limits apply.')}</p>
       <div className="deposit-presets withdraw-presets">{PRESETS.filter(v=>config&&v>=config.min_amount&&v<=config.max_amount&&v<=available).map(v=><button type="button" key={v} className={amountN===v?'active':''} onClick={()=>setAmount(String(v))}><span className="preset-amount">৳ {v.toLocaleString('en-BD')}</span></button>)}</div>
-      <label className="deposit-extra-field">bKash / Nagad / Rocket / Upay Account Number<input required inputMode="numeric" autoComplete="tel" maxLength={11} value={account} onChange={e=>setAccount(e.target.value.replace(/\D/g,'').slice(0,11))} placeholder="01XXXXXXXXX"/><small>Enter the registered 11-digit mobile wallet number.</small></label>
+      <label className="deposit-extra-field">{t("Withdrawal account number")}<input required inputMode="numeric" autoComplete="tel" maxLength={11} value={account} onChange={e=>setAccount(e.target.value.replace(/\D/g,'').slice(0,11))} placeholder={t("Mobile wallet number")}/><small>{t("Enter the registered 11-digit mobile wallet number.")}</small></label>
       {error&&<p className="deposit-notice error" role="alert">{error}</p>}{notice&&<p className="deposit-notice" role="status">{notice}</p>}
       <button className="deposit-submit" type="submit" disabled={!valid||busy}>{busy?t('Processing…'):t('Submit Withdrawal Request')} <span aria-hidden="true">↗</span></button>
      </form>
