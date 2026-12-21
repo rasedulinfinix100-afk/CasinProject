@@ -345,6 +345,9 @@ const bn:Record<string,string>={
 "No account yet?":"এখনো অ্যাকাউন্ট নেই?",
 "Already have an account?":"ইতিমধ্যে অ্যাকাউন্ট আছে?",
 "Login now":"এখনই লগইন করুন"
+
+'Open menu':'মেনু খুলুন','Hide password':'পাসওয়ার্ড লুকান','Show password':'পাসওয়ার্ড দেখান','Remember':'মনে রাখুন','Forgot password?':'পাসওয়ার্ড ভুলে গেছেন?','or connect with':'অথবা যুক্ত হোন','Change language':'ভাষা পরিবর্তন করুন','Live Chat':'লাইভ চ্যাট','Account balance':'অ্যাকাউন্ট ব্যালেন্স','Loading balance':'ব্যালেন্স লোড হচ্ছে','Member Center':'মেম্বার সেন্টার','My Reward':'আমার পুরস্কার','Profit And Loss':'লাভ ও ক্ষতি','Deposit Record':'ডিপোজিট রেকর্ড','Withdrawal Record':'উত্তোলনের রেকর্ড','Create and track support tickets':'সাপোর্ট টিকিট তৈরি ও অনুসরণ করুন','Display mode':'ডিসপ্লে মোড','Choose your preferred appearance':'আপনার পছন্দের চেহারা নির্বাচন করুন','Dark':'ডার্ক','Light':'লাইট','Player account information':'প্লেয়ার অ্যাকাউন্টের তথ্য','Choose profile avatar':'প্রোফাইল ছবি নির্বাচন করুন','Copy Game ID':'গেম আইডি কপি করুন','Refresh transactions':'লেনদেন রিফ্রেশ করুন','Transaction type':'লেনদেনের ধরন','Only transactions linked to your signed-in account are shown.':'শুধু আপনার লগইন করা অ্যাকাউন্টের লেনদেন দেখানো হয়।','All Bets':'সব বেট','Loading bet history…':'বেটের ইতিহাস লোড হচ্ছে…','No bet history found for this game.':'এই গেমের কোনো বেটের ইতিহাস পাওয়া যায়নি।','Bet Amount':'বেটের পরিমাণ','Payout':'পেআউট','You have reached the end of your bet history.':'আপনি বেটের ইতিহাসের শেষ পর্যন্ত পৌঁছেছেন।','Loading Support…':'সাপোর্ট লোড হচ্ছে…','CASINO HELP CENTER':'ক্যাসিনো সহায়তা কেন্দ্র','Support Center':'সাপোর্ট সেন্টার','Send us a message and continue the conversation in your ticket.':'আমাদের বার্তা পাঠান এবং টিকিটে কথোপকথন চালিয়ে যান।','Back to Profile':'প্রোফাইলে ফিরে যান','Verified account':'যাচাইকৃত অ্যাকাউন্ট','Create a Support Ticket':'সাপোর্ট টিকিট তৈরি করুন','Category':'ক্যাটাগরি','Subject':'বিষয়','Briefly describe your issue':'আপনার সমস্যাটি সংক্ষেপে লিখুন','Message':'বার্তা','Explain your question or issue in detail…':'আপনার প্রশ্ন বা সমস্যা বিস্তারিত লিখুন…','Submit Ticket':'টিকিট জমা দিন','Your Tickets':'আপনার টিকিট','You have not submitted any tickets yet.':'আপনি এখনো কোনো টিকিট জমা দেননি।','Send Reply':'উত্তর পাঠান','Sending…':'পাঠানো হচ্ছে…','Write your reply…':'আপনার উত্তর লিখুন…','This ticket is closed. You cannot send more replies.':'এই টিকিট বন্ধ। আর উত্তর পাঠানো যাবে না।','Share with your friends':'বন্ধুদের সঙ্গে শেয়ার করুন','Share Invite Link':'আমন্ত্রণ লিংক শেয়ার করুন','Copy Link':'লিংক কপি করুন','Referral Commission Balance':'রেফারেল কমিশন ব্যালেন্স','Minimum transfer:':'সর্বনিম্ন ট্রান্সফার:','Enter amount (BDT)':'পরিমাণ লিখুন (BDT)','Retry Transfer':'আবার ট্রান্সফার করুন','Commission opportunities':'কমিশনের সুযোগ','Successful Signup':'সফল নিবন্ধন','Successful Deposit':'সফল ডিপোজিট','Paid-out Withdrawal':'পরিশোধিত উত্তোলন','Commission summary':'কমিশনের সারসংক্ষেপ','Total Income':'মোট আয়','Available balance:':'ব্যবহারযোগ্য ব্যালেন্স:','Invitation Rewards':'আমন্ত্রণ পুরস্কার','Deposit Rebates':'ডিপোজিট রিবেট','Withdrawal Rebates':'উত্তোলন রিবেট','Commission history':'কমিশনের ইতিহাস','No data':'কোনো তথ্য নেই','Invited List':'আমন্ত্রিত তালিকা','Registration date:':'নিবন্ধনের তারিখ:','Bonus credited':'বোনাস যোগ হয়েছে','Deposit required':'ডিপোজিট প্রয়োজন','Device already used':'ডিভাইস ইতিমধ্যে ব্যবহৃত','Not eligible':'যোগ্য নয়','Transfer Turnover':'ট্রান্সফার টার্নওভার','Locked':'লক করা','Daily Bonus':'দৈনিক বোনাস','Weekly Bonus':'সাপ্তাহিক বোনাস','Monthly Bonus':'মাসিক বোনাস','24-hour reward cycle':'২৪ ঘণ্টার পুরস্কার চক্র','Your weekly milestone':'আপনার সাপ্তাহিক মাইলফলক','Your monthly milestone':'আপনার মাসিক মাইলফলক','Claim Rebate':'রিবেট দাবি করুন','Level Rewards':'লেভেল পুরস্কার','No Levels configured yet.':'এখনো কোনো লেভেল সেট করা হয়নি।','Claim History':'দাবির ইতিহাস','Rebate Bonus':'রিবেট বোনাস','Level Bonus':'লেভেল বোনাস','No Level Bonus history yet.':'এখনো কোনো লেভেল বোনাসের ইতিহাস নেই।','No Rebate Bonus history yet.':'এখনো কোনো রিবেট বোনাসের ইতিহাস নেই।','Loading verified Wager progress…':'যাচাইকৃত বেটের অগ্রগতি লোড হচ্ছে…','Awesome!':'দারুণ!','Got it':'বুঝেছি','Your Bonus Is On Its Way!':'আপনার বোনাস আসছে!','You Got a Bonus!':'আপনি বোনাস পেয়েছেন!','Added to your Main Wallet':'আপনার মেইন ওয়ালেটে যোগ হয়েছে','Promo Code':'প্রোমো কোড','bonus rewards instantly!':'তাৎক্ষণিক বোনাস পুরস্কার!','Please wait a moment':'একটু অপেক্ষা করুন','CONGRATULATIONS!':'অভিনন্দন!','A LITTLE SURPRISE FOR YOU':'আপনার জন্য ছোট্ট চমক','PROMO CODE NOTICE':'প্রোমো কোড বিজ্ঞপ্তি','Deposit Rebate':'ডিপোজিট রিবেট','Withdrawal Rebate':'উত্তোলন রিবেট','Invitation Reward':'আমন্ত্রণ পুরস্কার','Copy':'কপি করুন','Registers':'নিবন্ধন','Valid Referral':'বৈধ রেফারেল','Earnings':'আয়','Enter a valid amount up to 2 decimal places.':'সঠিক পরিমাণ লিখুন (সর্বোচ্চ ২ দশমিক ঘর)।','Insufficient Referral Commission Balance.':'রেফারেল কমিশন ব্যালেন্স পর্যাপ্ত নয়।','Referral link copied.':'রেফারেল লিংক কপি হয়েছে।','Unable to copy automatically. Select and copy the link.':'স্বয়ংক্রিয়ভাবে কপি করা যায়নি। লিংক নির্বাচন করে কপি করুন।','Transfer failed. Retry the same transfer to safely confirm its status.':'ট্রান্সফার ব্যর্থ হয়েছে। অবস্থা নিশ্চিত করতে একই ট্রান্সফার আবার চেষ্টা করুন।','Open menu':'মেনু খুলুন','Account balance':'অ্যাকাউন্ট ব্যালেন্স','Remember':'মনে রাখুন','Forgot password?':'পাসওয়ার্ড ভুলে গেছেন?','or connect with':'অথবা যুক্ত হোন','Change language':'ভাষা পরিবর্তন করুন','Live Chat':'লাইভ চ্যাট'
+
 };
 
 const textOriginals=new WeakMap<Text,string>();
@@ -354,49 +357,7 @@ export function LanguageProvider({children}:{children:ReactNode}){
  const [language,setLanguageState]=useState<Language>('en');
  useEffect(()=>{try{const saved=localStorage.getItem('casino-language');if(saved==='bn'||saved==='en')setLanguageState(saved);}catch{}},[]);
  useEffect(()=>{document.documentElement.lang=language;},[language]);
- useEffect(()=>{
-  const attributes=['placeholder','title','aria-label'];
-  const translateText=(node:Text)=>{
-   const parent=node.parentElement;
-   if(!parent||parent.closest('script,style,textarea,[data-no-translate]'))return;
-   const original=textOriginals.get(node)??node.nodeValue??'';
-   if(!textOriginals.has(node))textOriginals.set(node,original);
-   const trimmed=original.trim();
-   if(!trimmed)return;
-   const translated=language==='bn'?(bn[trimmed]??trimmed):original;
-   if(node.nodeValue!==translated)node.nodeValue=translated;
-  };
-  const translateElement=(element:Element)=>{
-   if(element.closest('script,style,[data-no-translate]'))return;
-   let saved=attributeOriginals.get(element);
-   if(!saved){saved=new Map();attributeOriginals.set(element,saved);}
-   for(const name of attributes){
-    const current=element.getAttribute(name);
-    if(current===null)continue;
-    if(!saved.has(name))saved.set(name,current);
-    const original=saved.get(name)??current;
-    const translated=language==='bn'?(bn[original]??original):original;
-    if(current!==translated)element.setAttribute(name,translated);
-   }
-  };
-  const scan=(root:ParentNode)=>{
-   if(root instanceof Element)translateElement(root);
-   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
-   let node:Node|null;
-   while((node=walker.nextNode()))translateText(node as Text);
-   if(root instanceof Element)root.querySelectorAll('*').forEach(translateElement);
-  };
-  scan(document.body);
-  const observer=new MutationObserver(records=>{
-   for(const record of records){
-    if(record.type==='characterData'&&record.target instanceof Text)translateText(record.target);
-    record.addedNodes.forEach(node=>{if(node instanceof Element||node instanceof DocumentFragment)scan(node);else if(node instanceof Text)translateText(node);});
-    if(record.type==='attributes'&&record.target instanceof Element)translateElement(record.target);
-   }
-  });
-  observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attributes});
-  return()=>observer.disconnect();
- },[language]);
+
 
  const setLanguage=useCallback((next:Language)=>{setLanguageState(next);try{localStorage.setItem('casino-language',next);}catch{}},[]);
  const t=useCallback((value:string)=>language==='bn'?(bn[value]??value):value,[language]);
