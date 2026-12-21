@@ -5,6 +5,7 @@ import {useRouter} from 'next/navigation';
 import {createClient} from '@supabase/supabase-js';
 import {supabase} from '../../lib/supabase';
 import './ProfitLossPage.css';
+import {useLanguage} from '../LanguageProvider';
 
 const gamingSupabase=createClient(
  'https://tvmzoquucfxtqddmftid.supabase.co',
@@ -19,6 +20,7 @@ const money=(n:number)=>'৳ '+Number(n||0).toLocaleString('en-BD',{minimumFract
 const titleFor=(key:string)=>key==='aviator'?'Aviator':key==='aviator_studio'?'Aviator Studio':key==='limbo'?'Limbo':key.replaceAll('_',' ').replace(/\\b\\w/g,c=>c.toUpperCase());
 function EmptyIllustration(){return <svg className="pl-empty-art" viewBox="0 0 300 220" role="img" aria-label="No report data"><g fill="none" stroke="#159bd0" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"><path d="M65 111h170l15 87H50z"/><path d="M65 111l15-52h140l15 52"/><path d="M66 111h58c0 18 12 27 26 27s26-9 26-27h58"/><path d="M145 79c-15-25 8-44 24-30 17 15-4 35-19 45"/><path d="M151 94c28-12 54-35 72-65" strokeDasharray="7 8"/><path d="m208 28 29-18-8 34-8-12-13-4z" fill="#159bd0"/></g><g fill="#159bd0"><circle cx="37" cy="48" r="4"/><circle cx="264" cy="68" r="5"/><path d="m40 92 4 8 8 4-8 4-4 8-4-8-8-4 8-4zM257 15l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g></svg>}
 export default function ProfitLossPage(){
+ const {t}=useLanguage();
  const router=useRouter();
  const [report,setReport]=useState<Report|null>(null);
  const [loading,setLoading]=useState(true);
