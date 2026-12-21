@@ -260,3 +260,7 @@ html[data-theme="dark"][data-theme-scope="player"] body .profile-page .profile-c
  .profile-page .account-shortcuts>.account-shortcut{min-height:110px!important;font-size:12px!important}
  .profile-page .account-shortcuts>.account-shortcut .shortcut-icon{width:64px!important;height:64px!important;flex-basis:64px!important}
 }
+
+/* Keep the real Member Center heading once; suppress legacy pseudo-heading duplicate. */
+.profile-page .profile-member-area>.account-shortcuts::before,
+.profile-page .account-shortcuts::before{content:none!important;display:none!important}
