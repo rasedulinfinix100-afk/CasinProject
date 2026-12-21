@@ -76,11 +76,9 @@ export function loadPlayerTierForUser(userId: string): Promise<PlayerTier | null
     return tier;
   })();
 
+  // Keep the settled promise for this login session as an in-memory fallback
+  // when browser sessionStorage is unavailable. Logout clears this map.
   inFlight.set(userId, request);
-  void request.then(
-    () => { if (inFlight.get(userId) === request) inFlight.delete(userId); },
-    () => { if (inFlight.get(userId) === request) inFlight.delete(userId); }
-  );
   return request;
 }
 
