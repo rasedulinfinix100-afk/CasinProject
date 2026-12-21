@@ -6978,3 +6978,9 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Fit report header, filters, empty state and one-line Bangladesh-time reminder into the mobile viewport without page scrolling when there is no report data.
 - [x] Keep scroll available inside report content when populated report details exceed the viewport.
 - [x] CSS-only page refinement; no API, database, wallet or financial logic changed.
+
+
+## Final Personal Report filter sizing and text contrast fix (2026-12-21)
+- [x] Force compact reference-like widths for Today, Yesterday, 7-days and Date controls with scoped high-specificity styles.
+- [x] Force visible dark text for Total Bet, Total Return, bet counts, game report and rebate values.
+- [x] Keep the changes CSS-only and scoped to Profit/Loss; no business, financial or API logic changed.
