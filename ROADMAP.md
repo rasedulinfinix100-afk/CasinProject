@@ -6971,3 +6971,10 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Scale the illustration down on short-height mobile screens.
 - [x] Only ProfitLossPage.css and this roadmap entry changed; no API or financial logic changed.
 - [ ] Verify on live Android viewport after deployment.
+
+
+## Personal Report compact viewport refinement (2026-12-21)
+- [x] Compact empty-state illustration and restore clearly visible "No data" label.
+- [x] Fit report header, filters, empty state and one-line Bangladesh-time reminder into the mobile viewport without page scrolling when there is no report data.
+- [x] Keep scroll available inside report content when populated report details exceed the viewport.
+- [x] CSS-only page refinement; no API, database, wallet or financial logic changed.
