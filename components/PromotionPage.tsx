@@ -1,6 +1,7 @@
 'use client';
 
 import SiteHeader from './SiteHeader';
+import SiteFooter from './SiteFooter';
 import HomeBanner from './HomeBanner';
 import './PromotionPage.css';
 
@@ -12,5 +13,6 @@ export default function PromotionPage() {
         <HomeBanner location="promotion" layout="stack" />
       </div>
     </main>
+    <SiteFooter />
   );
 }
