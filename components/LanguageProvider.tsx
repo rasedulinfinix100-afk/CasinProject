@@ -458,7 +458,6 @@ const bn:Record<string,string>={
 'CURRENT PAYMENT METHOD':'বর্তমান পেমেন্ট পদ্ধতি',
 'Min':'সর্বনিম্ন',
 'BDT':'টাকা (BDT)'
-}
 };
 
 export function LanguageProvider({children}:{children:ReactNode}){
