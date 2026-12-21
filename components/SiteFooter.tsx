@@ -84,14 +84,14 @@ export default function SiteFooter() {
         .rr-home-footer-invite {
           position: relative; z-index: 2; justify-self: center; align-self: center;
           width: 54px; height: 54px; margin-top: 0; border-radius: 50%;
-          gap: 1px; color: #650b26; font-size: 13px; font-weight: 800;
-          background: linear-gradient(160deg,#ffe879 0%,#ffc83f 55%,#ff9e20 100%);
-          border: 3px solid rgba(255,225,112,.95);
-          box-shadow: 0 0 0 3px rgba(125,0,32,.5),0 4px 14px rgba(0,0,0,.42),0 0 18px rgba(255,194,54,.35);
+          gap: 1px; color: #fff; font-size: 13px; font-weight: 800;
+          background: linear-gradient(112deg,#FF536D 0%,#F32950 48%,#B90032 100%) !important;
+          border: 3px solid rgba(255,190,200,.85) !important;
+          box-shadow: 0 0 0 3px rgba(125,0,32,.5),0 4px 14px rgba(0,0,0,.42),0 0 18px rgba(255,0,42,.28) !important;
           text-shadow: none;
         }
         .rr-home-footer-invite svg {
-          width: 24px; height: 24px; stroke: #8e1234; stroke-width: 2.7;
+          width: 24px; height: 24px; stroke: #fff !important; stroke-width: 2.7;
         }
         .rr-home-footer-invite:active { transform: scale(.96); }
         .rr-home-footer-invite[aria-disabled=true] { cursor: default; }
