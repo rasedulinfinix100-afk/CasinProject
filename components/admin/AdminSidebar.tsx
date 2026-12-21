@@ -24,6 +24,7 @@ const items = [
   { label: 'Jackpot A Controls', href: root + 'Jackpot-A/', icon: 'shield' },
   { label: 'Banner Management', href: root + 'Banner-Management/', icon: 'grid' },
   { label: 'Crash Game Management', href: root + 'Crash-Game-Management/', icon: 'grid' },
+  { label: 'Design Management', href: root + 'Design-Management/', icon: 'grid' },
 ];
 
 function Icon({ name }: { name: string }) {
