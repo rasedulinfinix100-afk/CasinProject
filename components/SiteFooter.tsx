@@ -33,7 +33,8 @@ export default function SiteFooter() {
   const isFullScreenGame = normalizedPath.startsWith('/playgames/aviator/') || normalizedPath.startsWith('/playgames/aviatorstudio/') || normalizedPath.startsWith('/original/playgames/limo/') || normalizedPath.startsWith('/user/my/levelup/') || normalizedPath.startsWith('/user/my/profit-and-loss/');
   const isSecurityCenter = normalizedPath.startsWith('/user/account/securitysetting');
   const isProfilePage = normalizedPath.startsWith('/user/account/profiles');
-  const shouldHide = isAdmin || isAuth || isFullScreenGame || isSecurityCenter || isProfilePage;
+  const isDepositPage = normalizedPath.startsWith('/user/wallets/deposit');
+  const shouldHide = isAdmin || isAuth || isFullScreenGame || isSecurityCenter || isProfilePage || isDepositPage;
 
   useEffect(() => {
     setMounted(true);
