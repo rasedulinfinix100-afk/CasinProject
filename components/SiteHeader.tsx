@@ -11,7 +11,9 @@ import { clearHeaderBalance, readHeaderBalance, writeHeaderBalance } from '../li
 export default function SiteHeader() {
   const account = useAccountState();
   const [mounted, setMounted] = useState(false);
-  const {t}=useLanguage();
+  const {t,language,setLanguage}=useLanguage();
+  const [menuOpen,setMenuOpen]=useState(false);
+  const [languageOpen,setLanguageOpen]=useState(false);
   const [unread, setUnread] = useState(0);
   const [balance, setBalance] = useState<number | null>(null);
   const [balanceLoading, setBalanceLoading] = useState(true);
@@ -75,10 +77,30 @@ export default function SiteHeader() {
   return createPortal(
     <header className="site-header">
       <div className="header-left">
-        <Link className="brand" href="/">
-          <span className="brand-mark">C</span>
-          <span>CASINO<span className="brand-dot">.</span></span>
-        </Link>
+        <div className="header-brand-group">
+          <div className="header-menu-wrap">
+            <button type="button" className="header-menu-trigger" aria-label="Open menu" aria-expanded={menuOpen} aria-controls="header-menu-panel" onClick={()=>{setMenuOpen(value=>!value);setLanguageOpen(false);}}>
+              <span/><span/><span/>
+            </button>
+            {menuOpen&&(
+              <div className="header-menu-panel" id="header-menu-panel">
+                <button type="button" className="header-menu-item" onClick={()=>setLanguageOpen(false)}>Live Chat</button>
+                <button type="button" className="header-menu-item" onClick={()=>setLanguageOpen(false)}>App</button>
+                <button type="button" className="header-menu-item" aria-expanded={languageOpen} onClick={()=>setLanguageOpen(value=>!value)}>{t('Language')}<span className="header-menu-chevron">{languageOpen?'−':'+'}</span></button>
+                {languageOpen&&(
+                  <div className="header-language-options" role="group" aria-label={t('Language')}>
+                    <button type="button" className={language==='en'?'active':''} aria-pressed={language==='en'} onClick={()=>{setLanguage('en');setMenuOpen(false);setLanguageOpen(false);}}>English {language==='en'?'✓':''}</button>
+                    <button type="button" className={language==='bn'?'active':''} aria-pressed={language==='bn'} onClick={()=>{setLanguage('bn');setMenuOpen(false);setLanguageOpen(false);}}>বাংলা {language==='bn'?'✓':''}</button>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+          <Link className="brand" href="/">
+            <span className="brand-mark">C</span>
+            <span>CASINO<span className="brand-dot">.</span></span>
+          </Link>
+        </div>
         {!account.loading && account.userId && (
           <div className="header-notification-wrap">
             <Link className="notification-button" href="/Notification/" aria-label={`Notifications${unread > 0 ? `, ${unread} unread` : ''}`}>
@@ -120,6 +142,17 @@ export default function SiteHeader() {
           box-shadow: 0 5px 22px rgba(255,0,42,.28), inset 0 -1px 0 rgba(255,255,255,.2);
           backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
         }
+        .site-header .header-brand-group { display:flex;align-items:center;gap:9px;min-width:0; }
+        .site-header .header-menu-wrap { position:relative;flex:0 0 auto; }
+        .site-header .header-menu-trigger { width:32px;height:32px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0;border:1px solid rgba(255,255,255,.35);border-radius:9px;background:rgba(7,5,9,.22);color:#fff;cursor:pointer; }
+        .site-header .header-menu-trigger span { display:block;width:15px;height:2px;border-radius:2px;background:currentColor; }
+        .site-header .header-menu-panel { position:absolute;top:calc(100% + 10px);left:0;z-index:10002;width:190px;padding:7px;border:1px solid rgba(255,255,255,.2);border-radius:12px;background:#171018;box-shadow:0 12px 30px rgba(0,0,0,.35); }
+        .site-header .header-menu-item { width:100%;display:flex;align-items:center;justify-content:space-between;padding:11px 10px;border:0;border-radius:8px;background:transparent;color:#fff;text-align:left;font:inherit;font-size:13px;cursor:pointer; }
+        .site-header .header-menu-item:active,.site-header .header-menu-item:hover { background:rgba(255,255,255,.09); }
+        .site-header .header-menu-chevron { color:#ff6b83;font-size:17px;line-height:1; }
+        .site-header .header-language-options { display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:7px 4px 3px; }
+        .site-header .header-language-options button { min-height:34px;border:1px solid rgba(255,255,255,.18);border-radius:7px;background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:12px;cursor:pointer; }
+        .site-header .header-language-options button.active { border-color:#ff536d;background:rgba(255,83,109,.2); }
         .site-header .brand,.site-header .brand > span:last-child { color:#fff !important; }
         .site-header .brand-mark {
           background: radial-gradient(circle at 35% 25%,#ff536e,#a90028 70%) !important;
@@ -158,6 +191,8 @@ export default function SiteHeader() {
         @media(max-width:390px) {
           .site-header { gap:8px; padding-left:11px; padding-right:11px; }
           .site-header .header-left { gap:8px; }
+          .site-header .header-menu-trigger { width:29px;height:29px; }
+          .site-header .header-brand-group { gap:7px; }
           .site-header .brand { font-size:14px; letter-spacing:1px; }
           .site-header .brand-mark { width:26px; height:26px; }
           .site-header .header-balance strong { font-size:14px; }
