@@ -5,6 +5,7 @@ import {PROFILE_AVATARS,getProfileAvatarStorageKey,getProfileAvatarUrl} from '..
 import {invalidateRewardSummaries,loadRewardLevelSummary} from '../lib/rewardPageSummaryCache';
 import {rewardEngineRequest} from '../lib/aviatorAdmin';
 import './LevelUpPage.css';
+import {useLanguage} from './LanguageProvider';
 const money=(v:unknown)=>'৳'+Number(v??0).toLocaleString('en-BD',{minimumFractionDigits:2,maximumFractionDigits:2});
 const tierBadge=(name:string)=>{
  const tier=String(name??'').trim().toLowerCase();
@@ -22,6 +23,7 @@ const tierBadge=(name:string)=>{
  return badges[tier]??null;
 };
 export default function LevelUpPage(){
+ const {t}=useLanguage();
  const account=useAccountState();
  const [profileAvatar,setProfileAvatar]=useState<string|null>(null);
  useEffect(()=>{if(!account.userId){setProfileAvatar(null);return;}try{const saved=localStorage.getItem(getProfileAvatarStorageKey(account.userId));setProfileAvatar(saved&&PROFILE_AVATARS.includes(saved)?saved:null);}catch{setProfileAvatar(null);}},[account.userId]);
@@ -63,7 +65,7 @@ export default function LevelUpPage(){
  <section className="rr-lu-rebate"><div><small>AVAILABLE PER-BET REBATE</small><h2>{money(data?.available_rebate_bdt)}</h2><p>No minimum claim threshold.</p></div><button disabled={busy!==''||loading||!data?.rebate_settings?.rebate_enabled||Number(data?.available_rebate_bdt??0)<=0} onClick={()=>claim('claim_rebate')}>{busy==='claim_rebate'?'…':'Claim Rebate'}</button></section>
  <section className="rr-lu-panel rr-lu-levels-panel">
   <button className="rr-lu-levels-toggle" type="button" aria-expanded={levelsExpanded} onClick={()=>{setLevelsExpanded(v=>{if(v)setSelectedTier(null);return !v;});}}>
-   <span className="rr-lu-toggle-title"><img className="rr-lu-toggle-art" src="/images/level-badges/levelup.png" alt="" loading="lazy"/>Level Rewards</span>
+   <span className="rr-lu-toggle-title"><img className="rr-lu-toggle-art" src="/images/level-badges/levelup.png" alt="" loading="lazy"/>{t("Level Rewards")}</span>
    <span className={'rr-lu-chevron'+(levelsExpanded?' is-open':'')} aria-hidden="true">⌄</span>
   </button>
   {levelsExpanded&&<div className="rr-lu-tier-groups">
@@ -90,13 +92,13 @@ export default function LevelUpPage(){
  </section>
  <section className="rr-lu-panel rr-lu-history-panel">
   <button type="button" className="rr-lu-history-toggle" aria-expanded={historyExpanded} onClick={()=>{setHistoryExpanded(v=>!v);setHistoryFilter(null);}}>
-   <span className="rr-lu-history-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Claim History</span>
+   <span className="rr-lu-history-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>{t("Claim History")}</span>
    <span className={'rr-lu-chevron'+(historyExpanded?' is-open':'')} aria-hidden="true">⌄</span>
   </button>
   {historyExpanded&&<>
    <div className="rr-lu-history-filters">
-    <button type="button" className={historyFilter==='rebate'?'active':''} aria-pressed={historyFilter==='rebate'} onClick={()=>setHistoryFilter(historyFilter==='rebate'?null:'rebate')}>Rebate Bonus</button>
-    <button type="button" className={historyFilter==='level'?'active':''} aria-pressed={historyFilter==='level'} onClick={()=>setHistoryFilter(historyFilter==='level'?null:'level')}>Level Bonus</button>
+    <button type="button" className={historyFilter==='rebate'?'active':''} aria-pressed={historyFilter==='rebate'} onClick={()=>setHistoryFilter(historyFilter==='rebate'?null:'rebate')}>{t("Rebate Bonus")}</button>
+    <button type="button" className={historyFilter==='level'?'active':''} aria-pressed={historyFilter==='level'} onClick={()=>setHistoryFilter(historyFilter==='level'?null:'level')}>{t("Level Bonus")}</button>
    </div>
    {historyFilter&&<div className="rr-lu-history-list">
     {(data?.claims??[]).filter((claim:any)=>historyFilter==='level'?claim.reward_type==='level_bonus':claim.reward_type!=='level_bonus').map((claim:any)=><article key={claim.id}>
@@ -108,6 +110,6 @@ export default function LevelUpPage(){
    </div>}
   </>}
  </section>
- {loading&&<p className="rr-lu-loading">Loading verified Wager progress…</p>}
+ {loading&&<p className="rr-lu-loading">{t("Loading verified Wager progress…")}</p>}
  </div>{claimModal&&<div className="rr-lu-claim-overlay" role="dialog" aria-modal="true" aria-label="Claim success"><div className="rr-lu-claim-card"><div className="rr-lu-success-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 33l12 12 25-27"/></svg></div><span className="rr-lu-claim-kicker">REWARD CLAIM</span><h2>{claimModal.title}</h2><strong className="rr-lu-claim-amount">{claimModal.amount}</strong><p>{claimModal.detail}</p></div></div>}</main>;
 }
