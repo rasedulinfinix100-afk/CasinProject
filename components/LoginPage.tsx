@@ -75,7 +75,7 @@ export default function LoginPage() {
           <label className="login-sr-only" htmlFor="login-password">{t('Password')}</label>
           <div className="login-password-shell">
             <input id="login-password" type={showPassword ? 'text' : 'password'} autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder={t('Password')} aria-label={t('Password')} required />
-            <button className="login-password-toggle" type="button" onClick={() => setShowPassword(value => !value)} aria-label={showPassword ? 'Hide password' : 'Show password'}>
+            <button className="login-password-toggle" type="button" onClick={() => setShowPassword(value => !value)} aria-label={showPassword ? t('Hide password') : t('Show password')}>
               {showPassword ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 002.8 2.8M9.9 5.2A10.8 10.8 0 0112 5c5.2 0 9 5.5 9 7a9.8 9.8 0 01-3.1 4.2M6.2 6.2C4.1 7.6 3 10.1 3 12c0 1.5 3.8 7 9 7 1 0 1.9-.2 2.8-.6" /></svg> : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.4 6.5-9.5 6.5S2.5 12 2.5 12z" /><circle cx="12" cy="12" r="2.6" /></svg>}
             </button>
           </div>
@@ -84,9 +84,9 @@ export default function LoginPage() {
             <label className="login-remember">
               <input type="checkbox" checked={remember} onChange={(event) => setRemember(event.target.checked)} />
               <span className="login-checkmark" aria-hidden="true" />
-              <span>Remember</span>
+              <span>{t("Remember")}</span>
             </label>
-            <span className="login-forgot" aria-label="Password recovery is not available yet">Forgot password?</span>
+            <span className="login-forgot" aria-label="Password recovery is not available yet">{t("Forgot password?")}</span>
           </div>
 
           <button className="button button-primary button-submit" type="submit" disabled={loading}>
@@ -96,7 +96,7 @@ export default function LoginPage() {
         </form>
 
         <div className="login-connect">
-          <p>or connect with</p>
+          <p>{t("or connect with")}</p>
           <div className="login-telegram-icon" role="img" aria-label="Telegram">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path fill="currentColor" d="M23.5 3.4 20 20.1c-.26 1.18-.96 1.47-1.94.85l-5.37-3.96-2.59 2.49c-.29.29-.53.53-1.09.53l.39-5.48L19.37 6.8c.34-.39-.08-.6-.53-.22L7.3 13.78l-5.28-1.65c-1.15-.36-1.17-1.15.24-1.7L22.9 2.6c.95-.35 1.78.23 1.47.8Z"/>
