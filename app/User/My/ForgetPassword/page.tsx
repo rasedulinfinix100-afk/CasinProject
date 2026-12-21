@@ -170,33 +170,35 @@ export default function ForgetPasswordPage() {
         .forgot-password-header{height:58px;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:0 13px;border-bottom:1px solid rgba(255,35,70,.55);background:linear-gradient(180deg,rgba(24,0,5,.98),rgba(10,4,8,.97))}
         .forgot-back{width:34px;height:34px;display:grid;place-items:center;color:#fff;text-decoration:none;font-size:31px;line-height:1;border-radius:8px}
         .forgot-brand{display:flex;justify-content:center;align-items:center;gap:8px;color:#fff;font-size:13px;font-weight:800;letter-spacing:1.2px}
-        .forgot-brand b{color:#FF1744}.forgot-crown{color:#FFD21C;font-size:23px;text-shadow:0 0 12px #FFB300}
+        .forgot-brand b{color:#FF1744}.forgot-crown{color:#FF1744;font-size:23px;text-shadow:0 0 12px #FF304D}
         .forgot-header-space{width:34px}
         .forgot-content{width:100%;max-width:390px;margin:0 auto;padding:34px 25px 28px}
-        .forgot-emblem{width:58px;height:58px;margin:0 auto 12px;display:grid;place-items:center;border:1px solid rgba(255,210,28,.55);border-radius:17px;background:linear-gradient(145deg,#3A0009,#171015);color:#FFD21C;font-size:31px;box-shadow:0 0 25px rgba(255,0,45,.18),0 0 20px rgba(255,178,0,.08)}
+        .forgot-emblem{width:58px;height:58px;margin:0 auto 12px;display:grid;place-items:center;border:1px solid rgba(255,23,68,.65);border-radius:17px;background:linear-gradient(145deg,#3A0009,#171015);color:#FF1744;font-size:31px;box-shadow:0 0 25px rgba(255,0,45,.18),0 0 20px rgba(255,23,68,.14)}
         .forgot-kicker{margin:0;text-align:center;color:#FF536D;font-size:9px;font-weight:800;letter-spacing:2.4px}
         .forgot-content h1{margin:7px 0 4px;text-align:center;color:#fff;font-size:23px;font-weight:850;letter-spacing:-.5px}
         .forgot-subtitle{margin:0;text-align:center;color:#BCB1B5;font-size:12px}
         .forgot-progress{display:flex;gap:7px;margin:25px 0 8px}
         .forgot-progress span{height:4px;flex:1;border-radius:99px;background:#24131A}
-        .forgot-progress span.active{background:linear-gradient(90deg,#FF1744,#FFD21C);box-shadow:0 0 10px rgba(255,0,45,.32)}
+        .forgot-progress span.active{background:linear-gradient(90deg,#FF536D,#FF1744,#C90032);box-shadow:0 0 10px rgba(255,0,45,.32)}
         .forgot-step-label{text-align:right;color:#BCB1B5;font-size:9px;font-weight:800;letter-spacing:1.2px;margin-bottom:20px}
         .forgot-form{display:flex;flex-direction:column;gap:8px}
         .forgot-form label{margin-top:7px;color:#fff;font-size:12px;font-weight:700}
-        .forgot-form input{width:100%;height:47px;padding:0 13px;border:1px solid rgba(255,30,67,.45);border-radius:9px;background:linear-gradient(180deg,#171015,#100D13);color:#fff;font-size:13px;outline:none;color-scheme:dark}
+         .forgot-form input{width:100%;height:47px;padding:0 13px;border:1px solid rgba(255,30,67,.65);border-radius:9px;background:linear-gradient(180deg,#171015,#100D13);color:#fff;font-size:13px;outline:none;color-scheme:dark}
         .forgot-form input::placeholder{color:#BCB1B5}
-        .forgot-form input:focus{border-color:#FF1744;box-shadow:0 0 0 2px rgba(255,23,68,.13)}
+        .forgot-form input:-webkit-autofill,.forgot-form input:-webkit-autofill:hover,.forgot-form input:-webkit-autofill:focus{-webkit-text-fill-color:#fff!important;-webkit-box-shadow:0 0 0 1000px #171015 inset!important;box-shadow:0 0 0 1000px #171015 inset!important;border:1px solid rgba(255,30,67,.75)!important;caret-color:#fff;transition:background-color 9999s ease-out 0s}
+        .forgot-form input:focus-visible{border-color:#FF1744!important;outline:1px solid rgba(255,23,68,.35)!important;outline-offset:1px}
+        .forgot-form input:focus{border-color:#FF1744!important;outline:none;box-shadow:0 0 0 2px rgba(255,23,68,.2)!important}
         .forgot-password-input{display:flex;align-items:center;border:1px solid rgba(255,30,67,.45);border-radius:9px;background:#171015;overflow:hidden}
         .forgot-password-input:focus-within{border-color:#FF1744}
         .forgot-password-input input{border:0;border-radius:0;box-shadow:none!important;min-width:0}
-        .forgot-password-input button{height:44px;padding:0 11px;border:0;background:transparent;color:#FFD21C;font-size:9px;font-weight:800;letter-spacing:.6px}
-        .forgot-submit{height:48px;margin-top:17px;border:1px solid #FFE46B;border-radius:9px;background:linear-gradient(180deg,#FFE52D,#FFB000 58%,#FF8B00);color:#1B0800;font-size:14px;font-weight:900;box-shadow:0 5px 17px rgba(255,139,0,.18)}
+        .forgot-password-input button{height:44px;padding:0 11px;border:0;background:transparent;color:#FF536D;font-size:9px;font-weight:800;letter-spacing:.6px}
+        .forgot-submit{height:48px;margin-top:17px;border:1px solid #FF7188;border-radius:9px;background:linear-gradient(180deg,#FF536D 0%,#FF1744 58%,#C90032 100%);color:#FFFFFF;font-size:14px;font-weight:900;box-shadow:0 5px 17px rgba(255,23,68,.28)}
         .forgot-submit:disabled{opacity:.65;cursor:wait}
         .forgot-notice{margin:14px 0 0;padding:10px 12px;border:1px solid rgba(255,23,68,.42);border-radius:8px;background:rgba(255,23,68,.09);color:#FF9AAA;font-size:11px;line-height:1.5}
         .forgot-success{margin-top:18px;padding:17px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;border:1px solid rgba(0,227,75,.35);border-radius:10px;background:rgba(0,200,60,.07);color:#fff;text-align:center;font-size:13px}
-        .forgot-success strong{color:#00E34B;font-size:27px}.forgot-success a{color:#FFD21C;font-weight:800;text-decoration:none}
+        .forgot-success strong{color:#00E34B;font-size:27px}.forgot-success a{color:#FF536D;font-weight:800;text-decoration:none}
         .forgot-footer{margin:24px 0 0;text-align:center;font-size:12px}
-        .forgot-footer a{color:#FFD21C;text-decoration:none;font-weight:700}
+        .forgot-footer a{color:#FF536D;text-decoration:none;font-weight:700}
         @media(max-width:390px){.forgot-content{padding:27px 21px 22px}.forgot-emblem{width:52px;height:52px}.forgot-content h1{font-size:21px}.forgot-form input{height:44px}.forgot-submit{height:45px}}
         @media(max-height:690px){.forgot-content{padding-top:19px}.forgot-emblem{width:46px;height:46px;margin-bottom:8px}.forgot-progress{margin-top:17px}.forgot-step-label{margin-bottom:12px}.forgot-form{gap:5px}.forgot-form label{margin-top:4px}.forgot-submit{margin-top:11px}}
       `}</style>
