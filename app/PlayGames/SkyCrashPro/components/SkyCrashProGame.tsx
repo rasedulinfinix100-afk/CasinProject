@@ -12,7 +12,7 @@ import SkyCrashBetsFeed from './SkyCrashBetsFeed';
 import SkyCrashFairnessModal from './SkyCrashFairnessModal';
 
 const initialAuto:AutoSettings[]=[{enabled:false,autoCashout:2},{enabled:false,autoCashout:2}];
-const openStatuses=['pending_debit','queued','active','settlement_pending'];
+const openStatuses=['pending_debit','queued','active','settlement_pending','refund_pending'];
 type ModalName='history'|'limits'|'rules'|'sound'|'fairness'|'topx'|'topp'|null;
 export default function SkyCrashProGame(){
  const [state,setState]=useState<SkyState|null>(null),[round,setRound]=useState<SkyRound|null>(null),[multiplier,setMultiplier]=useState(1),[bets,setBets]=useState<SkyBet[]>([]),[balance,setBalance]=useState(0),[loading,setLoading]=useState(true),[signedIn,setSignedIn]=useState(false),[error,setError]=useState(''),[busySlot,setBusySlot]=useState<number|null>(null),[stakes,setStakes]=useState<[number,number]>([100,100]),[auto,setAuto]=useState<AutoSettings[]>(initialAuto),[activeSlot,setActiveSlot]=useState<1|2>(1),[feedMode,setFeedMode]=useState<'all'|'my'|'top'>('all'),[feed,setFeed]=useState<any[]>([]),[fairnessOpen,setFairnessOpen]=useState(false),[proofRound,setProofRound]=useState<number|null>(null),[clock,setClock]=useState(Date.now()),[drawerOpen,setDrawerOpen]=useState(false),[modal,setModal]=useState<ModalName>(null),[soundOn,setSoundOn]=useState(true),[volume,setVolume]=useState(80);
