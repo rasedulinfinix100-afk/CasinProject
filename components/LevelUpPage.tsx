@@ -2,7 +2,7 @@
 import {useCallback,useEffect,useState} from 'react';
 import {useAccountState} from '../lib/useAccountState';
 import {PROFILE_AVATARS,getProfileAvatarStorageKey,getProfileAvatarUrl} from '../lib/profileAvatars';
-import {rewardEngineRequest} from '../lib/aviatorAdmin';
+import {invalidateRewardSummaries,loadRewardLevelSummary} from '../lib/rewardPageSummaryCache';
 import './LevelUpPage.css';
 const money=(v:unknown)=>'৳'+Number(v??0).toLocaleString('en-BD',{minimumFractionDigits:2,maximumFractionDigits:2});
 const tierBadge=(name:string)=>{
@@ -27,8 +27,8 @@ export default function LevelUpPage(){
  const [data,setData]=useState<any>(null),[loading,setLoading]=useState(true),[busy,setBusy]=useState(''),[error,setError]=useState(''),[notice,setNotice]=useState('');
  const [levelsExpanded,setLevelsExpanded]=useState(false),[selectedTier,setSelectedTier]=useState<string|null>(null),[claimModal,setClaimModal]=useState<{title:string;amount:string;detail:string}|null>(null),[historyExpanded,setHistoryExpanded]=useState(false),[historyFilter,setHistoryFilter]=useState<'rebate'|'level'|null>(null);
  useEffect(()=>{if(!claimModal)return;const timer=window.setTimeout(()=>setClaimModal(null),2700);return()=>window.clearTimeout(timer);},[claimModal]);
- const load=useCallback(async()=>{setLoading(true);setError('');const r=await rewardEngineRequest({action:'player_summary'});if(r.error)setError(r.error.message);else setData(r.data);setLoading(false);},[]);
- useEffect(()=>{void load();},[load]);
+ const load=useCallback(async(force=false)=>{if(!account.userId)return;setLoading(true);setError('');if(force)invalidateRewardSummaries(account.userId);const r=await loadRewardLevelSummary(account.userId);if(r.error)setError(r.error.message);else setData(r.data);setLoading(false);},[account.userId]);
+ useEffect(()=>{if(account.loading)return;if(!account.userId){setLoading(false);setData(null);return;}void load();},[account.loading,account.userId,load]);
  const claim=async(action:string,n?:number)=>{
   setBusy(action);setError('');setNotice('');
   const selectedLevel=(data?.levels??[]).find((l:any)=>Number(l.level_number)===Number(n));
@@ -36,7 +36,7 @@ export default function LevelUpPage(){
   const rewardName=action==='claim_rebate'?'Rebate':(tierBadge(String(selectedLevel?.level_name??''))?.label??String(selectedLevel?.level_name??'Level'))+' Bonus';
   const r=await rewardEngineRequest({action,...(n?{level_number:n}:{}),idempotency_key:crypto.randomUUID()});
   if(r.error)setError(r.error.message);
-  else{setClaimModal({title:rewardName,amount:rewardAmount,detail:'Claim request accepted. Wallet credit is pending.'});await load();}
+  else{setClaimModal({title:rewardName,amount:rewardAmount,detail:'Claim request accepted. Wallet credit is pending.'});await load(true);}
   setBusy('');
  };
  const next=(data?.levels??[]).find((x:any)=>!x.reached),pct=next?Math.min(100,Number(data?.total_wager_bdt??0)/Number(next.cumulative_wager_required_bdt)*100):100;
