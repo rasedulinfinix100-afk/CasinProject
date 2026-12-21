@@ -7156,3 +7156,14 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] No SkyCrash rounds, bets, sessions or events were created; no real-money test was submitted.
 - [x] GitHub Actions run #3600 completed successfully and deployed the Pages artifact.
 - [ ] Owner-only authenticated browser and minimum-stake live wallet/reward/turnover test remains.
+
+
+## SkyCrash Pro — AVIATRIX reference UI redesign (2026-12-22)
+- [x] Rebuild the player header, live result strip, crash stage, compact bet deck, footer actions, side drawer and utility modals to follow the owner's supplied AVIATRIX UI reference.
+- [x] Replace the emoji rocket with a metallic SVG aircraft/propeller and add radar arcs, axis marks, telemetry, neon flight trail and scanline treatment.
+- [x] Match the reference navy palette (#080D18), blue/cyan/gold/red accents, glass surfaces, compact spacing and mobile-first stage sizing.
+- [x] Keep both server-supported betting slots available through compact SLOT 1 / SLOT 2 selector tabs in the single-deck layout.
+- [x] Preserve the existing Project 1 authenticated player API calls, Bridge wallet settlement flow, auto-bet/auto-cashout settings, SSE round feed and server-generated fairness proof. No MockServer/demo balance logic copied.
+- [x] Changed only SkyCrash Pro player frontend files: SkyCrashProGame.tsx, SkyCrashStage.tsx, SkyCrashBetSlot.tsx and SkyCrashPro.css.
+- [x] No Supabase SQL, tables, Edge Functions, Bridge, wallet, financial logic, scheduler or Admin Panel files changed.
+- [ ] Verify latest GitHub Pages workflow and inspect the deployed mobile UI at 360px/390px; verify drawer/modals, both slot selectors, countdown, live flight, cashout and fairness view in an authenticated session. Game remains disabled until separately enabled by the owner.
