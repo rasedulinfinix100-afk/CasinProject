@@ -127,7 +127,7 @@
 
 
 /* Mobile compact / zoomed-out refinement + enforce readable black copy. */
-.security-center-page{zoom:.94}
+
 .security-score-card{min-height:190px}
 .security-warning{color:#d84c48 !important}
 .security-score-copy h2{color:#333 !important}
@@ -302,3 +302,66 @@ html:not([data-theme="light"])[data-theme-scope="player"] body .security-center-
 .security-modal-wide>header button{
   color:#333333 !important;
 }
+
+
+/* Final Security Center readability and viewport-level modal corrections. */
+html[data-theme-scope="player"] body .security-center-page .security-row-content small,
+html[data-theme-scope="player"] body .security-center-page .security-row-content strong,
+html[data-theme-scope="player"] body .security-center-page .security-score-copy p,
+html[data-theme-scope="player"] body .security-center-page .security-score-copy h2,
+html[data-theme-scope="player"] body .security-center-page .security-last-time strong,
+html[data-theme-scope="player"] body .security-center-page .security-loading,
+html[data-theme-scope="player"] body .security-center-page .security-row,
+html[data-theme-scope="player"] body .security-center-page .security-page-error {
+  color:#171717 !important;
+  -webkit-text-fill-color:#171717 !important;
+}
+html[data-theme-scope="player"] body .security-center-page .security-topbar h1,
+html[data-theme-scope="player"] body .security-center-page .security-topbar a {
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body .security-center-page .security-warning {
+  color:#D84C48 !important;
+  -webkit-text-fill-color:#D84C48 !important;
+}
+html[data-theme-scope="player"] body .security-center-page .security-row-content small {
+  color:#555555 !important;
+  -webkit-text-fill-color:#555555 !important;
+}
+html[data-theme-scope="player"] body .security-center-page .security-status.done,
+html[data-theme-scope="player"] body .security-center-page .security-status.alert {
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+}
+.security-modal-backdrop{
+  position:fixed !important; inset:0 !important; z-index:2147483000 !important;
+  width:100vw !important; height:100vh !important; height:100dvh !important;
+  display:flex !important; align-items:stretch !important; justify-content:stretch !important;
+  padding:0 !important; margin:0 !important; background:rgba(0,0,0,.58) !important;
+}
+.security-modal-wide{
+  position:relative !important; display:block !important; flex:1 1 100% !important;
+  width:100vw !important; min-width:100vw !important; max-width:100vw !important;
+  height:100vh !important; height:100dvh !important;
+  min-height:100vh !important; min-height:100dvh !important;
+  max-height:100vh !important; max-height:100dvh !important;
+  margin:0 !important; padding:0 18px calc(18px + env(safe-area-inset-bottom)) !important;
+  border:0 !important; border-radius:0 !important; overflow-x:hidden !important;
+  overflow-y:auto !important; overscroll-behavior:contain !important;
+  background:#FFFFFF !important; color:#171717 !important; box-shadow:none !important;
+}
+.security-modal-wide :is(h2,h3,h4,p,label,legend,strong,b,small,span,time,div){
+  color:#171717;
+}
+.security-modal-wide .security-readonly-field b{color:#13B96E !important}
+.security-modal-wide .security-privacy-title{color:#398FC7 !important}
+.security-modal-wide .security-modal-error{color:#C62836 !important}
+.security-modal-wide input{color:#171717 !important;-webkit-text-fill-color:#171717 !important}
+.security-modal-wide>header{
+  position:sticky !important; top:0 !important; z-index:5 !important;
+  width:auto !important; min-height:58px !important; margin:0 -18px 16px !important;
+  padding:0 52px !important; background:#FFFFFF !important; border-bottom:1px solid #EEEEEE !important;
+}
+.security-modal-wide>header h2{color:#171717 !important}
+.security-modal-wide>header button{color:#333333 !important}
