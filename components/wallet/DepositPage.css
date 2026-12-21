@@ -1909,7 +1909,11 @@ html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-referenc
   font-size:15px !important;
 }
 html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-reference-form .deposit-extra-field small {
-  color:#D6C8CE !important;
+  color:#222222 !important;
+  background:#FFFFFF !important;
+  border:1px solid #E5E5E5 !important;
+  border-radius:6px !important;
+  padding:7px 9px !important;
   font-size:11px !important;
   line-height:1.4 !important;
 }
