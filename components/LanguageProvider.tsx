@@ -457,7 +457,7 @@ const bn:Record<string,string>={
 'No bonus selected. Your deposit will use the no-bonus turnover rule.':'কোনো বোনাস নির্বাচন করা হয়নি। আপনার ডিপোজিটে বোনাসবিহীন টার্নওভার নিয়ম প্রযোজ্য হবে।',
 'CURRENT PAYMENT METHOD':'বর্তমান পেমেন্ট পদ্ধতি',
 'Min':'সর্বনিম্ন',
-'BDT':'টাকা (BDT)'
+'BDT':'টাকা (BDT)',
 'Promotion':'প্রমোশন',
 'Invite':'আমন্ত্রণ',
 'Reward':'পুরস্কার',
