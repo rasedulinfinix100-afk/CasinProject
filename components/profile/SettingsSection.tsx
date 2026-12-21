@@ -58,8 +58,6 @@ router.replace('/User/Account/login/');
 router.refresh();
 }
 return <div className="profile-settings">
-<section className="settings-group security-shortcut-grid" aria-label="Security settings"><SettingsRow icon="shield" title={t("Security")} detail={t("Password and sessions")}/><SettingsRow icon="key" title={t("Change Password")} detail={t("Update your account password")} disabled={false} onClick={()=>{setError('');setSuccess('');setPasswordOpen(true);}}/></section>
-
 <section className="settings-group account-action-shortcut-grid" aria-label="Account"><SettingsRow icon="help" title={t("Help & Support")} detail={t("Create and track support tickets")} disabled={false} onClick={()=>router.push("/Support-trick/")}/><SettingsRow icon="logout" title={t("Log out")} detail={t("Sign out of your account")} danger disabled={busy} onClick={()=>{setError('');setConfirmOpen(true);}}/></section>
 <section className="settings-group" aria-label="Preferences"><SettingsRow icon="globe" title={t("Language")} detail={language==="bn"?"বাংলা":"English"} disabled={false} onClick={()=>setLanguageOpen(true)}/></section>
 
