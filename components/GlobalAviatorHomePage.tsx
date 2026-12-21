@@ -15,6 +15,7 @@ export default function GlobalAviatorHomePage() {
   }, []);
 
   return (
+    <>
     <main className="rr-home">
       <SiteHeader />
       <div className="rr-home-content">
@@ -24,5 +25,6 @@ export default function GlobalAviatorHomePage() {
       </div>
     </main>
     <SiteFooter />
+    </>
   );
 }
