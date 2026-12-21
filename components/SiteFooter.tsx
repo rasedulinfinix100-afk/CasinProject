@@ -50,7 +50,7 @@ export default function SiteFooter() {
   const items: { label: string; href: string; icon: IconName; active?: boolean; floating?: boolean }[] = [
     { label: t('Home'), href: '/', icon: 'home', active: normalizedPath === '/' || normalizedPath === '/casinproject' || normalizedPath === '/casinproject/' },
     { label: t('Promotion'), href: '/User/Promotion/', icon: 'promotion', active: normalizedPath.startsWith('/user/promotion/') },
-    { label: t('Invite'), href: '#', icon: 'invite', floating: true },
+    { label: t('Invite'), href: '/User/Account/Referral/', icon: 'invite', floating: true, active: normalizedPath.startsWith('/user/account/referral/') },
     { label: t('Reward'), href: '/User/Reward/', icon: 'reward', active: normalizedPath.startsWith('/user/reward/') },
     { label: account.userId ? t('Profile') : t('Login'), href: profileHref, icon: account.userId ? 'profile' : 'login', active: normalizedPath.startsWith('/user/account/profiles/') || normalizedPath.startsWith('/user/account/login/') },
   ];
