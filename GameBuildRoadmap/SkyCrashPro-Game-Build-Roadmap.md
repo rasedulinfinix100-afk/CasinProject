@@ -292,7 +292,8 @@ No existing game function, Universal Gaming Bridge, Reward Engine, Project 1 wal
 - [x] Deployed `skycrash-admin-control` v8. The new `cron_control` action requires the existing `manage_settings` permission and records the admin action in SkyCrash game events.
 - [x] Added Admin Control status and explicit START ENGINE CRON / STOP ENGINE CRON trigger. Cron state is independent from Game Enabled; the game remains closed to new bets while `game_enabled=false`.
 - [x] A one-off, non-scheduled scheduler invocation returned HTTP 200 with `availability: disabled`. It did not create a round, bet, player session or financial operation.
-- [x] Read-only verification confirmed both extensions installed, required Vault secret names present, cron currently disabled with no active schedule, and game config remains disabled.
+- [x] Read-only verification confirmed both extensions installed, required Vault secret names present, and game config remains disabled.
+- [x] Exercised scheduler control start/stop: Start returned enabled=true with a 1-second schedule; Stop returned enabled=false. The job remains stored but inactive.
 - [ ] Owner tests the Admin START/STOP trigger in the deployed browser.
 - [ ] Verify latest GitHub Pages build and custom-domain route after the latest frontend commits.
 - [ ] Complete authenticated player/admin smoke tests, followed by a separately approved controlled minimum-stake live test.
