@@ -177,3 +177,44 @@
  .profit-loss-page .pl-filterbar button:nth-child(3){width:51px!important}
  .profit-loss-page .pl-filterbar button:nth-child(4){width:112px!important}
 }
+
+
+/* Correct selected-filter width and force readable text paint on mobile browsers. */
+.profit-loss-page .pl-filterbar{gap:6px!important;padding-left:14px!important;padding-right:14px!important;overflow-x:auto!important}
+.profit-loss-page .pl-filterbar button:nth-child(1){width:76px!important;min-width:76px!important}
+.profit-loss-page .pl-filterbar button:nth-child(2){width:78px!important;min-width:78px!important}
+.profit-loss-page .pl-filterbar button:nth-child(3){width:82px!important;min-width:82px!important}
+.profit-loss-page .pl-filterbar button:nth-child(4){width:132px!important;min-width:132px!important}
+.profit-loss-page .pl-filterbar button.active{gap:5px!important;padding-left:5px!important;padding-right:5px!important}
+.profit-loss-page .pl-filterbar button .pl-check{flex:0 0 18px!important;width:18px!important;height:18px!important}
+.profit-loss-page .pl-metrics article span,
+.profit-loss-page .pl-metrics article b,
+.profit-loss-page .pl-counts b,
+.profit-loss-page .pl-counts span,
+.profit-loss-page .pl-game-section h2,
+.profit-loss-page .pl-game-row b,
+.profit-loss-page .pl-game-row small,
+.profit-loss-page .pl-game-row>strong,
+.profit-loss-page .pl-game-sub,
+.profit-loss-page .pl-game-sub span,
+.profit-loss-page .pl-rebate-note,
+.profit-loss-page .pl-rebate-note b,
+.profit-loss-page .pl-rebate-note small{
+  opacity:1!important;visibility:visible!important;
+  -webkit-text-fill-color:currentColor!important;
+}
+.profit-loss-page .pl-metrics article span{color:#65747b!important}
+.profit-loss-page .pl-metrics article b{color:#24343d!important}
+.profit-loss-page .pl-counts b{color:#168fbe!important}
+.profit-loss-page .pl-counts span{color:#526b75!important}
+.profit-loss-page .pl-game-section h2,.profit-loss-page .pl-game-row b{color:#263c47!important}
+.profit-loss-page .pl-game-row small,.profit-loss-page .pl-game-sub,.profit-loss-page .pl-game-sub span{color:#536873!important}
+.profit-loss-page .pl-rebate-note,.profit-loss-page .pl-rebate-note small{color:#48616c!important}
+.profit-loss-page .pl-rebate-note b{color:#168fbe!important}
+@media(max-width:360px){
+ .profit-loss-page .pl-filterbar{gap:4px!important;padding-left:8px!important;padding-right:8px!important}
+ .profit-loss-page .pl-filterbar button:nth-child(1){width:72px!important;min-width:72px!important}
+ .profit-loss-page .pl-filterbar button:nth-child(2){width:76px!important;min-width:76px!important}
+ .profit-loss-page .pl-filterbar button:nth-child(3){width:78px!important;min-width:78px!important}
+ .profit-loss-page .pl-filterbar button:nth-child(4){width:124px!important;min-width:124px!important}
+}
