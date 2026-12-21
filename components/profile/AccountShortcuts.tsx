@@ -34,8 +34,8 @@ export default function AccountShortcuts(){
   {icon:'invite',label:'Invite Friend',href:'/User/Account/Referral/',available:true},
   {icon:'support',label:'Customer Service',href:'/Support-trick/',available:true},
  ];
- return <nav className="account-shortcuts" aria-label="Member Center">
-  <h2 className="account-shortcuts-title">Member Center</h2>
+ return <nav className="account-shortcuts" aria-label={t("Member Center")}>
+  <h2 className="account-shortcuts-title">{t("Member Center")}</h2>
   {items.map(item=>{
    const content=<><span className="shortcut-icon"><Icon name={item.icon}/></span><span className="account-shortcut__label">{t(item.label)}</span></>;
    return item.available&&item.href?<Link className="account-shortcut" href={item.href} key={item.label}>{content}</Link>:<button className="account-shortcut account-shortcut-unavailable" type="button" key={item.label} disabled aria-label={t(item.label)+' - coming soon'}>{content}</button>;
