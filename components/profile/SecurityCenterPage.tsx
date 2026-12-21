@@ -184,7 +184,7 @@ export default function SecurityCenterPage() {
   }
 
   if (loading) {
-    return <main className="security-center-page"><SecurityHeader/><div className="security-loading" role="status">{t("Loading security information…")}</div></main>;
+    return <main className="security-center-page"><SecurityHeader t={t}/><div className="security-loading" role="status">{t("Loading security information…")}</div></main>;
   }
 
   return (
@@ -266,7 +266,7 @@ export default function SecurityCenterPage() {
   );
 }
 
-function SecurityHeader() {
+function SecurityHeader({t}:{t:(value:string)=>string}) {
   return <header className="security-topbar"><Link href="/User/Account/Profiles/" aria-label={t('Back')}><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></Link><h1>{t("Security Center")}</h1><span/></header>;
 }
 
