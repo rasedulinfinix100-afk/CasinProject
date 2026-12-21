@@ -67,14 +67,14 @@ export default function TransactionsPage(){
   return()=>{mountedRef.current=false;sub.subscription.unsubscribe();};
  },[load,router]);
  const visible=items.filter(x=>x.type===kind);
- if(loading)return <main className="transactions-page page-enter"><header className="transactions-topbar"><Link href="/User/Account/Profiles/" className="transactions-back" aria-label="Back to profile">‹</Link><h1>{t('Transactions')}</h1><span/></header><div className="transactions-page-loading" role="status" aria-live="polite">{t('Loading')}</div><SiteFooter/></main>;
+ if(loading)return <main className="transactions-page page-enter"><header className="transactions-topbar"><Link href="/User/Account/Profiles/" className="transactions-back" aria-label={t("Back to profile")}>‹</Link><h1>{t('Transactions')}</h1><span/></header><div className="transactions-page-loading" role="status" aria-live="polite">{t('Loading')}</div><SiteFooter/></main>;
  return <main className="transactions-page page-enter">
-  <header className="transactions-topbar"><Link href="/User/Account/Profiles/" className="transactions-back" aria-label="Back to profile">‹</Link><h1>{t('Transactions')}</h1><button type="button" className="transactions-refresh" onClick={()=>void load(true)} aria-label="Refresh transactions" disabled={refreshing}>{refreshing?"…":"↻"}</button></header>
+  <header className="transactions-topbar"><Link href="/User/Account/Profiles/" className="transactions-back" aria-label="Back to profile">‹</Link><h1>{t('Transactions')}</h1><button type="button" className="transactions-refresh" onClick={()=>void load(true)} aria-label={t("Refresh transactions")} disabled={refreshing}>{refreshing?"…":"↻"}</button></header>
   <div className="transactions-content">
    <div className="transactions-heading"><span className="transactions-kicker">{t('WALLET ACTIVITY')}</span><h2>{t('Transaction History')}</h2><p>{t('View your Deposit and Withdrawal records.')}</p></div>
-   <div className="transactions-tabs" role="tablist" aria-label="Transaction type">
-    <button type="button" role="tab" aria-selected={kind==='deposit'} className={kind==='deposit'?'active':''} onClick={()=>setKind('deposit')}><span className="transactions-tab-icon"><TransactionTypeIcon type="deposit"/></span>Deposit</button>
-    <button type="button" role="tab" aria-selected={kind==='withdrawal'} className={kind==='withdrawal'?'active':''} onClick={()=>setKind('withdrawal')}><span className="transactions-tab-icon"><TransactionTypeIcon type="withdrawal"/></span>Withdrawal</button>
+   <div className="transactions-tabs" role="tablist" aria-label={t("Transaction type")}>
+    <button type="button" role="tab" aria-selected={kind==='deposit'} className={kind==='deposit'?'active':''} onClick={()=>setKind('deposit')}><span className="transactions-tab-icon"><TransactionTypeIcon type="deposit"/></span>{t("Deposit")}</button>
+    <button type="button" role="tab" aria-selected={kind==='withdrawal'} className={kind==='withdrawal'?'active':''} onClick={()=>setKind('withdrawal')}><span className="transactions-tab-icon"><TransactionTypeIcon type="withdrawal"/></span>{t("Withdrawal")}</button>
    </div>
    <section className="transactions-list" aria-live="polite">
     <div className="transactions-list-head"><h3>{t(kind==='deposit'?'Deposit History':'Withdrawal History')}</h3><span>{visible.length} {t('records')}</span></div>
@@ -84,7 +84,7 @@ export default function TransactionsPage(){
       <strong className="transaction-amount">{tx.type==='withdrawal'?'−':'+'}{money(tx.amount)}</strong>
      </article>)}
    </section>
-   <p className="transactions-note">Only transactions linked to your signed-in account are shown.</p>
+   <p className="transactions-note">{t("Only transactions linked to your signed-in account are shown.")}</p>
   </div>
   <SiteFooter/>
  </main>;
