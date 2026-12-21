@@ -2561,3 +2561,67 @@ html[data-theme-scope="player"] body .deposit-page .deposit-fullscreen-modal :is
   outline:0 !important;
   box-shadow:none !important;
 }
+
+
+/* Deposit modal reference-card typography and PAY SERVICE wordmark. */
+html[data-theme-scope="player"] body .deposit-page .deposit-fullscreen-modal .deposit-secure-header-actions {
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:flex-end !important;
+  justify-content:center !important;
+  gap:5px !important;
+}
+html[data-theme-scope="player"] body .deposit-page .deposit-fullscreen-modal .deposit-pay-service {
+  display:block !important;
+  color:rgba(255,255,255,.88) !important;
+  -webkit-text-fill-color:rgba(255,255,255,.88) !important;
+  font-size:12px !important;
+  line-height:1 !important;
+  font-weight:800 !important;
+  letter-spacing:3px !important;
+  white-space:nowrap !important;
+  text-shadow:0 1px 2px rgba(0,0,0,.25) !important;
+}
+html[data-theme-scope="player"] body .deposit-page .deposit-fullscreen-modal .deposit-header-controls {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-end !important;
+  gap:6px !important;
+}
+html[data-theme-scope="player"] body .deposit-page .deposit-fullscreen-modal .deposit-secure-receiver {
+  min-height:76px !important;
+  padding:10px 11px !important;
+  gap:10px !important;
+  background:#EEEEEE !important;
+  border:1px solid #DDDDDD !important;
+}
+html[data-theme-scope="player"] body .deposit-page .deposit-fullscreen-modal .deposit-secure-receiver>div {
+  gap:5px !important;
+}
+html[data-theme-scope="player"] body .deposit-page .deposit-fullscreen-modal .deposit-secure-receiver small {
+  color:#222222 !important;
+  -webkit-text-fill-color:#222222 !important;
+  font-size:14px !important;
+  line-height:1.2 !important;
+  font-weight:700 !important;
+}
+html[data-theme-scope="player"] body .deposit-page .deposit-fullscreen-modal .deposit-secure-receiver strong {
+  color:#111111 !important;
+  -webkit-text-fill-color:#111111 !important;
+  font-size:24px !important;
+  line-height:1.15 !important;
+  font-weight:850 !important;
+  letter-spacing:.6px !important;
+}
+@media(max-width:380px) {
+  html[data-theme-scope="player"] body .deposit-page .deposit-fullscreen-modal .deposit-secure-receiver small {
+    font-size:13px !important;
+  }
+  html[data-theme-scope="player"] body .deposit-page .deposit-fullscreen-modal .deposit-secure-receiver strong {
+    font-size:22px !important;
+  }
+  html[data-theme-scope="player"] body .deposit-page .deposit-fullscreen-modal .deposit-pay-service {
+    font-size:10px !important;
+    letter-spacing:2px !important;
+  }
+}
