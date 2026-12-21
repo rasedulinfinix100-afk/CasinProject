@@ -121,7 +121,7 @@ Player actions:
 - `tick`: advances the round engine under a short database lease so multiple connected players do not all own round transitions.
 - Creates rounds, opens the betting window, starts the live multiplier, executes configured auto-cashouts, detects the server crash point, settles remaining active bets as losses and completes the round after pending wallet operations are resolved.
 - Moves queued bets to the next round only after the previous round is settled.
-- Retries pending Bridge settlement and unsynced reward events.
+- Retries pending debit, settlement and refund operations (including global queued refunds), and unsynced reward events even during intermission. Session-token and seed encryption keys are derived from the server-only SkyCrash credential, not the rotating Project 2 service-role key.
 - No browser-supplied multiplier, crash point, result or payout is trusted.
 
 ### C. `skycrash-admin-control` — deployed ACTIVE v4
@@ -226,7 +226,7 @@ Player UI includes BDT wallet balance, live round stage, countdown, live multipl
 - [x] New runtime-secret SQL function migration applied.
 - [x] Project 1 wallet client registration row added after explicit owner approval.
 - [x] Project 2 Bridge and Reward registry rows added.
-- [x] Three new Edge Functions deployed and ACTIVE: player API v7, round engine v2, admin control v4.
+- [x] Three new Edge Functions deployed and ACTIVE: player API v8, round engine v6, admin control v5.
 - [x] Player route and component files committed to `main`.
 - [x] Admin control route and component files committed to `main`.
 - [x] GitHub Pages workflow updated to require both SkyCrash player and admin static routes in the build artifact.
@@ -234,8 +234,10 @@ Player UI includes BDT wallet balance, live round stage, countdown, live multipl
 
 ### Not yet marked complete
 
-- [ ] GitHub Actions build must pass with the new routes.
-- [ ] Verify the live GitHub Pages player route and admin route after deployment.
+- [x] GitHub Actions run #3600 completed successfully: Next.js static export, artifact route checks, Pages artifact upload and Pages deployment all passed.
+- [x] Static artifact checks verified both `PlayGames/SkyCrashPro/index.html` and `Admin/Rasedul-Rakib-Aiman-Tushar/Panel/SkyCrashPro-Control/index.html`.
+- [x] Added a SkyCrash Pro Control shortcut to the main Admin Panel.
+- [ ] Owner confirms the custom-domain player and admin routes load in their browser.
 - [ ] Verify authenticated bootstrap and admin access using the owner's account.
 - [ ] Verify first round creation, betting countdown, live multiplier, crash and next-round transition.
 - [ ] Verify two independent slots, queued bet, queued cancel/refund, manual cashout, auto-cashout and auto-bet.
@@ -250,7 +252,7 @@ No real-money test bet has been submitted by the build process. Do not enable th
 
 ## 11. Known limitations / next exact steps
 
-1. The game has not been enabled. Admin Control must be used only after the Pages build and authenticated admin checks pass.
+1. The game remains disabled. GitHub Pages build/deployment and static route artifact checks have passed; authenticated browser/API smoke tests still require the owner's signed-in session.
 2. The homepage `home_crash_games` tile is not yet registered because that table requires a valid public image/video asset path; no incorrect Aviator asset has been reused for SkyCrash Pro. The direct player route is ready for route testing.
 3. GitHub Pages is a static export. The player/admin frontends call the Project 2 Edge Functions at runtime; they do not rely on Next.js server routes.
 4. The next engineering step is to finish build/static route verification, correct any build/runtime issues found, then complete authenticated non-mutating smoke tests before asking the owner to enable the game for a small controlled live test.
@@ -258,3 +260,19 @@ No real-money test bet has been submitted by the build process. Do not enable th
 ## 12. Protected-system confirmation
 
 No existing game function, Universal Gaming Bridge, Reward Engine, Project 1 wallet function, deposit/withdrawal/turnover function, existing SQL function, existing table structure or existing financial data was modified for SkyCrash Pro. Only new game-specific tables/functions and the explicitly approved new Project 1 wallet client registration row were added. No Supabase log queries or saved log queries were created.
+
+
+## 13. Verification update — 2026-12-22
+
+- [x] Runtime credential hash computed from the server-only SkyCrash key was compared with all three registration records; Project 1 wallet client, Project 2 Bridge game and Reward registry all match.
+- [x] Project 1 has exactly one SkyCrash wallet client row with `bet:debit`, `settlement:credit`, `refund` scopes.
+- [x] Project 2 has exactly one matching SkyCrash Bridge registration and one active push Reward registry entry.
+- [x] All four SkyCrash tables have RLS enabled.
+- [x] Verified anon cannot read game tables or execute the runtime-secret function; authenticated cannot read bet rows or execute cashout SQL; service_role can execute the runtime-secret function.
+- [x] Verified protected Project 1 function versions remain `game-wallet-api v5` and `game-wallet-player-balance v4`.
+- [x] Verified protected Project 2 versions remain Universal Bridge v18, Reward Engine v23, Wager Bonus v5, Limbo v18, Aviator engine/player v19, Aviator Studio engine v14/player v16/admin v9, and Game Admin Access v12.
+- [x] Current new functions: player API v8, round engine v6, admin control v5 — all ACTIVE.
+- [x] Verified game config is disabled while the Bridge registration stays active, so new bets are blocked but already accepted operations can still settle.
+- [x] Verified no SkyCrash rounds, bets, player sessions or event rows have been created; no live-money test was run.
+- [x] GitHub Pages workflow run #3600 succeeded, including build, static route checks and deployment.
+- [ ] Remaining owner-only test: sign in, open both routes, enable only when ready, and complete a minimum-stake end-to-end wallet/reward/turnover test.
