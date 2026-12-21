@@ -1,3 +1,9 @@
+## Profile Member Center — remove marked shortcuts (2026-12-21)
+- [x] Remove the marked My Account and Download App shortcuts from the Member Center grid.
+- [x] Remove the separate Security and Change Password shortcut buttons from the Profile settings grid.
+- [x] Preserve the Security Center Member Center route, Help & Support, Log out, Language and Display mode controls.
+- [x] No authentication, password-update, logout, account, database, SQL, Edge Function, wallet or financial logic was changed.
+
 ## Profile mobile scroll smoothing and Security Center shortcut removal (2026-12-21)
 - [x] Remove the Security Center shortcut from the Profile Member Center grid; no Security Center page behavior or authentication logic changed.
 - [x] Preserve native mobile vertical touch scrolling and overscroll containment on the Profile page.
