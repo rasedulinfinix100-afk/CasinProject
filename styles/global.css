@@ -2199,3 +2199,13 @@ html[data-theme-scope="player"] body .bet-history-page :is(button,a):focus-visib
   outline:2px solid #FFD21C !important;
   outline-offset:2px !important;
 }
+
+
+/* Profile Deposit: prevent the global darker-blue hover/focus state on touch hold. */
+html[data-theme-scope="player"] body .profile-page .profile-identity-shell .wallet-action-primary:is(:hover,:active,:focus,:focus-visible) {
+  background:#3563EB !important;
+  border-color:#3563EB !important;
+  color:#FFFFFF !important;
+  box-shadow:none !important;
+  -webkit-tap-highlight-color:transparent !important;
+}
