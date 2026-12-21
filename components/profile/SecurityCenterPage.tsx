@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { createPortal } from 'react-dom';
 import { useRouter } from 'next/navigation';
 import { supabase } from '../../lib/supabase';
-import { clearWalletSessionCache } from '../wallet/WalletSessionCache';
+import { clearWalletSessionCache, readWalletPageCache, writeWalletPageCache } from '../wallet/WalletSessionCache';
 import SiteFooter from '../SiteFooter';
 import './SecurityCenterPage.css';
 
@@ -66,11 +66,25 @@ export default function SecurityCenterPage() {
 
   useEffect(() => {
     let mounted = true;
+    let loadingUserId: string | null = null;
     const load = async () => {
-      const { data: userData, error: userError } = await supabase.auth.getUser();
-      const user = userData.user;
-      if (userError || !user) {
-        if (mounted) router.replace('/User/Account/login/');
+      const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+      const session = sessionData.session;
+      const user = session?.user;
+      if (sessionError || !user) {
+        if (mounted) { setLoading(false); router.replace('/User/Account/login/'); }
+        return;
+      }
+      loadingUserId = user.id;
+      const cacheKey = 'casino:security-center-cache:v1';
+      const cached = readWalletPageCache< { profile: Profile; lastLogin: string } >(cacheKey, user.id);
+      if (cached?.profile?.id === user.id) {
+        if (mounted) {
+          setProfile(cached.profile);
+          setLastLogin(cached.lastLogin);
+          setError('');
+          setLoading(false);
+        }
         return;
       }
       const { data, error: profileError } = await supabase
@@ -83,14 +97,20 @@ export default function SecurityCenterPage() {
         setError('Unable to load your profile information. Please try again.');
         setProfile(emptyProfile(user.id));
       } else {
-        setProfile(data as Profile);
+        const nextProfile = data as Profile;
+        const nextLastLogin = formatLoginTime(user.last_sign_in_at);
+        setProfile(nextProfile);
+        setLastLogin(nextLastLogin);
+        writeWalletPageCache(cacheKey, user.id, { profile: nextProfile, lastLogin: nextLastLogin });
       }
-      setLastLogin(formatLoginTime(user.last_sign_in_at));
       setLoading(false);
     };
     void load();
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (!session) router.replace('/User/Account/login/');
+      if (!session) {
+        try { sessionStorage.removeItem('casino:security-center-cache:v1'); } catch {}
+        router.replace('/User/Account/login/');
+      }
     });
     return () => { mounted = false; listener.subscription.unsubscribe(); };
   }, [router]);
@@ -156,7 +176,7 @@ export default function SecurityCenterPage() {
       return;
     }
     clearWalletSessionCache();
-    try { sessionStorage.removeItem('casino:account-cache:v1'); } catch {}
+    try { sessionStorage.removeItem('casino:account-cache:v1'); sessionStorage.removeItem('casino:security-center-cache:v1'); } catch {}
     router.replace('/User/Account/login/');
     router.refresh();
   }
