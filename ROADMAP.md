@@ -7103,3 +7103,12 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Derive Low / Medium / High from the same personal-information completion percentage: 0–49% Low, 50–99% Medium, 100% High.
 - [x] Match the five security indicator bolts to the calculated level.
 - [x] Remove the misleading “IP: Not recorded” placeholder; no IP address is fabricated or captured by this UI change.
+
+## Correction: Deposit method cards now mirror Withdrawal card geometry (2026-12-21)
+- [x] Corrected the earlier logo-only sizing change after reviewing the final effective Withdrawal CSS overrides.
+- [x] Deposit method grid now uses the same 3-column layout, 6px gap, 5px grid padding, and responsive card sizing as Withdrawal.
+- [x] Deposit cards now use the same 68px base / 64px narrow-mobile minimum height, 6px base gap, and matching responsive padding.
+- [x] Logo plate now matches Withdrawal: 88% width, 32px height, 7px rounded corners, white surface, 3px 6px padding, centered flex alignment; image max-width 58%, max-height 20px, contain fit.
+- [x] Deposit keeps its existing red selected/unselected palette and all existing payment behavior. Withdrawal files were not modified.
+- [ ] Verify the deployed Deposit page visually on Android at standard and narrow mobile widths.
+
