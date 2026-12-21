@@ -2680,3 +2680,34 @@ html[data-theme-scope="player"] body .deposit-page .deposit-fullscreen-modal .de
   line-height:1.3 !important;
   font-weight:400 !important;
 }
+
+/* Forget Password — override global cyan input focus theme only on recovery page. */
+html[data-theme-scope="player"] body .forgot-password-page .forgot-form input,
+html[data-theme-scope="player"] body .forgot-password-page .forgot-password-input {
+  -webkit-tap-highlight-color:transparent !important;
+  accent-color:#FF1744 !important;
+}
+html[data-theme-scope="player"] body .forgot-password-page .forgot-form input:focus,
+html[data-theme-scope="player"] body .forgot-password-page .forgot-form input:focus-visible,
+html[data-theme-scope="player"] body .forgot-password-page .forgot-form input:active,
+html[data-theme-scope="player"] body .forgot-password-page .forgot-password-input:focus-within,
+html[data-theme-scope="player"] body .forgot-password-page .forgot-password-input input:focus,
+html[data-theme-scope="player"] body .forgot-password-page .forgot-password-input input:focus-visible {
+  border-color:#FF1744 !important;
+  outline:0 !important;
+  box-shadow:0 0 0 2px rgba(255,23,68,.2) !important;
+  -webkit-tap-highlight-color:transparent !important;
+}
+html[data-theme-scope="player"] body .forgot-password-page .forgot-form input:-webkit-autofill,
+html[data-theme-scope="player"] body .forgot-password-page .forgot-form input:-webkit-autofill:hover,
+html[data-theme-scope="player"] body .forgot-password-page .forgot-form input:-webkit-autofill:focus,
+html[data-theme-scope="player"] body .forgot-password-page .forgot-form input:-webkit-autofill:active {
+  -webkit-text-fill-color:#FFFFFF !important;
+  caret-color:#FFFFFF !important;
+  border-color:#FF1744 !important;
+  -webkit-box-shadow:0 0 0 1000px #171015 inset,0 0 0 2px rgba(255,23,68,.2) !important;
+  box-shadow:0 0 0 1000px #171015 inset,0 0 0 2px rgba(255,23,68,.2) !important;
+}
+html[data-theme-scope="player"] body .forgot-password-page .forgot-form input[type="date"]::-webkit-calendar-picker-indicator {
+  filter:invert(24%) sepia(95%) saturate(6000%) hue-rotate(330deg) brightness(105%) !important;
+}
