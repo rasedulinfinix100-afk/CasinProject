@@ -1349,3 +1349,17 @@ html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-submit {
   min-height:46px !important;
   margin:0 !important;
 }
+
+
+/* Secure modal header inset independently from the form cards */
+html[data-theme-scope="player"] body .deposit-fullscreen-modal > .deposit-secure-header {
+  box-sizing:border-box !important;
+  width:calc(100% - 24px) !important;
+  max-width:100% !important;
+  margin:0 auto 13px !important;
+}
+@media(max-width:360px) {
+  html[data-theme-scope="player"] body .deposit-fullscreen-modal > .deposit-secure-header {
+    width:calc(100% - 16px) !important;
+  }
+}
