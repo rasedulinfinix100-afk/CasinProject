@@ -930,3 +930,22 @@ html[data-theme-scope="player"] body .deposit-page > .deposit-topbar h1 {
   color:#FFFFFF !important;
   -webkit-text-fill-color:#FFFFFF !important;
 }
+
+
+/* Deposit header — dark theme specificity fix.
+   The global dark-player grouped selector uses !important and ties the earlier
+   header rule. This page-specific selector is more specific and stays local. */
+html[data-theme="dark"][data-theme-scope="player"] body main.deposit-page.page-enter > header.deposit-topbar {
+  background:linear-gradient(180deg,#FF1744 0%,#C90036 55%,#79001F 100%) !important;
+  background-color:#C90036 !important;
+  border:0 !important;
+  border-bottom:1px solid rgba(255,35,70,.85) !important;
+  color:#FFFFFF !important;
+  box-shadow:0 4px 18px rgba(255,0,45,.2) !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+}
+html[data-theme="dark"][data-theme-scope="player"] body main.deposit-page.page-enter > header.deposit-topbar > h1 {
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+}
