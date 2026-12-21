@@ -1,3 +1,15 @@
+## Universal Design Management System (UDMS) — production release (2026-12-22)
+- [x] Add the Admin-only Design Management workspace using the existing AdminShell and existing User Management permission check.
+- [x] Add a direct Admin sidebar navigation entry to the Design Management route; no Admin panel redesign.
+- [x] Support CSS-only import (150 KB limit), basic safety validation, isolated sandbox preview, browser-local draft save/load and JSON design-package export.
+- [x] Keep the workspace frontend-only: no new backend/API calls, database writes, SQL, Supabase Functions, Edge Functions, cron jobs, or secrets.
+- [x] Keep live publishing disabled in the browser. Exported packages remain review-required and require code review plus an approved commit to main before deployment.
+- [x] Add the Design Management static-export artifact check to the GitHub Pages workflow.
+- [x] GitHub Actions run #3651 completed successfully: static build, route artifact checks, upload and Pages deploy all passed.
+- [ ] Owner verification: sign in with an account authorized for User Management, open Admin > Design Management, and test CSS import, validation, preview, local draft save/load and package export on mobile and desktop.
+- Note: Preview is an isolated sample component, not a full live-page rendering. CSS validation is a basic guardrail, not a complete CSS parser or security audit. No live player page styles are changed by this workspace until a separately reviewed code change is committed.
+- Protected Admin design, player business logic, Auth/session, Wallet, Deposit, Withdrawal, turnover, Rewards, Bridge, games, SQL, Edge Functions and cron jobs remain unchanged.
+
 ## SkyCrash Pro — exact compact mobile sizing and typography spec (2026-12-22)
 - [x] Apply the requested 430px phone-frame width, 100vh minimum height, flex-column spacing and padding to the existing SkyCrash app shell.
 - [x] Match the requested typography and dimensions for brand, multiplier, balance, history pills, bet amount, stepper, action button, six presets and Auto Bet row.
