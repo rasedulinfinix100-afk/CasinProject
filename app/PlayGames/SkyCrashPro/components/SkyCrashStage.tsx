@@ -1,21 +1,38 @@
 'use client';
-import {useEffect,useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import type {SkyRound} from '../skycrash.types';
 
 export default function SkyCrashStage({round,multiplier,clock,availability,onFairness}:{round:SkyRound|null;multiplier:number;clock:number;availability:string;onFairness:()=>void}){
  const running=round?.phase==='RUNNING',crashed=round?.phase==='CRASHED'||round?.phase==='SETTLED';
  const remain=round?.phase==='BETTING_OPEN'?Math.max(0,Math.ceil((Date.parse(round.betting_closes_at)-clock)/1000)):0;
- const value=running?Math.max(1,Number(multiplier)||1):crashed?Math.max(1,Number(round?.crash_multiplier??multiplier??1)):1;
- const [frame,setFrame]=useState(0);
+ const serverValue=running?Math.max(1,Number(multiplier)||1):crashed?Math.max(1,Number(round?.crash_multiplier??multiplier??1)):1;
+ const [displayValue,setDisplayValue]=useState(1);
+ const displayRef=useRef(1),targetRef=useRef(serverValue);
+ targetRef.current=serverValue;
  useEffect(()=>{
-  if(!running){setFrame(0);return;}
-  let raf=0,live=true;
-  const tick=()=>{if(!live)return;setFrame(v=>v+1);raf=requestAnimationFrame(tick);};
+  if(!running){displayRef.current=serverValue;setDisplayValue(serverValue);return;}
+  displayRef.current=1;setDisplayValue(1);
+  let raf=0,live=true,last=performance.now(),paint=0;
+  const tick=(now:number)=>{
+   if(!live)return;
+   const dt=Math.min(0.05,Math.max(0.001,(now-last)/1000));last=now;
+   const target=Math.max(1,targetRef.current),current=displayRef.current;
+   // Smoothly catches up to server snapshots; never predicts beyond the server value.
+   const response=5.5+Math.min(45,Math.max(0,target-1))*0.16;
+   const alpha=1-Math.exp(-response*dt);
+   let next=current+(target-current)*alpha;
+   if(next>target)next=target;
+   if(target-next<0.004)next=target;
+   displayRef.current=next;
+   if(now-paint>=16){setDisplayValue(next);paint=now;}
+   raf=requestAnimationFrame(tick);
+  };
   raf=requestAnimationFrame(tick);
   return()=>{live=false;cancelAnimationFrame(raf);};
- },[running,round?.id]);
- // Geometry is driven by the server-published multiplier; RAF only refreshes visual effects.
- const progress=Math.max(0,Math.min(1,Math.log(value)/Math.log(1000)));
+ },[running,round?.id,serverValue]);
+ // Visual value is a monotonic interpolation toward server snapshots; betting and settlement still use server values.
+ const value=running?Math.min(serverValue,Math.max(1,displayValue)):serverValue;
+ const progress=Math.max(0,Math.min(1,(1-Math.exp(-Math.log(value)*0.42))));
  const t=progress;
  const p0={x:5,y:91},p1={x:18,y:91},p2={x:23,y:76},p3={x:8+progress*84,y:91-progress*82};
  const bezier=(a:number,b:number,c:number,d:number,t:number)=>Math.pow(1-t,3)*a+3*Math.pow(1-t,2)*t*b+3*(1-t)*t*t*c+t*t*t*d;
@@ -27,7 +44,7 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
  const fill=curve+' L '+p3.x+' 100 L 5 100 Z';
  const tier=value<1.2?'low':value<4?'base':value<10?'purple':'gold';
  const high=value>=10,altitude=running?Math.min(99999,Math.floor((value-1)*125)):0;
- const speed=running?Math.max(1,Math.round(value*18)):0;
+ const speed=running?Math.max(1,Math.round(18*Math.pow(value,1.28))):0;
  const trailColor=crashed?'#DC2626':tier==='low'?'#EF4444':tier==='base'?'#59D2FE':tier==='purple'?'#8B5CF6':'#F59E0B';
  return <section className={'sky-stage '+(running?'is-running':crashed?'is-crashed':'is-waiting')+(high?' is-high':'')+(running?' tier-'+tier:'')}>
   <svg className="sky-stage-fx" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
