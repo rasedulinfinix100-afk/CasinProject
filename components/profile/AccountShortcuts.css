@@ -220,7 +220,7 @@ html[data-theme="dark"][data-theme-scope="player"] body .profile-page .profile-c
 }
 .profile-page .account-shortcuts-title{
  grid-column:1/-1!important;width:max-content!important;max-width:100%!important;
- margin:0 0 1px!important;padding:6px 15px!important;border:1px solid rgba(255,48,77,.38)!important;
+ margin:8px 0 1px!important;padding:6px 15px!important;border:1px solid rgba(255,48,77,.38)!important;
  border-radius:999px!important;background:linear-gradient(110deg,#3A1824,#241018)!important;
  color:#fff!important;font-size:14px!important;font-weight:750!important;line-height:1.35!important;
 }
