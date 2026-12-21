@@ -7037,3 +7037,11 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Portal modal rendering to `document.body` so fixed footer/ancestor stacking cannot cover or constrain it.
 - [x] Make Personal Information modal viewport width/height with internal vertical scrolling and safe-area padding.
 - [ ] Verify GitHub Actions build and live Android screenshots after deployment.
+
+
+## Security Center portal modal contrast correction (2026-12-21)
+- [x] Apply high-specificity light-surface text rules to portalled Personal Information and Password Change modals, outside the page wrapper.
+- [x] Restore visible green saved checkmarks and dark profile field values.
+- [x] Make password form labels, inputs, placeholders, and action button readable.
+- [x] Increase Security Center line-icon contrast without changing behavior.
+- [ ] Verify build and Android live screenshots after deployment.
