@@ -6,6 +6,7 @@ import {createClient} from '@supabase/supabase-js';
 import {supabase} from '../../lib/supabase';
 import SiteFooter from '../SiteFooter';
 import './TurnoverDetailsPage.css';
+import {useLanguage} from '../LanguageProvider';
 
 // Reward Engine lives in Gaming Project 2; the player session is still authenticated by Central Project 1.
 const gamingSupabase = createClient(
@@ -24,6 +25,7 @@ type HistoryEntry={kind:'deposit';date:string;deposit:DepositTurnover}|{kind:'re
 const money=(v:number)=>'৳ '+Number(v||0).toLocaleString('en-BD',{minimumFractionDigits:2,maximumFractionDigits:2});
 const dateLabel=(value:string)=>new Date(value).toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
 export default function TurnoverDetailsPage(){
+ const {t}=useLanguage();
  const router=useRouter();const [data,setData]=useState<Payload|null>(null);const [loading,setLoading]=useState(true);const [error,setError]=useState('');
  const load=useCallback(async()=>{
   setLoading(true);setError('');
