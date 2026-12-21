@@ -568,3 +568,50 @@ html[data-theme="dark"][data-theme-scope="player"] body main.withdraw-page.page-
   color:#FFFFFF !important;
   -webkit-text-fill-color:#FFFFFF !important;
 }
+
+
+/* Withdrawal interaction-state fix: keep focus and tap states in casino red. */
+html[data-theme-scope="player"] body main.withdraw-page.page-enter form .deposit-amount-field:focus-within,
+html[data-theme="dark"][data-theme-scope="player"] body main.withdraw-page.page-enter form .deposit-amount-field:focus-within {
+  outline:0 !important;
+  outline-color:transparent !important;
+  border-color:#FF315B !important;
+  box-shadow:0 0 0 1px rgba(255,49,91,.28),0 0 0 4px rgba(255,49,91,.10) !important;
+}
+html[data-theme-scope="player"] body main.withdraw-page.page-enter form .deposit-amount-field input:focus,
+html[data-theme-scope="player"] body main.withdraw-page.page-enter form .deposit-amount-field input:focus-visible,
+html[data-theme="dark"][data-theme-scope="player"] body main.withdraw-page.page-enter form .deposit-amount-field input:focus,
+html[data-theme="dark"][data-theme-scope="player"] body main.withdraw-page.page-enter form .deposit-amount-field input:focus-visible,
+html[data-theme-scope="player"] body main.withdraw-page.page-enter form .deposit-extra-field input:focus,
+html[data-theme-scope="player"] body main.withdraw-page.page-enter form .deposit-extra-field input:focus-visible,
+html[data-theme="dark"][data-theme-scope="player"] body main.withdraw-page.page-enter form .deposit-extra-field input:focus,
+html[data-theme="dark"][data-theme-scope="player"] body main.withdraw-page.page-enter form .deposit-extra-field input:focus-visible {
+  outline:0 !important;
+  outline-color:transparent !important;
+  box-shadow:none !important;
+  border-color:#FF315B !important;
+  -webkit-tap-highlight-color:transparent !important;
+}
+html[data-theme-scope="player"] body main.withdraw-page.page-enter form .deposit-submit,
+html[data-theme="dark"][data-theme-scope="player"] body main.withdraw-page.page-enter form .deposit-submit,
+html[data-theme-scope="player"] body main.withdraw-page.page-enter form .deposit-submit:is(:hover,:active,:focus,:focus-visible),
+html[data-theme="dark"][data-theme-scope="player"] body main.withdraw-page.page-enter form .deposit-submit:is(:hover,:active,:focus,:focus-visible) {
+  background:linear-gradient(180deg,#FF1744 0%,#B90032 100%) !important;
+  background-color:#FF1744 !important;
+  border:1px solid rgba(255,35,70,.85) !important;
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+  outline:0 !important;
+  outline-color:transparent !important;
+  box-shadow:0 4px 14px rgba(255,0,45,.24) !important;
+  -webkit-tap-highlight-color:transparent !important;
+}
+html[data-theme-scope="player"] body main.withdraw-page.page-enter form .deposit-submit:disabled,
+html[data-theme="dark"][data-theme-scope="player"] body main.withdraw-page.page-enter form .deposit-submit:disabled {
+  background:linear-gradient(100deg,#6E1B30,#43101F) !important;
+  background-color:#6E1B30 !important;
+  border-color:rgba(255,55,86,.25) !important;
+  color:#C6B8BE !important;
+  -webkit-text-fill-color:#C6B8BE !important;
+  box-shadow:none !important;
+}
