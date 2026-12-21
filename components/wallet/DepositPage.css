@@ -2350,3 +2350,15 @@ html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-referenc
     min-height:34px !important;
   }
 }
+
+/* Deposit submit animation: keep status copy readable on its white screen. */
+html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-verify-screen,
+html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-verified-screen {
+  color:#111111 !important;
+}
+html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-verified-screen h2,
+html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-verified-screen p,
+html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-verified-screen strong {
+  color:#111111 !important;
+  -webkit-text-fill-color:#111111 !important;
+}
