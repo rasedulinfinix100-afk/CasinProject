@@ -2,10 +2,11 @@
 
 import Link from 'next/link';
 import { createPortal } from 'react-dom';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { supabase } from '../lib/supabase';
 import { useAccountState } from '../lib/useAccountState';
 import { useLanguage } from './LanguageProvider';
+import { clearHeaderBalance, readHeaderBalance, writeHeaderBalance } from '../lib/headerBalanceCache';
 
 export default function SiteHeader() {
   const account = useAccountState();
@@ -14,6 +15,7 @@ export default function SiteHeader() {
   const [unread, setUnread] = useState(0);
   const [balance, setBalance] = useState<number | null>(null);
   const [balanceLoading, setBalanceLoading] = useState(true);
+  const previousBalanceUser = useRef<string | null>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -22,9 +24,15 @@ export default function SiteHeader() {
   }, []);
 
   useEffect(() => {
-    if (!account.userId) { setUnread(0); setBalance(null); setBalanceLoading(false); return; }
-    setBalance(null);
-    setBalanceLoading(true);
+    if (!account.userId) {
+      if (previousBalanceUser.current) clearHeaderBalance(previousBalanceUser.current);
+      previousBalanceUser.current = null;
+      setUnread(0); setBalance(null); setBalanceLoading(false); return;
+    }
+    previousBalanceUser.current = account.userId;
+    const cachedBalance = readHeaderBalance(account.userId);
+    setBalance(cachedBalance);
+    setBalanceLoading(cachedBalance === null);
     let active = true;
     let refreshInFlight = false;
     const refresh = async () => {
@@ -43,7 +51,9 @@ export default function SiteHeader() {
     const loadWallet = async () => {
       const { data, error } = await supabase.functions.invoke('withdrawal-api', { body: { action: 'history' } });
       if (active && !error && data && typeof data.balance !== 'undefined' && Number.isFinite(Number(data.balance))) {
-        setBalance(Number(data.balance));
+        const nextBalance = Number(data.balance);
+        setBalance(nextBalance);
+        writeHeaderBalance(account.userId as string, nextBalance);
         setBalanceLoading(false);
       }
     };
