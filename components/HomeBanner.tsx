@@ -45,9 +45,6 @@ export default function HomeBanner({ location = 'home', layout = 'carousel' }: {
           ? <a className="home-banner-image" href={item.click_url} key={item.id}>{image}</a>
           : <div className="home-banner-image" key={item.id}>{image}</div>;
       })}
-      {layout === 'carousel' && banners.length > 1 && <div className="home-banner-dots" aria-label="Choose banner">
-        {banners.map((item, index) => <button key={item.id} type="button" aria-label={'Show banner ' + (index + 1)} aria-current={index === active ? 'true' : undefined} onClick={() => setActive(index)} />)}
-      </div>}
     </section>
   );
 }
