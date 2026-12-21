@@ -51,7 +51,8 @@ export default function ReferralPage(){
  if(loading)return <main className="referral-page"><div className="referral-loading">Loading invite details…</div></main>;
  if(error)return <main className="referral-page"><header className="invite-topbar"><button onClick={()=>router.back()} type="button" aria-label="Go back">‹</button><b>Invite Friends</b></header><p className="referral-error">{error}</p><button className="invite-action" onClick={()=>void load()} type="button">Retry</button></main>;
  if(!data)return null;
- const inviteLink= data.referral_code ? `https://rrgd888.2bd.net/User/Account/signup/?ref=${encodeURIComponent(data.referral_code)}` : data.referral_link;\n const today=dateKey(new Date().toISOString());
+ const inviteLink= data.referral_code ? `https://rrgd888.2bd.net/User/Account/signup/?ref=${encodeURIComponent(data.referral_code)}` : data.referral_link;
+ const today=dateKey(new Date().toISOString());
  const yesterday=dateKey(new Date(Date.now()-86400000).toISOString());
  const todayIncome=data.recent_commissions.filter(x=>dateKey(x.created_at)===today).reduce((s,x)=>s+Number(x.commission_amount||0),0);
  const yesterdayIncome=data.recent_commissions.filter(x=>dateKey(x.created_at)===yesterday).reduce((s,x)=>s+Number(x.commission_amount||0),0);
