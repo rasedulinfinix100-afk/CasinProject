@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useAccountState } from '../../lib/useAccountState';
 import { fetchBetHistory, type BetHistoryGame, type BetHistoryRecord } from '../../lib/betHistory';
 import './BetHistoryPage.css';
+import {useLanguage} from '../LanguageProvider';
 
 const filters: { key: BetHistoryGame; label: string }[] = [
   { key: 'all', label: 'All Bets' },
@@ -18,6 +19,7 @@ const date = (value: string) => new Date(value).toLocaleString('en-GB', { day: '
 const statusLabel = (value: string) => value.replaceAll('_', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
 
 export default function BetHistoryPage() {
+ const {t}=useLanguage();
   const router = useRouter();
   const account = useAccountState();
   const [game, setGame] = useState<BetHistoryGame>('all');
@@ -86,7 +88,7 @@ export default function BetHistoryPage() {
     <main className="bet-history-page">
       <header className="bet-history-header">
         <Link href="/User/Account/Profiles/" aria-label="Back to profile" className="bet-history-back">‹</Link>
-        <h1>Bet History</h1>
+        <h1>{t("Bet History")}</h1>
         <span className="bet-history-header-spacer" />
       </header>
       <section className="bet-history-content">
@@ -101,8 +103,8 @@ export default function BetHistoryPage() {
           <span>{loading ? 'Loading records…' : bets.length + (hasMore ? '+' : '') + ' records'}</span>
         </div>
         {error && <div className="bet-history-error" role="alert">{error}<button type="button" onClick={() => void load(game, null, true)}>Retry</button></div>}
-        {loading ? <div className="bet-history-empty">Loading bet history…</div> :
-          bets.length === 0 && !error ? <div className="bet-history-empty">No bet history found for this game.</div> :
+        {loading ? <div className="bet-history-empty">{t("Loading bet history…")}</div> :
+          bets.length === 0 && !error ? <div className="bet-history-empty">{t("No bet history found for this game.")}</div> :
           <div className="bet-history-list">
             {bets.map(bet => (
               <article className="bet-history-card" key={bet.game_key + ':' + bet.id}>
@@ -111,9 +113,9 @@ export default function BetHistoryPage() {
                   <span className={'bet-history-status status-' + bet.status}>{statusLabel(bet.status)}</span>
                 </div>
                 <div className="bet-history-values">
-                  <div><small>Bet Amount</small><strong>{money(bet.bet_amount_bdt)}</strong></div>
+                  <div><small>{t("Bet Amount")}</small><strong>{money(bet.bet_amount_bdt)}</strong></div>
                   <div><small>{bet.game_key === 'jackpot_a' ? 'Prize Result' : 'Multiplier'}</small><strong>{bet.result_label || (bet.multiplier != null ? bet.multiplier.toFixed(2) + 'x' : '—')}</strong></div>
-                  <div><small>Payout</small><strong className={bet.payout_bdt > 0 ? 'payout-positive' : ''}>{money(bet.payout_bdt)}</strong></div>
+                  <div><small>{t("Payout")}</small><strong className={bet.payout_bdt > 0 ? 'payout-positive' : ''}>{money(bet.payout_bdt)}</strong></div>
                 </div>
                 <div className="bet-history-meta">
                   {bet.round_no != null && <span>Round #{bet.round_no}</span>}
@@ -125,7 +127,7 @@ export default function BetHistoryPage() {
         {!loading && hasMore && <button className="bet-history-load-more" type="button" onClick={loadMore} disabled={loadingMore}>
           {loadingMore ? 'Loading…' : 'Load More'}
         </button>}
-        {!loading && !hasMore && bets.length > 0 && <p className="bet-history-end">You have reached the end of your bet history.</p>}
+        {!loading && !hasMore && bets.length > 0 && <p className="bet-history-end">{t("You have reached the end of your bet history.")}</p>}
       </section>
     </main>
   );
