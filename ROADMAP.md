@@ -7066,3 +7066,10 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Hide the global player footer on `/User/Account/Securitysetting/` using the existing pathname-based footer visibility rule.
 - [x] The same rule applies to both the root-layout footer and the page-level footer instance.
 - [x] Existing footer behavior on all other routes is unchanged.
+
+
+## Security Center score and level (2026-12-21)
+- [x] Remove the redundant account-security warning sentence beneath the score card.
+- [x] Derive Low / Medium / High from the same personal-information completion percentage: 0–49% Low, 50–99% Medium, 100% High.
+- [x] Match the five security indicator bolts to the calculated level.
+- [x] Remove the misleading “IP: Not recorded” placeholder; no IP address is fabricated or captured by this UI change.
