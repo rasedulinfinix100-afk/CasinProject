@@ -7052,3 +7052,11 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Temporarily hide the E-wallet row and its preview modal.
 - [x] Temporarily hide the Transaction Password row and its preview modal.
 - [x] Keep the underlying password change, profile details, logout, Supabase schema, SQL, Auth functions and financial logic unchanged.
+
+
+## Security Center personal-information progress ring (2026-12-21)
+- [x] Replace hardcoded 16%/36% progress with a live percentage calculated from the four user-submitted profile fields: Full Name, Email, Full Address, and Birth Date.
+- [x] Each completed field contributes 25%; all four saved fields show 100%, and partial submissions show the matching percentage.
+- [x] Automatically populated Mobile Number, Game ID and Account Created are excluded from the user-completion denominator.
+- [x] No database schema, SQL, Supabase functions, auth or financial logic changed.
+- [ ] Verify the progress ring on the live site with partial and complete profile records.
