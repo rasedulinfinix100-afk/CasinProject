@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAccountState } from '../../lib/useAccountState';
+import { useLanguage } from '../LanguageProvider';
 import ProfileTopBar from './ProfileTopBar';
 import PlayerCard from './PlayerCard';
 import WalletActions from './WalletActions';
@@ -13,6 +14,7 @@ import './ProfilePage.css';
 export default function ProfilePage() {
   const router = useRouter();
   const account = useAccountState();
+  const {t}=useLanguage();
 
   useEffect(() => {
     if (!account.loading && !account.userId) {
@@ -21,7 +23,7 @@ export default function ProfilePage() {
   }, [account.loading, account.userId, router]);
 
   if (account.loading || !account.userId) {
-    return <main className="profile-page"><ProfileTopBar /><div className="profile-loading" role="status" aria-live="polite"><span className="profile-loading__spinner" aria-hidden="true" /><span className="profile-loading__text">Loading your profile…</span></div></main>;
+    return <main className="profile-page"><ProfileTopBar /><div className="profile-loading" role="status" aria-live="polite"><span className="profile-loading__spinner" aria-hidden="true" /><span className="profile-loading__text">{t("Loading your profile…")}</span></div></main>;
   }
 
   return (
