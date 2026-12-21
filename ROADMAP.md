@@ -7045,3 +7045,10 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Make password form labels, inputs, placeholders, and action button readable.
 - [x] Increase Security Center line-icon contrast without changing behavior.
 - [ ] Verify build and Android live screenshots after deployment.
+
+
+## Security Center UI cleanup (2026-12-21)
+- [x] Remove Profile ID from Personal Information display (retain internal profile primary key for secure profile update matching).
+- [x] Temporarily hide the E-wallet row and its preview modal.
+- [x] Temporarily hide the Transaction Password row and its preview modal.
+- [x] Keep the underlying password change, profile details, logout, Supabase schema, SQL, Auth functions and financial logic unchanged.
