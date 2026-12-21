@@ -3,7 +3,7 @@ import { GAMING_URL, GAMING_ANON_KEY } from '../../../lib/aviatorAdmin';
 export async function skyCrashRequest(body:Record<string,unknown>) {
  const {data,error}=await supabase.auth.getSession(),token=data.session?.access_token;
  if(error||!token)return {data:null,error:{message:'Please sign in to play with your real wallet.'}};
- try{const response=await fetch(GAMING_URL+'/functions/v1/skycrash-player-api',{method:'POST',headers:{'Content-Type':'application/json',apikey:GAMING_ANON_KEY,Authorization:'Bearer '+token},cache:'no-store',body:JSON.stringify(body)});const result=await response.json().catch(()=>({}));if(!response.ok)return{data:result,error:{message:result?.error||'SkyCrash request failed.',status:response.status}};return{data:result,error:null};}
+ try{const response=await fetch(GAMING_URL+'/functions/v1/skycrash-player-api',{method:'POST',headers:{'Content-Type':'application/json',apikey:GAMING_ANON_KEY,Authorization:'Bearer '+token},cache:'no-store',body:JSON.stringify(body)});const result=await response.json().catch(()=>({}));if(!response.ok)return{data:result,error:{message:result?.message||result?.error||'SkyCrash request failed.',status:response.status}};return{data:result,error:null};}
  catch{return{data:null,error:{message:'SkyCrash service is unreachable. Request status will be reconciled before retry.'}};}
 }
 export async function skyCrashEngineStream(onState:(state:any)=>void,signal:AbortSignal){
