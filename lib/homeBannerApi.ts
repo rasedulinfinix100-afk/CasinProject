@@ -1,7 +1,21 @@
 import { supabase } from './supabase';
 import { GAMING_URL, GAMING_ANON_KEY } from './aviatorAdmin';
+import { getHomePublicCache, invalidateHomePublicCache } from './homePublicCache';
 
 export async function homeBannerRequest(body: Record<string, unknown>, admin = false) {
+  const cacheKey = 'home-banners:' + String(body.display_location || 'home');
+  if (!admin && body.action === 'public_list') {
+    return getHomePublicCache(cacheKey, () => homeBannerRequestFresh(body, false));
+  }
+  const result = await homeBannerRequestFresh(body, admin);
+  if (admin && !result.error && String(body.action || '').startsWith('admin_') && body.action !== 'admin_list') {
+    invalidateHomePublicCache('home-banners:home');
+    invalidateHomePublicCache('home-banners:promotion');
+  }
+  return result;
+}
+
+async function homeBannerRequestFresh(body: Record<string, unknown>, admin = false) {
   let token = '';
   if (admin) {
     const { data, error } = await supabase.auth.getSession();
