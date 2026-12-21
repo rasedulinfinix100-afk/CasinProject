@@ -1,0 +1,362 @@
+CASINPROJECT
+
+UNIVERSAL GAMING BRIDGE & REWARD FUNCTION REGISTRY
+
+Document Type: Permanent Technical Reference
+Audit Date: 21 December 2026
+Repository: rasedulinfinix100-afk/CasinProject
+Primary Branch: main
+
+---
+
+1. PROJECT ARCHITECTURE
+
+Project 1 — Central User System
+
+Project Ref: "fvoufgrczbtjryguyekk"
+
+Responsibilities:
+
+- User Identity
+- Authentication
+- Player Profile
+- Game ID
+- Central Wallet
+- Wallet Ledger
+- Deposit and Withdrawal
+- Central Financial Operations
+- Referral and Turnover
+
+Project 2 — Gaming System
+
+Project Ref: "tvmzoquucfxtqddmftid"
+
+Responsibilities:
+
+- Game Registration
+- Game Sessions
+- Game Rounds
+- Bet Records
+- Game Results
+- Settlement Events
+- Universal Gaming Bridge
+- Universal Reward Engine
+- Game History
+
+2. UNIVERSAL GAMING BRIDGE
+
+Project: Project 2
+Function: "universal-gaming-bridge"
+Verified Version: 18
+Contract Version: 1.0.0
+
+This is the central shared Bridge for all current and future games.
+
+Responsibilities:
+
+1. Authenticate registered games.
+2. Validate Game API Key.
+3. Create and validate player sessions.
+4. Verify player identity through Project 1 Auth.
+5. Validate game-specific permissions and scopes.
+6. Process bet debit requests.
+7. Process settlement credit requests.
+8. Process refunds.
+9. Check operation status.
+10. Enforce idempotency and duplicate protection.
+11. Validate related bet operations.
+12. Verify successful settlement for referral turnover processing.
+13. Communicate with Project 1 through the approved Wallet Adapter.
+
+Supported scopes:
+
+- session:create
+- session:close
+- bet:debit
+- settlement:credit
+- refund
+- operation:read
+
+IMPORTANT:
+All new games must use this shared Bridge contract. Never build a separate wallet bridge for each game.
+
+3. PROJECT 1 GAME WALLET ADAPTER
+
+Function: "game-wallet-api"
+Verified Version: 5
+
+Responsibilities:
+
+- Authenticate Game Wallet Client.
+- Validate Game ID.
+- Validate Bridge Session through Project 2.
+- Verify wallet operation scope.
+- Submit debit, settlement and refund operations to the central wallet RPC.
+- Return wallet operation result and ledger reference.
+
+4. CENTRAL WALLET RPC
+
+RPC: "game_wallet_apply_operation"
+
+Project: Project 1
+
+Responsibilities:
+
+- Atomic wallet debit and credit.
+- Validate available balance.
+- Respect pending withdrawal reservations.
+- Create immutable wallet ledger entries.
+- Prevent duplicate financial operations.
+- Validate original bet before settlement or refund.
+- Process Deposit Turnover on settlement.
+- Process Promo Turnover on settlement.
+
+This RPC is financially critical and must never be replaced or modified without explicit owner authorization.
+
+5. GAME BALANCE READER
+
+Function: "game-wallet-player-balance"
+Project: Project 1
+Verified Version: 4
+
+Responsibilities:
+
+- Authenticate player.
+- Read central wallet balance.
+- Return BDT balance and update timestamp.
+
+Read-only adapter. Not a wallet debit or credit function.
+
+6. REFERRAL TURNOVER BRIDGE
+
+Function: "referral-turnover-processor"
+Project: Project 1
+Verified Version: 4
+
+Responsibilities:
+
+- Verify successful settlement through Universal Gaming Bridge.
+- Validate the original successful bet.
+- Retrieve player identity and wallet ledger reference.
+- Process Referral Transfer Turnover.
+- Use "referral_transfer_process_game_turnover".
+
+7. CENTRAL TURNOVER ADAPTER
+
+Function: "turnover-settlement-api"
+Project: Project 1
+Verified Version: 5
+
+Responsibilities:
+
+- Process Deposit Turnover events.
+- Process Promo Bonus Turnover events.
+- Synchronize Reward Turnover withdrawal locks.
+
+Related RPCs:
+
+- "deposit_process_turnover_event"
+- "promo_bonus_process_turnover_event"
+- "withdrawal_sync_reward_turnover_lock"
+
+Do not introduce another independent Deposit/Promo turnover ingestion system for a new game.
+
+8. UNIVERSAL REWARD ENGINE
+
+Function: "reward-engine-api"
+Project: Project 2
+Verified Version: 23
+
+This is the shared Reward Engine for registered games.
+
+Responsibilities:
+
+- Read settled bets from registered games.
+- Accept approved push settlement events.
+- Normalize wager data.
+- Store canonical events in "reward_bet_events".
+- Calculate and snapshot rebate information.
+- Manage Level Rewards.
+- Manage Rebate Claims.
+- Track reward turnover.
+- Return player reward summaries.
+- Support administrative configuration.
+- Reconcile reward events.
+
+Canonical wager source:
+"public.reward_bet_events"
+
+Main SQL RPC:
+"reward_process_settlement_batch"
+
+Do not create a separate wager ingestion pipeline for a new game.
+
+9. REWARD WALLET ADAPTER
+
+Function: "reward-wallet-credit"
+Project: Project 1
+Verified Version: 5
+
+Responsibilities:
+
+- Credit Level Bonus.
+- Credit Rebate.
+- Call "reward_wallet_credit".
+- Maintain wallet ledger and idempotency.
+
+10. WAGER BONUS SYSTEM
+
+Function: "wager-bonus-api"
+Project: Project 2
+Verified Version: 5
+
+Responsibilities:
+
+- Daily Bonus.
+- Weekly Bonus.
+- Monthly Bonus.
+- Canonical wager synchronization.
+- Wager progress.
+- Claim processing.
+- Claim history.
+- Admin configuration.
+
+Main RPCs:
+
+- "wager_bonus_process_player"
+- "wager_bonus_create_claim"
+- "wager_bonus_mark_credited"
+
+Wager Bonus counts eligible settled stake, independently of win/loss/cash-out outcome.
+
+11. WAGER BONUS WALLET ADAPTER
+
+Function: "wager-bonus-wallet-credit"
+Project: Project 1
+Verified Version: 2
+
+Responsibilities:
+
+- Credit Daily Bonus.
+- Credit Weekly Bonus.
+- Credit Monthly Bonus.
+- Use "wager_bonus_wallet_credit".
+- Maintain independent idempotency keys.
+
+12. WAGER BONUS WITHDRAWAL LOCK
+
+Function: "wager-bonus-withdrawal-sync"
+Project: Project 1
+Verified Version: 1
+
+Responsibilities:
+
+- Synchronize active Wager Bonus claims.
+- Synchronize remaining turnover.
+- Update withdrawal-blocking state.
+
+13. GAME-SPECIFIC BRIDGE CLIENTS
+
+These are game clients/adapters, not replacements for the Universal Gaming Bridge.
+
+Function| Project| Responsibility
+"aviator-player-api"| P2| Aviator session, bet, cashout, refund
+"aviator-studio-player-api"| P2| Studio player requests and Bridge operations
+"aviator-studio-engine"| P2| Studio engine and Bridge settlement
+"limbo-player-api"| P2| Limbo session, debit and settlement
+
+A game may have its own engine, result calculation and game data, but must use the shared Bridge for central wallet operations.
+
+14. CURRENT GAME REGISTRATION
+
+Game Key| Bridge Status| Reward Status| Wallet Client
+aviator| Active| Active| Active
+aviator_studio| Active| Active| Active
+limbo| Active| Active| Active
+jackpot_a| Disabled| Disabled| Disabled
+
+15. NEW GAME INTEGRATION REQUIREMENTS
+
+Every new game must:
+
+1. Receive an approved unique Game ID.
+2. Be registered in Project 2 "bridge_games".
+3. Have a matching Project 1 "game_wallet_clients" record.
+4. Use the same Game UUID across both records.
+5. Receive only the necessary Bridge scopes.
+6. Create player sessions through Universal Gaming Bridge.
+7. Debit bets through the Universal Gaming Bridge.
+8. Settle or refund through the Universal Gaming Bridge.
+9. Use idempotency keys for every financial operation.
+10. Submit verified settlement data to the existing Universal Reward pipeline.
+11. Use "reward_bet_events" as the canonical wager source.
+12. Pass cross-game isolation and reconciliation tests.
+
+Never give a game direct access to Project 1 wallet tables or ledger.
+
+16. PROTECTED FUNCTIONS
+
+The following financial and shared infrastructure must remain unchanged by default:
+
+- "universal-gaming-bridge"
+- "game-wallet-api"
+- "game_wallet_apply_operation"
+- "reward-engine-api"
+- "reward_process_settlement_batch"
+- "reward-wallet-credit"
+- "wager-bonus-wallet-credit"
+- "wager-bonus-withdrawal-sync"
+- "turnover-settlement-api"
+- "referral-turnover-processor"
+
+Any proposed modification requires:
+
+1. Source inspection.
+2. Impact analysis for every registered game.
+3. Financial risk assessment.
+4. Owner approval.
+5. Separate implementation authorization.
+
+17. SECURITY RULES
+
+- Never expose service-role keys.
+- Never trust client-supplied Game ID or Player ID alone.
+- Never allow games to write directly to Central Wallet.
+- Never duplicate a bet debit or settlement credit.
+- Never trust client-generated game results.
+- Never retry an uncertain financial operation blindly.
+- Never change existing financial SQL without explicit approval.
+- Keep Project 1 and Project 2 security boundaries separate.
+
+18. AUDIT NOTES — 21 DECEMBER 2026
+
+Verified:
+
+- Both Supabase Projects are ACTIVE_HEALTHY.
+- Universal Gaming Bridge is ACTIVE v18.
+- Reward Engine is ACTIVE v23.
+- Four game registrations exist.
+- Three games are active.
+- 742 Bridge operations succeeded and reconcile with Project 1 Game Wallet Operations.
+- Seven Aviator bet-debit operations remain pending due to insufficient available wallet balance.
+- 369 canonical reward events exist.
+- One additional settled Limbo source bet was not found in the canonical reward events during this audit.
+- Bridge tables and financial RPCs have restricted browser access.
+
+No Function, SQL, Database, Configuration, Financial Data or Deployment was changed during this audit.
+
+No Supabase Log Explorer query was executed or saved.
+
+Runtime financial mutation tests and reconciliation remain pending explicit authorization.
+
+---
+
+FINAL ARCHITECTURE RULE
+
+ONE UNIVERSAL GAMING BRIDGE
+ONE CENTRAL WALLET ADAPTER
+ONE UNIVERSAL REWARD ENGINE
+ONE CANONICAL WAGER EVENT SOURCE
+MANY INDEPENDENT GAMES
+
+New games must reuse the existing shared infrastructure rather than create competing financial or reward systems.
