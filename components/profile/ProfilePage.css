@@ -404,3 +404,26 @@ html[data-theme="dark"][data-theme-scope="player"] body .profile-page .profile-b
 
 /* Profile page has no fixed bottom navigation; avoid reserving footer space. */
 .profile-page{padding-bottom:calc(18px + env(safe-area-inset-bottom))!important}
+
+
+/* Mobile Profile scroll performance: preserve native touch momentum and avoid
+   repaint-heavy shadows/transitions while the page is being scrolled. */
+.profile-page{
+  touch-action:pan-y;
+  overscroll-behavior-y:contain;
+  -webkit-overflow-scrolling:touch;
+}
+@media (pointer:coarse){
+  .profile-page .profile-identity-shell,
+  .profile-page .profile-member-area,
+  .profile-page .account-shortcuts>.account-shortcut .shortcut-icon{
+    box-shadow:none!important;
+  }
+  .profile-page :is(a,button){
+    transition:none!important;
+    scroll-behavior:auto;
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  .profile-page{scroll-behavior:auto!important}
+}
