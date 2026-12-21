@@ -505,7 +505,6 @@ const bn:Record<string,string>={
 "Turnover completed":"টার্নওভার সম্পন্ন হয়েছে",
 "Your turnover requirement has been completed.":"আপনার টার্নওভারের শর্ত পূরণ হয়েছে।",
 "Announcement":"ঘোষণা",
-"Unable to load notifications":"নোটিফিকেশন লোড করা যায়নি",
 };
 
 export function LanguageProvider({children}:{children:ReactNode}){
