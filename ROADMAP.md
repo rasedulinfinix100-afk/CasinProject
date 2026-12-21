@@ -1,3 +1,9 @@
+## SkyCrash Pro — slot card visual redesign (2026-12-22)
+- [x] Restyle both bet slots using the supplied compact card pattern: amount stepper, action button, six-column preset row and Auto Bet controls.
+- [x] Preserve existing slot switching, stake bounds, preset selection, queued cancellation, bet placement, cashout, pending/ended states and Auto Bet handlers.
+- [x] Presentation-only change to SkyCrashBetSlot.tsx and SkyCrashPro.css; no API, Edge Function, Bridge, SQL, wallet, payout or bet-state logic changed.
+- [ ] Verify both slots and all action states on Android after GitHub Pages deployment.
+
 ## SkyCrash Pro — background engine scheduler and Admin Cron trigger (2026-12-22)
 - [x] Project 2 only: enabled pg_cron 1.6.4 and pg_net 0.20.4; no Project 1 extension/schema changes.
 - [x] Added isolated SkyCrash scheduler SQL functions: `skycrash_cron_tick()`, `skycrash_set_engine_cron(boolean)`, and `skycrash_engine_cron_status()`; execute access restricted to service_role.
