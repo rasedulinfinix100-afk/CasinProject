@@ -57,8 +57,8 @@ router.replace('/User/Account/login/');
 router.refresh();
 }
 return <div className="profile-settings">
-<section className="settings-group account-action-shortcut-grid" aria-label="Account"><SettingsRow icon="help" title={t("Help & Support")} detail={t("Create and track support tickets")} disabled={false} onClick={()=>router.push("/Support-trick/")}/><SettingsRow icon="logout" title={t("Log out")} detail={t("Sign out of your account")} danger disabled={busy} onClick={()=>{setError('');setConfirmOpen(true);}}/></section>
-<section className="settings-group" aria-label="Display mode"><div className="display-mode-setting"><div className="display-mode-setting-copy"><span className="display-mode-setting-icon">◐</span><span><strong>{t("Display mode")}</strong><small>{t("Choose your preferred appearance")}</small></span></div><div className="display-mode-options" role="group" aria-label="Display mode"><button type="button" className={playerMode==="dark"?"active":""} aria-pressed={playerMode==="dark"} onClick={()=>setPlayerMode("dark")}><span aria-hidden="true">☾</span>{t("Dark")}</button><button type="button" className={playerMode==="light"?"active":""} aria-pressed={playerMode==="light"} onClick={()=>setPlayerMode("light")}><span aria-hidden="true">☼</span>{t("Light")}</button></div></div></section>
+<section className="settings-group account-action-shortcut-grid" aria-label={t("Your Account")}><SettingsRow icon="help" title={t("Help & Support")} detail={t("Create and track support tickets")} disabled={false} onClick={()=>router.push("/Support-trick/")}/><SettingsRow icon="logout" title={t("Log out")} detail={t("Sign out of your account")} danger disabled={busy} onClick={()=>{setError('');setConfirmOpen(true);}}/></section>
+<section className="settings-group" aria-label={t("Display mode")}><div className="display-mode-setting"><div className="display-mode-setting-copy"><span className="display-mode-setting-icon">◐</span><span><strong>{t("Display mode")}</strong><small>{t("Choose your preferred appearance")}</small></span></div><div className="display-mode-options" role="group" aria-label="Display mode"><button type="button" className={playerMode==="dark"?"active":""} aria-pressed={playerMode==="dark"} onClick={()=>setPlayerMode("dark")}><span aria-hidden="true">☾</span>{t("Dark")}</button><button type="button" className={playerMode==="light"?"active":""} aria-pressed={playerMode==="light"} onClick={()=>setPlayerMode("light")}><span aria-hidden="true">☼</span>{t("Light")}</button></div></div></section>
 {success&&<p className="password-success" role="status">{success}</p>}
 {error&&!confirmOpen&&!passwordOpen&&<p className="logout-error" role="alert">{error}</p>}
 
@@ -80,7 +80,7 @@ return <div className="profile-settings">
 <section className="logout-dialog" role="dialog" aria-modal="true" aria-labelledby="logout-dialog-title" onClick={event=>event.stopPropagation()}>
 <div className="logout-dialog-icon" aria-hidden="true">↪</div><h2 id="logout-dialog-title">{t('Log out?')}</h2><p>{t('Are you sure you want to log out of your account?')}</p>
 {error&&<p className="logout-dialog-error" role="alert">{error}</p>}
-<div className="logout-dialog-actions"><button type="button" className="logout-cancel" disabled={busy} onClick={()=>setConfirmOpen(false)}>Cancel</button><button type="button" className="logout-confirm" disabled={busy} onClick={handleLogout}>{busy?t('Logging out…'):t('Yes, Log out')}</button></div>
+<div className="logout-dialog-actions"><button type="button" className="logout-cancel" disabled={busy} onClick={()=>setConfirmOpen(false)}>{t("Cancel")}</button><button type="button" className="logout-confirm" disabled={busy} onClick={handleLogout}>{busy?t('Logging out…'):t('Yes, Log out')}</button></div>
 </section></div>}
 </div>;
 }
