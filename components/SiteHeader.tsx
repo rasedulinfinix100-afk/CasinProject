@@ -29,6 +29,9 @@ export default function SiteHeader() {
       previousBalanceUser.current = null;
       setUnread(0); setBalance(null); setBalanceLoading(false); return;
     }
+    if (previousBalanceUser.current && previousBalanceUser.current !== account.userId) {
+      clearHeaderBalance(previousBalanceUser.current);
+    }
     previousBalanceUser.current = account.userId;
     const cachedBalance = readHeaderBalance(account.userId);
     setBalance(cachedBalance);
