@@ -86,8 +86,8 @@ export default function SiteFooter() {
           width: 54px; height: 54px; margin-top: 0; border-radius: 50%;
           gap: 1px; color: #fff; font-size: 13px; font-weight: 800;
           background: linear-gradient(112deg,#FF536D 0%,#F32950 48%,#B90032 100%) !important;
-          border: 3px solid rgba(255,190,200,.85) !important;
-          box-shadow: 0 0 0 3px rgba(125,0,32,.5),0 4px 14px rgba(0,0,0,.42),0 0 18px rgba(255,0,42,.28) !important;
+          border: 1.5px solid rgba(255,190,200,.85) !important;
+          box-shadow: 0 0 0 1.5px rgba(125,0,32,.5),0 4px 14px rgba(0,0,0,.42),0 0 18px rgba(255,0,42,.28) !important;
           text-shadow: none;
         }
         .rr-home-footer-invite svg {
