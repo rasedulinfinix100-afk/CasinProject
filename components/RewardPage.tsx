@@ -17,12 +17,12 @@ const periods = [
   { period: 'monthly', title: 'Monthly Bonus', sub: 'Your monthly milestone', icon: 'medal', tone: 'monthly', cadence: 'EVERY 30 DAYS', number: '03' },
 ];
 const money = (v: unknown) => '৳' + Number(v ?? 0).toLocaleString('en-BD', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const remaining = (date?: string | null) => {
+const remaining = (date: string | null | undefined, t: (value: string) => string) => {
   if (!date) return '';
   const ms = Math.max(0, new Date(date).getTime() - Date.now());
   if (!ms) return '';
   const hours = Math.floor(ms / 3600000), days = Math.floor(hours / 24), minutes = Math.floor((ms % 3600000) / 60000);
-  return days ? 'Available in ' + days + 'd ' + (hours % 24) + 'h' : hours ? 'Available in ' + hours + 'h ' + minutes + 'm' : 'Available in ' + minutes + 'm';
+  return days ? `${t('Available in')} ${days}${t('d')} ${hours % 24}${t('h')}` : hours ? `${t('Available in')} ${hours}${t('h')} ${minutes}${t('m')}` : `${t('Available in')} ${minutes}${t('m')}`;
 };
 function RewardIcon({ name }: { name: string }) {
   if (name === 'gift') return <><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M3 10h18v4H3zM12 10v11M12 10H8.5a2.5 2.5 0 1 1 2.5-2.5V10Zm0 0h3.5A2.5 2.5 0 1 0 12 7.5V10Z"/></>;
@@ -87,10 +87,10 @@ export default function RewardPage() {
   const claim = async (period: string) => {
     setBusy(period); setError(''); setNotice('');
     const result = await wagerBonusRequest({ action: 'claim', period, idempotency_key: crypto.randomUUID() });
-    if (result.error) setError(result.data?.wallet_pending ? 'Claim is saved, but wallet credit is pending. Please try again shortly.' : result.error.message);
-    else if (result.data?.wallet_credited) { setNotice('Bonus successfully added to your wallet balance.'); await load(true); await loadLevelData(true); }
-    else if (result.data?.wallet_pending) setError('Claim is saved, but wallet credit is pending. Your bonus has not been marked as paid.');
-    else { setNotice('Claim status updated.'); await load(); }
+    if (result.error) setError(result.data?.wallet_pending ? t('Claim is saved, but wallet credit is pending. Please try again shortly.') : result.error.message);
+    else if (result.data?.wallet_credited) { setNotice(t('Bonus successfully added to your wallet balance.')); await load(true); await loadLevelData(true); }
+    else if (result.data?.wallet_pending) setError(t('Claim is saved, but wallet credit is pending. Your bonus has not been marked as paid.'));
+    else { setNotice(t('Claim status updated.')); await load(); }
     setBusy('');
   };
 
@@ -117,39 +117,39 @@ export default function RewardPage() {
         <section className="rr-reward-member-card" aria-label={t("Live member level")}>
           <div className="rr-member-top">
             <div className="rr-member-avatar">{profileAvatar ? <img src={getProfileAvatarUrl(profileAvatar)} alt="" /> : <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>}</div>
-            <div className="rr-member-identity"><strong>{account.fullName || 'Player'}</strong><span>{account.gameId || '—'}</span></div>
-            <span className="rr-member-tier">{String((levelData?.levels ?? []).find((l:any)=>Number(l.level_number)===Number(levelData?.current_level))?.level_name ?? 'Member')}</span>
+            <div className="rr-member-identity"><strong>{account.fullName || t('Player')}</strong><span>{account.gameId || '—'}</span></div>
+            <span className="rr-member-tier">{t(String((levelData?.levels ?? []).find((l:any)=>Number(l.level_number)===Number(levelData?.current_level))?.level_name ?? 'Member'))}</span>
           </div>
-          <div className="rr-member-level-line"><span>LEVEL {Number(levelData?.current_level ?? 0)} <i>→</i> LEVEL {Number(levelData?.current_level ?? 0)+1}</span><strong>{Math.round(Math.min(100, Number(levelData?.total_wager_bdt ?? 0) / Math.max(1, Number((levelData?.levels ?? []).find((l:any)=>!l.reached)?.cumulative_wager_required_bdt ?? 0)) * 100))}%</strong></div>
+          <div className="rr-member-level-line"><span>{t('LEVEL')} {Number(levelData?.current_level ?? 0)} <i>→</i> {t('LEVEL')} {Number(levelData?.current_level ?? 0)+1}</span><strong>{Math.round(Math.min(100, Number(levelData?.total_wager_bdt ?? 0) / Math.max(1, Number((levelData?.levels ?? []).find((l:any)=>!l.reached)?.cumulative_wager_required_bdt ?? 0)) * 100))}%</strong></div>
           <div className="rr-member-progress"><i style={{width:Math.min(100, Number(levelData?.total_wager_bdt ?? 0) / Math.max(1, Number((levelData?.levels ?? []).find((l:any)=>!l.reached)?.cumulative_wager_required_bdt ?? 0)) * 100)+'%'}}/></div>
-          <div className="rr-member-progress-foot"><span>{money(levelData?.total_wager_bdt)} wager completed</span><span>{money((levelData?.levels ?? []).find((l:any)=>!l.reached)?.cumulative_wager_required_bdt ?? 0)} target</span></div>
+          <div className="rr-member-progress-foot"><span>{money(levelData?.total_wager_bdt)} {t('wager completed')}</span><span>{money((levelData?.levels ?? []).find((l:any)=>!l.reached)?.cumulative_wager_required_bdt ?? 0)} {t('target')}</span></div>
         </section>
         {error && <p className="rr-wager-feedback is-error" role="alert">{error}</p>}
         {notice && <p className="rr-wager-feedback" role="status">{notice}</p>}
 
-        <section className="rr-reward-selector" aria-label="Choose bonus period">
+        <section className="rr-reward-selector" aria-label={t('Choose bonus period')}>
           {periodsData.map(({item, enabled}) => (
             <button type="button" key={item.period} className={'rr-period-choice' + (selectedPeriod === item.period ? ' is-selected' : '')} aria-pressed={selectedPeriod === item.period} onClick={() => setSelectedPeriod(selectedPeriod === item.period ? null : item.period)}>
               <span className="rr-choice-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><RewardIcon name={item.icon}/></svg></span>
-              <strong>{item.title}</strong>
-              <small>{enabled ? 'AVAILABLE' : 'INACTIVE'}</small>
+              <strong>{t(item.title)}</strong>
+              <small>{enabled ? t('AVAILABLE') : t('INACTIVE')}</small>
             </button>
           ))}
         </section>
 
         {selected && (
           <section className="rr-selected-progress" aria-live="polite">
-            <div className="rr-selected-heading"><div><small>{selected.item.title.toUpperCase()} WAGER TARGET</small><h2>{t("Wager Progress")}</h2></div><strong>{selected.pct.toFixed(1)}<small>%</small></strong></div>
+            <div className="rr-selected-heading"><div><small>{t(selected.item.title).toUpperCase()} {t('WAGER TARGET')}</small><h2>{t("Wager Progress")}</h2></div><strong>{selected.pct.toFixed(1)}<small>%</small></strong></div>
             <div className="rr-selected-track"><i style={{width:selected.pct+'%'}}/></div>
-            <div className="rr-selected-values"><span>{money(selected.progress)} <small>COMPLETED</small></span><span>{money(selected.target)} <small>TARGET</small></span></div>
-            <div className="rr-selected-action"><div><small>{selected.cooldown ? 'NEXT CLAIM' : 'AVAILABLE BONUS'}</small><strong>{selected.cooldown ? 'Locked' : money(selected.available)}</strong>{selected.cooldown && <em>{remaining(selected.row?.cooldown_until)}</em>}</div><button type="button" disabled={!selected.enabled || selected.available <= 0 || selected.cooldown || loading || !!busy} onClick={() => void claim(selected.item.period)}>{busy === selected.item.period ? 'Processing…' : selected.cooldown ? 'Claim locked' : selected.available > 0 ? 'CLAIM BONUS' : 'KEEP WAGERING'}</button></div>
+            <div className="rr-selected-values"><span>{money(selected.progress)} <small>{t('COMPLETED')}</small></span><span>{money(selected.target)} <small>{t('TARGET')}</small></span></div>
+            <div className="rr-selected-action"><div><small>{selected.cooldown ? t('NEXT CLAIM') : t('AVAILABLE BONUS')}</small><strong>{selected.cooldown ? t('Locked') : money(selected.available)}</strong>{selected.cooldown && <em>{remaining(selected.row?.cooldown_until, t)}</em>}</div><button type="button" disabled={!selected.enabled || selected.available <= 0 || selected.cooldown || loading || !!busy} onClick={() => void claim(selected.item.period)}>{busy === selected.item.period ? t('Processing…') : selected.cooldown ? t('Claim locked') : selected.available > 0 ? t('CLAIM BONUS') : t('KEEP WAGERING')}</button></div>
           </section>
         )}
 
         <section className="rr-reward-summary" aria-label="Reward totals">
-          <div><small>TOTAL CLAIM AMOUNT</small><strong>{money(totalClaimed)}</strong></div>
+          <div><small>{t('TOTAL CLAIM AMOUNT')}</small><strong>{money(totalClaimed)}</strong></div>
           <span className="rr-summary-divider"/>
-          <div><small>TURNOVER</small><strong>{money(totalRemainingTurnover)}</strong></div>
+          <div><small>{t('TURNOVER')}</small><strong>{money(totalRemainingTurnover)}</strong></div>
         </section>
         {(loading || levelLoading) && <p className="rr-wager-loading">{t("Syncing verified wager progress…")}</p>}
       </div>
