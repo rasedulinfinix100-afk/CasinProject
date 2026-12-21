@@ -92,6 +92,17 @@ export default function SiteFooter() {
         }
         .rr-home-footer-invite svg {
           width: 24px; height: 24px; stroke: #fff !important; stroke-width: 2.7;
+          transform-origin: center;
+          animation: rrInviteSymbolMotion 2.4s ease-in-out infinite;
+        }
+        @keyframes rrInviteSymbolMotion {
+          0%, 100% { transform: scale(1) translateY(0); }
+          35% { transform: scale(1.12) translateY(-2px); }
+          55% { transform: scale(1.04) translateY(0); }
+          70% { transform: scale(1.1) translateY(-1px); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .rr-home-footer-invite svg { animation: none; }
         }
         .rr-home-footer-invite:active { transform: scale(.96); }
         .rr-home-footer-invite[aria-disabled=true] { cursor: default; }
