@@ -13,11 +13,15 @@ type ReferralData={
  turnovers:Array<{transfer_id:string;required:number;completed:number;remaining:number;status:string;created_at:string}>;
  rates:{signup:{enabled:boolean;amount:number};deposit:{enabled:boolean;per_100:number};withdrawal:{enabled:boolean;per_100:number}};
 };
+type Tab='Overview'|'Rewards'|'Earnings'|'Records'|'Invited List';
+const tabs:Tab[]=['Overview','Rewards','Earnings','Records','Invited List'];
 const money=(v:number)=>`৳${Number(v||0).toLocaleString('en-BD',{minimumFractionDigits:2,maximumFractionDigits:2})}`;
+const dateKey=(v:string)=>{const d=new Date(v);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
 export default function ReferralPage(){
  const router=useRouter();const [data,setData]=useState<ReferralData|null>(null);const [loading,setLoading]=useState(true);
  const [error,setError]=useState('');const [amount,setAmount]=useState('');const [busy,setBusy]=useState(false);const [notice,setNotice]=useState('');
  const [userId,setUserId]=useState('');const [transferKey,setTransferKey]=useState('');const transferLock=useRef(false);
+ const [tab,setTab]=useState<Tab>('Overview');const [recordFilter,setRecordFilter]=useState('All');
  const load=useCallback(async()=>{
   setLoading(true);setError('');const {data:sessionData,error:sessionError}=await supabase.auth.getSession();
   if(sessionError||!sessionData.session){router.replace('/User/Account/login/');return;}
@@ -44,42 +48,39 @@ export default function ReferralPage(){
   setTransferKey('');setNotice(`Transfer successful: ${money(Number(result.amount))}. Main Balance: ${money(Number(result.main_balance))}. 1× turnover is now required.`);
   setAmount('');setBusy(false);transferLock.current=false;await load();
  }
- if(loading)return <main className="referral-page"><div className="referral-loading">Loading</div></main>;
- if(error)return <main className="referral-page"><header className="referral-header"><button onClick={()=>router.back()} type="button">‹</button><h1>Referral</h1></header><p className="referral-error">{error}</p><button className="referral-primary" onClick={()=>void load()} type="button">Retry</button></main>;
+ if(loading)return <main className="referral-page"><div className="referral-loading">Loading invite details…</div></main>;
+ if(error)return <main className="referral-page"><header className="invite-topbar"><button onClick={()=>router.back()} type="button" aria-label="Go back">‹</button><b>Invite Friends</b></header><p className="referral-error">{error}</p><button className="invite-action" onClick={()=>void load()} type="button">Retry</button></main>;
  if(!data)return null;
- return <main className="referral-page">
-  <header className="referral-header"><button onClick={()=>router.back()} type="button" aria-label="Go back">‹</button><div><h1>Referral</h1><p>Invite friends and earn commission</p></div></header>
-  {!data.referral_active&&<section className="referral-blocked"><b>Referral Link Blocked</b><span>{data.blocked_reason||'Your referral link is temporarily blocked. Please contact Admin for review.'}</span></section>}
-  <section className="referral-balance-card"><span>Referral Commission Balance</span><strong>{money(data.commission_balance)}</strong><small>Separate from your Main Wallet</small></section>
-  <section className="referral-panel"><div className="referral-section-title"><h2>Your Referral Link</h2><span>{data.referred_count} referred</span></div>
-   <div className="referral-link-field"><span>{data.referral_link}</span><button type="button" disabled={!data.referral_active} onClick={()=>void copyLink()}>Copy</button><button type="button" disabled={!data.referral_active} onClick={()=>void shareLink()}>Share</button></div>
-   <p className="referral-muted">Bonus-eligible referrals: {data.bonus_eligible_count}. Signup bonus requires one successful approved deposit of at least {money(data.minimum_qualifying_deposit)}.</p>
-  </section>
-  <section className="referral-panel"><h2>Total Commission Earned</h2>
-   <div className="referral-rate-row"><span>Signup</span><b>{money(data.earned_by_type.signup||0)}</b></div>
-   <div className="referral-rate-row"><span>Deposit</span><b>{money(data.earned_by_type.deposit||0)}</b></div>
-   <div className="referral-rate-row"><span>Withdrawal</span><b>{money(data.earned_by_type.withdrawal||0)}</b></div>
-  </section>
-  <section className="referral-panel"><h2>Commission Rates</h2>
-   <div className="referral-rate-row"><span>Successful Signup</span><b>{data.rates.signup.enabled?money(data.rates.signup.amount):'Disabled'}</b></div>
-   <div className="referral-rate-row"><span>Successful Deposit / ৳100</span><b>{data.rates.deposit.enabled?money(data.rates.deposit.per_100):'Disabled'}</b></div>
-   <div className="referral-rate-row"><span>Paid-out Withdrawal / ৳100</span><b>{data.rates.withdrawal.enabled?money(data.rates.withdrawal.per_100):'Disabled'}</b></div>
-   <p className="referral-muted">Deposit and withdrawal commissions are proportional and rounded to 2 decimal places (BDT).</p>
-  </section>
-  <section className="referral-panel"><h2>Transfer to Main Balance</h2>
-   <p className="referral-muted">Minimum transfer: <b>{money(data.minimum_transfer_amount)}</b></p>
-   <div className="referral-transfer-row"><input type="number" min={data.minimum_transfer_amount} step="0.01" value={amount} disabled={busy||!!transferKey} onChange={e=>setAmount(e.target.value)} placeholder="Enter amount (BDT)"/><button className="referral-primary" type="button" disabled={busy||!amount||Number(amount)<data.minimum_transfer_amount||(!transferKey&&Number(amount)>data.commission_balance)} onClick={()=>void transfer()}>{busy?'Processing…':transferKey?'Retry Transfer':'Transfer Now'}</button></div>
-   <p className="referral-warning">Each transfer creates its own 1× turnover requirement. Only net losing bets count. Until trusted game settlement integration is available, turnover remains locked.</p>
-   {notice&&<p className="referral-notice" role="status">{notice}</p>}
-  </section>
-  <section className="referral-panel"><h2>Your Referred Accounts</h2><p className="referral-muted">Game IDs are partially hidden for privacy.</p>
-   {data.referred_users.length===0?<p className="referral-muted">No referred accounts yet.</p>:data.referred_users.map((item,i)=><div className="referral-history-row" key={item.game_id_masked+'-'+i}><div><b>{item.game_id_masked}</b><small>{new Date(item.created_at).toLocaleString()}</small></div><span className="referral-lock">{item.bonus_status==='credited'?'Bonus credited':item.bonus_status==='pending'?'Deposit required':item.bonus_status==='ineligible_device'?'Device already used':'Not eligible'}</span></div>)}
-  </section>
-  <section className="referral-panel"><h2>Recent Commission</h2>
-   {data.recent_commissions.length===0?<p className="referral-muted">No commission earned yet.</p>:data.recent_commissions.map((item,i)=><div className="referral-history-row" key={item.source_reference+'-'+i}><div><b>{item.event_type==='signup'?'Signup':item.event_type==='deposit'?'Deposit':'Withdrawal'}</b><small>{item.source_reference} · {new Date(item.created_at).toLocaleString()}</small></div><strong>+{money(item.commission_amount)}</strong></div>)}
-  </section>
-  <section className="referral-panel"><h2>Transfer Turnover</h2>
-   {data.turnovers.length===0?<p className="referral-muted">No referral transfers yet.</p>:data.turnovers.map(item=><div className="referral-history-row" key={item.transfer_id}><div><b>{money(item.required)} required</b><small>{money(item.completed)} completed · {money(item.remaining)} remaining</small></div><span className="referral-lock">{item.status==='completed'?'Completed':'Locked'}</span></div>)}
-  </section>
+ const today=dateKey(new Date().toISOString());
+ const yesterday=dateKey(new Date(Date.now()-86400000).toISOString());
+ const todayIncome=data.recent_commissions.filter(x=>dateKey(x.created_at)===today).reduce((s,x)=>s+Number(x.commission_amount||0),0);
+ const yesterdayIncome=data.recent_commissions.filter(x=>dateKey(x.created_at)===yesterday).reduce((s,x)=>s+Number(x.commission_amount||0),0);
+ const totalEarned=Object.values(data.earned_by_type||{}).reduce((s,x)=>s+Number(x||0),0);
+ const visibleRecords=data.recent_commissions.filter(x=>recordFilter==='All'||x.event_type.toLowerCase()===recordFilter.toLowerCase());
+ return <main className="referral-page invite-page">
+  <header className="invite-topbar"><button onClick={()=>router.back()} type="button" aria-label="Go back">‹</button><b>Invite Friends</b><button className="invite-share-top" type="button" onClick={()=>void shareLink()} aria-label="Share referral link">↗</button></header>
+  <nav className="invite-tabs" aria-label="Invite sections">{tabs.map(item=><button key={item} type="button" className={tab===item?'active':''} onClick={()=>setTab(item)}>{item}</button>)}</nav>
+  {!data.referral_active&&<section className="invite-blocked"><b>Referral Link Blocked</b><span>{data.blocked_reason||'Your referral link is temporarily blocked. Please contact Admin for review.'}</span></section>}
+  {tab==='Overview'&&<>
+   <section className="invite-leaderboard">
+    <h2>Leaderboard</h2><div className="invite-reward-highlight"><b>Who received the rewards</b>
+     {data.referred_users.length===0?<span className="invite-empty-inline">No referred accounts yet.</span>:data.referred_users.slice(0,4).map((item,i)=><div className="invite-winner" key={item.game_id_masked+'-'+i}><span>{item.game_id_masked}</span><b>{item.bonus_status==='credited'?'Received':item.bonus_status==='pending'?'Pending':'Not eligible'}</b><strong>{item.bonus_status==='credited'?'✓':'—'}</strong></div>)}
+    </div>
+    <div className="invite-stat-grid"><div><small>Today's Income</small><b>{money(todayIncome)}</b></div><div><small>Yesterday's Income</small><b>{money(yesterdayIncome)}</b></div><div><small>Registers</small><b>{data.referred_count}</b></div><div><small>Valid Referral</small><b>{data.bonus_eligible_count}</b></div></div>
+   </section>
+   <section className="invite-share-card"><div><b>Share with your friends</b><p>Invite friends with your referral link</p></div><div className="invite-link-copy"><span>{data.referral_link}</span><button type="button" disabled={!data.referral_active} onClick={()=>void copyLink()}>Copy</button></div><div className="invite-share-actions"><button type="button" disabled={!data.referral_active} onClick={()=>void shareLink()}>↗ Share Invite Link</button><button type="button" disabled={!data.referral_active} onClick={()=>void copyLink()}>▣ Copy Link</button></div></section>
+   <section className="invite-panel"><div className="invite-panel-title"><h2>Referral Commission Balance</h2><strong>{money(data.commission_balance)}</strong></div><p>Minimum transfer: {money(data.minimum_transfer_amount)}</p><div className="invite-transfer"><input type="number" min={data.minimum_transfer_amount} step="0.01" value={amount} disabled={busy||!!transferKey} onChange={e=>setAmount(e.target.value)} placeholder="Enter amount (BDT)"/><button type="button" disabled={busy||!amount||Number(amount)<data.minimum_transfer_amount||(!transferKey&&Number(amount)>data.commission_balance)} onClick={()=>void transfer()}>{busy?'Processing…':transferKey?'Retry Transfer':'Transfer'}</button></div><small>Each transfer creates its own 1× turnover requirement. Only net losing bets count.</small>{notice&&<p className="invite-notice" role="status">{notice}</p>}</section>
+  </>}
+  {tab==='Rewards'&&<section className="invite-content"><div className="invite-section-heading"><h2>Rewards</h2><span>Commission opportunities</span></div>
+   <div className="invite-reward-list">
+    <article className="invite-reward-card"><div className="invite-medal">💎</div><div><b>Successful Signup</b><p>Reward for an eligible referred account</p><strong>{data.rates.signup.enabled?money(data.rates.signup.amount):'Disabled'}</strong></div><em>{data.rates.signup.enabled?'Active':'Off'}</em></article>
+    <article className="invite-reward-card"><div className="invite-medal">👑</div><div><b>Successful Deposit</b><p>Commission for each approved deposit · per ৳100</p><strong>{data.rates.deposit.enabled?money(data.rates.deposit.per_100):'Disabled'}</strong></div><em>{data.rates.deposit.enabled?'Active':'Off'}</em></article>
+    <article className="invite-reward-card"><div className="invite-medal">🏅</div><div><b>Paid-out Withdrawal</b><p>Commission for each paid withdrawal · per ৳100</p><strong>{data.rates.withdrawal.enabled?money(data.rates.withdrawal.per_100):'Disabled'}</strong></div><em>{data.rates.withdrawal.enabled?'Active':'Off'}</em></article>
+   </div><p className="invite-footnote">Signup bonus requires one successful approved deposit of at least {money(data.minimum_qualifying_deposit)}.</p>
+  </section>}
+  {tab==='Earnings'&&<section className="invite-content"><div className="invite-section-heading"><h2>Earnings</h2><span>Commission summary</span></div><div className="invite-total-card"><small>Total Income</small><strong>{money(totalEarned)}</strong><span>Available balance: {money(data.commission_balance)}</span></div><div className="invite-earnings-list">{[['Invitation Rewards',data.earned_by_type.signup||0],['Deposit Rebates',data.earned_by_type.deposit||0],['Withdrawal Rebates',data.earned_by_type.withdrawal||0]].map(([label,value])=><div className="invite-earning-row" key={String(label)}><span>{label}</span><b>{money(Number(value))}</b></div>)}</div><p className="invite-footnote">Deposit and withdrawal commissions are proportional and rounded to 2 decimal places (BDT).</p></section>}
+  {tab==='Records'&&<section className="invite-content"><div className="invite-section-heading"><h2>Records</h2><span>Commission history</span></div><div className="invite-record-toolbar"><select value={recordFilter} onChange={e=>setRecordFilter(e.target.value)}><option>All</option><option>Signup</option><option>Deposit</option><option>Withdrawal</option></select><span>{visibleRecords.length} records</span></div>{visibleRecords.length===0?<div className="invite-no-data"><span>♧</span>No data</div>:visibleRecords.map((item,i)=><div className="invite-record-row" key={item.source_reference+'-'+i}><div><b>{item.event_type==='signup'?'Invitation Reward':item.event_type==='deposit'?'Deposit Rebate':'Withdrawal Rebate'}</b><small>{item.source_reference} · {new Date(item.created_at).toLocaleString()}</small></div><strong>+{money(item.commission_amount)}</strong></div>)}</section>}
+  {tab==='Invited List'&&<section className="invite-content"><div className="invite-section-heading"><h2>Invited List</h2><span>{data.referred_count} registered</span></div><div className="invite-invited-summary"><div><b>{data.referred_count}</b><small>Registers</small></div><div><b>{data.bonus_eligible_count}</b><small>Valid Referral</small></div></div>{data.referred_users.length===0?<div className="invite-no-data"><span>♧</span>No data</div>:data.referred_users.map((item,i)=><div className="invite-record-row" key={item.game_id_masked+'-'+i}><div><b>{item.game_id_masked}</b><small>Registration date: {new Date(item.created_at).toLocaleDateString()}</small></div><strong>{item.bonus_status==='credited'?'Bonus credited':item.bonus_status==='pending'?'Deposit required':item.bonus_status==='ineligible_device'?'Device already used':'Not eligible'}</strong></div>)}</section>}
+  {data.turnovers.length>0&&tab==='Overview'&&<section className="invite-panel"><h2>Transfer Turnover</h2>{data.turnovers.map(item=><div className="invite-record-row" key={item.transfer_id}><div><b>{money(item.required)} required</b><small>{money(item.completed)} completed · {money(item.remaining)} remaining</small></div><strong>{item.status==='completed'?'Completed':'Locked'}</strong></div>)}</section>}
  </main>;
 }
