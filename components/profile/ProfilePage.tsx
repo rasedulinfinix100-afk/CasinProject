@@ -3,7 +3,6 @@
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAccountState } from '../../lib/useAccountState';
-import SiteFooter from '../SiteFooter';
 import ProfileTopBar from './ProfileTopBar';
 import PlayerCard from './PlayerCard';
 import WalletActions from './WalletActions';
@@ -38,7 +37,6 @@ export default function ProfilePage() {
           <SettingsSection />
         </div>
       </div>
-      <SiteFooter />
     </main>
   );
 }
