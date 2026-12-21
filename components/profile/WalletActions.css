@@ -10,3 +10,13 @@ html[data-theme="dark"][data-theme-scope="player"] .wallet-action:focus-visible{
 /* Wallet actions when nested inside the reference-style identity card. */
 .profile-page .profile-identity-shell .wallet-actions{background:transparent!important;border:0!important}
 .profile-page .profile-identity-shell .wallet-action:focus-visible{outline:2px solid #FF304D!important;outline-offset:3px!important}
+
+
+/* Android/mobile touch feedback for the Profile Deposit link. */
+.profile-page .profile-identity-shell .wallet-action-primary {
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+.profile-page .profile-identity-shell .wallet-action-primary:is(:hover,:active,:focus,:focus-visible) {
+  -webkit-tap-highlight-color:transparent;
+}
