@@ -112,3 +112,15 @@
  .security-chevron{font-size:34px}
  .security-warning{font-size:19px}
 }
+
+.security-profile-metadata{display:flex;flex-direction:column;gap:9px;margin-bottom:12px}
+.security-design-panel{display:flex;flex-direction:column;gap:10px}
+.security-design-intro{margin:0 0 5px;color:#777;font-size:14px}
+.security-wallet-methods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.security-wallet-methods button{min-height:42px;border:1px solid #ddd;border-radius:8px;background:#f3f3f3;color:#777;font-size:13px;font-weight:600}
+.security-wallet-methods button.selected{border-color:#d72e47;background:#fff0f2;color:#c9233b}
+.security-design-panel label{margin-top:7px;color:#555;font-size:14px}
+.security-design-panel input{box-sizing:border-box;width:100%;min-height:52px;padding:0 14px;border:0;border-radius:9px;background:#eee;color:#888;font:inherit;font-size:15px}
+.security-design-panel input:disabled{opacity:1}
+.security-design-note{margin:4px 0;color:#999;font-size:12px;line-height:1.5}
+.security-design-disabled{min-height:48px;border:0;border-radius:8px;background:#ddd;color:#fff;font-size:16px}
