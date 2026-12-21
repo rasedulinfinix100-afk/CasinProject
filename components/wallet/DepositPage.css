@@ -1959,3 +1959,202 @@ html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-referenc
     height:52px !important;
   }
 }
+
+
+/* Final reference layout: flat full-screen payment sheet with white canvas. */
+html[data-theme-scope="player"] body .deposit-fullscreen-backdrop {
+  position:fixed !important;
+  inset:0 !important;
+  box-sizing:border-box !important;
+  display:flex !important;
+  align-items:stretch !important;
+  justify-content:stretch !important;
+  width:100vw !important;
+  height:100vh !important;
+  height:100dvh !important;
+  max-height:100dvh !important;
+  margin:0 !important;
+  padding:0 !important;
+  overflow:hidden !important;
+  background:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body .deposit-fullscreen-modal {
+  position:relative !important;
+  box-sizing:border-box !important;
+  display:flex !important;
+  flex-direction:column !important;
+  flex:1 1 auto !important;
+  width:100vw !important;
+  max-width:none !important;
+  min-width:0 !important;
+  min-height:100vh !important;
+  min-height:100dvh !important;
+  height:100vh !important;
+  height:100dvh !important;
+  max-height:100vh !important;
+  max-height:100dvh !important;
+  margin:0 !important;
+  padding:0 0 calc(16px + env(safe-area-inset-bottom)) !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:#FFFFFF !important;
+  color:#111111 !important;
+  box-shadow:none !important;
+  font-family:Arial,Helvetica,sans-serif !important;
+}
+html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-reference-header {
+  flex:0 0 auto !important;
+  width:100% !important;
+  min-height:clamp(112px,27vw,190px) !important;
+  margin:0 0 14px !important;
+  padding:clamp(14px,4vw,30px) clamp(16px,4.5vw,32px) !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:#006747 !important;
+  color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-reference-heading strong {
+  color:#FFFFFF !important;
+  font-size:clamp(23px,5vw,38px) !important;
+  line-height:1.15 !important;
+}
+html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-reference-heading span {
+  color:#FFFFFF !important;
+  font-size:clamp(16px,3.8vw,27px) !important;
+  line-height:1.4 !important;
+}
+html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-secure-warning {
+  width:auto !important;
+  margin:0 clamp(14px,5.5vw,40px) 16px !important;
+  padding:12px 0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:#FFFFFF !important;
+  color:#C51E27 !important;
+  font-size:clamp(17px,4vw,28px) !important;
+  line-height:1.3 !important;
+}
+html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-secure-method {
+  width:auto !important;
+  min-height:clamp(104px,20vw,142px) !important;
+  margin:0 clamp(14px,5.5vw,40px) 10px !important;
+  padding:12px 16px !important;
+  border:0 !important;
+  border-radius:5px !important;
+  background:#EF4B3F !important;
+  color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-secure-method-logo {
+  flex:0 0 clamp(66px,16vw,112px) !important;
+  width:clamp(66px,16vw,112px) !important;
+  height:clamp(66px,16vw,112px) !important;
+  border:2px solid #087B59 !important;
+  border-radius:50% !important;
+}
+html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-secure-method>strong {
+  color:#FFFFFF !important;
+  font-size:clamp(19px,4.8vw,34px) !important;
+}
+html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-secure-instructions {
+  width:auto !important;
+  margin:0 clamp(14px,5.5vw,40px) 14px !important;
+  padding:12px 0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:#FFFFFF !important;
+  color:#111111 !important;
+}
+html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-secure-instructions h3 {
+  margin:0 0 8px !important;
+  color:#111111 !important;
+  font-size:clamp(19px,4.4vw,30px) !important;
+}
+html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-secure-instructions>p {
+  color:#222222 !important;
+  font-size:clamp(16px,3.8vw,26px) !important;
+}
+html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-secure-receiver {
+  min-height:clamp(88px,17vw,118px) !important;
+  padding:12px 14px !important;
+  border:0 !important;
+  border-top:2px solid #E1E1E1 !important;
+  border-radius:0 !important;
+  background:#EEEEEE !important;
+}
+html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-secure-receiver small,
+html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-secure-receiver strong {
+  color:#111111 !important;
+}
+html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-secure-receiver button {
+  min-height:clamp(46px,8vw,58px) !important;
+  border:0 !important;
+  border-radius:5px !important;
+  background:#087B59 !important;
+  color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-reference-form {
+  width:auto !important;
+  margin:0 clamp(14px,5.5vw,40px) !important;
+  padding:0 0 12px !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:#FFFFFF !important;
+  color:#111111 !important;
+}
+html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-reference-form .deposit-extra-field {
+  color:#111111 !important;
+  font-size:clamp(18px,4.4vw,30px) !important;
+}
+html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-reference-form .deposit-extra-field input {
+  height:clamp(64px,15vw,108px) !important;
+  padding:0 16px !important;
+  border:2px solid #EF4B3F !important;
+  border-radius:6px !important;
+  background:#FFFFFF !important;
+  color:#111111 !important;
+  font-size:clamp(17px,4vw,28px) !important;
+}
+html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-reference-form .deposit-extra-field small {
+  color:#555555 !important;
+}
+html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-reference-form .deposit-submit {
+  width:min(62%,320px) !important;
+  min-width:150px !important;
+  min-height:clamp(54px,11vw,76px) !important;
+  margin:14px auto 12px !important;
+  border:2px solid #AAAAAA !important;
+  border-radius:12px !important;
+  background:#FFFFFF !important;
+  color:#222222 !important;
+  box-shadow:none !important;
+}
+html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-reference-form .deposit-submit:disabled {
+  background:#FFFFFF !important;
+  color:#777777 !important;
+}
+html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-reference-note {
+  margin:0 clamp(14px,5.5vw,40px) !important;
+  padding:8px 0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:#FFFFFF !important;
+  color:#111111 !important;
+}
+html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-reference-note strong {
+  color:#111111 !important;
+}
+html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-reference-note p {
+  color:#C51E27 !important;
+}
+html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-reference-note small {
+  color:#888888 !important;
+}
+html[data-theme-scope="player"] body .deposit-fullscreen-modal :is(h2,h3,p,small,strong,label,span) {
+  text-shadow:none !important;
+}
+html[data-theme-scope="player"] body .deposit-fullscreen-modal :is(input,button):focus-visible {
+  outline:2px solid #EF4B3F !important;
+  outline-offset:2px !important;
+}
