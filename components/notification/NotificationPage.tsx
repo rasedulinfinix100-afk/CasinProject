@@ -32,6 +32,32 @@ function clearCache(){
 function delay(ms:number){return new Promise(resolve=>window.setTimeout(resolve,ms));}
 function NoticeTypeIcon({type}:{type:string}){if(type.startsWith('deposit'))return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5h17v10a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-10Z"/><path d="M3.5 8.5 5 5.8A2 2 0 0 1 6.8 4.5h10.4A2 2 0 0 1 19 5.8l1.5 2.7"/><path d="M12 1.8v10m-3.5-3.5L12 11.8l3.5-3.5"/><path d="M16.5 14.5h1"/></svg>;if(type.startsWith('withdrawal'))return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5h17v10a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-10Z"/><path d="M3.5 8.5 5 5.8A2 2 0 0 1 6.8 4.5h10.4A2 2 0 0 1 19 5.8l1.5 2.7"/><path d="M12 13.8v-10m-3.5 3.5L12 3.8l3.5 3.5"/><path d="M16.5 14.5h1"/></svg>;return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 14.8 9l6.2.8-4.5 4.3 1.1 6.2L12 17.2l-5.6 3.1 1.1-6.2L3 9.8 9.2 9 12 3Z"/></svg>;}
 
+const noticeTranslations:Record<string,string>={
+ 'Unable to load notifications':'নোটিফিকেশন লোড করা যায়নি',
+ 'Deposit request submitted':'ডিপোজিট অনুরোধ জমা হয়েছে',
+ 'Your deposit request is pending review.':'আপনার ডিপোজিট অনুরোধ পর্যালোচনার অপেক্ষায় আছে।',
+ 'Deposit approved':'ডিপোজিট অনুমোদিত হয়েছে',
+ 'Your deposit has been approved and added to your balance.':'আপনার ডিপোজিট অনুমোদিত হয়েছে এবং ব্যালেন্সে যোগ হয়েছে।',
+ 'Deposit rejected':'ডিপোজিট বাতিল হয়েছে',
+ 'Your deposit request was rejected.':'আপনার ডিপোজিট অনুরোধ বাতিল করা হয়েছে।',
+ 'Withdrawal request submitted':'উত্তোলনের অনুরোধ জমা হয়েছে',
+ 'Your withdrawal request is pending review.':'আপনার উত্তোলনের অনুরোধ পর্যালোচনার অপেক্ষায় আছে।',
+ 'Withdrawal approved':'উত্তোলন অনুমোদিত হয়েছে',
+ 'Your withdrawal request has been approved.':'আপনার উত্তোলনের অনুরোধ অনুমোদিত হয়েছে।',
+ 'Withdrawal paid':'উত্তোলন পরিশোধ করা হয়েছে',
+ 'Your withdrawal has been paid successfully.':'আপনার উত্তোলন সফলভাবে পরিশোধ করা হয়েছে।',
+ 'Withdrawal rejected':'উত্তোলন বাতিল হয়েছে',
+ 'Your withdrawal request was rejected.':'আপনার উত্তোলনের অনুরোধ বাতিল করা হয়েছে।',
+ 'Promotion':'প্রমোশন',
+ 'Announcement':'ঘোষণা',
+ 'New promotion':'নতুন প্রমোশন',
+ 'Bonus credited':'বোনাস যোগ হয়েছে',
+ 'Your bonus has been credited to your wallet.':'আপনার বোনাস ওয়ালেটে যোগ হয়েছে।',
+ 'Turnover completed':'টার্নওভার সম্পন্ন হয়েছে',
+ 'Your turnover requirement has been completed.':'আপনার টার্নওভারের শর্ত পূরণ হয়েছে।'
+};
+const getNoticeText=(value:string,t:(value:string)=>string)=>t(noticeTranslations[value]??value);
+
 export default function NotificationPage(){
  const router=useRouter();const {t}=useLanguage();
  const [items,setItems]=useState<Notice[]>([]),[loading,setLoading]=useState(true),[error,setError]=useState('');
@@ -40,13 +66,13 @@ export default function NotificationPage(){
  const load=useCallback(async(userId:string,showError=true)=>{
    const {data,error:invokeError}=await supabase.functions.invoke('notification-api',{body:{action:'list',limit:100}});
    if(invokeError||data?.error){
-     if(showError)setError(data?.error||invokeError?.message||'Unable to load notifications');
+     if(showError)setError(getNoticeText(data?.error||invokeError?.message||'Unable to load notifications',t));
      return false;
    }
    applyItems(userId,data.notifications??[]);
    setError('');
    return true;
- },[applyItems]);
+ },[applyItems,t]);
 
  useEffect(()=>{
    let alive=true;let channel:any;let refreshTimer:number|undefined;
@@ -102,5 +128,5 @@ export default function NotificationPage(){
    const {error}=await supabase.functions.invoke('notification-api',{body:{action:'mark_all_read'}});
    if(!error&&userIdRef.current)setItems(old=>{const next=old.map(x=>({...x,is_read:true}));writeCache(userIdRef.current!,next);return next;});
  };
- return <main className="notice-page page-enter"><header className="notice-top"><Link href="/User/Account/Profiles/" aria-label={t("Back")}>‹</Link><div><h1>{t('Notifications')}</h1><p>{t('Updates about your account and activity')}</p></div><button onClick={refresh} aria-label={t("Refresh")}>↻</button></header><div className="notice-toolbar"><span>{items.filter(x=>!x.is_read).length} {t('unread')}</span><button onClick={()=>void allRead()} disabled={!items.some(x=>!x.is_read)}>{t('Mark all as read')}</button></div>{loading?<div className="notice-state notice-loading">{t('Loading')}</div>:error?<div className="notice-state">{error}<button onClick={refresh}>{t('Retry')}</button></div>:items.length===0?<div className="notice-state"><b>{t('You’re all caught up')}</b><p>{t('New account and promotion updates will appear here.')}</p></div>:items.map(n=><article className={'notice-card '+(!n.is_read?'unread':'')} key={n.id} onClick={()=>{if(!n.is_read)void read(n.id);}}><span className="notice-icon"><NoticeTypeIcon type={n.notification_type}/></span><div className="notice-body"><div className="notice-title"><b>{t(n.title)}</b>{!n.is_read&&<i>{t("NEW")}</i>}</div><p>{t(n.message)}</p><time>{new Date(n.created_at).toLocaleString('en-BD',{dateStyle:'medium',timeStyle:'short'})}</time>{n.action_url&&<Link href={n.action_url} onClick={e=>e.stopPropagation()}>{n.notification_type==='withdrawal_auto_rejected'?t('See Turnover'):t('View Promotion')} ↗</Link>}</div></article>)}</main>;
+ return <main className="notice-page page-enter"><header className="notice-top"><Link href="/User/Account/Profiles/" aria-label={t("Back")}>‹</Link><div><h1>{t('Notifications')}</h1><p>{t('Updates about your account and activity')}</p></div><button onClick={refresh} aria-label={t("Refresh")}>↻</button></header><div className="notice-toolbar"><span>{items.filter(x=>!x.is_read).length} {t('unread')}</span><button onClick={()=>void allRead()} disabled={!items.some(x=>!x.is_read)}>{t('Mark all as read')}</button></div>{loading?<div className="notice-state notice-loading">{t('Loading')}</div>:error?<div className="notice-state">{getNoticeText(error,t)}<button onClick={refresh}>{t('Retry')}</button></div>:items.length===0?<div className="notice-state"><b>{t('You’re all caught up')}</b><p>{t('New account and promotion updates will appear here.')}</p></div>:items.map(n=><article className={'notice-card '+(!n.is_read?'unread':'')} key={n.id} onClick={()=>{if(!n.is_read)void read(n.id);}}><span className="notice-icon"><NoticeTypeIcon type={n.notification_type}/></span><div className="notice-body"><div className="notice-title"><b>{getNoticeText(n.title,t)}</b>{!n.is_read&&<i>{t("NEW")}</i>}</div><p>{getNoticeText(n.message,t)}</p><time>{new Date(n.created_at).toLocaleString('en-BD',{dateStyle:'medium',timeStyle:'short'})}</time>{n.action_url&&<Link href={n.action_url} onClick={e=>e.stopPropagation()}>{n.notification_type==='withdrawal_auto_rejected'?t('See Turnover'):t('View Promotion')} ↗</Link>}</div></article>)}</main>;
 }
