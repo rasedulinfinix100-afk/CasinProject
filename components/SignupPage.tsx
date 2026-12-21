@@ -76,7 +76,7 @@ export default function SignupPage() {
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
         </button>
         <h1>{t('Register')}</h1>
-        <button type="button" className="signup-language" onClick={()=>setLanguage(language==='en'?'bn':'en')} aria-label="Change language">{language.toUpperCase()}</button>
+        <button type="button" className="signup-language" onClick={()=>setLanguage(language==='en'?'bn':'en')} aria-label={t("Change language")}>{language.toUpperCase()}</button>
       </header>
 
       <div className="signup-content">
@@ -86,7 +86,7 @@ export default function SignupPage() {
           <label className="signup-sr-only" htmlFor="signup-mobile">{t('Mobile Number')}</label>
           <div className="signup-phone-field">
             <span className="signup-phone-prefix">+88</span>
-            <input id="signup-mobile" type="tel" inputMode="numeric" autoComplete="tel-national" value={mobile} onChange={(e) => setMobile(e.target.value)} placeholder="Mobile Number" aria-label={t('Mobile Number')} required />
+            <input id="signup-mobile" type="tel" inputMode="numeric" autoComplete="tel-national" value={mobile} onChange={(e) => setMobile(e.target.value)} placeholder={t("Mobile Number")} aria-label={t('Mobile Number')} required />
           </div>
 
           <label className="signup-sr-only" htmlFor="signup-password">{t('Password')}</label>
@@ -105,7 +105,7 @@ export default function SignupPage() {
         </form>
 
         <div className="signup-connect">
-          <p>or connect with</p>
+          <p>{t("or connect with")}</p>
           <div className="signup-telegram-icon" role="img" aria-label="Telegram">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 3.4 20 20.1c-.26 1.18-.96 1.47-1.94.85l-5.37-3.96-2.59 2.49c-.29.29-.53.53-1.09.53l.39-5.48L19.37 6.8c.34-.39-.08-.6-.53-.22L7.3 13.78l-5.28-1.65c-1.15-.36-1.17-1.15.24-1.7L22.9 2.6c.95-.35 1.78.23 1.47.8Z"/></svg>
           </div>
