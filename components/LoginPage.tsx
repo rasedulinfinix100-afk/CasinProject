@@ -86,7 +86,7 @@ export default function LoginPage() {
               <span className="login-checkmark" aria-hidden="true" />
               <span>{t("Remember")}</span>
             </label>
-            <span className="login-forgot" aria-label="Password recovery is not available yet">{t("Forgot password?")}</span>
+            <Link className="login-forgot" href="/User/My/ForgetPassword/">{t("Forgot password?")}</Link>
           </div>
 
           <button className="button button-primary button-submit" type="submit" disabled={loading}>
