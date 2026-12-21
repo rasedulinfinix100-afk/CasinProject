@@ -124,3 +124,76 @@
 .security-design-panel input:disabled{opacity:1}
 .security-design-note{margin:4px 0;color:#999;font-size:12px;line-height:1.5}
 .security-design-disabled{min-height:48px;border:0;border-radius:8px;background:#ddd;color:#fff;font-size:16px}
+
+
+/* Mobile compact / zoomed-out refinement + enforce readable black copy. */
+.security-center-page{zoom:.94}
+.security-score-card{min-height:190px}
+.security-warning{color:#d84c48 !important}
+.security-score-copy h2{color:#333 !important}
+.security-score-copy p,.security-score-copy .security-last-time,.security-score-copy .security-ip{color:#555 !important}
+.security-last-time strong{color:#333 !important}
+.security-row{color:#222 !important}
+.security-row-content strong{color:#222 !important}
+.security-row-content small{color:#555 !important}
+.security-modal,.security-modal *{color:#222}
+.security-modal>header h2{color:#111 !important}
+.security-username{color:#111 !important}
+.security-readonly-field{background:#eee !important}
+.security-readonly-field span{color:#555 !important}
+.security-readonly-field strong{color:#171717 !important}
+.security-readonly-field b{color:#13b96e !important}
+.security-personal-form label,.security-design-panel label{color:#222 !important}
+.security-personal-form input,.security-design-panel input{color:#171717 !important;-webkit-text-fill-color:#171717 !important}
+.security-privacy-copy,.security-design-intro,.security-design-note,.security-locked-note{color:#444 !important}
+.security-placeholder strong,.security-placeholder p{color:#222 !important}
+.security-submit{color:#222 !important}
+.security-modal>header button{color:#333 !important}
+@media(max-width:600px){
+ .security-center-page{zoom:.90}
+ .security-score-card{width:calc(100% - 56px);min-height:166px;margin-top:20px;padding:12px;gap:14px}
+ .security-ring{flex-basis:112px;width:112px;height:112px}
+ .security-ring:before{inset:8px}
+ .security-ring span{font-size:43px}
+ .security-ring small{font-size:18px}
+ .security-score-copy h2{font-size:17px;margin-bottom:12px;white-space:normal}
+ .security-bolts{font-size:24px;gap:6px;margin-bottom:11px}
+ .security-score-copy p{font-size:13px}
+ .security-score-copy .security-last-time{font-size:12px}
+ .security-score-copy .security-ip{font-size:11px}
+ .security-warning{margin:28px auto 17px;font-size:18px;line-height:1.3;padding:0 30px}
+ .security-options{width:calc(100% - 56px)}
+ .security-row{min-height:94px;padding:9px 12px 9px 10px;gap:6px}
+ .security-row:last-child{min-height:82px}
+ .security-row-icon{flex-basis:82px;width:82px}
+ .security-row-icon svg{width:45px;height:45px}
+ .security-row-content{gap:5px}
+ .security-row-content strong{font-size:16px}
+ .security-row-content small{font-size:13px;line-height:1.35}
+ .security-status{flex-basis:27px;width:27px;height:27px;font-size:19px}
+ .security-chevron{font-size:31px}
+ .security-modal-backdrop{padding:12px}
+ .security-modal{max-height:82svh;padding:0 16px 16px}
+ .security-modal>header{min-height:50px;margin:0 -16px 13px}
+ .security-modal>header h2{font-size:16px}
+ .security-username{font-size:15px;margin-bottom:12px}
+ .security-profile-locked{gap:8px}
+ .security-readonly-field{padding:8px 34px 8px 11px;gap:3px}
+ .security-readonly-field span{font-size:11px}
+ .security-readonly-field strong{font-size:13px}
+ .security-readonly-field b{font-size:17px}
+ .security-personal-form{gap:6px}
+ .security-personal-form label{font-size:12px;margin-top:3px}
+ .security-personal-form input{min-height:44px;font-size:14px;padding:0 12px}
+ .security-submit{min-height:45px;font-size:17px}
+ .security-privacy-title{font-size:17px;margin-top:10px}
+ .security-privacy-copy{font-size:12px}
+}
+@media(max-width:380px){
+ .security-center-page{zoom:.88}
+ .security-score-card{width:calc(100% - 36px)}
+ .security-options{width:calc(100% - 36px)}
+ .security-row-icon{flex-basis:70px;width:70px}
+ .security-row-content strong{font-size:15px}
+ .security-row-content small{font-size:12px}
+}
