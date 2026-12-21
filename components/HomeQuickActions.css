@@ -1,12 +1,12 @@
 .rr-home-announcement{
-  width:calc(100% - 32px);
-  height:50px;
-  margin:10px 16px 14px;
-  padding:0 10px;
+  width:calc(100% - 24px);
+  height:43px;
+  margin:10px 12px 14px;
+  padding:0 6px;
   box-sizing:border-box;
   display:flex;
   align-items:center;
-  gap:10px;
+  gap:6px;
   overflow:hidden;
   border:1px solid rgba(255,83,109,.45);
   border-radius:999px;
@@ -15,9 +15,9 @@
 }
 .rr-home-announcement-bell,.rr-home-announcement-mail{
   display:grid;
-  flex:0 0 25px;
-  width:25px;
-  height:25px;
+  flex:0 0 22px;
+  width:22px;
+  height:22px;
   place-items:center;
 }
 .rr-home-announcement-bell svg{
@@ -58,8 +58,8 @@
   .rr-home-announcement-track span[aria-hidden="true"]{display:none}
 }
 @media(max-width:390px){
-  .rr-home-announcement{height:46px;gap:7px;padding:0 8px}
-  .rr-home-announcement-bell,.rr-home-announcement-mail{flex-basis:22px;width:22px;height:22px}
+  .rr-home-announcement{height:39px;gap:4px;padding:0 4px}
+  .rr-home-announcement-bell,.rr-home-announcement-mail{flex-basis:20px;width:20px;height:20px}
   .rr-home-announcement-bell svg{width:20px;height:20px}
   .rr-home-announcement-mail svg{width:17px;height:17px}
   .rr-home-announcement-track span{font-size:12px;padding-right:36px}
