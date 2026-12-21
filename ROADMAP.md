@@ -6996,3 +6996,10 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Remove Mission, Internal Message, Suggestion and Security Center shortcuts from the player Member Center.
 - [x] Suppress the legacy CSS pseudo-heading so the real "Member Center" heading appears only once.
 - [x] No destination APIs, account/security behavior, database or financial logic changed.
+
+
+## Profile Level entry simplification (2026-12-21)
+- [x] Remove the Level progress bar from the Profile identity card.
+- [x] Remove the Joined date row from the Profile identity card.
+- [x] Make the existing current Level badge (e.g. Gold) the single clickable entry to `/User/My/LevelUp/`.
+- [x] No LevelUp business logic, reward engine API, database or financial logic changed.
