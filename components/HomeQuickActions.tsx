@@ -8,7 +8,7 @@ const announcementEn = "Invite your friends and enjoy exclusive offers at RRGD88
 
 
 export default function HomeQuickActions() {
-  const {t,language}=useLanguage();
+  const {language}=useLanguage();
   return (
     <section className="rr-home-announcement" aria-label="Referral announcement">
       <span className="rr-home-announcement-bell" aria-hidden="true">
