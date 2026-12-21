@@ -350,9 +350,6 @@ const bn:Record<string,string>={
 
 };
 
-const textOriginals=new WeakMap<Text,string>();
-const attributeOriginals=new WeakMap<Element,Map<string,string>>();
-
 export function LanguageProvider({children}:{children:ReactNode}){
  const [language,setLanguageState]=useState<Language>('en');
  useEffect(()=>{try{const saved=localStorage.getItem('casino-language');if(saved==='bn'||saved==='en')setLanguageState(saved);}catch{}},[]);
