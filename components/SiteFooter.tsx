@@ -72,7 +72,7 @@ export default function SiteFooter() {
           width: 100%; box-sizing: border-box; min-height: 60px;
           padding: 5px 7px calc(5px + env(safe-area-inset-bottom));
           display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 2px;
-          border: 1px solid rgba(255,35,70,.72); border-bottom: 0; border-radius: 17px 17px 0 0;
+          border: 1px solid rgba(255,35,70,.72); border-bottom: 0; border-radius: 0 !important;
           background: linear-gradient(112deg,#FF536D 0%,#F32950 48%,#B90032 100%);
           box-shadow: 0 -5px 22px rgba(255,0,42,.28), inset 0 1px 0 rgba(255,255,255,.2);
           backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
