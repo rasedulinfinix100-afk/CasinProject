@@ -195,7 +195,7 @@ export default function SecurityCenterPage() {
           <span>{loginPercent}<small>%</small></span>
         </div>
         <div className="security-score-copy">
-          <h2>Security Level: {securityLevel}</h2>
+          <h2>{t('Security Level')}: {t(securityLevel)}</h2>
           <div className="security-bolts" aria-label={`Security progress: ${securityLevel}`}>{Array.from({ length: 5 }, (_, index) => <span key={index} className={index < activeSecurityBolts ? "active" : ""}>ϟ</span>)}</div>
           <p>{t("Last login")}</p>
           <p className="security-last-time">{t("Last login time:")} <strong>{lastLogin}</strong></p>
@@ -243,7 +243,7 @@ export default function SecurityCenterPage() {
             {error && <p className="security-modal-error" role="alert">{error}</p>}
             <p className="security-privacy-title">{t("We care about your privacy")}</p>
             <p className="security-privacy-copy">{t("All user data is encrypted to protect your privacy.")}</p>
-            <button className="security-submit" type="submit" disabled={saving}>{saving ? 'Saving…' : 'Save'}</button>
+            <button className="security-submit" type="submit" disabled={saving}>{saving ? t('Saving…') : t('Save')}</button>
           </form>
         )}
       </Modal>}
@@ -255,19 +255,19 @@ export default function SecurityCenterPage() {
           <label htmlFor="security-confirm-password">{t("Confirm New Password")}</label>
           <input id="security-confirm-password" type="password" autoComplete="new-password" minLength={8} value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} required/>
           {error && <p className="security-modal-error" role="alert">{error}</p>}
-          <button className="security-submit" type="submit" disabled={busy}>{busy ? 'Updating…' : 'Update Password'}</button>
+          <button className="security-submit" type="submit" disabled={busy}>{busy ? t('Updating…') : t('Update Password')}</button>
         </form>
       </Modal>}
 
       {logoutOpen && <Modal title="Logout" onClose={() => setLogoutOpen(false)}>
-        <div className="security-placeholder"><strong>{t("Are you sure you want to log out?")}</strong>{error && <p className="security-modal-error">{error}</p>}<div className="security-modal-actions"><button type="button" onClick={() => setLogoutOpen(false)} disabled={busy}>{t("Cancel")}</button><button type="button" onClick={logout} disabled={busy}>{busy ? 'Logging out…'  : t('Log out')}</button></div></div>
+        <div className="security-placeholder"><strong>{t("Are you sure you want to log out?")}</strong>{error && <p className="security-modal-error">{error}</p>}<div className="security-modal-actions"><button type="button" onClick={() => setLogoutOpen(false)} disabled={busy}>{t("Cancel")}</button><button type="button" onClick={logout} disabled={busy}>{busy ? t('Logging out…')  : t('Log out')}</button></div></div>
       </Modal>}
     </main>
   );
 }
 
 function SecurityHeader() {
-  return <header className="security-topbar"><Link href="/User/Account/Profiles/" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></Link><h1>{t("Security Center")}</h1><span/></header>;
+  return <header className="security-topbar"><Link href="/User/Account/Profiles/" aria-label={t('Back')}><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></Link><h1>{t("Security Center")}</h1><span/></header>;
 }
 
 function SecurityRow({ icon, title, detail, status, onClick }: { icon: string; title: string; detail: string; status?: 'alert' | 'done'; onClick: () => void }) {
@@ -294,7 +294,7 @@ function Modal({ title, children, onClose, wide = false }: { title: string; chil
   return createPortal(
     <div className="security-modal-backdrop" role="presentation" onClick={onClose}>
       <section className={'security-modal' + (wide ? ' security-modal-wide' : '')} role="dialog" aria-modal="true" aria-label={title} onClick={e => e.stopPropagation()}>
-        <header><h2>{title}</h2><button type="button" onClick={onClose} aria-label="Close">×</button></header>
+        <header><h2>{title}</h2><button type="button" onClick={onClose} aria-label={t('Close')}>×</button></header>
         {children}
       </section>
     </div>,
