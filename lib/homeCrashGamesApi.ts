@@ -1,7 +1,20 @@
 import { supabase } from './supabase';
 import { GAMING_URL, GAMING_ANON_KEY } from './aviatorAdmin';
+import { getHomePublicCache, invalidateHomePublicCache } from './homePublicCache';
 
 export async function homeCrashGamesRequest(body: Record<string, unknown>, admin = false) {
+  const cacheKey = 'home-crash-games';
+  if (!admin && body.action === 'public_list') {
+    return getHomePublicCache(cacheKey, () => homeCrashGamesRequestFresh(body, false));
+  }
+  const result = await homeCrashGamesRequestFresh(body, admin);
+  if (admin && !result.error && String(body.action || '').startsWith('admin_') && body.action !== 'admin_list') {
+    invalidateHomePublicCache(cacheKey);
+  }
+  return result;
+}
+
+async function homeCrashGamesRequestFresh(body: Record<string, unknown>, admin = false) {
   let token = '';
   if (admin) {
     const { data, error } = await supabase.auth.getSession();
