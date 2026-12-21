@@ -32,8 +32,8 @@ export default function ReferralPage(){
   setData(result as ReferralData);setLoading(false);
  },[router]);
  useEffect(()=>{void load();},[load]);
- async function copyLink(){if(!data?.referral_link)return;try{await navigator.clipboard.writeText(data.referral_link);setNotice('Referral link copied.');}catch{setNotice('Unable to copy automatically. Select and copy the link.');}}
- async function shareLink(){if(!data?.referral_link)return;try{if(navigator.share)await navigator.share({title:'Join me',url:data.referral_link});else await copyLink();}catch{}}
+ async function copyLink(){if(!data?.referral_link)return;try{await navigator.clipboard.writeText(`https://rrgd888.2bd.net/User/Account/signup/?ref=${encodeURIComponent(data.referral_code)}`);setNotice('Referral link copied.');}catch{setNotice('Unable to copy automatically. Select and copy the link.');}}
+ async function shareLink(){if(!data?.referral_link)return;try{const link=`https://rrgd888.2bd.net/User/Account/signup/?ref=${encodeURIComponent(data.referral_code)}`;if(navigator.share)await navigator.share({title:'Join me',url:link});else await copyLink();}catch{}}
  async function transfer(){
   const value=Number(amount);
   if(!Number.isFinite(value)||value<=0||!Number.isInteger(value*100)){setNotice('Enter a valid amount up to 2 decimal places.');return;}
@@ -51,7 +51,7 @@ export default function ReferralPage(){
  if(loading)return <main className="referral-page"><div className="referral-loading">Loading invite details…</div></main>;
  if(error)return <main className="referral-page"><header className="invite-topbar"><button onClick={()=>router.back()} type="button" aria-label="Go back">‹</button><b>Invite Friends</b></header><p className="referral-error">{error}</p><button className="invite-action" onClick={()=>void load()} type="button">Retry</button></main>;
  if(!data)return null;
- const today=dateKey(new Date().toISOString());
+ const inviteLink= data.referral_code ? `https://rrgd888.2bd.net/User/Account/signup/?ref=${encodeURIComponent(data.referral_code)}` : data.referral_link;\n const today=dateKey(new Date().toISOString());
  const yesterday=dateKey(new Date(Date.now()-86400000).toISOString());
  const todayIncome=data.recent_commissions.filter(x=>dateKey(x.created_at)===today).reduce((s,x)=>s+Number(x.commission_amount||0),0);
  const yesterdayIncome=data.recent_commissions.filter(x=>dateKey(x.created_at)===yesterday).reduce((s,x)=>s+Number(x.commission_amount||0),0);
@@ -68,7 +68,7 @@ export default function ReferralPage(){
     </div>
     <div className="invite-stat-grid"><div><small>Today's Income</small><b>{money(todayIncome)}</b></div><div><small>Yesterday's Income</small><b>{money(yesterdayIncome)}</b></div><div><small>Registers</small><b>{data.referred_count}</b></div><div><small>Valid Referral</small><b>{data.bonus_eligible_count}</b></div></div>
    </section>
-   <section className="invite-share-card"><div><b>Share with your friends</b><p>Invite friends with your referral link</p></div><div className="invite-link-copy"><span>{data.referral_link}</span><button type="button" disabled={!data.referral_active} onClick={()=>void copyLink()}>Copy</button></div><div className="invite-share-actions"><button type="button" disabled={!data.referral_active} onClick={()=>void shareLink()}>↗ Share Invite Link</button><button type="button" disabled={!data.referral_active} onClick={()=>void copyLink()}>▣ Copy Link</button></div></section>
+   <section className="invite-share-card"><div><b>Share with your friends</b><p>Invite friends with your referral link</p></div><div className="invite-link-copy"><span>{inviteLink}</span><button type="button" disabled={!data.referral_active} onClick={()=>void copyLink()}>Copy</button></div><div className="invite-share-actions"><button type="button" disabled={!data.referral_active} onClick={()=>void shareLink()}>↗ Share Invite Link</button><button type="button" disabled={!data.referral_active} onClick={()=>void copyLink()}>▣ Copy Link</button></div></section>
    <section className="invite-panel"><div className="invite-panel-title"><h2>Referral Commission Balance</h2><strong>{money(data.commission_balance)}</strong></div><p>Minimum transfer: {money(data.minimum_transfer_amount)}</p><div className="invite-transfer"><input type="number" min={data.minimum_transfer_amount} step="0.01" value={amount} disabled={busy||!!transferKey} onChange={e=>setAmount(e.target.value)} placeholder="Enter amount (BDT)"/><button type="button" disabled={busy||!amount||Number(amount)<data.minimum_transfer_amount||(!transferKey&&Number(amount)>data.commission_balance)} onClick={()=>void transfer()}>{busy?'Processing…':transferKey?'Retry Transfer':'Transfer'}</button></div><small>Each transfer creates its own 1× turnover requirement. Only net losing bets count.</small>{notice&&<p className="invite-notice" role="status">{notice}</p>}</section>
   </>}
   {tab==='Rewards'&&<section className="invite-content"><div className="invite-section-heading"><h2>Rewards</h2><span>Commission opportunities</span></div>
