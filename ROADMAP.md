@@ -1,3 +1,13 @@
+## Profile mobile scroll performance and session-scoped Level badge cache (2026-12-21)
+- [x] Remove the duplicate page-level SiteFooter instance; the root layout already owns the shared footer.
+- [x] Hide the global fixed footer on the Profile route, consistent with the request to stop showing the footer there.
+- [x] Remove the sticky Profile header blur layer and unused bottom-footer spacing to reduce mobile scroll compositing work.
+- [x] Cache the Profile Level badge result per signed-in session in sessionStorage; remounts, back/forward navigation and refresh reuse the cached result without another reward-engine API request.
+- [x] Deduplicate concurrent requests and record a failed attempt to prevent repeated API retries during the same login session.
+- [x] Clear the Level cache on logout/account-session reset so the next login fetches fresh data.
+- [x] No SQL, database data, financial logic, Supabase Functions or Edge Functions changed.
+- [ ] Verify Android scrolling and confirm one reward-engine request per login session after deployment.
+
 ## Profile duplicate shortcut cleanup (2026-12-20)
 - [x] Removed the duplicate second Help & Support / Log out shortcut group from SettingsSection; retain one pair above Language and Display mode.
 - [x] Preserved the existing support route, logout confirmation and sign-out/session cleanup behavior.
