@@ -57,10 +57,12 @@ export default function SecurityCenterPage() {
     [profile?.full_name, profile?.email, profile?.full_address, profile?.birth_date]
   );
   const completedPersonalInfoFields = personalInfoFields.filter(value => Boolean(String(value ?? '').trim())).length;
-  const detailsComplete = completedPersonalInfoFields === personalInfoFields.length;
   const loginPercent = personalInfoFields.length
     ? Math.round((completedPersonalInfoFields / personalInfoFields.length) * 100)
     : 0;
+  const securityLevel = loginPercent >= 100 ? 'High' : loginPercent >= 50 ? 'Medium' : 'Low';
+  const detailsComplete = loginPercent >= 100;
+  const activeSecurityBolts = loginPercent >= 100 ? 5 : loginPercent >= 50 ? 3 : loginPercent > 0 ? 1 : 0;
 
   useEffect(() => {
     let mounted = true;
@@ -171,14 +173,12 @@ export default function SecurityCenterPage() {
           <span>{loginPercent}<small>%</small></span>
         </div>
         <div className="security-score-copy">
-          <h2>Security Level: {detailsComplete ? 'Medium' : 'Low'}</h2>
-          <div className="security-bolts" aria-label="Security progress"><span className="active">ϟ</span><span>ϟ</span><span>ϟ</span><span>ϟ</span><span>ϟ</span></div>
+          <h2>Security Level: {securityLevel}</h2>
+          <div className="security-bolts" aria-label={`Security progress: ${securityLevel}`}>{Array.from({ length: 5 }, (_, index) => <span key={index} className={index < activeSecurityBolts ? "active" : ""}>ϟ</span>)}</div>
           <p>Last login</p>
           <p className="security-last-time">Last login time: <strong>{lastLogin}</strong></p>
-          <p className="security-ip">IP: Not recorded</p>
         </div>
       </section>
-      <p className="security-warning">Your account security level is {detailsComplete ? 'Medium' : 'Low'}, Please improve your safety information</p>
       {error && !personalOpen && !passwordOpen && <p className="security-page-error" role="alert">{error}</p>}
       <section className="security-options">
         <SecurityRow icon="person" title="Personal information" detail={detailsComplete ? 'Your personal information is completed.' : 'Complete personal information.'} status={detailsComplete ? 'done' : 'alert'} onClick={() => { setError(''); setPersonalOpen(true); }} />
