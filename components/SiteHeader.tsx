@@ -97,7 +97,6 @@ export default function SiteHeader() {
             )}
           </div>
           <Link className="brand" href="/">
-            <span className="brand-mark">C</span>
             <span>CASINO<span className="brand-dot">.</span></span>
           </Link>
         </div>
@@ -162,7 +161,7 @@ export default function SiteHeader() {
         .site-header .brand-dot { color:#ff4768 !important; }
         .site-header .balance-label { color:rgba(255,255,255,.72) !important; }
         .site-header .header-balance .balance-value,
-        .site-header .header-balance .balance-value > span { color:#ff315b !important; }
+        .site-header .header-balance .balance-value > span:not(.balance-icon) { color:#fff !important; }
         .site-header .balance-value { display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap; }
         .site-header .balance-icon { display:inline-flex;align-items:center;justify-content:center;width:auto;height:auto;flex:0 0 auto;color:#ff315b !important;font-size:16px;line-height:1;font-weight:800;fill:currentColor;stroke:none; }
         .site-header .balance-skeleton { display:flex;align-items:center;justify-content:flex-end;gap:4px;height:22px;min-width:82px; }
