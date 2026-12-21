@@ -10,12 +10,23 @@ export default function SkyCrashBetSlot({slot,bet,otherBet,stake,min,max,quick,p
  const buttonClass=canCash?'collect':queued?'cancel':collected?'collected':ended?'ended':pending?'pending':'ready';
  const mainLabel=busy?'PLEASE WAIT':canCash?'COLLECT':queued?'CANCEL':collected?'COLLECTED':ended?'ENDED':refundPending?'REFUND PROCESSING':pending?'SYNCING':'JOIN ROUND';
  const subLabel=canCash?'৳'+autoReturn.toFixed(2):queued?'Cancel Entry':collected?'+'+Number(bet?.payout_bdt??0).toFixed(2):ended?'Waiting Next':refundPending?'WAIT FOR REFUND':pending?'PROCESSING':'Next Flight';
- return <section className="sky-deck">
+ return <section className="sky-deck slot-card">
   <div className="sky-slot-switch">{([1,2] as const).map(s=>{const item=s===slot?bet:otherBet;const status=item?.status;const label=status==='active'?'ACTIVE':status==='queued'?'QUEUED':status==='cashed_out'?'COLLECTED':status==='lost'?'ENDED':status?.replaceAll('_',' ').toUpperCase()??'READY';return <button key={s} className={slot===s?'selected':''} onClick={()=>onSelectSlot(s)}>BET SLOT {s}<small>{label}</small></button>;})}</div>
-  <div className="sky-deck-grid">
-   <div className="sky-stake-box"><div className="sky-stake-label"><span>BET AMOUNT</span><span>BDT (৳)</span></div><div className="sky-stake-control"><button onClick={()=>onStake(Math.max(min,stake-1))} disabled={busy||!!bet}>−</button><input type="number" value={stake} min={min} max={max} onChange={e=>onStake(Number(e.target.value))} disabled={busy||!!bet}/><button onClick={()=>onStake(Math.min(max,stake+1))} disabled={busy||!!bet}>+</button></div><div className="sky-quick-bets">{quick.slice(0,4).map(q=><button key={q} onClick={()=>onStake(Number(q))} disabled={busy||!!bet}>{Number(q).toLocaleString('en-BD')}</button>)}</div></div>
-   <button className={'sky-go-button '+buttonClass} onClick={canCash?onCashout:queued?onCancel:!bet?onBet:undefined} disabled={busy||pending||active&&!canCash||collected||ended}><span>{mainLabel}</span><small>{subLabel}</small></button>
+  <div className="slot-card__top">
+   <div className="slot-card__stepper">
+    <button className="slot-card__step-btn" onClick={()=>onStake(Math.max(min,stake-1))} disabled={busy||!!bet} aria-label="Decrease bet">−</button>
+    <input className="slot-card__input" type="number" value={stake} min={min} max={max} onChange={e=>onStake(Number(e.target.value))} disabled={busy||!!bet} aria-label="Bet amount"/>
+    <button className="slot-card__step-btn" onClick={()=>onStake(Math.min(max,stake+1))} disabled={busy||!!bet} aria-label="Increase bet">+</button>
+   </div>
+   <button className={'slot-card__action-btn '+(buttonClass==='collect'?'slot-card__action-btn--orange':buttonClass==='ready'?'slot-card__action-btn--blue':buttonClass)} onClick={canCash?onCashout:queued?onCancel:!bet?onBet:undefined} disabled={busy||pending||active&&!canCash||collected||ended}>
+    <span>{mainLabel}</span><small>{subLabel}</small>
+   </button>
   </div>
-  <div className="sky-deck-options"><label className="sky-auto-toggle"><input type="checkbox" checked={auto.enabled} onChange={e=>onAuto({enabled:e.target.checked})} disabled={!!bet}/> AUTO BET</label>{auto.enabled&&<label className="sky-auto-cash">AUTO CASH OUT <input type="number" min="1.01" max="1000" step=".01" value={auto.autoCashout} onChange={e=>onAuto({autoCashout:Number(e.target.value)})}/> ×</label>}<span>{bet?'ROUND #'+bet.round_no+' · '+bet.status.replaceAll('_',' ').toUpperCase():'Central Wallet Bridge protected bet'}</span></div>
+  <div className="slot-card__presets">{quick.slice(0,6).map(q=><button className="slot-card__preset-btn" key={q} onClick={()=>onStake(Number(q))} disabled={busy||!!bet}>{Number(q).toLocaleString('en-BD')}</button>)}</div>
+  <div className="slot-card__auto-row">
+   <label className={'slot-card__auto-toggle '+(auto.enabled?'active':'')}><span className="slot-card__radio-dot"/><input type="checkbox" checked={auto.enabled} onChange={e=>onAuto({enabled:e.target.checked})} disabled={!!bet}/> AUTO BET</label>
+   {auto.enabled&&<label className="slot-card__auto-mult">AUTO CASH OUT <input type="number" min="1.01" max="1000" step=".01" value={auto.autoCashout} onChange={e=>onAuto({autoCashout:Number(e.target.value)})} disabled={!!bet}/> ×</label>}
+  </div>
+  <div className="slot-card__status">{bet?'ROUND #'+bet.round_no+' · '+bet.status.replaceAll('_',' ').toUpperCase():'Central Wallet Bridge protected bet'}</div>
  </section>;
 }
