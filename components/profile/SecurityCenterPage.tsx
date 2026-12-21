@@ -1,6 +1,6 @@
 'use client';
 
-import { FormEvent, useEffect, useMemo, useState } from 'react';
+import { CSSProperties, FormEvent, ReactNode, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { supabase } from '../../lib/supabase';
@@ -59,11 +59,8 @@ export default function SecurityCenterPage() {
   useEffect(() => {
     let mounted = true;
     const load = async () => {
-      const [{ data: userData, error: userError }, { data: sessionData }] = await Promise.all([
-        supabase.auth.getUser(),
-        supabase.auth.getSession(),
-      ]);
-      const user = userData.user || sessionData.session?.user;
+      const { data: userData, error: userError } = await supabase.auth.getUser();
+      const user = userData.user;
       if (userError || !user) {
         if (mounted) router.replace('/User/Account/login/');
         return;
@@ -164,7 +161,7 @@ export default function SecurityCenterPage() {
     <main className="security-center-page">
       <SecurityHeader />
       <section className="security-score-card">
-        <div className="security-ring" style={{ '--progress': loginPercent } as React.CSSProperties}>
+        <div className="security-ring" style={{ '--progress': loginPercent } as CSSProperties}>
           <span>{loginPercent}<small>%</small></span>
         </div>
         <div className="security-score-copy">
@@ -290,7 +287,7 @@ function SecurityIcon({ name }: { name: string }) {
   return <svg viewBox="0 0 64 64" {...common}><path d="M22 13h20M32 13v31"/><path d="M18 25 8 43M46 25l10 18"/><path d="M8 43h48"/><path d="M24 52h16"/></svg>;
 }
 
-function Modal({ title, children, onClose, wide = false }: { title: string; children: React.ReactNode; onClose: () => void; wide?: boolean }) {
+function Modal({ title, children, onClose, wide = false }: { title: string; children: ReactNode; onClose: () => void; wide?: boolean }) {
   return <div className="security-modal-backdrop" role="presentation" onClick={onClose}>
     <section className={'security-modal' + (wide ? ' security-modal-wide' : '')} role="dialog" aria-modal="true" aria-label={title} onClick={e => e.stopPropagation()}>
       <header><h2>{title}</h2><button type="button" onClick={onClose} aria-label="Close">×</button></header>
