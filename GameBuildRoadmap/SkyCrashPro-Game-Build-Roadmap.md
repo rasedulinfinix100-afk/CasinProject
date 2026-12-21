@@ -276,3 +276,34 @@ No existing game function, Universal Gaming Bridge, Reward Engine, Project 1 wal
 - [x] Verified no SkyCrash rounds, bets, player sessions or event rows have been created; no live-money test was run.
 - [x] GitHub Pages workflow run #3600 succeeded, including build, static route checks and deployment.
 - [ ] Remaining owner-only test: sign in, open both routes, enable only when ready, and complete a minimum-stake end-to-end wallet/reward/turnover test.
+
+
+## 14. Background engine scheduler + Admin Cron trigger — 2026-12-22
+
+### Implementation
+- [x] Installed Project 2 extensions only: `pg_cron 1.6.4` and `pg_net 0.20.4`. Project 1 was not changed.
+- [x] Added three additive, SkyCrash-specific SQL functions:
+  - `skycrash_cron_tick()` — invokes the round-engine Edge Function through pg_net.
+  - `skycrash_set_engine_cron(boolean)` — creates/enables or disables the named `skycrash-pro-engine` job at a one-second cadence.
+  - `skycrash_engine_cron_status()` — reports the job's enabled state and schedule.
+- [x] Restricted the three functions to `service_role`; no public/anon/authenticated execution.
+- [x] Stored the Project 2 endpoint URL, SkyCrash internal scheduler credential and gateway publishable key in Supabase Vault. No scheduler credential is included in the frontend.
+- [x] Deployed `skycrash-round-engine` v7 with an internal `cron_tick` action protected by the Vault-backed `x-skycrash-engine-key`.
+- [x] Deployed `skycrash-admin-control` v8. The new `cron_control` action requires the existing `manage_settings` permission and records the admin action in SkyCrash game events.
+- [x] Added Admin Control status and explicit START ENGINE CRON / STOP ENGINE CRON trigger. Cron state is independent from Game Enabled; the game remains closed to new bets while `game_enabled=false`.
+- [x] A one-off, non-scheduled scheduler invocation returned HTTP 200 with `availability: disabled`. It did not create a round, bet, player session or financial operation.
+- [x] Read-only verification confirmed both extensions installed, required Vault secret names present, cron currently disabled with no active schedule, and game config remains disabled.
+- [ ] Owner tests the Admin START/STOP trigger in the deployed browser.
+- [ ] Verify latest GitHub Pages build and custom-domain route after the latest frontend commits.
+- [ ] Complete authenticated player/admin smoke tests, followed by a separately approved controlled minimum-stake live test.
+
+### Important operation note
+- The Cron job is intentionally **not started automatically**. It is currently stopped and no active one-second schedule exists.
+- Stopping Cron pauses automatic round progression and background pending-operation recovery. Do not stop it while live rounds or unresolved debits/settlements/refunds exist.
+- Supabase automatically stores Cron execution history in `cron.job_run_details`; one-second cadence can create frequent scheduler history rows. This is distinct from Supabase Logs queries. No Supabase Logs queries or saved log queries were created.
+- Existing Universal Gaming Bridge, Central Wallet, Reward Engine, existing games, turnover/deposit/withdrawal SQL and financial data remain unchanged.
+
+### Current deployed SkyCrash versions
+- Player API v8 — unchanged in this scheduler task.
+- Round Engine v7 — internal Cron tick action added.
+- Admin Control v8 — Cron status and authorized start/stop action added.
