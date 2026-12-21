@@ -355,6 +355,52 @@ export function LanguageProvider({children}:{children:ReactNode}){
  const [language,setLanguageState]=useState<Language>('en');
  useEffect(()=>{try{const saved=localStorage.getItem('casino-language');if(saved==='bn'||saved==='en')setLanguageState(saved);}catch{}},[]);
  useEffect(()=>{document.documentElement.lang=language;},[language]);
+ useEffect(()=>{
+  const textOriginals=new WeakMap<Text,string>();
+  const attributeOriginals=new WeakMap<Element,Map<string,string>>();
+  const attributes=['placeholder','title','aria-label'];
+  const translateText=(node:Text)=>{
+   const parent=node.parentElement;
+   if(!parent||parent.closest('script,style,textarea,[data-no-translate]'))return;
+   const original=textOriginals.get(node)??node.nodeValue??'';
+   if(!textOriginals.has(node))textOriginals.set(node,original);
+   const trimmed=original.trim();
+   if(!trimmed)return;
+   const translated=language==='bn'?(bn[trimmed]??trimmed):original;
+   if(node.nodeValue!==translated)node.nodeValue=translated;
+  };
+  const translateElement=(element:Element)=>{
+   if(element.closest('script,style,[data-no-translate]'))return;
+   let saved=attributeOriginals.get(element);
+   if(!saved){saved=new Map();attributeOriginals.set(element,saved);}
+   for(const name of attributes){
+    const current=element.getAttribute(name);
+    if(current===null)continue;
+    if(!saved.has(name))saved.set(name,current);
+    const original=saved.get(name)??current;
+    const translated=language==='bn'?(bn[original]??original):original;
+    if(current!==translated)element.setAttribute(name,translated);
+   }
+  };
+  const scan=(root:ParentNode)=>{
+   if(root instanceof Element)translateElement(root);
+   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+   let node:Node|null;
+   while((node=walker.nextNode()))translateText(node as Text);
+   if(root instanceof Element)root.querySelectorAll('*').forEach(translateElement);
+  };
+  scan(document.body);
+  const observer=new MutationObserver(records=>{
+   for(const record of records){
+    if(record.type==='characterData'&&record.target instanceof Text)translateText(record.target);
+    record.addedNodes.forEach(node=>{if(node instanceof Element||node instanceof DocumentFragment)scan(node);else if(node instanceof Text)translateText(node);});
+    if(record.type==='attributes'&&record.target instanceof Element)translateElement(record.target);
+   }
+  });
+  observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attributes});
+  return()=>observer.disconnect();
+ },[language]);
+
  const setLanguage=useCallback((next:Language)=>{setLanguageState(next);try{localStorage.setItem('casino-language',next);}catch{}},[]);
  const t=useCallback((value:string)=>language==='bn'?(bn[value]??value):value,[language]);
  const value=useMemo(()=>({language,setLanguage,t}),[language,setLanguage,t]);
