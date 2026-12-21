@@ -96,26 +96,17 @@ export default function ForgetPasswordPage() {
     }
   }
 
-  const titles: Record<Step, string> = {
-    1: 'Verify Your Account',
-    2: 'Confirm Your Birthday',
-    3: 'Create New Password',
-  };
-
   return (
     <main className="forgot-password-page">
       <section className="forgot-password-card">
         <header className="forgot-password-header">
           <Link href="/User/Account/login/" className="forgot-back" aria-label="Back to login">‹</Link>
-          <div className="forgot-brand"><span className="forgot-crown">♛</span><span>GLOBAL <b>AVIATOR</b></span></div>
+          <span className="forgot-header-space" />
           <span className="forgot-header-space" />
         </header>
 
         <div className="forgot-content">
-          <div className="forgot-emblem" aria-hidden="true">♛</div>
-          <p className="forgot-kicker">ACCOUNT RECOVERY</p>
           <h1>Forget Password</h1>
-          <p className="forgot-subtitle">{titles[step]}</p>
 
           <div className="forgot-progress" aria-label={'Step ' + step + ' of 3'}>
             {[1, 2, 3].map((item) => <span key={item} className={item <= step ? 'active' : ''} />)}
@@ -185,6 +176,14 @@ export default function ForgetPasswordPage() {
         .forgot-form label{margin-top:7px;color:#fff;font-size:12px;font-weight:700}
          .forgot-form input{width:100%;height:47px;padding:0 13px;border:1px solid rgba(255,30,67,.65);border-radius:9px;background:linear-gradient(180deg,#171015,#100D13);color:#fff;font-size:13px;outline:none;color-scheme:dark}
         .forgot-form input::placeholder{color:#BCB1B5}
+        .forgot-password-page,.forgot-password-card,.forgot-password-card *{-webkit-tap-highlight-color:transparent}
+        .forgot-form input,.forgot-password-input,.forgot-password-input input,.forgot-password-input button{accent-color:#FF1744}
+        .forgot-form input,.forgot-form input:focus,.forgot-form input:focus-visible,.forgot-form input:active,.forgot-form input:-webkit-autofill,.forgot-form input:-webkit-autofill:focus,.forgot-form input:-webkit-autofill:active{border-color:#FF1744!important;outline:0!important;box-shadow:0 0 0 1px rgba(255,23,68,.28)!important}
+        .forgot-form input:-webkit-autofill,.forgot-form input:-webkit-autofill:hover,.forgot-form input:-webkit-autofill:focus,.forgot-form input:-webkit-autofill:active{-webkit-text-fill-color:#fff!important;-webkit-box-shadow:0 0 0 1000px #171015 inset,0 0 0 1px rgba(255,23,68,.28)!important;box-shadow:0 0 0 1000px #171015 inset,0 0 0 1px rgba(255,23,68,.28)!important}
+        .forgot-password-input:focus-within{border-color:#FF1744!important;outline:0!important;box-shadow:0 0 0 1px rgba(255,23,68,.28)!important}
+        .forgot-password-input input:focus,.forgot-password-input input:focus-visible{outline:0!important;box-shadow:none!important}
+        .forgot-form input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(24%) sepia(95%) saturate(6000%) hue-rotate(330deg) brightness(105%)}
+
         .forgot-form input:-webkit-autofill,.forgot-form input:-webkit-autofill:hover,.forgot-form input:-webkit-autofill:focus{-webkit-text-fill-color:#fff!important;-webkit-box-shadow:0 0 0 1000px #171015 inset!important;box-shadow:0 0 0 1000px #171015 inset!important;border:1px solid rgba(255,30,67,.75)!important;caret-color:#fff;transition:background-color 9999s ease-out 0s}
         .forgot-form input:focus-visible{border-color:#FF1744!important;outline:1px solid rgba(255,23,68,.35)!important;outline-offset:1px}
         .forgot-form input:focus{border-color:#FF1744!important;outline:none;box-shadow:0 0 0 2px rgba(255,23,68,.2)!important}
