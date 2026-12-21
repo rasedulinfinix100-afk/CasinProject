@@ -101,7 +101,6 @@ export default function WithdrawalPage(){
     <div className="deposit-currency-row"><span>{t('Wallet Balance')}</span><div className="deposit-currency"><span className="currency-symbol">৳</span>{balanceLoading?<span className="withdraw-balance-skeleton" aria-label="Loading wallet balance"/>:<strong>{fmt(balance)}</strong>}</div></div>
     {config&&!config.enabled&&<div className="withdraw-policy-alert"><strong>{t('Withdrawal Temporarily Unavailable')}</strong><p>{config.disabled_reason||'Withdrawal is currently disabled. Please check again later.'}</p></div>}
     {config?.user_blocked&&<div className="withdraw-policy-alert"><strong>{t('Withdrawal Restricted')}</strong><p>{config.user_block_reason||'Your account is currently blocked from withdrawals. Please contact support.'}</p></div>}
-    {locked&&<div className="withdraw-policy-alert"><strong>Turnover Requirement Incomplete</strong><p>Complete your active Deposit, Referral or Promo Bonus turnover before requesting a withdrawal.</p></div>}
     {loading?<p className="deposit-state">{t('Loading…')}</p>:enabledMethods.length===0?<p className="deposit-state">{t('No withdrawal methods are currently available.')}</p>:<>
      <div className="deposit-section-label">{t('Select Withdrawal Method')}</div>
      <div className="deposit-method-grid withdraw-method-grid">{cards.map(m=><DepositMethodCard key={m.id} method={m} selected={method===m.id} onSelect={choose}/>)}</div>
