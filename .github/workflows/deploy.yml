@@ -70,6 +70,7 @@ jobs:
           test -s out/User/Account/Profiles/index.html
           test -s out/User/Account/Profiles/Submit-Details/index.html
           test -s out/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/index.html
+          test -s out/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Design-Management/index.html
           test -s out/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/User-dashboard/index.html
           test -s out/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Deposit-management/index.html
           test -s out/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Deposit-Control-Dashboard/index.html
@@ -87,7 +88,7 @@ jobs:
           test -s out/images/avatars/av-1.png
           test -s out/images/avatars/av-72.png
           test -f out/.nojekyll
-          echo "Verified homepage, custom 404, account, profile, Deposit and Withdrawal player/admin routes, Aviator, Aviator Studio and SkyCrash Pro player/Admin routes, extracted avatars, Main Admin routes, Level Up and Reward/Game Admin routes, and .nojekyll."
+          echo "Verified homepage, custom 404, account, profile, Deposit and Withdrawal player/admin routes, Aviator, Aviator Studio and SkyCrash Pro player/Admin routes, extracted avatars, Main Admin and Design Management routes, Level Up and Reward/Game Admin routes, and .nojekyll."
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
