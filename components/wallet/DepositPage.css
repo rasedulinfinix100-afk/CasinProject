@@ -949,3 +949,151 @@ html[data-theme="dark"][data-theme-scope="player"] body main.deposit-page.page-e
   color:#FFFFFF !important;
   -webkit-text-fill-color:#FFFFFF !important;
 }
+
+
+/* Deposit secure modal — compact primary red theme.
+   The global player footer is hidden by the Deposit route in SiteFooter.tsx. */
+html[data-theme-scope="player"] body .deposit-fullscreen-backdrop {
+  position:fixed !important;
+  inset:0 !important;
+  z-index:20000 !important;
+  padding:0 !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  background:rgba(8,5,7,.97) !important;
+  overscroll-behavior:contain !important;
+}
+html[data-theme-scope="player"] body .deposit-fullscreen-modal {
+  box-sizing:border-box !important;
+  width:100% !important;
+  max-width:560px !important;
+  min-height:100dvh !important;
+  max-height:none !important;
+  margin:0 auto !important;
+  padding:calc(10px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom)) !important;
+  overflow-x:hidden !important;
+  overflow-y:visible !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:#080507 !important;
+  color:#FFFFFF !important;
+  box-shadow:none !important;
+}
+html[data-theme-scope="player"] body .deposit-secure-header {
+  gap:8px !important;
+  margin:0 0 12px !important;
+  padding:10px 0 11px !important;
+  border:0 !important;
+  border-bottom:1px solid rgba(255,35,70,.55) !important;
+  background:linear-gradient(105deg,#FF536D 0%,#F32950 48%,#B90032 100%) !important;
+}
+html[data-theme-scope="player"] body .deposit-secure-header h2 {
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+  font-size:20px !important;
+}
+html[data-theme-scope="player"] body .deposit-secure-header .bonus-modal-close {
+  background:#171015 !important;
+  border:1px solid rgba(255,35,70,.65) !important;
+  color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body .deposit-language-toggle {
+  background:#100D13 !important;
+  border:1px solid rgba(255,35,70,.55) !important;
+}
+html[data-theme-scope="player"] body .deposit-language-toggle button {
+  color:#FFFFFF !important;
+  border-color:rgba(255,35,70,.35) !important;
+}
+html[data-theme-scope="player"] body .deposit-language-toggle button.active {
+  background:linear-gradient(105deg,#FF536D 0%,#F32950 48%,#B90032 100%) !important;
+  color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body .deposit-secure-warning {
+  margin:0 0 10px !important;
+  padding:9px 10px !important;
+  border:1px solid rgba(255,36,83,.48) !important;
+  background:#28000A !important;
+  color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body .deposit-secure-method,
+html[data-theme-scope="player"] body .deposit-secure-instructions {
+  margin:0 0 10px !important;
+  padding:10px !important;
+  border:1px solid rgba(255,36,83,.48) !important;
+  border-radius:11px !important;
+  background:#171015 !important;
+  color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body .deposit-secure-method>strong,
+html[data-theme-scope="player"] body .deposit-secure-instructions h3,
+html[data-theme-scope="player"] body .deposit-secure-receiver strong {
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body .deposit-secure-instructions>p {
+  margin:0 0 9px !important;
+  color:#E8DDE1 !important;
+  line-height:1.45 !important;
+}
+html[data-theme-scope="player"] body .deposit-secure-receiver {
+  gap:8px !important;
+  padding-top:9px !important;
+  border-top:1px solid rgba(255,35,70,.38) !important;
+}
+html[data-theme-scope="player"] body .deposit-secure-receiver small {
+  color:#BCB1B5 !important;
+}
+html[data-theme-scope="player"] body .deposit-secure-receiver button {
+  min-height:36px !important;
+  padding:0 9px !important;
+  border:1px solid #FF2453 !important;
+  border-radius:8px !important;
+  background:linear-gradient(105deg,#FF536D 0%,#F32950 48%,#B90032 100%) !important;
+  color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-extra-field {
+  gap:6px !important;
+  margin:0 0 9px !important;
+  color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-extra-field input {
+  height:44px !important;
+  padding:0 11px !important;
+  border:1px solid rgba(255,36,83,.58) !important;
+  border-radius:9px !important;
+  background:#100D13 !important;
+  color:#FFFFFF !important;
+}
+html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-extra-field small {
+  color:#BCB1B5 !important;
+  line-height:1.45 !important;
+}
+html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-submit,
+html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-submit:hover,
+html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-submit:active,
+html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-submit:focus {
+  min-height:46px !important;
+  margin-top:8px !important;
+  border:1px solid #FF2453 !important;
+  border-radius:9px !important;
+  background:linear-gradient(105deg,#FF536D 0%,#F32950 48%,#B90032 100%) !important;
+  color:#FFFFFF !important;
+  box-shadow:0 5px 16px rgba(255,0,45,.2) !important;
+}
+html[data-theme-scope="player"] body .deposit-fullscreen-modal :is(button,input):focus-visible {
+  outline:2px solid #FF536D !important;
+  outline-offset:2px !important;
+}
+@media(max-width:380px) {
+  html[data-theme-scope="player"] body .deposit-fullscreen-modal {
+    padding-left:10px !important;
+    padding-right:10px !important;
+  }
+  html[data-theme-scope="player"] body .deposit-secure-header h2 {
+    font-size:18px !important;
+  }
+  html[data-theme-scope="player"] body .deposit-secure-receiver strong {
+    font-size:15px !important;
+  }
+}
