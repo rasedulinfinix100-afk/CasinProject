@@ -1307,3 +1307,45 @@ html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-extra-fi
     font-size:10px !important;
   }
 }
+
+
+/* Deposit modal form cards — match the original Deposit panel spacing */
+html[data-theme-scope="player"] body .deposit-fullscreen-modal {
+  padding:calc(12px + env(safe-area-inset-top)) 12px calc(18px + env(safe-area-inset-bottom)) !important;
+}
+html[data-theme-scope="player"] body .deposit-secure-warning,
+html[data-theme-scope="player"] body .deposit-secure-method,
+html[data-theme-scope="player"] body .deposit-secure-instructions {
+  box-sizing:border-box !important;
+  width:100% !important;
+  margin:0 0 13px !important;
+  padding:15px 13px 14px !important;
+  border-radius:14px !important;
+}
+html[data-theme-scope="player"] body .deposit-fullscreen-modal form {
+  box-sizing:border-box !important;
+  width:100% !important;
+  margin:0 !important;
+  padding:15px 13px 14px !important;
+  border:1px solid rgba(255,36,83,.48) !important;
+  border-radius:14px !important;
+  background:#171015 !important;
+}
+html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-extra-field {
+  box-sizing:border-box !important;
+  width:100% !important;
+  margin:0 0 10px !important;
+  padding:0 !important;
+}
+html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-extra-field input {
+  box-sizing:border-box !important;
+  width:100% !important;
+  height:46px !important;
+  padding:0 10px !important;
+}
+html[data-theme-scope="player"] body .deposit-fullscreen-modal .deposit-submit {
+  box-sizing:border-box !important;
+  width:100% !important;
+  min-height:46px !important;
+  margin:0 !important;
+}
