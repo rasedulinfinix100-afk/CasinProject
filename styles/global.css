@@ -2608,7 +2608,7 @@ html[data-theme-scope="player"] body .deposit-page .deposit-fullscreen-modal .de
 html[data-theme-scope="player"] body .deposit-page .deposit-fullscreen-modal .deposit-secure-receiver strong {
   color:#111111 !important;
   -webkit-text-fill-color:#111111 !important;
-  font-size:24px !important;
+  font-size:16px !important;
   line-height:1.15 !important;
   font-weight:850 !important;
   letter-spacing:.6px !important;
@@ -2618,7 +2618,7 @@ html[data-theme-scope="player"] body .deposit-page .deposit-fullscreen-modal .de
     font-size:13px !important;
   }
   html[data-theme-scope="player"] body .deposit-page .deposit-fullscreen-modal .deposit-secure-receiver strong {
-    font-size:22px !important;
+    font-size:14px !important;
   }
   html[data-theme-scope="player"] body .deposit-page .deposit-fullscreen-modal .deposit-pay-service {
     font-size:10px !important;
