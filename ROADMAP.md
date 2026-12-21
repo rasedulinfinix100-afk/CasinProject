@@ -7184,20 +7184,15 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 
 ## Universal Design Management System (UDMS) — user frontend only (2026-12-22)
 
-- [x] Scope confirmed: UDMS is for the USER-FACING WEBSITE ONLY. It may manage visual design for player routes; it will not redesign or manage the Admin Panel itself.
-- [x] Add the planned Admin-only control route: `/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Design-Management/`; the route is an administrative tool for changing player-facing UI, not an Admin UI theme editor.
-- [x] Architecture decision: keep all new UDMS workflow code inside an isolated `components/design-management/` module (import parsing, asset validation, theme tokens, page mapping, preview orchestration, version manifest and compatibility checks). Keep the route page as a thin entry point.
-- [x] Proposed isolated files: `app/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Design-Management/page.tsx`, `components/design-management/DesignManagement.tsx`, `components/design-management/DesignManagement.css`, and isolated helpers for import validation, registry, mapping, preview and version manifests. These are planned paths only; no source files have been created or changed in this planning checkpoint.
-- [x] Import scope: HTML/CSS/assets and approved React/Next.js UI components; screenshot/Figma input requires conversion to code/assets before import. Untrusted scripts, inline event handlers, arbitrary remote scripts and unsafe executable content must be rejected.
-- [x] Static-hosting constraint: the current Next.js app uses `output: 'export'` and GitHub Pages. Browser-side UDMS must never contain a GitHub Personal Access Token or other deployment secret. Import/preview can prepare a validated design package and manifest; publishing still requires a reviewed repository commit to `main` and the existing GitHub Actions Pages workflow. No direct browser-to-GitHub write or new backend endpoint is included in this architecture.
-- [x] Page mapping is allowlisted to existing player routes and approved presentation slots. New UI must preserve existing component props, event handlers, form validation, data sources and API contracts; it cannot replace or relocate business logic.
-- [x] Design versioning/rollback is repository-based: each approved update is a Git commit on `main`; rollback is a reviewed revert commit. No new Supabase table, SQL, Edge Function, API, storage bucket or database write is required.
-- [x] Protected systems explicitly excluded: Supabase SQL/schema/data, Auth/session, Wallet, Deposit, Withdrawal, turnover, rewards, Bridge, game settlement, existing Edge Functions, cron jobs, API contracts and all existing business logic.
-- [x] Validation gate required before publish: static export build, route artifact checks, TypeScript/build checks, player-route smoke tests, responsive preview and protected-contract diff review. Any backend/SQL/function/API/config change or unexplained protected-file diff blocks release.
-- [ ] Owner review of this architecture and file boundaries before any implementation.
-- [ ] After owner approval, implement the isolated UI-only UDMS module and its Admin route; do not edit existing player business logic or protected backend files.
-- [ ] Add the new route to the existing GitHub Pages artifact verification only after implementation and explicit approval for that code change.
-- [ ] Verify import validation, page mapping, preview, version manifest, rollback instructions and player UI compatibility before first production design update.
-- [ ] Owner approval required for every design package promotion to `main` and every production deployment.
-- Note: This roadmap entry records planning only. No application source code, Admin UI, player UI, Supabase project, SQL, Edge Function, database, API, configuration or deployment was changed in this checkpoint.
-
+- [x] Owner approved the isolated architecture and implementation.
+- [x] Add Admin-only route `/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/Design-Management/`, protected through the existing AdminShell user-management authorization check; Admin Panel visual design itself is not managed.
+- [x] Add isolated `components/design-management/` module with player-page allowlist, CSS import, CSS safety validation, local draft save/load, sandboxed preview and JSON design-package export.
+- [x] Limit import to CSS files up to 150 KB; reject imports, remote/embedded URL resources, executable CSS patterns, HTML/script-like content and malformed braces.
+- [x] Restrict page mapping to verified existing player routes: Home, Profile, Deposit, Withdrawal, Transactions and Reward.
+- [x] Keep drafts in browser localStorage only. Exported packages are review-required and are not automatically applied to live player pages.
+- [x] Keep GitHub credentials, deployment secrets and all backend/API calls out of the browser design workspace.
+- [x] Extend the existing GitHub Pages artifact check to require the Design Management static route.
+- [x] No Supabase SQL/schema/data, Auth/session, Wallet, Deposit/Withdrawal business logic, turnover, rewards, Bridge, game settlement, Edge Functions, cron jobs or existing API contracts were changed.
+- [ ] Confirm GitHub Actions static export build and Pages deployment succeed; verify the Admin route and authenticated authorization in browser.
+- [ ] Owner review of the import/validation/preview/export workflow before any design package is promoted to live player pages.
+- Note: This first implementation prepares and exports reviewed design packages. It does not directly apply CSS to existing player pages or publish changes from the browser; promotion requires a separate reviewed code change on `main` and the existing deployment workflow.
