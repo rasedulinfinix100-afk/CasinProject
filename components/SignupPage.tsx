@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
+import Link from 'next/link';
 import AuthLayout from './AuthLayout';
 import { supabase, supabaseConfigReady } from '../lib/supabase';
 import { normalizeBangladeshPhone } from '../lib/phone';
@@ -71,7 +72,7 @@ export default function SignupPage() {
   return <AuthLayout>
     <div className="signup-screen">
       <header className="signup-topbar">
-        <button type="button" className="signup-back" aria-label="Go back" onClick={() => window.history.length > 1 ? window.history.back() : window.location.assign('/CasinProject/')}>
+        <button type="button" className="signup-back" aria-label="Go back" onClick={() => window.history.length > 1 ? window.history.back() : window.location.assign('/')}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
         </button>
         <h1>{t('Register')}</h1>
@@ -110,7 +111,7 @@ export default function SignupPage() {
           </div>
         </div>
 
-        <p className="signup-switch">{t('Already have an account?')} <a href="/CasinProject/User/Account/login/">{t('Login now')}</a></p>
+        <p className="signup-switch">{t('Already have an account?')} <Link href="/User/Account/login/">{t('Login now')}</Link></p>
       </div>
     </div>
 
