@@ -6984,3 +6984,9 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Force compact reference-like widths for Today, Yesterday, 7-days and Date controls with scoped high-specificity styles.
 - [x] Force visible dark text for Total Bet, Total Return, bet counts, game report and rebate values.
 - [x] Keep the changes CSS-only and scoped to Profit/Loss; no business, financial or API logic changed.
+
+
+## Mobile report text visibility and active filter correction (2026-12-21)
+- [x] Give each date filter enough width for its selected check icon and label; selected 7-days no longer overlays Yesterday.
+- [x] Force readable text paint and explicit contrast for Total Bet/Return values, count figures, game rows and rebate in mobile browsers.
+- [x] CSS-only changes scoped to the Profit & Loss report.
