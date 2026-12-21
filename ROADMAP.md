@@ -7021,3 +7021,11 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Force dark, readable text for security descriptions, modal headings, profile field labels and values, and form inputs; preserve status colors and existing page palette.
 - [x] CSS-only refinement; no component behavior, Supabase queries, SQL, Auth functions, wallet APIs or financial logic changed.
 - [ ] Verify the updated layout on Android after GitHub Pages deployment, including the full Personal Information modal scroll.
+
+
+## Security Center — global dark-theme text override diagnosis and full-screen Personal Information modal (2026-12-21)
+- [x] Root cause confirmed in `styles/global.css` lines 1216–1252: dark-player global selectors force generic headings, paragraphs, labels, strong/bold and small text to white with `!important`, overriding the Security Center's light-card text colors.
+- [x] Add higher-specificity Security Center-scoped typography overrides in `components/profile/SecurityCenterPage.css`; preserve white topbar title, red warning, purple score, yellow active bolt, colored status badges and icon accents.
+- [x] Make the Personal Information modal fill the full viewport, scroll internally, and render above the fixed global footer.
+- [x] Only the Security Center stylesheet and this roadmap entry changed; no global stylesheet, component logic, SQL, Supabase functions, wallet APIs or financial logic changed.
+- [ ] Verify deployed Android rendering and confirm all labels/values are black and the Personal Information modal covers the entire screen.
