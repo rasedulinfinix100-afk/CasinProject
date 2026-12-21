@@ -160,14 +160,12 @@ export default function ForgetPasswordPage() {
         .forgot-password-card{width:100%;max-width:480px;min-height:100svh;background:linear-gradient(180deg,rgba(24,0,5,.98),rgba(10,4,8,.97) 62%,#080507);border-left:1px solid rgba(255,35,70,.12);border-right:1px solid rgba(255,35,70,.12)}
         .forgot-password-header{height:58px;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:0 13px;border-bottom:1px solid rgba(255,35,70,.55);background:linear-gradient(180deg,rgba(24,0,5,.98),rgba(10,4,8,.97))}
         .forgot-back{width:34px;height:34px;display:grid;place-items:center;color:#fff;text-decoration:none;font-size:31px;line-height:1;border-radius:8px}
-        .forgot-brand{display:flex;justify-content:center;align-items:center;gap:8px;color:#fff;font-size:13px;font-weight:800;letter-spacing:1.2px}
-        .forgot-brand b{color:#FF1744}.forgot-crown{color:#FF1744;font-size:23px;text-shadow:0 0 12px #FF304D}
+
         .forgot-header-space{width:34px}
         .forgot-content{width:100%;max-width:390px;margin:0 auto;padding:34px 25px 28px}
-        .forgot-emblem{width:58px;height:58px;margin:0 auto 12px;display:grid;place-items:center;border:1px solid rgba(255,23,68,.65);border-radius:17px;background:linear-gradient(145deg,#3A0009,#171015);color:#FF1744;font-size:31px;box-shadow:0 0 25px rgba(255,0,45,.18),0 0 20px rgba(255,23,68,.14)}
-        .forgot-kicker{margin:0;text-align:center;color:#FF536D;font-size:9px;font-weight:800;letter-spacing:2.4px}
+
         .forgot-content h1{margin:7px 0 4px;text-align:center;color:#fff;font-size:23px;font-weight:850;letter-spacing:-.5px}
-        .forgot-subtitle{margin:0;text-align:center;color:#BCB1B5;font-size:12px}
+
         .forgot-progress{display:flex;gap:7px;margin:25px 0 8px}
         .forgot-progress span{height:4px;flex:1;border-radius:99px;background:#24131A}
         .forgot-progress span.active{background:linear-gradient(90deg,#FF536D,#FF1744,#C90032);box-shadow:0 0 10px rgba(255,0,45,.32)}
@@ -198,7 +196,7 @@ export default function ForgetPasswordPage() {
         .forgot-success strong{color:#00E34B;font-size:27px}.forgot-success a{color:#FF536D;font-weight:800;text-decoration:none}
         .forgot-footer{margin:24px 0 0;text-align:center;font-size:12px}
         .forgot-footer a{color:#FF536D;text-decoration:none;font-weight:700}
-        @media(max-width:390px){.forgot-content{padding:27px 21px 22px}.forgot-emblem{width:52px;height:52px}.forgot-content h1{font-size:21px}.forgot-form input{height:44px}.forgot-submit{height:45px}}
+
         @media(max-height:690px){.forgot-content{padding-top:19px}.forgot-emblem{width:46px;height:46px;margin-bottom:8px}.forgot-progress{margin-top:17px}.forgot-step-label{margin-bottom:12px}.forgot-form{gap:5px}.forgot-form label{margin-top:4px}.forgot-submit{margin-top:11px}}
       `}</style>
     </main>
