@@ -2431,3 +2431,30 @@ html[data-theme="dark"][data-theme-scope="player"] body .deposit-page :is(input,
   outline:2px solid #FF1744 !important;
   outline-offset:2px !important;
 }
+
+
+/* Deposit final fix — scope-wide player theme.
+   Earlier overrides incorrectly required data-theme="dark", while the active
+   Player theme cascade is keyed by data-theme-scope="player". Keep rules scoped
+   to Deposit only and place last in the global stylesheet. */
+html[data-theme-scope="player"] body .deposit-page .deposit-method-check,
+html[data-theme-scope="player"] body .deposit-page .deposit-method-card.selected .deposit-method-check {
+  background:#FF1744 !important;
+  background-color:#FF1744 !important;
+  border:1px solid rgba(255,255,255,.48) !important;
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+  box-shadow:0 1px 6px rgba(255,0,45,.38) !important;
+}
+html[data-theme-scope="player"] body .deposit-page .deposit-topbar {
+  background:linear-gradient(180deg,#FF1744 0%,#C90036 55%,#79001F 100%) !important;
+  background-color:#C90036 !important;
+  border:0 !important;
+  border-bottom:1px solid rgba(255,35,70,.85) !important;
+  color:#FFFFFF !important;
+  box-shadow:0 4px 18px rgba(255,0,45,.2) !important;
+}
+html[data-theme-scope="player"] body .deposit-page .deposit-topbar h1 {
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+}
