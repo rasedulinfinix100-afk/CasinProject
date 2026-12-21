@@ -919,10 +919,10 @@ html[data-theme-scope="player"] body .deposit-page .deposit-method-card.selected
 
 /* Header bar: final explicit red gradient after legacy grouped theme rules. */
 html[data-theme-scope="player"] body .deposit-page > .deposit-topbar {
-  background:linear-gradient(180deg,#FF1744 0%,#C90036 55%,#79001F 100%) !important;
-  background-color:#C90036 !important;
+  background:linear-gradient(105deg,#FF536D 0%,#F32950 48%,#B90032 100%) !important;
+  background-color:#F32950 !important;
   border:0 !important;
-  border-bottom:1px solid rgba(255,35,70,.85) !important;
+  border-bottom:1px solid rgba(255,190,200,.62) !important;
   color:#FFFFFF !important;
   box-shadow:0 4px 18px rgba(255,0,45,.2) !important;
 }
