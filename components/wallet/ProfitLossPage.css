@@ -218,3 +218,38 @@
  .profit-loss-page .pl-filterbar button:nth-child(3){width:78px!important;min-width:78px!important}
  .profit-loss-page .pl-filterbar button:nth-child(4){width:124px!important;min-width:124px!important}
 }
+
+
+/* Final page-scoped contrast and compact date controls. */
+.profit-loss-page{color:#26343b!important;background:#fff!important}
+.profit-loss-page .pl-period-caption{color:#536873!important}
+.profit-loss-page .pl-state{color:#168fbe!important}
+.profit-loss-page .pl-empty strong{color:#168fbe!important}
+.profit-loss-page .pl-date-range label{color:#425c68!important}
+.profit-loss-page .pl-date-range input{color:#26343b!important;-webkit-text-fill-color:#26343b!important}
+.profit-loss-page .pl-date-range>button{color:#fff!important}
+.profit-loss-page .pl-game-section h2,
+.profit-loss-page .pl-game-row b{color:#263c47!important}
+.profit-loss-page .pl-game-row small,
+.profit-loss-page .pl-game-sub,
+.profit-loss-page .pl-rebate-note,
+.profit-loss-page .pl-rebate-note small{color:#48616c!important}
+.profit-loss-page .pl-metrics article span{color:#536873!important}
+.profit-loss-page .pl-metrics article b{color:#26343b!important}
+.profit-loss-page .pl-counts b{color:#168fbe!important}
+.profit-loss-page .pl-counts span{color:#48616c!important}
+.profit-loss-page .pl-filterbar{gap:4px!important}
+.profit-loss-page .pl-filterbar button{
+  width:auto!important;min-width:0!important;max-width:none!important;
+  height:24px!important;min-height:24px!important;
+  padding:0 5px!important;border-width:1.2px!important;border-radius:5px!important;
+  font-size:8px!important;line-height:1!important;gap:3px!important;
+  -webkit-text-fill-color:currentColor!important;
+}
+.profit-loss-page .pl-filterbar button .pl-check{
+  width:11px!important;height:11px!important;min-width:11px!important;
+  font-size:7px!important;border-width:1px!important;flex:0 0 11px!important;
+}
+@media(max-width:360px){
+ .profit-loss-page .pl-filterbar{gap:3px!important;padding-left:8px!important;padding-right:8px!important}
+}
