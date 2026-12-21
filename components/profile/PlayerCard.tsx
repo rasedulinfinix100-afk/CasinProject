@@ -126,13 +126,12 @@ export default function PlayerCard() {
           <div className="player-game-id-row">
             <strong>{account.loading ? '…' : account.gameId ?? '—'}</strong>
             <button type="button" onClick={() => void copyGameId()} disabled={!account.gameId} aria-label={copied ? t('Copied') : t('Copy Game ID')} title={copied ? t('Copied') : t('Copy Game ID')}>
-              {copied ? '✓' : <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="13" height="16" rx="2"/><path d="M5 7v14h13"/></svg>}
+              {copied ? '✓' : <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="3.5" width="12" height="14" rx="1.8"/><rect x="3.5" y="7.5" width="12" height="14" rx="1.8"/></svg>}
             </button>
           </div>
 
           <div className="player-nickname-row">
-            <span>{t('Nickname')}: <strong>{account.fullName || t('Not set')}</strong></span>
-            <span className="player-nickname-edit" aria-hidden="true">✎</span>
+            <span>{t('Name')}: <strong>{account.fullName || t('Not set')}</strong></span>
           </div>
 
         </div>
