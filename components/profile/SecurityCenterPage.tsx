@@ -2,6 +2,7 @@
 
 import { CSSProperties, FormEvent, ReactNode, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import { createPortal } from 'react-dom';
 import { useRouter } from 'next/navigation';
 import { supabase } from '../../lib/supabase';
 import { clearWalletSessionCache } from '../wallet/WalletSessionCache';
@@ -288,12 +289,16 @@ function SecurityIcon({ name }: { name: string }) {
 }
 
 function Modal({ title, children, onClose, wide = false }: { title: string; children: ReactNode; onClose: () => void; wide?: boolean }) {
-  return <div className="security-modal-backdrop" role="presentation" onClick={onClose}>
-    <section className={'security-modal' + (wide ? ' security-modal-wide' : '')} role="dialog" aria-modal="true" aria-label={title} onClick={e => e.stopPropagation()}>
-      <header><h2>{title}</h2><button type="button" onClick={onClose} aria-label="Close">×</button></header>
-      {children}
-    </section>
-  </div>;
+  if (typeof document === 'undefined') return null;
+  return createPortal(
+    <div className="security-modal-backdrop" role="presentation" onClick={onClose}>
+      <section className={'security-modal' + (wide ? ' security-modal-wide' : '')} role="dialog" aria-modal="true" aria-label={title} onClick={e => e.stopPropagation()}>
+        <header><h2>{title}</h2><button type="button" onClick={onClose} aria-label="Close">×</button></header>
+        {children}
+      </section>
+    </div>,
+    document.body
+  );
 }
 
 function ReadOnlyField({ label, value }: { label: string; value?: string | null }) {
