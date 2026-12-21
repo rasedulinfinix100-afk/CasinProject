@@ -6,7 +6,8 @@
 - [x] Added `cron_control` and scheduler status to `skycrash-admin-control` v8, protected by existing `manage_settings` authorization.
 - [x] Added Admin Panel START ENGINE CRON / STOP ENGINE CRON trigger, live status and explanatory separation from Game Enabled.
 - [x] One direct non-betting scheduler invocation returned HTTP 200 with `availability: disabled`; no round or bet was created.
-- [x] Verified pg_cron and pg_net installed, Vault secret names present, Cron job currently stopped/not scheduled, and game_enabled=false.
+- [x] Verified pg_cron and pg_net installed, Vault secret names present, and game_enabled=false.
+- [x] Exercised scheduler control: Start returned enabled=true at 1-second cadence; Stop returned enabled=false. Final state is stopped with the job retained as an inactive schedule.
 - [ ] Owner opens Admin Panel and tests START then STOP Cron trigger. Do not start it automatically.
 - [ ] Confirm GitHub Pages build/deploy for the latest frontend commits and verify the custom-domain Admin route.
 - [ ] Complete authenticated browser tests and a separately approved controlled real-money test before any Live-Test Ready claim.
