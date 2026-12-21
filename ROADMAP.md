@@ -1,3 +1,11 @@
+## Profile mobile scroll smoothing and Security Center shortcut removal (2026-12-21)
+- [x] Remove the Security Center shortcut from the Profile Member Center grid; no Security Center page behavior or authentication logic changed.
+- [x] Preserve native mobile vertical touch scrolling and overscroll containment on the Profile page.
+- [x] Reduce repaint-heavy static shadows and disable nonessential link/button transitions on touch devices to reduce scroll jank.
+- [x] Respect reduced-motion preferences; no JavaScript-driven scroll animation or timer was added.
+- [x] No SQL, Supabase Functions, Edge Functions, wallet logic, reward calculations or API behavior changed.
+- [ ] Verify touch scrolling on Android after deployment.
+
 ## Profile mobile scroll performance and session-scoped Level badge cache (2026-12-21)
 - [x] Remove the duplicate page-level SiteFooter instance; the root layout already owns the shared footer.
 - [x] Hide the global fixed footer on the Profile route, consistent with the request to stop showing the footer there.
