@@ -189,7 +189,7 @@ export default function SecurityCenterPage() {
 
   return (
     <main className="security-center-page">
-      <SecurityHeader />
+      <SecurityHeader t={t}/>
       <section className="security-score-card">
         <div className="security-ring" style={{ '--progress': loginPercent } as CSSProperties}>
           <span>{loginPercent}<small>%</small></span>
@@ -290,6 +290,7 @@ function SecurityIcon({ name }: { name: string }) {
 }
 
 function Modal({ title, children, onClose, wide = false }: { title: string; children: ReactNode; onClose: () => void; wide?: boolean }) {
+  const { t } = useLanguage();
   if (typeof document === 'undefined') return null;
   return createPortal(
     <div className="security-modal-backdrop" role="presentation" onClick={onClose}>
