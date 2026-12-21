@@ -65,10 +65,10 @@ export default function TurnoverDetailsPage(){
   return [...deposits,...referrals,...promos,...rewards,...wagerBonuses].sort((a,b)=>new Date(a.date).getTime()-new Date(b.date).getTime());
  },[data]);
  return <main className="turnover-page page-enter">
-  <header className="turnover-top"><Link href="/User/Wallets/Withdrawal/" aria-label="Back to withdrawal">‹</Link><h1>Turnover Details</h1><button onClick={()=>void load()} aria-label="Refresh">↻</button></header>
+  <header className="turnover-top"><Link href="/User/Wallets/Withdrawal/" aria-label={t('Back to withdrawal')}>‹</Link><h1>{t('Turnover Details')}</h1><button onClick={()=>void load()} aria-label={t('Refresh')}>↻</button></header>
   <section className="turnover-content">
-   <div className="turnover-intro"><b>Turnover History</b><p>Deposit, Referral Transfer, Promo Code, Level Bonus, Rebate and Daily, Weekly, Monthly Wager Bonus records are listed together with completed and remaining turnover.</p></div>
-   {loading?<div className="turnover-state">Loading turnover details…</div>:error?<div className="turnover-state error">{error}<button onClick={()=>void load()}>Retry</button></div>:!history.length?<div className="turnover-state">No turnover history found.</div>:<>
+   <div className="turnover-intro"><b>{t('Turnover History')}</b><p>Deposit, Referral Transfer, Promo Code, Level Bonus, Rebate and Daily, Weekly, Monthly Wager Bonus records are listed together with completed and remaining turnover.</p></div>
+   {loading?<div className="turnover-state">{t('Loading turnover details…')}</div>:error?<div className="turnover-state error">{error}<button onClick={()=>void load()}>{t('Retry')}</button></div>:!history.length?<div className="turnover-state">{t('No turnover history found.')}</div>:<>
     <div className="turnover-summary-title">TOTAL TURNOVER SUMMARY · DEPOSIT + REFERRAL + PROMO + REWARDS + WAGER BONUS</div>
     <div className="turnover-summary">
      <div><span>Total Required</span><b>{money(combinedSummary.required)}</b></div>
