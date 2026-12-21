@@ -179,6 +179,13 @@ export default function SiteHeader() {
           border:1px solid rgba(255,35,70,.72) !important;
         }
         .site-header .notification-dot { background:#ff1744 !important; border:1px solid #fff; }
+        html[data-theme-scope="player"] body .site-header .header-right > a.button.button-primary.button-small {
+          background:linear-gradient(112deg,#FF536D 0%,#F32950 48%,#B90032 100%) !important;
+          background-color:#F32950 !important;
+          border-color:rgba(255,100,125,.8) !important;
+          color:#fff !important;
+          box-shadow:0 0 12px rgba(255,0,42,.2) !important;
+        }
         .site-header .header-right > .button.button-primary {
           background:linear-gradient(112deg,#FF536D 0%,#F32950 48%,#B90032 100%) !important;
           background-color:#F32950 !important;
