@@ -3,6 +3,7 @@ import { useCallback,useEffect,useRef,useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { supabase } from '../../lib/supabase';
 import './ReferralPage.css';
+import {useLanguage} from '../LanguageProvider';
 
 type ReferralData={
  referral_code:string;referral_link:string;referral_active:boolean;blocked_reason:string|null;
@@ -18,7 +19,7 @@ const tabs:Tab[]=['Overview','Rewards','Earnings','Records','Invited List'];
 const money=(v:number)=>`৳${Number(v||0).toLocaleString('en-BD',{minimumFractionDigits:2,maximumFractionDigits:2})}`;
 const dateKey=(v:string)=>{const d=new Date(v);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
 export default function ReferralPage(){
- const router=useRouter();const [data,setData]=useState<ReferralData|null>(null);const [loading,setLoading]=useState(true);
+ const router=useRouter();const {t}=useLanguage();const [data,setData]=useState<ReferralData|null>(null);const [loading,setLoading]=useState(true);
  const [error,setError]=useState('');const [amount,setAmount]=useState('');const [busy,setBusy]=useState(false);const [notice,setNotice]=useState('');
  const [userId,setUserId]=useState('');const [transferKey,setTransferKey]=useState('');const transferLock=useRef(false);
  const [tab,setTab]=useState<Tab>('Overview');const [recordFilter,setRecordFilter]=useState('All');
@@ -49,7 +50,7 @@ export default function ReferralPage(){
   setAmount('');setBusy(false);transferLock.current=false;await load();
  }
  if(loading)return <main className="referral-page"><div className="referral-loading">Loading invite details…</div></main>;
- if(error)return <main className="referral-page"><header className="invite-topbar"><button onClick={()=>router.back()} type="button" aria-label="Go back">‹</button><b>Invite Friends</b></header><p className="referral-error">{error}</p><button className="invite-action" onClick={()=>void load()} type="button">Retry</button></main>;
+ if(error)return <main className="referral-page"><header className="invite-topbar"><button onClick={()=>router.back()} type="button" aria-label="Go back">‹</button><b>{t("Invite Friends")}</b></header><p className="referral-error">{error}</p><button className="invite-action" onClick={()=>void load()} type="button">{t("Retry")}</button></main>;
  if(!data)return null;
  const inviteLink= data.referral_code ? `https://rrgd888.2bd.net/User/Account/signup/?ref=${encodeURIComponent(data.referral_code)}` : data.referral_link;
  const today=dateKey(new Date().toISOString());
@@ -66,7 +67,7 @@ export default function ReferralPage(){
    <section className="invite-leaderboard">
     <div className="invite-stat-grid"><div><small>Today's Income</small><b>{money(todayIncome)}</b></div><div><small>Yesterday's Income</small><b>{money(yesterdayIncome)}</b></div><div><small>Registers</small><b>{data.referred_count}</b></div><div><small>Valid Referral</small><b>{data.bonus_eligible_count}</b></div></div>
    </section>
-   <section className="invite-share-card"><div><b>Share with your friends</b></div><div className="invite-link-copy"><span>{inviteLink}</span><button type="button" disabled={!data.referral_active} onClick={()=>void copyLink()}>Copy</button></div><div className="invite-share-actions"><button type="button" disabled={!data.referral_active} onClick={()=>void shareLink()}>↗ Share Invite Link</button><button type="button" disabled={!data.referral_active} onClick={()=>void copyLink()}>▣ Copy Link</button></div></section>
+   <section className="invite-share-card"><div><b>Share with your friends</b></div><div className="invite-link-copy"><span>{inviteLink}</span><button type="button" disabled={!data.referral_active} onClick={()=>void copyLink()}>{t("Copy")}</button></div><div className="invite-share-actions"><button type="button" disabled={!data.referral_active} onClick={()=>void shareLink()}>↗ {t("Share Invite Link")}</button><button type="button" disabled={!data.referral_active} onClick={()=>void copyLink()}>▣ {t("Copy Link")}</button></div></section>
    <section className="invite-panel"><div className="invite-panel-title"><h2>Referral Commission Balance</h2><strong>{money(data.commission_balance)}</strong></div><p>Minimum transfer: {money(data.minimum_transfer_amount)}</p><div className="invite-transfer"><input type="number" min={data.minimum_transfer_amount} step="0.01" value={amount} disabled={busy||!!transferKey} onChange={e=>setAmount(e.target.value)} placeholder="Enter amount (BDT)"/><button type="button" disabled={busy||!amount||Number(amount)<data.minimum_transfer_amount||(!transferKey&&Number(amount)>data.commission_balance)} onClick={()=>void transfer()}>{busy?'Processing…':transferKey?'Retry Transfer':'Transfer'}</button></div>{notice&&<p className="invite-notice" role="status">{notice}</p>}</section>
   </>}
   {tab==='Rewards'&&<section className="invite-content"><div className="invite-section-heading"><h2>Rewards</h2><span>Commission opportunities</span></div>
