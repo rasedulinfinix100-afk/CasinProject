@@ -188,6 +188,11 @@ export default function SecurityCenterPage() {
 
       {personalOpen && profile && <Modal title="Personal information" onClose={() => setPersonalOpen(false)} wide>
         <div className="security-username">Game ID: <strong>{profile.game_id || '—'}</strong></div>
+        <div className="security-profile-metadata">
+          <ReadOnlyField label="Profile ID" value={profile.id}/>
+          <ReadOnlyField label="Game ID" value={profile.game_id}/>
+          <ReadOnlyField label="Account Created" value={profile.created_at}/>
+        </div>
         {detailsLocked ? (
           <div className="security-profile-locked">
             <ReadOnlyField label="Full Name" value={profile.full_name}/>
@@ -195,6 +200,8 @@ export default function SecurityCenterPage() {
             <ReadOnlyField label="Email Address" value={profile.email}/>
             <ReadOnlyField label="Full Address" value={profile.full_address}/>
             <ReadOnlyField label="Birth Date" value={profile.birth_date}/>
+            <ReadOnlyField label="Last Profile Update" value={profile.updated_at}/>
+            <ReadOnlyField label="Submitted At" value={profile.submitted_at}/>
             <p className="security-locked-note">Your personal information has been saved and is permanently locked. You cannot edit it.</p>
           </div>
         ) : (
@@ -209,6 +216,8 @@ export default function SecurityCenterPage() {
             <input id="security-address" name="full_address" defaultValue={profile.full_address || ''} placeholder="Please fill in Full Address" minLength={5} maxLength={500} required/>
             <label htmlFor="security-birth-date">Birth Date</label>
             <input id="security-birth-date" name="birth_date" type="date" defaultValue={profile.birth_date || ''} max={new Date().toISOString().slice(0,10)} required/>
+            <ReadOnlyField label="Last Profile Update" value={profile.updated_at}/>
+            <ReadOnlyField label="Submitted At" value={profile.submitted_at}/>
             {error && <p className="security-modal-error" role="alert">{error}</p>}
             <p className="security-privacy-title">We care about your privacy</p>
             <p className="security-privacy-copy">All user data is encrypted to protect your privacy.</p>
@@ -218,11 +227,26 @@ export default function SecurityCenterPage() {
       </Modal>}
 
       {walletOpen && <Modal title="Link E-wallet" onClose={() => setWalletOpen(false)}>
-        <div className="security-placeholder"><span className="security-placeholder-icon">▣</span><strong>E-wallet linking</strong><p>This section is designed and reserved. Wallet linking will be enabled after its secure backend flow is approved.</p><button type="button" onClick={() => setWalletOpen(false)}>Close</button></div>
+        <div className="security-design-panel">
+          <p className="security-design-intro">Choose your withdrawal wallet</p>
+          <div className="security-wallet-methods"><button type="button" className="selected">bKash</button><button type="button">Nagad</button><button type="button">Rocket</button><button type="button">Upay</button></div>
+          <label htmlFor="security-wallet-number">E-wallet Number</label>
+          <input id="security-wallet-number" placeholder="Enter wallet number" disabled/>
+          <p className="security-design-note">Wallet linking is currently a visual preview. No wallet information will be saved.</p>
+          <button type="button" className="security-design-disabled" disabled>Link E-wallet</button>
+        </div>
       </Modal>}
 
       {transactionOpen && <Modal title="Transaction Password" onClose={() => setTransactionOpen(false)}>
-        <div className="security-placeholder"><span className="security-placeholder-icon">⌑</span><strong>Transaction Password</strong><p>This section is designed and reserved. Transaction password setup is not active yet.</p><button type="button" onClick={() => setTransactionOpen(false)}>Close</button></div>
+        <div className="security-design-panel">
+          <p className="security-design-intro">Create a secure fund transaction password</p>
+          <label htmlFor="security-txn-password">Transaction Password</label>
+          <input id="security-txn-password" type="password" placeholder="Enter transaction password" disabled/>
+          <label htmlFor="security-txn-confirm">Confirm Transaction Password</label>
+          <input id="security-txn-confirm" type="password" placeholder="Confirm transaction password" disabled/>
+          <p className="security-design-note">Transaction password setup is a visual preview only and is not connected to any backend.</p>
+          <button type="button" className="security-design-disabled" disabled>Save Transaction Password</button>
+        </div>
       </Modal>}
 
       {passwordOpen && <Modal title="Change login password" onClose={() => { if (!busy) { setPasswordOpen(false); setPassword(''); setConfirmPassword(''); setError(''); } }}>
