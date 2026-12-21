@@ -10,9 +10,8 @@ import './SettingsSection.css';
 
 export default function SettingsSection(){
 const router=useRouter();
-const {language,setLanguage,t}=useLanguage();
+const {t}=useLanguage();
 const {playerMode,setPlayerMode}=useDisplayMode();
-const [languageOpen,setLanguageOpen]=useState(false);
 const [confirmOpen,setConfirmOpen]=useState(false);
 const [passwordOpen,setPasswordOpen]=useState(false);
 const [busy,setBusy]=useState(false);
@@ -20,7 +19,7 @@ const [error,setError]=useState('');
 const [success,setSuccess]=useState('');
 const [newPassword,setNewPassword]=useState('');
 const [confirmPassword,setConfirmPassword]=useState('');
-useEffect(()=>{const dialogOpen=languageOpen||confirmOpen||passwordOpen;if(!dialogOpen)return;const previousOverflow=document.body.style.overflow;const previousOverscroll=document.body.style.overscrollBehavior;document.body.style.overflow='hidden';document.body.style.overscrollBehavior='none';return()=>{document.body.style.overflow=previousOverflow;document.body.style.overscrollBehavior=previousOverscroll;};},[languageOpen,confirmOpen,passwordOpen]);
+useEffect(()=>{const dialogOpen=confirmOpen||passwordOpen;if(!dialogOpen)return;const previousOverflow=document.body.style.overflow;const previousOverscroll=document.body.style.overscrollBehavior;document.body.style.overflow='hidden';document.body.style.overscrollBehavior='none';return()=>{document.body.style.overflow=previousOverflow;document.body.style.overscrollBehavior=previousOverscroll;};},[confirmOpen,passwordOpen]);
 
 function closePasswordDialog(){
 if(busy)return;
@@ -59,12 +58,10 @@ router.refresh();
 }
 return <div className="profile-settings">
 <section className="settings-group account-action-shortcut-grid" aria-label="Account"><SettingsRow icon="help" title={t("Help & Support")} detail={t("Create and track support tickets")} disabled={false} onClick={()=>router.push("/Support-trick/")}/><SettingsRow icon="logout" title={t("Log out")} detail={t("Sign out of your account")} danger disabled={busy} onClick={()=>{setError('');setConfirmOpen(true);}}/></section>
-<section className="settings-group" aria-label="Preferences"><SettingsRow icon="globe" title={t("Language")} detail={language==="bn"?"বাংলা":"English"} disabled={false} onClick={()=>setLanguageOpen(true)}/></section>
-
 <section className="settings-group" aria-label="Display mode"><div className="display-mode-setting"><div className="display-mode-setting-copy"><span className="display-mode-setting-icon">◐</span><span><strong>{t("Display mode")}</strong><small>{t("Choose your preferred appearance")}</small></span></div><div className="display-mode-options" role="group" aria-label="Display mode"><button type="button" className={playerMode==="dark"?"active":""} aria-pressed={playerMode==="dark"} onClick={()=>setPlayerMode("dark")}><span aria-hidden="true">☾</span>{t("Dark")}</button><button type="button" className={playerMode==="light"?"active":""} aria-pressed={playerMode==="light"} onClick={()=>setPlayerMode("light")}><span aria-hidden="true">☼</span>{t("Light")}</button></div></div></section>
 {success&&<p className="password-success" role="status">{success}</p>}
 {error&&!confirmOpen&&!passwordOpen&&<p className="logout-error" role="alert">{error}</p>}
-{languageOpen&&<div className="logout-dialog-backdrop" role="presentation" onClick={()=>setLanguageOpen(false)}><section className="logout-dialog" role="dialog" aria-modal="true" aria-labelledby="language-dialog-title" onClick={event=>event.stopPropagation()}><h2 id="language-dialog-title">{t("Language")}</h2><p>{t('Choose the language for the website.')}</p><div className="logout-dialog-actions"><button type="button" className="logout-cancel" onClick={()=>{setLanguage("en");setLanguageOpen(false);}}>English {language==="en"?"✓":""}</button><button type="button" className="logout-confirm" onClick={()=>{setLanguage("bn");setLanguageOpen(false);}}>বাংলা {language==="bn"?"✓":""}</button></div></section></div>}
+
 {passwordOpen&&<div className="logout-dialog-backdrop" role="presentation" onClick={closePasswordDialog}>
 <section className="logout-dialog password-dialog" role="dialog" aria-modal="true" aria-labelledby="password-dialog-title" onClick={event=>event.stopPropagation()}>
 <div className="logout-dialog-icon password-dialog-icon" aria-hidden="true">⌑</div>
