@@ -43,3 +43,28 @@
 .rr-member-progress{height:10px;margin-top:9px;overflow:hidden;border:1px solid rgba(255,255,255,.18);border-radius:20px;background:#080507}.rr-member-progress i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#a9092c,#ff304d 65%,#ff9aaa);box-shadow:0 0 12px rgba(255,48,77,.45);transition:width .5s ease}
 .rr-member-progress-foot{display:flex;justify-content:space-between;gap:8px;margin-top:8px;color:#d9c8cd;font-size:10px;font-weight:700}.rr-member-progress-foot span:last-child{text-align:right}
 @media(max-width:360px){.rr-reward-member-card{padding:15px 12px}.rr-member-avatar{width:49px;height:49px;flex-basis:49px}.rr-member-identity strong{font-size:12px}.rr-member-tier{padding:7px 8px;font-size:10px}.rr-member-progress-foot{font-size:9px}}
+
+
+/* Reward screen mobile rendering: avoid expensive fixed-layer blur while scrolling. */
+body.rr-reward-performance-mode .site-header,
+body.rr-reward-performance-mode .rr-home-footer {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+body.rr-reward-performance-mode .site-header {
+  box-shadow: 0 2px 8px rgba(0,0,0,.16) !important;
+}
+body.rr-reward-performance-mode .rr-home-footer {
+  box-shadow: 0 -2px 8px rgba(0,0,0,.16) !important;
+}
+.rr-reward-page .rr-reward-member-card {
+  box-shadow: 0 4px 12px rgba(0,0,0,.2), inset 0 1px rgba(255,255,255,.06);
+}
+.rr-reward-page .rr-member-progress i { transition: none; }
+@media (pointer: coarse) {
+  .rr-reward-page .rr-period-choice,
+  .rr-reward-page .rr-selected-progress,
+  .rr-reward-page .rr-reward-summary { box-shadow: none; }
+  .rr-reward-page .rr-period-choice,
+  .rr-reward-page .rr-selected-track i { transition: none; }
+}
