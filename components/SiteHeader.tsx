@@ -79,13 +79,13 @@ export default function SiteHeader() {
       <div className="header-left">
         <div className="header-brand-group">
           <div className="header-menu-wrap">
-            <button type="button" className="header-menu-trigger" aria-label="Open menu" aria-expanded={menuOpen} aria-controls="header-menu-panel" onClick={()=>{setMenuOpen(value=>!value);setLanguageOpen(false);}}>
+            <button type="button" className="header-menu-trigger" aria-label={t("Open menu")} aria-expanded={menuOpen} aria-controls="header-menu-panel" onClick={()=>{setMenuOpen(value=>!value);setLanguageOpen(false);}}>
               <span/><span/><span/>
             </button>
             {menuOpen&&(
               <div className="header-menu-panel" id="header-menu-panel">
-                <button type="button" className="header-menu-item" onClick={()=>setLanguageOpen(false)}>Live Chat</button>
-                <button type="button" className="header-menu-item" onClick={()=>setLanguageOpen(false)}>App</button>
+                <button type="button" className="header-menu-item" onClick={()=>setLanguageOpen(false)}>{t("Live Chat")}</button>
+                <button type="button" className="header-menu-item" onClick={()=>setLanguageOpen(false)}>{t("App")}</button>
                 <button type="button" className="header-menu-item" aria-expanded={languageOpen} onClick={()=>setLanguageOpen(value=>!value)}>{t('Language')}<span className="header-menu-chevron">{languageOpen?'−':'+'}</span></button>
                 {languageOpen&&(
                   <div className="header-language-options" role="group" aria-label={t('Language')}>
