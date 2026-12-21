@@ -52,7 +52,7 @@ export default function SecurityCenterPage() {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
 
-  const detailsLocked = Boolean(profile?.submitted_at || (profile?.full_name && profile?.email && profile?.full_address && profile?.birth_date));
+  const detailsLocked = Boolean(profile?.submitted_at || profile?.full_name || profile?.email || profile?.full_address || profile?.birth_date);
   const detailsComplete = Boolean(profile?.full_name && profile?.email && profile?.full_address && profile?.birth_date);
   const loginPercent = useMemo(() => detailsComplete ? 36 : 16, [detailsComplete]);
 
