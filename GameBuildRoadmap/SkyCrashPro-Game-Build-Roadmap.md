@@ -308,3 +308,12 @@ No existing game function, Universal Gaming Bridge, Reward Engine, Project 1 wal
 - Player API v8 — unchanged in this scheduler task.
 - Round Engine v7 — internal Cron tick action added.
 - Admin Control v8 — Cron status and authorized start/stop action added.
+
+
+## AVIATRIX owner-reference player UI update (2026-12-22)
+- [x] Player screen restyled around the supplied AVIATRIX reference: translucent header and result chips, radar/telemetry crash stage, metallic jet SVG with propeller, compact bet deck, drawer, footer actions and utility modals.
+- [x] Navy/cyan/blue/gold/red palette and compact mobile-first geometry applied.
+- [x] Existing two independent server-side slots preserved through a selectable single-deck interface.
+- [x] Existing authenticated player API, Central Wallet Bridge, SSE state, auto bet/cashout, and fairness API preserved; no demo/mock betting or balance code introduced.
+- [x] Frontend-only scope. No database, SQL, Edge Function, Bridge, wallet, financial, reward, cron or admin control changes.
+- [ ] Verify latest Pages deployment and run authenticated visual/interaction checks. No real-money test bet; game remains disabled.
