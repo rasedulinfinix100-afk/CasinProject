@@ -52,8 +52,15 @@ export default function SecurityCenterPage() {
   const [confirmPassword, setConfirmPassword] = useState('');
 
   const detailsLocked = Boolean(profile?.submitted_at || profile?.full_name || profile?.email || profile?.full_address || profile?.birth_date);
-  const detailsComplete = Boolean(profile?.full_name && profile?.email && profile?.full_address && profile?.birth_date);
-  const loginPercent = useMemo(() => detailsComplete ? 36 : 16, [detailsComplete]);
+  const personalInfoFields = useMemo(
+    () => [profile?.full_name, profile?.email, profile?.full_address, profile?.birth_date],
+    [profile?.full_name, profile?.email, profile?.full_address, profile?.birth_date]
+  );
+  const completedPersonalInfoFields = personalInfoFields.filter(value => Boolean(String(value ?? '').trim())).length;
+  const detailsComplete = completedPersonalInfoFields === personalInfoFields.length;
+  const loginPercent = personalInfoFields.length
+    ? Math.round((completedPersonalInfoFields / personalInfoFields.length) * 100)
+    : 0;
 
   useEffect(() => {
     let mounted = true;
