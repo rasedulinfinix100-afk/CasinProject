@@ -1,3 +1,11 @@
+## SkyCrash Pro — exact compact mobile sizing and typography spec (2026-12-22)
+- [x] Apply the requested 430px phone-frame width, 100vh minimum height, flex-column spacing and padding to the existing SkyCrash app shell.
+- [x] Match the requested typography and dimensions for brand, multiplier, balance, history pills, bet amount, stepper, action button, six presets and Auto Bet row.
+- [x] Set the game stage to 270px with 18px radius; align the bet card and bottom action bar dimensions with the supplied values.
+- [x] Add a History footer action wired to the existing History modal so the three-column bottom tab layout has three working items.
+- [x] UI-only update; all existing bet, cashout, cancel, Auto Bet, wallet, Bridge, API and financial logic remain unchanged.
+- [ ] Verify the updated layout on narrow Android screens after GitHub Pages deployment.
+
 ## SkyCrash Pro — slot card visual redesign (2026-12-22)
 - [x] Restyle both bet slots using the supplied compact card pattern: amount stepper, action button, six-column preset row and Auto Bet controls.
 - [x] Preserve existing slot switching, stake bounds, preset selection, queued cancellation, bet placement, cashout, pending/ended states and Auto Bet handlers.
