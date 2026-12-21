@@ -897,3 +897,21 @@ html[data-theme="dark"][data-theme-scope="player"] body .deposit-page .deposit-p
   color:#FFFFFF !important;
   border-color:rgba(255,255,255,.3) !important;
 }
+
+
+/* Deposit selected method — persistent default red gradient.
+   Applies whenever React marks a method selected, not only while touched/focused. */
+html[data-theme-scope="player"] body .deposit-page .deposit-method-card.selected,
+html[data-theme-scope="player"] body .deposit-page .deposit-method-card.selected:hover,
+html[data-theme-scope="player"] body .deposit-page .deposit-method-card.selected:active,
+html[data-theme-scope="player"] body .deposit-page .deposit-method-card.selected:focus,
+html[data-theme-scope="player"] body .deposit-page .deposit-method-card.selected:focus-visible {
+  background:linear-gradient(145deg,#3A0009 0%,#8B001C 52%,#3B001C 100%) !important;
+  background-color:#3A0009 !important;
+  border:1.5px solid #FF2453 !important;
+  color:#FFFFFF !important;
+  outline:0 !important;
+  outline-color:transparent !important;
+  box-shadow:0 0 0 1px rgba(255,36,83,.28),0 0 14px rgba(255,0,45,.2) !important;
+  -webkit-tap-highlight-color:transparent !important;
+}
