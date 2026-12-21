@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import SiteHeader from './SiteHeader';
+import SiteFooter from './SiteFooter';
 import HomeCrashGames from './HomeCrashGames';
 import HomeBanner from './HomeBanner';
 import HomeQuickActions from './HomeQuickActions';
@@ -22,5 +23,6 @@ export default function GlobalAviatorHomePage() {
         <HomeCrashGames />
       </div>
     </main>
+    <SiteFooter />
   );
 }
