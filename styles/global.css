@@ -2589,8 +2589,9 @@ html[data-theme-scope="player"] body .deposit-page .deposit-fullscreen-modal .de
   gap:6px !important;
 }
 html[data-theme-scope="player"] body .deposit-page .deposit-fullscreen-modal .deposit-secure-receiver {
-  min-height:76px !important;
-  padding:10px 11px !important;
+  min-height:53px !important;
+  height:auto !important;
+  padding:7px 11px !important;
   gap:10px !important;
   background:#EEEEEE !important;
   border:1px solid #DDDDDD !important;
