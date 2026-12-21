@@ -43,8 +43,6 @@ export default function SecurityCenterPage() {
   const [lastLogin, setLastLogin] = useState('');
   const [loading, setLoading] = useState(true);
   const [personalOpen, setPersonalOpen] = useState(false);
-  const [walletOpen, setWalletOpen] = useState(false);
-  const [transactionOpen, setTransactionOpen] = useState(false);
   const [passwordOpen, setPasswordOpen] = useState(false);
   const [logoutOpen, setLogoutOpen] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -89,12 +87,12 @@ export default function SecurityCenterPage() {
   }, [router]);
 
   useEffect(() => {
-    const open = personalOpen || walletOpen || transactionOpen || passwordOpen || logoutOpen;
+    const open = personalOpen || passwordOpen || logoutOpen;
     if (!open) return;
     const previous = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => { document.body.style.overflow = previous; };
-  }, [personalOpen, walletOpen, transactionOpen, passwordOpen, logoutOpen]);
+  }, [personalOpen, passwordOpen, logoutOpen]);
 
   async function savePersonalDetails(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -177,9 +175,7 @@ export default function SecurityCenterPage() {
       {error && !personalOpen && !passwordOpen && <p className="security-page-error" role="alert">{error}</p>}
       <section className="security-options">
         <SecurityRow icon="person" title="Personal information" detail={detailsComplete ? 'Your personal information is completed.' : 'Complete personal information.'} status={detailsComplete ? 'done' : 'alert'} onClick={() => { setError(''); setPersonalOpen(true); }} />
-        <SecurityRow icon="wallet" title="Link E-wallet" detail="Link E-wallet for withdrawal." status="alert" onClick={() => setWalletOpen(true)} />
         <SecurityRow icon="lock" title="Change login password" detail="Recommended letter and number combination" status="done" onClick={() => { setError(''); setPasswordOpen(true); }} />
-        <SecurityRow icon="safe" title="Transaction Password" detail="Set a fund password to improve the security of fund operations" status="alert" onClick={() => setTransactionOpen(true)} />
         <SecurityRow icon="logout" title="Logout" detail="" onClick={() => { setError(''); setLogoutOpen(true); }} />
       </section>
       <SiteFooter />
@@ -187,7 +183,6 @@ export default function SecurityCenterPage() {
       {personalOpen && profile && <Modal title="Personal information" onClose={() => setPersonalOpen(false)} wide>
         <div className="security-username">Game ID: <strong>{profile.game_id || '—'}</strong></div>
         <div className="security-profile-metadata">
-          <ReadOnlyField label="Profile ID" value={profile.id}/>
           <ReadOnlyField label="Game ID" value={profile.game_id}/>
           <ReadOnlyField label="Account Created" value={profile.created_at}/>
         </div>
@@ -222,29 +217,6 @@ export default function SecurityCenterPage() {
             <button className="security-submit" type="submit" disabled={saving}>{saving ? 'Saving…' : 'Save'}</button>
           </form>
         )}
-      </Modal>}
-
-      {walletOpen && <Modal title="Link E-wallet" onClose={() => setWalletOpen(false)}>
-        <div className="security-design-panel">
-          <p className="security-design-intro">Choose your withdrawal wallet</p>
-          <div className="security-wallet-methods"><button type="button" className="selected">bKash</button><button type="button">Nagad</button><button type="button">Rocket</button><button type="button">Upay</button></div>
-          <label htmlFor="security-wallet-number">E-wallet Number</label>
-          <input id="security-wallet-number" placeholder="Enter wallet number" disabled/>
-          <p className="security-design-note">Wallet linking is currently a visual preview. No wallet information will be saved.</p>
-          <button type="button" className="security-design-disabled" disabled>Link E-wallet</button>
-        </div>
-      </Modal>}
-
-      {transactionOpen && <Modal title="Transaction Password" onClose={() => setTransactionOpen(false)}>
-        <div className="security-design-panel">
-          <p className="security-design-intro">Create a secure fund transaction password</p>
-          <label htmlFor="security-txn-password">Transaction Password</label>
-          <input id="security-txn-password" type="password" placeholder="Enter transaction password" disabled/>
-          <label htmlFor="security-txn-confirm">Confirm Transaction Password</label>
-          <input id="security-txn-confirm" type="password" placeholder="Confirm transaction password" disabled/>
-          <p className="security-design-note">Transaction password setup is a visual preview only and is not connected to any backend.</p>
-          <button type="button" className="security-design-disabled" disabled>Save Transaction Password</button>
-        </div>
       </Modal>}
 
       {passwordOpen && <Modal title="Change login password" onClose={() => { if (!busy) { setPasswordOpen(false); setPassword(''); setConfirmPassword(''); setError(''); } }}>
