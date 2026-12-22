@@ -6,19 +6,19 @@ type Props = { pageLabel: string; pagePath: string };
 type Mode = 'full-page' | 'section';
 const MAX_HTML = 1_000_000;
 const MAX_CSS = 150_000;
-const BLOCKED_CSS = /@import\\b|url\\s*\\(|expression\\s*\\(|javascript\\s*:|behavior\\s*:|-moz-binding|<\\s*\\/?\\s*(script|iframe|object|embed)\\b|<\\/style/i;
+const BLOCKED_CSS = /@import\b|url\s*\(|expression\s*\(|javascript\s*:|behavior\s*:|-moz-binding|<\s*\/?\s*(script|iframe|object|embed)\b|<\/style/i;
 
 function safeDocument(source: string, css: string, title: string) {
   if (typeof DOMParser === 'undefined') throw new Error('HTML preview is available in a browser only.');
   if (source.length > MAX_HTML) throw new Error('HTML exceeds the 1 MB limit.');
   if (css.length > MAX_CSS || BLOCKED_CSS.test(css)) throw new Error('CSS is too large or contains a blocked resource/executable pattern.');
   const parsed = new DOMParser().parseFromString(source, 'text/html');
-  parsed.querySelectorAll('script,iframe,object,embed,portal,base,meta[http-equiv],link[rel="import"]').forEach(node => node.remove());
+  parsed.querySelectorAll('script,iframe,object,embed,portal,base,meta[http-equiv],link').forEach(node => node.remove());
   parsed.querySelectorAll('*').forEach(element => {
     Array.from(element.attributes).forEach(attribute => {
       const name = attribute.name.toLowerCase();
       const value = attribute.value.trim();
-      if (name.startsWith('on') || ((name === 'href' || name === 'src' || name === 'xlink:href' || name === 'action' || name === 'formaction') && /^\\s*(javascript:|data:text\\/html)/i.test(value))) element.removeAttribute(attribute.name);
+      if (name.startsWith('on') || ((name === 'href' || name === 'src' || name === 'xlink:href' || name === 'action' || name === 'formaction') && /^\s*(javascript:|data:text\/html)/i.test(value))) element.removeAttribute(attribute.name);
       if (name === 'style' && BLOCKED_CSS.test(value)) element.removeAttribute(attribute.name);
     });
     if (element instanceof HTMLFormElement) { element.removeAttribute('action'); element.setAttribute('autocomplete','off'); }
@@ -28,7 +28,7 @@ function safeDocument(source: string, css: string, title: string) {
     if (element instanceof HTMLAnchorElement) { element.removeAttribute('href'); element.setAttribute('tabindex','-1'); }
   });
   parsed.querySelectorAll('style').forEach(style => { if (BLOCKED_CSS.test(style.textContent || '')) style.remove(); });
-  const cssText = css.replace(/<\\/style/gi, '');
+  const cssText = css.replace(/<\/style/gi, '');
   const titleText = title.replace(/[<>&"]/g, '');
   return '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + titleText + ' — isolated preview</title><style>html,body{min-height:100%;margin:0}*{box-sizing:border-box}body{overflow-x:hidden}button,input,select,textarea{opacity:.85}</style><style>' + cssText + '</style></head><body>' + (parsed.body?.innerHTML || '') + '</body></html>';
 }
@@ -51,8 +51,8 @@ export default function DesignReplacementStudio({ pageLabel, pagePath }: Props) 
     if (!file) return;
     const limit = type === 'html' ? MAX_HTML : MAX_CSS;
     if (file.size > limit) { setIssues([type === 'html' ? 'HTML file exceeds 1 MB.' : 'CSS file exceeds 150 KB.']); return; }
-    if (type === 'html' && !/\\.html?$/i.test(file.name) && file.type !== 'text/html') { setIssues(['Choose an .html file.']); return; }
-    if (type === 'css' && !/\\.css$/i.test(file.name) && file.type !== 'text/css') { setIssues(['Choose a .css file.']); return; }
+    if (type === 'html' && !/\.html?$/i.test(file.name) && file.type !== 'text/html') { setIssues(['Choose an .html file.']); return; }
+    if (type === 'css' && !/\.css$/i.test(file.name) && file.type !== 'text/css') { setIssues(['Choose a .css file.']); return; }
     const value = await file.text();
     if (type === 'html') setHtml(value); else setCss(value);
     setIssues([]);
