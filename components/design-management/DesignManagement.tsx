@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import './DesignManagement.css';
+import FILE_REGISTRY from './file-registry.json';
 
 type PlayerPage = { id: string; label: string; path: string };
 type DesignDraft = { pageId: string; css: string; updatedAt: string; version: number };
@@ -15,6 +16,7 @@ const PLAYER_PAGES: PlayerPage[] = [
 ];
 const STORAGE_KEY = 'casino:udms:drafts:v1';
 const MAX_CSS_BYTES = 150_000;
+const REGISTRY = FILE_REGISTRY.entries as Array<{path:string;size:number;extension:string;kind:string;area:string;designAccess:string}>;
 const PREVIEW_PLACEHOLDER = '<!doctype html><html><body style="margin:0;background:#10070b;color:#cbbec2;font:13px Arial;padding:22px">Select a player page, validate CSS, then open its read-only page preview.</body></html>';
 const FORBIDDEN = [
   { pattern: /@import\b/i, message: '@import is not allowed.' },
@@ -81,6 +83,11 @@ export default function DesignManagement() {
   const [errors, setErrors] = useState<string[]>([]);
   const [previewDocument, setPreviewDocument] = useState(PREVIEW_PLACEHOLDER);
   const [previewLoading, setPreviewLoading] = useState(false);
+  const [registryQuery, setRegistryQuery] = useState('');
+  const [registryArea, setRegistryArea] = useState('All areas');
+  const [showArchives, setShowArchives] = useState(false);
+  const registryAreas = useMemo(() => ['All areas', ...Array.from(new Set(REGISTRY.filter(item => showArchives || item.designAccess !== 'archive-readonly').map(item => item.area))).sort()], [showArchives]);
+  const visibleRegistry = useMemo(() => REGISTRY.filter(item => (showArchives || item.designAccess !== 'archive-readonly') && (registryArea === 'All areas' || item.area === registryArea) && (!registryQuery.trim() || item.path.toLowerCase().includes(registryQuery.toLowerCase()))).slice(0, 160), [registryArea, registryQuery, showArchives]);
   const page = PLAYER_PAGES.find(item => item.id === pageId) ?? PLAYER_PAGES[0];
   const validationErrors = useMemo(() => validateCss(css), [css]);
 
@@ -184,6 +191,7 @@ export default function DesignManagement() {
   return <section className="udms">
     <header className="udms-heading"><div><span className="udms-eyebrow">PLAYER WEBSITE · ISOLATED DESIGN WORKSPACE</span><h2>Universal Design Management</h2><p>Preview the actual exported player page as a read-only snapshot, then validate CSS without running page scripts or business APIs.</p></div><span className="udms-local-pill">LOCAL DRAFTS</span></header>
     <div className="udms-safety"><strong>Protected systems are out of scope</strong><span>Login · Session · Wallet · Deposit · Withdrawal · Turnover · Rewards · Bridge · Games · SQL · Edge Functions · Cron</span><small>Preview uses static HTML only. Scripts, forms, links and API calls are disabled. Nothing here publishes a live design or changes existing application functions.</small></div>
+    <section className="udms-panel udms-registry"><div className="udms-panel-title"><span>00</span><div><h3>Complete repository file registry</h3><p>{REGISTRY.length} tracked files indexed · CSS drafts only · source files are read-only in this workspace.</p></div></div><div className="udms-registry-controls"><input aria-label="Search repository files" value={registryQuery} onChange={event => setRegistryQuery(event.target.value)} placeholder="Search file path…"/><select aria-label="Filter file area" value={registryArea} onChange={event => setRegistryArea(event.target.value)}>{registryAreas.map(area => <option key={area}>{area}</option>)}</select><label className="udms-archive-toggle"><input type="checkbox" checked={showArchives} onChange={event => {setShowArchives(event.target.checked);setRegistryArea('All areas');}}/> Include backup archive</label></div><div className="udms-registry-summary"><span>{REGISTRY.filter(item => item.designAccess === 'css-draft-only').length} CSS draft targets</span><span>{REGISTRY.filter(item => item.designAccess === 'inspect-only').length} inspect-only files</span><span>{REGISTRY.filter(item => item.designAccess === 'protected-readonly').length} protected files</span><span>{REGISTRY.filter(item => item.designAccess === 'archive-readonly').length} archived files</span></div><div className="udms-registry-list">{visibleRegistry.map(item => <div className="udms-registry-row" key={item.path}><span className="udms-registry-kind">{item.kind}</span><code>{item.path}</code><span className={item.designAccess === 'css-draft-only' ? 'udms-access css' : 'udms-access'}>{item.designAccess === 'css-draft-only' ? 'CSS draft' : item.designAccess === 'protected-readonly' ? 'Protected' : item.designAccess === 'archive-readonly' ? 'Archive' : 'Read only'}</span></div>)}</div><p className="udms-status">Showing {visibleRegistry.length} of {REGISTRY.filter(item => showArchives || item.designAccess !== 'archive-readonly').length} matching files. CSS changes remain local drafts and do not overwrite repository files.</p></section>
     <div className="udms-grid">
       <section className="udms-panel"><div className="udms-panel-title"><span>01</span><div><h3>Page mapping</h3><p>Choose an allowlisted player route.</p></div></div>
         <label htmlFor="udms-page">Player page</label><select id="udms-page" value={pageId} onChange={event => { setPageId(event.target.value); setErrors([]); setPreviewDocument(PREVIEW_PLACEHOLDER); }} >{PLAYER_PAGES.map(item => <option key={item.id} value={item.id}>{item.label} — {item.path}</option>)}</select>
