@@ -204,6 +204,16 @@
   background: transparent;
 }
 .sky-stage-fx { z-index: 5; }
+.sky-stage.is-running .sky-flight-trail-flow {
+  animation: skyFlightTrailFlow 1.35s linear infinite;
+}
+.sky-stage.is-running .sky-flight-trail-base {
+  opacity: .9;
+}
+@keyframes skyFlightTrailFlow {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -51; }
+}
 .sky-hud, .sky-stage-bottom { z-index: 6; }
 .sky-jet { z-index: 7; }
 .sky-crash-burst { z-index: 8; }
@@ -331,7 +341,7 @@
   opacity: 0.92;
 }
 .sky-jet.in-flight {
-  transform: translate(-28px, -26px) rotate(-14deg);
+  transform: translate(-6px, -26px) rotate(-14deg);
 }
 .sky-stage.is-waiting .sky-jet.parked {
   left: 8% !important;
