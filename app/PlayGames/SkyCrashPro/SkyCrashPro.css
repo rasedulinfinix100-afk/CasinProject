@@ -56,11 +56,12 @@
   justify-content: space-between;
   width: 100%;
   min-height: 48px;
-  padding: 4px 10px;
+  padding: 4px 6px;
   box-sizing: border-box;
-  background: #141827;
-  border: 1px solid #272e45;
-  border-radius: 10px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
 .sky-header-left {
   display: flex;
