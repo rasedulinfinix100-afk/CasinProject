@@ -15,16 +15,16 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
   let raf=0,live=true,last=performance.now(),paint=0;
   const tick=(now:number)=>{
    if(!live)return;
-   const dt=Math.min(0.05,Math.max(0.001,(now-last)/1000));last=now;
+   const dt=Math.max(0,(now-last)/1000);last=now;
    const target=Math.max(1,targetRef.current),current=displayRef.current;
-   // Smoothly catches up to server snapshots; never predicts beyond the server value.
-   const response=5.5+Math.min(45,Math.max(0,target-1))*0.16;
+   // Frame-rate-independent smoothing absorbs server snapshot intervals without stepping.
+   const response=10.5;
    const alpha=1-Math.exp(-response*dt);
    let next=current+(target-current)*alpha;
    if(next>target)next=target;
-   if(target-next<0.004)next=target;
+   if(target-next<0.001)next=target;
    displayRef.current=next;
-   if(now-paint>=16){setDisplayValue(next);paint=now;}
+   setDisplayValue(next);
    raf=requestAnimationFrame(tick);
   };
   raf=requestAnimationFrame(tick);
@@ -32,7 +32,7 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
  },[running,round?.id]);
  // Visual value is a monotonic interpolation toward server snapshots; betting and settlement still use server values.
  const value=running?Math.min(serverValue,Math.max(1,displayValue)):serverValue;
- const progress=Math.max(0,Math.min(1,1-Math.exp(-Math.log(value)*0.42*1.7))); // 70% faster visual flight progression
+ const progress=Math.max(0,Math.min(1,1-Math.exp(-Math.log(value)*0.42*1.7*1.4))); // additional 40% visual flight speed
  const t=progress;
  // One fixed flight curve drives both the visible trail endpoint and the aircraft tail.
  const p0={x:5,y:91},p1={x:18,y:91},p2={x:48,y:76},p3={x:92,y:9};
