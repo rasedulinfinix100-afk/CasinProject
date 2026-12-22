@@ -1,3 +1,13 @@
+## SkyCrash Pro — diagnose and remove flight-animation stutter; 4× speed (2026-12-22)
+- [x] Source diagnosis found repeated React state updates inside every animation frame, forcing the complete Stage/SVG subtree to render continuously.
+- [x] Found a second snap-back path: the parent updates the Stage clock every 200 ms, and the Stage's render-time aircraft position was derived from the latest server snapshot rather than the interpolated animation position. This could overwrite the smooth RAF position on each parent render.
+- [x] Removed per-frame React state updates. The animation loop now updates only the aircraft transform, flight-path SVG nodes and multiplier text through refs.
+- [x] Kept the interpolated display position as the render source during RUNNING, so parent clock/SSE rerenders do not reset the aircraft to the raw server snapshot.
+- [x] Changed aircraft movement to compositor-friendly translate3d transforms and kept the trail/aircraft on the same De Casteljau curve.
+- [x] Increased the flight progression coefficient fourfold from the previous setting (0.42 × 1.7 × 1.4 × 4 = 3.9984); increased trail-flow and high-wave animation speed fourfold.
+- [x] Presentation-only frontend changes. No server multiplier, crash timing/result, fairness, betting, cashout, settlement, Bridge, Reward, Wallet, API, SQL, database, cron or other game logic changed.
+- [ ] Verify GitHub Actions build/deploy and owner-test actual frame smoothness on Android/mobile and desktop. Source-level diagnosis does not replace device performance verification.
+
 ## SkyCrash Pro — smooth continuous flight and additional 40% speed (2026-12-22)
 - [x] Increase the aircraft/trail visual progression by another 40% over the prior 70% increase (combined coefficient: 0.42 × 1.7 × 1.4 = 0.9996).
 - [x] Remove the 16 ms paint gate and frame-delta cap from the animation loop; update through requestAnimationFrame with frame-rate-independent exponential smoothing so incoming server snapshots blend smoothly rather than appearing as repeated jolts.
