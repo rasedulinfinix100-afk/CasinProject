@@ -55,6 +55,8 @@ jobs:
           '
       - name: Run isolated Aviator Studio sandbox lifecycle tests
         run: deno test --no-check ./supabase/functions/_shared/aviator-studio-sandbox.test.ts
+      - name: Regenerate Universal Design Management file registry
+        run: node scripts/generate-udms-registry.mjs
       - name: Install dependencies
         run: npm install
       - name: Build Next.js static export
