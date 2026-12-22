@@ -1,3 +1,10 @@
+## SkyCrash Pro — increase aircraft and Flight Trail visual speed by 70% (2026-12-22)
+- [x] Increase only the visual flight-progress factor from 0.42 to 0.42 × 1.7 (70% faster).
+- [x] Keep the aircraft and trail on the same shared curve and preserve their alignment.
+- [x] Keep server multiplier, crash timing/result, betting, cashout and settlement values unchanged; this is a presentation-only speed adjustment.
+- [x] Change only `SkyCrashStage.tsx`; no Bridge, Reward, Wallet, API, SQL, database or other game functions changed.
+- [ ] Verify GitHub Actions build/deploy and visually confirm the faster movement on the live game.
+
 ## SkyCrash Pro — align aircraft with live Flight Trail (2026-12-22)
 - [x] Replace the progress-dependent moving curve endpoint with one fixed cubic flight path.
 - [x] Draw only the exact curve prefix up to the current progress using De Casteljau subdivision; calculate the aircraft tail position and tangent from that same path.
