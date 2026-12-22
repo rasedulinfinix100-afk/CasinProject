@@ -6,12 +6,10 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
  const running=round?.phase==='RUNNING',crashed=round?.phase==='CRASHED'||round?.phase==='SETTLED';
  const remain=round?.phase==='BETTING_OPEN'?Math.max(0,Math.ceil((Date.parse(round.betting_closes_at)-clock)/1000)):0;
  const serverValue=running?Math.max(1,Number(multiplier)||1):crashed?Math.max(1,Number(round?.crash_multiplier??multiplier??1)):1;
- const displayRef=useRef(1),targetRef=useRef(serverValue);
+ const displayRef=useRef(1);
  const jetRef=useRef<HTMLDivElement|null>(null),hudValueRef=useRef<HTMLElement|null>(null);
  const fillRef=useRef<SVGPathElement|null>(null),trailRef=useRef<SVGPathElement|null>(null),trailBaseRef=useRef<SVGPathElement|null>(null),trailFlowRef=useRef<SVGPathElement|null>(null),highWaveRef=useRef<SVGPathElement|null>(null);
- const sampleRef=useRef({value:serverValue,at:0,roundId:round?.id??null});
- const segmentRef=useRef({from:1,to:1,start:0,duration:100});
- targetRef.current=serverValue;
+
  const p0={x:5,y:91},p1={x:18,y:91},p2={x:48,y:76},p3={x:92,y:9};
  const mix=(a:{x:number;y:number},b:{x:number;y:number},u:number)=>({x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u});
  const buildFlight=(v:number)=>{
@@ -23,37 +21,25 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
   const curve='M '+p0.x+' '+p0.y+' C '+a.x+' '+a.y+' '+d.x+' '+d.y+' '+end.x+' '+end.y;
   return {t,x:end.x,y:end.y,angle,curve,fill:curve+' L '+end.x+' 100 L 5 100 Z'};
  };
- // Treat each server multiplier update as a timed animation sample. The RAF loop
- // blends between samples using the measured arrival interval, like Aviator's
- // elapsed-time interpolation, instead of chasing each snapshot with a lagging spring.
+ // The server emits rounded multiplier snapshots every 350ms. Do not animate
+ // toward those snapshots: derive the visual multiplier continuously from the
+ // authoritative round start timestamp using the same growth curve as the engine.
+ // This is display-only; crash, cashout and settlement remain server-authoritative.
  useEffect(()=>{
-  const now=performance.now();
-  if(!running){
-   displayRef.current=serverValue;
-   sampleRef.current={value:serverValue,at:now,roundId:round?.id??null};
-   segmentRef.current={from:serverValue,to:serverValue,start:now,duration:100};
-   return;
-  }
-  if(sampleRef.current.at===0||sampleRef.current.roundId!==(round?.id??null)||sampleRef.current.value!==serverValue){
-   const newRound=sampleRef.current.roundId!==(round?.id??null);
-   const previousAt=sampleRef.current.at;
-   const interval=previousAt>0?now-previousAt:100;
-   const from=newRound?1:displayRef.current;
-   if(newRound)displayRef.current=1;
-   segmentRef.current={from,to:Math.max(from,serverValue),start:now,duration:Math.max(50,Math.min(1000,interval))};
-   sampleRef.current={value:serverValue,at:now,roundId:round?.id??null};
-  }
+  if(running)return;
+  displayRef.current=serverValue;
  },[running,serverValue,round?.id]);
  useEffect(()=>{
   if(!running)return;
   let raf=0,live=true;
+  const startedAt=performance.now();
+  const serverStartedAt=round?.started_at?Date.parse(round.started_at):NaN;
+  const elapsedAtStart=Number.isFinite(serverStartedAt)?Math.max(0,Date.now()-serverStartedAt):0;
   const tick=(now:number)=>{
    if(!live)return;
-   const segment=segmentRef.current;
-   const progress=Math.max(0,Math.min(1,(now-segment.start)/segment.duration));
-   const eased=progress*progress*(3-2*progress);
-   const next=segment.from+(segment.to-segment.from)*eased;
-   displayRef.current=Math.max(displayRef.current,next);
+   const elapsedMs=elapsedAtStart+Math.max(0,now-startedAt);
+   const flowingValue=Math.exp(0.00006*elapsedMs);
+   displayRef.current=Math.max(1,flowingValue);
    const frame=buildFlight(displayRef.current);
    const d=frame.curve;
    if(jetRef.current){jetRef.current.style.left='0';jetRef.current.style.top='0';jetRef.current.style.transform='translate3d(calc('+frame.x+'% - 6px),calc('+frame.y+'% - 26px),0) rotate('+frame.angle+'deg)';}
@@ -62,12 +48,12 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
    if(trailBaseRef.current)trailBaseRef.current.setAttribute('d',d);
    if(trailFlowRef.current)trailFlowRef.current.setAttribute('d',d);
    if(highWaveRef.current)highWaveRef.current.setAttribute('d',d);
-   if(hudValueRef.current)hudValueRef.current.textContent=displayRef.current.toFixed(2)+'x';
+   if(hudValueRef.current)hudValueRef.current.textContent=flowingValue.toFixed(2)+'x';
    raf=requestAnimationFrame(tick);
   };
   raf=requestAnimationFrame(tick);
   return()=>{live=false;cancelAnimationFrame(raf);};
- },[running,round?.id]);
+ },[running,round?.id,round?.started_at]);
  // Render the static frame from server state; the live RAF loop updates only flight DOM nodes.
  const value=running?displayRef.current:serverValue;
  const {x,y,angle,curve,fill}=buildFlight(value);
