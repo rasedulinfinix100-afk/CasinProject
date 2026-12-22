@@ -1,3 +1,11 @@
+## SkyCrash Pro — align rocket tail and live trail endpoint (2026-12-22)
+- [x] Screenshot diagnosis: the rocket image was transformed as a whole Stage element, so its translated anchor did not stay on the SVG trail endpoint after rotation.
+- [x] Changed to a zero-size flight anchor positioned directly at the Bezier endpoint; rotate only the child rocket image around its tail anchor.
+- [x] The trail endpoint and rocket tail now use the same frame x/y from the same RAF calculation. Round starts at the bottom-right runway coordinate and follows the existing curve.
+- [x] Kept the rocket image asset, exhaust glow, multiplier and server-authoritative game behavior unchanged.
+- [ ] Verify build/deploy and Android visual alignment.
+- Scope: SkyCrashPro Stage/CSS only; no Aviator, backend, Bridge, Reward, Wallet, SQL, database or financial changes.
+
 ## SkyCrash Pro — replace aircraft with supplied animated rocket (2026-12-22)
 - [x] Verified `public/images/skycrash-rocket.png` exists on main (PNG asset; binary fetch confirmed).
 - [x] Replace only the SkyCrashPro Stage's inline aircraft SVG with the supplied rocket image; preserve its original diagonal orientation and appearance.
