@@ -1,5 +1,5 @@
 'use client';
-import {useEffect,useRef} from 'react';
+import {useEffect,useRef,type CSSProperties} from 'react';
 import type {SkyRound} from '../skycrash.types';
 
 export default function SkyCrashStage({round,multiplier,clock,availability,onFairness}:{round:SkyRound|null;multiplier:number;clock:number;availability:string;onFairness:()=>void}){
@@ -8,7 +8,7 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
  const serverValue=running?Math.max(1,Number(multiplier)||1):crashed?Math.max(1,Number(round?.crash_multiplier??multiplier??1)):1;
  const displayRef=useRef(1);
  const jetRef=useRef<HTMLDivElement|null>(null),hudValueRef=useRef<HTMLElement|null>(null);
- const fillRef=useRef<SVGPathElement|null>(null),trailRef=useRef<SVGPathElement|null>(null),trailBaseRef=useRef<SVGPathElement|null>(null),trailFlowRef=useRef<SVGPathElement|null>(null),highWaveRef=useRef<SVGPathElement|null>(null);
+ const fillRef=useRef<SVGPathElement|null>(null),trailBaseRef=useRef<SVGPathElement|null>(null),trailFlowRef=useRef<SVGPathElement|null>(null),highWaveRef=useRef<SVGPathElement|null>(null);
 
  const p0={x:5,y:91},p1={x:18,y:91},p2={x:48,y:76},p3={x:92,y:9};
  const mix=(a:{x:number;y:number},b:{x:number;y:number},u:number)=>({x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u});
@@ -44,7 +44,6 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
    const d=frame.curve;
    if(jetRef.current){jetRef.current.style.left='0';jetRef.current.style.top='0';jetRef.current.style.transform='translate3d(calc('+frame.x+'% - 6px),calc('+frame.y+'% - 26px),0) rotate('+frame.angle+'deg)';}
    if(fillRef.current)fillRef.current.setAttribute('d',frame.fill);
-   if(trailRef.current)trailRef.current.setAttribute('d',d);
    if(trailBaseRef.current)trailBaseRef.current.setAttribute('d',d);
    if(trailFlowRef.current)trailFlowRef.current.setAttribute('d',d);
    if(hudValueRef.current)hudValueRef.current.textContent=flowingValue.toFixed(2)+'x';
@@ -60,7 +59,7 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
  const high=value>=10,altitude=running?Math.min(99999,Math.floor((value-1)*125)):0;
  const speed=running?Math.max(1,Math.round(18*Math.pow(value,1.28))):0;
  const trailColor=crashed?'#DC2626':tier==='low'?'#EF4444':tier==='base'?'#59D2FE':tier==='purple'?'#8B5CF6':'#F59E0B';
- return <section style={{'--sky-trail-color':trailColor} as React.CSSProperties} className={'sky-stage '+(running?'is-running':crashed?'is-crashed':'is-waiting')+(high?' is-high':'')+(running?' tier-'+tier:'')}>
+ return <section style={{'--sky-trail-color':trailColor} as CSSProperties} className={'sky-stage '+(running?'is-running':crashed?'is-crashed':'is-waiting')+(high?' is-high':'')+(running?' tier-'+tier:'')}>
   <svg className="sky-stage-fx" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
    <defs>
     <linearGradient id="sky-flight-glow" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stopColor={trailColor} stopOpacity=".05"/><stop offset="55%" stopColor={trailColor} stopOpacity=".2"/><stop offset="100%" stopColor={trailColor} stopOpacity=".48"/></linearGradient>
