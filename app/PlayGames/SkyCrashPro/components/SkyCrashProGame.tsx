@@ -41,6 +41,16 @@ export default function SkyCrashProGame(){
  if(!signedIn&&!loading)return <main className="sky-login"><div className="sky-login-card"><div className="sky-logo-mark">AX</div><h1>SkyCrashPro</h1><p>Sign in to play with your BDT wallet.</p><Link href="/User/Account/login/">LOGIN TO CONTINUE</Link></div></main>;
  return <main className="sky-app">
   <section className="sky-stage-shell">
+  <div className="crash-sky-scene" aria-hidden="true">
+   <div className="nebula"/>
+   <div className="horizon-glow"/>
+   <div className="stars"/>
+   <div className="cloud-layer cloud-left-1"/>
+   <div className="cloud-layer cloud-left-2"/>
+   <div className="cloud-layer cloud-right-1"/>
+   <div className="cloud-layer cloud-right-2"/>
+   <div className="mountains"/>
+  </div>
    <header className="sky-header"><div className="sky-header-left"><button className="sky-menu-button" onClick={()=>setDrawerOpen(true)} aria-label="Open menu">☰</button><Link href="/" className="sky-brand"><b>AVIATRIX</b></Link></div><div className="sky-balance"><b>৳{balance.toLocaleString('en-BD',{minimumFractionDigits:2,maximumFractionDigits:2})}</b></div></header>
    <div className="sky-round-strip"><SkyCrashRecentRounds items={history} onProof={n=>openProof(n)}/></div>
    <SkyCrashStage round={round} multiplier={multiplier} clock={clock} availability={state?.availability??'loading'} onFairness={()=>openProof()}/>
