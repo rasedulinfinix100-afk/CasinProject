@@ -7,7 +7,7 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
  const remain=round?.phase==='BETTING_OPEN'?Math.max(0,Math.ceil((Date.parse(round.betting_closes_at)-clock)/1000)):0;
  const serverValue=running?Math.max(1,Number(multiplier)||1):crashed?Math.max(1,Number(round?.crash_multiplier??multiplier??1)):1;
  const displayRef=useRef(1);
- const jetRef=useRef<HTMLDivElement|null>(null),hudValueRef=useRef<HTMLElement|null>(null);
+ const jetRef=useRef<HTMLDivElement|null>(null),rocketImageRef=useRef<HTMLImageElement|null>(null),hudValueRef=useRef<HTMLElement|null>(null);
  const fillRef=useRef<SVGPathElement|null>(null),trailBaseRef=useRef<SVGPathElement|null>(null),trailFlowRef=useRef<SVGPathElement|null>(null),highWaveRef=useRef<SVGPathElement|null>(null);
 
  const p0={x:5,y:91},p1={x:18,y:91},p2={x:48,y:76},p3={x:92,y:9};
@@ -42,7 +42,7 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
    displayRef.current=Math.max(1,flowingValue);
    const frame=buildFlight(displayRef.current);
    const d=frame.curve;
-   if(jetRef.current){jetRef.current.style.left='0';jetRef.current.style.top='0';jetRef.current.style.transform='translate3d(calc('+frame.x+'% - 24px),calc('+frame.y+'% - 89px),0) rotate('+ (frame.angle+50) +'deg)';}
+   if(jetRef.current){jetRef.current.style.left=frame.x+'%';jetRef.current.style.top=frame.y+'%';jetRef.current.style.transform='translate3d(0,0,0)';}if(rocketImageRef.current){rocketImageRef.current.style.transform='rotate('+(frame.angle+61.5)+'deg)';}
    if(fillRef.current)fillRef.current.setAttribute('d',frame.fill);
    if(trailBaseRef.current)trailBaseRef.current.setAttribute('d',d);
    if(trailFlowRef.current)trailFlowRef.current.setAttribute('d',d);
@@ -70,7 +70,7 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
    {[1,2,3,4].map(i=><text key={i} x="2" y={92-i*18} fill="#aab5c7" fillOpacity=".55" fontSize="2.5">{i*250}m</text>)}
    {(running||crashed)&&<><path ref={fillRef} d={fill} fill="url(#sky-flight-glow)" opacity={crashed ? 0.22 : 0.9}/><path ref={trailBaseRef} className="sky-flight-trail-base" d={curve} fill="none" stroke={trailColor} strokeOpacity=".95" strokeWidth="0.95" strokeLinecap="round" vectorEffect="non-scaling-stroke"/>{running&&<path ref={trailFlowRef} className="sky-flight-trail-flow" d={curve} fill="none" stroke="#e0f7ff" strokeOpacity=".62" strokeWidth="0.65" strokeLinecap="round" strokeDasharray="10 7" vectorEffect="non-scaling-stroke"/>}</>}
   </svg>
-  {!crashed&&<div ref={jetRef} className={'sky-jet '+(running?'in-flight':'parked')+(high?' high-speed':'')} style={{left:'0',top:'0',transform:running?'translate3d(calc('+x+'% - 24px),calc('+y+'% - 89px),0) rotate('+(angle+50)+'deg)':'translate3d(calc(5% - 24px),calc(91% - 89px),0) rotate(0deg)',transformOrigin:'24px 89px'}}><img src="/images/skycrash-rocket.png" alt="" draggable={false}/></div>}
+  {!crashed&&<div ref={jetRef} className={'sky-jet '+(running?'in-flight':'parked')+(high?' high-speed':'')} style={{left:(running?x:5)+'%',top:(running?y:91)+'%',transform:'translate3d(0,0,0)'}}><img ref={rocketImageRef} src="/images/skycrash-rocket.png" alt="" draggable={false} style={{transform:'rotate('+(angle+61.5)+'deg)'}}/></div>}
   {crashed&&<div className="sky-crash-burst" key={round?.id??'crash'} style={{left:x+"%",top:y+"%"}}><i/><i/><i/><i/><b>✦</b></div>}
   <div className="sky-hud"><div className="sky-hud-sub">{running?(value>=5?'CRUISING...':'ASCENDING...'):crashed?'FLIGHT CRASHED':remain>0?'LAUNCHING...':'READY'}</div>{running||crashed?<strong ref={hudValueRef} className={'sky-hud-x '+(crashed?'crashed':'tier-'+tier)}>{value.toFixed(2)}x</strong>:<strong className="sky-hud-count">{remain>0?remain:availability==='disabled'?'—':'READY'}</strong>}{running&&<small>{high?'HIGH MULTIPLIER · ':'LIVE MULTIPLIER · '}SERVER SYNC</small>}{crashed&&<small>SERVER CRASH RESULT · ROUND COMPLETE</small>}{!running&&!crashed&&<small>{availability==='disabled'?'GAME UNAVAILABLE':'PLANE READY AT RUNWAY'}</small>}</div>
   {crashed&&<div className="sky-crash-flash">CRASHED</div>}
