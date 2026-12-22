@@ -7219,3 +7219,16 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [ ] Confirm GitHub Actions static export build and Pages deployment succeed; verify the Admin route and authenticated authorization in browser.
 - [ ] Owner review of the import/validation/preview/export workflow before any design package is promoted to live player pages.
 - Note: This first implementation prepares and exports reviewed design packages. It does not directly apply CSS to existing player pages or publish changes from the browser; promotion requires a separate reviewed code change on `main` and the existing deployment workflow.
+
+
+## Universal Design Management System — complete repository registry (2026-12-22)
+- [x] Inspect the complete recursive GitHub `main` tree and index all 666 tracked files across app, components, styles, public assets, documentation, Supabase and backup folders.
+- [x] Add a generated UDMS file registry with path, file kind, area/game grouping, size, and explicit access classification.
+- [x] Add searchable file inventory and area filters to UDMS, with optional backup archive visibility.
+- [x] Identify 66 active CSS files as local-draft-only design targets; source files remain inspect-only, Supabase/backend files are protected-readonly, and 179 backup files are archive-readonly.
+- [x] Group game files for Aviator, Aviator Studio, SkyCrash Pro, Limbo and Jackpot so game-specific design files can be located quickly.
+- [x] Preserve the existing isolated CSS validation, local draft, read-only static preview and review-required export workflow. No source file is overwritten by the browser registry.
+- [ ] Verify TypeScript/static build, registry route artifact and GitHub Pages deployment.
+- [ ] Owner verifies the complete registry and game CSS targeting on mobile and desktop.
+- Note: registry records the repository snapshot at its generation commit; it is a static inventory and will need regeneration when files are added, moved or deleted. Browser editing remains local-draft-only; direct live publishing is disabled.
+- Protected application functions, game settlement, Bridge, Wallet, SQL, Supabase Edge Functions and cron jobs remain unchanged.
