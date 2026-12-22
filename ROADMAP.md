@@ -7330,3 +7330,10 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - No game API, game engine, Supabase, SQL, Wallet, Bridge, financial logic, or cron files were changed as part of this restoration.
 - Design Management UI is no longer available at its admin route. Its unused supporting component files are retained but are not part of the active route.
 - Build, deployment, and live-site verification remain pending; do not treat this source restoration as a confirmed deployment.
+
+## SkyCrash Pro — Aviator-style frame-sampled aircraft and trail animation (2026-12-22)
+- [x] Matched the Aviator animation pattern in SkyCrashPro only: a requestAnimationFrame loop updates aircraft transform, SVG trail/fill geometry and multiplier text directly through refs.
+- [x] Replaced exponential target chasing with measured server-snapshot interval interpolation using performance.now() and smoothstep easing, avoiding repeated catch-up lag between stream updates.
+- [x] Kept the aircraft and trail attached to the same cubic Bézier endpoint and tangent; retained translate3d movement and the existing SkyCrash visual speed mapping.
+- [x] Changed only app/PlayGames/SkyCrashPro/components/SkyCrashStage.tsx for this task. Aviator files were not edited. No server engine, multiplier/crash result, betting, cashout, settlement, Bridge, Reward, Wallet, API, SQL, database, cron or other game logic changed.
+- [ ] Verify GitHub Actions build/deploy and owner-test actual smoothness on Android/mobile and desktop.
