@@ -207,8 +207,17 @@
 .sky-stage.is-running .sky-flight-trail-flow {
   animation: skyFlightTrailFlow 0.241s linear infinite;
 }
-.sky-stage.is-running .sky-flight-trail-base {
+ .sky-stage.is-running .sky-flight-trail-base {
   opacity: .9;
+}
+.sky-flight-trail-base {
+  transition: stroke 1.5s ease-in-out, stroke-opacity 1.5s ease-in-out;
+}
+.sky-flight-trail-flow {
+  transition: stroke 1.5s ease-in-out, stroke-opacity 1.5s ease-in-out;
+}
+.sky-stage-fx stop {
+  transition: stop-color 1.5s ease-in-out, stop-opacity 1.5s ease-in-out;
 }
 @keyframes skyFlightTrailFlow {
   from { stroke-dashoffset: 0; }
@@ -422,12 +431,6 @@
   0% { opacity: 0; scale: 0.3; }
   35% { opacity: 1; scale: 1.5; }
   100% { opacity: 0; scale: 0.2; translate: 0 -14px; }
-}
-.sky-high-wave {
-  animation: skyWaveDash 0.1965s linear infinite;
-}
-@keyframes skyWaveDash {
-  to { stroke-dashoffset: -24; }
 }
 
 /* Slot / Bet Deck */
@@ -949,7 +952,6 @@
   .sky-drawer,
   .sky-go-button,
   .slot-card__action-btn,
-  .sky-high-wave,
   .sky-crash-burst,
   .sky-crash-burst i { animation: none; }
   .sky-jet { will-change: auto; }
