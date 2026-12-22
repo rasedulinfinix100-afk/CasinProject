@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "generatedFrom": "GitHub main recursive tree",
-  "baseCommit": "52cccc3d8594cb7ac2c3375502c2b5e903b28a54",
+  "baseCommit": "063d04666605e312fef29172ac427c02a1587110",
   "generatedAt": "2026-12-22",
-  "totalFiles": 666,
+  "totalFiles": 667,
   "entries": [
     {
       "path": ".env.example",
@@ -460,7 +460,7 @@
       "size": 3854,
       "extension": "tsx",
       "kind": "Source",
-      "area": "Game: Components",
+      "area": "Game: Aviator",
       "designAccess": "inspect-only",
       "canEditInBrowser": false
     },
@@ -469,7 +469,7 @@
       "size": 48385,
       "extension": "tsx",
       "kind": "Source",
-      "area": "Game: Components",
+      "area": "Game: Aviator",
       "designAccess": "inspect-only",
       "canEditInBrowser": false
     },
@@ -478,7 +478,7 @@
       "size": 7360,
       "extension": "tsx",
       "kind": "Source",
-      "area": "Game: Components",
+      "area": "Game: Aviator",
       "designAccess": "inspect-only",
       "canEditInBrowser": false
     },
@@ -487,7 +487,7 @@
       "size": 1641,
       "extension": "tsx",
       "kind": "Source",
-      "area": "Game: Components",
+      "area": "Game: Aviator",
       "designAccess": "inspect-only",
       "canEditInBrowser": false
     },
@@ -496,7 +496,7 @@
       "size": 2318,
       "extension": "tsx",
       "kind": "Source",
-      "area": "Game: Components",
+      "area": "Game: Aviator",
       "designAccess": "inspect-only",
       "canEditInBrowser": false
     },
@@ -505,7 +505,7 @@
       "size": 4326,
       "extension": "tsx",
       "kind": "Source",
-      "area": "Game: Components",
+      "area": "Game: Aviator",
       "designAccess": "inspect-only",
       "canEditInBrowser": false
     },
@@ -514,7 +514,7 @@
       "size": 6635,
       "extension": "tsx",
       "kind": "Source",
-      "area": "Game: Components",
+      "area": "Game: Aviator",
       "designAccess": "inspect-only",
       "canEditInBrowser": false
     },
@@ -523,7 +523,7 @@
       "size": 11544,
       "extension": "tsx",
       "kind": "Source",
-      "area": "Game: Components",
+      "area": "Game: Aviator",
       "designAccess": "inspect-only",
       "canEditInBrowser": false
     },
@@ -532,7 +532,7 @@
       "size": 1308,
       "extension": "tsx",
       "kind": "Source",
-      "area": "Game: Components",
+      "area": "Game: Aviator",
       "designAccess": "inspect-only",
       "canEditInBrowser": false
     },
@@ -541,7 +541,7 @@
       "size": 12420,
       "extension": "tsx",
       "kind": "Source",
-      "area": "Game: Components",
+      "area": "Game: Aviator",
       "designAccess": "inspect-only",
       "canEditInBrowser": false
     },
@@ -550,7 +550,7 @@
       "size": 10589,
       "extension": "tsx",
       "kind": "Source",
-      "area": "Game: Components",
+      "area": "Game: Aviator",
       "designAccess": "inspect-only",
       "canEditInBrowser": false
     },
@@ -559,7 +559,7 @@
       "size": 1309,
       "extension": "tsx",
       "kind": "Source",
-      "area": "Game: Components",
+      "area": "Game: Aviator",
       "designAccess": "inspect-only",
       "canEditInBrowser": false
     },
@@ -568,7 +568,7 @@
       "size": 4800,
       "extension": "tsx",
       "kind": "Source",
-      "area": "Game: Components",
+      "area": "Game: Aviator",
       "designAccess": "inspect-only",
       "canEditInBrowser": false
     },
@@ -577,7 +577,7 @@
       "size": 907,
       "extension": "tsx",
       "kind": "Source",
-      "area": "Game: Components",
+      "area": "Game: Aviator",
       "designAccess": "inspect-only",
       "canEditInBrowser": false
     },
@@ -586,7 +586,7 @@
       "size": 2217,
       "extension": "tsx",
       "kind": "Source",
-      "area": "Game: Components",
+      "area": "Game: Aviator",
       "designAccess": "inspect-only",
       "canEditInBrowser": false
     },
@@ -595,7 +595,7 @@
       "size": 422,
       "extension": "ts",
       "kind": "Source",
-      "area": "Game: Components",
+      "area": "Game: Aviator",
       "designAccess": "inspect-only",
       "canEditInBrowser": false
     },
@@ -604,7 +604,7 @@
       "size": 4749,
       "extension": "css",
       "kind": "CSS",
-      "area": "Game: Components",
+      "area": "Game: Aviator",
       "designAccess": "css-draft-only",
       "canEditInBrowser": false
     },
@@ -613,7 +613,7 @@
       "size": 8022,
       "extension": "css",
       "kind": "CSS",
-      "area": "Game: Components",
+      "area": "Game: Aviator",
       "designAccess": "css-draft-only",
       "canEditInBrowser": false
     },
@@ -622,7 +622,7 @@
       "size": 5074,
       "extension": "css",
       "kind": "CSS",
-      "area": "Game: Components",
+      "area": "Game: Aviator",
       "designAccess": "css-draft-only",
       "canEditInBrowser": false
     },
@@ -631,7 +631,7 @@
       "size": 152020,
       "extension": "css",
       "kind": "CSS",
-      "area": "Game: Components",
+      "area": "Game: Aviator",
       "designAccess": "css-draft-only",
       "canEditInBrowser": false
     },
@@ -640,7 +640,7 @@
       "size": 2815,
       "extension": "css",
       "kind": "CSS",
-      "area": "Game: Components",
+      "area": "Game: Aviator",
       "designAccess": "css-draft-only",
       "canEditInBrowser": false
     },
@@ -649,7 +649,7 @@
       "size": 9750,
       "extension": "ts",
       "kind": "Source",
-      "area": "Game: Components",
+      "area": "Game: Aviator",
       "designAccess": "inspect-only",
       "canEditInBrowser": false
     },
@@ -658,7 +658,7 @@
       "size": 439,
       "extension": "tsx",
       "kind": "Source",
-      "area": "Game: page.tsx",
+      "area": "Game: Aviator",
       "designAccess": "inspect-only",
       "canEditInBrowser": false
     },
@@ -667,7 +667,7 @@
       "size": 33881,
       "extension": "tsx",
       "kind": "Source",
-      "area": "Game: Components",
+      "area": "Game: AviatorStudio",
       "designAccess": "inspect-only",
       "canEditInBrowser": false
     },
@@ -676,7 +676,7 @@
       "size": 72084,
       "extension": "css",
       "kind": "CSS",
-      "area": "Game: Components",
+      "area": "Game: AviatorStudio",
       "designAccess": "css-draft-only",
       "canEditInBrowser": false
     },
@@ -685,7 +685,7 @@
       "size": 461,
       "extension": "tsx",
       "kind": "Source",
-      "area": "Game: page.tsx",
+      "area": "Game: AviatorStudio",
       "designAccess": "inspect-only",
       "canEditInBrowser": false
     },
@@ -694,7 +694,7 @@
       "size": 1891,
       "extension": "tsx",
       "kind": "Source",
-      "area": "Game: Jackpota",
+      "area": "Game: Lotteryjackpot",
       "designAccess": "inspect-only",
       "canEditInBrowser": false
     },
@@ -703,7 +703,7 @@
       "size": 21578,
       "extension": "tsx",
       "kind": "Source",
-      "area": "Game: Jackpota",
+      "area": "Game: Lotteryjackpot",
       "designAccess": "inspect-only",
       "canEditInBrowser": false
     },
@@ -712,7 +712,7 @@
       "size": 742,
       "extension": "tsx",
       "kind": "Source",
-      "area": "Game: Jackpota",
+      "area": "Game: Lotteryjackpot",
       "designAccess": "inspect-only",
       "canEditInBrowser": false
     },
@@ -721,7 +721,7 @@
       "size": 679,
       "extension": "tsx",
       "kind": "Source",
-      "area": "Game: Jackpota",
+      "area": "Game: Lotteryjackpot",
       "designAccess": "inspect-only",
       "canEditInBrowser": false
     },
@@ -730,7 +730,7 @@
       "size": 2810,
       "extension": "tsx",
       "kind": "Source",
-      "area": "Game: Jackpota",
+      "area": "Game: Lotteryjackpot",
       "designAccess": "inspect-only",
       "canEditInBrowser": false
     },
@@ -739,7 +739,7 @@
       "size": 2014,
       "extension": "tsx",
       "kind": "Source",
-      "area": "Game: Jackpota",
+      "area": "Game: Lotteryjackpot",
       "designAccess": "inspect-only",
       "canEditInBrowser": false
     },
@@ -748,7 +748,7 @@
       "size": 1969,
       "extension": "tsx",
       "kind": "Source",
-      "area": "Game: Jackpota",
+      "area": "Game: Lotteryjackpot",
       "designAccess": "inspect-only",
       "canEditInBrowser": false
     },
@@ -757,7 +757,7 @@
       "size": 15245,
       "extension": "tsx",
       "kind": "Source",
-      "area": "Game: Jackpota",
+      "area": "Game: Lotteryjackpot",
       "designAccess": "inspect-only",
       "canEditInBrowser": false
     },
@@ -766,7 +766,7 @@
       "size": 41044,
       "extension": "css",
       "kind": "CSS",
-      "area": "Game: Jackpota",
+      "area": "Game: Lotteryjackpot",
       "designAccess": "css-draft-only",
       "canEditInBrowser": false
     },
@@ -775,7 +775,7 @@
       "size": 474,
       "extension": "tsx",
       "kind": "Source",
-      "area": "Game: Jackpota",
+      "area": "Game: Lotteryjackpot",
       "designAccess": "inspect-only",
       "canEditInBrowser": false
     },
@@ -784,7 +784,7 @@
       "size": 27417,
       "extension": "css",
       "kind": "CSS",
-      "area": "Game: SkyCrashPro.css",
+      "area": "Game: SkyCrashPro",
       "designAccess": "css-draft-only",
       "canEditInBrowser": false
     },
@@ -793,7 +793,7 @@
       "size": 3832,
       "extension": "tsx",
       "kind": "Source",
-      "area": "Game: components",
+      "area": "Game: SkyCrashPro",
       "designAccess": "inspect-only",
       "canEditInBrowser": false
     },
@@ -802,7 +802,7 @@
       "size": 1061,
       "extension": "tsx",
       "kind": "Source",
-      "area": "Game: components",
+      "area": "Game: SkyCrashPro",
       "designAccess": "inspect-only",
       "canEditInBrowser": false
     },
@@ -811,7 +811,7 @@
       "size": 1721,
       "extension": "tsx",
       "kind": "Source",
-      "area": "Game: components",
+      "area": "Game: SkyCrashPro",
       "designAccess": "inspect-only",
       "canEditInBrowser": false
     },
@@ -820,7 +820,7 @@
       "size": 12664,
       "extension": "tsx",
       "kind": "Source",
-      "area": "Game: components",
+      "area": "Game: SkyCrashPro",
       "designAccess": "inspect-only",
       "canEditInBrowser": false
     },
@@ -829,7 +829,7 @@
       "size": 549,
       "extension": "tsx",
       "kind": "Source",
-      "area": "Game: components",
+      "area": "Game: SkyCrashPro",
       "designAccess": "inspect-only",
       "canEditInBrowser": false
     },
@@ -838,7 +838,7 @@
       "size": 7534,
       "extension": "tsx",
       "kind": "Source",
-      "area": "Game: components",
+      "area": "Game: SkyCrashPro",
       "designAccess": "inspect-only",
       "canEditInBrowser": false
     },
@@ -847,7 +847,7 @@
       "size": 464,
       "extension": "tsx",
       "kind": "Source",
-      "area": "Game: page.tsx",
+      "area": "Game: SkyCrashPro",
       "designAccess": "inspect-only",
       "canEditInBrowser": false
     },
@@ -856,7 +856,7 @@
       "size": 943,
       "extension": "ts",
       "kind": "Source",
-      "area": "Game: skycrash.types.ts",
+      "area": "Game: SkyCrashPro",
       "designAccess": "inspect-only",
       "canEditInBrowser": false
     },
@@ -865,7 +865,7 @@
       "size": 1952,
       "extension": "ts",
       "kind": "Source",
-      "area": "Game: skycrashApi.ts",
+      "area": "Game: SkyCrashPro",
       "designAccess": "protected-readonly",
       "canEditInBrowser": false
     },
@@ -3373,7 +3373,7 @@
     },
     {
       "path": "components/design-management/DesignManagement.css",
-      "size": 4066,
+      "size": 5436,
       "extension": "css",
       "kind": "CSS",
       "area": "Shared Components",
@@ -3382,9 +3382,18 @@
     },
     {
       "path": "components/design-management/DesignManagement.tsx",
-      "size": 14605,
+      "size": 17595,
       "extension": "tsx",
       "kind": "Source",
+      "area": "Shared Components",
+      "designAccess": "inspect-only",
+      "canEditInBrowser": false
+    },
+    {
+      "path": "components/design-management/file-registry.json",
+      "size": 173871,
+      "extension": "json",
+      "kind": "JSON",
       "area": "Shared Components",
       "designAccess": "inspect-only",
       "canEditInBrowser": false
