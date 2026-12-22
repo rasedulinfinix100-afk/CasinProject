@@ -1,4 +1,13 @@
 ## SkyCrash Pro — React Slot Adapter integration (2026-12-22)
+
+## SkyCrash Pro — align aircraft with live Flight Trail (2026-12-22)
+- [x] Replace the progress-dependent moving curve endpoint with one fixed cubic flight path.
+- [x] Draw only the exact curve prefix up to the current progress using De Casteljau subdivision; calculate the aircraft tail position and tangent from that same path.
+- [x] Anchor the aircraft rotation at its tail so the visible trail terminates at the aircraft rather than extending ahead of it.
+- [x] Keep crash marker placement tied to the same curve endpoint and preserve server-sourced multiplier/crash values.
+- [x] Change only `SkyCrashStage.tsx`; no CSS, API, bet, cashout, settlement, Bridge, Reward, Wallet, SQL, database or financial logic changed.
+- [ ] Verify GitHub Actions build/deploy and visually confirm the live Stage on Android and desktop.
+
 - [x] Add a safe React slot adapter with seven named regions: header, recent-rounds, game-stage, bet-deck, footer, drawer and modal.
 - [x] Integrate the adapter into the existing SkyCrashProGame render tree, mounting the original React components in their named slots so their existing state, callbacks, auth/session and API wiring remain attached.
 - [x] Parse only a restricted set of layout elements/attributes; scripts, event attributes, links, forms and arbitrary imported JavaScript are not executed by the adapter.
