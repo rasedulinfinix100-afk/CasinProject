@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createElement, Fragment, useEffect, useMemo, useState, type ReactNode } from 'react';
 
 export const SKYCRASH_LAYOUT_TEMPLATE = `
 <main class="sky-app">
@@ -32,7 +32,7 @@ function toReact(node: Node, slots: Props['slots'], key: string): ReactNode {
     if (name === 'class') props.className = attr.value;
     else if (name === 'id' || name === 'title' || name === 'role' || name.startsWith('aria-') || name.startsWith('data-')) props[name] = attr.value;
   }
-  return <${tag} {...props}>{Array.from(node.childNodes).map((child, index) => toReact(child, slots, key + '-' + index))}</${tag}>;
+  return createElement(tag, props, ...Array.from(node.childNodes).map((child, index) => toReact(child, slots, key + '-' + index)));
 }
 
 export default function SkyCrashReactSlotAdapter({ slots, template = SKYCRASH_LAYOUT_TEMPLATE }: Props) {
@@ -45,7 +45,7 @@ export default function SkyCrashReactSlotAdapter({ slots, template = SKYCRASH_LA
     if (found.some(count => count !== 1)) return null;
     return Array.from(doc.body.childNodes).map((node, index) => toReact(node, slots, 'layout-' + index));
   }, [mounted, slots, template]);
-  if (rendered) return <>{rendered}</>;
+  if (rendered) return createElement(Fragment, null, ...rendered);
   return <main className="sky-app">
     {REQUIRED.map(name => <div key={name} data-udms-fallback-slot={name}>{slots[name]}</div>)}
     <div className="sky-bottom-safe" />
