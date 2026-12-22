@@ -228,7 +228,8 @@
       "kind": "CSS",
       "area": "SkyCrash Pro",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/app/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/SkyCrashPro-Control/SkyCrashAdmin.css"
     },
     {
       "path": "app/Admin/Rasedul-Rakib-Aiman-Tushar/Panel/SkyCrashPro-Control/components/SkyCrashAdmin.tsx",
@@ -444,7 +445,8 @@
       "kind": "CSS",
       "area": "Game: Limo",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/app/Original/PlayGames/Limo/limbo.css"
     },
     {
       "path": "app/Original/PlayGames/Limo/page.tsx",
@@ -606,7 +608,8 @@
       "kind": "CSS",
       "area": "Game: Aviator",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/app/PlayGames/Aviator/Components/styles/AviatorProvablyFairSettings.css"
     },
     {
       "path": "app/PlayGames/Aviator/Components/styles/FairnessPolicyModal.css",
@@ -615,7 +618,8 @@
       "kind": "CSS",
       "area": "Game: Aviator",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/app/PlayGames/Aviator/Components/styles/FairnessPolicyModal.css"
     },
     {
       "path": "app/PlayGames/Aviator/Components/styles/MyBetHistoryModal.css",
@@ -624,7 +628,8 @@
       "kind": "CSS",
       "area": "Game: Aviator",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/app/PlayGames/Aviator/Components/styles/MyBetHistoryModal.css"
     },
     {
       "path": "app/PlayGames/Aviator/Components/styles/aviator.css",
@@ -633,7 +638,8 @@
       "kind": "CSS",
       "area": "Game: Aviator",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/app/PlayGames/Aviator/Components/styles/aviator.css"
     },
     {
       "path": "app/PlayGames/Aviator/Components/styles/spribe-loading.css",
@@ -642,7 +648,8 @@
       "kind": "CSS",
       "area": "Game: Aviator",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/app/PlayGames/Aviator/Components/styles/spribe-loading.css"
     },
     {
       "path": "app/PlayGames/Aviator/Components/useAviatorAudio.ts",
@@ -678,7 +685,8 @@
       "kind": "CSS",
       "area": "Game: AviatorStudio",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/app/PlayGames/AviatorStudio/Components/aviator-studio.css"
     },
     {
       "path": "app/PlayGames/AviatorStudio/page.tsx",
@@ -768,7 +776,8 @@
       "kind": "CSS",
       "area": "Game: Lotteryjackpot",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/app/PlayGames/Lotteryjackpot/Jackpota/Components/styles/jackpot-a.css"
     },
     {
       "path": "app/PlayGames/Lotteryjackpot/Jackpota/page.tsx",
@@ -786,7 +795,8 @@
       "kind": "CSS",
       "area": "Game: SkyCrashPro",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/app/PlayGames/SkyCrashPro/SkyCrashPro.css"
     },
     {
       "path": "app/PlayGames/SkyCrashPro/components/SkyCrashBetSlot.tsx",
@@ -2712,7 +2722,8 @@
       "kind": "CSS",
       "area": "Shared Components",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/GameModal.css"
     },
     {
       "path": "components/GameModalProvider.tsx",
@@ -2730,7 +2741,8 @@
       "kind": "CSS",
       "area": "Aviator",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/GlobalAviatorHomePage.css"
     },
     {
       "path": "components/GlobalAviatorHomePage.tsx",
@@ -2748,7 +2760,8 @@
       "kind": "CSS",
       "area": "Shared Components",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/HomeBanner.css"
     },
     {
       "path": "components/HomeBanner.tsx",
@@ -2766,7 +2779,8 @@
       "kind": "CSS",
       "area": "Shared Components",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/HomeCrashGames.css"
     },
     {
       "path": "components/HomeCrashGames.tsx",
@@ -2784,7 +2798,8 @@
       "kind": "CSS",
       "area": "Shared Components",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/HomeQuickActions.css"
     },
     {
       "path": "components/HomeQuickActions.tsx",
@@ -2820,7 +2835,8 @@
       "kind": "CSS",
       "area": "Shared Components",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/LevelUpPage.css"
     },
     {
       "path": "components/LevelUpPage.tsx",
@@ -2856,7 +2872,8 @@
       "kind": "CSS",
       "area": "Shared Components",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/PromotionPage.css"
     },
     {
       "path": "components/PromotionPage.tsx",
@@ -2874,7 +2891,8 @@
       "kind": "CSS",
       "area": "Shared Components",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/RewardPage.css"
     },
     {
       "path": "components/RewardPage.tsx",
@@ -2928,7 +2946,8 @@
       "kind": "CSS",
       "area": "Admin",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/admin/AdminDashboard.css"
     },
     {
       "path": "components/admin/AdminDashboard.tsx",
@@ -2946,7 +2965,8 @@
       "kind": "CSS",
       "area": "Admin",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/admin/AdminDepositControl.css"
     },
     {
       "path": "components/admin/AdminDepositControl.tsx",
@@ -2964,7 +2984,8 @@
       "kind": "CSS",
       "area": "Admin",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/admin/AdminDepositManagement.css"
     },
     {
       "path": "components/admin/AdminDepositManagement.tsx",
@@ -2982,7 +3003,8 @@
       "kind": "CSS",
       "area": "Admin",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/admin/AdminMetricCard.css"
     },
     {
       "path": "components/admin/AdminMetricCard.tsx",
@@ -3000,7 +3022,8 @@
       "kind": "CSS",
       "area": "Admin",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/admin/AdminNotificationManagement.css"
     },
     {
       "path": "components/admin/AdminNotificationManagement.tsx",
@@ -3018,7 +3041,8 @@
       "kind": "CSS",
       "area": "Admin",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/admin/AdminShell.css"
     },
     {
       "path": "components/admin/AdminShell.tsx",
@@ -3036,7 +3060,8 @@
       "kind": "CSS",
       "area": "Admin",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/admin/AdminSidebar.css"
     },
     {
       "path": "components/admin/AdminSidebar.tsx",
@@ -3054,7 +3079,8 @@
       "kind": "CSS",
       "area": "Admin",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/admin/AdminUserDashboard.css"
     },
     {
       "path": "components/admin/AdminUserDashboard.tsx",
@@ -3072,7 +3098,8 @@
       "kind": "CSS",
       "area": "Aviator",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/admin/AviatorAdminControl.css"
     },
     {
       "path": "components/admin/AviatorAdminControl.tsx",
@@ -3090,7 +3117,8 @@
       "kind": "CSS",
       "area": "Aviator",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/admin/AviatorMultiplierExposureAdmin.css"
     },
     {
       "path": "components/admin/AviatorMultiplierExposureAdmin.tsx",
@@ -3108,7 +3136,8 @@
       "kind": "CSS",
       "area": "Aviator",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/admin/AviatorStudioAdminControl.css"
     },
     {
       "path": "components/admin/AviatorStudioAdminControl.tsx",
@@ -3126,7 +3155,8 @@
       "kind": "CSS",
       "area": "Aviator",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/admin/AviatorVirtualActivityControlModal.css"
     },
     {
       "path": "components/admin/AviatorVirtualActivityControlModal.tsx",
@@ -3144,7 +3174,8 @@
       "kind": "CSS",
       "area": "Admin",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/admin/CrashGameManagement.css"
     },
     {
       "path": "components/admin/CrashGameManagement.tsx",
@@ -3162,7 +3193,8 @@
       "kind": "CSS",
       "area": "Admin",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/admin/GameAdminManagement.css"
     },
     {
       "path": "components/admin/GameAdminManagement.tsx",
@@ -3180,7 +3212,8 @@
       "kind": "CSS",
       "area": "Admin",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/admin/HomeBannerManagement.css"
     },
     {
       "path": "components/admin/HomeBannerManagement.tsx",
@@ -3198,7 +3231,8 @@
       "kind": "CSS",
       "area": "Jackpot",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/admin/JackpotAAdminControl.css"
     },
     {
       "path": "components/admin/JackpotAAdminControl.tsx",
@@ -3216,7 +3250,8 @@
       "kind": "CSS",
       "area": "Admin",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/admin/RewardManagement.css"
     },
     {
       "path": "components/admin/RewardManagement.tsx",
@@ -3234,7 +3269,8 @@
       "kind": "CSS",
       "area": "Admin",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/admin/SupportManagement.css"
     },
     {
       "path": "components/admin/SupportManagement.tsx",
@@ -3252,7 +3288,8 @@
       "kind": "CSS",
       "area": "Admin",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/admin/WagerBonusManagement.css"
     },
     {
       "path": "components/admin/WagerBonusManagement.tsx",
@@ -3270,7 +3307,8 @@
       "kind": "CSS",
       "area": "Admin",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/admin/WithdrawalCronControl.css"
     },
     {
       "path": "components/admin/WithdrawalCronControl.tsx",
@@ -3288,7 +3326,8 @@
       "kind": "CSS",
       "area": "Admin",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/admin/WithdrawalManagementPage.css"
     },
     {
       "path": "components/admin/WithdrawalManagementPage.tsx",
@@ -3306,7 +3345,8 @@
       "kind": "CSS",
       "area": "Aviator",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/aviator/AviatorMultiplierExposurePage.css"
     },
     {
       "path": "components/aviator/AviatorMultiplierExposurePage.tsx",
@@ -3324,7 +3364,8 @@
       "kind": "CSS",
       "area": "Shared Components",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/bet-history/BetHistoryPage.css"
     },
     {
       "path": "components/bet-history/BetHistoryPage.tsx",
@@ -3342,7 +3383,8 @@
       "kind": "CSS",
       "area": "Shared Components",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/bonus/AdminPromoBonus.css"
     },
     {
       "path": "components/bonus/AdminPromoBonus.tsx",
@@ -3360,7 +3402,8 @@
       "kind": "CSS",
       "area": "Shared Components",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/bonus/BonusClaimPage.css"
     },
     {
       "path": "components/bonus/BonusClaimPage.tsx",
@@ -3378,7 +3421,8 @@
       "kind": "CSS",
       "area": "Shared Components",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/design-management/DesignManagement.css"
     },
     {
       "path": "components/design-management/DesignManagement.tsx",
@@ -3405,7 +3449,8 @@
       "kind": "CSS",
       "area": "Shared Components",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/notification/NotificationPage.css"
     },
     {
       "path": "components/notification/NotificationPage.tsx",
@@ -3423,7 +3468,8 @@
       "kind": "CSS",
       "area": "Player Account",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/profile/AccountShortcuts.css"
     },
     {
       "path": "components/profile/AccountShortcuts.tsx",
@@ -3441,7 +3487,8 @@
       "kind": "CSS",
       "area": "Player Account",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/profile/LevelCard.css"
     },
     {
       "path": "components/profile/LevelCard.tsx",
@@ -3459,7 +3506,8 @@
       "kind": "CSS",
       "area": "Player Account",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/profile/PlayerCard.css"
     },
     {
       "path": "components/profile/PlayerCard.tsx",
@@ -3477,7 +3525,8 @@
       "kind": "CSS",
       "area": "Player Account",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/profile/ProfilePage.css"
     },
     {
       "path": "components/profile/ProfilePage.tsx",
@@ -3495,7 +3544,8 @@
       "kind": "CSS",
       "area": "Player Account",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/profile/ProfileTopBar.css"
     },
     {
       "path": "components/profile/ProfileTopBar.tsx",
@@ -3513,7 +3563,8 @@
       "kind": "CSS",
       "area": "Player Account",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/profile/SecurityCenterPage.css"
     },
     {
       "path": "components/profile/SecurityCenterPage.tsx",
@@ -3531,7 +3582,8 @@
       "kind": "CSS",
       "area": "Player Account",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/profile/SettingsRow.css"
     },
     {
       "path": "components/profile/SettingsRow.tsx",
@@ -3549,7 +3601,8 @@
       "kind": "CSS",
       "area": "Player Account",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/profile/SettingsSection.css"
     },
     {
       "path": "components/profile/SettingsSection.tsx",
@@ -3567,7 +3620,8 @@
       "kind": "CSS",
       "area": "Player Account",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/profile/SubmitDetailsPage.css"
     },
     {
       "path": "components/profile/SubmitDetailsPage.tsx",
@@ -3585,7 +3639,8 @@
       "kind": "CSS",
       "area": "Player Account",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/profile/WalletActions.css"
     },
     {
       "path": "components/profile/WalletActions.tsx",
@@ -3603,7 +3658,8 @@
       "kind": "CSS",
       "area": "Player Account",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/profile/WalletOverview.css"
     },
     {
       "path": "components/profile/WalletOverview.tsx",
@@ -3621,7 +3677,8 @@
       "kind": "CSS",
       "area": "Shared Components",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/referral/AdminReferralControl.css"
     },
     {
       "path": "components/referral/AdminReferralControl.tsx",
@@ -3639,7 +3696,8 @@
       "kind": "CSS",
       "area": "Shared Components",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/referral/ReferralPage.css"
     },
     {
       "path": "components/referral/ReferralPage.tsx",
@@ -3657,7 +3715,8 @@
       "kind": "CSS",
       "area": "Shared Components",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/support/SupportPage.css"
     },
     {
       "path": "components/support/SupportPage.tsx",
@@ -3675,7 +3734,8 @@
       "kind": "CSS",
       "area": "Player Account",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/wallet/DepositMethodCard.css"
     },
     {
       "path": "components/wallet/DepositMethodCard.tsx",
@@ -3693,7 +3753,8 @@
       "kind": "CSS",
       "area": "Player Account",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/wallet/DepositPage.css"
     },
     {
       "path": "components/wallet/DepositPage.tsx",
@@ -3711,7 +3772,8 @@
       "kind": "CSS",
       "area": "Player Account",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/wallet/ProfitLossPage.css"
     },
     {
       "path": "components/wallet/ProfitLossPage.tsx",
@@ -3729,7 +3791,8 @@
       "kind": "CSS",
       "area": "Player Account",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/wallet/TransactionsPage.css"
     },
     {
       "path": "components/wallet/TransactionsPage.tsx",
@@ -3747,7 +3810,8 @@
       "kind": "CSS",
       "area": "Player Account",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/wallet/TurnoverDetailsPage.css"
     },
     {
       "path": "components/wallet/TurnoverDetailsPage.tsx",
@@ -3774,7 +3838,8 @@
       "kind": "CSS",
       "area": "Player Account",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/components/wallet/WithdrawalPage.css"
     },
     {
       "path": "components/wallet/WithdrawalPage.tsx",
@@ -4485,7 +4550,8 @@
       "kind": "CSS",
       "area": "Global Styles",
       "designAccess": "css-draft-only",
-      "canEditInBrowser": false
+      "canEditInBrowser": false,
+      "sourceUrl": "https://raw.githubusercontent.com/rasedulinfinix100-afk/CasinProject/main/styles/global.css"
     },
     {
       "path": "supabase/UNIVERSAL_GAMING_BRIDGE.md",
