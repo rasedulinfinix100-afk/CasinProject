@@ -7267,3 +7267,16 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Selecting a match focuses the CSS editor, selects the matched text and scrolls to its line; search is read-only and does not alter CSS content.
 - [x] Keep this feature isolated to the UDMS frontend; no game files, APIs, SQL, Supabase, Bridge, Edge Functions, cron or financial logic changed.
 - [ ] Verify mobile layout and search behavior in the deployed Design Management page.
+
+
+---
+
+## UDMS focused replacement update — 2026-12-22
+
+- Simplified the Design Management workspace to focus on page selection and the HTML/CSS Design Replacement Studio.
+- Removed the unrelated in-page CSS editor, CSS search controls, repository file registry browser, local CSS draft controls, and static CSS-only editing workflow from the main Design Management screen.
+- Added a SkyCrash Pro full-page template slot-presence gate. Required unique slots: `header`, `recent-rounds`, `game-stage`, `bet-deck`, `footer`, `drawer`, and `modal`.
+- The slot gate validates names and counts only. It does **not** prove React component mounting, event-handler preservation, or live interaction compatibility.
+- Current import preview remains isolated static HTML; imported scripts and interactive controls are disabled. No browser publishing or source overwrite is enabled.
+- Remaining required work before claiming complete automated replacement: implement trusted React slot adapters for each supported page, map existing components and handlers into those slots, render an interactive preview with safe mock data, run compatibility tests, and only then add a reviewed deployment path.
+- SkyCrash Pro runtime, game API, wallet, Bridge, SQL, Supabase, financial logic, and cron functions were not edited in this update.
