@@ -324,3 +324,11 @@ No existing game function, Universal Gaming Bridge, Reward Engine, Project 1 wal
 - [x] Kept existing Stage height, flight SVG, HUD, round data and all game interactions unchanged.
 - [x] Frontend-only update; no API, engine, wallet, Bridge, SQL, financial or reward logic changed.
 - [ ] Verify latest GitHub Pages deployment and owner visual check on mobile.
+
+## Original SkyCrash Stage Image applied (2026-12-22)
+- [x] Replaced generated gradient/stars/cloud overlays with the owner's original WEBP asset at `public/images/games/SkyCrashPro/skycrash-stage-background.webp`.
+- [x] Background is shared continuously behind Header, Results strip and Stage.
+- [x] Uses `background-size: cover` and `background-position: center bottom`: if the portrait image exceeds the shell height, cropping is taken from the top so the lower mountains and horizon remain visible.
+- [x] No image filters, tint overlays or box shadows are applied to the original image layer.
+- [x] Frontend-only CSS/JSX update; game, wallet, bridge, API, database and financial logic unchanged.
+- [ ] Verify deployed mobile rendering.
