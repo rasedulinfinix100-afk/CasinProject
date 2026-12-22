@@ -1,3 +1,10 @@
+## SkyCrash Pro — smooth continuous flight and additional 40% speed (2026-12-22)
+- [x] Increase the aircraft/trail visual progression by another 40% over the prior 70% increase (combined coefficient: 0.42 × 1.7 × 1.4 = 0.9996).
+- [x] Remove the 16 ms paint gate and frame-delta cap from the animation loop; update through requestAnimationFrame with frame-rate-independent exponential smoothing so incoming server snapshots blend smoothly rather than appearing as repeated jolts.
+- [x] Keep aircraft position, trail endpoint and crash marker driven by the same curve/progress; accelerate the trail-flow dash and high-speed wave animations by 40%.
+- [x] Presentation-only changes. Server multiplier, crash timing/result, fairness, betting, cashout, settlement, Bridge, Reward, Wallet, API, SQL, database and other games remain unchanged.
+- [ ] Verify GitHub Actions build/deploy and owner-test smooth movement on the live game, especially on Android/mobile.
+
 ## SkyCrash Pro — increase aircraft and Flight Trail visual speed by 70% (2026-12-22)
 - [x] Increase only the visual flight-progress factor from 0.42 to 0.42 × 1.7 (70% faster).
 - [x] Keep the aircraft and trail on the same shared curve and preserve their alignment.
