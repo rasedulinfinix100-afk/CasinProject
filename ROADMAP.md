@@ -7240,3 +7240,11 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [ ] When approved, isolate it in a dedicated GitHub Actions workflow that only reads the repository tree and updates the registry manifest; do not modify existing application functions, APIs, SQL, Supabase, Edge Functions, cron jobs, wallet or financial logic.
 - [ ] Review workflow permissions and prevent unintended writes or deployment side effects before enabling.
 - Note: the current registry remains a static snapshot until this future task is separately approved and implemented.
+
+
+## UDMS — CSS editor search and match navigation (2026-12-22)
+- [x] Add a dedicated Find in CSS search field above the CSS editor.
+- [x] Show the current match position and total match count; provide Previous and Next navigation with wraparound.
+- [x] Selecting a match focuses the CSS editor, selects the matched text and scrolls to its line; search is read-only and does not alter CSS content.
+- [x] Keep this feature isolated to the UDMS frontend; no game files, APIs, SQL, Supabase, Bridge, Edge Functions, cron or financial logic changed.
+- [ ] Verify mobile layout and search behavior in the deployed Design Management page.
