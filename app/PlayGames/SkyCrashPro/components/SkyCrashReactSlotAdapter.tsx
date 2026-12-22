@@ -26,7 +26,7 @@ function toReact(node: Node, slots: Props['slots'], key: string): ReactNode {
   if (slot && REQUIRED.includes(slot as (typeof REQUIRED)[number])) return slots[slot as keyof typeof slots];
   const tag = node.tagName.toLowerCase();
   if (!ALLOWED_TAGS.has(tag)) return null;
-  const props: Record<string, unknown> = { key };
+  const props: Record<string, any> = { key };
   for (const attr of Array.from(node.attributes)) {
     const name = attr.name.toLowerCase();
     if (name === 'class') props.className = attr.value;
@@ -39,7 +39,7 @@ export default function SkyCrashReactSlotAdapter({ slots, template = SKYCRASH_LA
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   const rendered = useMemo(() => {
-    if (!mounted || typeof DOMParser === 'undefined') return null;
+    if (!mounted || typeof DOMParser === 'undefined' || template.length > 100_000) return null;
     const doc = new DOMParser().parseFromString(template, 'text/html');
     const found = REQUIRED.map(name => doc.querySelectorAll('[data-udms-slot="' + name + '"]').length);
     if (found.some(count => count !== 1)) return null;
