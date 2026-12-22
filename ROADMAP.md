@@ -7288,3 +7288,12 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - Current import preview remains isolated static HTML; imported scripts and interactive controls are disabled. No browser publishing or source overwrite is enabled.
 - Remaining required work before claiming complete automated replacement: implement trusted React slot adapters for each supported page, map existing components and handlers into those slots, render an interactive preview with safe mock data, run compatibility tests, and only then add a reviewed deployment path.
 - SkyCrash Pro runtime, game API, wallet, Bridge, SQL, Supabase, financial logic, and cron functions were not edited in this update.
+
+
+## SkyCrash Pro UI restoration — 2026-12-22
+
+- Restored `app/PlayGames/SkyCrashPro/components/SkyCrashProGame.tsx` byte-for-byte to its pre-React-Slot-Adapter version (`5e23018fbdcb75eb954a99fdaa20a5b7960014d7`).
+- Removed the unused `SkyCrashReactSlotAdapter.tsx` and the Admin Design Management route.
+- No game API, game engine, Supabase, SQL, Wallet, Bridge, financial logic, or cron files were changed as part of this restoration.
+- Design Management UI is no longer available at its admin route. Its unused supporting component files are retained but are not part of the active route.
+- Build, deployment, and live-site verification remain pending; do not treat this source restoration as a confirmed deployment.
