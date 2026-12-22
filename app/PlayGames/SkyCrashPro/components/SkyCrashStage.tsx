@@ -47,16 +47,6 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
  const speed=running?Math.max(1,Math.round(18*Math.pow(value,1.28))):0;
  const trailColor=crashed?'#DC2626':tier==='low'?'#EF4444':tier==='base'?'#59D2FE':tier==='purple'?'#8B5CF6':'#F59E0B';
  return <section className={'sky-stage '+(running?'is-running':crashed?'is-crashed':'is-waiting')+(high?' is-high':'')+(running?' tier-'+tier:'')}>
-  <div className="crash-sky-scene" aria-hidden="true">
-   <div className="nebula"/>
-   <div className="horizon-glow"/>
-   <div className="stars"/>
-   <div className="cloud-layer cloud-left-1"/>
-   <div className="cloud-layer cloud-left-2"/>
-   <div className="cloud-layer cloud-right-1"/>
-   <div className="cloud-layer cloud-right-2"/>
-   <div className="mountains"/>
-  </div>
   <svg className="sky-stage-fx" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
    <defs>
     <linearGradient id="sky-flight-glow" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stopColor={trailColor} stopOpacity=".05"/><stop offset="55%" stopColor={trailColor} stopOpacity=".2"/><stop offset="100%" stopColor={trailColor} stopOpacity=".48"/></linearGradient>
