@@ -32,7 +32,9 @@ export default function UniversalVisualEditor({ css, setCss }: Props) {
     setHistory(items => [...items.slice(-19), css]); setFuture([]);
     const rule = `\n/* UDMS visual editor: ${target} */\n${target} { ${declaration} }\n`;
     const marker = `/* UDMS visual editor: ${target} */`;
-    const start = css.indexOf(marker);\n    let next = css + rule;\n    if (start >= 0) { const end = css.indexOf('}', start); next = css.slice(0, start) + rule.trim() + css.slice(end >= 0 ? end + 1 : css.length); }
+    const start = css.indexOf(marker);
+    let next = css + rule;
+    if (start >= 0) { const end = css.indexOf('}', start); next = css.slice(0, start) + rule.trim() + css.slice(end >= 0 ? end + 1 : css.length); }
     setCss(next);
   };
   const usePreset = (name: string) => {
