@@ -7346,3 +7346,12 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Kept server crash result, cashout acceptance, settlement, bet handling, Bridge, Reward, Wallet, SQL, database, cron and all financial/gameplay logic unchanged. The continuous calculation is presentation-only; server state remains authoritative.
 - [x] Changed only `app/PlayGames/SkyCrashPro/components/SkyCrashStage.tsx` and this roadmap entry. Aviator files were not changed.
 - [ ] Verify GitHub Actions build/deploy and owner-test continuous flow on Android/mobile and desktop.
+
+
+## SkyCrash Pro — accelerating flight and refined trail (2026-12-22)
+- [x] Changed the aircraft/trail path progress mapping so movement accelerates as the live multiplier rises, while keeping the server multiplier and crash result authoritative.
+- [x] Removed the broad blurred trail stroke and its SVG Gaussian glow filter.
+- [x] Reduced the crisp trail stroke to 0.95 and its moving highlight to 0.65.
+- [x] Added 1.5-second smooth transitions for trail stroke and gradient-stop colors so tier changes blend rather than snap.
+- [x] Changed only SkyCrash Pro stage presentation and its stylesheet plus this roadmap entry. Aviator, server engine, bet/cashout/settlement, Bridge, Reward, Wallet, SQL, database and financial logic remain unchanged.
+- [ ] Verify GitHub Actions build/deploy and owner-test acceleration, thin trail, glow removal and color transitions on mobile/desktop.
