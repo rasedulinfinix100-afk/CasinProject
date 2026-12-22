@@ -32,7 +32,7 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
  },[running,round?.id]);
  // Visual value is a monotonic interpolation toward server snapshots; betting and settlement still use server values.
  const value=running?Math.min(serverValue,Math.max(1,displayValue)):serverValue;
- const progress=Math.max(0,Math.min(1,1-Math.exp(-Math.log(value)*0.42)));
+ const progress=Math.max(0,Math.min(1,1-Math.exp(-Math.log(value)*0.42*1.7))); // 70% faster visual flight progression
  const t=progress;
  // One fixed flight curve drives both the visible trail endpoint and the aircraft tail.
  const p0={x:5,y:91},p1={x:18,y:91},p2={x:48,y:76},p3={x:92,y:9};
