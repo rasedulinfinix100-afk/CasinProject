@@ -1,3 +1,11 @@
+## SkyCrash Pro — replace aircraft with supplied animated rocket (2026-12-22)
+- [x] Verified `public/images/skycrash-rocket.png` exists on main (PNG asset; binary fetch confirmed).
+- [x] Replace only the SkyCrashPro Stage's inline aircraft SVG with the supplied rocket image; preserve its original diagonal orientation and appearance.
+- [x] Add a separate pulsing exhaust-glow layer behind the rocket image; keep the image itself unchanged.
+- [x] Keep the existing RAF flight path, multiplier display, trail geometry and server-authoritative crash/bet/settlement behavior unchanged; update only the visual anchor to the rocket's tail.
+- [ ] Verify GitHub Actions build/deploy and visually check rocket alignment/exhaust on Android and desktop.
+- Scope: SkyCrashPro Stage and CSS only; Aviator, Bridge, Reward, Wallet, APIs, SQL, database, cron and financial logic untouched.
+
 ## SkyCrash Pro — diagnose and remove flight-animation stutter; 4× speed (2026-12-22)
 - [x] Source diagnosis found repeated React state updates inside every animation frame, forcing the complete Stage/SVG subtree to render continuously.
 - [x] Found a second snap-back path: the parent updates the Stage clock every 200 ms, and the Stage's render-time aircraft position was derived from the latest server snapshot rather than the interpolated animation position. This could overwrite the smooth RAF position on each parent render.
