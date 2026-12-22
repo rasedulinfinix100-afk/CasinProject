@@ -27,8 +27,12 @@ function safeDocument(source: string, css: string, title: string) {
     }
     if (element instanceof HTMLAnchorElement) { element.removeAttribute('href'); element.setAttribute('tabindex','-1'); }
   });
-  parsed.querySelectorAll('style').forEach(style => { if (BLOCKED_CSS.test(style.textContent || '')) style.remove(); });
-  const cssText = css.replace(/<\/style/gi, '');
+  const embeddedStyles = Array.from(parsed.querySelectorAll('style')).map(style => style.textContent || '').join('\n');
+  if (embeddedStyles.length > MAX_CSS || BLOCKED_CSS.test(embeddedStyles)) {
+    throw new Error('Embedded HTML styles exceed 150 KB or contain a blocked resource/executable pattern.');
+  }
+  parsed.querySelectorAll('style').forEach(style => style.remove());
+  const cssText = (embeddedStyles + '\n' + css).replace(/<\/style/gi, '');
   const titleText = title.replace(/[<>&"]/g, '');
   return '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + titleText + ' — isolated preview</title><style>html,body{min-height:100%;margin:0}*{box-sizing:border-box}body{overflow-x:hidden}button,input,select,textarea{opacity:.85}</style><style>' + cssText + '</style></head><body>' + (parsed.body?.innerHTML || '') + '</body></html>';
 }
