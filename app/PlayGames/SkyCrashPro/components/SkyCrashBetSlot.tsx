@@ -27,6 +27,6 @@ export default function SkyCrashBetSlot({slot,bet,otherBet,stake,min,max,quick,p
    <label className={'slot-card__auto-toggle '+(auto.enabled?'active':'')}><span className="slot-card__radio-dot"/><input type="checkbox" checked={auto.enabled} onChange={e=>onAuto({enabled:e.target.checked})} disabled={!!bet}/> AUTO BET</label>
    {auto.enabled&&<label className="slot-card__auto-mult">AUTO CASH OUT <input type="number" min="1.01" max="1000" step=".01" value={auto.autoCashout} onChange={e=>onAuto({autoCashout:Number(e.target.value)})} disabled={!!bet}/> ×</label>}
   </div>
-  <div className="slot-card__status">{bet?'ROUND #'+bet.round_no+' · '+bet.status.replaceAll('_',' ').toUpperCase():'Central Wallet Bridge protected bet'}</div>
+  {bet&&<div className="slot-card__status">{'ROUND #'+bet.round_no+' · '+bet.status.replaceAll('_',' ').toUpperCase()}</div>}
  </section>;
 }
