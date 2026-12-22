@@ -227,35 +227,40 @@
 .sky-jet {
   position: absolute;
   z-index: 7;
-  width: 78px;
-  height: 108px;
-  transform-origin: 24px 89px;
+  width: 0;
+  height: 0;
   pointer-events: none;
-  will-change: transform;
+  will-change: left, top;
   isolation: isolate;
 }
 .sky-jet::before {
   content: "";
   position: absolute;
-  z-index: -1;
-  left: 5%;
-  top: 72%;
-  width: 62%;
-  height: 38%;
+  z-index: 0;
+  left: -13px;
+  top: -2px;
+  width: 30px;
+  height: 38px;
   border-radius: 50%;
-  background: radial-gradient(ellipse at 48% 48%, rgba(255,255,210,.98) 0%, rgba(255,190,25,.9) 25%, rgba(255,75,15,.62) 52%, rgba(255,30,10,0) 76%);
+  background: radial-gradient(ellipse at 50% 18%, rgba(255,255,220,.98) 0%, rgba(255,190,25,.9) 28%, rgba(255,75,15,.62) 56%, rgba(255,30,10,0) 78%);
   filter: blur(5px);
-  transform-origin: 50% 15%;
+  transform-origin: 50% 0%;
   animation: skyRocketExhaust 150ms ease-in-out infinite alternate;
 }
 .sky-jet img {
+  position: absolute;
+  z-index: 1;
+  left: -18px;
+  top: -97px;
   display: block;
-  width: 100%;
-  height: 100%;
+  width: 78px;
+  height: 108px;
   object-fit: contain;
+  transform-origin: 18px 97px;
   user-select: none;
   -webkit-user-drag: none;
   filter: drop-shadow(0 0 7px rgba(0, 225, 255, .24));
+  will-change: transform;
 }
 .sky-jet.parked::before { animation-duration: 240ms; opacity: .82; }
 @keyframes skyRocketExhaust {
