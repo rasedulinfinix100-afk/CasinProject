@@ -42,7 +42,7 @@ export default function SkyCrashProGame(){
  return <main className="sky-app">
   <section className="sky-stage-shell">
   <div className="crash-sky-scene" aria-hidden="true"/>
-   <header className="sky-header"><div className="sky-header-left"><button className="sky-menu-button" onClick={()=>setDrawerOpen(true)} aria-label="Open menu">☰</button><Link href="/" className="sky-brand"><b>AVIATRIX</b></Link></div><div className="sky-balance"><b>৳{balance.toLocaleString('en-BD',{minimumFractionDigits:2,maximumFractionDigits:2})}</b></div></header>
+   <header className="sky-header"><div className="sky-header-left"><button className="sky-menu-button" onClick={()=>setDrawerOpen(true)} aria-label="Open menu">☰</button><Link href="/" className="sky-brand"><b>SkyCrashPro</b></Link></div><div className="sky-balance"><b>৳{balance.toLocaleString('en-BD',{minimumFractionDigits:2,maximumFractionDigits:2})}</b></div></header>
    <div className="sky-round-strip"><SkyCrashRecentRounds items={history} onProof={n=>openProof(n)}/></div>
    <SkyCrashStage round={round} multiplier={multiplier} clock={clock} availability={state?.availability??'loading'} onFairness={()=>openProof()}/>
   </section>
