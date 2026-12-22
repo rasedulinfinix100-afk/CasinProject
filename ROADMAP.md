@@ -7337,3 +7337,12 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Kept the aircraft and trail attached to the same cubic Bézier endpoint and tangent; retained translate3d movement and the existing SkyCrash visual speed mapping.
 - [x] Changed only app/PlayGames/SkyCrashPro/components/SkyCrashStage.tsx for this task. Aviator files were not edited. No server engine, multiplier/crash result, betting, cashout, settlement, Bridge, Reward, Wallet, API, SQL, database, cron or other game logic changed.
 - [ ] Verify GitHub Actions build/deploy and owner-test actual smoothness on Android/mobile and desktop.
+
+
+## SkyCrash Pro — continuous multiplier display and flight flow (2026-12-22)
+- [x] Confirmed the visible pause source: the engine emits rounded multiplier snapshots on a 350ms stream cadence, while the prior client interpolation reached each snapshot and then held until the next one.
+- [x] Replaced snapshot-to-snapshot interpolation with a requestAnimationFrame display clock anchored to the round's server `started_at` timestamp.
+- [x] The visual multiplier now continuously evaluates the same exponential growth curve used by the SkyCrash engine, without rounding the internal animation value; the HUD text, aircraft and SVG trail update from the same flowing value.
+- [x] Kept server crash result, cashout acceptance, settlement, bet handling, Bridge, Reward, Wallet, SQL, database, cron and all financial/gameplay logic unchanged. The continuous calculation is presentation-only; server state remains authoritative.
+- [x] Changed only `app/PlayGames/SkyCrashPro/components/SkyCrashStage.tsx` and this roadmap entry. Aviator files were not changed.
+- [ ] Verify GitHub Actions build/deploy and owner-test continuous flow on Android/mobile and desktop.
