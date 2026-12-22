@@ -9,7 +9,7 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
  const displayRef=useRef(1),targetRef=useRef(serverValue);
  const jetRef=useRef<HTMLDivElement|null>(null),hudValueRef=useRef<HTMLElement|null>(null);
  const fillRef=useRef<SVGPathElement|null>(null),trailRef=useRef<SVGPathElement|null>(null),trailBaseRef=useRef<SVGPathElement|null>(null),trailFlowRef=useRef<SVGPathElement|null>(null),highWaveRef=useRef<SVGPathElement|null>(null);
- const sampleRef=useRef({value:serverValue,at:0});
+ const sampleRef=useRef({value:serverValue,at:0,roundId:round?.id??null});
  const segmentRef=useRef({from:1,to:1,start:0,duration:100});
  targetRef.current=serverValue;
  const p0={x:5,y:91},p1={x:18,y:91},p2={x:48,y:76},p3={x:92,y:9};
@@ -30,17 +30,18 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
   const now=performance.now();
   if(!running){
    displayRef.current=serverValue;
-   sampleRef.current={value:serverValue,at:now};
+   sampleRef.current={value:serverValue,at:now,roundId:round?.id??null};
    segmentRef.current={from:serverValue,to:serverValue,start:now,duration:100};
    return;
   }
-  if(sampleRef.current.at===0||sampleRef.current.value!==serverValue){
+  if(sampleRef.current.at===0||sampleRef.current.roundId!==(round?.id??null)||sampleRef.current.value!==serverValue){
+   const newRound=sampleRef.current.roundId!==(round?.id??null);
    const previousAt=sampleRef.current.at;
    const interval=previousAt>0?now-previousAt:100;
-   const from=displayRef.current;
-   displayRef.current=from;
+   const from=newRound?1:displayRef.current;
+   if(newRound)displayRef.current=1;
    segmentRef.current={from,to:Math.max(from,serverValue),start:now,duration:Math.max(50,Math.min(1000,interval))};
-   sampleRef.current={value:serverValue,at:now};
+   sampleRef.current={value:serverValue,at:now,roundId:round?.id??null};
   }
  },[running,serverValue,round?.id]);
  useEffect(()=>{
