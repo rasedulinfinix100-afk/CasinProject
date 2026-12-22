@@ -96,6 +96,8 @@ function readDrafts(): Record<string, DesignDraft> {
 export default function DesignManagement() {
   const [pageId, setPageId] = useState(PLAYER_PAGES[0].id);
   const [css, setCss] = useState('');
+  const [cssSearch, setCssSearch] = useState('');
+  const [cssSearchIndex, setCssSearchIndex] = useState(0);
   const [drafts, setDrafts] = useState<Record<string, DesignDraft>>({});
   const [message, setMessage] = useState('Import CSS or start a new player-page design draft.');
   const [errors, setErrors] = useState<string[]>([]);
@@ -110,6 +112,34 @@ export default function DesignManagement() {
   const visibleRegistry = useMemo(() => REGISTRY.filter(item => (showArchives || item.designAccess !== 'archive-readonly') && (registryArea === 'All areas' || item.area === registryArea) && (!registryQuery.trim() || item.path.toLowerCase().includes(registryQuery.toLowerCase()))).slice(0, 160), [registryArea, registryQuery, showArchives]);
   const page = PLAYER_PAGES.find(item => item.id === pageId) ?? PLAYER_PAGES[0];
   const validationErrors = useMemo(() => validateCss(css), [css]);
+  const cssMatches = useMemo(() => {
+    const query = cssSearch.trim().toLowerCase();
+    if (!query) return [];
+    const source = css.toLowerCase();
+    const matches: number[] = [];
+    let from = 0;
+    while (from <= source.length - query.length) {
+      const found = source.indexOf(query, from);
+      if (found < 0) break;
+      matches.push(found);
+      from = found + Math.max(1, query.length);
+    }
+    return matches;
+  }, [css, cssSearch]);
+
+  const goToCssMatch = (direction: -1 | 1) => {
+    if (!cssMatches.length) return;
+    const nextIndex = (cssSearchIndex + direction + cssMatches.length) % cssMatches.length;
+    setCssSearchIndex(nextIndex);
+    const editor = document.getElementById('udms-css') as HTMLTextAreaElement | null;
+    if (editor) {
+      editor.focus();
+      editor.setSelectionRange(cssMatches[nextIndex], cssMatches[nextIndex] + cssSearch.trim().length);
+      const before = css.slice(0, cssMatches[nextIndex]);
+      const line = before.split('\\n').length;
+      editor.scrollTop = Math.max(0, (line - 5) * 17);
+    }
+  };
 
   const onImport = async (file?: File) => {
     if (!file) return;
@@ -220,7 +250,7 @@ export default function DesignManagement() {
         <div className="udms-route">Mapped route <b>{page.path}</b></div>
         <div className="udms-panel-title udms-import-title"><span>02</span><div><h3>CSS file editor</h3><p>{cssTarget === 'custom' ? 'Choose a CSS file from the registry above or import one.' : cssTarget} · local draft only.</p></div></div>
         <label className="udms-file"><input type="file" accept=".css,text/css" onChange={event => void onImport(event.target.files?.[0])}/>Choose CSS file</label>
-        <label htmlFor="udms-css">CSS editor</label><textarea id="udms-css" spellCheck={false} value={css} onChange={event => setCss(event.target.value)} placeholder={'/* Add scoped player-page styles */\n[data-udms-page="home"] .example {\n  color: #fff;\n}'}/>
+        <label htmlFor="udms-css-search">Find in CSS</label><div className="udms-css-search"><input id="udms-css-search" type="search" value={cssSearch} onChange={event => { setCssSearch(event.target.value); setCssSearchIndex(0); }} placeholder="Search CSS, e.g. behavior or expression("/><span className="udms-css-match-count">{cssSearch.trim() ? (cssMatches.length ? `${Math.min(cssSearchIndex + 1, cssMatches.length)} of ${cssMatches.length}` : '0 matches') : 'Enter a word'}</span><button type="button" className="udms-secondary" disabled={!cssMatches.length} onClick={() => goToCssMatch(-1)}>Previous</button><button type="button" className="udms-secondary" disabled={!cssMatches.length} onClick={() => goToCssMatch(1)}>Next</button></div>\n        <label htmlFor="udms-css">CSS editor</label><textarea id="udms-css" spellCheck={false} value={css} onChange={event => setCss(event.target.value)} placeholder={'/* Add scoped player-page styles */\n[data-udms-page="home"] .example {\n  color: #fff;\n}'}/>
         <div className="udms-actions"><button type="button" onClick={validate}>Run advanced validation</button><button type="button" onClick={saveDraft}>Save local draft</button><button type="button" className="udms-secondary" onClick={loadDraft}>Load draft</button></div>
         {errors.length > 0 && <div className="udms-errors" role="alert"><b>Validation issues</b>{errors.map(item => <p key={item}>{item}</p>)}</div>}
         <p className="udms-status" role="status">{message}</p>
