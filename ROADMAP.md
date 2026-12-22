@@ -1,3 +1,11 @@
+## SkyCrash Pro — React Slot Adapter integration (2026-12-22)
+- [x] Add a safe React slot adapter with seven named regions: header, recent-rounds, game-stage, bet-deck, footer, drawer and modal.
+- [x] Integrate the adapter into the existing SkyCrashProGame render tree, mounting the original React components in their named slots so their existing state, callbacks, auth/session and API wiring remain attached.
+- [x] Parse only a restricted set of layout elements/attributes; scripts, event attributes, links, forms and arbitrary imported JavaScript are not executed by the adapter.
+- [x] Keep the adapter presentation-only. Existing SkyCrash bet/cashout/cancel handlers, engine stream, API client, wallet/Bridge and server settlement code were not edited.
+- [ ] Run GitHub Actions build/deploy and verify the live SkyCrash page plus bet-slot, drawer, footer and modal interactions.
+- Note: the integrated adapter currently uses the reviewed built-in layout template. UDMS-uploaded HTML is still preview/package input and is not automatically installed as the live template; adopting a user-imported template requires a reviewed source integration/commit. A successful slot-name check alone is not an interaction test.
+
 ## Universal Design Replacement Studio (2026-12-22)
 - [x] Add Full Page and Section Replacement modes to the Admin-only UDMS workspace.
 - [x] Support HTML file upload and pasted HTML, plus optional CSS file upload and pasted CSS.
