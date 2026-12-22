@@ -7355,3 +7355,10 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Added 1.5-second smooth transitions for trail stroke and gradient-stop colors so tier changes blend rather than snap.
 - [x] Changed only SkyCrash Pro stage presentation and its stylesheet plus this roadmap entry. Aviator, server engine, bet/cashout/settlement, Bridge, Reward, Wallet, SQL, database and financial logic remain unchanged.
 - [ ] Verify GitHub Actions build/deploy and owner-test acceleration, thin trail, glow removal and color transitions on mobile/desktop.
+
+
+## SkyCrash Pro — restore flight trail speed mapping (2026-12-22)
+- [x] Restored the previously tested fast visual path mapping: `1 - exp(-(0.42*1.7*1.4*4) * ln(multiplier))`; removed the mistakenly slow `0.10 * (multiplier - 1)` mapping.
+- [x] Kept the thin trail widths, removed line glow, smooth color transitions, and continuous RAF display clock unchanged.
+- [x] Presentation-only change in SkyCrashPro Stage. Aviator files and all backend, Bridge, Reward, Wallet, betting, settlement, SQL, database, cron and financial logic remain unchanged.
+- [ ] Verify GitHub Actions build/deploy and owner-test restored trail speed on mobile/desktop.
