@@ -69,8 +69,8 @@
   width: 100%;
   overflow: hidden;
   border-radius: 16px;
-  background: linear-gradient(180deg, #060714 0%, #0d0d26 30%, #1c1742 55%, #3c2154 78%, #7a3153 90%, #d6643c 97%, #ff9e42 100%);
-  box-shadow: inset 0 -40px 60px rgba(0, 0, 0, 0.18);
+  background: #060714;
+  box-shadow: none;
 }
 .sky-header-left {
   display: flex;
@@ -181,9 +181,17 @@
 
 /* Owner supplied Night Sky Crash background, fitted inside the existing stage card */
 .sky-stage-shell > .crash-sky-scene {
-  position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden;
-  background: transparent;
-  z-index: 0; pointer-events: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-image: url('/images/games/SkyCrashPro/skycrash-stage-background.webp');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center bottom;
+  z-index: 0;
+  pointer-events: none;
 }
 .sky-stage-shell > .sky-header,
 .sky-stage-shell > .sky-round-strip,
@@ -195,39 +203,6 @@
 .sky-stage-shell > .sky-round-strip {
   background: transparent;
 }
-.crash-sky-scene .nebula {
-  position: absolute; top: -10%; left: 10%; width: 120%; height: 60%;
-  background: radial-gradient(ellipse at center, rgba(86, 67, 170, 0.25) 0%, rgba(48, 36, 102, 0.1) 45%, transparent 70%);
-  transform: rotate(-35deg); filter: blur(25px); z-index: 1;
-}
-.crash-sky-scene .horizon-glow {
-  position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 120%; height: 28vh;
-  background: radial-gradient(ellipse at bottom, rgba(255, 178, 77, 0.75) 0%, rgba(219, 88, 69, 0.4) 35%, rgba(104, 41, 88, 0.15) 65%, transparent 85%); z-index: 1;
-}
-.crash-sky-scene .stars {
-  position: absolute; top: 0; left: 0; width: 100%; height: 75%;
-  background-image:
-    radial-gradient(1.5px 1.5px at 15% 12%, #fff, transparent),
-    radial-gradient(2px 2px at 35% 8%, #ffd89b, transparent),
-    radial-gradient(1px 1px at 55% 18%, #fff, transparent),
-    radial-gradient(1.8px 1.8px at 78% 10%, #ffe6b3, transparent),
-    radial-gradient(1.2px 1.2px at 90% 25%, #fff, transparent),
-    radial-gradient(1px 1px at 22% 32%, #d8c8ff, transparent),
-    radial-gradient(2.2px 2.2px at 48% 28%, #ffcf70, transparent),
-    radial-gradient(1px 1px at 68% 36%, #fff, transparent),
-    radial-gradient(1.5px 1.5px at 10% 45%, #fff, transparent),
-    radial-gradient(1px 1px at 85% 48%, #ffe6b3, transparent),
-    radial-gradient(1.4px 1.4px at 42% 52%, #fff, transparent),
-    radial-gradient(1px 1px at 62% 58%, #d8c8ff, transparent);
-  background-size: 100% 100%; opacity: .9; animation: crashSkyTwinkle 4s ease-in-out infinite alternate; z-index: 2;
-}
-@keyframes crashSkyTwinkle { 0% { opacity: .65; } 100% { opacity: 1; } }
-.crash-sky-scene .cloud-layer { position: absolute; border-radius: 50%; filter: blur(22px); z-index: 3; }
-.crash-sky-scene .cloud-left-1 { width: 240px; height: 110px; bottom: 14%; left: -60px; background: radial-gradient(circle, #6c3b6d 0%, #2d1b42 75%, transparent 100%); opacity: .85; }
-.crash-sky-scene .cloud-left-2 { width: 200px; height: 90px; bottom: 30%; left: -70px; background: radial-gradient(circle, #462a5c 0%, #1d1536 75%, transparent 100%); opacity: .75; }
-.crash-sky-scene .cloud-right-1 { width: 260px; height: 120px; bottom: 16%; right: -70px; background: radial-gradient(circle, #7a3e6b 0%, #2c1a40 75%, transparent 100%); opacity: .85; }
-.crash-sky-scene .cloud-right-2 { width: 220px; height: 95px; bottom: 34%; right: -80px; background: radial-gradient(circle, #4a2d61 0%, #1d1536 75%, transparent 100%); opacity: .7; }
-.crash-sky-scene .mountains { position: absolute; bottom: 0; left: 0; width: 100%; height: 22%; z-index: 4; }
 .sky-stage-fx { z-index: 5; }
 .sky-hud, .sky-stage-bottom { z-index: 6; }
 .sky-jet { z-index: 7; }
