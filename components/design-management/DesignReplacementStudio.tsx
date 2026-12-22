@@ -6,6 +6,7 @@ type Props = { pageLabel: string; pagePath: string };
 type Mode = 'full-page' | 'section';
 const MAX_HTML = 1_000_000;
 const MAX_CSS = 150_000;
+const SKYCRASH_REQUIRED_SLOTS = ['header','recent-rounds','game-stage','bet-deck','footer','drawer','modal'];
 const BLOCKED_CSS = /@import\b|url\s*\(|expression\s*\(|javascript\s*:|behavior\s*:|-moz-binding|<\s*\/?\s*(script|iframe|object|embed)\b|<\/style/i;
 
 function safeDocument(source: string, css: string, title: string) {
@@ -86,6 +87,16 @@ export default function DesignReplacementStudio({ pageLabel, pagePath }: Props) 
       if (html.length > MAX_HTML) throw new Error('HTML exceeds the 1 MB limit.');
       if (css.length > MAX_CSS || BLOCKED_CSS.test(css)) throw new Error('CSS exceeds 150 KB or contains blocked external resources/executable patterns.');
       let source = html;
+      if (mode === 'full-page' && pagePath === '/PlayGames/SkyCrashPro/') {
+        const incoming = new DOMParser().parseFromString(html, 'text/html');
+        const found = SKYCRASH_REQUIRED_SLOTS.map(slot => ({ slot, count: incoming.querySelectorAll('[data-udms-slot="' + slot + '"]').length }));
+        const missing = found.filter(item => item.count === 0).map(item => item.slot);
+        const duplicates = found.filter(item => item.count > 1).map(item => item.slot);
+        if (missing.length || duplicates.length) {
+          const details = [...(missing.length ? ['Missing required slots: ' + missing.join(', ')] : []), ...(duplicates.length ? ['Duplicate slots: ' + duplicates.join(', ')] : [])];
+          throw new Error('SkyCrash compatibility check failed. ' + details.join('. ') + '. Required slot names: ' + SKYCRASH_REQUIRED_SLOTS.join(', ') + '.');
+        }
+      }
       if (mode === 'section') {
         if (!originalHtml) throw new Error('Load the current page snapshot first.');
         if (!selector.trim()) throw new Error('Enter the CSS selector of the section to replace.');
@@ -101,7 +112,7 @@ export default function DesignReplacementStudio({ pageLabel, pagePath }: Props) 
       }
       const result = safeDocument(source, css, pageLabel + ' replacement preview');
       setPreview(result);
-      setStatus((mode === 'full-page' ? 'Full-page' : 'Section') + ' replacement preview ready. Scripts and interactive controls are disabled; original files remain unchanged.');
+      setStatus((mode === 'full-page' ? 'Full-page' : 'Section') + ' isolated visual preview ready. SkyCrash required slot names are checked when applicable. This is not a live React/component integration test; original files remain unchanged.');
     } catch (error) {
       setPreview('');
       setIssues([error instanceof Error ? error.message : String(error)]);
@@ -122,7 +133,9 @@ export default function DesignReplacementStudio({ pageLabel, pagePath }: Props) 
       originalSnapshotCaptured: hasBackup,
       exportedAt: new Date().toISOString(),
       publishStatus: 'manual-review-and-owner-approval-required',
-      safety: 'No scripts executed. No source files or backend functions modified.'
+      safety: 'No scripts executed. No source files or backend functions modified.',
+      requiredSlots: pagePath === '/PlayGames/SkyCrashPro/' && mode === 'full-page' ? SKYCRASH_REQUIRED_SLOTS : [],
+      compatibilityStatus: pagePath === '/PlayGames/SkyCrashPro/' && mode === 'full-page' ? 'required-slot-presence-checked-only-runtime-react-handler-mapping-not-yet-verified' : 'isolated-static-preview-only'
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -148,6 +161,6 @@ export default function DesignReplacementStudio({ pageLabel, pagePath }: Props) 
     {issues.length > 0 && <div className="udms-errors" role="alert"><b>Needs attention</b>{issues.map(issue => <p key={issue}>{issue}</p>)}</div>}
     <p className="udms-status" role="status">{status}</p>
     {preview && <><div className="udms-replacement-preview-title"><b>Isolated replacement preview</b><span>Scripts disabled · forms and links disabled</span></div><iframe className="udms-replacement-frame" title="Isolated design replacement preview" sandbox="" srcDoc={preview}/></>}
-    <div className="udms-note"><b>Compatibility and publishing</b><p>Imported HTML is visual markup only. This preview deliberately does not run JavaScript, forms, links, login, wallet or game APIs. A replacement must be reviewed against the existing page components and event handlers before an approved code change to main. The captured page snapshot is a preview backup, not a complete source-code rollback.</p></div>
+    <div className="udms-note"><b>Compatibility and publishing</b><p>Imported HTML is visual markup only. This preview deliberately does not run JavaScript, forms, links, login, wallet or game APIs. For SkyCrash full-page templates, each required data-udms-slot must appear exactly once: header, recent-rounds, game-stage, bet-deck, footer, drawer, modal. Passing this check confirms slot names only; it does not prove that React components or event handlers are mounted. Runtime component mapping and interaction tests are still required before production integration. The captured page snapshot is a preview backup, not a complete source-code rollback.</p></div>
   </section>;
 }
