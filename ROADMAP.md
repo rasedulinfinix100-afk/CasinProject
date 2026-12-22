@@ -1,3 +1,12 @@
+## Universal Design Replacement Studio (2026-12-22)
+- [x] Add Full Page and Section Replacement modes to the Admin-only UDMS workspace.
+- [x] Support HTML file upload and pasted HTML, plus optional CSS file upload and pasted CSS.
+- [x] Section mode loads the selected player page's static HTML snapshot and requires an explicit CSS selector before replacing that section in the isolated preview.
+- [x] Strip scripts, embedded frames, event handlers and unsafe navigation; disable forms, links and controls in the sandboxed preview.
+- [x] Export a review package containing the proposed markup/styles and replacement mode; no browser publishing or source-file overwrite.
+- [ ] Verify TypeScript/build, GitHub Pages deployment, HTML upload, paste, Full Page preview, Section preview and package export on Android/desktop.
+- Note: the captured original HTML is a preview snapshot, not a complete source-code backup. Imported HTML does not inherit existing JavaScript handlers/API wiring. Production replacement requires code review and explicit approval; protected Auth, Wallet, Deposit, Withdrawal, Turnover, Rewards, Bridge, game engines, SQL, Edge Functions and cron remain untouched.
+
 ## Universal Visual Editor and automatic file registry (2026-12-22)
 - [x] Add a shared mobile-first Visual Editor for player-page and game CSS drafts, with selector targeting, text/background color pickers, width, padding, radius, font size/weight and optional glow.
 - [x] Add Casino Red, Gold Luxury, Blue Neon and Minimal Dark presets, responsive target-width controls, style sample, and local-draft Undo/Redo.
