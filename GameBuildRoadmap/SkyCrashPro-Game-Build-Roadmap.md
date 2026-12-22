@@ -332,3 +332,6 @@ No existing game function, Universal Gaming Bridge, Reward Engine, Project 1 wal
 - [x] No image filters, tint overlays or box shadows are applied to the original image layer.
 - [x] Frontend-only CSS/JSX update; game, wallet, bridge, API, database and financial logic unchanged.
 - [ ] Verify deployed mobile rendering.
+## Header brand label update (2026-12-22)
+- [x] Changed the player header brand text from AVIATRIX to SkyCrashPro.
+- [x] Text-only frontend change; no game logic, API, wallet, Bridge or financial code changed.
