@@ -69,9 +69,10 @@ function validateCss(css: string): string[] {
         const normalized = rule.cssText;
         for (const check of FORBIDDEN) if (check.pattern.test(normalized)) errors.push(check.message);
         const nested = rule as CSSRule & { cssRules?: CSSRuleList; style?: CSSStyleDeclaration };
-        if (nested.style) {
-          for (const property of Array.from({ length: nested.style.length }, (_, index) => nested.style.item(index))) {
-            const value = nested.style.getPropertyValue(property);
+        const declaration = nested.style;
+        if (declaration) {
+          for (const property of Array.from({ length: declaration.length }, (_, index) => declaration.item(index))) {
+            const value = declaration.getPropertyValue(property);
             for (const check of FORBIDDEN) if (check.pattern.test(property + ':' + value)) errors.push(check.message);
           }
         }
