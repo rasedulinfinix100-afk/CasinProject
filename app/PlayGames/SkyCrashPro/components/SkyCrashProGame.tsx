@@ -24,7 +24,7 @@ export default function SkyCrashProGame(){
  useEffect(()=>{if(!signedIn)return;let stopped=false,controller:AbortController|null=null;const connect=async()=>{while(!stopped){controller=new AbortController();try{await skyCrashEngineStream(s=>{if(stopped)return;setRound(s.round??null);setMultiplier(Number(s.live_multiplier??1));},controller.signal);}catch{}if(!stopped)await new Promise(r=>setTimeout(r,450));}};void connect();return()=>{stopped=true;controller?.abort();};},[signedIn]);
  useEffect(()=>{const t=window.setInterval(()=>setClock(Date.now()),200);return()=>window.clearInterval(t);},[]);
  useEffect(()=>{if(feedMode==='my')setFeed(bets);else void loadFeed(feedMode);},[feedMode,bets,loadFeed]);
- const config=state?.config??{},quick=Array.isArray(config.quick_bet_amounts)?config.quick_bet_amounts:[10,50,100,500];
+ const config=state?.config??{},quickBase=Array.isArray(config.quick_bet_amounts)?config.quick_bet_amounts:[10,50,100,500],quick=[...quickBase.slice(0,4),5000,10000];
  const currentBets=useMemo(()=>[1,2].map(slot=>bets.filter(b=>b.slot_no===slot&&openStatuses.includes(b.status)).sort((a,b)=>Date.parse(b.created_at)-Date.parse(a.created_at))[0]??null),[bets]);
  const selectedBet=currentBets[activeSlot-1];
  const placeBet=useCallback(async(slot:1|2)=>{if(busySlot!==null)return;setBusySlot(slot);setError('');const setting=auto[slot-1],r=await skyCrashRequest({action:'bet',slot_no:slot,stake_bdt:stakes[slot-1],client_request_id:crypto.randomUUID(),auto_cashout_multiplier:setting.enabled&&setting.autoCashout>=1.01?setting.autoCashout:null});if(r.error)setError(r.error.message);await refresh();setBusySlot(null);},[auto,busySlot,refresh,stakes]);
