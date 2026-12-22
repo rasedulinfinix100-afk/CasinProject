@@ -13,7 +13,7 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
  const p0={x:5,y:91},p1={x:18,y:91},p2={x:48,y:76},p3={x:92,y:9};
  const mix=(a:{x:number;y:number},b:{x:number;y:number},u:number)=>({x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u});
  const buildFlight=(v:number)=>{
-  const t=Math.max(0,Math.min(0.985,1-Math.exp(-(0.42*1.7*1.4*4)*Math.log(Math.max(1,v))));
+  const t=Math.max(0,Math.min(0.985,1-Math.exp(-(0.42*1.7*1.4*4)*Math.log(Math.max(1,v)))));
   const a=mix(p0,p1,t),b=mix(p1,p2,t),d=mix(a,b,t),end=mix(d,mix(b,mix(p2,p3,t),t),t);
   const dx=3*(1-t)*(1-t)*(p1.x-p0.x)+6*(1-t)*t*(p2.x-p1.x)+3*t*t*(p3.x-p2.x);
   const dy=3*(1-t)*(1-t)*(p1.y-p0.y)+6*(1-t)*t*(p2.y-p1.y)+3*t*t*(p3.y-p2.y);
