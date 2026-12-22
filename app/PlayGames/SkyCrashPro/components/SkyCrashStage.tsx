@@ -9,6 +9,8 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
  const displayRef=useRef(1),targetRef=useRef(serverValue);
  const jetRef=useRef<HTMLDivElement|null>(null),hudValueRef=useRef<HTMLElement|null>(null);
  const fillRef=useRef<SVGPathElement|null>(null),trailRef=useRef<SVGPathElement|null>(null),trailBaseRef=useRef<SVGPathElement|null>(null),trailFlowRef=useRef<SVGPathElement|null>(null),highWaveRef=useRef<SVGPathElement|null>(null);
+ const sampleRef=useRef({value:serverValue,at:0});
+ const segmentRef=useRef({from:1,to:1,start:0,duration:100});
  targetRef.current=serverValue;
  const p0={x:5,y:91},p1={x:18,y:91},p2={x:48,y:76},p3={x:92,y:9};
  const mix=(a:{x:number;y:number},b:{x:number;y:number},u:number)=>({x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u});
@@ -21,17 +23,36 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
   const curve='M '+p0.x+' '+p0.y+' C '+a.x+' '+a.y+' '+d.x+' '+d.y+' '+end.x+' '+end.y;
   return {t,x:end.x,y:end.y,angle,curve,fill:curve+' L '+end.x+' 100 L 5 100 Z'};
  };
+ // Treat each server multiplier update as a timed animation sample. The RAF loop
+ // blends between samples using the measured arrival interval, like Aviator's
+ // elapsed-time interpolation, instead of chasing each snapshot with a lagging spring.
  useEffect(()=>{
-  if(!running){displayRef.current=targetRef.current;return;}
-  displayRef.current=1;
-  let raf=0,live=true,last=performance.now();
+  const now=performance.now();
+  if(!running){
+   displayRef.current=serverValue;
+   sampleRef.current={value:serverValue,at:now};
+   segmentRef.current={from:serverValue,to:serverValue,start:now,duration:100};
+   return;
+  }
+  if(sampleRef.current.at===0||sampleRef.current.value!==serverValue){
+   const previousAt=sampleRef.current.at;
+   const interval=previousAt>0?now-previousAt:100;
+   const from=displayRef.current;
+   displayRef.current=from;
+   segmentRef.current={from,to:Math.max(from,serverValue),start:now,duration:Math.max(50,Math.min(1000,interval))};
+   sampleRef.current={value:serverValue,at:now};
+  }
+ },[running,serverValue,round?.id]);
+ useEffect(()=>{
+  if(!running)return;
+  let raf=0,live=true;
   const tick=(now:number)=>{
    if(!live)return;
-   const dt=Math.max(0,(now-last)/1000);last=now;
-   const target=Math.max(1,targetRef.current),current=displayRef.current;
-   const alpha=1-Math.exp(-10.5*dt);
-   const next=Math.min(target,current+(target-current)*alpha);
-   displayRef.current=target-next<0.001?target:next;
+   const segment=segmentRef.current;
+   const progress=Math.max(0,Math.min(1,(now-segment.start)/segment.duration));
+   const eased=progress*progress*(3-2*progress);
+   const next=segment.from+(segment.to-segment.from)*eased;
+   displayRef.current=Math.max(displayRef.current,next);
    const frame=buildFlight(displayRef.current);
    const d=frame.curve;
    if(jetRef.current){jetRef.current.style.left='0';jetRef.current.style.top='0';jetRef.current.style.transform='translate3d(calc('+frame.x+'% - 6px),calc('+frame.y+'% - 26px),0) rotate('+frame.angle+'deg)';}
