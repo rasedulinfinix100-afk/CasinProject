@@ -317,3 +317,10 @@ No existing game function, Universal Gaming Bridge, Reward Engine, Project 1 wal
 - [x] Existing authenticated player API, Central Wallet Bridge, SSE state, auto bet/cashout, and fairness API preserved; no demo/mock betting or balance code introduced.
 - [x] Frontend-only scope. No database, SQL, Edge Function, Bridge, wallet, financial, reward, cron or admin control changes.
 - [ ] Verify latest Pages deployment and run authenticated visual/interaction checks. No real-money test bet; game remains disabled.
+
+## Night Sky shared-background alignment (2026-12-22)
+- [x] Applied the supplied Night Sky gradient/atmosphere as one shared background layer spanning Header, Results strip and Stage.
+- [x] Header and Results strip remain transparent so the same underlying sky scene is visible continuously.
+- [x] Kept existing Stage height, flight SVG, HUD, round data and all game interactions unchanged.
+- [x] Frontend-only update; no API, engine, wallet, Bridge, SQL, financial or reward logic changed.
+- [ ] Verify latest GitHub Pages deployment and owner visual check on mobile.
