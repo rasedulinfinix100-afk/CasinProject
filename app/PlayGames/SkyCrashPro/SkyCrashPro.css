@@ -224,150 +224,43 @@
   to { stroke-dashoffset: -51; }
 }
 .sky-hud, .sky-stage-bottom { z-index: 6; }
-.sky-jet { z-index: 7; }
-.sky-crash-burst { z-index: 8; }
-.sky-crash-flash { z-index: 9; }
-
-/* Game Stage */
-.sky-stage {
-  height: 300px;
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-.sky-stage.is-crashed {
-  box-shadow: none;
-}
-.sky-stage-fx {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-}
-.sky-telemetry {
-  position: absolute;
-  top: 10px;
-  left: 12px;
-  right: 12px;
-  z-index: 4;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  pointer-events: none;
-}
-.sky-telemetry span,
-.sky-telemetry button {
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.8px;
-  padding: 4px 8px;
-  border-radius: 8px;
-  border: 0;
-  background: rgba(20, 24, 39, 0.85);
-  color: var(--dim);
-}
-.sky-telemetry button {
-  pointer-events: auto;
-  color: var(--cyan);
-  cursor: pointer;
-}
-.sky-speed {
-  color: var(--gold) !important;
-}
-.sky-hud {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
-  text-align: center;
-}
-.sky-hud-sub {
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  color: var(--cyan);
-  text-transform: uppercase;
-  margin-bottom: 4px;
-}
-.sky-hud-x {
-  font-size: 46px;
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -1px;
-  font-variant-numeric: tabular-nums;
-  color: #ffffff;
-  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
-  transition: color 0.2s ease, filter 0.2s ease;
-}
-.sky-hud-x.tier-low { color: #f43f5e; }
-.sky-hud-x.tier-base { color: #38bdf8; }
-.sky-hud-x.tier-purple { color: #d946ef; }
-.sky-hud-x.tier-gold { color: #facc15; }
-.sky-stage.is-high .sky-hud-x { color: #facc15; }
-.sky-hud-x.crashed,
-.sky-stage.is-crashed .sky-hud-x.crashed {
-  color: #ff3d00;
-  -webkit-text-fill-color: #ff3d00;
-  background-image: none;
-  filter: none;
-}
-.sky-stage.is-crashed .sky-hud-sub {
-  color: #ff6b1a;
-}
-.sky-hud-count {
-  font-size: 56px;
-  font-weight: 900;
-  line-height: 1;
-  color: var(--gold);
-}
-.sky-hud small {
-  margin-top: 6px;
-  color: var(--dim);
-  font-size: 9px;
-  letter-spacing: 1.4px;
-  font-weight: 700;
-}
 .sky-jet {
   position: absolute;
-  z-index: 5;
-  width: 104px;
-  height: 52px;
-  transform: translate(-28px, -26px) rotate(-14deg);
-  filter: drop-shadow(0 0 16px rgba(0, 229, 255, 0.55));
+  z-index: 7;
+  width: 78px;
+  height: 108px;
+  transform-origin: 24px 89px;
   pointer-events: none;
-  will-change: left, top, transform;
+  will-change: transform;
+  isolation: isolate;
 }
-.sky-jet.parked {
-  transform: translate(-52px, -26px) rotate(-3deg);
-  opacity: 0.92;
+.sky-jet::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 5%;
+  top: 72%;
+  width: 62%;
+  height: 38%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 48% 48%, rgba(255,255,210,.98) 0%, rgba(255,190,25,.9) 25%, rgba(255,75,15,.62) 52%, rgba(255,30,10,0) 76%);
+  filter: blur(5px);
+  transform-origin: 50% 15%;
+  animation: skyRocketExhaust 150ms ease-in-out infinite alternate;
 }
-.sky-jet.in-flight {
-  transform: translate(-6px, -26px) rotate(-14deg);
+.sky-jet img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 0 7px rgba(0, 225, 255, .24));
 }
-.sky-stage.is-waiting .sky-jet.parked {
-  left: 8% !important;
-  top: 86% !important;
-}
-.sky-jet svg {
-  width: 104px;
-  height: 52px;
-  overflow: visible;
-}
-.sky-propeller {
-  transform-origin: 94px 26px;
-  animation: skyDiscSpin 0.055s linear infinite;
-}
-@keyframes skyDiscSpin {
-  0%, 100% { transform: scaleY(1); }
-  50% { transform: scaleY(0.1); }
+.sky-jet.parked::before { animation-duration: 240ms; opacity: .82; }
+@keyframes skyRocketExhaust {
+  from { transform: scale(.82, .88); opacity: .72; filter: blur(4px) brightness(.92); }
+  to { transform: scale(1.12, 1.18); opacity: 1; filter: blur(6px) brightness(1.22); }
 }
 .sky-stage-bottom {
   position: absolute;
