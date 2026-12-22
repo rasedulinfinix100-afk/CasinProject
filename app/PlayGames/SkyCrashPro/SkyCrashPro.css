@@ -63,6 +63,13 @@
   border-radius: 0;
   box-shadow: none;
 }
+.sky-stage-shell {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+  background: transparent;
+  box-shadow: none;
+}
 .sky-header-left {
   display: flex;
   align-items: center;
@@ -73,7 +80,7 @@
   height: 38px;
   border-radius: 12px;
   border: 0;
-  background: #161a2b;
+  background: transparent;
   color: #d1d5db;
   font-size: 20px;
   display: grid;
@@ -131,7 +138,7 @@
 .sky-balance button {
   border: 0;
   border-radius: 10px;
-  background: #21273d;
+  background: transparent;
   color: #a1a8c2;
   font-size: 16px;
   padding: 6px 8px;
@@ -167,7 +174,7 @@
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   flex-shrink: 0;
-  background: #141827;
+  background: transparent;
   color: #d946ef;
   animation: skyChipIn 0.22s ease-out;
 }
