@@ -7232,3 +7232,11 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [ ] Owner verifies the complete registry and game CSS targeting on mobile and desktop.
 - Note: registry records the repository snapshot at its generation commit; it is a static inventory and will need regeneration when files are added, moved or deleted. Browser editing remains local-draft-only; direct live publishing is disabled.
 - Protected application functions, game settlement, Bridge, Wallet, SQL, Supabase Edge Functions and cron jobs remain unchanged.
+
+
+## UDMS — automatic file registry refresh (deferred; 2026-12-22)
+- [ ] Future task: implement automatic regeneration/update of the UDMS file registry when files are added, moved, renamed or deleted on the `main` branch.
+- [ ] Keep this work deferred; do not implement or enable it until the owner gives separate explicit approval.
+- [ ] When approved, isolate it in a dedicated GitHub Actions workflow that only reads the repository tree and updates the registry manifest; do not modify existing application functions, APIs, SQL, Supabase, Edge Functions, cron jobs, wallet or financial logic.
+- [ ] Review workflow permissions and prevent unintended writes or deployment side effects before enabling.
+- Note: the current registry remains a static snapshot until this future task is separately approved and implemented.
