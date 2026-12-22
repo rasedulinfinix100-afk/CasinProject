@@ -47,7 +47,7 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
   return()=>{live=false;cancelAnimationFrame(raf);};
  },[running,round?.id]);
  // Render the static frame from server state; the live RAF loop updates only flight DOM nodes.
- const value=serverValue;
+ const value=running?displayRef.current:serverValue;
  const {x,y,angle,curve,fill}=buildFlight(value);
  const tier=value<1.2?'low':value<4?'base':value<10?'purple':'gold';
  const high=value>=10,altitude=running?Math.min(99999,Math.floor((value-1)*125)):0;
