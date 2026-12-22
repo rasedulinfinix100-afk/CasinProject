@@ -1,3 +1,13 @@
+## Universal Visual Editor and automatic file registry (2026-12-22)
+- [x] Add a shared mobile-first Visual Editor for player-page and game CSS drafts, with selector targeting, text/background color pickers, width, padding, radius, font size/weight and optional glow.
+- [x] Add Casino Red, Gold Luxury, Blue Neon and Minimal Dark presets, responsive target-width controls, style sample, and local-draft Undo/Redo.
+- [x] Applying a style updates only the CSS draft editor; source files, game logic, API, Bridge, wallet, SQL, Supabase and financial functions remain untouched.
+- [x] Add a build-time registry generator that scans all Git-tracked repository files and refreshes file-registry.json before every GitHub Pages build. Newly committed files are therefore indexed automatically on the next deployment.
+- [x] Classify CSS as draft-only and protected backend/financial/Bridge/game-engine files as read-only; generated registry entries never grant browser publishing permission.
+- [ ] Verify GitHub Actions build and Pages deployment; then owner-test Visual Editor controls on Android and desktop.
+- Note: target-width controls and the style sample are editor-side previews; the selected page's actual static HTML preview remains sandboxed and non-interactive. Automatic registry updates occur during the next deployment build, not immediately on an uncommitted browser-local file.
+- Note: no game engine, bet/cashout, Bridge, Wallet, API, SQL, Edge Function, cron or financial logic was modified.
+
 ## Universal Design Management System (UDMS) — full page preview and advanced CSS validation (2026-12-22)
 - [x] Replace the sample preview with a read-only snapshot of the selected page's actual static-export HTML for Home, Profile, Deposit, Withdrawal, Transactions and Reward.
 - [x] Preview fetches only the static HTML route with credentials omitted; it removes scripts, embedded frames and event handlers, disables controls and links, and loads only same-origin built CSS assets.
