@@ -7417,3 +7417,12 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Kept the thin trail widths, removed line glow, smooth color transitions, and continuous RAF display clock unchanged.
 - [x] Presentation-only change in SkyCrashPro Stage. Aviator files and all backend, Bridge, Reward, Wallet, betting, settlement, SQL, database, cron and financial logic remain unchanged.
 - [ ] Verify GitHub Actions build/deploy and owner-test restored trail speed on mobile/desktop.
+
+
+## SkyCrashPro — mobile idle crash/performance and stale-cache mitigation (2026-12-23)
+- [x] Limited custom-domain CSSOM stylesheet rescans to actual stylesheet insertion/content changes; ordinary React DOM mutations no longer trigger a full stylesheet scan.
+- [x] Reduced the SkyCrashPro display/countdown clock refresh from 200ms to 1000ms; server round timing, multiplier, betting, cashout, settlement and engine contracts remain unchanged.
+- [x] Bumped the service-worker cache namespace from casino-offline-v1 to v2 so activation retires the previous cache and avoids serving stale un-hashed public JavaScript/CSS assets.
+- [x] No Bridge, Reward, Wallet, Auth, Deposit, Withdrawal, game-engine, fairness, SQL, database, cron or financial functions changed; Aviator untouched.
+- [ ] Verify GitHub Actions build and Pages deployment; owner to test SkyCrashPro idle on Android for at least 60 seconds and confirm no client-side exception.
+- Note: these changes reduce identified frontend/cache risks; without a device runtime stack trace, they cannot guarantee the original uncaught exception's exact source.
