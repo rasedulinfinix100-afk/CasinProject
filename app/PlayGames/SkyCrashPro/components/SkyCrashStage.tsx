@@ -10,7 +10,7 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
  const jetRef=useRef<HTMLDivElement|null>(null),rocketImageRef=useRef<HTMLImageElement|null>(null),hudValueRef=useRef<HTMLElement|null>(null);
  const fillRef=useRef<SVGPathElement|null>(null),trailBaseRef=useRef<SVGPathElement|null>(null),trailFlowRef=useRef<SVGPathElement|null>(null),highWaveRef=useRef<SVGPathElement|null>(null);
 
- const p0={x:2,y:97},p1={x:16,y:97},p2={x:48,y:76},p3={x:92,y:9};
+ const p0={x:2,y:91},p1={x:16,y:91},p2={x:48,y:76},p3={x:92,y:9};
  const mix=(a:{x:number;y:number},b:{x:number;y:number},u:number)=>({x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u});
  const buildFlight=(v:number)=>{
   const t=Math.max(0,Math.min(0.985,1-Math.exp(-(0.42*1.7*1.4*4)*Math.log(Math.max(1,v)))));
