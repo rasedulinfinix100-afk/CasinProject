@@ -10,7 +10,7 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
  const jetRef=useRef<HTMLDivElement|null>(null),rocketImageRef=useRef<HTMLImageElement|null>(null),hudValueRef=useRef<HTMLElement|null>(null);
  const fillRef=useRef<SVGPathElement|null>(null),trailBaseRef=useRef<SVGPathElement|null>(null),trailFlowRef=useRef<SVGPathElement|null>(null),highWaveRef=useRef<SVGPathElement|null>(null);
 
- const p0={x:9,y:88},p1={x:22,y:88},p2={x:48,y:76},p3={x:92,y:9};
+ const p0={x:9,y:88},p1={x:22,y:80},p2={x:48,y:76},p3={x:92,y:9};
  const mix=(a:{x:number;y:number},b:{x:number;y:number},u:number)=>({x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u});
  const buildFlight=(v:number)=>{
   const t=Math.max(0,Math.min(0.985,1-Math.exp(-(0.42*1.7*1.4*4)*Math.log(Math.max(1,v)))));
@@ -59,7 +59,7 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
  // Render the static frame from server state; the live RAF loop updates only flight DOM nodes.
  const value=running?displayRef.current:serverValue;
  const {x,y,angle,curve,fill}=buildFlight(value);
- const launchLead='M 0.8 99.2 C 3.2 95.8 5.8 90.2 '+p0.x+' '+p0.y;
+ const leadControl2={x:p0.x-(p1.x-p0.x)*0.25,y:p0.y-(p1.y-p0.y)*0.25};\n const launchLead='M 0.8 99.2 C 3.2 95.8 '+leadControl2.x+' '+leadControl2.y+' '+p0.x+' '+p0.y;
  const trailPath=launchLead+' '+curve.slice(curve.indexOf('C'));
  const tier=value<1.2?'low':value<4?'base':value<10?'purple':'gold';
  const high=value>=10,altitude=running?Math.min(99999,Math.floor((value-1)*125)):0;
