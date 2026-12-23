@@ -7432,5 +7432,7 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] Add a React error boundary around the SkyCrashPro game so render failures are reported and the diagnostic panel remains available.
 - [x] Report is held in device memory only and copied manually by the user; no telemetry endpoint, Supabase writes, database/SQL/log queries, or automatic upload.
 - [x] Existing SkyCrashPro gameplay handlers, APIs, engine, Stage animation, bet/cashout, Bridge, Reward, Wallet, settlement and financial logic are not changed; Aviator untouched.
-- [ ] Deploy and run idle test for at least 60 seconds; user copies and shares the Diagnostic Report so the exact exception and stack can be identified.
-- [ ] After the root cause is fixed and verified, remove the temporary diagnostic component and its page wrapper.
+- [x] Deploy the temporary diagnostic and collect Android idle-session reports; multiple long sessions reported no runtime, React render or unhandled-promise errors.
+- [x] Root-cause correction: keep one persistent HUD `<strong>` node and prevent React from reconciling text children that the RAF loop updates directly; preserve the HUD DOM node across all game phases.
+- [x] Remove the temporary diagnostic component and its player-page wrapper after the clean extended mobile tests.
+- [x] Keep all permanent frontend mitigations and the HUD DOM fix; no game API, engine, Bridge, Reward, Wallet, SQL, database, cron, financial logic or Aviator changes.
