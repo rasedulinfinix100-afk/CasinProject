@@ -1,3 +1,11 @@
+## SkyCrash Pro — reduce rocket 50% and align parked anchor to runway (2026-12-23)
+- [x] Reduced rendered rocket image from 78×108px to 39×54px (50% each dimension) and scaled its image transform-origin/offset proportionally to (17px,52px).
+- [x] Scaled exhaust glow dimensions and blur proportionally.
+- [x] Fixed parked rocket Y position from 97% to 91%, matching the Bezier path's exact bottom-left origin (2%,91%); removes the visible idle-to-flight jump.
+- [x] Kept flight path, RAF/time/multiplier logic, trail drawing and backend contracts unchanged.
+- [ ] Verify build/deploy; test during RUNNING round to confirm trail endpoint visually meets rocket exhaust.
+- Scope: SkyCrashPro Stage and CSS only; no Aviator, backend, Bridge, Reward, Wallet, SQL, DB, cron or financial logic changes.
+
 ## SkyCrash Pro — final visible runway and exhaust-tail alignment correction (2026-12-23)
 - [x] Screenshot diagnosis: trail origin at y=97% was partly hidden in the bottom foreground/terrain area; raised the left-bottom runway origin to y=91% while keeping x=2%.
 - [x] Rocket image tail anchor was set too high within the transparent image canvas (34px,84px); moved image offset and transform-origin together to (34px,104px) so the visible exhaust tip aligns with the live trail endpoint.
