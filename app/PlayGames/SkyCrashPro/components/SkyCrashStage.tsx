@@ -10,7 +10,7 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
  const jetRef=useRef<HTMLDivElement|null>(null),rocketImageRef=useRef<HTMLImageElement|null>(null),hudValueRef=useRef<HTMLElement|null>(null);
  const fillRef=useRef<SVGPathElement|null>(null),trailBaseRef=useRef<SVGPathElement|null>(null),trailFlowRef=useRef<SVGPathElement|null>(null),highWaveRef=useRef<SVGPathElement|null>(null);
 
- const p0={x:5,y:91},p1={x:18,y:91},p2={x:48,y:76},p3={x:92,y:9};
+ const p0={x:95,y:91},p1={x:82,y:91},p2={x:52,y:76},p3={x:8,y:9};
  const mix=(a:{x:number;y:number},b:{x:number;y:number},u:number)=>({x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u});
  const buildFlight=(v:number)=>{
   const t=Math.max(0,Math.min(0.985,1-Math.exp(-(0.42*1.7*1.4*4)*Math.log(Math.max(1,v)))));
@@ -19,7 +19,7 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
   const dy=3*(1-t)*(1-t)*(p1.y-p0.y)+6*(1-t)*t*(p2.y-p1.y)+3*t*t*(p3.y-p2.y);
   const angle=Math.atan2(dy,dx)*180/Math.PI;
   const curve='M '+p0.x+' '+p0.y+' C '+a.x+' '+a.y+' '+d.x+' '+d.y+' '+end.x+' '+end.y;
-  return {t,x:end.x,y:end.y,angle,curve,fill:curve+' L '+end.x+' 100 L 5 100 Z'};
+  return {t,x:end.x,y:end.y,angle,curve,fill:curve+' L '+end.x+' 100 L 95 100 Z'};
  };
  // The server emits rounded multiplier snapshots every 350ms. Do not animate
  // toward those snapshots: derive the visual multiplier continuously from the
@@ -70,7 +70,7 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
    {[1,2,3,4].map(i=><text key={i} x="2" y={92-i*18} fill="#aab5c7" fillOpacity=".55" fontSize="2.5">{i*250}m</text>)}
    {(running||crashed)&&<><path ref={fillRef} d={fill} fill="url(#sky-flight-glow)" opacity={crashed ? 0.22 : 0.9}/><path ref={trailBaseRef} className="sky-flight-trail-base" d={curve} fill="none" stroke={trailColor} strokeOpacity=".95" strokeWidth="0.95" strokeLinecap="round" vectorEffect="non-scaling-stroke"/>{running&&<path ref={trailFlowRef} className="sky-flight-trail-flow" d={curve} fill="none" stroke="#e0f7ff" strokeOpacity=".62" strokeWidth="0.65" strokeLinecap="round" strokeDasharray="10 7" vectorEffect="non-scaling-stroke"/>}</>}
   </svg>
-  {!crashed&&<div ref={jetRef} className={'sky-jet '+(running?'in-flight':'parked')+(high?' high-speed':'')} style={{left:(running?x:5)+'%',top:(running?y:91)+'%',transform:'translate3d(0,0,0)'}}><img ref={rocketImageRef} src="/images/skycrash-rocket.png" alt="" draggable={false} style={{transform:'rotate('+(angle+61.5)+'deg)'}}/></div>}
+  {!crashed&&<div ref={jetRef} className={'sky-jet '+(running?'in-flight':'parked')+(high?' high-speed':'')} style={{left:(running?x:95)+'%',top:(running?y:91)+'%',transform:'translate3d(0,0,0)'}}><img ref={rocketImageRef} src="/images/skycrash-rocket.png" alt="" draggable={false} style={{transform:'rotate('+(angle+61.5)+'deg)'}}/></div>}
   {crashed&&<div className="sky-crash-burst" key={round?.id??'crash'} style={{left:x+"%",top:y+"%"}}><i/><i/><i/><i/><b>✦</b></div>}
   <div className="sky-hud"><div className="sky-hud-sub">{running?(value>=5?'CRUISING...':'ASCENDING...'):crashed?'FLIGHT CRASHED':remain>0?'LAUNCHING...':'READY'}</div>{running||crashed?<strong ref={hudValueRef} className={'sky-hud-x '+(crashed?'crashed':'tier-'+tier)}>{value.toFixed(2)}x</strong>:<strong className="sky-hud-count">{remain>0?remain:availability==='disabled'?'—':'READY'}</strong>}{running&&<small>{high?'HIGH MULTIPLIER · ':'LIVE MULTIPLIER · '}SERVER SYNC</small>}{crashed&&<small>SERVER CRASH RESULT · ROUND COMPLETE</small>}{!running&&!crashed&&<small>{availability==='disabled'?'GAME UNAVAILABLE':'PLANE READY AT RUNWAY'}</small>}</div>
   {crashed&&<div className="sky-crash-flash">CRASHED</div>}
