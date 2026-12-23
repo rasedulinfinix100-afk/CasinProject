@@ -63,7 +63,7 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
  const launchAngle=Math.atan2(-initialDy,initialDx)*180/Math.PI;
  const leadHandleLength=4;
  const leadControl2={x:p0.x-Math.cos(launchAngle*Math.PI/180)*leadHandleLength,y:p0.y+Math.sin(launchAngle*Math.PI/180)*leadHandleLength};
- const launchLead='M 0.8 96 C 3.2 102 '+leadControl2.x+' '+leadControl2.y+' '+p0.x+' '+p0.y;
+ const launchLead='M 0.8 96 C 3.2 94 '+leadControl2.x+' '+leadControl2.y+' '+p0.x+' '+p0.y;
  const trailPath=launchLead+' '+curve.slice(curve.indexOf('C'));
  const tier=value<1.2?'low':value<4?'base':value<10?'purple':'gold';
  const high=value>=10,altitude=running?Math.min(99999,Math.floor((value-1)*125)):0;
