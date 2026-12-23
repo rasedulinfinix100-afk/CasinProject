@@ -1,6 +1,7 @@
 'use client';
 
 import React, { Component, useEffect, useMemo, useState, type ErrorInfo, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 
 type DiagnosticEvent = { at: string; type: string; detail: string };
 const MAX_EVENTS = 100;
@@ -36,7 +37,9 @@ class SkyCrashErrorBoundary extends Component<{ children: ReactNode }, { failed:
 
 function DiagnosticPanel() {
   const [open, setOpen] = useState(false);
+  const [portalReady, setPortalReady] = useState(false);
   const [, setVersion] = useState(0);
+  useEffect(() => { setPortalReady(true); }, []);
   useEffect(() => {
     notify = () => setVersion(v => v + 1);
     const onError = (event: ErrorEvent) => record('window-error', {
@@ -111,7 +114,8 @@ function DiagnosticPanel() {
       record('report-copy-fallback', copied ? 'Copied' : 'Copy failed; open report and select text');
     }
   };
-  return <div style={{position:'fixed',right:8,bottom:'max(8px, env(safe-area-inset-bottom))',zIndex:2147483000,fontFamily:'Arial,sans-serif',color:'#fff'}}>
+  if (!portalReady || typeof document === 'undefined') return null;
+  return createPortal(<div style={{position:'fixed',right:8,bottom:'max(12px, env(safe-area-inset-bottom))',zIndex:2147483647,fontFamily:'Arial,sans-serif',color:'#fff',transform:'none',contain:'none',isolation:'isolate'}}>
     <button onClick={()=>setOpen(v=>!v)} style={{border:'1px solid #ff536b',borderRadius:20,background:'#260b12',color:'#fff',padding:'8px 12px',fontSize:11,fontWeight:700,boxShadow:'0 2px 12px #0008'}}>DIAGNOSTIC ON · {events.length}</button>
     {open&&<div style={{position:'fixed',right:8,bottom:'calc(max(8px, env(safe-area-inset-bottom)) + 48px)',width:'min(340px, calc(100vw - 16px))',height:'min(68dvh, 560px)',maxHeight:'calc(100dvh - 120px)',display:'flex',flexDirection:'column',background:'#10090c',border:'1px solid #a83a4b',borderRadius:10,padding:12,boxShadow:'0 8px 28px #000b',overflow:'hidden'}}>
       <div style={{flex:'0 0 auto',fontWeight:700,fontSize:13,marginBottom:8}}>SkyCrashPro Diagnostic</div>
@@ -122,7 +126,7 @@ function DiagnosticPanel() {
         {events.slice(-8).reverse().map((item,i)=><div key={i} style={{fontSize:10,borderTop:'1px solid #39232a',padding:'6px 0',overflowWrap:'anywhere'}}><b>{item.type}</b><br/>{item.at}<br/>{item.detail.slice(0,260)}</div>)}
       </div>
     </div>}
-  </div>;
+  </div>, document.body);
 }
 
 export default function SkyCrashDiagnostic({ children }: { children: ReactNode }) {
