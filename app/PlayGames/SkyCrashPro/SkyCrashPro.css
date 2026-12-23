@@ -179,6 +179,25 @@
 }
 
 
+/* Keep the flight SVG and the aircraft on one identical stage coordinate plane. */
+.sky-stage {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: clamp(280px, 42vw, 420px);
+  min-height: 280px;
+  overflow: hidden;
+}
+.sky-stage-fx {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
 /* Owner supplied Night Sky Crash background, fitted inside the existing stage card */
 .sky-stage-shell > .crash-sky-scene {
   position: absolute;
