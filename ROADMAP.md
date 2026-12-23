@@ -1,3 +1,11 @@
+## SkyCrash Pro — move flight origin to true bottom-left and attach trail at rocket nozzle (2026-12-23)
+- [x] Screenshot diagnosis: the SVG trail endpoint was aligned to the rocket image's lower flame-tip area (18px,97px), not the rear engine/nozzle center; this left a visible gap beneath the rocket.
+- [x] Move the rocket's rotation/translation anchor to the engine/nozzle center (34px,84px) so the trail endpoint meets the centerline immediately behind the rocket.
+- [x] Move the runway origin to 2%,97% (near the Stage bottom-left corner), with matching Bezier start/control point and fill closure.
+- [x] Keep the same RAF-derived multiplier/time progression, Bezier timing curve, rocket asset, exhaust animation and server-authoritative outcomes.
+- [ ] Verify build/deploy and Android visual alignment; confirm trail touches the rocket rear center and launch begins at bottom-left.
+- Scope: SkyCrashPro Stage/CSS only; no Aviator, backend, Bridge, Reward, Wallet, SQL, database, cron or financial changes.
+
 ## SkyCrash Pro — restore bottom-left launch origin and trail-to-rocket tail alignment (2026-12-23)
 - [x] Corrected the misunderstood launch-corner instruction: the Stage flight path now begins at the bottom-left (5%, 91%) and rises toward the upper-right.
 - [x] Restored matching first/second Bezier control points and trail-fill closure to the left-side runway.
