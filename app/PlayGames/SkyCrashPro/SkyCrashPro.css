@@ -269,13 +269,13 @@
 .sky-jet img {
   position: absolute;
   z-index: 1;
-  left: -20px;
-  top: -37px;
+  left: -24px;
+  top: -44.4px;
   display: block;
-  width: 39px;
-  height: 54px;
+  width: 46.8px;
+  height: 64.8px;
   object-fit: contain;
-  transform-origin: 20px 37px;
+  transform-origin: 24px 44.4px;
   user-select: none;
   -webkit-user-drag: none;
   filter: drop-shadow(0 0 7px rgba(0, 225, 255, .24));
