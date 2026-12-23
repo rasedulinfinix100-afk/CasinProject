@@ -1,3 +1,11 @@
+## SkyCrash Pro — restore bottom-left launch origin and trail-to-rocket tail alignment (2026-12-23)
+- [x] Corrected the misunderstood launch-corner instruction: the Stage flight path now begins at the bottom-left (5%, 91%) and rises toward the upper-right.
+- [x] Restored matching first/second Bezier control points and trail-fill closure to the left-side runway.
+- [x] The moving rocket anchor remains positioned at the exact Bezier endpoint; the rocket image rotates around its tail anchor, so the trail terminates beneath/behind the rocket rather than at a separate location.
+- [x] Preserved the existing multiplier/time mapping, RAF animation, rocket asset, exhaust layer and server-authoritative game logic.
+- [ ] Verify build/deploy and confirm on Android that rocket and trail launch from bottom-left and stay visually joined.
+- Scope: SkyCrashPro Stage only; Aviator, backend, Bridge, Reward, Wallet, SQL, database, cron and financial logic untouched.
+
 ## SkyCrash Pro — launch from bottom-right with trail attached behind rocket (2026-12-23)
 - [x] Reverse the Stage flight curve so its runway origin is at 95% width / 91% height (bottom-right), and its climb travels toward the upper-left.
 - [x] Update the trail-fill closure to the right-side runway edge, preventing the filled trail from spanning from the wrong corner.
