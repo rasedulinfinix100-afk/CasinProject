@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'casino-offline-v1';
+const CACHE_NAME = 'casino-offline-v2';
 const OFFLINE_URL = '/offline.html';
 const HOME_URL = '/';
 
