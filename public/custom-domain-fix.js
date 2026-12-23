@@ -154,14 +154,27 @@
 
   if (window.MutationObserver && document.documentElement) {
     var observer = new MutationObserver(function (records) {
+      var stylesheetChanged = false;
       for (var i = 0; i < records.length; i += 1) {
         var record = records[i];
-        if (record.type === 'attributes') updateElement(record.target);
-        else {
-          for (var j = 0; j < record.addedNodes.length; j += 1) scan(record.addedNodes[j]);
+        if (record.type === 'attributes') {
+          updateElement(record.target);
+        } else {
+          if (record.target && record.target.tagName === 'STYLE') stylesheetChanged = true;
+          for (var j = 0; j < record.addedNodes.length; j += 1) {
+            var node = record.addedNodes[j];
+            scan(node);
+            if (node.nodeType === 1 &&
+                (node.tagName === 'STYLE' || node.tagName === 'LINK' ||
+                 (node.querySelector && node.querySelector('style,link[rel="stylesheet"]')))) {
+              stylesheetChanged = true;
+            }
+          }
         }
       }
-      patchStylesheets();
+      // Only inspect CSSOM when a stylesheet is inserted or its contents change.
+      // Ordinary React DOM updates no longer trigger a full stylesheet scan.
+      if (stylesheetChanged) patchStylesheets();
     });
     observer.observe(document.documentElement, {
       subtree: true,
