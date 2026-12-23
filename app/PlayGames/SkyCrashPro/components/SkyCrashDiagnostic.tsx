@@ -44,9 +44,9 @@ function DiagnosticPanel() {
     });
     const onRejection = (event: PromiseRejectionEvent) => record('unhandled-rejection', event.reason);
     const onResourceError = (event: Event) => {
-      const target = event.target as HTMLElement | null;
-      if (target && target !== window && 'tagName' in target) {
-        const element = target as HTMLElement;
+      const target = event.target;
+      if (target instanceof Element) {
+        const element = target;
         record('resource-load-error', { tag: element.tagName, url: (element as HTMLImageElement).src || (element as HTMLLinkElement).href || '' });
       }
     };
