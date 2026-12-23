@@ -251,12 +251,12 @@
   position: absolute;
   z-index: 1;
   left: -34px;
-  top: -84px;
+  top: -104px;
   display: block;
   width: 78px;
   height: 108px;
   object-fit: contain;
-  transform-origin: 34px 84px;
+  transform-origin: 34px 104px;
   user-select: none;
   -webkit-user-drag: none;
   filter: drop-shadow(0 0 7px rgba(0, 225, 255, .24));
