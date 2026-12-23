@@ -1,3 +1,10 @@
+## SkyCrash Pro — final visible runway and exhaust-tail alignment correction (2026-12-23)
+- [x] Screenshot diagnosis: trail origin at y=97% was partly hidden in the bottom foreground/terrain area; raised the left-bottom runway origin to y=91% while keeping x=2%.
+- [x] Rocket image tail anchor was set too high within the transparent image canvas (34px,84px); moved image offset and transform-origin together to (34px,104px) so the visible exhaust tip aligns with the live trail endpoint.
+- [x] Kept rocket parent anchor on the same Bezier endpoint and kept RAF/timing/multiplier mapping unchanged.
+- [ ] Verify build/deploy and Android screenshot for visible bottom-left launch and trail joining the exhaust center.
+- Scope: SkyCrashPro Stage and rocket CSS only; no Aviator, backend, Bridge, Reward, Wallet, SQL, DB, cron or financial logic changes.
+
 ## SkyCrash Pro — move flight origin to true bottom-left and attach trail at rocket nozzle (2026-12-23)
 - [x] Screenshot diagnosis: the SVG trail endpoint was aligned to the rocket image's lower flame-tip area (18px,97px), not the rear engine/nozzle center; this left a visible gap beneath the rocket.
 - [x] Move the rocket's rotation/translation anchor to the engine/nozzle center (34px,84px) so the trail endpoint meets the centerline immediately behind the rocket.
