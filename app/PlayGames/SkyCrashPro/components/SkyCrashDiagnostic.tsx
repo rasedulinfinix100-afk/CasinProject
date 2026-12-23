@@ -113,12 +113,14 @@ function DiagnosticPanel() {
   };
   return <div style={{position:'fixed',right:8,bottom:'max(8px, env(safe-area-inset-bottom))',zIndex:2147483000,fontFamily:'Arial,sans-serif',color:'#fff'}}>
     <button onClick={()=>setOpen(v=>!v)} style={{border:'1px solid #ff536b',borderRadius:20,background:'#260b12',color:'#fff',padding:'8px 12px',fontSize:11,fontWeight:700,boxShadow:'0 2px 12px #0008'}}>DIAGNOSTIC ON · {events.length}</button>
-    {open&&<div style={{position:'absolute',right:0,bottom:42,width:'min(340px, calc(100vw - 16px))',maxHeight:'55vh',overflow:'auto',background:'#10090c',border:'1px solid #a83a4b',borderRadius:10,padding:12,boxShadow:'0 8px 28px #000b'}}>
-      <div style={{fontWeight:700,fontSize:13,marginBottom:8}}>SkyCrashPro Diagnostic</div>
-      <div style={{fontSize:11,lineHeight:1.5,color:'#f4cbd1',marginBottom:10}}>গেমটি ১ মিনিট কিছু স্পর্শ না করে চালু রাখুন। সমস্যা হলে এই রিপোর্ট কপি করে পাঠান। রিপোর্ট শুধু এই ডিভাইসের মেমোরিতে থাকে; স্বয়ংক্রিয়ভাবে কোথাও পাঠানো হয় না।</div>
-      <button onClick={()=>void copyReport()} style={{width:'100%',padding:10,border:0,borderRadius:7,background:'#d92d4b',color:'#fff',fontWeight:700}}>COPY DIAGNOSTIC REPORT</button>
-      <div style={{fontSize:10,color:'#c9aeb4',marginTop:8}}>Captured events: {events.length}</div>
-      {events.slice(-8).reverse().map((item,i)=><div key={i} style={{fontSize:10,borderTop:'1px solid #39232a',padding:'6px 0',overflowWrap:'anywhere'}}><b>{item.type}</b><br/>{item.at}<br/>{item.detail.slice(0,260)}</div>)}
+    {open&&<div style={{position:'fixed',right:8,bottom:'calc(max(8px, env(safe-area-inset-bottom)) + 48px)',width:'min(340px, calc(100vw - 16px))',height:'min(68dvh, 560px)',maxHeight:'calc(100dvh - 120px)',display:'flex',flexDirection:'column',background:'#10090c',border:'1px solid #a83a4b',borderRadius:10,padding:12,boxShadow:'0 8px 28px #000b',overflow:'hidden'}}>
+      <div style={{flex:'0 0 auto',fontWeight:700,fontSize:13,marginBottom:8}}>SkyCrashPro Diagnostic</div>
+      <div style={{flex:'0 0 auto',fontSize:11,lineHeight:1.5,color:'#f4cbd1',marginBottom:10}}>গেমটি ১ মিনিট কিছু স্পর্শ না করে চালু রাখুন। সমস্যা হলে রিপোর্ট কপি করুন। রিপোর্ট শুধু এই ডিভাইসের মেমোরিতে থাকে; স্বয়ংক্রিয়ভাবে কোথাও পাঠানো হয় না।</div>
+      <button onClick={()=>void copyReport()} style={{flex:'0 0 auto',width:'100%',padding:12,marginBottom:8,border:0,borderRadius:7,background:'#d92d4b',color:'#fff',fontWeight:700,fontSize:13}}>COPY DIAGNOSTIC REPORT</button>
+      <div style={{flex:'0 0 auto',fontSize:10,color:'#c9aeb4',marginBottom:6}}>Captured events: {events.length}</div>
+      <div style={{flex:'1 1 auto',minHeight:0,overflowY:'auto',overscrollBehavior:'contain'}}>
+        {events.slice(-8).reverse().map((item,i)=><div key={i} style={{fontSize:10,borderTop:'1px solid #39232a',padding:'6px 0',overflowWrap:'anywhere'}}><b>{item.type}</b><br/>{item.at}<br/>{item.detail.slice(0,260)}</div>)}
+      </div>
     </div>}
   </div>;
 }
