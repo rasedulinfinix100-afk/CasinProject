@@ -10,7 +10,7 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
  const jetRef=useRef<HTMLDivElement|null>(null),rocketImageRef=useRef<HTMLImageElement|null>(null),hudValueRef=useRef<HTMLElement|null>(null);
  const fillRef=useRef<SVGPathElement|null>(null),trailBaseRef=useRef<SVGPathElement|null>(null),trailFlowRef=useRef<SVGPathElement|null>(null),highWaveRef=useRef<SVGPathElement|null>(null);
 
- const p0={x:2,y:91},p1={x:16,y:91},p2={x:48,y:76},p3={x:92,y:9};
+ const p0={x:1,y:98.5},p1={x:16,y:98.5},p2={x:48,y:76},p3={x:92,y:9};
  const mix=(a:{x:number;y:number},b:{x:number;y:number},u:number)=>({x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u});
  const buildFlight=(v:number)=>{
   const t=Math.max(0,Math.min(0.985,1-Math.exp(-(0.42*1.7*1.4*4)*Math.log(Math.max(1,v)))));
@@ -74,7 +74,7 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
    {[1,2,3,4].map(i=><text key={i} x="2" y={92-i*18} fill="#aab5c7" fillOpacity=".55" fontSize="2.5">{i*250}m</text>)}
    {(running||crashed)&&<><path ref={fillRef} d={fill} fill="url(#sky-flight-glow)" opacity={crashed ? 0.22 : 0.9}/><path ref={trailBaseRef} className="sky-flight-trail-base" d={curve} fill="none" stroke={trailColor} strokeOpacity=".95" strokeWidth="0.95" strokeLinecap="round" vectorEffect="non-scaling-stroke"/>{running&&<path ref={trailFlowRef} className="sky-flight-trail-flow" d={curve} fill="none" stroke="#e0f7ff" strokeOpacity=".62" strokeWidth="0.65" strokeLinecap="round" strokeDasharray="10 7" vectorEffect="non-scaling-stroke"/>}</>}
   </svg>
-  {!crashed&&<div ref={jetRef} className={'sky-jet '+(running?'in-flight':'parked')+(high?' high-speed':'')} style={{left:(running?x:2)+'%',top:(running?y:91)+'%',transform:'translate3d(0,0,0)'}}><img ref={rocketImageRef} src="/images/skycrash-rocket.png" alt="" draggable={false} style={{transform:'rotate('+(angle+61.5)+'deg)'}}/></div>}
+  {!crashed&&<div ref={jetRef} className={'sky-jet '+(running?'in-flight':'parked')+(high?' high-speed':'')} style={{left:(running?x:1)+'%',top:(running?y:98.5)+'%',transform:'translate3d(0,0,0)'}}><img ref={rocketImageRef} src="/images/skycrash-rocket.png" alt="" draggable={false} style={{transform:'rotate('+(angle+61.5)+'deg)'}}/></div>}
   {crashed&&<div className="sky-crash-burst" key={round?.id??'crash'} style={{left:x+"%",top:y+"%"}}><i/><i/><i/><i/><b>✦</b></div>}
   <div className="sky-hud"><div className="sky-hud-sub">{running?(value>=5?'CRUISING...':'ASCENDING...'):crashed?'FLIGHT CRASHED':remain>0?'LAUNCHING...':'READY'}</div><strong ref={hudValueRef} className={running?'sky-hud-x tier-'+tier:crashed?'sky-hud-x crashed':'sky-hud-count'}/>{running&&<small>{high?'HIGH MULTIPLIER · ':'LIVE MULTIPLIER · '}SERVER SYNC</small>}{crashed&&<small>SERVER CRASH RESULT · ROUND COMPLETE</small>}{!running&&!crashed&&<small>{availability==='disabled'?'GAME UNAVAILABLE':'PLANE READY AT RUNWAY'}</small>}</div>
   {crashed&&<div className="sky-crash-flash">CRASHED</div>}
