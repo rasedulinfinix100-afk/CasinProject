@@ -1,3 +1,11 @@
+## SkyCrash Pro — launch from bottom-right with trail attached behind rocket (2026-12-23)
+- [x] Reverse the Stage flight curve so its runway origin is at 95% width / 91% height (bottom-right), and its climb travels toward the upper-left.
+- [x] Update the trail-fill closure to the right-side runway edge, preventing the filled trail from spanning from the wrong corner.
+- [x] Keep rocket image attached to the same live Bezier endpoint and rotate its nose along the curve tangent; the path endpoint is the rocket tail anchor.
+- [x] Keep multiplier-to-progress timing, RAF clock, exhaust animation and server-authoritative game logic unchanged.
+- [ ] Verify build/deploy and confirm on Android that the rocket and trail launch from the bottom-right and remain connected.
+- Scope: SkyCrashPro Stage only; no Aviator, backend, Bridge, Reward, Wallet, SQL, database, cron or financial changes.
+
 ## SkyCrash Pro — align rocket tail and live trail endpoint (2026-12-22)
 - [x] Screenshot diagnosis: the rocket image was transformed as a whole Stage element, so its translated anchor did not stay on the SVG trail endpoint after rotation.
 - [x] Changed to a zero-size flight anchor positioned directly at the Bezier endpoint; rotate only the child rocket image around its tail anchor.
