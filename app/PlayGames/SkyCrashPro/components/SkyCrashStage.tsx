@@ -59,7 +59,7 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
  // Render the static frame from server state; the live RAF loop updates only flight DOM nodes.
  const value=running?displayRef.current:serverValue;
  const {x,y,angle,curve,fill}=buildFlight(value);
- const initialDx=p1.x-p0.x,initialDy=p1.y-p0.y,initialLength=Math.hypot(initialDx,initialDy);
+ const initialDx=p1.x-p0.x,initialDy=p1.y-p0.y;
  const launchAngle=Math.atan2(-initialDy,initialDx)*180/Math.PI;\n const leadHandleLength=4;\n const leadControl2={x:p0.x-Math.cos(launchAngle*Math.PI/180)*leadHandleLength,y:p0.y+Math.sin(launchAngle*Math.PI/180)*leadHandleLength};
  const launchLead='M 0.8 99.2 C 3.2 95.8 '+leadControl2.x+' '+leadControl2.y+' '+p0.x+' '+p0.y;
  const trailPath=launchLead+' '+curve.slice(curve.indexOf('C'));
