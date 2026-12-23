@@ -7426,3 +7426,11 @@ Project 1 wallet SQL/API/financial logic and existing Universal Gaming Bridge co
 - [x] No Bridge, Reward, Wallet, Auth, Deposit, Withdrawal, game-engine, fairness, SQL, database, cron or financial functions changed; Aviator untouched.
 - [ ] Verify GitHub Actions build and Pages deployment; owner to test SkyCrashPro idle on Android for at least 60 seconds and confirm no client-side exception.
 - Note: these changes reduce identified frontend/cache risks; without a device runtime stack trace, they cannot guarantee the original uncaught exception's exact source.
+
+## SkyCrashPro — temporary user-frontend runtime diagnostics (2026-12-23)
+- [x] Add a temporary diagnostic overlay on the SkyCrashPro player route only; it captures window runtime errors, unhandled promise rejections, React render errors/component stack, failed resource loads, online/offline and page visibility lifecycle events, plus long tasks.
+- [x] Add a React error boundary around the SkyCrashPro game so render failures are reported and the diagnostic panel remains available.
+- [x] Report is held in device memory only and copied manually by the user; no telemetry endpoint, Supabase writes, database/SQL/log queries, or automatic upload.
+- [x] Existing SkyCrashPro gameplay handlers, APIs, engine, Stage animation, bet/cashout, Bridge, Reward, Wallet, settlement and financial logic are not changed; Aviator untouched.
+- [ ] Deploy and run idle test for at least 60 seconds; user copies and shares the Diagnostic Report so the exact exception and stack can be identified.
+- [ ] After the root cause is fixed and verified, remove the temporary diagnostic component and its page wrapper.
