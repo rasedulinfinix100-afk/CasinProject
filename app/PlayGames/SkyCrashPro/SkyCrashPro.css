@@ -250,13 +250,13 @@
 .sky-jet img {
   position: absolute;
   z-index: 1;
-  left: -17px;
+  left: -7px;
   top: -52px;
   display: block;
   width: 39px;
   height: 54px;
   object-fit: contain;
-  transform-origin: 17px 52px;
+  transform-origin: 7px 52px;
   user-select: none;
   -webkit-user-drag: none;
   filter: drop-shadow(0 0 7px rgba(0, 225, 255, .24));
