@@ -8,7 +8,7 @@ const events: DiagnosticEvent[] = [];
 let notify: (() => void) | null = null;
 
 function clean(value: unknown): string {
-  let text = value instanceof Error ? value.stack || value.message : String(value);
+  let text = value instanceof Error ? value.stack || value.message : (value && typeof value === 'object' ? JSON.stringify(value, (_key, item) => item instanceof Error ? { name: item.name, message: item.message, stack: item.stack } : item) : String(value));
   return text
     .replace(/([?&](?:token|access_token|refresh_token|apikey|key|password)=)[^&\s]*/gi, '$1[redacted]')
     .replace(/\b(?:Bearer\s+)[A-Za-z0-9._~-]+/gi, 'Bearer [redacted]')
