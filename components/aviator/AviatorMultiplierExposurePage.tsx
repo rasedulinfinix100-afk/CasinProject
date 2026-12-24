@@ -25,6 +25,15 @@ export default function AviatorMultiplierExposurePage() {
  const [expiresAt,setExpiresAt]=useState<number|null>(null); const [remaining,setRemaining]=useState(600);
  const [round,setRound]=useState<RoundState|null>(null); const [history,setHistory]=useState<HistoryItem[]>([]); const [historyLoading,setHistoryLoading]=useState(false); const [historyError,setHistoryError]=useState(""); const [busy,setBusy]=useState(false); const [error,setError]=useState("");
 
+ const loadHistory=useCallback(async(token:string)=>{
+  setHistoryLoading(true);setHistoryError("");
+  const r=await aviatorExposureHistoryRequest(token);
+  if(r.error){setHistoryError(r.error.message);setHistoryLoading(false);return;}
+  const items=Array.isArray(r.data?.items)?r.data.items:[];
+  setHistory(items.filter((item:any)=>Number.isFinite(Number(item?.multiplier))&&Number(item.multiplier)>0).slice(0,8) as HistoryItem[]);
+  setHistoryLoading(false);
+ },[]);
+
  useEffect(()=>{let active=true; void (async()=>{
   const status=await aviatorExposureRequest({action:"page_status"});
   if(!active)return;
@@ -47,14 +56,6 @@ export default function AviatorMultiplierExposurePage() {
  })();return()=>{active=false;};},[]);
  useEffect(()=>{if(!expiresAt)return; const tick=()=>{const s=Math.max(0,Math.ceil((expiresAt-Date.now())/1000));setRemaining(s);if(s<=0){window.sessionStorage.removeItem(EXPOSURE_SESSION_KEY);setAccessToken("");setRound(null);setExpiresAt(null);setStep("stage1");setError("Credential validation or access session expired. Please sign in again.");}};tick();const timer=window.setInterval(tick,1000);return()=>window.clearInterval(timer);},[expiresAt]);
 
- const loadHistory=useCallback(async(token:string)=>{
-  setHistoryLoading(true);setHistoryError("");
-  const r=await aviatorExposureHistoryRequest(token);
-  if(r.error){setHistoryError(r.error.message);setHistoryLoading(false);return;}
-  const items=Array.isArray(r.data?.items)?r.data.items:[];
-  setHistory(items.filter((item:any)=>Number.isFinite(Number(item?.multiplier))&&Number(item.multiplier)>0).slice(0,8) as HistoryItem[]);
-  setHistoryLoading(false);
- },[]);
  const loadRound=useCallback(async(token:string)=>{setBusy(true);setError("");const r=await aviatorExposureRequest({action:"read_multiplier",access_token:token});
   if(r.status===404){window.sessionStorage.removeItem(EXPOSURE_SESSION_KEY);setStep("unavailable");setAccessToken("");setBusy(false);return;}
   if(r.status===401){window.sessionStorage.removeItem(EXPOSURE_SESSION_KEY);setAccessToken("");setExpiresAt(null);setStep("stage1");setError("Access expired. Please sign in again.");setBusy(false);return;}
