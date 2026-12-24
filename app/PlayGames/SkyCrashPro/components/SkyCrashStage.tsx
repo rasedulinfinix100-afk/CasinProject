@@ -13,12 +13,13 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
  const updateAltitudeAxis=(altitude:number)=>{
   const axis=altitudeAxisRef.current;
   if(!axis)return;
-  const interval=250,whole=Math.floor(Math.max(0,altitude)/interval),offset=(Math.max(0,altitude)%interval)/interval*18;
+  // Accelerate only the altitude number labels; keep gridlines and flight animation unchanged.
+  const labelAltitude=Math.max(0,altitude)*10;
+  const interval=250,whole=Math.floor(labelAltitude/interval),offset=(labelAltitude%interval)/interval*18;
   axis.querySelectorAll<SVGGElement>('[data-altitude-tick]').forEach((tick)=>{
    const index=Number(tick.getAttribute('data-altitude-tick'));
    const y=92-(index+1)*18+offset;
-   const line=tick.querySelector('line'),label=tick.querySelector('text');
-   if(line){line.setAttribute('y1',String(y));line.setAttribute('y2',String(y));}
+   const label=tick.querySelector('text');
    if(label){label.setAttribute('y',String(y+1));label.textContent=String((whole+index+1)*250)+'m';}
   });
  };
