@@ -96,13 +96,13 @@
  align-items:center;justify-content:center;gap:clamp(12px,3svh,24px);text-align:center;
  transform:scale(.78);
 }
-.aviator-exposure-ready{color:#aaa6b3;font-size:clamp(13px,3.8vw,18px);font-weight:650;letter-spacing:4px}
+.aviator-exposure-ready{color:#ffffff;font-size:clamp(13px,3.8vw,18px);font-weight:650;letter-spacing:4px}
 .aviator-exposure-signal-inner>strong{
  color:#fff;font-size:clamp(47px,13vw,76px);font-weight:950;line-height:1;letter-spacing:-2px;
  text-shadow:0 0 24px rgba(255,255,255,.07);font-variant-numeric:tabular-nums;
 }
 .aviator-exposure-signal-inner>strong small{font-size:.5em;color:#e8e4e9;margin-left:2px}
-.aviator-exposure-round-label{color:#777481;font-size:9px;font-weight:800;letter-spacing:1.4px}
+.aviator-exposure-round-label{color:#ffffff;font-size:9px;font-weight:800;letter-spacing:1.4px}
 .aviator-exposure-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;flex:0 0 auto;margin:0 0 12px}
 .aviator-exposure-metric-card{
  min-width:0;min-height:64px;display:flex;align-items:center;gap:12px;padding:9px 12px;
