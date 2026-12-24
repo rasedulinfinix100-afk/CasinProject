@@ -93,7 +93,7 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
   </svg>
   {!crashed&&<div ref={jetRef} className={'sky-jet '+(running?'in-flight':'parked')+(high?' high-speed':'')} style={{left:(running?x:9)+'%',top:(running?y:88)+'%',transform:'translate3d(0,0,0)'}}><img ref={rocketImageRef} src="/images/skycrash-rocket.png" alt="" draggable={false} style={{transform:'rotate('+(angle+61.5)+'deg)'}}/></div>}
   {crashed&&<div className="sky-crash-burst" key={round?.id??'crash'} style={{left:x+"%",top:y+"%"}}><i/><i/><i/><i/><b>✦</b></div>}
-  <div className="sky-hud"><strong ref={hudValueRef} className={running?'sky-hud-x tier-'+tier:crashed?'sky-hud-x crashed':'sky-hud-count'}/></div>
+  <div className="sky-hud" style={{position:"absolute",left:"50%",top:"50%",width:"100%",transform:"translate(-50%, -50%)",textAlign:"center",pointerEvents:"none",zIndex:8}}><strong ref={hudValueRef} className={running?'sky-hud-x tier-'+tier:crashed?'sky-hud-x crashed':'sky-hud-count'}/></div>
   {crashed&&<div className="sky-crash-flash">CRASHED</div>}
   <div className="sky-stage-bottom"><span>ROUND #{round?.round_no??'—'}</span><span>{round?.server_seed_hash?'HASH '+round.server_seed_hash.slice(0,12)+'…':'SERVER VERIFIED ROUND'}</span></div>
  </section>;
