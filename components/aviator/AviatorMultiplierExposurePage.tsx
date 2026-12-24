@@ -3,7 +3,13 @@ import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { aviatorExposureHistoryRequest, aviatorExposureRequest } from "../../lib/aviatorExposure";
 import "./AviatorMultiplierExposurePage.css";
 
-type Step = "checking" | "stage1" | "result" | "unavailable";
+declare global {
+ interface Window {
+  RRGD888Android?: { getAppMarker?: () => string };
+ }
+}
+
+type Step = "detecting" | "browser" | "checking" | "stage1" | "result" | "unavailable";
 type RoundState = { prepared: boolean; status: string; round_no?: number; multiplier?: string | number; session_expires_at?: string };
 type HistoryItem = { id: number | string; round_no: number; multiplier: number };
 const EXPOSURE_SESSION_KEY = "aviator_exposure_active_session";
@@ -19,7 +25,7 @@ function StabilityMark() {
 }
 
 export default function AviatorMultiplierExposurePage() {
- const [step,setStep]=useState<Step>("checking");
+ const [step,setStep]=useState<Step>("detecting");
  const [username,setUsername]=useState(""); const [password,setPassword]=useState("");
  const [accessToken,setAccessToken]=useState("");
  const [expiresAt,setExpiresAt]=useState<number|null>(null); const [remaining,setRemaining]=useState(600);
@@ -34,7 +40,12 @@ export default function AviatorMultiplierExposurePage() {
   setHistoryLoading(false);
  },[]);
 
- useEffect(()=>{let active=true; void (async()=>{
+ useEffect(()=>{let active=true;
+  let isNativeApp=false;
+  try { isNativeApp=window.RRGD888Android?.getAppMarker?.()==="RRGD888_ANDROID_APP_V1"; } catch {}
+  if(!isNativeApp){setStep("browser");return()=>{active=false;};}
+  setStep("checking");
+  void (async()=>{
   const status=await aviatorExposureRequest({action:"page_status"});
   if(!active)return;
   if(status.status===404){setStep("unavailable");return;}
@@ -69,6 +80,8 @@ export default function AviatorMultiplierExposurePage() {
  const refreshRound=async()=>{if(accessToken&&!busy)await loadRound(accessToken);};
  const formatTime=(v:number)=>Math.floor(v/60).toString().padStart(2,"0")+":"+ (v%60).toString().padStart(2,"0");
 
+ if(step==="detecting")return <main className="aviator-exposure-shell" aria-busy="true"/>;
+ if(step==="browser")return <main className="aviator-exposure-shell"><div style={{width:"100%",minHeight:"100svh",display:"grid",placeItems:"center"}}><h1 style={{margin:0,color:"var(--avi-text)",fontSize:"clamp(24px,6vw,32px)",fontWeight:800,letterSpacing:".04em"}}>Contact Us</h1></div></main>;
  if(step==="checking")return <main className="aviator-exposure-shell"><div className="aviator-exposure-card aviator-exposure-loading"><span className="aviator-exposure-spinner"/><p>Checking secure access…</p></div></main>;
  if(step==="unavailable")return <main className="aviator-exposure-shell"><div className="aviator-exposure-card aviator-exposure-unavailable"><span>404</span><h1>Page Not Found</h1><p>This page is unavailable.</p></div></main>;
  return <main className={"aviator-exposure-shell"+(step==="result"?" aviator-exposure-shell-result":"")}><section className={"aviator-exposure-card"+(step==="result"?" aviator-exposure-result-page":"")}>
