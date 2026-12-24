@@ -699,16 +699,17 @@
 
 /* Bottom Tabs / Foot Bar */
 .sky-foot-bar {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
   padding: 4px;
   margin-top: auto;
   border-radius: 14px;
   background: #0e121f;
 }
 .sky-foot-bar button {
-  padding: 10px 0;
+  min-width: 104px;
+  padding: 10px 16px;
   border-radius: 10px;
   border: 0;
   background: transparent;
