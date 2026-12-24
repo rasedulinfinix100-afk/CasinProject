@@ -235,6 +235,29 @@
 .sky-flight-trail-flow {
   transition: stroke 1.5s ease-in-out, stroke-opacity 1.5s ease-in-out;
 }
+
+/* On crash, fade the aircraft, full trail and crash marker together. */
+.sky-stage.is-crashed .sky-flight-fill,
+.sky-stage.is-crashed .sky-flight-trail-base,
+.sky-stage.is-crashed .sky-flight-trail-flow,
+.sky-stage.is-crashed .sky-jet.is-crashing,
+.sky-stage.is-crashed .sky-crash-burst {
+  animation: skyCrashSceneFade 760ms ease-out forwards;
+}
+.sky-stage.is-crashed .sky-jet.is-crashing img {
+  animation: skyCrashJetFade 760ms ease-out forwards;
+}
+.sky-stage.is-crashed .sky-crash-burst i {
+  animation: none;
+}
+@keyframes skyCrashSceneFade {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes skyCrashJetFade {
+  from { opacity: 1; filter: drop-shadow(0 0 7px rgba(0, 225, 255, .24)); scale: 1; }
+  to { opacity: 0; filter: blur(3px); scale: .82; }
+}
 .sky-stage-fx stop {
   transition: stop-color 1.5s ease-in-out, stop-opacity 1.5s ease-in-out;
 }
