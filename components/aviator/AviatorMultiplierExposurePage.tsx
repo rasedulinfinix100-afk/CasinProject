@@ -88,7 +88,7 @@ export default function AviatorMultiplierExposurePage() {
     <p className="aviator-exposure-data-note">HISTORY FEED NOT AVAILABLE</p>
    </section>
    <section className="aviator-exposure-signal-core" aria-live="polite">
-    <div className="aviator-exposure-signal-orbit"><div className="aviator-exposure-signal-inner">
+    <div className="aviator-exposure-signal-orbit"><span className="aviator-exposure-orbit-rotator" aria-hidden="true"/><div className="aviator-exposure-signal-inner">
      <span className="aviator-exposure-ready">{busy?"SYNCING":round?.prepared?"SIGNAL READY":"READY"}</span>
      {!busy&&round?.prepared&&<strong>{String(round.multiplier)}<small>x</small></strong>}
      <span className="aviator-exposure-round-label">{!busy&&round?.prepared&&round.round_no?"ROUND #"+round.round_no:"AWAITING LIVE ROUND DATA"}</span>
@@ -109,7 +109,7 @@ export default function AviatorMultiplierExposurePage() {
    <button className="aviator-exposure-get-signal" type="button" onClick={()=>void refreshRound()} disabled={busy||!accessToken}>
     <span aria-hidden="true">ϟ</span>{busy?"GETTING SIGNAL…":"GET SIGNAL"}
    </button>
-   <div className="aviator-exposure-footer">SECURE MULTIPLIER EXPOSURE · MAIN ADMIN CONTROLLED</div>
+   <div className="aviator-exposure-footer">SECURE MULTIPLIER EXPOSURE · CONTROL ON BACKEND SDR</div>
   </>}
  </section></main>;
 }
