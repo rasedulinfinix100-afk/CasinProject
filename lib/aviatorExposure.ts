@@ -26,6 +26,7 @@ export async function aviatorExposureHistoryRequest(accessToken: string) {
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
     apikey: GAMING_ANON_KEY,
+    Authorization: "Bearer " + GAMING_ANON_KEY,
   };
   try {
     const response = await fetch(GAMING_URL + "/functions/v1/aviator-exposure-history-read", {
