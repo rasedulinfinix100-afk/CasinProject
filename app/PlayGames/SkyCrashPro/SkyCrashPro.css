@@ -936,3 +936,45 @@
   .sky-crash-burst i { animation: none; }
   .sky-jet { will-change: auto; }
 }
+
+
+/* PLAYER X: compact three-column leaderboard */
+.sky-player-x-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.sky-player-x-table th,
+.sky-player-x-table td {
+  padding: 10px 7px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.sky-player-x-table th {
+  color: #9ba3be;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .45px;
+}
+.sky-player-x-table th:nth-child(1),
+.sky-player-x-table td:nth-child(1) {
+  width: 38%;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sky-player-x-table th:nth-child(2),
+.sky-player-x-table td:nth-child(2) {
+  width: 34%;
+  text-align: center;
+}
+.sky-player-x-table th:nth-child(3),
+.sky-player-x-table td:nth-child(3) {
+  width: 28%;
+  text-align: right;
+}
+.sky-player-x-table td {
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+}
