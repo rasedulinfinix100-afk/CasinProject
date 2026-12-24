@@ -1,10 +1,11 @@
 "use client";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import { aviatorExposureRequest } from "../../lib/aviatorExposure";
+import { aviatorExposureHistoryRequest, aviatorExposureRequest } from "../../lib/aviatorExposure";
 import "./AviatorMultiplierExposurePage.css";
 
 type Step = "checking" | "stage1" | "result" | "unavailable";
 type RoundState = { prepared: boolean; status: string; round_no?: number; multiplier?: string | number; session_expires_at?: string };
+type HistoryItem = { id: number | string; round_no: number; multiplier: number };
 const EXPOSURE_SESSION_KEY = "aviator_exposure_active_session";
 
 function PlaneMark() {
@@ -22,7 +23,7 @@ export default function AviatorMultiplierExposurePage() {
  const [username,setUsername]=useState(""); const [password,setPassword]=useState("");
  const [accessToken,setAccessToken]=useState("");
  const [expiresAt,setExpiresAt]=useState<number|null>(null); const [remaining,setRemaining]=useState(600);
- const [round,setRound]=useState<RoundState|null>(null); const [busy,setBusy]=useState(false); const [error,setError]=useState("");
+ const [round,setRound]=useState<RoundState|null>(null); const [history,setHistory]=useState<HistoryItem[]>([]); const [historyLoading,setHistoryLoading]=useState(false); const [historyError,setHistoryError]=useState(""); const [busy,setBusy]=useState(false); const [error,setError]=useState("");
 
  useEffect(()=>{let active=true; void (async()=>{
   const status=await aviatorExposureRequest({action:"page_status"});
@@ -38,19 +39,27 @@ export default function AviatorMultiplierExposurePage() {
   if(restored.status===404){window.sessionStorage.removeItem(EXPOSURE_SESSION_KEY);setStep("unavailable");return;}
   if(restored.status===401){window.sessionStorage.removeItem(EXPOSURE_SESSION_KEY);setStep("stage1");return;}
   setAccessToken(saved.token);setExpiresAt(saved.expiresAt);setRemaining(Math.max(0,Math.ceil((saved.expiresAt-Date.now())/1000)));
-  if(restored.error){setRound(null);setError("Session is retained. Round service is temporarily unavailable; use Get Signal to retry.");setStep("result");return;}
+  if(restored.error){setRound(null);await loadHistory(saved.token);setError("Session is retained. Round service is temporarily unavailable; use Get Signal to retry.");setStep("result");return;}
   const serverExpiry=Date.parse(String(restored.data.session_expires_at||""));
   if(!Number.isFinite(serverExpiry)||serverExpiry<=Date.now()){window.sessionStorage.removeItem(EXPOSURE_SESSION_KEY);setAccessToken("");setExpiresAt(null);setStep("stage1");return;}
   setExpiresAt(serverExpiry);setRemaining(Math.max(0,Math.ceil((serverExpiry-Date.now())/1000)));
-  setRound(restored.data as RoundState);setStep("result");
+  setRound(restored.data as RoundState);await loadHistory(saved.token);setStep("result");
  })();return()=>{active=false;};},[]);
  useEffect(()=>{if(!expiresAt)return; const tick=()=>{const s=Math.max(0,Math.ceil((expiresAt-Date.now())/1000));setRemaining(s);if(s<=0){window.sessionStorage.removeItem(EXPOSURE_SESSION_KEY);setAccessToken("");setRound(null);setExpiresAt(null);setStep("stage1");setError("Credential validation or access session expired. Please sign in again.");}};tick();const timer=window.setInterval(tick,1000);return()=>window.clearInterval(timer);},[expiresAt]);
 
+ const loadHistory=useCallback(async(token:string)=>{
+  setHistoryLoading(true);setHistoryError("");
+  const r=await aviatorExposureHistoryRequest(token);
+  if(r.error){setHistoryError(r.error.message);setHistoryLoading(false);return;}
+  const items=Array.isArray(r.data?.items)?r.data.items:[];
+  setHistory(items.filter((item:any)=>Number.isFinite(Number(item?.multiplier))&&Number(item.multiplier)>0).slice(0,8) as HistoryItem[]);
+  setHistoryLoading(false);
+ },[]);
  const loadRound=useCallback(async(token:string)=>{setBusy(true);setError("");const r=await aviatorExposureRequest({action:"read_multiplier",access_token:token});
   if(r.status===404){window.sessionStorage.removeItem(EXPOSURE_SESSION_KEY);setStep("unavailable");setAccessToken("");setBusy(false);return;}
   if(r.status===401){window.sessionStorage.removeItem(EXPOSURE_SESSION_KEY);setAccessToken("");setExpiresAt(null);setStep("stage1");setError("Access expired. Please sign in again.");setBusy(false);return;}
-  if(r.error){setError(r.error.message);setBusy(false);return;}const expiry=Date.parse(String(r.data.session_expires_at||""));if(Number.isFinite(expiry)){setExpiresAt(expiry);setRemaining(Math.max(0,Math.ceil((expiry-Date.now())/1000)));}setRound(r.data as RoundState);setBusy(false);
- },[]);
+  if(r.error){setError(r.error.message);setBusy(false);return;}const expiry=Date.parse(String(r.data.session_expires_at||""));if(Number.isFinite(expiry)){setExpiresAt(expiry);setRemaining(Math.max(0,Math.ceil((expiry-Date.now())/1000)));}setRound(r.data as RoundState);await loadHistory(token);setBusy(false);
+ },[loadHistory]);
  const submitStage1=async(e:FormEvent)=>{e.preventDefault();if(busy)return;setBusy(true);setError("");const r=await aviatorExposureRequest({action:"verify_stage1",username,password});
   setPassword("");if(r.error){setError(r.status===423?"Credential validation expired. Ask Main Admin to set a new Username, Password and Session Time.":r.status===429?"Too many attempts. Try again later.":r.status===404?"Page unavailable.":"Username or password is incorrect.");if(r.status===404)setStep("unavailable");setBusy(false);return;}
   const token=String(r.data.access_token||"");const expiry=Date.parse(String(r.data.expires_at||""));if(!token||!Number.isFinite(expiry)||expiry<=Date.now()){setError("Secure login response was invalid. Please try again.");setBusy(false);return;}
@@ -83,9 +92,9 @@ export default function AviatorMultiplierExposurePage() {
    <section className="aviator-exposure-recent" aria-label="Recent signals">
     <h2>RECENT SIGNALS</h2>
     <div className="aviator-exposure-signal-list">
-     {[0,1,2,3].map((item)=><span className={"aviator-exposure-signal-chip signal-"+item} key={item}>—</span>)}
+     {history.map((item,index)=><span className={"aviator-exposure-signal-chip signal-"+(index%4)} key={item.id}>{item.multiplier.toFixed(2)}x</span>)}
     </div>
-    <p className="aviator-exposure-data-note">HISTORY FEED NOT AVAILABLE</p>
+    <p className="aviator-exposure-data-note">{historyLoading?"SYNCING GAME HISTORY…":historyError?"HISTORY FEED UNAVAILABLE":history.length?"LATEST 8 COMPLETED GAME ROUNDS":"NO COMPLETED ROUNDS YET"}</p>
    </section>
    <section className="aviator-exposure-signal-core" aria-live="polite">
     <div className="aviator-exposure-signal-orbit"><span className="aviator-exposure-orbit-rotator" aria-hidden="true"/><div className="aviator-exposure-signal-inner">
