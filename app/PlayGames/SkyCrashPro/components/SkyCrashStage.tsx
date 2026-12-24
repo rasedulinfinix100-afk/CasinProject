@@ -72,7 +72,7 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
   const tick=(now:number)=>{
    if(!live)return;
    const elapsedMs=elapsedAtStart+Math.max(0,now-startedAt);
-   const flowingValue=Math.exp(0.00006*elapsedMs);
+   const flowingValue=Math.exp(0.00009*elapsedMs);
    displayRef.current=Math.max(1,flowingValue);
    const frame=buildFlight(displayRef.current);
    updateAltitudeAxis(Math.max(0,(flowingValue-1)*125));
