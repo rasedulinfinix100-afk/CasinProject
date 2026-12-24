@@ -18,7 +18,7 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
   const interval=250,whole=Math.floor(labelAltitude/interval),offset=(labelAltitude%interval)/interval*18;
   axis.querySelectorAll<SVGGElement>('[data-altitude-tick]').forEach((tick)=>{
    const index=Number(tick.getAttribute('data-altitude-tick'));
-   const y=58+index*18+offset;
+   const y=5+index*18+offset;
    const label=tick.querySelector('text');
    if(label){label.setAttribute('y',String(y+1));label.textContent=String((whole+index+1)*250)+'m';}
   });
@@ -102,7 +102,7 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
     <linearGradient id="sky-flight-glow" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stopColor={trailColor} stopOpacity=".05"/><stop offset="55%" stopColor={trailColor} stopOpacity=".2"/><stop offset="100%" stopColor={trailColor} stopOpacity=".48"/></linearGradient><filter id="sky-trail-glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.45" result="trailBlur"/><feMerge><feMergeNode in="trailBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
    </defs>
    {Array.from({length:5},(_,i)=>{const v=10+i*20;return <path key={'v'+i} d={'M'+v+' 0 V100'} stroke="#94a3b8" strokeOpacity=".07" strokeWidth=".25"/>;})}
-   <g ref={altitudeAxisRef} aria-hidden="true">{Array.from({length:4},(_,i)=>{const y=92-(i+1)*18;return <g key={'alt'+i} data-altitude-tick={i}><line x1="0" x2="100" y1={y} y2={y} stroke="#94a3b8" strokeOpacity=".10" strokeWidth=".25"/><text x="2" textAnchor="start" y={59+i*18} fill="#aab5c7" fillOpacity=".72" fontSize="2.5">{(i+1)*250}m</text></g>;})}</g>
+   <g ref={altitudeAxisRef} aria-hidden="true">{Array.from({length:4},(_,i)=>{const y=92-(i+1)*18;return <g key={'alt'+i} data-altitude-tick={i}><line x1="0" x2="100" y1={y} y2={y} stroke="#94a3b8" strokeOpacity=".10" strokeWidth=".25"/><text x="2" textAnchor="start" y={5+i*18} fill="#aab5c7" fillOpacity=".72" fontSize="2.5">{(i+1)*250}m</text></g>;})}</g>
    {[24,44,64,84].map(r=><path key={r} d={'M 4 94 A '+r+' '+r+' 0 0 1 '+(4+r)+' '+(94-r)} fill="none" stroke="#38bdf8" strokeOpacity=".12" strokeWidth=".25"/> )}
    {(running||crashed)&&<path ref={fillRef} className="sky-flight-fill" d={fill} fill="url(#sky-flight-glow)" opacity={crashed ? 0.22 : 0.9}/>}<path ref={trailBaseRef} className="sky-flight-trail-base" d={trailPath} fill="none" stroke={trailColor} strokeOpacity="1" strokeWidth="2.15" strokeLinecap="round" vectorEffect="non-scaling-stroke" filter="url(#sky-trail-glow)"/>{<path ref={trailFlowRef} className="sky-flight-trail-flow" d={trailPath} fill="none" stroke="#e0f7ff" strokeOpacity={running?".88":".62"} strokeWidth="1.15" strokeLinecap="round" strokeDasharray="none" vectorEffect="non-scaling-stroke"/>}
   </svg>
