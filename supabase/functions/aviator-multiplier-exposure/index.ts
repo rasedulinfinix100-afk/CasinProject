@@ -310,7 +310,6 @@ Deno.serve(async (req: Request) => {
     ]);
     if (!usernameOk || !passwordOk) return reply({ error: "INVALID_CREDENTIALS" }, 401, origin);
     try {
-    try {
       const remainingCredentialMs = credentialExpiry(config) - Date.now();
       if (remainingCredentialMs <= 0) return reply({ error: "CREDENTIAL_VALIDATION_EXPIRED" }, 423, origin);
       await db.from("aviator_exposure_sessions").delete().lt("expires_at", new Date().toISOString());
