@@ -71,7 +71,7 @@
 }
 .aviator-exposure-signal-orbit{
  position:relative;width:min(53vw,clamp(176px,38svh,264px));aspect-ratio:1/1;
- display:grid;place-items:center;border:3px dashed rgba(238,47,91,.77);border-radius:50%;
+ display:grid;place-items:center;border:1px solid rgba(238,47,91,.24);border-radius:50%;
  filter:drop-shadow(0 0 8px rgba(238,47,91,.12));
 }
 .aviator-exposure-signal-orbit::before{
@@ -81,6 +81,16 @@
 .aviator-exposure-signal-orbit::after{
  content:"";position:absolute;inset:18px;border:1px solid rgba(255,255,255,.035);border-radius:50%;
 }
+
+.aviator-exposure-orbit-rotator{
+ position:absolute;z-index:2;inset:-3px;border-radius:50%;pointer-events:none;
+ background:repeating-conic-gradient(from 0deg,rgba(238,47,91,.98) 0deg 1.8deg,rgba(238,47,91,.34) 1.8deg 2.8deg,transparent 2.8deg 4.2deg);
+ -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));
+ mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));
+ animation:aviator-orbit-rotate 9s linear infinite;
+}
+@keyframes aviator-orbit-rotate{to{transform:rotate(360deg)}}
+
 .aviator-exposure-signal-inner{
  position:relative;z-index:1;width:100%;height:100%;display:flex;flex-direction:column;
  align-items:center;justify-content:center;gap:clamp(12px,3svh,24px);text-align:center;
@@ -180,4 +190,4 @@
  .aviator-exposure-metric-card{gap:7px;padding:8px}
  .aviator-exposure-metric-card em{font-size:6px}
 }
-@media(prefers-reduced-motion:reduce){.aviator-exposure-spinner{animation:none}.aviator-exposure-get-signal{transition:none}}
+@media(prefers-reduced-motion:reduce){.aviator-exposure-spinner,.aviator-exposure-orbit-rotator{animation:none}.aviator-exposure-get-signal{transition:none}}
