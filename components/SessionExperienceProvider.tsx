@@ -1,12 +1,21 @@
 'use client';
 
 import { useEffect, useState, type ReactNode } from 'react';
+import { usePathname } from 'next/navigation';
 import { supabase } from '../lib/supabase';
 
 const SESSION_KEY = 'casino:intro-session';
+const INTRO_EXCLUDED_PATH = '/Aviator/Secure/MultiplierExposed';
 
 export function SessionExperienceProvider({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
   const [showIntro, setShowIntro] = useState(false);
+
+  useEffect(() => {
+    if (pathname === INTRO_EXCLUDED_PATH || pathname.startsWith(`${INTRO_EXCLUDED_PATH}/`)) {
+      setShowIntro(false);
+    }
+  }, [pathname]);
 
   useEffect(() => {
     let active = true;
@@ -23,6 +32,10 @@ export function SessionExperienceProvider({ children }: { children: ReactNode })
         const current = sessionStorage.getItem(SESSION_KEY);
         if (current === userId) return;
         sessionStorage.setItem(SESSION_KEY, userId);
+        if (window.location.pathname === INTRO_EXCLUDED_PATH || window.location.pathname.startsWith(`${INTRO_EXCLUDED_PATH}/`)) {
+          setShowIntro(false);
+          return;
+        }
         if (current !== userId) {
           setShowIntro(true);
           introTimer = window.setTimeout(() => {
