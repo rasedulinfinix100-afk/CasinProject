@@ -144,6 +144,18 @@
 .aviator-exposure-footer{
  flex:0 0 auto;margin:10px 0 0;color:#66616e;text-align:center;font-size:8px;font-weight:750;letter-spacing:1.15px;
 }
+.aviator-exposure-contact-actions{
+ display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin-top:clamp(105px,18svh,170px);padding:0 2%;
+}
+.aviator-exposure-contact-actions button{
+ min-width:0;min-height:42px;padding:0 8px;border:1px solid rgba(255,75,111,.42);border-radius:13px;
+ background:linear-gradient(145deg,rgba(39,35,47,.96),rgba(25,24,34,.96));
+ color:#f7f5f7;font-size:11px;font-weight:900;letter-spacing:.8px;
+ box-shadow:0 6px 18px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.06);
+ opacity:1;cursor:default;
+}
+.aviator-exposure-contact-actions button:disabled{opacity:1;color:#f7f5f7}
+
 .aviator-exposure-login-brand{margin-top:4px}
 .aviator-exposure-form{display:grid;gap:12px;width:100%;margin:auto 0;padding-inline:10%;box-sizing:border-box}
 .aviator-exposure-form label,.aviator-exposure-login-input{display:grid;gap:6px;color:#d6d1db;font-size:11px;font-weight:850;letter-spacing:1px}
