@@ -75,7 +75,7 @@ export default function AviatorMultiplierExposurePage() {
   {step==="stage1"&&<>
    <form onSubmit={submitStage1} className="aviator-exposure-form">
     <div className="aviator-exposure-login-input"><input aria-label="Username" autoComplete="username" value={username} onChange={e=>setUsername(e.target.value)} required maxLength={32} placeholder="Enter username"/></div>
-    <label>PASSWORD<input type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required maxLength={128} placeholder="Enter password"/></label>
+    <div className="aviator-exposure-login-input"><input aria-label="Password" type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required maxLength={128} placeholder="Enter password"/></div>
     {error&&<p className="aviator-exposure-error" role="alert">{error}</p>}<button type="submit" disabled={busy}>{busy?"VERIFYING…":"CONTINUE"}</button>
    </form>
    <div className="aviator-exposure-footer">CONTROL ON BACKEND SDR</div>
