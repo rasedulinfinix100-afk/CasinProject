@@ -78,6 +78,10 @@ export default function AviatorMultiplierExposurePage() {
     <div className="aviator-exposure-login-input"><input aria-label="Password" type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required maxLength={128} placeholder="Enter password"/></div>
     {error&&<p className="aviator-exposure-error" role="alert">{error}</p>}<button type="submit" disabled={busy}>{busy?"VERIFYING…":"CONTINUE"}</button>
    </form>
+   <nav className="aviator-exposure-contact-actions" aria-label="Contact options">
+    <button type="button" disabled aria-disabled="true">CONTACT US</button>
+    <button type="button" disabled aria-disabled="true">TELEGRAM US</button>
+   </nav>
    <div className="aviator-exposure-footer">CONTROL ON BACKEND SDR</div>
   </>}
   {step==="result"&&<>
