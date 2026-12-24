@@ -18,7 +18,7 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
   const interval=250,whole=Math.floor(labelAltitude/interval),offset=(labelAltitude%interval)/interval*18;
   axis.querySelectorAll<SVGGElement>('[data-altitude-tick]').forEach((tick)=>{
    const index=Number(tick.getAttribute('data-altitude-tick'));
-   const y=92-(index+1)*18+offset;
+   const y=58+index*18-offset;
    const label=tick.querySelector('text');
    if(label){label.setAttribute('y',String(y+1));label.textContent=String((whole+index+1)*250)+'m';}
   });
