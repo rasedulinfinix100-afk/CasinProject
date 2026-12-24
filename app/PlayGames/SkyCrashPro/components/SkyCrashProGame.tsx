@@ -14,11 +14,40 @@ const initialAuto:AutoSettings[]=[{enabled:false,autoCashout:2},{enabled:false,a
 const openStatuses=['pending_debit','queued','active','settlement_pending','refund_pending'];
 type ModalName='history'|'limits'|'rules'|'sound'|'fairness'|'topx'|'topp'|null;
 export default function SkyCrashProGame(){
- const [state,setState]=useState<SkyState|null>(null),[round,setRound]=useState<SkyRound|null>(null),[multiplier,setMultiplier]=useState(1),[bets,setBets]=useState<SkyBet[]>([]),[balance,setBalance]=useState(0),[loading,setLoading]=useState(true),[signedIn,setSignedIn]=useState(false),[error,setError]=useState(''),[busySlot,setBusySlot]=useState<number|null>(null),[stakes,setStakes]=useState<[number,number]>([100,100]),[auto,setAuto]=useState<AutoSettings[]>(initialAuto),[activeSlot,setActiveSlot]=useState<1|2>(1),[leaderboardTop,setLeaderboardTop]=useState<any[]>([]),[leaderboardPlayers,setLeaderboardPlayers]=useState<any[]>([]),[fairnessOpen,setFairnessOpen]=useState(false),[proofRound,setProofRound]=useState<number|null>(null),[clock,setClock]=useState(Date.now()),[drawerOpen,setDrawerOpen]=useState(false),[modal,setModal]=useState<ModalName>(null),[soundOn,setSoundOn]=useState(true),[volume,setVolume]=useState(80);
+ const [state,setState]=useState<SkyState|null>(null),[round,setRound]=useState<SkyRound|null>(null),[multiplier,setMultiplier]=useState(1),[bets,setBets]=useState<SkyBet[]>([]),[balance,setBalance]=useState(0),[loading,setLoading]=useState(true),[signedIn,setSignedIn]=useState(false),[error,setError]=useState(''),[busySlot,setBusySlot]=useState<number|null>(null),[stakes,setStakes]=useState<[number,number]>([100,100]),[auto,setAuto]=useState<AutoSettings[]>(initialAuto),[activeSlot,setActiveSlot]=useState<1|2>(1),[leaderboardTop,setLeaderboardTop]=useState<any[]>([]),[leaderboardPlayers,setLeaderboardPlayers]=useState<any[]>([]),[fairnessOpen,setFairnessOpen]=useState(false),[proofRound,setProofRound]=useState<number|null>(null),[clock,setClock]=useState(Date.now()),[drawerOpen,setDrawerOpen]=useState(false),[modal,setModal]=useState<ModalName>(null),[soundOn,setSoundOn]=useState(true),[volume,setVolume]=useState(80),[backgroundMusicOn,setBackgroundMusicOn]=useState(true);
  const autoAttempted=useRef<Record<number,string|null>>({1:null,2:null}),lastCountdown=useRef<number|null>(null);
+ const backgroundMusicRef=useRef<HTMLAudioElement|null>(null);
  const refresh=useCallback(async()=>{const r=await skyCrashRequest({action:'bootstrap'});if(r.error){setError(r.error.message);setLoading(false);return;}const d=r.data as SkyState;setState(d);setRound(d.round);setMultiplier(Number(d.live_multiplier??1));setBets(d.bets??[]);setBalance(Number(d.balance??0));setLoading(false);setError('');},[]);
  const loadLeaderboard=useCallback(async(mode:'top_x'|'player_x')=>{const r=await skyCrashRequest({action:'leaderboard',mode});if(r.error){setError(r.error.message);return;}const items=Array.isArray(r.data?.items)?r.data.items:[];if(mode==='top_x')setLeaderboardTop(items);else setLeaderboardPlayers(items);},[]);
  useEffect(()=>{document.body.classList.add('skycrash-route');return()=>document.body.classList.remove('skycrash-route');},[]);
+ useEffect(()=>{
+  const audio=backgroundMusicRef.current;
+  if(!audio)return;
+  const inForeground=()=>document.visibilityState==='visible'&&document.hasFocus();
+  const syncPlayback=()=>{
+   if(!backgroundMusicOn||!inForeground()){audio.pause();return;}
+   const result=audio.play();
+   if(result&&typeof result.catch==='function')result.catch(()=>{});
+  };
+  const onVisibility=()=>syncPlayback();
+  const onFocus=()=>syncPlayback();
+  const onBlur=()=>audio.pause();
+  const onFirstInteraction=()=>syncPlayback();
+  document.addEventListener('visibilitychange',onVisibility);
+  window.addEventListener('focus',onFocus);
+  window.addEventListener('blur',onBlur);
+  window.addEventListener('pointerdown',onFirstInteraction,{passive:true});
+  window.addEventListener('keydown',onFirstInteraction);
+  syncPlayback();
+  return()=>{
+   document.removeEventListener('visibilitychange',onVisibility);
+   window.removeEventListener('focus',onFocus);
+   window.removeEventListener('blur',onBlur);
+   window.removeEventListener('pointerdown',onFirstInteraction);
+   window.removeEventListener('keydown',onFirstInteraction);
+   audio.pause();
+  };
+ },[backgroundMusicOn]);
  useEffect(()=>{let active=true;supabase.auth.getSession().then(({data})=>{if(!active)return;setSignedIn(Boolean(data.session));if(data.session)void refresh();else setLoading(false);});return()=>{active=false};},[refresh]);
  useEffect(()=>{if(!signedIn)return;let stopped=false,controller:AbortController|null=null;const connect=async()=>{while(!stopped){controller=new AbortController();try{await skyCrashEngineStream(s=>{if(stopped)return;setRound(s.round??null);setMultiplier(Number(s.live_multiplier??1));},controller.signal);}catch{}if(!stopped)await new Promise(r=>setTimeout(r,450));}};void connect();return()=>{stopped=true;controller?.abort();};},[signedIn]);
  useEffect(()=>{const t=window.setInterval(()=>setClock(Date.now()),1000);return()=>window.clearInterval(t);},[]);
@@ -37,6 +66,7 @@ export default function SkyCrashProGame(){
  useEffect(()=>{if(remain>0&&remain!==lastCountdown.current){lastCountdown.current=remain;if(soundOn){try{const Ctx=window.AudioContext||(window as any).webkitAudioContext;if(Ctx){const ctx=new Ctx(),osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.value=820;gain.gain.setValueAtTime((volume/100)*.08,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.09);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.09);osc.onended=()=>void ctx.close();}}catch{}}}},[remain,soundOn,volume]);
  if(!signedIn&&!loading)return <main className="sky-login"><div className="sky-login-card"><div className="sky-logo-mark">AX</div><h1>SkyCrashPro</h1><p>Sign in to play with your BDT wallet.</p><Link href="/User/Account/login/">LOGIN TO CONTINUE</Link></div></main>;
  return <main className="sky-app">
+  <audio ref={backgroundMusicRef} src="/audio/SkyCrashPro/public_audio_skycrashpro-background-music.mp3" loop preload="auto" />
   <section className="sky-stage-shell">
   <div className="crash-sky-scene" aria-hidden="true"/>
    <header className="sky-header"><div className="sky-header-left"><button className="sky-menu-button" onClick={()=>setDrawerOpen(true)} aria-label="Open menu">☰</button><Link href="/" className="sky-brand"><b>SkyCrashPro</b></Link></div><div className="sky-balance"><b>৳{balance.toLocaleString('en-BD',{minimumFractionDigits:2,maximumFractionDigits:2})}</b></div></header>
@@ -47,7 +77,7 @@ export default function SkyCrashProGame(){
   {state?.availability==='disabled'&&<div className="sky-disabled-note">{state.reason==='MAINTENANCE'?'GAME UNDER MAINTENANCE':state.reason==='EMERGENCY_STOP'?'GAME TEMPORARILY STOPPED':'GAME IS CURRENTLY DISABLED'}<small>Admin must enable SkyCrash Pro before real-money play.</small></div>}
   <SkyCrashBetSlot slot={activeSlot} bet={selectedBet} otherBet={currentBets[activeSlot===1?1:0]} stake={stakes[activeSlot-1]} min={Number(config.min_bet_bdt??1)} max={Number(config.max_bet_bdt??10000)} quick={quick} phase={round?.phase??'BETTING_OPEN'} multiplier={multiplier} maxPayout={Number(config.maximum_gross_payout_bdt??100000)} busy={busySlot===activeSlot} auto={auto[activeSlot-1]} onSelectSlot={setActiveSlot} onStake={v=>setStake(activeSlot,v)} onAuto={p=>updateAuto(activeSlot,p)} onBet={()=>void placeBet(activeSlot)} onCashout={()=>void cashout(activeSlot)} onCancel={()=>void cancel(activeSlot)}/>
   <footer className="sky-foot-bar"><button onClick={()=>{setModal('topx');void loadLeaderboard('top_x');}}>♨ <span>TOP X</span></button><button onClick={()=>{setModal('topp');void loadLeaderboard('player_x');}}>♛ <span>PLAYER X</span></button></footer>
-  <aside className={'sky-drawer '+(drawerOpen?'open':'')} aria-hidden={!drawerOpen}><div className="sky-drawer-head"><b>MENU</b><button onClick={()=>setDrawerOpen(false)}>×</button></div>{([{id:'history',label:'History',icon:'◷'},{id:'limits',label:'Bet Limit',icon:'☷'},{id:'rules',label:'Game Rules',icon:'▤'},{id:'sound',label:'Sound',icon:'♫'},{id:'fairness',label:'Fairness',icon:'⛨'}] as const).map(x=><button className="sky-drawer-item" key={x.id} onClick={()=>{setDrawerOpen(false);if(x.id==='fairness')openProof();else setModal(x.id);}}><span>{x.icon}</span>{x.label}</button>)}</aside>
+  <aside className={'sky-drawer '+(drawerOpen?'open':'')} aria-hidden={!drawerOpen}><div className="sky-drawer-head"><b>MENU</b><button onClick={()=>setDrawerOpen(false)}>×</button></div>{([{id:'history',label:'History',icon:'◷'},{id:'limits',label:'Bet Limit',icon:'☷'},{id:'rules',label:'Game Rules',icon:'▤'},{id:'sound',label:'Sound',icon:'♫'},{id:'fairness',label:'Fairness',icon:'⛨'}] as const).map(x=><button className="sky-drawer-item" key={x.id} onClick={()=>{setDrawerOpen(false);if(x.id==='fairness')openProof();else setModal(x.id);}}><span>{x.icon}</span>{x.label}</button>)}<button className="sky-drawer-item sky-background-music-toggle" aria-pressed={backgroundMusicOn} onClick={()=>setBackgroundMusicOn(x=>!x)}><span>♫</span><span className="sky-background-music-label">Background Music</span><b>{backgroundMusicOn?'ON':'OFF'}</b></button></aside>
   {drawerOpen&&<button className="sky-scrim" aria-label="Close menu" onClick={()=>setDrawerOpen(false)}/>}
   {modal&&<>{(modal==='topx'||modal==='topp')&&<div className="sky-leaderboard-scrim" onClick={()=>setModal(null)}/>}<div className={'sky-full-modal '+((modal==='topx'||modal==='topp')?'sky-leaderboard-drawer':'')}><header><b>{modal==='topx'?'Top 10 Higher Multipliers':modal==='topp'?'Top 10 Player Cashouts':modal==='history'?'History':modal==='limits'?'Bet Limit':modal==='rules'?'Game Rules':'Sound'}</b><button onClick={()=>setModal(null)}>×</button></header><div className="sky-modal-content">
    {modal==='history'&&<table><thead><tr><th>Round</th><th>Crash</th><th>Verify</th></tr></thead><tbody>{history.map(x=><tr key={x.round_no}><td>#{x.round_no}</td><td>{Number(x.crash_multiplier).toFixed(2)}×</td><td><button onClick={()=>openProof(x.round_no)}>Proof</button></td></tr>)}</tbody></table>}
