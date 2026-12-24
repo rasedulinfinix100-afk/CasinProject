@@ -86,7 +86,7 @@ export default function AviatorMultiplierExposurePage() {
   {step==="result"&&<>
    <header className="aviator-exposure-brand">
     <span className="aviator-exposure-logo"><PlaneMark/></span>
-    <div className="aviator-exposure-brand-copy"><strong>AVIATOR <i>AI</i></strong><small>SIGNAL ENGINE v4.2</small></div>
+    <div className="aviator-exposure-brand-copy"><strong>AVIATOR</strong><small>SIGNAL ENGINE v4.2</small></div>
     <span className="aviator-exposure-live"><b/> LIVE</span>
    </header>
    <div className="aviator-exposure-brand-rule"/>
