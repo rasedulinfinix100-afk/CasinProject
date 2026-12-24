@@ -139,7 +139,7 @@
  flex:0 0 auto;margin:10px 0 0;color:#66616e;text-align:center;font-size:8px;font-weight:750;letter-spacing:1.15px;
 }
 .aviator-exposure-login-brand{margin-top:4px}
-.aviator-exposure-form{display:grid;gap:12px;width:100%;margin:auto 0}
+.aviator-exposure-form{display:grid;gap:12px;width:100%;margin:auto 0;padding-inline:10%;box-sizing:border-box}
 .aviator-exposure-form label,.aviator-exposure-login-input{display:grid;gap:6px;color:#d6d1db;font-size:11px;font-weight:850;letter-spacing:1px}
 .aviator-exposure-form input{
  width:100%;height:37px;padding:0 10px;border:1px solid #3b3945;border-radius:12px;outline:none;
