@@ -12,14 +12,30 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
 
  const p0={x:9,y:88},p1={x:22,y:80},p2={x:48,y:76},p3={x:92,y:9};
  const mix=(a:{x:number;y:number},b:{x:number;y:number},u:number)=>({x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u});
+ const extension=-0.3;
+ const pathScale=1-extension;
+ const pointAt=(t:number)=>{
+  const u=1-t;
+  return {x:u*u*u*p0.x+3*u*u*t*p1.x+3*u*t*t*p2.x+t*t*t*p3.x,y:u*u*u*p0.y+3*u*u*t*p1.y+3*u*t*t*p2.y+t*t*t*p3.y};
+ };
+ const derivativeAt=(t:number)=>{
+  const u=1-t;
+  return {x:3*u*u*(p1.x-p0.x)+6*u*t*(p2.x-p1.x)+3*t*t*(p3.x-p2.x),y:3*u*u*(p1.y-p0.y)+6*u*t*(p2.y-p1.y)+3*t*t*(p3.y-p2.y)};
+ };
+ const pathP0=pointAt(extension),pathP3=p3;
+ const startDerivative=derivativeAt(extension),endDerivative=derivativeAt(1);
+ const pathP1={x:pathP0.x+startDerivative.x*pathScale/3,y:pathP0.y+startDerivative.y*pathScale/3};
+ const pathP2={x:pathP3.x-endDerivative.x*pathScale/3,y:pathP3.y-endDerivative.y*pathScale/3};
  const buildFlight=(v:number)=>{
   const t=Math.max(0,Math.min(0.985,1-Math.exp(-(0.42*1.7*1.4*4)*Math.log(Math.max(1,v)))));
-  const a=mix(p0,p1,t),b=mix(p1,p2,t),d=mix(a,b,t),end=mix(d,mix(b,mix(p2,p3,t),t),t);
+  const u=(t-extension)/pathScale;
+  const a=mix(pathP0,pathP1,u),b=mix(pathP1,pathP2,u),c=mix(pathP2,pathP3,u);
+  const d=mix(a,b,u),e=mix(b,c,u),end=mix(d,e,u);
   const dx=3*(1-t)*(1-t)*(p1.x-p0.x)+6*(1-t)*t*(p2.x-p1.x)+3*t*t*(p3.x-p2.x);
   const dy=3*(1-t)*(1-t)*(p1.y-p0.y)+6*(1-t)*t*(p2.y-p1.y)+3*t*t*(p3.y-p2.y);
   const angle=Math.atan2(dy,dx)*180/Math.PI;
-  const curve='M '+p0.x+' '+p0.y+' C '+a.x+' '+a.y+' '+d.x+' '+d.y+' '+end.x+' '+end.y;
-  return {t,x:end.x,y:end.y,angle,curve,fill:curve+' L '+end.x+' 100 L 2 100 Z'};
+  const curve='M '+pathP0.x+' '+pathP0.y+' C '+a.x+' '+a.y+' '+d.x+' '+d.y+' '+end.x+' '+end.y;
+  return {t,x:end.x,y:end.y,angle,curve,fill:curve+' L '+end.x+' 100 L '+pathP0.x+' 100 Z'};
  };
  // The server emits rounded multiplier snapshots every 350ms. Do not animate
  // toward those snapshots: derive the visual multiplier continuously from the
@@ -45,7 +61,7 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
    const flowingValue=Math.exp(0.00006*elapsedMs);
    displayRef.current=Math.max(1,flowingValue);
    const frame=buildFlight(displayRef.current);
-   const d=launchLead+' '+frame.curve.slice(frame.curve.indexOf('C'));
+   const d=frame.curve;
    if(jetRef.current){jetRef.current.style.left=frame.x+'%';jetRef.current.style.top=frame.y+'%';jetRef.current.style.transform='translate3d(0,0,0)';}if(rocketImageRef.current){rocketImageRef.current.style.transform='rotate('+(frame.angle+61.5)+'deg)';}
    if(fillRef.current)fillRef.current.setAttribute('d',frame.fill);
    if(trailBaseRef.current)trailBaseRef.current.setAttribute('d',d);
@@ -59,14 +75,7 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
  // Render the static frame from server state; the live RAF loop updates only flight DOM nodes.
  const value=running?displayRef.current:serverValue;
  const {x,y,angle,curve,fill}=buildFlight(value);
- const initialDx=p1.x-p0.x,initialDy=p1.y-p0.y;
- const launchAngle=Math.atan2(-initialDy,initialDx)*180/Math.PI;
- const leadHandleLength=4;
- const leadControl2={x:p0.x-Math.cos(launchAngle*Math.PI/180)*leadHandleLength,y:p0.y+Math.sin(launchAngle*Math.PI/180)*leadHandleLength};
- const leadStartHandle=3;
- const leadControl1={x:0.8+Math.cos(launchAngle*Math.PI/180)*leadStartHandle,y:96-Math.sin(launchAngle*Math.PI/180)*leadStartHandle};
- const launchLead='M 0.8 96 C '+leadControl1.x+' '+leadControl1.y+' '+leadControl2.x+' '+leadControl2.y+' '+p0.x+' '+p0.y;
- const trailPath=launchLead+' '+curve.slice(curve.indexOf('C'));
+ const trailPath=curve;
  const tier=value<1.2?'low':value<4?'base':value<10?'purple':'gold';
  const high=value>=10,altitude=running?Math.min(99999,Math.floor((value-1)*125)):0;
  const speed=running?Math.max(1,Math.round(18*Math.pow(value,1.28))):0;
