@@ -1,464 +1,182 @@
-/* Sky-dark premium responsive UI for the secure multiplier exposure page */
 :root{
-  --ex-bg:#050914;
-  --ex-panel:#0b1425;
-  --ex-panel-2:#101d32;
-  --ex-line:rgba(112,190,255,.19);
-  --ex-text:#f3f8ff;
-  --ex-muted:#91a4bd;
-  --ex-cyan:#59d7ff;
-  --ex-blue:#397dff;
-  --ex-violet:#8d7bff;
-  --ex-alert:#ff668e;
+ --avi-bg:#09090e;--avi-card:#17171f;--avi-card2:#20202b;--avi-line:#30303b;
+ --avi-text:#f7f5f7;--avi-muted:#a5a2ae;--avi-red:#f3264b;--avi-pink:#ff4167;
+ --avi-blue:#72aaff;--avi-purple:#c28aff;--avi-green:#43d3a5;
 }
-.aviator-exposure-shell,
-.aviator-exposure-shell-result{
-  width:100%;
-  min-height:100svh;
-  margin:0;
-  padding:0;
-  display:grid;
-  place-items:stretch center;
-  overflow-x:hidden;
-  background:
-    radial-gradient(ellipse at 50% -12%,rgba(35,104,190,.24),transparent 48%),
-    linear-gradient(180deg,#080f1d 0%,var(--ex-bg) 58%,#03060d 100%);
-  color:var(--ex-text);
-  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+*{box-sizing:border-box}
+.aviator-exposure-shell,.aviator-exposure-shell-result{
+ width:100%;min-height:100svh;margin:0;padding:0;overflow-x:hidden;
+ display:grid;place-items:stretch center;
+ background:radial-gradient(ellipse at 50% 0%,rgba(111,20,49,.2),transparent 38%),#09090e;
+ color:var(--avi-text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
 .aviator-exposure-card{
-  position:relative;
-  isolation:isolate;
-  box-sizing:border-box;
-  width:min(100%,480px);
-  height:100svh;
-  min-height:0;
-  margin:0 auto;
-  padding:clamp(14px,2.8svh,26px) clamp(18px,5.5vw,30px) max(16px,env(safe-area-inset-bottom));
-  display:flex;
-  flex-direction:column;
-  overflow:hidden;
-  border:0;
-  border-radius:0;
-  background:
-    radial-gradient(ellipse at 50% 0%,rgba(42,112,195,.15),transparent 42%),
-    linear-gradient(160deg,#0b1528 0%,#070d19 58%,#050914 100%);
-  color:var(--ex-text);
+ position:relative;isolation:isolate;display:flex;flex-direction:column;
+ width:min(100%,520px);height:100svh;min-height:0;margin:0 auto;
+ padding:clamp(16px,3svh,28px) clamp(18px,5.8vw,30px) max(14px,env(safe-area-inset-bottom));
+ overflow:hidden;border:1px solid rgba(255,255,255,.075);border-radius:0;
+ background:linear-gradient(155deg,#19151d 0%,#14141c 34%,#11121a 100%);
+ color:var(--avi-text);box-shadow:0 0 65px rgba(0,0,0,.4);
 }
 .aviator-exposure-card::before{
-  content:"";
-  position:absolute;
-  z-index:-1;
-  top:-150px;
-  left:50%;
-  width:min(112vw,520px);
-  height:310px;
-  transform:translateX(-50%);
-  border:1px solid rgba(79,190,255,.12);
-  border-radius:50%;
-  background:radial-gradient(ellipse,rgba(32,115,201,.18),rgba(8,18,35,.02) 68%,transparent 72%);
-  box-shadow:0 0 90px rgba(34,126,218,.12);
-  pointer-events:none;
+ content:"";position:absolute;z-index:-1;inset:0 0 auto;height:38%;
+ background:radial-gradient(ellipse at 50% 0%,rgba(242,32,72,.1),transparent 72%);pointer-events:none;
 }
-.aviator-exposure-card::after{
-  content:"";
-  position:absolute;
-  z-index:-1;
-  right:-100px;
-  bottom:-140px;
-  width:260px;
-  height:260px;
-  border-radius:50%;
-  background:radial-gradient(circle,rgba(73,102,255,.12),transparent 68%);
-  pointer-events:none;
+.aviator-exposure-brand,.aviator-exposure-login-brand{
+ display:flex;align-items:center;gap:14px;width:100%;min-height:68px;flex:0 0 auto;
 }
-.aviator-exposure-plane{
-  position:relative;
-  isolation:isolate;
-  box-sizing:border-box;
-  width:100%;
-  height:clamp(108px,17svh,158px);
-  flex:0 0 auto;
-  margin:0 auto clamp(12px,2svh,20px);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
-  border:1px solid rgba(103,194,255,.23);
-  border-radius:20px;
-  background:
-    radial-gradient(ellipse at 50% 48%,rgba(52,133,224,.2),transparent 57%),
-    linear-gradient(145deg,rgba(19,43,73,.96),rgba(7,15,29,.98));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.055),0 12px 32px rgba(0,0,0,.24),0 0 28px rgba(47,151,255,.08);
+.aviator-exposure-logo{
+ width:66px;height:66px;flex:0 0 66px;display:grid;place-items:center;
+ border-radius:19px;background:linear-gradient(145deg,#ff334f,#d9163e);
+ color:white;box-shadow:0 9px 27px rgba(244,31,70,.23),inset 0 1px 0 rgba(255,255,255,.24);
 }
-.aviator-exposure-plane::after{
-  content:"";
-  position:absolute;
-  inset:9px;
-  z-index:-1;
-  border:1px solid rgba(116,204,255,.08);
-  border-radius:14px;
-  pointer-events:none;
+.aviator-exposure-logo svg{width:34px;height:34px}
+.aviator-exposure-brand-copy,.aviator-exposure-login-brand>div{min-width:0;display:flex;flex-direction:column;gap:4px}
+.aviator-exposure-brand-copy strong,.aviator-exposure-login-brand strong{
+ color:#f8f6f8;font-size:clamp(23px,6vw,32px);font-weight:850;line-height:1.02;letter-spacing:1px;white-space:nowrap;
 }
-.aviator-exposure-plane img{
-  display:block;
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  object-position:center;
-  filter:drop-shadow(0 8px 15px rgba(0,0,0,.35));
+.aviator-exposure-brand-copy strong i,.aviator-exposure-login-brand strong i{color:var(--avi-pink);font-style:normal}
+.aviator-exposure-brand-copy small,.aviator-exposure-login-brand small{
+ color:#aaa6b2;font-size:clamp(10px,3vw,14px);font-weight:550;letter-spacing:1.15px;white-space:nowrap;
 }
-.aviator-exposure-brand{
-  margin:0 0 12px;
-  color:var(--ex-text);
-  font-size:clamp(23px,6vw,30px);
-  font-weight:900;
-  letter-spacing:2px;
+.aviator-exposure-live{
+ margin-left:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ min-width:91px;padding:10px 13px;border:1px solid rgba(67,211,165,.28);border-radius:999px;
+ background:rgba(34,145,111,.1);color:var(--avi-green);font-size:12px;font-weight:850;letter-spacing:1.3px;
+ box-shadow:inset 0 0 15px rgba(67,211,165,.04);
 }
-.aviator-exposure-brand span{color:var(--ex-cyan);font-size:11px;letter-spacing:2px}
-.aviator-exposure-eyebrow{
-  margin:0 0 8px;
-  color:var(--ex-cyan);
-  font-size:10px;
-  font-weight:850;
-  letter-spacing:1.8px;
+.aviator-exposure-live b{width:9px;height:9px;border-radius:50%;background:var(--avi-green);box-shadow:0 0 11px rgba(67,211,165,.7)}
+.aviator-exposure-brand-rule,.aviator-exposure-login-divider{
+ height:1px;flex:0 0 1px;margin:clamp(17px,3svh,25px) 0 clamp(18px,3svh,27px);
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.16) 8%,rgba(255,255,255,.13) 92%,transparent);
 }
-.aviator-exposure-card h1{
-  margin:0 0 8px;
-  color:var(--ex-text);
-  font-size:clamp(24px,6vw,31px);
-  line-height:1.12;
-  font-weight:850;
+.aviator-exposure-recent{flex:0 0 auto}
+.aviator-exposure-recent h2{
+ margin:0 0 14px;color:#b7b4bf;font-size:clamp(13px,3.8vw,17px);font-weight:800;letter-spacing:1.35px;
 }
-.aviator-exposure-subtitle{
-  margin:0 0 14px;
-  color:var(--ex-muted);
-  font-size:13px;
-  line-height:1.45;
+.aviator-exposure-signal-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.aviator-exposure-signal-chip{
+ min-width:0;min-height:46px;display:grid;place-items:center;padding:5px 3px;
+ border:1px solid #3a3944;border-radius:13px;background:linear-gradient(145deg,#25242e,#1d1c26);
+ color:#85818e;font-size:clamp(16px,4.7vw,21px);font-weight:850;letter-spacing:-.5px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 5px 12px rgba(0,0,0,.13);
 }
-.aviator-exposure-form{display:grid;gap:13px}
-.aviator-exposure-form label{
-  display:grid;
-  gap:7px;
-  color:#dceaff;
-  font-size:13px;
-  font-weight:750;
+.aviator-exposure-signal-chip.signal-0{color:var(--avi-blue)}
+.aviator-exposure-signal-chip.signal-1{color:var(--avi-purple)}
+.aviator-exposure-signal-chip.signal-2{color:#f17b98}
+.aviator-exposure-signal-chip.signal-3{color:var(--avi-blue)}
+.aviator-exposure-data-note{margin:6px 0 0;color:#77727f;font-size:8px;font-weight:750;letter-spacing:1px;text-align:right}
+.aviator-exposure-signal-core{
+ min-height:0;flex:1 1 auto;display:grid;place-items:center;padding:clamp(8px,2svh,20px) 0;
 }
+.aviator-exposure-signal-orbit{
+ position:relative;width:min(66vw,clamp(220px,48svh,330px));aspect-ratio:1/1;
+ display:grid;place-items:center;border:3px dashed rgba(238,47,91,.77);border-radius:50%;
+ filter:drop-shadow(0 0 8px rgba(238,47,91,.12));
+}
+.aviator-exposure-signal-orbit::before{
+ content:"";position:absolute;inset:9px;border:2px solid rgba(224,38,78,.26);border-radius:50%;
+ box-shadow:inset 0 0 35px rgba(238,47,91,.035),0 0 22px rgba(238,47,91,.07);
+}
+.aviator-exposure-signal-orbit::after{
+ content:"";position:absolute;inset:18px;border:1px solid rgba(255,255,255,.035);border-radius:50%;
+}
+.aviator-exposure-signal-inner{
+ position:relative;z-index:1;width:100%;height:100%;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;gap:clamp(12px,3svh,24px);text-align:center;
+}
+.aviator-exposure-ready{color:#aaa6b3;font-size:clamp(13px,3.8vw,18px);font-weight:650;letter-spacing:4px}
+.aviator-exposure-signal-inner>strong{
+ color:#fff;font-size:clamp(47px,13vw,76px);font-weight:950;line-height:1;letter-spacing:-2px;
+ text-shadow:0 0 24px rgba(255,255,255,.07);font-variant-numeric:tabular-nums;
+}
+.aviator-exposure-signal-inner>strong small{font-size:.5em;color:#e8e4e9;margin-left:2px}
+.aviator-exposure-round-label{color:#777481;font-size:9px;font-weight:800;letter-spacing:1.4px}
+.aviator-exposure-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;flex:0 0 auto;margin:0 0 12px}
+.aviator-exposure-metric-card{
+ min-width:0;min-height:91px;display:flex;align-items:center;gap:12px;padding:13px 12px;
+ border:1px solid #34333e;border-radius:21px;
+ background:linear-gradient(145deg,#24232e,#1c1c26);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 8px 20px rgba(0,0,0,.16);
+}
+.aviator-exposure-metric-icon{width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center}
+.aviator-exposure-metric-icon svg{width:23px;height:23px}
+.aviator-exposure-metric-icon.server{color:#ff496c}
+.aviator-exposure-metric-icon.stability{color:var(--avi-green)}
+.aviator-exposure-metric-card>div{min-width:0;display:flex;flex-direction:column;gap:3px}
+.aviator-exposure-metric-card small{color:#aaa6b2;font-size:clamp(9px,2.7vw,12px);font-weight:650;letter-spacing:.45px;white-space:nowrap}
+.aviator-exposure-metric-card strong{color:#f5f3f7;font-size:clamp(14px,4vw,19px);font-weight:850;line-height:1.15;white-space:nowrap}
+.aviator-exposure-metric-card em{color:#797582;font-size:7px;font-style:normal;font-weight:700;letter-spacing:.45px;white-space:nowrap}
+.aviator-exposure-session-strip{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;flex:0 0 auto;
+ margin:0 0 10px;padding:8px 2px;border-top:1px solid rgba(255,255,255,.07);
+ color:#8e8996;font-size:9px;font-weight:800;letter-spacing:1.2px;
+}
+.aviator-exposure-session-strip strong{color:#e7e2eb;font-size:13px;font-variant-numeric:tabular-nums}
+.aviator-exposure-get-signal{
+ width:100%;min-height:clamp(58px,9svh,76px);flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:13px;
+ margin:0;padding:12px 18px;border:0;border-radius:24px;
+ background:linear-gradient(105deg,#f01836 0%,#fa214c 55%,#ff315d 100%);
+ color:white;font-size:clamp(18px,5vw,23px);font-weight:950;letter-spacing:2px;
+ box-shadow:0 10px 30px rgba(243,28,67,.25),inset 0 1px 0 rgba(255,255,255,.23);
+ text-shadow:0 1px 2px rgba(0,0,0,.12);transition:filter .18s ease,transform .18s ease;
+}
+.aviator-exposure-get-signal span{font-size:1.35em;line-height:.8}
+.aviator-exposure-get-signal:active{transform:scale(.985)}
+.aviator-exposure-get-signal:disabled{opacity:.65;filter:saturate(.75)}
+.aviator-exposure-footer{
+ flex:0 0 auto;margin:10px 0 0;color:#66616e;text-align:center;font-size:8px;font-weight:750;letter-spacing:1.15px;
+}
+.aviator-exposure-login-brand{margin-top:4px}
+.aviator-exposure-form{display:grid;gap:15px;width:100%;margin:auto 0}
+.aviator-exposure-form-heading{margin-bottom:2px;color:#f2eff4;font-size:18px;font-weight:900;letter-spacing:1.7px}
+.aviator-exposure-form label{display:grid;gap:8px;color:#d6d1db;font-size:12px;font-weight:850;letter-spacing:1px}
 .aviator-exposure-form input{
-  box-sizing:border-box;
-  width:100%;
-  height:50px;
-  padding:0 14px;
-  border:1px solid rgba(111,188,255,.28);
-  border-radius:12px;
-  outline:none;
-  background:rgba(13,29,51,.92);
-  color:var(--ex-text);
-  font:inherit;
-  font-size:16px;
-  box-shadow:inset 0 1px 4px rgba(0,0,0,.24);
+ width:100%;height:52px;padding:0 15px;border:1px solid #3b3945;border-radius:13px;outline:none;
+ background:#201f29;color:#fff;font:inherit;font-size:16px;letter-spacing:0;
 }
-.aviator-exposure-form input:focus{
-  border-color:var(--ex-cyan);
-  box-shadow:0 0 0 3px rgba(89,215,255,.12),0 0 22px rgba(89,215,255,.08);
-}
-.aviator-exposure-card button{
-  box-sizing:border-box;
-  width:100%;
-  min-height:54px;
-  flex:0 0 auto;
-  margin:16px 0 0;
-  border:1px solid rgba(139,220,255,.55);
-  border-radius:14px;
-  background:linear-gradient(105deg,#2465e8 0%,#287fdc 52%,#24a6d1 100%);
-  color:#fff;
-  font-size:15px;
-  font-weight:900;
-  letter-spacing:1px;
-  box-shadow:0 8px 24px rgba(30,111,231,.24),inset 0 1px 0 rgba(255,255,255,.2);
-}
-.aviator-exposure-card button:disabled{opacity:.58}
-.aviator-exposure-card .aviator-exposure-back{
-  min-height:36px;
-  margin-top:8px;
-  border-color:transparent;
-  background:transparent;
-  color:var(--ex-cyan);
-  font-size:12px;
-  box-shadow:none;
+.aviator-exposure-form input::placeholder{color:#77727f}
+.aviator-exposure-form input:focus{border-color:#fa4167;box-shadow:0 0 0 3px rgba(250,65,103,.12)}
+.aviator-exposure-form button{
+ min-height:56px;margin-top:5px;border:0;border-radius:17px;background:linear-gradient(105deg,#f01836,#ff315d);
+ color:white;font-size:16px;font-weight:900;letter-spacing:1.4px;box-shadow:0 8px 25px rgba(243,28,67,.2);
 }
 .aviator-exposure-error{
-  margin:8px 0 0;
-  padding:10px 12px;
-  border:1px solid rgba(255,102,142,.28);
-  border-radius:11px;
-  background:rgba(111,25,58,.18);
-  color:#ff9bb4;
-  font-size:12px;
-  line-height:1.4;
+ margin:4px 0;padding:11px 13px;border:1px solid rgba(255,90,124,.28);border-radius:12px;
+ background:rgba(122,25,48,.2);color:#ff9bad;font-size:12px;line-height:1.45;
 }
-.aviator-exposure-footer{
-  margin:auto 0 0;
-  padding:12px 0 2px;
-  color:#60758f;
-  text-align:center;
-  font-size:9px;
-  font-weight:800;
-  letter-spacing:1.3px;
-}
-.aviator-exposure-shell-result{display:block}
-.aviator-exposure-result-page{
-  position:relative;
-  display:flex;
-  flex-direction:column;
-  box-sizing:border-box;
-  width:min(100%,480px);
-  height:100svh;
-  min-height:0;
-  margin:0 auto;
-  padding:clamp(10px,1.8svh,18px) clamp(17px,5.5vw,28px) max(12px,env(safe-area-inset-bottom));
-  overflow:hidden;
-  background:
-    radial-gradient(ellipse at 50% 0%,rgba(39,119,210,.18),transparent 43%),
-    linear-gradient(180deg,#0b1629 0%,#070e1b 54%,#050914 100%);
-  color:var(--ex-text);
-}
-.aviator-exposure-result-page::before{
-  content:"";
-  position:absolute;
-  z-index:0;
-  top:-100px;
-  left:-20%;
-  width:140%;
-  height:clamp(190px,30svh,255px);
-  border:1px solid rgba(78,190,255,.14);
-  border-radius:0 0 50% 44%;
-  background:
-    radial-gradient(ellipse at 50% 15%,rgba(33,111,204,.24),transparent 67%),
-    linear-gradient(145deg,rgba(15,38,68,.6),rgba(7,14,27,.08));
-  box-shadow:0 22px 55px rgba(0,0,0,.18);
-  pointer-events:none;
-}
-.aviator-exposure-result-page::after{
-  content:"";
-  position:absolute;
-  z-index:0;
-  top:clamp(105px,16svh,150px);
-  left:50%;
-  width:min(75vw,330px);
-  height:1px;
-  transform:translateX(-50%);
-  background:linear-gradient(90deg,transparent,rgba(89,215,255,.34),transparent);
-  pointer-events:none;
-}
-.aviator-exposure-result-page>*{position:relative;z-index:1}
-.aviator-exposure-result-page .aviator-exposure-plane{
-  height:clamp(100px,16svh,145px);
-  flex:0 0 auto;
-  margin:clamp(8px,1.6svh,15px) auto clamp(10px,1.8svh,17px);
-  border-color:rgba(103,194,255,.24);
-  border-radius:19px;
-  background:linear-gradient(145deg,rgba(16,39,68,.88),rgba(7,15,29,.92));
-}
-.aviator-exposure-result-page .aviator-exposure-session{
-  box-sizing:border-box;
-  width:100%;
-  min-height:58px;
-  flex:0 0 58px;
-  margin:0 0 clamp(12px,2svh,18px);
-  padding:10px 14px;
-  display:flex;
-  flex-direction:row;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  border:1px solid rgba(91,202,255,.38);
-  border-radius:14px;
-  background:linear-gradient(105deg,rgba(14,35,61,.96),rgba(12,25,47,.96));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 8px 22px rgba(0,0,0,.18),0 0 18px rgba(52,161,255,.06);
-}
-.aviator-exposure-result-page .aviator-exposure-session span{
-  color:#9bb5d2;
-  font-size:clamp(10px,2.9vw,12px);
-  line-height:1.2;
-  font-weight:850;
-  letter-spacing:1.1px;
-}
-.aviator-exposure-result-page .aviator-exposure-countdown{
-  display:inline-flex;
-  min-width:70px;
-  justify-content:flex-end;
-  color:var(--ex-cyan);
-  font-size:clamp(19px,5vw,23px);
-  line-height:1;
-  font-weight:900;
-  font-variant-numeric:tabular-nums;
-  text-shadow:0 0 16px rgba(89,215,255,.28);
-}
-.aviator-exposure-result-page .aviator-exposure-next-title{
-  display:block;
-  width:100%;
-  margin:0 0 clamp(8px,1.5svh,13px);
-  color:#f2f7ff;
-  font-size:clamp(27px,7.5vw,35px);
-  line-height:1.08;
-  font-weight:900;
-  letter-spacing:-.8px;
-  text-shadow:0 4px 20px rgba(0,0,0,.22);
-}
-.aviator-exposure-result-page .aviator-exposure-result{
-  box-sizing:border-box;
-  width:100%;
-  min-height:0;
-  flex:1 1 auto;
-  margin:0 0 clamp(9px,1.5svh,14px);
-  padding:clamp(8px,1.5svh,13px) 12px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:clamp(7px,1.2svh,11px);
-  border:1px solid rgba(104,173,255,.19);
-  border-radius:20px;
-  background:
-    radial-gradient(ellipse at 50% 45%,rgba(31,102,184,.18),transparent 62%),
-    linear-gradient(145deg,rgba(15,29,51,.96),rgba(8,17,32,.98));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 12px 30px rgba(0,0,0,.22);
-}
-.aviator-exposure-result-page .aviator-exposure-result>span{
-  color:#9ab2d0;
-  font-size:11px;
-  font-weight:900;
-  letter-spacing:1.7px;
-}
-.aviator-exposure-multiplier-ring{
-  position:relative;
-  width:clamp(112px,22svh,158px);
-  height:clamp(112px,22svh,158px);
-  flex:0 0 auto;
-  display:grid;
-  place-items:center;
-  border:2px solid rgba(89,215,255,.9);
-  border-radius:50%;
-  background:radial-gradient(circle,rgba(39,123,207,.18),rgba(8,20,37,.4) 69%);
-  box-shadow:0 0 0 7px rgba(69,156,255,.055),0 0 28px rgba(59,190,255,.16),inset 0 0 25px rgba(46,145,255,.1);
-}
-.aviator-exposure-multiplier-ring::before,
-.aviator-exposure-multiplier-ring::after{
-  content:"";
-  position:absolute;
-  inset:7px;
-  border:1px solid rgba(126,151,255,.58);
-  border-radius:50%;
-}
-.aviator-exposure-multiplier-ring::after{
-  inset:-7px 5px 5px -7px;
-  border-color:transparent rgba(89,215,255,.9) rgba(89,215,255,.9) transparent;
-  transform:rotate(32deg);
-  filter:drop-shadow(0 0 5px rgba(89,215,255,.45));
-}
-.aviator-exposure-result-page .aviator-exposure-multiplier-value{
-  display:inline-block;
-  color:#f5fbff;
-  font-size:clamp(30px,8vw,39px);
-  line-height:1;
-  font-weight:950;
-  letter-spacing:-1.5px;
-  text-shadow:0 0 22px rgba(89,215,255,.2);
-  font-variant-numeric:tabular-nums;
-}
-.aviator-exposure-result-page .aviator-exposure-multiplier-value small{
-  margin-left:2px;
-  color:var(--ex-cyan);
-  font-size:17px;
-}
-.aviator-exposure-result-page .aviator-exposure-result em{
-  color:#79dfff;
-  font-size:10px;
-  font-style:normal;
-  font-weight:900;
-  letter-spacing:1.5px;
-}
-.aviator-exposure-result-page .aviator-exposure-not-ready{
-  box-sizing:border-box;
-  width:100%;
-  min-height:0;
-  flex:1 1 auto;
-  margin:0 0 clamp(9px,1.5svh,14px);
-  padding:18px 15px;
-  display:grid;
-  align-content:center;
-  justify-items:center;
-  gap:9px;
-  border:1px solid rgba(91,202,255,.25);
-  border-radius:18px;
-  background:linear-gradient(145deg,rgba(15,35,59,.96),rgba(8,18,33,.98));
-  text-align:center;
-}
-.aviator-exposure-result-page .aviator-exposure-not-ready-title{
-  color:#e8f6ff;
-  font-size:clamp(16px,4.5vw,19px);
-  line-height:1.25;
-  font-weight:900;
-}
-.aviator-exposure-result-page .aviator-exposure-not-ready>span:not(.aviator-exposure-not-ready-title){
-  color:var(--ex-muted);
-  font-size:13px;
-  line-height:1.4;
-}
-.aviator-exposure-result-page .aviator-exposure-error{flex:0 0 auto}
-.aviator-exposure-result-page button:not(.aviator-exposure-back){
-  width:100%;
-  min-height:clamp(48px,7.5svh,58px);
-  flex:0 0 auto;
-  margin:0;
-  border:1px solid rgba(132,222,255,.58);
-  border-radius:15px;
-  background:linear-gradient(105deg,#245ee5 0%,#287ddd 52%,#1da6c9 100%);
-  color:#fff;
-  font-size:clamp(15px,4.2vw,18px);
-  font-weight:950;
-  letter-spacing:1.1px;
-  box-shadow:0 8px 24px rgba(25,111,230,.25),inset 0 1px 0 rgba(255,255,255,.22);
-}
-.aviator-exposure-result-page .aviator-exposure-back{color:var(--ex-cyan)}
-.aviator-exposure-result-page .aviator-exposure-footer{display:none}
-.aviator-exposure-unavailable{text-align:center;justify-content:center}
-.aviator-exposure-unavailable>span{color:var(--ex-cyan);font-size:52px;font-weight:950;text-shadow:0 0 25px rgba(89,215,255,.25)}
-.aviator-exposure-unavailable h1{margin-top:10px}
-.aviator-exposure-unavailable p{color:var(--ex-muted);font-size:14px}
+.aviator-exposure-loading,.aviator-exposure-unavailable{justify-content:center;align-items:center;text-align:center}
+.aviator-exposure-unavailable>span{color:var(--avi-pink);font-size:52px;font-weight:950}
+.aviator-exposure-unavailable p,.aviator-exposure-loading p{color:var(--avi-muted);font-size:13px}
 .aviator-exposure-spinner{
-  width:27px;
-  height:27px;
-  margin:5px auto 15px;
-  display:block;
-  border:3px solid rgba(89,215,255,.2);
-  border-top-color:var(--ex-cyan);
-  border-radius:50%;
-  animation:aviator-exposure-spin .8s linear infinite;
+ width:28px;height:28px;margin:5px auto 14px;display:block;border:3px solid rgba(243,38,75,.2);
+ border-top-color:var(--avi-pink);border-radius:50%;animation:aviator-exposure-spin .8s linear infinite;
 }
-.aviator-exposure-loading{text-align:center;justify-content:center}
-.aviator-exposure-loading p{margin:0;color:var(--ex-muted);font-size:13px}
 @keyframes aviator-exposure-spin{to{transform:rotate(360deg)}}
-@media(max-height:640px){
-  .aviator-exposure-card{padding-top:8px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
-  .aviator-exposure-result-page{padding-top:6px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
-  .aviator-exposure-result-page .aviator-exposure-plane{height:clamp(76px,13svh,100px);margin-top:4px;margin-bottom:7px}
-  .aviator-exposure-result-page .aviator-exposure-session{min-height:48px;flex-basis:48px;margin-bottom:8px;padding:8px 11px}
-  .aviator-exposure-result-page .aviator-exposure-next-title{font-size:27px;margin-bottom:7px}
-  .aviator-exposure-result-page .aviator-exposure-result{padding:5px 8px;gap:5px;margin-bottom:7px}
-  .aviator-exposure-multiplier-ring{width:clamp(92px,19svh,120px);height:clamp(92px,19svh,120px)}
-  .aviator-exposure-result-page button:not(.aviator-exposure-back){min-height:44px;font-size:14px}
-  .aviator-exposure-form{gap:9px}
-  .aviator-exposure-form input{height:45px}
-  .aviator-exposure-card button{min-height:46px;margin-top:10px}
+@media(max-height:720px){
+ .aviator-exposure-card{padding-top:12px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+ .aviator-exposure-logo{width:56px;height:56px;flex-basis:56px;border-radius:16px}
+ .aviator-exposure-logo svg{width:29px;height:29px}
+ .aviator-exposure-brand-rule{margin:13px 0 14px}
+ .aviator-exposure-recent h2{margin-bottom:9px}
+ .aviator-exposure-signal-chip{min-height:39px}
+ .aviator-exposure-data-note{margin-top:3px}
+ .aviator-exposure-signal-orbit{width:min(57vw,clamp(170px,37svh,255px))}
+ .aviator-exposure-signal-inner{gap:10px}
+ .aviator-exposure-signal-inner>strong{font-size:clamp(42px,10vw,60px)}
+ .aviator-exposure-metric-card{min-height:76px;padding:9px}
+ .aviator-exposure-session-strip{margin-bottom:7px;padding:6px 2px}
+ .aviator-exposure-get-signal{min-height:52px;border-radius:18px;font-size:18px}
+ .aviator-exposure-footer{margin-top:7px}
 }
 @media(max-width:360px){
-  .aviator-exposure-result-page{padding-left:14px;padding-right:14px}
-  .aviator-exposure-result-page .aviator-exposure-next-title{font-size:26px}
-  .aviator-exposure-result-page .aviator-exposure-session{padding-left:10px;padding-right:10px}
-  .aviator-exposure-result-page .aviator-exposure-session span{letter-spacing:.7px}
+ .aviator-exposure-card{padding-left:14px;padding-right:14px}
+ .aviator-exposure-brand,.aviator-exposure-login-brand{gap:10px}
+ .aviator-exposure-logo{width:52px;height:52px;flex-basis:52px}
+ .aviator-exposure-brand-copy strong,.aviator-exposure-login-brand strong{font-size:22px}
+ .aviator-exposure-live{min-width:74px;padding:8px;font-size:10px}
+ .aviator-exposure-metrics{gap:7px}
+ .aviator-exposure-metric-card{gap:7px;padding:8px}
+ .aviator-exposure-metric-card em{font-size:6px}
 }
-@media(prefers-reduced-motion:reduce){
-  .aviator-exposure-spinner{animation:none}
-}
+@media(prefers-reduced-motion:reduce){.aviator-exposure-spinner{animation:none}.aviator-exposure-get-signal{transition:none}}
