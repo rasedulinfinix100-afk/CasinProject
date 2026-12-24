@@ -72,7 +72,7 @@ export default function AviatorMultiplierExposurePage() {
  if(step==="checking")return <main className="aviator-exposure-shell"><div className="aviator-exposure-card aviator-exposure-loading"><span className="aviator-exposure-spinner"/><p>Checking secure access…</p></div></main>;
  if(step==="unavailable")return <main className="aviator-exposure-shell"><div className="aviator-exposure-card aviator-exposure-unavailable"><span>404</span><h1>Page Not Found</h1><p>This page is unavailable.</p></div></main>;
  return <main className={"aviator-exposure-shell"+(step==="result"?" aviator-exposure-shell-result":"")}><section className={"aviator-exposure-card"+(step==="result"?" aviator-exposure-result-page":"")}>
-  {step==="stage1"&&<div className="aviator-exposure-login-brand"><span className="aviator-exposure-logo"><PlaneMark/></span><div><strong>AVIATOR <i>AI</i></strong><small>SECURE SIGNAL ACCESS</small></div><span className="aviator-exposure-live"><b/> SECURE</span></div>}
+  {step==="stage1"&&<div className="aviator-exposure-login-brand"><span className="aviator-exposure-logo"><PlaneMark/></span><div><strong>AVIATOR</strong><small>SECURE SIGNAL ACCESS</small></div><span className="aviator-exposure-live"><b/> SECURE</span></div>}
   {step==="stage1"&&<>
    <div className="aviator-exposure-login-divider"/>
    <form onSubmit={submitStage1} className="aviator-exposure-form">
@@ -91,11 +91,10 @@ export default function AviatorMultiplierExposurePage() {
    </header>
    <div className="aviator-exposure-brand-rule"/>
    <section className="aviator-exposure-recent" aria-label="Recent signals">
-    <h2>RECENT SIGNALS</h2>
+    
     <div className="aviator-exposure-signal-list">
      {history.map((item,index)=><span className={"aviator-exposure-signal-chip signal-"+(index%4)} key={item.id}>{item.multiplier.toFixed(2)}x</span>)}
     </div>
-    <p className="aviator-exposure-data-note">{historyLoading?"SYNCING GAME HISTORY…":historyError?"HISTORY FEED UNAVAILABLE":history.length?"LATEST 8 COMPLETED GAME ROUNDS":"NO COMPLETED ROUNDS YET"}</p>
    </section>
    <section className="aviator-exposure-signal-core" aria-live="polite">
     <div className="aviator-exposure-signal-orbit"><span className="aviator-exposure-orbit-rotator" aria-hidden="true"/><div className="aviator-exposure-signal-inner">
