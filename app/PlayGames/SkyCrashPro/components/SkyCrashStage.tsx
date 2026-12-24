@@ -9,6 +9,19 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
  const displayRef=useRef(1);
  const jetRef=useRef<HTMLDivElement|null>(null),rocketImageRef=useRef<HTMLImageElement|null>(null),hudValueRef=useRef<HTMLElement|null>(null);
  const fillRef=useRef<SVGPathElement|null>(null),trailBaseRef=useRef<SVGPathElement|null>(null),trailFlowRef=useRef<SVGPathElement|null>(null),highWaveRef=useRef<SVGPathElement|null>(null);
+ const altitudeAxisRef=useRef<SVGGElement|null>(null);
+ const updateAltitudeAxis=(altitude:number)=>{
+  const axis=altitudeAxisRef.current;
+  if(!axis)return;
+  const interval=250,whole=Math.floor(Math.max(0,altitude)/interval),offset=(Math.max(0,altitude)%interval)/interval*18;
+  axis.querySelectorAll<SVGGElement>('[data-altitude-tick]').forEach((tick)=>{
+   const index=Number(tick.getAttribute('data-altitude-tick'));
+   const y=92-(index+1)*18+offset;
+   const line=tick.querySelector('line'),label=tick.querySelector('text');
+   if(line){line.setAttribute('y1',String(y));line.setAttribute('y2',String(y));}
+   if(label){label.setAttribute('y',String(y+1));label.textContent=String((whole+index+1)*250)+'m';}
+  });
+ };
 
  const p0={x:9,y:88},p1={x:22,y:80},p2={x:48,y:76},p3={x:92,y:9};
  const mix=(a:{x:number;y:number},b:{x:number;y:number},u:number)=>({x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u});
@@ -44,6 +57,7 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
  useEffect(()=>{
   if(running)return;
   displayRef.current=serverValue;
+  updateAltitudeAxis(0);
  },[running,serverValue,round?.id]);
  useEffect(()=>{
   if(!hudValueRef.current)return;
@@ -61,6 +75,7 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
    const flowingValue=Math.exp(0.00006*elapsedMs);
    displayRef.current=Math.max(1,flowingValue);
    const frame=buildFlight(displayRef.current);
+   updateAltitudeAxis(Math.max(0,(flowingValue-1)*125));
    const d=frame.curve;
    if(jetRef.current){jetRef.current.style.left=frame.x+'%';jetRef.current.style.top=frame.y+'%';jetRef.current.style.transform='translate3d(0,0,0)';}if(rocketImageRef.current){rocketImageRef.current.style.transform='rotate('+(frame.angle+61.5)+'deg)';}
    if(fillRef.current)fillRef.current.setAttribute('d',frame.fill);
@@ -85,10 +100,9 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
    <defs>
     <linearGradient id="sky-flight-glow" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stopColor={trailColor} stopOpacity=".05"/><stop offset="55%" stopColor={trailColor} stopOpacity=".2"/><stop offset="100%" stopColor={trailColor} stopOpacity=".48"/></linearGradient><filter id="sky-trail-glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.45" result="trailBlur"/><feMerge><feMergeNode in="trailBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
    </defs>
-   {Array.from({length:6},(_,i)=>{const v=18+i*14;return <path key={'h'+i} d={'M0 '+v+' H100'} stroke="#94a3b8" strokeOpacity=".10" strokeWidth=".25"/>;})}
    {Array.from({length:5},(_,i)=>{const v=10+i*20;return <path key={'v'+i} d={'M'+v+' 0 V100'} stroke="#94a3b8" strokeOpacity=".07" strokeWidth=".25"/>;})}
+   <g ref={altitudeAxisRef} aria-hidden="true">{Array.from({length:4},(_,i)=>{const y=92-(i+1)*18;return <g key={'alt'+i} data-altitude-tick={i}><line x1="0" x2="100" y1={y} y2={y} stroke="#94a3b8" strokeOpacity=".10" strokeWidth=".25"/><text x="2" y={y+1} fill="#aab5c7" fillOpacity=".55" fontSize="2.5">{(i+1)*250}m</text></g>;})}</g>
    {[24,44,64,84].map(r=><path key={r} d={'M 4 94 A '+r+' '+r+' 0 0 1 '+(4+r)+' '+(94-r)} fill="none" stroke="#38bdf8" strokeOpacity=".12" strokeWidth=".25"/> )}
-   {[1,2,3,4].map(i=><text key={i} x="2" y={92-i*18} fill="#aab5c7" fillOpacity=".55" fontSize="2.5">{i*250}m</text>)}
    {(running||crashed)&&<path ref={fillRef} className="sky-flight-fill" d={fill} fill="url(#sky-flight-glow)" opacity={crashed ? 0.22 : 0.9}/>}<path ref={trailBaseRef} className="sky-flight-trail-base" d={trailPath} fill="none" stroke={trailColor} strokeOpacity="1" strokeWidth="2.15" strokeLinecap="round" vectorEffect="non-scaling-stroke" filter="url(#sky-trail-glow)"/>{<path ref={trailFlowRef} className="sky-flight-trail-flow" d={trailPath} fill="none" stroke="#e0f7ff" strokeOpacity={running?".88":".62"} strokeWidth="1.15" strokeLinecap="round" strokeDasharray="none" vectorEffect="non-scaling-stroke"/>}
   </svg>
   {<div ref={jetRef} className={'sky-jet '+(running?'in-flight':crashed?'is-crashing':'parked')+(high?' high-speed':'')} style={{left:(running?x:crashed?x:9)+'%',top:(running?y:crashed?y:88)+'%',transform:'translate3d(0,0,0)'}}><img ref={rocketImageRef} src="/images/skycrash-rocket.png" alt="" draggable={false} style={{transform:'rotate(' +(angle+61.5)+'deg)'}}/></div>}
