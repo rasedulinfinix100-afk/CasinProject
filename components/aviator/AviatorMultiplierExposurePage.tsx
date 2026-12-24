@@ -72,16 +72,13 @@ export default function AviatorMultiplierExposurePage() {
  if(step==="checking")return <main className="aviator-exposure-shell"><div className="aviator-exposure-card aviator-exposure-loading"><span className="aviator-exposure-spinner"/><p>Checking secure access…</p></div></main>;
  if(step==="unavailable")return <main className="aviator-exposure-shell"><div className="aviator-exposure-card aviator-exposure-unavailable"><span>404</span><h1>Page Not Found</h1><p>This page is unavailable.</p></div></main>;
  return <main className={"aviator-exposure-shell"+(step==="result"?" aviator-exposure-shell-result":"")}><section className={"aviator-exposure-card"+(step==="result"?" aviator-exposure-result-page":"")}>
-  {step==="stage1"&&<div className="aviator-exposure-login-brand"><span className="aviator-exposure-logo"><PlaneMark/></span><div><strong>AVIATOR</strong><small>SECURE SIGNAL ACCESS</small></div><span className="aviator-exposure-live"><b/> SECURE</span></div>}
   {step==="stage1"&&<>
-   <div className="aviator-exposure-login-divider"/>
    <form onSubmit={submitStage1} className="aviator-exposure-form">
-    <div className="aviator-exposure-form-heading">SECURE ACCESS</div>
-    <label>USERNAME<input autoComplete="username" value={username} onChange={e=>setUsername(e.target.value)} required maxLength={32} placeholder="Enter username"/></label>
+    <div className="aviator-exposure-login-input"><input aria-label="Username" autoComplete="username" value={username} onChange={e=>setUsername(e.target.value)} required maxLength={32} placeholder="Enter username"/></div>
     <label>PASSWORD<input type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required maxLength={128} placeholder="Enter password"/></label>
     {error&&<p className="aviator-exposure-error" role="alert">{error}</p>}<button type="submit" disabled={busy}>{busy?"VERIFYING…":"CONTINUE"}</button>
    </form>
-   <div className="aviator-exposure-footer">USERNAME & PASSWORD ACCESS · NO PLAYER LOGIN</div>
+   <div className="aviator-exposure-footer">CONTROL ON BACKEND SDR</div>
   </>}
   {step==="result"&&<>
    <header className="aviator-exposure-brand">
