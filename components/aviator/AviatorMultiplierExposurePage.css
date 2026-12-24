@@ -22,6 +22,12 @@
  content:"";position:absolute;z-index:-1;inset:0 0 auto;height:38%;
  background:radial-gradient(ellipse at 50% 0%,rgba(242,32,72,.1),transparent 72%);pointer-events:none;
 }
+/* Subtle aircraft watermark on the secure login screen only. */
+.aviator-exposure-card:has(.aviator-exposure-form)::after{
+ content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+ background:url("/images/aviator-plane.svg") center 48% / min(92%,480px) auto no-repeat;
+ opacity:.10;
+}
 .aviator-exposure-brand,.aviator-exposure-login-brand{
  display:flex;align-items:center;gap:14px;width:100%;min-height:68px;flex:0 0 auto;
 }
