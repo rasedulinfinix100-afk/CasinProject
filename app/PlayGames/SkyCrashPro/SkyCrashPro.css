@@ -978,3 +978,57 @@
   font-size: 12px;
   font-weight: 800;
 }
+
+/* TOP X: round, highest multiplier and per-round fairness action */
+.sky-top-x-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.sky-top-x-table th,
+.sky-top-x-table td {
+  padding: 10px 6px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.sky-top-x-table th {
+  color: #9ba3be;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .35px;
+}
+.sky-top-x-table th:first-child,
+.sky-top-x-table td:first-child {
+  width: 25%;
+  text-align: left;
+}
+.sky-top-x-table th:nth-child(2),
+.sky-top-x-table td:nth-child(2) {
+  width: 38%;
+}
+.sky-top-x-table th:last-child,
+.sky-top-x-table td:last-child {
+  width: 37%;
+  text-align: right;
+}
+.sky-top-x-table td {
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+}
+.sky-top-x-table .sky-top-x-proof {
+  min-width: 68px;
+  padding: 7px 9px;
+  border: 1px solid rgba(0, 229, 255, .3);
+  border-radius: 8px;
+  background: rgba(0, 119, 255, .2);
+  color: #00e5ff;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .35px;
+  cursor: pointer;
+}
+.sky-top-x-table .sky-top-x-proof:active {
+  transform: scale(.97);
+}
