@@ -1032,3 +1032,9 @@
 .sky-top-x-table .sky-top-x-proof:active {
   transform: scale(.97);
 }
+
+
+/* SkyCrashPro background music menu control */
+.sky-background-music-toggle { justify-content: flex-start; }
+.sky-background-music-toggle .sky-background-music-label { width: auto; color: #fff; font-size: 13px; }
+.sky-background-music-toggle b { margin-left: auto; color: #00e5ff; font-size: 10px; letter-spacing: .5px; }
