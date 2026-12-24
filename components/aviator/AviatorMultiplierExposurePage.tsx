@@ -90,7 +90,7 @@ export default function AviatorMultiplierExposurePage() {
    <section className="aviator-exposure-signal-core" aria-live="polite">
     <div className="aviator-exposure-signal-orbit"><div className="aviator-exposure-signal-inner">
      <span className="aviator-exposure-ready">{busy?"SYNCING":round?.prepared?"SIGNAL READY":"READY"}</span>
-     <strong>{!busy&&round?.prepared?String(round.multiplier):"--.--"}<small>x</small></strong>
+     {!busy&&round?.prepared&&<strong>{String(round.multiplier)}<small>x</small></strong>}
      <span className="aviator-exposure-round-label">{!busy&&round?.prepared&&round.round_no?"ROUND #"+round.round_no:"AWAITING LIVE ROUND DATA"}</span>
     </div></div>
    </section>
