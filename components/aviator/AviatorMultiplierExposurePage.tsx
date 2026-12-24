@@ -7,6 +7,16 @@ type Step = "checking" | "stage1" | "result" | "unavailable";
 type RoundState = { prepared: boolean; status: string; round_no?: number; multiplier?: string | number; session_expires_at?: string };
 const EXPOSURE_SESSION_KEY = "aviator_exposure_active_session";
 
+function PlaneMark() {
+ return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5L21 16Z" fill="currentColor"/></svg>;
+}
+function ServerMark() {
+ return <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="8" rx="2.2" fill="currentColor"/><rect x="3" y="13" width="18" height="8" rx="2.2" fill="currentColor"/><circle cx="7" cy="7" r="1" fill="#15131a"/><circle cx="7" cy="17" r="1" fill="#15131a"/><path d="M11 7h6M11 17h6" stroke="#15131a" strokeWidth="1.5" strokeLinecap="round"/></svg>;
+}
+function StabilityMark() {
+ return <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="2.6"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" strokeWidth="2"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/></svg>;
+}
+
 export default function AviatorMultiplierExposurePage() {
  const [step,setStep]=useState<Step>("checking");
  const [username,setUsername]=useState(""); const [password,setPassword]=useState("");
@@ -28,7 +38,7 @@ export default function AviatorMultiplierExposurePage() {
   if(restored.status===404){window.sessionStorage.removeItem(EXPOSURE_SESSION_KEY);setStep("unavailable");return;}
   if(restored.status===401){window.sessionStorage.removeItem(EXPOSURE_SESSION_KEY);setStep("stage1");return;}
   setAccessToken(saved.token);setExpiresAt(saved.expiresAt);setRemaining(Math.max(0,Math.ceil((saved.expiresAt-Date.now())/1000)));
-  if(restored.error){setRound(null);setError("Session is retained. Round service is temporarily unavailable; use Refresh Round to retry.");setStep("result");return;}
+  if(restored.error){setRound(null);setError("Session is retained. Round service is temporarily unavailable; use Get Signal to retry.");setStep("result");return;}
   const serverExpiry=Date.parse(String(restored.data.session_expires_at||""));
   if(!Number.isFinite(serverExpiry)||serverExpiry<=Date.now()){window.sessionStorage.removeItem(EXPOSURE_SESSION_KEY);setAccessToken("");setExpiresAt(null);setStep("stage1");return;}
   setExpiresAt(serverExpiry);setRemaining(Math.max(0,Math.ceil((serverExpiry-Date.now())/1000)));
@@ -52,22 +62,54 @@ export default function AviatorMultiplierExposurePage() {
  if(step==="checking")return <main className="aviator-exposure-shell"><div className="aviator-exposure-card aviator-exposure-loading"><span className="aviator-exposure-spinner"/><p>Checking secure access…</p></div></main>;
  if(step==="unavailable")return <main className="aviator-exposure-shell"><div className="aviator-exposure-card aviator-exposure-unavailable"><span>404</span><h1>Page Not Found</h1><p>This page is unavailable.</p></div></main>;
  return <main className={"aviator-exposure-shell"+(step==="result"?" aviator-exposure-shell-result":"")}><section className={"aviator-exposure-card"+(step==="result"?" aviator-exposure-result-page":"")}>
-  <div className="aviator-exposure-plane" aria-hidden="true"><img src="https://howardaircraft.org/images/howardfiles/aircraft/dga15/DGA-15_Article_Image_2.jpg" alt="" /></div>
+  {step==="stage1"&&<div className="aviator-exposure-login-brand"><span className="aviator-exposure-logo"><PlaneMark/></span><div><strong>AVIATOR <i>AI</i></strong><small>SECURE SIGNAL ACCESS</small></div><span className="aviator-exposure-live"><b/> SECURE</span></div>}
   {step==="stage1"&&<>
+   <div className="aviator-exposure-login-divider"/>
    <form onSubmit={submitStage1} className="aviator-exposure-form">
-    <label>Username<input autoComplete="username" value={username} onChange={e=>setUsername(e.target.value)} required maxLength={32}/></label>
-    <label>Password<input type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required maxLength={128}/></label>
+    <div className="aviator-exposure-form-heading">SECURE ACCESS</div>
+    <label>USERNAME<input autoComplete="username" value={username} onChange={e=>setUsername(e.target.value)} required maxLength={32} placeholder="Enter username"/></label>
+    <label>PASSWORD<input type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required maxLength={128} placeholder="Enter password"/></label>
     {error&&<p className="aviator-exposure-error" role="alert">{error}</p>}<button type="submit" disabled={busy}>{busy?"VERIFYING…":"CONTINUE"}</button>
-   </form></>}
-  {step==="result"&&<><div className="aviator-exposure-session"><span>SESSION REMAINING</span><span className="aviator-exposure-countdown">{formatTime(remaining)}</span></div>
-   <div className="aviator-exposure-next-title" role="heading" aria-level={1}>Next Round</div>
-   {busy&&<p className="aviator-exposure-subtitle">Reading prepared round…</p>}
-   {!busy&&round?.prepared&&<div className="aviator-exposure-result"><span>ROUND #{round.round_no}</span><div className="aviator-exposure-multiplier-ring"><span className="aviator-exposure-multiplier-value">{String(round.multiplier)}<small>x</small></span></div><em>PREPARED · WAITING</em></div>}
-   {!busy&&round&&!round.prepared&&<div className="aviator-exposure-not-ready"><span className="aviator-exposure-not-ready-title">Next round not prepared</span><span>Waiting for an eligible prepared round.</span></div>}
-   {error&&<p className="aviator-exposure-error" role="alert">{error}</p>}
-   <button type="button" onClick={()=>void refreshRound()} disabled={busy}>{busy?"CHECKING…":"REFRESH ROUND"}</button>
-
+   </form>
+   <div className="aviator-exposure-footer">USERNAME & PASSWORD ACCESS · NO PLAYER LOGIN</div>
   </>}
-  <div className="aviator-exposure-footer">USERNAME & PASSWORD ACCESS · NO PLAYER LOGIN</div>
+  {step==="result"&&<>
+   <header className="aviator-exposure-brand">
+    <span className="aviator-exposure-logo"><PlaneMark/></span>
+    <div className="aviator-exposure-brand-copy"><strong>AVIATOR <i>AI</i></strong><small>SIGNAL ENGINE v4.2</small></div>
+    <span className="aviator-exposure-live"><b/> LIVE</span>
+   </header>
+   <div className="aviator-exposure-brand-rule"/>
+   <section className="aviator-exposure-recent" aria-label="Recent signals">
+    <h2>RECENT SIGNALS</h2>
+    <div className="aviator-exposure-signal-list">
+     {[0,1,2,3].map((item)=><span className={"aviator-exposure-signal-chip signal-"+item} key={item}>—</span>)}
+    </div>
+    <p className="aviator-exposure-data-note">HISTORY FEED NOT AVAILABLE</p>
+   </section>
+   <section className="aviator-exposure-signal-core" aria-live="polite">
+    <div className="aviator-exposure-signal-orbit"><div className="aviator-exposure-signal-inner">
+     <span className="aviator-exposure-ready">{busy?"SYNCING":round?.prepared?"SIGNAL READY":"READY"}</span>
+     <strong>{!busy&&round?.prepared?String(round.multiplier):"--.--"}<small>x</small></strong>
+     <span className="aviator-exposure-round-label">{!busy&&round?.prepared&&round.round_no?"ROUND #"+round.round_no:"AWAITING LIVE ROUND DATA"}</span>
+    </div></div>
+   </section>
+   <section className="aviator-exposure-metrics">
+    <div className="aviator-exposure-metric-card">
+     <span className="aviator-exposure-metric-icon server"><ServerMark/></span>
+     <div><small>SERVER NODE</small><strong>—</strong><em>TELEMETRY UNAVAILABLE</em></div>
+    </div>
+    <div className="aviator-exposure-metric-card">
+     <span className="aviator-exposure-metric-icon stability"><StabilityMark/></span>
+     <div><small>STABILITY</small><strong>—</strong><em>TELEMETRY UNAVAILABLE</em></div>
+    </div>
+   </section>
+   <div className="aviator-exposure-session-strip"><span>SESSION REMAINING</span><strong>{formatTime(remaining)}</strong></div>
+   {error&&<p className="aviator-exposure-error" role="alert">{error}</p>}
+   <button className="aviator-exposure-get-signal" type="button" onClick={()=>void refreshRound()} disabled={busy||!accessToken}>
+    <span aria-hidden="true">ϟ</span>{busy?"GETTING SIGNAL…":"GET SIGNAL"}
+   </button>
+   <div className="aviator-exposure-footer">SECURE MULTIPLIER EXPOSURE · MAIN ADMIN CONTROLLED</div>
+  </>}
  </section></main>;
 }
