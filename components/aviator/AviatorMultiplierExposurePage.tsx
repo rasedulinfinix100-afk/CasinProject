@@ -81,7 +81,19 @@ export default function AviatorMultiplierExposurePage() {
  const formatTime=(v:number)=>Math.floor(v/60).toString().padStart(2,"0")+":"+ (v%60).toString().padStart(2,"0");
 
  if(step==="detecting")return <main className="aviator-exposure-shell" aria-busy="true"/>;
- if(step==="browser")return <main className="aviator-exposure-shell"><div style={{width:"100%",minHeight:"100svh",display:"grid",placeItems:"center"}}><h1 style={{margin:0,color:"var(--avi-text)",fontSize:"clamp(24px,6vw,32px)",fontWeight:800,letterSpacing:".04em"}}>Contact Us</h1></div></main>;
+ if(step==="browser")return <main className="aviator-exposure-shell aviator-browser-contact">
+  <section className="aviator-browser-contact-card">
+   <div className="aviator-browser-topline"><span>AVIATOR PREDICTION</span><i><b/> LIVE</i></div>
+   <div className="aviator-browser-flight-art" aria-hidden="true"><span className="aviator-browser-flight-line"/><span className="aviator-browser-plane">✈</span><span className="aviator-browser-multiplier">×2.45</span></div>
+   <div className="aviator-browser-contact-copy">
+    <span className="aviator-browser-eyebrow">SMART SIGNAL • MULTIPLIER INSIGHTS</span>
+    <h1>Contact Us</h1>
+    <p>For access and support, please contact our team.</p>
+    <div className="aviator-browser-contact-label"><span/> CONTACT SUPPORT</div>
+   </div>
+   <div className="aviator-browser-footer">AVIATOR PREDICTION PLATFORM</div>
+  </section>
+ </main>;
  if(step==="checking")return <main className="aviator-exposure-shell"><div className="aviator-exposure-card aviator-exposure-loading"><span className="aviator-exposure-spinner"/><p>Checking secure access…</p></div></main>;
  if(step==="unavailable")return <main className="aviator-exposure-shell"><div className="aviator-exposure-card aviator-exposure-unavailable"><span>404</span><h1>Page Not Found</h1><p>This page is unavailable.</p></div></main>;
  return <main className={"aviator-exposure-shell"+(step==="result"?" aviator-exposure-shell-result":"")}><section className={"aviator-exposure-card"+(step==="result"?" aviator-exposure-result-page":"")}>
