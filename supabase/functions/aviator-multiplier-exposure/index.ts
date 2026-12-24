@@ -209,8 +209,6 @@ Deno.serve(async (req: Request) => {
         credentials_valid: credentialsValid(config),
         credential_expires_at: credentialsValid(config) ? new Date(credentialExpiry(config)).toISOString() : null,
         session_duration_minutes: Number(config?.session_duration_minutes ?? 10),
-        session_lifetime_seconds: Number(config?.session_duration_minutes ?? 10) * 60,
-        stage1_lifetime_seconds: 300,
       }, 200, origin);
     }
 
@@ -251,7 +249,7 @@ Deno.serve(async (req: Request) => {
     if (wasExpired && providedCredentials.length !== 2) {
       return reply({ error: "EXPIRED_CREDENTIALS_REQUIRE_BOTH" }, 422, origin);
     }
-    if (!config && (providedCredentials.length !== 2 || !configured(next))) {
+    if ((!config || !configured(config)) && (providedCredentials.length !== 2 || !configured(next))) {
       return reply({ error: "INITIAL_SETUP_REQUIRES_USERNAME_AND_PASSWORD" }, 422, origin);
     }
     if (next.enabled === true && !configured(next)) {
