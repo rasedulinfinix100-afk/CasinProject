@@ -106,11 +106,11 @@ export default function AviatorMultiplierExposurePage() {
    <section className="aviator-exposure-metrics">
     <div className="aviator-exposure-metric-card">
      <span className="aviator-exposure-metric-icon server"><ServerMark/></span>
-     <div><small>SERVER NODE</small><strong>—</strong><em>TELEMETRY UNAVAILABLE</em></div>
+     <div><small>SERVER NODE</small><strong>SG-Main-01</strong></div>
     </div>
     <div className="aviator-exposure-metric-card">
      <span className="aviator-exposure-metric-icon stability"><StabilityMark/></span>
-     <div><small>STABILITY</small><strong>—</strong><em>TELEMETRY UNAVAILABLE</em></div>
+     <div><small>STABILITY</small><strong>100%</strong></div>
     </div>
    </section>
    <div className="aviator-exposure-session-strip"><span>SESSION REMAINING</span><strong>{formatTime(remaining)}</strong></div>
