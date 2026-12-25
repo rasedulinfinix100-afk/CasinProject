@@ -343,3 +343,18 @@ No existing game function, Universal Gaming Bridge, Reward Engine, Project 1 wal
 - [x] Updated only the SkyCrashPro player History UI and its CSS for compact per-round cards and LOAD MORE.
 - [x] Deployed `skycrash-player-api` v15. No SQL/schema migration, wallet/Bridge/reward/round-engine/admin function or financial logic changed.
 - [ ] Verify authenticated History first page, Load More, and empty/end-of-history behavior in the deployed browser. No live-money test performed.
+
+## SkyCrashPro Diagnostic Patch — 2026-12-26
+- [x] Confirmed a terminal wallet rejection (22023, insufficient available wallet balance) had left one bet in pending_debit, blocking settlement of round 1535.
+- [x] Reconciled only that exact rejected bet to rejected after verifying its matching Bridge idempotency record and rejection details. No wallet balance, Bridge operation, or financial ledger was changed.
+- [x] Player API v16: terminal insufficient-balance debit responses now reject the game bet instead of leaving it indefinitely pending; queued cancellation now requires a successful conditional status claim and refund finalization remains conditional on refund_pending.
+- [x] Round Engine v13: pending debit recovery now marks confirmed terminal insufficient-balance rejections as rejected, allowing round settlement to proceed without changing wallet state.
+- [x] Round Engine SSE state now includes only the authenticated player's own recent bet statuses; the player UI consumes these updates so queued-to-active and other bet-status changes are reflected without a separate polling request.
+- [x] SkyCrash player UI: independent busy states for Slot 1 and Slot 2.
+- [x] SkyCrash Stage: browser multiplier display aligned to the server's 0.00006 × elapsedMilliseconds curve.
+- [x] Restricted skycrash_claim_cashout_v2(uuid,uuid) execution to service_role; anon and authenticated execution verified false.
+- [x] Verified all existing completed bets still have successful corresponding debit/settlement/refund Bridge operations and reward sync; no integrity exceptions found in that check.
+- [ ] Cron remains disabled by the owner's earlier instruction. Round 1535 is still CRASHED until the authorized engine tick runs; no Cron state was changed.
+- [ ] Authenticated owner smoke tests for bet placement, queued activation, cancel/refund and cashout remain required. No real-money test was run.
+- [ ] Verify the latest GitHub Pages Actions deployment and browser interaction on the live route.
+- Protected Universal Gaming Bridge v18, Project 1 wallet APIs, Reward Engine, other games, deposits, withdrawals, turnover and existing financial logic were not modified.
