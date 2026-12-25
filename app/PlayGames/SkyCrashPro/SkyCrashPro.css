@@ -1038,3 +1038,21 @@
 .sky-background-music-toggle { justify-content: flex-start; }
 .sky-background-music-toggle .sky-background-music-label { width: auto; color: #fff; font-size: 13px; }
 .sky-background-music-toggle b { margin-left: auto; color: #00e5ff; font-size: 10px; letter-spacing: .5px; }
+
+/* SkyCrashPro personal bet history */
+.sky-history-list{display:flex;flex-direction:column;gap:10px;width:100%}
+.sky-history-card{padding:12px;border:1px solid rgba(148,163,184,.16);border-radius:13px;background:#111625}
+.sky-history-card>header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;padding:0 0 8px;border-bottom:1px solid rgba(148,163,184,.14);background:transparent}
+.sky-history-card>header b{font-size:13px;color:#fff;font-weight:900}
+.sky-history-card>header span{font-size:9px;color:#9ba3be;font-weight:800;letter-spacing:.35px;text-align:right}
+.sky-history-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sky-history-grid>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.sky-history-grid small{font-size:9px;font-weight:800;letter-spacing:.45px;color:#9ba3be}
+.sky-history-grid strong{font-size:14px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.sky-history-grid>div:nth-child(2) strong{color:#36d399}
+.sky-history-grid>div:nth-child(3) strong{color:#38bdf8}
+.sky-history-grid>div:nth-child(4) strong{color:#fbbf24}
+.sky-history-load-more{width:100%;min-height:42px;margin-top:4px;border:1px solid rgba(0,229,255,.28);border-radius:11px;background:#172338;color:#38d9f5;font-size:12px;font-weight:900;letter-spacing:.6px}
+.sky-history-load-more:disabled{opacity:.6}
+.sky-history-empty,.sky-history-loading,.sky-history-error{padding:18px 8px;text-align:center;color:#9ba3be;font-size:12px}
+.sky-history-error{color:#fda4af}
