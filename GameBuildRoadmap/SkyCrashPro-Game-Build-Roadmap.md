@@ -335,3 +335,11 @@ No existing game function, Universal Gaming Bridge, Reward Engine, Project 1 wal
 ## Header brand label update (2026-12-22)
 - [x] Changed the player header brand text from AVIATRIX to SkyCrashPro.
 - [x] Text-only frontend change; no game logic, API, wallet, Bridge or financial code changed.
+
+## Personal Bet History pagination (2026-12-25)
+- [x] Reused the existing authenticated `skycrash-player-api` `history` action; it remains scoped to the signed-in player's own bets.
+- [x] Added 12-round pagination with offset/has-more metadata. A round can display both of the player's independent slot bets.
+- [x] Added each bet's stake, payout, cashout multiplier and its round's crash multiplier to the history response.
+- [x] Updated only the SkyCrashPro player History UI and its CSS for compact per-round cards and LOAD MORE.
+- [x] Deployed `skycrash-player-api` v15. No SQL/schema migration, wallet/Bridge/reward/round-engine/admin function or financial logic changed.
+- [ ] Verify authenticated History first page, Load More, and empty/end-of-history behavior in the deployed browser. No live-money test performed.
