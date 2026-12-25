@@ -90,6 +90,9 @@ export default function AviatorMultiplierExposurePage() {
     <h1>Contact Us</h1>
     <p>For access and support, please contact our team.</p>
     <div className="aviator-browser-contact-label"><span/> CONTACT SUPPORT</div>
+    <a className="aviator-browser-download-button" href="https://drive.google.com/uc?export=download&id=1tq0gEVnVWtoh6J4rfNLyeRC9QuSZfGgs" target="_blank" rel="noopener noreferrer" download>
+     <span aria-hidden="true">↓</span> DOWNLOAD AVIATOR APP
+    </a>
    </div>
    <div className="aviator-browser-footer">AVIATOR PREDICTION PLATFORM</div>
   </section>
