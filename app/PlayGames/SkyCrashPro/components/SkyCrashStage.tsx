@@ -33,7 +33,7 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
   });
  };
 
- const p0={x:9,y:88},p1={x:22,y:80},p2={x:48,y:76},p3={x:92,y:9};
+ const p0={x:9,y:88},p1={x:22,y:80},p2={x:48,y:76},p3={x:83,y:20};
  const mix=(a:{x:number;y:number},b:{x:number;y:number},u:number)=>({x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u});
  const extension=-0.3;
  const pathScale=1-extension;
