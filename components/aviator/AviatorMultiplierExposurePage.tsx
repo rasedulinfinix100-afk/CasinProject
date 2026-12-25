@@ -43,7 +43,7 @@ export default function AviatorMultiplierExposurePage() {
  useEffect(()=>{let active=true;
   let isNativeApp=false;
   try { isNativeApp=window.RRGD888Android?.getAppMarker?.()==="RRGD888_ANDROID_APP_V1"; } catch {}
-  if(!isNativeApp){setStep("browser");return()=>{active=false;};}
+  if(!isNativeApp){window.location.replace("https://rasedulinfinix100-afk.github.io/AviatorApkDownloder/");return()=>{active=false;};}
   setStep("checking");
   void (async()=>{
   const status=await aviatorExposureRequest({action:"page_status"});
