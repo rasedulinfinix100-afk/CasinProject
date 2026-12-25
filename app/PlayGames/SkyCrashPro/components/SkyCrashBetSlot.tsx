@@ -1,7 +1,7 @@
 'use client';
 import type {AutoSettings,SkyBet} from '../skycrash.types';
 
-export default function SkyCrashBetSlot({slot,bet,otherBet,stake,min,max,quick,phase,multiplier,maxPayout,busy,auto,onSelectSlot,onStake,onAuto,onBet,onCashout,onCancel}:{slot:1|2;bet:SkyBet|null;otherBet:SkyBet|null;stake:number;min:number;max:number;quick:number[];phase:string;multiplier:number;maxPayout:number;busy:boolean;auto:AutoSettings;onSelectSlot:(s:1|2)=>void;onStake:(n:number)=>void;onAuto:(p:Partial<AutoSettings>)=>void;onBet:()=>void;onCashout:()=>void;onCancel:()=>void}){
+export default function SkyCrashBetSlot({slot,bet,stake,min,max,quick,phase,multiplier,maxPayout,busy,auto,onStake,onAuto,onBet,onCashout,onCancel}:{slot:1|2;bet:SkyBet|null;stake:number;min:number;max:number;quick:number[];phase:string;multiplier:number;maxPayout:number;busy:boolean;auto:AutoSettings;onStake:(n:number)=>void;onAuto:(p:Partial<AutoSettings>)=>void;onBet:()=>void;onCashout:()=>void;onCancel:()=>void}){
  const active=bet?.status==='active',queued=bet?.status==='queued',collected=bet?.status==='cashed_out',refundPending=bet?.status==='refund_pending';
  const pending=bet?.status==='pending_debit'||bet?.status==='settlement_pending'||refundPending;
  const canCash=active&&phase==='RUNNING';
@@ -11,7 +11,7 @@ export default function SkyCrashBetSlot({slot,bet,otherBet,stake,min,max,quick,p
  const mainLabel=busy?'PLEASE WAIT':canCash?'COLLECT':queued?'CANCEL':collected?'COLLECTED':ended?'ENDED':refundPending?'REFUND PROCESSING':pending?'SYNCING':'JOIN ROUND';
  const subLabel=canCash?'৳'+autoReturn.toFixed(2):queued?'Cancel Entry':collected?'+'+Number(bet?.payout_bdt??0).toFixed(2):ended?'Waiting Next':refundPending?'WAIT FOR REFUND':pending?'PROCESSING':'Next Flight';
  return <section className="sky-deck slot-card">
-  <div className="sky-slot-switch">{([1,2] as const).map(s=>{const item=s===slot?bet:otherBet;const status=item?.status;const label=status==='active'?'ACTIVE':status==='queued'?'QUEUED':status==='cashed_out'?'COLLECTED':status==='lost'?'ENDED':status?.replaceAll('_',' ').toUpperCase()??'READY';return <button key={s} className={slot===s?'selected':''} onClick={()=>onSelectSlot(s)}>BET SLOT {s}<small>{label}</small></button>;})}</div>
+  <div className="sky-slot-heading"><b>BET SLOT {slot}</b><small>{bet?.status==='active'?'ACTIVE':bet?.status==='queued'?'QUEUED':bet?.status==='cashed_out'?'COLLECTED':bet?.status==='lost'?'ENDED':bet?.status?.replaceAll('_',' ').toUpperCase()??'READY'}</small></div>
   <div className="slot-card__top">
    <div className="slot-card__stepper">
     <button className="slot-card__step-btn" onClick={()=>onStake(Math.max(min,stake-1))} disabled={busy||!!bet} aria-label="Decrease bet">−</button>
