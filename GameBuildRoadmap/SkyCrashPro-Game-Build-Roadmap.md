@@ -358,3 +358,14 @@ No existing game function, Universal Gaming Bridge, Reward Engine, Project 1 wal
 - [ ] Authenticated owner smoke tests for bet placement, queued activation, cancel/refund and cashout remain required. No real-money test was run.
 - [ ] Verify the latest GitHub Pages Actions deployment and browser interaction on the live route.
 - Protected Universal Gaming Bridge v18, Project 1 wallet APIs, Reward Engine, other games, deposits, withdrawals, turnover and existing financial logic were not modified.
+
+
+## Frontend SSE / Round Display Verification — 2026-12-26 (deployment follow-up)
+- [x] Verified the latest frontend commit `b2d0508202250cda596ab467188effe6c0678aa3` has a successful GitHub Actions build and deploy (run `51832869024`; both jobs completed successfully).
+- [x] Re-read the deployed-source files on `main`: the Player component subscribes to the SSE stream, applies the authenticated player's `s.bets` updates, and maintains independent busy state for Slot 1 and Slot 2.
+- [x] Re-read the Stage source: browser multiplier uses the server-aligned `0.00006` growth curve and two-decimal floor.
+- [x] Backend progression was separately verified: Cron job `skycrash-pro-engine` active at 1-second schedule; recent job runs succeeded; rounds 1535–1538 settled and round 1539 opened in `BETTING_OPEN`. No Cron setting was changed during this follow-up.
+- [x] Latest integrity check showed zero `pending_debit` bets and zero unresolved settlement/refund records.
+- [ ] A true authenticated browser smoke test (live page rendering, SSE events arriving in the owner's existing signed-in browser, and UI transition visibility) cannot be observed through the connected GitHub/Supabase tools. Owner is already signed in, but no browser-control session is available here; do not mark this as passed without direct observation.
+- [ ] No real-money bet, cashout, refund, or wallet operation was used for testing.
+- This section supersedes the earlier diagnostic note that described Cron as disabled and round 1535 as still crashed; the later authorized progression check confirmed Cron active and rounds 1535–1538 settled.
