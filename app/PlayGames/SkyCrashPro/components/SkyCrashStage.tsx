@@ -7,6 +7,7 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
  const remain=round?.phase==='BETTING_OPEN'?Math.max(0,Math.ceil((Date.parse(round.betting_closes_at)-clock)/1000)):0;
  const serverValue=running?Math.max(1,Number(multiplier)||1):crashed?Math.max(1,Number(round?.crash_multiplier??multiplier??1)):1;
  const displayRef=useRef(1);
+ const serverAnchorRef=useRef({multiplier:1,performanceAt:0});
  const jetRef=useRef<HTMLDivElement|null>(null),rocketImageRef=useRef<HTMLImageElement|null>(null),hudValueRef=useRef<HTMLElement|null>(null);
  const fillRef=useRef<SVGPathElement|null>(null),trailBaseRef=useRef<SVGPathElement|null>(null),trailFlowRef=useRef<SVGPathElement|null>(null),highWaveRef=useRef<SVGPathElement|null>(null);
  const altitudeAxisRef=useRef<SVGGElement|null>(null);
@@ -76,13 +77,13 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
  useEffect(()=>{
   if(!running)return;
   let raf=0,live=true;
-  const startedAt=performance.now();
-  const serverStartedAt=round?.started_at?Date.parse(round.started_at):NaN;
-  const elapsedAtStart=Number.isFinite(serverStartedAt)?Math.max(0,Date.now()-serverStartedAt):0;
+  // Anchor animation to the latest server multiplier snapshot, not the
+  // handset wall clock. This avoids device-clock skew versus the DB clock.
+  serverAnchorRef.current={multiplier:Math.max(1,Number(serverValue)||1),performanceAt:performance.now()};
   const tick=(now:number)=>{
    if(!live)return;
-   const elapsedMs=elapsedAtStart+Math.max(0,now-startedAt);
-   const flowingValue=Math.floor(Math.exp(0.00006*elapsedMs)*100)/100;
+   const elapsedSeconds=Math.max(0,(now-serverAnchorRef.current.performanceAt)/1000);
+   const flowingValue=Math.floor(serverAnchorRef.current.multiplier*Math.exp(0.06*elapsedSeconds)*100)/100;
    displayRef.current=Math.max(1,flowingValue);
    const frame=buildFlight(displayRef.current);
    updateAltitudeAxis(Math.max(0,(flowingValue-1)*125));
@@ -96,7 +97,7 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
   };
   raf=requestAnimationFrame(tick);
   return()=>{live=false;cancelAnimationFrame(raf);};
- },[running,round?.id,round?.started_at]);
+ },[running,round?.id,serverValue]);
  // Render the static frame from server state; the live RAF loop updates only flight DOM nodes.
  const value=running?displayRef.current:serverValue;
  const {x,y,angle,curve,fill}=buildFlight(value);
