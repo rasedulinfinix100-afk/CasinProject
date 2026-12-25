@@ -61,10 +61,12 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
   const curve='M '+pathP0.x+' '+pathP0.y+' C '+a.x+' '+a.y+' '+d.x+' '+d.y+' '+end.x+' '+end.y;
   return {t,x:end.x,y:end.y,angle,curve,fill:curve+' L '+end.x+' 100 L '+pathP0.x+' 100 Z'};
  };
- // The server emits rounded multiplier snapshots every 350ms. Do not animate
- // toward those snapshots: derive the visual multiplier continuously from the
- // authoritative round start timestamp using the same growth curve as the engine.
- // This is display-only; crash, cashout and settlement remain server-authoritative.
+ // Server snapshots arrive about every 350ms and are rounded to 2 decimals.
+ // Use each snapshot as a fresh authoritative time anchor, then animate locally
+ // with the engine's exact exponential growth curve between snapshots. Keeping
+ // the greater of the new snapshot and the current display prevents visual
+ // rollback from rounding. This is display-only: server crash/cashout/settlement
+ // remain authoritative and the terminal crash snapshot replaces this estimate.
  useEffect(()=>{
   if(running)return;
   displayRef.current=serverValue;
@@ -77,15 +79,16 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
  useEffect(()=>{
   if(!running)return;
   let raf=0,live=true;
-  // Render only up to the latest server-authoritative multiplier snapshot.
-  // Smoothly interpolate between snapshots, but never extrapolate beyond one.
-  const target=Math.max(1,Number(serverValue)||1);
-  serverAnchorRef.current={multiplier:target,fromMultiplier:Math.min(target,Math.max(1,displayRef.current)),performanceAt:performance.now()};
+  const snapshot=Math.max(1,Number(serverValue)||1);
+  // Never move backwards when a rounded server snapshot catches up with the
+  // locally rendered value. The server's next snapshot re-anchors the curve.
+  const anchorMultiplier=Math.max(snapshot,displayRef.current,1);
+  serverAnchorRef.current={multiplier:anchorMultiplier,fromMultiplier:anchorMultiplier,performanceAt:performance.now()};
   const tick=(now:number)=>{
    if(!live)return;
-   const progress=Math.min(1,Math.max(0,(now-serverAnchorRef.current.performanceAt)/300));
-   const flowingValue=serverAnchorRef.current.fromMultiplier+(serverAnchorRef.current.multiplier-serverAnchorRef.current.fromMultiplier)*progress;
-   displayRef.current=Math.min(serverAnchorRef.current.multiplier,Math.max(1,flowingValue));
+   const elapsed=Math.max(0,now-serverAnchorRef.current.performanceAt);
+   const flowingValue=serverAnchorRef.current.multiplier*Math.exp(0.00006*elapsed);
+   displayRef.current=Math.max(1,flowingValue);
    const frame=buildFlight(displayRef.current);
    updateAltitudeAxis(Math.max(0,(flowingValue-1)*125));
    const d=frame.curve;
@@ -93,7 +96,7 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
    if(fillRef.current)fillRef.current.setAttribute('d',frame.fill);
    if(trailBaseRef.current)trailBaseRef.current.setAttribute('d',d);
    if(trailFlowRef.current)trailFlowRef.current.setAttribute('d',d);
-   if(hudValueRef.current)hudValueRef.current.textContent=flowingValue.toFixed(2)+'x';
+   if(hudValueRef.current)hudValueRef.current.textContent={flowingValue}.toFixed(2)+'x';
    raf=requestAnimationFrame(tick);
   };
   raf=requestAnimationFrame(tick);
