@@ -34,7 +34,7 @@
   max-width: 100%;
   min-height: 100dvh;
   margin: 0 auto;
-  padding: 8px 4px 10px;
+  padding: 0 4px 10px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -55,8 +55,8 @@
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  min-height: 52px;
-  padding: 4px 2px;
+  min-height: 44px;
+  padding: 2px 2px;
   box-sizing: border-box;
   background: transparent;
   border: 0;
@@ -930,7 +930,7 @@
 .sky-modal-close { width: 100%; margin-top: 12px; padding: 11px; border: 0; border-radius: 12px; background: linear-gradient(180deg, #00aeff 0%, #0077ff 100%); color: #ffffff; font-weight: 800; font-size: 12px; cursor: pointer; }
 
 @media (max-width: 390px) {
-  .sky-app { padding: 8px 4px 10px; }
+  .sky-app { padding: 0 4px 10px; }
   .sky-stage { height: 280px; }
   .sky-brand b { font-size: 22px; }
   .sky-hud-x { font-size: 40px; }
