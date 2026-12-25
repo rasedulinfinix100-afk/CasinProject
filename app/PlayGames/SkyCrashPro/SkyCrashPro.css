@@ -1070,3 +1070,26 @@
 .sky-history-empty,.sky-history-loading,.sky-history-error{padding:18px 8px;text-align:center;color:#9ba3be;font-size:12px}
 .sky-history-error{color:#fda4af}
 @media(max-width:560px){.sky-modal-content:has(.sky-history-table-wrap){padding:12px 10px}.sky-personal-history-table{min-width:440px}.sky-personal-history-table th{padding:11px 6px;font-size:9px}.sky-personal-history-table td{padding:12px 6px;font-size:11px}}
+
+
+/* Separate stacked bet-slot cards */
+.sky-slot-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 4px 2px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 900;
+}
+.sky-slot-heading small {
+  color: #a4adc9;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.sky-deck.slot-card + .sky-deck.slot-card {
+  margin-top: 10px;
+}
