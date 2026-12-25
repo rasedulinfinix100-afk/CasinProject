@@ -11,7 +11,7 @@ export default function SkyCrashBetSlot({slot,bet,stake,min,max,quick,phase,mult
  const mainLabel=busy?'PLEASE WAIT':canCash?'COLLECT':queued?'CANCEL':collected?'COLLECTED':ended?'ENDED':refundPending?'REFUND PROCESSING':pending?'SYNCING':'JOIN ROUND';
  const subLabel=canCash?'৳'+autoReturn.toFixed(2):queued?'Cancel Entry':collected?'+'+Number(bet?.payout_bdt??0).toFixed(2):ended?'Waiting Next':refundPending?'WAIT FOR REFUND':pending?'PROCESSING':'Next Flight';
  return <section className="sky-deck slot-card">
-  <div className="sky-slot-heading"><b>BET SLOT {slot}</b><small>{bet?.status==='active'?'ACTIVE':bet?.status==='queued'?'QUEUED':bet?.status==='cashed_out'?'COLLECTED':bet?.status==='lost'?'ENDED':bet?.status?.replaceAll('_',' ').toUpperCase()??'READY'}</small></div>
+  <div className="sky-slot-heading"><b>BET SLOT {slot}</b></div>
   <div className="slot-card__top">
    <div className="slot-card__stepper">
     <button className="slot-card__step-btn" onClick={()=>onStake(Math.max(min,stake-1))} disabled={busy||!!bet} aria-label="Decrease bet">−</button>
