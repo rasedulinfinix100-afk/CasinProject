@@ -121,7 +121,7 @@
   height: 40px;
   padding: 0 12px;
   border-radius: 12px;
-  background: #161a2b;
+  background: transparent;
   font-size: 14px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
@@ -165,10 +165,10 @@
 .sky-recent-list button:nth-child(2n) { color: #38bdf8; }
 .sky-recent-list button:nth-child(3n) { color: #facc15; }
 .sky-recent-list button:nth-child(4n) { color: #4ade80; }
-.sky-recent-list button.tier-low { background: #141827; color: #f43f5e; }
-.sky-recent-list button.tier-base { background: #141827; color: #38bdf8; }
-.sky-recent-list button.tier-purple { background: #141827; color: #d946ef; }
-.sky-recent-list button.tier-gold { background: #141827; color: #facc15; }
+.sky-recent-list button.tier-low { background: transparent; color: #f43f5e; }
+.sky-recent-list button.tier-base { background: transparent; color: #38bdf8; }
+.sky-recent-list button.tier-purple { background: transparent; color: #d946ef; }
+.sky-recent-list button.tier-gold { background: transparent; color: #facc15; }
 .sky-no-rounds {
   font-size: 11px;
   color: var(--dim);
