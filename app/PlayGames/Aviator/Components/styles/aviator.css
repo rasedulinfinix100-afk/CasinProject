@@ -3340,3 +3340,7 @@ html body .aviator-header .aviator-balance strong .aviator-balance-amount{
   opacity:1!important;
   filter:brightness(.72) saturate(.78)!important;
 }
+
+
+/* Owner option: hide only the third Aviator betting slot. Remove this rule to show it again. */
+.betting-panel > .bet-slot:nth-child(3){display:none!important;}
