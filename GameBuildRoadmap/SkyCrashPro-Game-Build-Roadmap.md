@@ -369,3 +369,13 @@ No existing game function, Universal Gaming Bridge, Reward Engine, Project 1 wal
 - [ ] A true authenticated browser smoke test (live page rendering, SSE events arriving in the owner's existing signed-in browser, and UI transition visibility) cannot be observed through the connected GitHub/Supabase tools. Owner is already signed in, but no browser-control session is available here; do not mark this as passed without direct observation.
 - [ ] No real-money bet, cashout, refund, or wallet operation was used for testing.
 - This section supersedes the earlier diagnostic note that described Cron as disabled and round 1535 as still crashed; the later authorized progression check confirmed Cron active and rounds 1535–1538 settled.
+
+
+## Live Recent Results SSE Fix — 2026-12-26
+- [x] Diagnosed stale Recent Results Strip: authenticated round-engine SSE previously returned round, multiplier and player bets but omitted recent settled-round history.
+- [x] Deployed `skycrash-round-engine` v14. Its authenticated state/SSE payload now includes the latest 12 `CRASHED/SETTLED` rounds (round number, phase and crash multiplier).
+- [x] Updated `app/PlayGames/SkyCrashPro/components/SkyCrashProGame.tsx` so incoming SSE history updates Player state and the Recent Results Strip without page refresh.
+- [x] Confirmed deployed Edge Function v14 contains the history query/response field; confirmed GitHub main source contains the SSE history state update.
+- [ ] GitHub Actions for frontend commit `4bad31a3ae36ec626b0c6139896a213337e22706` was queued; verify completion before claiming frontend deployment.
+- [ ] Live authenticated browser confirmation remains pending: verify a new result appears without refresh. No bet, cashout, wallet or refund action was used.
+- Scope boundary: no changes to bet/cashout/settlement logic, wallet/Bridge, Reward Engine, financial SQL or Cron configuration.
