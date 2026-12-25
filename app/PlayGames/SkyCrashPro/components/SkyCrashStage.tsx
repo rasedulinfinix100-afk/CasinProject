@@ -96,7 +96,7 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
    if(fillRef.current)fillRef.current.setAttribute('d',frame.fill);
    if(trailBaseRef.current)trailBaseRef.current.setAttribute('d',d);
    if(trailFlowRef.current)trailFlowRef.current.setAttribute('d',d);
-   if(hudValueRef.current)hudValueRef.current.textContent={flowingValue}.toFixed(2)+'x';
+   if(hudValueRef.current)hudValueRef.current.textContent=flowingValue.toFixed(2)+'x';
    raf=requestAnimationFrame(tick);
   };
   raf=requestAnimationFrame(tick);
