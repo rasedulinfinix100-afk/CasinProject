@@ -881,8 +881,7 @@
 .sky-sound-box label { display: grid; gap: 8px; color: var(--dim); font-size: 12px; }
 .sky-sound-box input { width: 100%; accent-color: #00e5ff; }
 
-.sky-error,
-.sky-disabled-note {
+.sky-error {
   margin-top: 8px;
   padding: 9px 11px;
   border-radius: 10px;
@@ -890,8 +889,26 @@
   color: #ffb4a2;
   font-size: 11px;
 }
-.sky-disabled-note { text-align: center; font-weight: 800; }
-.sky-disabled-note small { display: block; margin-top: 4px; color: var(--dim); font-weight: 500; }
+.sky-disabled-overlay {
+  position: absolute;
+  z-index: 15;
+  top: 116px;
+  left: 50%;
+  width: calc(100% - 32px);
+  transform: translateX(-50%);
+  padding: 10px 8px;
+  box-sizing: border-box;
+  background: transparent;
+  border: 0;
+  color: rgba(255,255,255,.94);
+  text-align: center;
+  font-size: clamp(12px, 3.4vw, 16px);
+  line-height: 1.35;
+  font-weight: 900;
+  letter-spacing: .7px;
+  text-shadow: 0 2px 12px rgba(0,0,0,.7);
+  pointer-events: none;
+}
 .sky-bottom-safe { height: 8px; }
 
 .sky-login { min-height: 100dvh; display: grid; place-items: center; background: #05070e; color: #ffffff; padding: 20px; }
