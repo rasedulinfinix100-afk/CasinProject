@@ -7,7 +7,7 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
  const remain=round?.phase==='BETTING_OPEN'?Math.max(0,Math.ceil((Date.parse(round.betting_closes_at)-clock)/1000)):0;
  const serverValue=running?Math.max(1,Number(multiplier)||1):crashed?Math.max(1,Number(round?.crash_multiplier??multiplier??1)):1;
  const displayRef=useRef(1);
- const serverAnchorRef=useRef({multiplier:1,performanceAt:0});
+ const serverAnchorRef=useRef({multiplier:1,fromMultiplier:1,performanceAt:0});
  const jetRef=useRef<HTMLDivElement|null>(null),rocketImageRef=useRef<HTMLImageElement|null>(null),hudValueRef=useRef<HTMLElement|null>(null);
  const fillRef=useRef<SVGPathElement|null>(null),trailBaseRef=useRef<SVGPathElement|null>(null),trailFlowRef=useRef<SVGPathElement|null>(null),highWaveRef=useRef<SVGPathElement|null>(null);
  const altitudeAxisRef=useRef<SVGGElement|null>(null);
@@ -77,14 +77,15 @@ export default function SkyCrashStage({round,multiplier,clock,availability,onFai
  useEffect(()=>{
   if(!running)return;
   let raf=0,live=true;
-  // Anchor animation to the latest server multiplier snapshot, not the
-  // handset wall clock. This avoids device-clock skew versus the DB clock.
-  serverAnchorRef.current={multiplier:Math.max(1,Number(serverValue)||1),performanceAt:performance.now()};
+  // Render only up to the latest server-authoritative multiplier snapshot.
+  // Smoothly interpolate between snapshots, but never extrapolate beyond one.
+  const target=Math.max(1,Number(serverValue)||1);
+  serverAnchorRef.current={multiplier:target,fromMultiplier:Math.min(target,Math.max(1,displayRef.current)),performanceAt:performance.now()};
   const tick=(now:number)=>{
    if(!live)return;
-   const elapsedSeconds=Math.max(0,(now-serverAnchorRef.current.performanceAt)/1000);
-   const flowingValue=Math.floor(serverAnchorRef.current.multiplier*Math.exp(0.06*elapsedSeconds)*100)/100;
-   displayRef.current=Math.max(1,flowingValue);
+   const progress=Math.min(1,Math.max(0,(now-serverAnchorRef.current.performanceAt)/300));
+   const flowingValue=serverAnchorRef.current.fromMultiplier+(serverAnchorRef.current.multiplier-serverAnchorRef.current.fromMultiplier)*progress;
+   displayRef.current=Math.min(serverAnchorRef.current.multiplier,Math.max(1,flowingValue));
    const frame=buildFlight(displayRef.current);
    updateAltitudeAxis(Math.max(0,(flowingValue-1)*125));
    const d=frame.curve;
