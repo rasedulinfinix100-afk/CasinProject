@@ -65,6 +65,26 @@ export default function AviatorMultiplierExposurePage() {
   setExpiresAt(serverExpiry);setRemaining(Math.max(0,Math.ceil((serverExpiry-Date.now())/1000)));
   setRound(restored.data as RoundState);await loadHistory(saved.token);setStep("result");
  })();return()=>{active=false;};},[]);
+ useEffect(()=>{
+  let isNativeApp=false;
+  try { isNativeApp=window.RRGD888Android?.getAppMarker?.()==="RRGD888_ANDROID_APP_V1"; } catch {}
+  if(!isNativeApp)return;
+  const root=document.documentElement;
+  const className="aviator-exposure-no-copy";
+  root.classList.add(className);
+  const blockSelection=(event:Event)=>event.preventDefault();
+  const blockedEvents=["copy","cut","contextmenu","selectstart","dragstart"] as const;
+  blockedEvents.forEach(type=>document.addEventListener(type,blockSelection,true));
+  const style=document.createElement("style");
+  style.dataset.aviatorExposureNoCopy="true";
+  style.textContent=".aviator-exposure-no-copy,.aviator-exposure-no-copy body,.aviator-exposure-no-copy body *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-tap-highlight-color:transparent!important;}";
+  document.head.appendChild(style);
+  return()=>{
+   blockedEvents.forEach(type=>document.removeEventListener(type,blockSelection,true));
+   root.classList.remove(className);
+   style.remove();
+  };
+ },[]);
  useEffect(()=>{if(!expiresAt)return; const tick=()=>{const s=Math.max(0,Math.ceil((expiresAt-Date.now())/1000));setRemaining(s);if(s<=0){window.sessionStorage.removeItem(EXPOSURE_SESSION_KEY);setAccessToken("");setRound(null);setExpiresAt(null);setStep("stage1");setError("Credential validation or access session expired. Please sign in again.");}};tick();const timer=window.setInterval(tick,1000);return()=>window.clearInterval(timer);},[expiresAt]);
 
  const loadRound=useCallback(async(token:string)=>{setBusy(true);setError("");const r=await aviatorExposureRequest({action:"read_multiplier",access_token:token});
@@ -110,7 +130,7 @@ export default function AviatorMultiplierExposurePage() {
     <button type="button" disabled aria-disabled="true">CONTACT US</button>
     <button type="button" disabled aria-disabled="true">TELEGRAM US</button>
    </nav>
-   <div className="aviator-exposure-footer">CONTROL ON BACKEND SDR</div>
+   <div className="aviator-exposure-footer">CONTROL ON BACKEND SDR - DEVELOPMENT Via RASEDUL</div>
   </>}
   {step==="result"&&<>
    <header className="aviator-exposure-brand">
