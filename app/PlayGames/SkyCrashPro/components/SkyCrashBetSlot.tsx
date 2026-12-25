@@ -1,14 +1,14 @@
 'use client';
 import type {AutoSettings,SkyBet} from '../skycrash.types';
 
-export default function SkyCrashBetSlot({slot,bet,stake,min,max,quick,phase,multiplier,maxPayout,busy,auto,onStake,onAuto,onBet,onCashout,onCancel}:{slot:1|2;bet:SkyBet|null;stake:number;min:number;max:number;quick:number[];phase:string;multiplier:number;maxPayout:number;busy:boolean;auto:AutoSettings;onStake:(n:number)=>void;onAuto:(p:Partial<AutoSettings>)=>void;onBet:()=>void;onCashout:()=>void;onCancel:()=>void}){
+export default function SkyCrashBetSlot({slot,bet,stake,min,max,quick,phase,multiplier,maxPayout,busy,cashoutPending,auto,onStake,onAuto,onBet,onCashout,onCancel}:{slot:1|2;bet:SkyBet|null;stake:number;min:number;max:number;quick:number[];phase:string;multiplier:number;maxPayout:number;busy:boolean;cashoutPending:boolean;auto:AutoSettings;onStake:(n:number)=>void;onAuto:(p:Partial<AutoSettings>)=>void;onBet:()=>void;onCashout:()=>void;onCancel:()=>void}){
  const active=bet?.status==='active',queued=bet?.status==='queued',collected=bet?.status==='cashed_out',refundPending=bet?.status==='refund_pending';
  const pending=bet?.status==='pending_debit'||bet?.status==='settlement_pending'||refundPending;
  const canCash=active&&phase==='RUNNING';
  const ended=active&&!canCash;
  const autoReturn=Math.min(Number(bet?.stake_bdt??stake)*multiplier,maxPayout);
  const buttonClass=canCash?'collect':queued?'cancel':collected?'collected':ended?'ended':pending?'pending':'ready';
- const mainLabel=busy?'PLEASE WAIT':canCash?'COLLECT':queued?'CANCEL':collected?'COLLECTED':ended?'ENDED':refundPending?'REFUND PROCESSING':pending?'SYNCING':'JOIN ROUND';
+ const mainLabel=cashoutPending?'CASH OUT PROCESSING':busy?'PLEASE WAIT':canCash?'COLLECT':queued?'CANCEL':collected?'COLLECTED':ended?'ENDED':refundPending?'REFUND PROCESSING':pending?'SYNCING':'JOIN ROUND';
  const subLabel=canCash?'৳'+autoReturn.toFixed(2):queued?'Cancel Entry':collected?'+'+Number(bet?.payout_bdt??0).toFixed(2):ended?'Waiting Next':refundPending?'WAIT FOR REFUND':pending?'PROCESSING':'Next Flight';
  return <section className="sky-deck slot-card">
   <div className="sky-slot-heading"><b>BET SLOT {slot}</b></div>
@@ -18,7 +18,7 @@ export default function SkyCrashBetSlot({slot,bet,stake,min,max,quick,phase,mult
     <input className="slot-card__input" type="number" value={stake} min={min} max={max} onChange={e=>onStake(Number(e.target.value))} disabled={busy||!!bet} aria-label="Bet amount"/>
     <button className="slot-card__step-btn" onClick={()=>onStake(Math.min(max,stake+1))} disabled={busy||!!bet} aria-label="Increase bet">+</button>
    </div>
-   <button className={'slot-card__action-btn '+(buttonClass==='collect'?'slot-card__action-btn--orange':buttonClass==='ready'?'slot-card__action-btn--blue':buttonClass)} onClick={canCash?onCashout:queued?onCancel:!bet?onBet:undefined} disabled={busy||pending||active&&!canCash||collected||ended}>
+   <button className={'slot-card__action-btn '+(buttonClass==='collect'?'slot-card__action-btn--orange':buttonClass==='ready'?'slot-card__action-btn--blue':buttonClass)} onClick={canCash?onCashout:queued?onCancel:!bet?onBet:undefined} disabled={busy||cashoutPending||pending||active&&!canCash||collected||ended}>
     <span>{mainLabel}</span><small>{subLabel}</small>
    </button>
   </div>
